@@ -15,7 +15,14 @@
     "PROJECT_KEY_TAKEN": "Un autre projet utilise déjà ce code.",
     "PROJECT_ADMIN_NOT_IN_COMPANY": "L'administrateur du projet doit être un membre actif de l'entreprise.",
     "NOT_IN_COMPANY": "Cette personne n'est pas un membre actif de l'entreprise.",
-    "LAST_PROJECT_ADMIN": "Un projet a besoin d'au moins un administrateur. Nommez-en d'abord un autre."
+    "LAST_PROJECT_ADMIN": "Un projet a besoin d'au moins un administrateur. Nommez-en d'abord un autre.",
+    "ALREADY_IN_COMPANY": "Cette personne fait déjà partie de votre entreprise (invitée, active ou désactivée).",
+    "SIGN_IN_SERVICE_FAILED": "Le service de connexion n'a pas répondu. Rien n'a été enregistré. Réessayez dans quelques minutes.",
+    "INVITATION_EMAIL_FAILED": "La personne a été ajoutée, mais l'e-mail n'a pas pu être envoyé. Utilisez « Renvoyer l'e-mail ».",
+    "CANNOT_CHANGE_SELF": "Vous ne pouvez pas vous désactiver vous-même. Demandez à un autre administrateur.",
+    "STILL_INVITED": "Cette personne n'a pas encore accepté l'invitation.",
+    "NOT_INVITED": "Cette personne a déjà accepté l'invitation.",
+    "ACCOUNT_MISMATCH": "Cet e-mail appartient à un autre compte de connexion. Contactez le support de la plateforme."
   },
   "shell": {
     "company": "Entreprise",
@@ -25,7 +32,8 @@
     "sections": "Rubriques",
     "projects": "Projets",
     "settings": "Paramètres de l'entreprise",
-    "audit": "Journal d'audit"
+    "audit": "Journal d'audit",
+    "people": "Personnes"
   },
   "welcome": {
     "title": "Bienvenue",
@@ -168,7 +176,12 @@
       "permission_denied": "Action refusée",
       "support_access_opened": "Accès support ouvert",
       "support_access_closed": "Accès support fermé",
-      "support_view": "Page consultée par le support"
+      "support_view": "Page consultée par le support",
+      "person_invited": "Personne invitée",
+      "person_invitation_resent": "Invitation renvoyée",
+      "person_joined": "Invitation acceptée",
+      "person_deactivated": "Personne désactivée",
+      "person_reactivated": "Personne réactivée"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -176,7 +189,38 @@
       "Project": "Projet",
       "ProjectMembership": "Membre de projet",
       "SupportAccessGrant": "Accès support",
-      "Route": "Page"
+      "Route": "Page",
+      "TenantMembership": "Membre de l'entreprise"
+    }
+  },
+  "people": {
+    "title": "Personnes",
+    "intro": "Toutes les personnes qui peuvent utiliser la plateforme dans votre entreprise. Une personne désactivée perd l'accès immédiatement.",
+    "status": "Statut",
+    "tenantAdmin": "Administrateur de l'entreprise",
+    "statuses": {
+      "invited": "Invitée",
+      "active": "Active",
+      "deactivated": "Désactivée"
+    },
+    "resend": "Renvoyer l'e-mail",
+    "deactivate": "Désactiver",
+    "reactivate": "Réactiver",
+    "resent": "Invitation renvoyée.",
+    "deactivated": "Désactivée. Cette personne ne peut plus accéder aux projets de votre entreprise.",
+    "reactivated": "Réactivée.",
+    "invite": {
+      "button": "Inviter une personne",
+      "title": "Inviter une personne",
+      "intro": "Elle reçoit un e-mail avec un lien pour choisir son mot de passe. Le lien est valable 7 jours.",
+      "email": "E-mail professionnel",
+      "emailInvalid": "Saisissez une adresse e-mail valide.",
+      "name": "Nom complet",
+      "language": "Langue de l'e-mail",
+      "languageHint": "Aussi sa langue de départ dans la plateforme",
+      "tenantAdminHint": "Les administrateurs de l'entreprise gèrent les personnes, les projets, les paramètres et le journal d'audit.",
+      "send": "Envoyer l'invitation",
+      "sent": "Invitation envoyée."
     }
   }
 }

@@ -24,6 +24,7 @@
       <nav class="sections" [attr.aria-label]="t('shell.sections')">
         <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ t('shell.projects') }}</a>
         @if (company.tenantAdmin) {
+          <a mat-button routerLink="/people" routerLinkActive="active">{{ t('shell.people') }}</a>
           <a mat-button routerLink="/settings" routerLinkActive="active">{{ t('shell.settings') }}</a>
           <a mat-button routerLink="/audit" routerLinkActive="active">{{ t('shell.audit') }}</a>
         }

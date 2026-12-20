@@ -8,13 +8,14 @@ import { CorrelationMiddleware } from './common/correlation.middleware.js';
 import { ConfigModule } from './config.module.js';
 import { DbModule } from './db/db.module.js';
 import { HealthController } from './health.controller.js';
+import { PeopleModule } from './people/people.module.js';
 import { ProjectsModule } from './projects/projects.module.js';
 import { SupportModule } from './support/support.module.js';
 import { TenancyModule } from './tenancy/tenancy.module.js';
 import { UsersService } from './users/users.service.js';
 
 @Module({
-  imports: [ConfigModule, DbModule, AccessModule, TenancyModule, ProjectsModule, SupportModule, AuditModule],
+  imports: [ConfigModule, DbModule, AccessModule, TenancyModule, ProjectsModule, SupportModule, AuditModule, PeopleModule],
   controllers: [HealthController],
   providers: [
     TokenVerifier,

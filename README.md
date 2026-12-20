@@ -23,7 +23,7 @@ catalogue (kept outside this repository).
 | Feature | Stories | State |
 | --- | --- | --- |
 | F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done |
-| F1.2 Sign-in and accounts | US-105 Keycloak sign-in | Done; US-106 invitations, US-107 Entra ID next |
+| F1.2 Sign-in and accounts | US-105 Keycloak sign-in, US-106 invitations and deactivation | Done; US-107 Entra ID next |
 | F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 
@@ -32,7 +32,7 @@ catalogue (kept outside this repository).
 Needs Node 22 and Docker.
 
 ```bash
-docker compose -f infra/docker-compose.yml up -d   # PostgreSQL 16 + Keycloak 26
+docker compose -f infra/docker-compose.yml up -d   # PostgreSQL 16, Keycloak 26, Mailpit
 npm install
 cp apps/api/.env.example apps/api/.env              # optional: defaults match
 npm run db:migrate                                  # create tables and RLS policies
@@ -43,6 +43,15 @@ npm run start:web                                   # http://localhost:4200
 
 Sign in as `alice` / `alice-dev` (Acme Bank) or `bob` / `bob-dev` (Globex
 Insurance). Each sees only their own company's projects.
+
+### Invitations (US-106)
+
+A tenant admin invites people from the **People** page. The API asks Keycloak
+(through the `delivery-platform-admin` service account) to create the account
+and send the "set your password" email. Keycloak sends it through the SMTP
+server set in the realm, so any mail provider works. Locally every email lands
+in Mailpit: http://localhost:8025. Deactivating someone blocks that company at
+once, and disables their sign-in if they have no other active company.
 
 ### Platform operator support access (US-111)
 

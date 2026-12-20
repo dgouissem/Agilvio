@@ -10,7 +10,8 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { OIDC_OPTIONS } from '../src/tokens.js';
+import { IDENTITY_PROVISIONER, OIDC_OPTIONS } from '../src/tokens.js';
+import type { IdentityProvisioner } from '../src/people/identity-provisioner.js';
 
 export const ISSUER = 'https://keycloak.test/realms/delivery-platform';
 export const AUDIENCE = 'delivery-platform-api';
@@ -36,10 +37,50 @@ export async function createIssuer() {
   return { keys, token };
 }
 
-export async function createTestApp(keys: ReturnType<typeof createLocalJWKSet>) {
+/** Stands in for Keycloak's admin API and records what it was asked to do. */
+export class FakeProvisioner implements IdentityProvisioner {
+  readonly accounts = new Map<string, { subject: string; enabled: boolean; invitations: number }>();
+  failNext = false;
+
+  async ensureAccount(person: { email: string }) {
+    this.check();
+    const existing = this.accounts.get(person.email);
+    if (existing) return existing.subject;
+    const subject = randomUUID();
+    this.accounts.set(person.email, { subject, enabled: true, invitations: 0 });
+    return subject;
+  }
+
+  async sendInvitation(subject: string) {
+    this.check();
+    this.bySubject(subject).invitations++;
+  }
+
+  async setEnabled(subject: string, enabled: boolean) {
+    this.check();
+    this.bySubject(subject).enabled = enabled;
+  }
+
+  bySubject(subject: string) {
+    const account = [...this.accounts.values()].find((a) => a.subject === subject);
+    if (!account) throw new Error(`no account ${subject}`);
+    return account;
+  }
+
+  private check() {
+    if (this.failNext) {
+      this.failNext = false;
+      throw new Error('Keycloak is down');
+    }
+  }
+}
+
+export async function createTestApp(keys: ReturnType<typeof createLocalJWKSet>, provisioner = new FakeProvisioner()) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(OIDC_OPTIONS)
     .useValue({ issuer: ISSUER, audience: AUDIENCE, keys })
+    .overrideProvider(IDENTITY_PROVISIONER)
+    .useValue(provisioner)
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

@@ -39,4 +39,26 @@ export class UsersService {
       });
     });
   }
+
+  /**
+   * First sign-in after an invitation (US-106): pending memberships become
+   * active, once Keycloak has verified the email by the invitation link.
+   */
+  async acceptInvitations(userId: string, emailVerified: boolean): Promise<void> {
+    if (!emailVerified) return;
+    const pending = await this.db.withUser(userId, (tx) =>
+      tx.tenantMembership.findMany({ where: { userId, status: 'invited' }, select: { tenantId: true } }),
+    );
+    for (const { tenantId } of pending) {
+      await this.db.withTenant({ tenantId, userId }, async (tx) => {
+        await tx.tenantMembership.update({
+          where: { tenantId_userId: { tenantId, userId } },
+          data: { status: 'active' },
+        });
+        await tx.auditEvent.create({
+          data: { tenantId, actorUserId: userId, action: 'person.joined', recordType: 'TenantMembership', recordId: userId },
+        });
+      });
+    }
+  }
 }

@@ -65,6 +65,11 @@ describe('audit log labels', () => {
     'support.access_opened',
     'support.access_closed',
     'support.view',
+    'person.invited',
+    'person.invitation_resent',
+    'person.joined',
+    'person.deactivated',
+    'person.reactivated',
   ];
 
   it('every audited action has a label in both languages', () => {

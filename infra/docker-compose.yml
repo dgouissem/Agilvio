@@ -1,4 +1,4 @@
-# Local development: PostgreSQL and Keycloak. Not for production.
+# Local development: PostgreSQL, Keycloak and a test mailbox. Not for production.
 #   docker compose -f infra/docker-compose.yml up -d
 services:
   postgres:
@@ -23,6 +23,12 @@ services:
     ports: ['8080:8080']
     volumes:
       - ./keycloak:/opt/keycloak/data/import:ro
+    depends_on: [mailpit]
+
+  # Catches every email Keycloak sends (invitations). Open http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports: ['8025:8025', '1025:1025']
 
 volumes:
   pgdata:

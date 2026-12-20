@@ -71,6 +71,25 @@
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
       "fullScopeAllowed": false
+    },
+    {
+      "clientId": "delivery-platform-admin",
+      "name": "Delivery Platform API: manages user accounts and sends invitations",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-only-admin-secret",
+      "defaultClientScopes": [
+        "kc-admin-api",
+        "basic",
+        "service_account",
+        "roles"
+      ]
     }
   ],
   "users": [
@@ -103,6 +122,40 @@
           "temporary": false
         }
       ]
+    },
+    {
+      "username": "service-account-delivery-platform-admin",
+      "enabled": true,
+      "serviceAccountClientId": "delivery-platform-admin",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users"
+        ]
+      }
     }
-  ]
+  ],
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "no-reply@delivery-platform.local",
+    "fromDisplayName": "Delivery Platform (pilot)",
+    "ssl": "false",
+    "starttls": "false",
+    "auth": "false"
+  },
+  "scopeMappings": [],
+  "clientScopeMappings": {
+    "realm-management": [
+      {
+        "client": "delivery-platform-admin",
+        "roles": [
+          "manage-users",
+          "view-users",
+          "query-users"
+        ]
+      }
+    ]
+  }
 }
