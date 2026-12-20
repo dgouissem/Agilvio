@@ -42,6 +42,14 @@ describe('CompanyStore (US-104)', () => {
     expect(store.projects()?.length).toBe(1);
   });
 
+  it('explains a refused Microsoft sign-in instead of loading forever', async () => {
+    const loading = store.load();
+    backend.expectOne(`${api}/me`).flush({ code: 'SSO_DOMAIN_NOT_ALLOWED' }, { status: 403, statusText: 'Forbidden' });
+    await loading;
+    expect(store.me()).toBeNull();
+    expect(store.error()).toBe('errors.SSO_DOMAIN_NOT_ALLOWED');
+  });
+
   it('asks a person in two companies to choose', async () => {
     const loading = store.load();
     backend.expectOne(`${api}/me`).flush(me([ACME, GLOBEX]));

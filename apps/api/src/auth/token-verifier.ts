@@ -14,6 +14,11 @@ export interface VerifiedIdentity {
   email: string;
   emailVerified: boolean;
   name: string;
+  /**
+   * The Keycloak identity provider alias when the person signed in through a
+   * company's own provider (US-107), for example entra-acme-bank.
+   */
+  identityProvider?: string;
 }
 
 /** Checks Keycloak access tokens: signature, issuer, audience, expiry. */
@@ -42,6 +47,7 @@ export class TokenVerifier {
         email: payload['email'].toLowerCase(),
         emailVerified: payload['email_verified'] === true,
         name: typeof payload['name'] === 'string' ? payload['name'] : payload['email'],
+        identityProvider: typeof payload['idp'] === 'string' && payload['idp'] ? payload['idp'] : undefined,
       };
     } catch {
       throw new UnauthorizedException({ code: 'INVALID_TOKEN' });

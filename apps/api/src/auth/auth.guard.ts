@@ -28,8 +28,14 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException({ code: 'MISSING_TOKEN' });
     }
     const identity = await this.verifier.verify(token);
+    // A company's own sign-in may only sign in that company's email domains,
+    // checked before the identity is linked to any platform user.
+    const ssoTenantId = identity.identityProvider
+      ? await this.users.ssoTenantFor(identity.identityProvider, identity.email)
+      : null;
     const user = await this.users.resolve(identity);
     await this.users.acceptInvitations(user.id, identity.emailVerified);
+    if (ssoTenantId) await this.users.joinViaSso(user.id, ssoTenantId);
     req.ctx = { ...req.ctx, userId: user.id, email: user.email, platformOperator: user.platformOperator };
     return true;
   }

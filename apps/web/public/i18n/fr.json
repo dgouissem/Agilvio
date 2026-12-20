@@ -22,7 +22,11 @@
     "CANNOT_CHANGE_SELF": "Vous ne pouvez pas vous désactiver vous-même. Demandez à un autre administrateur.",
     "STILL_INVITED": "Cette personne n'a pas encore accepté l'invitation.",
     "NOT_INVITED": "Cette personne a déjà accepté l'invitation.",
-    "ACCOUNT_MISMATCH": "Cet e-mail appartient à un autre compte de connexion. Contactez le support de la plateforme."
+    "ACCOUNT_MISMATCH": "Cet e-mail appartient à un autre compte de connexion. Contactez le support de la plateforme.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Le domaine de l'e-mail de votre compte professionnel n'est pas autorisé pour la connexion Microsoft de cette entreprise. Contactez votre administrateur.",
+    "DOMAIN_TAKEN": "Une autre entreprise utilise déjà le domaine {{domain}}. Contactez le support de la plateforme s'il vous appartient.",
+    "ENTRA_SETUP_FAILED": "Le service de connexion n'a pas pu configurer la connexion Microsoft. Vérifiez l'ID d'annuaire, puis réessayez. Rien n'a été enregistré.",
+    "ACCOUNT_LINK_REFUSED": "Cet e-mail est déjà lié à un autre compte de connexion. Contactez le support de la plateforme."
   },
   "shell": {
     "company": "Entreprise",
@@ -38,7 +42,11 @@
   "welcome": {
     "title": "Bienvenue",
     "body": "Connectez-vous avec le compte de votre entreprise pour voir vos projets.",
-    "unavailable": "Le service de connexion est injoignable pour le moment. Réessayez dans quelques minutes."
+    "unavailable": "Le service de connexion est injoignable pour le moment. Réessayez dans quelques minutes.",
+    "workTitle": "Ou connectez-vous avec votre compte professionnel",
+    "workEmail": "E-mail professionnel",
+    "workContinue": "Continuer",
+    "workUnknown": "Votre entreprise n'utilise pas la connexion Microsoft ici. Utilisez le bouton Se connecter ci-dessus."
   },
   "home": {
     "projectsTitle": "Projets de {{company}}",
@@ -181,7 +189,10 @@
       "person_invitation_resent": "Invitation renvoyée",
       "person_joined": "Invitation acceptée",
       "person_deactivated": "Personne désactivée",
-      "person_reactivated": "Personne réactivée"
+      "person_reactivated": "Personne réactivée",
+      "sso_saved": "Connexion Microsoft enregistrée",
+      "sso_removed": "Connexion Microsoft déconnectée",
+      "person_joined_via_sso": "Personne arrivée par la connexion Microsoft"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -190,7 +201,8 @@
       "ProjectMembership": "Membre de projet",
       "SupportAccessGrant": "Accès support",
       "Route": "Page",
-      "TenantMembership": "Membre de l'entreprise"
+      "TenantMembership": "Membre de l'entreprise",
+      "SsoConnection": "Connexion Microsoft"
     }
   },
   "people": {
@@ -222,5 +234,29 @@
       "send": "Envoyer l'invitation",
       "sent": "Invitation envoyée."
     }
+  },
+  "sso": {
+    "title": "Connexion Microsoft (Entra ID)",
+    "intro": "Permettez à vos équipes de se connecter avec leur compte professionnel Microsoft. Toute personne ayant un e-mail à vos domaines rejoint alors votre entreprise comme membre, sans rôle de projet tant qu'un administrateur de projet ne l'a pas ajoutée.",
+    "status": "État",
+    "connected": "connectée pour {{domains}}",
+    "notConnected": "non connectée",
+    "step1": "Dans le centre d'administration Microsoft Entra, inscrivez une application (locataire unique).",
+    "step2": "Ajoutez cette URI de redirection web à l'application :",
+    "step3": "Créez un secret client, puis copiez ci-dessous l'ID d'annuaire, l'ID d'application et le secret.",
+    "directoryId": "ID d'annuaire (locataire)",
+    "directoryIdHint": "Dans la vue d'ensemble de l'application dans Entra",
+    "clientId": "ID d'application (client)",
+    "clientIdHint": "Dans la vue d'ensemble de l'application dans Entra",
+    "clientSecret": "Secret client",
+    "clientSecretHint": "La valeur du secret dans Entra. Elle n'est plus jamais affichée ici.",
+    "clientSecretKeep": "Laissez vide pour garder le secret actuel.",
+    "domains": "Domaines e-mail",
+    "domainsHint": "Les domaines e-mail de votre entreprise, séparés par des virgules. Les domaines publics comme gmail.com sont refusés.",
+    "connect": "Connecter",
+    "update": "Enregistrer",
+    "remove": "Déconnecter",
+    "saved": "Connexion Microsoft enregistrée.",
+    "removed": "Connexion Microsoft déconnectée. Vos équipes utilisent désormais leur mot de passe de la plateforme."
   }
 }

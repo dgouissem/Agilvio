@@ -1,10 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { ActiveCompany, Me, ProjectSummary } from './api.models';
 
 const ACTIVE_KEY = 'dp.activeTenantId';
+/** Sign-in refusals the person can act on, shown instead of a generic error. */
+const SIGN_IN_REFUSALS = ['SSO_DOMAIN_NOT_ALLOWED', 'ACCOUNT_LINK_REFUSED'];
 
 /**
  * Who is signed in, which companies they can use, which one is active, and
@@ -29,7 +31,14 @@ export class CompanyStore {
 
   /** Loads the person, then picks the remembered company or the only one. */
   async load(): Promise<void> {
-    const me = await firstValueFrom(this.http.get<Me>(`${this.api}/me`));
+    let me: Me;
+    try {
+      me = await firstValueFrom(this.http.get<Me>(`${this.api}/me`));
+    } catch (e) {
+      const code = e instanceof HttpErrorResponse ? (e.error as { code?: string } | null)?.code : undefined;
+      this.error.set(code && SIGN_IN_REFUSALS.includes(code) ? `errors.${code}` : 'errors.loadFailed');
+      return;
+    }
     this.me.set(me);
     const remembered = this.activeTenantId();
     const stillMember = me.tenants.some((t) => t.id === remembered);

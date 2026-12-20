@@ -57,6 +57,21 @@
             "id.token.claim": "false",
             "introspection.token.claim": "true"
           }
+        },
+        {
+          "name": "identity-provider",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usersessionmodel-note-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.session.note": "identity_provider",
+            "claim.name": "idp",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
         }
       ],
       "fullScopeAllowed": false
@@ -131,7 +146,9 @@
         "realm-management": [
           "manage-users",
           "view-users",
-          "query-users"
+          "query-users",
+          "manage-identity-providers",
+          "view-identity-providers"
         ]
       }
     }
@@ -153,7 +170,9 @@
         "roles": [
           "manage-users",
           "view-users",
-          "query-users"
+          "query-users",
+          "manage-identity-providers",
+          "view-identity-providers"
         ]
       }
     ]

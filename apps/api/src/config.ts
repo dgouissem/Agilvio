@@ -13,6 +13,13 @@ const schema = z.object({
   KEYCLOAK_ADMIN_CLIENT_SECRET: z.string().default('dev-only-admin-secret'),
   /** Client and page the "set your password" email sends people back to. */
   INVITATION_CLIENT_ID: z.string().default('delivery-platform-web'),
+  /**
+   * Where Keycloak reads a Microsoft Entra directory's sign-in settings.
+   * {directory} is replaced by the company's directory (tenant) ID.
+   */
+  ENTRA_DISCOVERY_URL: z
+    .string()
+    .default('https://login.microsoftonline.com/{directory}/v2.0/.well-known/openid-configuration'),
   INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
 });
 

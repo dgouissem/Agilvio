@@ -61,6 +61,11 @@ export class AuthService {
     this.oauth.initCodeFlow(location.pathname + location.search);
   }
 
+  /** Goes straight to the company's own sign-in, such as Microsoft Entra ID (US-107). */
+  loginWith(identityProvider: string): void {
+    this.oauth.initCodeFlow(location.pathname + location.search, { kc_idp_hint: identityProvider });
+  }
+
   logout(): void {
     sessionStorage.removeItem(SESSION_FLAG);
     this.oauth.revokeTokenAndLogout().catch(() => this.oauth.logOut());

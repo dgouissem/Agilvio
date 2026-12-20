@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { AppConfig } from '../config.js';
 import { APP_CONFIG } from '../tokens.js';
-import { ProvisioningError, type IdentityProvisioner } from './identity-provisioner.js';
+import { ProvisioningError, type EntraProvider, type IdentityProvisioner } from './identity-provisioner.js';
 
 /**
  * Keycloak Admin REST API with a service account that may only manage users
@@ -55,6 +55,66 @@ export class KeycloakProvisioner implements IdentityProvisioner {
 
   async setEnabled(subject: string, enabled: boolean): Promise<void> {
     await this.raw('PUT', `/users/${encodeURIComponent(subject)}`, { enabled });
+  }
+
+  async saveEntraProvider(provider: EntraProvider): Promise<void> {
+    const fromUrl = this.config.ENTRA_DISCOVERY_URL.replace('{directory}', encodeURIComponent(provider.directoryId));
+    // Keycloak reads the directory's endpoints and keys itself.
+    const discovered = await this.call<Record<string, string>>('POST', '/identity-provider/import-config', {
+      providerId: 'oidc',
+      fromUrl,
+    });
+    const existing = await this.find(`/identity-provider/instances/${encodeURIComponent(provider.alias)}`);
+    if (!existing && !provider.clientSecret) throw new ProvisioningError('A client secret is needed to connect');
+
+    const body = {
+      alias: provider.alias,
+      displayName: provider.displayName,
+      providerId: 'oidc',
+      enabled: true,
+      // Entra has verified the person's work email for the company.
+      trustEmail: true,
+      // Never listed on the shared sign-in page: people reach it by email domain.
+      hideOnLogin: true,
+      firstBrokerLoginFlowAlias: 'first broker login',
+      config: {
+        ...discovered,
+        clientId: provider.clientId,
+        ...(provider.clientSecret ? { clientSecret: provider.clientSecret } : {}),
+        clientAuthMethod: 'client_secret_post',
+        defaultScope: 'openid profile email',
+        validateSignature: 'true',
+        useJwksUrl: 'true',
+        pkceEnabled: 'true',
+        pkceMethod: 'S256',
+        syncMode: 'IMPORT',
+        hideOnLoginPage: 'true',
+      },
+    };
+    if (existing) {
+      const merged = { ...existing, ...body, config: { ...(existing['config'] as object), ...body.config } };
+      await this.raw('PUT', `/identity-provider/instances/${encodeURIComponent(provider.alias)}`, merged);
+    } else {
+      await this.raw('POST', '/identity-provider/instances', body);
+    }
+  }
+
+  async removeProvider(alias: string): Promise<void> {
+    const existing = await this.find(`/identity-provider/instances/${encodeURIComponent(alias)}`);
+    if (existing) await this.raw('DELETE', `/identity-provider/instances/${encodeURIComponent(alias)}`);
+  }
+
+  redirectUri(alias: string): string {
+    return `${this.config.OIDC_ISSUER}/broker/${alias}/endpoint`;
+  }
+
+  private async find(path: string): Promise<Record<string, unknown> | null> {
+    const res = await fetch(`${this.base}/admin/realms/${this.realm}${path}`, {
+      headers: { authorization: `Bearer ${await this.accessToken()}` },
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new ProvisioningError(`Keycloak GET ${path} answered ${res.status}`);
+    return (await res.json()) as Record<string, unknown>;
   }
 
   private async call<T>(method: string, path: string, body?: unknown): Promise<T> {

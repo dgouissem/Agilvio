@@ -23,7 +23,7 @@ catalogue (kept outside this repository).
 | Feature | Stories | State |
 | --- | --- | --- |
 | F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done |
-| F1.2 Sign-in and accounts | US-105 Keycloak sign-in, US-106 invitations and deactivation | Done; US-107 Entra ID next |
+| F1.2 Sign-in and accounts | US-105 Keycloak sign-in, US-106 invitations and deactivation, US-107 Microsoft Entra ID sign-in | Done |
 | F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 
@@ -52,6 +52,32 @@ and send the "set your password" email. Keycloak sends it through the SMTP
 server set in the realm, so any mail provider works. Locally every email lands
 in Mailpit: http://localhost:8025. Deactivating someone blocks that company at
 once, and disables their sign-in if they have no other active company.
+
+### Microsoft Entra ID sign-in (US-107)
+
+A tenant admin connects the company's Entra ID under **Company settings**:
+directory (tenant) ID, application (client) ID, client secret and the
+company's email domains. The API sets up a hidden Keycloak identity provider
+`entra-<company slug>` from the directory's discovery document. On the
+welcome screen, "Sign in with your work account" looks up the email's domain
+and goes straight to that company's Microsoft sign-in. A first sign-in joins
+the company as a member with no project roles.
+
+Safety rules: an email domain belongs to one company only; public domains
+(gmail.com, outlook.com, ...) are refused; and the API refuses any sign-in
+through a company's provider whose email is not at one of that company's
+domains (`SSO_DOMAIN_NOT_ALLOWED`). Domains are not yet proven by DNS, so the
+platform operator checks them for pilot companies.
+
+To try it locally without Azure, the realm `stand-in-entra` plays Entra:
+
+```bash
+ENTRA_DISCOVERY_URL='http://localhost:8080/realms/{directory}/.well-known/openid-configuration' npm run start:api
+```
+
+Then, as `alice`, connect directory `stand-in-entra`, application `entra-app`,
+secret `dev-only-entra-secret`, domain `acme.example`. Sign out and use the
+work email `lea@acme.example` (password `lea-dev`).
 
 ### Platform operator support access (US-111)
 

@@ -11,7 +11,7 @@ import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
 import { IDENTITY_PROVISIONER, OIDC_OPTIONS } from '../src/tokens.js';
-import type { IdentityProvisioner } from '../src/people/identity-provisioner.js';
+import type { EntraProvider, IdentityProvisioner } from '../src/people/identity-provisioner.js';
 
 export const ISSUER = 'https://keycloak.test/realms/delivery-platform';
 export const AUDIENCE = 'delivery-platform-api';
@@ -23,7 +23,7 @@ export async function createIssuer() {
   const keys = createLocalJWKSet({ keys: [jwk] });
 
   async function token(
-    claims: { sub: string; email: string; email_verified?: boolean; name?: string },
+    claims: { sub: string; email: string; email_verified?: boolean; name?: string; idp?: string },
     overrides: { issuer?: string; audience?: string; expiresIn?: string } = {},
   ) {
     return new SignJWT({ email_verified: true, name: claims.email, ...claims })
@@ -59,6 +59,23 @@ export class FakeProvisioner implements IdentityProvisioner {
   async setEnabled(subject: string, enabled: boolean) {
     this.check();
     this.bySubject(subject).enabled = enabled;
+  }
+
+  readonly providers = new Map<string, EntraProvider>();
+
+  async saveEntraProvider(provider: EntraProvider) {
+    this.check();
+    const previous = this.providers.get(provider.alias);
+    this.providers.set(provider.alias, { ...provider, clientSecret: provider.clientSecret ?? previous?.clientSecret });
+  }
+
+  async removeProvider(alias: string) {
+    this.check();
+    this.providers.delete(alias);
+  }
+
+  redirectUri(alias: string) {
+    return `http://keycloak.test/realms/delivery-platform/broker/${alias}/endpoint`;
   }
 
   bySubject(subject: string) {
@@ -106,6 +123,7 @@ export const unique = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8)}
 
 export interface Company {
   tenantId: string;
+  slug: string;
   adminEmail: string;
   adminUserId: string;
   projectIds: string[];
@@ -128,7 +146,7 @@ export async function createCompany(owner: PrismaClient, name: string, projectKe
     }
     return ids;
   });
-  return { tenantId: tenant.id, adminEmail, adminUserId: admin.id, projectIds };
+  return { tenantId: tenant.id, slug, adminEmail, adminUserId: admin.id, projectIds };
 }
 
 /** Adds an existing user to another company (a person in two companies). */
