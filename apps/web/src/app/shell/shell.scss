@@ -22,3 +22,11 @@
   text-align: center;
   margin-top: 64px;
 }
+.logo {
+  max-width: 120px;
+  object-fit: contain;
+}
+.sections .active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}

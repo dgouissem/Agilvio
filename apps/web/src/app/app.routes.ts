@@ -6,5 +6,7 @@ export const routes: Routes = [
     path: 'projects/:id',
     loadComponent: () => import('./features/projects/project-page').then((m) => m.ProjectPage),
   },
+  { path: 'settings', loadComponent: () => import('./features/admin/settings-page').then((m) => m.SettingsPage) },
+  { path: 'audit', loadComponent: () => import('./features/admin/audit-page').then((m) => m.AuditPage) },
   { path: '**', redirectTo: '' },
 ];

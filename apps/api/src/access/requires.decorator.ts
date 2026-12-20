@@ -12,7 +12,9 @@ export type Requirement =
   /** See the company's people: tenant admins and project admins. */
   | { on: 'tenant'; action: 'view_people' }
   /** Platform staff only. */
-  | { on: 'platform'; action: 'support' };
+  | { on: 'platform'; action: 'support' }
+  /** The caller's own account (preferences): any signed-in person, never support. */
+  | { on: 'self'; action: 'edit' };
 
 /** Declares what an endpoint needs. PermissionGuard checks it on every call. */
 export const Requires = (requirement: Requirement) => SetMetadata(REQUIRES, requirement);

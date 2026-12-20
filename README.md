@@ -25,7 +25,7 @@ catalogue (kept outside this repository).
 | F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done |
 | F1.2 Sign-in and accounts | US-105 Keycloak sign-in | Done; US-106 invitations, US-107 Entra ID next |
 | F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
-| F1.4 Audit and languages | US-112 to US-114 | Next |
+| F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 
 ## Run it locally
 

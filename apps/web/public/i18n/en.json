@@ -21,7 +21,11 @@
     "company": "Company",
     "language": "Language",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "sections": "Sections",
+    "projects": "Projects",
+    "settings": "Company settings",
+    "audit": "Audit log"
   },
   "welcome": {
     "title": "Welcome",
@@ -117,6 +121,62 @@
     "release_owner": {
       "name": "Release Owner",
       "help": "Release readiness and closure"
+    }
+  },
+  "languages": {
+    "en": "English",
+    "fr": "French"
+  },
+  "settings": {
+    "title": "Company settings",
+    "productName": "Product name",
+    "productNameHint": "Shown in the header and the browser tab for everyone in your company",
+    "logoUrl": "Logo link",
+    "logoUrlHint": "An https link to your logo image. Leave empty for no logo.",
+    "defaultLanguage": "Default language",
+    "defaultLanguageHint": "Used for people who have not chosen a language yet",
+    "saved": "Settings saved."
+  },
+  "audit": {
+    "title": "Audit log",
+    "intro": "Every change and every refused attempt in your company. Events can never be edited or deleted.",
+    "person": "Person",
+    "anyone": "Anyone",
+    "recordType": "Record",
+    "anything": "Any record",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply filters",
+    "when": "When",
+    "what": "What happened",
+    "record": "Record",
+    "system": "Platform (set-up script)",
+    "empty": "No events match these filters.",
+    "more": "Show more",
+    "outcomes": {
+      "denied": "refused",
+      "failure": "failed",
+      "success": "done"
+    },
+    "actions": {
+      "tenant_created": "Company created",
+      "tenant_settings_changed": "Company settings changed",
+      "project_created": "Project created",
+      "project_member_added": "Member added to a project",
+      "project_member_changed": "Member roles changed",
+      "project_member_removed": "Member removed from a project",
+      "permission_denied": "Action refused",
+      "support_access_opened": "Support access opened",
+      "support_access_closed": "Support access closed",
+      "support_view": "Page viewed by support"
+    },
+    "recordTypes": {
+      "Tenant": "Company",
+      "TenantSettings": "Company settings",
+      "Project": "Project",
+      "ProjectMembership": "Project membership",
+      "SupportAccessGrant": "Support access",
+      "Route": "Page"
     }
   }
 }

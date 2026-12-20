@@ -20,6 +20,8 @@ export class PermissionGuard implements CanActivate {
     const ctx = req.ctx as RequestContext;
 
     switch (requirement.on) {
+      case 'self':
+        return true;
       case 'platform':
         if (!ctx.platformOperator) throw new ForbiddenException({ code: 'FORBIDDEN', reason: 'PLATFORM_ONLY' });
         return true;

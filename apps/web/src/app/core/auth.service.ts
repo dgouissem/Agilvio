@@ -6,6 +6,9 @@ import { APP_SETTINGS } from '../app-settings';
  * Sign-in through Keycloak (US-105): Authorization Code flow with PKCE,
  * a public client, so no client secret ever reaches the browser.
  */
+/** Marks a browser tab that was signed in; holds no token. */
+const SESSION_FLAG = 'dp.signedIn';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly oauth = inject(OAuthService);
@@ -37,6 +40,14 @@ export class AuthService {
     if (this.oauth.hasValidAccessToken()) {
       sessionStorage.removeItem('PKCE_verifier');
       sessionStorage.removeItem('nonce');
+      sessionStorage.setItem(SESSION_FLAG, '1');
+    } else if (sessionStorage.getItem(SESSION_FLAG) && !new URLSearchParams(location.search).has('error')) {
+      // Tokens live in memory, so a page reload loses them (ADR 0003). The
+      // person was signed in a moment ago: go back through Keycloak, which
+      // signs them in again without a form while its session is alive.
+      sessionStorage.removeItem(SESSION_FLAG);
+      this.login();
+      return;
     }
     this.signedIn.set(this.oauth.hasValidAccessToken());
     this.oauth.events.subscribe(() => this.signedIn.set(this.oauth.hasValidAccessToken()));
@@ -47,6 +58,7 @@ export class AuthService {
   }
 
   logout(): void {
+    sessionStorage.removeItem(SESSION_FLAG);
     this.oauth.revokeTokenAndLogout().catch(() => this.oauth.logOut());
   }
 
