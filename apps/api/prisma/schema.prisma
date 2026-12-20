@@ -48,6 +48,7 @@ model Tenant {
   projects           Project[]
   projectMemberships ProjectMembership[]
   auditEvents        AuditEvent[]
+  supportGrants      SupportAccessGrant[]
 
   @@map("tenants")
 }
@@ -74,9 +75,12 @@ model User {
   email             String    @unique
   displayName       String    @map("display_name")
   preferredLanguage Language? @map("preferred_language")
+  /// Platform staff (admin level "Platform operator"). Set only by script.
+  platformOperator  Boolean   @default(false) @map("platform_operator")
   createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   tenantMemberships TenantMembership[]
+  supportGrants     SupportAccessGrant[]
 
   @@map("users")
 }
@@ -145,10 +149,31 @@ model AuditEvent {
   recordId      String?  @map("record_id")
   outcome       String   @default("success")
   correlationId String?  @map("correlation_id")
+  /// Small structured facts (for example role keys before and after).
+  /// Never item content.
+  details       Json?
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
 
   @@index([tenantId, createdAt])
   @@map("audit_events")
+}
+
+/// Time-limited, read-only access of a platform operator to one company,
+/// with a stated reason (US-111). Every view made with it is audited.
+model SupportAccessGrant {
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  operatorUserId String    @map("operator_user_id") @db.Uuid
+  reason         String
+  expiresAt      DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt      DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+  operator User   @relation(fields: [operatorUserId], references: [id])
+
+  @@index([operatorUserId, expiresAt])
+  @@map("support_access_grants")
 }

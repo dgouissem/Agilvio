@@ -22,9 +22,10 @@ catalogue (kept outside this repository).
 
 | Feature | Stories | State |
 | --- | --- | --- |
-| F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done in this skeleton |
-| F1.2 Sign-in and accounts | US-105 Keycloak sign-in | Done in this skeleton; US-106, US-107 next |
-| F1.3 Projects, roles and rights | US-108 to US-111 | Next pull request (permission check US-110) |
+| F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done |
+| F1.2 Sign-in and accounts | US-105 Keycloak sign-in | Done; US-106 invitations, US-107 Entra ID next |
+| F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
+| F1.4 Audit and languages | US-112 to US-114 | Next |
 
 ## Run it locally
 
@@ -42,6 +43,16 @@ npm run start:web                                   # http://localhost:4200
 
 Sign in as `alice` / `alice-dev` (Acme Bank) or `bob` / `bob-dev` (Globex
 Insurance). Each sees only their own company's projects.
+
+### Platform operator support access (US-111)
+
+```bash
+npm run operator:set -w apps/api -- --email ops@platform.example   # after their first sign-in
+```
+
+The operator then opens read-only access to one company for at most 4 hours,
+with a reason: `POST /api/v1/support/access {"tenantId", "reason", "minutes"}`.
+Every page they open is written to that company's audit log.
 
 ### Create a pilot company (US-101)
 
@@ -71,6 +82,10 @@ merge, turn on branch protection for `main` with the CI checks required.
 - Every new company-owned table gets `tenant_id`, composite keys with the
   tenant, and forced RLS in a hand-written migration. The coverage test fails
   otherwise.
+- Every endpoint declares what it needs with `@Requires(...)` (checked by
+  `PermissionGuard` through the one rule set in `src/access/permissions.ts`),
+  or says why it needs nothing with `@NoPermissionNeeded(reason)`. A test
+  fails when a route has neither.
 - All screen text goes in `apps/web/public/i18n/en.json` and `fr.json`; a test
   fails if the two files differ in keys.
 - Keys, IDs and API names are language-neutral.

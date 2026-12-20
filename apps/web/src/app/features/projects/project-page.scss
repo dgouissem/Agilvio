@@ -1,0 +1,32 @@
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.key,
+.email,
+.none {
+  color: var(--mat-sys-on-surface-variant);
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.members {
+  width: 100%;
+}
+.name,
+.email {
+  display: block;
+}
+.email {
+  font-size: 12px;
+}
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.error {
+  color: var(--mat-sys-error);
+}

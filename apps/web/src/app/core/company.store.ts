@@ -58,6 +58,14 @@ export class CompanyStore {
     }
   }
 
+  /** Reloads the project list of the active company, for example after creating one. */
+  async refreshProjects(): Promise<void> {
+    const tenantId = this.activeTenantId();
+    if (!tenantId) return;
+    const projects = await firstValueFrom(this.http.get<ProjectSummary[]>(`${this.api}/projects`));
+    if (this.activeTenantId() === tenantId) this.projects.set(projects);
+  }
+
   clearCompanyData(): void {
     this.activeCompany.set(null);
     this.projects.set(null);

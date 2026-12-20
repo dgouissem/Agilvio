@@ -1,9 +1,21 @@
 {
   "common": {
-    "loading": "Chargement"
+    "loading": "Chargement",
+    "cancel": "Annuler",
+    "save": "Enregistrer"
   },
   "errors": {
-    "loadFailed": "Un problème est survenu lors du chargement des données de cette entreprise. Réessayez ou changez d'entreprise."
+    "loadFailed": "Un problème est survenu lors du chargement des données de cette entreprise. Réessayez ou changez d'entreprise.",
+    "NETWORK": "Le serveur est injoignable. Vérifiez votre connexion et réessayez.",
+    "UNKNOWN": "Un problème est survenu. Réessayez.",
+    "NOT_FOUND": "Ce projet n'existe pas ou vous n'en êtes pas membre.",
+    "FORBIDDEN": "Vous n'avez pas le droit de faire cela.",
+    "TENANT_FORBIDDEN": "Vous n'avez pas accès à cette entreprise.",
+    "VALIDATION_FAILED": "Certains champs ne sont pas valides. Vérifiez-les et réessayez.",
+    "PROJECT_KEY_TAKEN": "Un autre projet utilise déjà ce code.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "L'administrateur du projet doit être un membre actif de l'entreprise.",
+    "NOT_IN_COMPANY": "Cette personne n'est pas un membre actif de l'entreprise.",
+    "LAST_PROJECT_ADMIN": "Un projet a besoin d'au moins un administrateur. Nommez-en d'abord un autre."
   },
   "shell": {
     "company": "Entreprise",
@@ -21,6 +33,90 @@
     "noProjects": "Aucun projet pour l'instant. L'administrateur de votre entreprise peut créer le premier.",
     "chooseCompany": "Choisissez une entreprise dans l'en-tête pour voir ses projets.",
     "noCompanyTitle": "Vous ne faites encore partie d'aucune entreprise",
-    "noCompanyBody": "Demandez à l'administrateur de votre entreprise de vous inviter, puis reconnectez-vous."
+    "noCompanyBody": "Demandez à l'administrateur de votre entreprise de vous inviter, puis reconnectez-vous.",
+    "noProjectsAdmin": "Aucun projet pour l'instant. Créez le premier.",
+    "supportAccess": "Accès support : lecture seule, et chaque page ouverte est enregistrée dans le journal d'audit de cette entreprise.",
+    "notMember": "Non membre (visible en tant qu'administrateur de l'entreprise)"
+  },
+  "projects": {
+    "back": "Tous les projets",
+    "new": {
+      "button": "Nouveau projet",
+      "title": "Nouveau projet",
+      "name": "Nom du projet",
+      "key": "Code",
+      "keyHint": "2 à 10 majuscules ou chiffres, commençant par une lettre, par exemple MOB",
+      "projectAdmin": "Administrateur du projet",
+      "projectAdminHint": "Gère les membres du projet et leurs rôles",
+      "create": "Créer le projet"
+    }
+  },
+  "members": {
+    "title": "Membres",
+    "add": "Ajouter un membre",
+    "addTitle": "Ajouter un membre",
+    "editTitle": "Rôles de {{name}}",
+    "person": "Personne",
+    "roles": "Rôles",
+    "projectAdmin": "Administrateur du projet",
+    "projectAdminHint": "Peut ajouter et retirer des membres et changer leurs rôles. Ne donne aucun droit sur les éléments eux-mêmes.",
+    "noRole": "Aucun rôle pour l'instant",
+    "actions": "Actions",
+    "edit": "Changer les rôles",
+    "remove": "Retirer"
+  },
+  "roles": {
+    "requester": {
+      "name": "Demandeur",
+      "help": "Soumet des demandes métier et suit leur avancement"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Résultats, priorités, périmètre et acceptation"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Finance le travail ; responsable du business case"
+    },
+    "business_analyst": {
+      "name": "Business Analyst",
+      "help": "Exigences fonctionnelles, règles métier, user stories"
+    },
+    "solution_architect": {
+      "name": "Architecte solution",
+      "help": "Architecture, intégrations, contraintes"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Delivery Lead",
+      "help": "Anime le processus, surveille les blocages"
+    },
+    "ux_designer": {
+      "name": "Designer UX/UI",
+      "help": "Parcours, maquettes, design"
+    },
+    "tech_lead": {
+      "name": "Tech Lead",
+      "help": "Approche de réalisation et standards"
+    },
+    "developer": {
+      "name": "Développeur",
+      "help": "Réalise et consigne les preuves"
+    },
+    "qa_engineer": {
+      "name": "Ingénieur QA",
+      "help": "Stratégie, cas et résultats de test"
+    },
+    "devops_engineer": {
+      "name": "Ingénieur DevOps",
+      "help": "Environnements, pipelines, exploitation"
+    },
+    "stakeholder": {
+      "name": "Partie prenante / Relecteur",
+      "help": "Donne son avis, consigne les décisions"
+    },
+    "release_owner": {
+      "name": "Release Owner",
+      "help": "Préparation et clôture des mises en production"
+    }
   }
 }

@@ -29,7 +29,7 @@ export class AuthGuard implements CanActivate {
     }
     const identity = await this.verifier.verify(token);
     const user = await this.users.resolve(identity);
-    req.ctx = { ...req.ctx, userId: user.id, email: user.email };
+    req.ctx = { ...req.ctx, userId: user.id, email: user.email, platformOperator: user.platformOperator };
     return true;
   }
 }

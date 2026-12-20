@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { Tx } from '../db/tenant-db.service.js';
 
 export interface AuditInput {
@@ -9,6 +10,8 @@ export interface AuditInput {
   recordId?: string | null;
   outcome?: 'success' | 'denied' | 'failure';
   correlationId?: string | null;
+  /** Small structured facts such as role keys. Never item content. */
+  details?: Prisma.InputJsonValue;
 }
 
 /**

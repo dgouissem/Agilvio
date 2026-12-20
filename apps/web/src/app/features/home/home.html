@@ -11,18 +11,36 @@
   } @else if (store.error(); as error) {
     <p role="alert">{{ t(error) }}</p>
   } @else if (store.projects(); as projects) {
-    <h1>{{ t('home.projectsTitle', { company: store.activeCompany()?.name }) }}</h1>
+    <div class="head">
+      <h1>{{ t('home.projectsTitle', { company: store.activeCompany()?.name }) }}</h1>
+      @if (store.activeCompany()?.tenantAdmin) {
+        <button mat-flat-button type="button" (click)="newProject()">{{ t('projects.new.button') }}</button>
+      }
+    </div>
+    @if (store.activeCompany()?.supportAccess) {
+      <p role="status">{{ t('home.supportAccess') }}</p>
+    }
     @if (projects.length === 0) {
-      <p>{{ t('home.noProjects') }}</p>
+      <p>{{ t(store.activeCompany()?.tenantAdmin ? 'home.noProjectsAdmin' : 'home.noProjects') }}</p>
     } @else {
-      <mat-list role="list">
+      <mat-nav-list>
         @for (project of projects; track project.id) {
-          <mat-list-item role="listitem">
-            <span matListItemTitle>{{ project.name }}</span>
-            <span matListItemLine>{{ project.key }}</span>
-          </mat-list-item>
+          <a mat-list-item [routerLink]="['/projects', project.id]">
+            <span matListItemTitle>{{ project.name }} · {{ project.key }}</span>
+            <span matListItemLine class="roles">
+              @if (project.iAmProjectAdmin) {
+                {{ t('members.projectAdmin') }}@if (project.myRoles?.length) {, }
+              }
+              @for (role of project.myRoles ?? []; track role; let last = $last) {
+                {{ t('roles.' + role + '.name') }}@if (!last) {, }
+              }
+              @if (!project.iAmProjectAdmin && !project.myRoles?.length) {
+                {{ t('home.notMember') }}
+              }
+            </span>
+          </a>
         }
-      </mat-list>
+      </mat-nav-list>
     }
   } @else {
     <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />

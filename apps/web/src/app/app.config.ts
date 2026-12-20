@@ -6,7 +6,7 @@ import {
   provideBrowserGlobalErrorListeners,
   inject,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { OAuthStorage, provideOAuthClient } from 'angular-oauth2-oidc';
 import { APP_SETTINGS } from './app-settings';
@@ -19,7 +19,7 @@ import { TranslocoHttpLoader } from './core/transloco-loader';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([apiInterceptor])),
     provideOAuthClient(),
     { provide: OAuthStorage, useClass: MemoryTokenStorage },

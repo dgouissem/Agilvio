@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
-import { addMember, createCompany, createIssuer, createTestApp, ownerPrisma, type Company } from './helpers.js';
+import { addMember, addToProjects, createCompany, createIssuer, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
 const owner = ownerPrisma();
 let app: INestApplication;
@@ -32,6 +32,8 @@ beforeAll(async () => {
   const third = await createCompany(owner, 'Carol', []);
   await addMember(owner, acme.tenantId, third.adminUserId);
   await addMember(owner, globex.tenantId, third.adminUserId);
+  await addToProjects(owner, acme.tenantId, third.adminUserId, acme.projectIds, ['business_analyst']);
+  await addToProjects(owner, globex.tenantId, third.adminUserId, globex.projectIds, ['business_analyst']);
   carolToken = await issuer.token({ sub: randomUUID(), email: third.adminEmail });
 });
 

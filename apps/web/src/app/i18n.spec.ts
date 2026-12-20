@@ -38,3 +38,15 @@ describe('translations (US-113)', () => {
     }
   });
 });
+
+describe('role names', () => {
+  it('every project role has a name and a help text in both languages', async () => {
+    const { PROJECT_ROLES } = await import('./core/api.models');
+    for (const entries of Object.values(languages)) {
+      for (const role of PROJECT_ROLES) {
+        expect(entries[`roles.${role}.name`], role).toBeTruthy();
+        expect(entries[`roles.${role}.help`], role).toBeTruthy();
+      }
+    }
+  });
+});

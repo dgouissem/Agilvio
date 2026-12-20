@@ -80,6 +80,9 @@ export async function createCompany(owner: PrismaClient, name: string, projectKe
     const ids: string[] = [];
     for (const key of projectKeys) {
       const p = await tx.project.create({ data: { tenantId: tenant.id, key, name: `${name} ${key}` } });
+      await tx.projectMembership.create({
+        data: { tenantId: tenant.id, projectId: p.id, userId: admin.id, roles: ['product_owner'], projectAdmin: true },
+      });
       ids.push(p.id);
     }
     return ids;
@@ -92,5 +95,44 @@ export async function addMember(owner: PrismaClient, tenantId: string, userId: s
   await owner.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
     await tx.tenantMembership.create({ data: { tenantId, userId, status } });
+  });
+}
+
+/** Puts a company member on projects with the given roles. */
+export async function addToProjects(
+  owner: PrismaClient,
+  tenantId: string,
+  userId: string,
+  projectIds: string[],
+  roles: string[] = [],
+  projectAdmin = false,
+) {
+  await owner.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+    for (const projectId of projectIds) {
+      await tx.projectMembership.create({ data: { tenantId, projectId, userId, roles, projectAdmin } });
+    }
+  });
+}
+
+/** Creates a person who belongs to a company, and a token for them. */
+export async function createPerson(
+  owner: PrismaClient,
+  issuer: Awaited<ReturnType<typeof createIssuer>>,
+  tenantId: string,
+  name: string,
+) {
+  const email = `${unique(name.toLowerCase())}@example.test`;
+  const user = await owner.user.create({ data: { email, displayName: name } });
+  await addMember(owner, tenantId, user.id);
+  const token = await issuer.token({ sub: randomUUID(), email, name });
+  return { userId: user.id, email, token };
+}
+
+/** Reads a company's audit events as the owner, newest first. */
+export async function auditEvents(owner: PrismaClient, tenantId: string) {
+  return owner.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+    return tx.auditEvent.findMany({ orderBy: { createdAt: 'desc' } });
   });
 }

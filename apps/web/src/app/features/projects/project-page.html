@@ -1,0 +1,59 @@
+<ng-container *transloco="let t">
+  <a mat-button routerLink="/">{{ t('projects.back') }}</a>
+
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  } @else if (project(); as p) {
+    <header class="title">
+      <h1>{{ p.name }}</h1>
+      <span class="key">{{ p.key }}</span>
+    </header>
+
+    <section aria-labelledby="members-heading">
+      <div class="section-head">
+        <h2 id="members-heading">{{ t('members.title') }}</h2>
+        @if (canAdminister()) {
+          <button mat-flat-button type="button" (click)="add()">{{ t('members.add') }}</button>
+        }
+      </div>
+
+      <table mat-table [dataSource]="members() ?? []" class="members">
+        <ng-container matColumnDef="person">
+          <th mat-header-cell *matHeaderCellDef>{{ t('members.person') }}</th>
+          <td mat-cell *matCellDef="let m">
+            <span class="name">{{ m.displayName }}</span>
+            <span class="email">{{ m.email }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="roles">
+          <th mat-header-cell *matHeaderCellDef>{{ t('members.roles') }}</th>
+          <td mat-cell *matCellDef="let m">
+            <mat-chip-set [attr.aria-label]="t('members.roles')">
+              @if (m.projectAdmin) {
+                <mat-chip highlighted>{{ t('members.projectAdmin') }}</mat-chip>
+              }
+              @for (role of m.roles; track role) {
+                <mat-chip>{{ t('roles.' + role + '.name') }}</mat-chip>
+              } @empty {
+                @if (!m.projectAdmin) {
+                  <span class="none">{{ t('members.noRole') }}</span>
+                }
+              }
+            </mat-chip-set>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">{{ t('members.actions') }}</span></th>
+          <td mat-cell *matCellDef="let m" class="actions">
+            <button mat-button type="button" (click)="edit(m)">{{ t('members.edit') }}</button>
+            <button mat-button type="button" (click)="remove(m)">{{ t('members.remove') }}</button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns()"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns()"></tr>
+      </table>
+    </section>
+  } @else {
+    <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
+  }
+</ng-container>
