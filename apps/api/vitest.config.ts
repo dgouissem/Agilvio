@@ -1,0 +1,23 @@
+import swc from 'unplugin-swc';
+import { defineConfig } from 'vitest/config';
+
+// SWC keeps decorator metadata, which NestJS dependency injection needs.
+export default defineConfig({
+  plugins: [swc.vite({ module: { type: 'es6' } })],
+  test: {
+    include: ['test/**/*.spec.ts', 'src/**/*.spec.ts'],
+    globalSetup: ['test/global-setup.ts'],
+    fileParallelism: false,
+    testTimeout: 20000,
+    env: {
+      DATABASE_URL:
+        process.env.TEST_DATABASE_URL ??
+        'postgresql://dp_api:dp_api@localhost:5432/delivery_platform_test',
+      MIGRATION_DATABASE_URL:
+        process.env.TEST_MIGRATION_DATABASE_URL ??
+        'postgresql://dp_owner:dp_owner@localhost:5432/delivery_platform_test',
+      OIDC_ISSUER: 'https://keycloak.test/realms/delivery-platform',
+      OIDC_AUDIENCE: 'delivery-platform-api',
+    },
+  },
+});

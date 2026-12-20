@@ -1,0 +1,30 @@
+<ng-container *transloco="let t">
+  @if (store.me() && store.companies().length === 0) {
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h1>{{ t('home.noCompanyTitle') }}</h1>
+        <p>{{ t('home.noCompanyBody') }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @else if (store.me() && !store.activeTenantId()) {
+    <p>{{ t('home.chooseCompany') }}</p>
+  } @else if (store.error(); as error) {
+    <p role="alert">{{ t(error) }}</p>
+  } @else if (store.projects(); as projects) {
+    <h1>{{ t('home.projectsTitle', { company: store.activeCompany()?.name }) }}</h1>
+    @if (projects.length === 0) {
+      <p>{{ t('home.noProjects') }}</p>
+    } @else {
+      <mat-list role="list">
+        @for (project of projects; track project.id) {
+          <mat-list-item role="listitem">
+            <span matListItemTitle>{{ project.name }}</span>
+            <span matListItemLine>{{ project.key }}</span>
+          </mat-list-item>
+        }
+      </mat-list>
+    }
+  } @else {
+    <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
+  }
+</ng-container>

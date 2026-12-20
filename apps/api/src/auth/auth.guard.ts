@@ -1,0 +1,35 @@
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import type { AppRequest } from '../common/request-context.js';
+import { UsersService } from '../users/users.service.js';
+import { IS_PUBLIC } from './public.decorator.js';
+import { TokenVerifier } from './token-verifier.js';
+
+/** Global guard: every endpoint needs a valid Keycloak token unless @Public. */
+@Injectable()
+export class AuthGuard implements CanActivate {
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly verifier: TokenVerifier,
+    private readonly users: UsersService,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+    if (isPublic) return true;
+
+    const req = context.switchToHttp().getRequest<AppRequest>();
+    const header = req.header('authorization') ?? '';
+    const [scheme, token] = header.split(' ');
+    if (scheme?.toLowerCase() !== 'bearer' || !token) {
+      throw new UnauthorizedException({ code: 'MISSING_TOKEN' });
+    }
+    const identity = await this.verifier.verify(token);
+    const user = await this.users.resolve(identity);
+    req.ctx = { ...req.ctx, userId: user.id, email: user.email };
+    return true;
+  }
+}

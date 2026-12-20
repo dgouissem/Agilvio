@@ -1,0 +1,53 @@
+<ng-container *transloco="let t">
+  <mat-toolbar class="header" role="banner">
+    <span class="product">{{ store.productName() }}</span>
+
+    @if (auth.signedIn() && store.companies().length > 0) {
+      <mat-form-field class="company" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>{{ t('shell.company') }}</mat-label>
+        <mat-select
+          [value]="store.activeTenantId()"
+          (selectionChange)="switchCompany($event.value)"
+          [attr.aria-label]="t('shell.company')"
+        >
+          @for (company of store.companies(); track company.id) {
+            <mat-option [value]="company.id">{{ company.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <span class="spacer"></span>
+
+    <nav class="languages" [attr.aria-label]="t('shell.language')">
+      @for (lang of languages; track lang) {
+        <button mat-button type="button" (click)="setLanguage(lang)" [attr.aria-pressed]="activeLang() === lang">
+          {{ lang.toUpperCase() }}
+        </button>
+      }
+    </nav>
+
+    @if (auth.signedIn()) {
+      <span class="user">{{ store.me()?.user?.displayName }}</span>
+      <button mat-stroked-button type="button" (click)="auth.logout()">{{ t('shell.signOut') }}</button>
+    } @else if (!auth.unavailable()) {
+      <button mat-flat-button type="button" (click)="auth.login()">{{ t('shell.signIn') }}</button>
+    }
+  </mat-toolbar>
+
+  <main class="content">
+    @if (auth.signedIn()) {
+      <router-outlet />
+    } @else {
+      <section class="welcome">
+        <h1>{{ t('welcome.title') }}</h1>
+        @if (auth.unavailable()) {
+          <p role="alert">{{ t('welcome.unavailable') }}</p>
+        } @else {
+          <p>{{ t('welcome.body') }}</p>
+          <button mat-flat-button type="button" (click)="auth.login()">{{ t('shell.signIn') }}</button>
+        }
+      </section>
+    }
+  </main>
+</ng-container>

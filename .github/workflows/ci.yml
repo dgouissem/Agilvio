@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  api:
+    name: API and cross-company tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Create database roles
+        run: psql -h localhost -U postgres -f infra/postgres/init.sql && psql -h localhost -U postgres -c "ALTER ROLE dp_owner CREATEDB"
+        env:
+          PGPASSWORD: postgres
+      - run: npm ci
+      - run: npm run typecheck -w apps/api
+      - name: Tests (database and API isolation, set-up script)
+        run: npm test -w apps/api
+      - run: npm run build -w apps/api
+
+  web:
+    name: Web app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -w apps/web
+      - run: npm run build -w apps/web

@@ -1,0 +1,26 @@
+{
+  "common": {
+    "loading": "Chargement"
+  },
+  "errors": {
+    "loadFailed": "Un problème est survenu lors du chargement des données de cette entreprise. Réessayez ou changez d'entreprise."
+  },
+  "shell": {
+    "company": "Entreprise",
+    "language": "Langue",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter"
+  },
+  "welcome": {
+    "title": "Bienvenue",
+    "body": "Connectez-vous avec le compte de votre entreprise pour voir vos projets.",
+    "unavailable": "Le service de connexion est injoignable pour le moment. Réessayez dans quelques minutes."
+  },
+  "home": {
+    "projectsTitle": "Projets de {{company}}",
+    "noProjects": "Aucun projet pour l'instant. L'administrateur de votre entreprise peut créer le premier.",
+    "chooseCompany": "Choisissez une entreprise dans l'en-tête pour voir ses projets.",
+    "noCompanyTitle": "Vous ne faites encore partie d'aucune entreprise",
+    "noCompanyBody": "Demandez à l'administrateur de votre entreprise de vous inviter, puis reconnectez-vous."
+  }
+}

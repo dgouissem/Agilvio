@@ -1,0 +1,76 @@
+# Delivery Platform (pilot)
+
+A role-based, multi-tenant web platform that guides teams through a 12-stage
+Agile delivery lifecycle, from business request to release. Code name
+`delivery-platform`; the AGILIVIO brand stays out of the pilot until the
+trademark checks are done.
+
+Sources: specification v0.8, the release 1 backlog and the stage 1 to 5 field
+catalogue (kept outside this repository).
+
+## What is here
+
+| Folder | What |
+| --- | --- |
+| `apps/web` | Angular 22 front end: standalone components, Signals, Angular Material, Transloco (English and French) |
+| `apps/api` | NestJS 12 modular monolith, REST under `/api/v1`, Prisma 7 on PostgreSQL 16 |
+| `apps/api/prisma` | Data model and migrations, including the hand-written row-level security migration |
+| `infra` | Local PostgreSQL and Keycloak (Docker Compose), Keycloak realm with test users |
+| `docs/adr` | Architecture decision records |
+
+## Release 1 progress
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F1.1 Tenants and isolation | US-101 set-up script, US-102 row-level security, US-103 cross-company tests, US-104 company switch | Done in this skeleton |
+| F1.2 Sign-in and accounts | US-105 Keycloak sign-in | Done in this skeleton; US-106, US-107 next |
+| F1.3 Projects, roles and rights | US-108 to US-111 | Next pull request (permission check US-110) |
+
+## Run it locally
+
+Needs Node 22 and Docker.
+
+```bash
+docker compose -f infra/docker-compose.yml up -d   # PostgreSQL 16 + Keycloak 26
+npm install
+cp apps/api/.env.example apps/api/.env              # optional: defaults match
+npm run db:migrate                                  # create tables and RLS policies
+npm run db:seed-dev -w apps/api                     # two test companies
+npm run start:api                                   # http://localhost:3000/api/v1
+npm run start:web                                   # http://localhost:4200
+```
+
+Sign in as `alice` / `alice-dev` (Acme Bank) or `bob` / `bob-dev` (Globex
+Insurance). Each sees only their own company's projects.
+
+### Create a pilot company (US-101)
+
+```bash
+npm run tenant:create -- --slug acme-bank --name "Acme Bank" \
+  --admin-email admin@acme.example --admin-name "Ada Admin" --language fr
+```
+
+The admin then signs in through Keycloak with the same verified email.
+
+## Tests
+
+```bash
+npm test                      # everything
+npm test -w apps/api          # database + API isolation tests (needs PostgreSQL)
+npm test -w apps/web          # front-end unit tests
+```
+
+The API tests recreate a `delivery_platform_test` database, apply every
+migration and then try to cross between companies through the database and
+the HTTP API. CI runs them on every pull request; to make a failure block the
+merge, turn on branch protection for `main` with the CI checks required.
+
+## Rules for new code
+
+- Company data is read and written only inside `TenantDb.withTenant()`.
+- Every new company-owned table gets `tenant_id`, composite keys with the
+  tenant, and forced RLS in a hand-written migration. The coverage test fails
+  otherwise.
+- All screen text goes in `apps/web/public/i18n/en.json` and `fr.json`; a test
+  fails if the two files differ in keys.
+- Keys, IDs and API names are language-neutral.

@@ -1,0 +1,26 @@
+{
+  "common": {
+    "loading": "Loading"
+  },
+  "errors": {
+    "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company."
+  },
+  "shell": {
+    "company": "Company",
+    "language": "Language",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "welcome": {
+    "title": "Welcome",
+    "body": "Sign in with your company account to see your projects.",
+    "unavailable": "The sign-in service can't be reached right now. Try again in a few minutes."
+  },
+  "home": {
+    "projectsTitle": "Projects at {{company}}",
+    "noProjects": "No projects yet. Your tenant admin can create the first one.",
+    "chooseCompany": "Choose a company in the header to see its projects.",
+    "noCompanyTitle": "You are not part of a company yet",
+    "noCompanyBody": "Ask your company's tenant admin to invite you, then sign in again."
+  }
+}
