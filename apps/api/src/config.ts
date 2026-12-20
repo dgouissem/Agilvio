@@ -8,6 +8,12 @@ const schema = z.object({
   OIDC_AUDIENCE: z.string().default('delivery-platform-api'),
   PORT: z.coerce.number().int().default(3000),
   WEB_ORIGIN: z.string().default('http://localhost:4200'),
+  /** Keycloak service client that creates accounts and sends invitations (US-106). */
+  KEYCLOAK_ADMIN_CLIENT_ID: z.string().default('delivery-platform-admin'),
+  KEYCLOAK_ADMIN_CLIENT_SECRET: z.string().default('dev-only-admin-secret'),
+  /** Client and page the "set your password" email sends people back to. */
+  INVITATION_CLIENT_ID: z.string().default('delivery-platform-web'),
+  INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
 });
 
 export type AppConfig = z.infer<typeof schema>;

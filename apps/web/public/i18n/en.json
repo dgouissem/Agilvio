@@ -15,7 +15,14 @@
     "PROJECT_KEY_TAKEN": "Another project already uses this key.",
     "PROJECT_ADMIN_NOT_IN_COMPANY": "The project admin must be an active member of the company.",
     "NOT_IN_COMPANY": "This person is not an active member of the company.",
-    "LAST_PROJECT_ADMIN": "A project needs at least one project admin. Name another one first."
+    "LAST_PROJECT_ADMIN": "A project needs at least one project admin. Name another one first.",
+    "ALREADY_IN_COMPANY": "This person is already in your company (invited, active or deactivated).",
+    "SIGN_IN_SERVICE_FAILED": "The sign-in service didn't answer. Nothing was saved. Try again in a few minutes.",
+    "INVITATION_EMAIL_FAILED": "The person was added, but the email could not be sent. Use \"Send the email again\".",
+    "CANNOT_CHANGE_SELF": "You can't deactivate yourself. Ask another tenant admin.",
+    "STILL_INVITED": "This person hasn't accepted the invitation yet.",
+    "NOT_INVITED": "This person has already accepted the invitation.",
+    "ACCOUNT_MISMATCH": "This email belongs to a different sign-in account. Contact platform support."
   },
   "shell": {
     "company": "Company",
@@ -25,7 +32,8 @@
     "sections": "Sections",
     "projects": "Projects",
     "settings": "Company settings",
-    "audit": "Audit log"
+    "audit": "Audit log",
+    "people": "People"
   },
   "welcome": {
     "title": "Welcome",
@@ -168,7 +176,12 @@
       "permission_denied": "Action refused",
       "support_access_opened": "Support access opened",
       "support_access_closed": "Support access closed",
-      "support_view": "Page viewed by support"
+      "support_view": "Page viewed by support",
+      "person_invited": "Person invited",
+      "person_invitation_resent": "Invitation sent again",
+      "person_joined": "Person accepted the invitation",
+      "person_deactivated": "Person deactivated",
+      "person_reactivated": "Person reactivated"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -176,7 +189,38 @@
       "Project": "Project",
       "ProjectMembership": "Project membership",
       "SupportAccessGrant": "Support access",
-      "Route": "Page"
+      "Route": "Page",
+      "TenantMembership": "Company membership"
+    }
+  },
+  "people": {
+    "title": "People",
+    "intro": "Everyone who can use the platform in your company. Deactivated people lose access at once.",
+    "status": "Status",
+    "tenantAdmin": "Tenant admin",
+    "statuses": {
+      "invited": "Invited",
+      "active": "Active",
+      "deactivated": "Deactivated"
+    },
+    "resend": "Send the email again",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "resent": "Invitation sent again.",
+    "deactivated": "Deactivated. This person can no longer use your company's projects.",
+    "reactivated": "Reactivated.",
+    "invite": {
+      "button": "Invite a person",
+      "title": "Invite a person",
+      "intro": "They get an email with a link to choose their password. The link works for 7 days.",
+      "email": "Work email",
+      "emailInvalid": "Enter a valid email address.",
+      "name": "Full name",
+      "language": "Email language",
+      "languageHint": "Also their starting language in the platform",
+      "tenantAdminHint": "Tenant admins manage people, projects, settings and the audit log.",
+      "send": "Send invitation",
+      "sent": "Invitation sent."
     }
   }
 }

@@ -1,0 +1,52 @@
+<ng-container *transloco="let t">
+  <div class="head">
+    <h1>{{ t('people.title') }}</h1>
+    <button mat-flat-button type="button" (click)="invite()">{{ t('people.invite.button') }}</button>
+  </div>
+  <p class="muted">{{ t('people.intro') }}</p>
+
+  @if (message(); as m) {
+    <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+  }
+
+  <table mat-table [dataSource]="people()" class="events">
+    <ng-container matColumnDef="person">
+      <th mat-header-cell *matHeaderCellDef>{{ t('members.person') }}</th>
+      <td mat-cell *matCellDef="let p">
+        <span>{{ p.displayName }}</span>
+        <span class="muted"> · {{ p.email }}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>{{ t('people.status') }}</th>
+      <td mat-cell *matCellDef="let p">
+        <mat-chip-set>
+          <mat-chip [highlighted]="p.status === 'active'">{{ t('people.statuses.' + p.status) }}</mat-chip>
+          @if (p.tenantAdmin) {
+            <mat-chip>{{ t('people.tenantAdmin') }}</mat-chip>
+          }
+        </mat-chip-set>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef><span class="cdk-visually-hidden">{{ t('members.actions') }}</span></th>
+      <td mat-cell *matCellDef="let p" class="actions">
+        @if (p.id !== store.me()?.user?.id) {
+          @switch (p.status) {
+            @case ('invited') {
+              <button mat-button type="button" (click)="resend(p)">{{ t('people.resend') }}</button>
+            }
+            @case ('active') {
+              <button mat-button type="button" (click)="deactivate(p)">{{ t('people.deactivate') }}</button>
+            }
+            @case ('deactivated') {
+              <button mat-button type="button" (click)="reactivate(p)">{{ t('people.reactivate') }}</button>
+            }
+          }
+        }
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="columns"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+  </table>
+</ng-container>

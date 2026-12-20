@@ -38,6 +38,10 @@ export class AuthService {
     }
     // The one-time redirect values are used up once the login completes.
     if (this.oauth.hasValidAccessToken()) {
+      // Back to the page the person was on before the sign-in redirect. This
+      // runs before the router's first navigation, so it simply lands there.
+      const returnTo = decodeURIComponent(this.oauth.state ?? '');
+      if (returnTo.startsWith('/') && !returnTo.startsWith('//')) history.replaceState(null, '', returnTo);
       sessionStorage.removeItem('PKCE_verifier');
       sessionStorage.removeItem('nonce');
       sessionStorage.setItem(SESSION_FLAG, '1');
@@ -54,7 +58,7 @@ export class AuthService {
   }
 
   login(): void {
-    this.oauth.initCodeFlow();
+    this.oauth.initCodeFlow(location.pathname + location.search);
   }
 
   logout(): void {

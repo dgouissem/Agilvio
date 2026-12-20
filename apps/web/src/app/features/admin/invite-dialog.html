@@ -1,0 +1,37 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t('people.invite.title') }}</h2>
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <mat-dialog-content class="form">
+      <p class="muted">{{ t('people.invite.intro') }}</p>
+      <mat-form-field>
+        <mat-label>{{ t('people.invite.email') }}</mat-label>
+        <input matInput type="email" formControlName="email" required autocomplete="off" />
+        @if (form.controls.email.hasError('email')) {
+          <mat-error>{{ t('people.invite.emailInvalid') }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('people.invite.name') }}</mat-label>
+        <input matInput formControlName="displayName" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('people.invite.language') }}</mat-label>
+        <mat-select formControlName="language">
+          @for (lang of languages; track lang) {
+            <mat-option [value]="lang">{{ t('languages.' + lang) }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>{{ t('people.invite.languageHint') }}</mat-hint>
+      </mat-form-field>
+      <mat-slide-toggle formControlName="tenantAdmin">{{ t('people.tenantAdmin') }}</mat-slide-toggle>
+      <p class="muted">{{ t('people.invite.tenantAdminHint') }}</p>
+      @if (error(); as key) {
+        <p role="alert" class="error">{{ t(key) }}</p>
+      }
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" mat-dialog-close>{{ t('common.cancel') }}</button>
+      <button mat-flat-button type="submit" [disabled]="saving()">{{ t('people.invite.send') }}</button>
+    </mat-dialog-actions>
+  </form>
+</ng-container>
