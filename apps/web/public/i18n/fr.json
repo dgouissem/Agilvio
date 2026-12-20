@@ -21,7 +21,11 @@
     "company": "Entreprise",
     "language": "Langue",
     "signIn": "Se connecter",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "sections": "Rubriques",
+    "projects": "Projets",
+    "settings": "Paramètres de l'entreprise",
+    "audit": "Journal d'audit"
   },
   "welcome": {
     "title": "Bienvenue",
@@ -117,6 +121,62 @@
     "release_owner": {
       "name": "Release Owner",
       "help": "Préparation et clôture des mises en production"
+    }
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français"
+  },
+  "settings": {
+    "title": "Paramètres de l'entreprise",
+    "productName": "Nom du produit",
+    "productNameHint": "Affiché dans l'en-tête et l'onglet du navigateur pour toute votre entreprise",
+    "logoUrl": "Lien du logo",
+    "logoUrlHint": "Un lien https vers l'image de votre logo. Laissez vide pour aucun logo.",
+    "defaultLanguage": "Langue par défaut",
+    "defaultLanguageHint": "Utilisée pour les personnes qui n'ont pas encore choisi de langue",
+    "saved": "Paramètres enregistrés."
+  },
+  "audit": {
+    "title": "Journal d'audit",
+    "intro": "Chaque modification et chaque tentative refusée dans votre entreprise. Les événements ne peuvent jamais être modifiés ni supprimés.",
+    "person": "Personne",
+    "anyone": "Tout le monde",
+    "recordType": "Élément",
+    "anything": "Tout élément",
+    "from": "Du",
+    "to": "Au",
+    "apply": "Appliquer les filtres",
+    "when": "Quand",
+    "what": "Ce qui s'est passé",
+    "record": "Élément",
+    "system": "Plateforme (script d'installation)",
+    "empty": "Aucun événement ne correspond à ces filtres.",
+    "more": "Afficher plus",
+    "outcomes": {
+      "denied": "refusée",
+      "failure": "échouée",
+      "success": "effectuée"
+    },
+    "actions": {
+      "tenant_created": "Entreprise créée",
+      "tenant_settings_changed": "Paramètres de l'entreprise modifiés",
+      "project_created": "Projet créé",
+      "project_member_added": "Membre ajouté à un projet",
+      "project_member_changed": "Rôles d'un membre modifiés",
+      "project_member_removed": "Membre retiré d'un projet",
+      "permission_denied": "Action refusée",
+      "support_access_opened": "Accès support ouvert",
+      "support_access_closed": "Accès support fermé",
+      "support_view": "Page consultée par le support"
+    },
+    "recordTypes": {
+      "Tenant": "Entreprise",
+      "TenantSettings": "Paramètres de l'entreprise",
+      "Project": "Projet",
+      "ProjectMembership": "Membre de projet",
+      "SupportAccessGrant": "Accès support",
+      "Route": "Page"
     }
   }
 }

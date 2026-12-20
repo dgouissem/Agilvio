@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { APP_SETTINGS, type AppLanguage } from '../app-settings';
 import { AuthService } from '../core/auth.service';
@@ -14,7 +14,7 @@ import { CompanyStore } from '../core/company.store';
 /** Header with product name, active company, language and sign-out. */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
@@ -33,7 +33,10 @@ export class Shell {
     });
     effect(() => {
       const preferred = this.store.me()?.user.preferredLanguage ?? this.store.activeCompany()?.settings?.defaultLanguage;
-      if (preferred) this.transloco.setActiveLang(preferred);
+      if (preferred) {
+        this.transloco.setActiveLang(preferred);
+        document.documentElement.lang = preferred;
+      }
     });
   }
 
@@ -41,6 +44,7 @@ export class Shell {
     // Switches without reloading the page (US-113).
     this.transloco.setActiveLang(lang);
     document.documentElement.lang = lang;
+    if (this.auth.signedIn()) void this.store.savePreferredLanguage(lang).catch(() => undefined);
   }
 
   protected switchCompany(tenantId: string) {

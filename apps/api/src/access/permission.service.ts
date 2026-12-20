@@ -63,7 +63,7 @@ export class PermissionService {
       this.audit.record(tx, {
         tenantId,
         actorUserId: ctx.userId,
-        action: `permission.denied`,
+        action: 'permission.denied',
         recordType,
         recordId,
         outcome: 'denied',

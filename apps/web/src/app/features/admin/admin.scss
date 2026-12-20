@@ -1,0 +1,28 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+}
+.events {
+  width: 100%;
+}
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}
+.denied {
+  color: var(--mat-sys-error);
+}
+.error {
+  color: var(--mat-sys-error);
+}
+.more {
+  margin: 16px 0;
+}

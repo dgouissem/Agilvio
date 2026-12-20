@@ -58,6 +58,23 @@ export class CompanyStore {
     }
   }
 
+  /** Saves the interface language as the person's preference (US-113). */
+  async savePreferredLanguage(lang: 'en' | 'fr'): Promise<void> {
+    const me = this.me();
+    if (!me || me.user.preferredLanguage === lang) return;
+    this.me.set({ ...me, user: { ...me.user, preferredLanguage: lang } });
+    await firstValueFrom(this.http.put(`${this.api}/me/preferences`, { preferredLanguage: lang }));
+  }
+
+  /** Saves company settings (US-114) and shows them at once. */
+  async saveSettings(settings: NonNullable<ActiveCompany['settings']>): Promise<void> {
+    const saved = await firstValueFrom(
+      this.http.put<NonNullable<ActiveCompany['settings']>>(`${this.api}/tenant/settings`, settings),
+    );
+    const company = this.activeCompany();
+    if (company) this.activeCompany.set({ ...company, settings: saved });
+  }
+
   /** Reloads the project list of the active company, for example after creating one. */
   async refreshProjects(): Promise<void> {
     const tenantId = this.activeTenantId();

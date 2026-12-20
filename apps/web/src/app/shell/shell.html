@@ -1,5 +1,8 @@
 <ng-container *transloco="let t">
   <mat-toolbar class="header" role="banner">
+    @if (store.activeCompany()?.settings?.logoUrl; as logo) {
+      <img class="logo" [src]="logo" alt="" height="32" />
+    }
     <span class="product">{{ store.productName() }}</span>
 
     @if (auth.signedIn() && store.companies().length > 0) {
@@ -15,6 +18,16 @@
           }
         </mat-select>
       </mat-form-field>
+    }
+
+    @if (auth.signedIn() && store.activeCompany(); as company) {
+      <nav class="sections" [attr.aria-label]="t('shell.sections')">
+        <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ t('shell.projects') }}</a>
+        @if (company.tenantAdmin) {
+          <a mat-button routerLink="/settings" routerLinkActive="active">{{ t('shell.settings') }}</a>
+          <a mat-button routerLink="/audit" routerLinkActive="active">{{ t('shell.audit') }}</a>
+        }
+      </nav>
     }
 
     <span class="spacer"></span>

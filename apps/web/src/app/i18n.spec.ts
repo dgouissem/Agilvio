@@ -50,3 +50,33 @@ describe('role names', () => {
     }
   });
 });
+
+describe('audit log labels', () => {
+  // Every action the API writes. The API test audit-labels.spec.ts checks the
+  // same list against the API source.
+  const ACTIONS = [
+    'tenant.created',
+    'tenant.settings_changed',
+    'project.created',
+    'project.member.added',
+    'project.member.changed',
+    'project.member.removed',
+    'permission.denied',
+    'support.access_opened',
+    'support.access_closed',
+    'support.view',
+  ];
+
+  it('every audited action has a label in both languages', () => {
+    for (const entries of Object.values(languages)) {
+      for (const action of ACTIONS) expect(entries[`audit.actions.${action.replaceAll('.', '_')}`], action).toBeTruthy();
+    }
+  });
+
+  it('every record type in the filter has a label in both languages', async () => {
+    const { RECORD_TYPES } = await import('./features/admin/audit-page');
+    for (const entries of Object.values(languages)) {
+      for (const type of RECORD_TYPES) expect(entries[`audit.recordTypes.${type}`], type).toBeTruthy();
+    }
+  });
+});
