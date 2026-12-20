@@ -1,0 +1,15 @@
+{
+  "name": "delivery-platform",
+  "private": true,
+  "description": "Delivery Platform (pilot): role-based, multi-tenant Agile delivery lifecycle",
+  "workspaces": ["apps/api", "apps/web"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "tenant:create": "npm run tenant:create -w apps/api --",
+    "start:api": "npm run start:dev -w apps/api",
+    "start:web": "npm start -w apps/web",
+    "test": "npm test -w apps/api && npm test -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web"
+  }
+}

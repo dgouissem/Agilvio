@@ -1,0 +1,49 @@
+import { Component, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { Title } from '@angular/platform-browser';
+import { RouterOutlet } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { APP_SETTINGS, type AppLanguage } from '../app-settings';
+import { AuthService } from '../core/auth.service';
+import { CompanyStore } from '../core/company.store';
+
+/** Header with product name, active company, language and sign-out. */
+@Component({
+  selector: 'app-shell',
+  imports: [RouterOutlet, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective],
+  templateUrl: './shell.html',
+  styleUrl: './shell.scss',
+})
+export class Shell {
+  protected readonly auth = inject(AuthService);
+  protected readonly store = inject(CompanyStore);
+  private readonly transloco = inject(TranslocoService);
+  protected readonly languages = APP_SETTINGS.languages;
+  protected readonly activeLang = toSignal(this.transloco.langChanges$);
+
+  constructor() {
+    const title = inject(Title);
+    effect(() => title.setTitle(this.store.productName()));
+    effect(() => {
+      if (this.auth.signedIn() && !this.store.me()) void this.store.load();
+    });
+    effect(() => {
+      const preferred = this.store.me()?.user.preferredLanguage ?? this.store.activeCompany()?.settings?.defaultLanguage;
+      if (preferred) this.transloco.setActiveLang(preferred);
+    });
+  }
+
+  protected setLanguage(lang: AppLanguage) {
+    // Switches without reloading the page (US-113).
+    this.transloco.setActiveLang(lang);
+    document.documentElement.lang = lang;
+  }
+
+  protected switchCompany(tenantId: string) {
+    void this.store.switchTo(tenantId);
+  }
+}

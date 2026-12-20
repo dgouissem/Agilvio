@@ -1,0 +1,56 @@
+import { Injectable, inject, signal } from '@angular/core';
+import { OAuthService } from 'angular-oauth2-oidc';
+import { APP_SETTINGS } from '../app-settings';
+
+/**
+ * Sign-in through Keycloak (US-105): Authorization Code flow with PKCE,
+ * a public client, so no client secret ever reaches the browser.
+ */
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly oauth = inject(OAuthService);
+  readonly signedIn = signal(false);
+  /** True when Keycloak could not be reached; the page says so. */
+  readonly unavailable = signal(false);
+
+  async init(): Promise<void> {
+    this.oauth.configure({
+      issuer: APP_SETTINGS.oidc.issuer,
+      clientId: APP_SETTINGS.oidc.clientId,
+      redirectUri: window.location.origin + '/',
+      postLogoutRedirectUri: window.location.origin + '/',
+      responseType: 'code',
+      scope: 'openid profile email',
+      requireHttps: 'remoteOnly',
+      // Renew the access token with the refresh token before it expires.
+      useSilentRefresh: false,
+      timeoutFactor: 0.75,
+    });
+    this.oauth.setupAutomaticSilentRefresh();
+    try {
+      await this.oauth.loadDiscoveryDocumentAndTryLogin();
+    } catch {
+      this.unavailable.set(true);
+      return;
+    }
+    // The one-time redirect values are used up once the login completes.
+    if (this.oauth.hasValidAccessToken()) {
+      sessionStorage.removeItem('PKCE_verifier');
+      sessionStorage.removeItem('nonce');
+    }
+    this.signedIn.set(this.oauth.hasValidAccessToken());
+    this.oauth.events.subscribe(() => this.signedIn.set(this.oauth.hasValidAccessToken()));
+  }
+
+  login(): void {
+    this.oauth.initCodeFlow();
+  }
+
+  logout(): void {
+    this.oauth.revokeTokenAndLogout().catch(() => this.oauth.logOut());
+  }
+
+  accessToken(): string | null {
+    return this.oauth.hasValidAccessToken() ? this.oauth.getAccessToken() : null;
+  }
+}

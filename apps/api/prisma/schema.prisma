@@ -1,0 +1,154 @@
+// Data model, release 1, Epic 1 (Foundation) records only.
+// Later Features add their records (StageDefinition, Item, Review, ...).
+//
+// Rules (spec v0.8 sections 8 and 9.1):
+// - Every company-owned table has a tenant_id that never changes.
+// - Unique keys and foreign keys between company-owned tables include tenant_id,
+//   so a record can never point at another company's record.
+// - Row-level security is defined in hand-written SQL migrations
+//   (prisma/migrations/*_rls), not here: Prisma does not model policies.
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TenantStatus {
+  active
+  suspended
+}
+
+enum MembershipStatus {
+  invited
+  active
+  deactivated
+}
+
+enum Language {
+  en
+  fr
+}
+
+/// One customer company. Global table: rows are visible only to members (RLS).
+model Tenant {
+  id        String       @id @default(uuid()) @db.Uuid
+  slug      String       @unique
+  name      String
+  status    TenantStatus @default(active)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  settings           TenantSettings?
+  memberships        TenantMembership[]
+  projects           Project[]
+  projectMemberships ProjectMembership[]
+  auditEvents        AuditEvent[]
+
+  @@map("tenants")
+}
+
+/// Company-level settings: pilot product name, logo, default language.
+model TenantSettings {
+  tenantId        String   @id @map("tenant_id") @db.Uuid
+  productName     String   @default("Delivery Platform (pilot)") @map("product_name")
+  logoUrl         String?  @map("logo_url")
+  defaultLanguage Language @default(en) @map("default_language")
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@map("tenant_settings")
+}
+
+/// A person. Global: one person can belong to several companies.
+/// Not company-owned, so no tenant_id; the API only exposes users through
+/// memberships of the active company.
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  keycloakSubject   String?   @unique @map("keycloak_subject")
+  email             String    @unique
+  displayName       String    @map("display_name")
+  preferredLanguage Language? @map("preferred_language")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenantMemberships TenantMembership[]
+
+  @@map("users")
+}
+
+/// A person's membership of one company, with their admin level there.
+model TenantMembership {
+  id          String           @id @default(uuid()) @db.Uuid
+  tenantId    String           @map("tenant_id") @db.Uuid
+  userId      String           @map("user_id") @db.Uuid
+  status      MembershipStatus @default(active)
+  tenantAdmin Boolean          @default(false) @map("tenant_admin")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant             Tenant              @relation(fields: [tenantId], references: [id])
+  user               User                @relation(fields: [userId], references: [id])
+  projectMemberships ProjectMembership[]
+
+  @@unique([tenantId, userId])
+  @@index([userId])
+  @@map("tenant_memberships")
+}
+
+/// A project inside one company.
+model Project {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  key       String
+  name      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant  Tenant              @relation(fields: [tenantId], references: [id])
+  members ProjectMembership[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, key])
+  @@map("projects")
+}
+
+/// A person's roles on one project. Roles use language-neutral keys
+/// (requester, product_owner, sponsor, ...); see src/access/roles.ts.
+model ProjectMembership {
+  id           String   @id @default(uuid()) @db.Uuid
+  tenantId     String   @map("tenant_id") @db.Uuid
+  projectId    String   @map("project_id") @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  roles        String[]
+  projectAdmin Boolean  @default(false) @map("project_admin")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant     Tenant           @relation(fields: [tenantId], references: [id])
+  project    Project          @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  membership TenantMembership @relation(fields: [tenantId, userId], references: [tenantId, userId])
+
+  @@unique([tenantId, projectId, userId])
+  @@map("project_memberships")
+}
+
+/// Who did what and when. Append-only: updates and deletes are refused
+/// by a database trigger and by missing grants.
+model AuditEvent {
+  id            String   @id @default(uuid()) @db.Uuid
+  tenantId      String   @map("tenant_id") @db.Uuid
+  actorUserId   String?  @map("actor_user_id") @db.Uuid
+  action        String
+  recordType    String   @map("record_type")
+  recordId      String?  @map("record_id")
+  outcome       String   @default("success")
+  correlationId String?  @map("correlation_id")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, createdAt])
+  @@map("audit_events")
+}
