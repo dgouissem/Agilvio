@@ -1,9 +1,21 @@
 {
   "common": {
-    "loading": "Loading"
+    "loading": "Loading",
+    "cancel": "Cancel",
+    "save": "Save"
   },
   "errors": {
-    "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company."
+    "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company.",
+    "NETWORK": "The server can't be reached. Check your connection and try again.",
+    "UNKNOWN": "Something went wrong. Try again.",
+    "NOT_FOUND": "This project doesn't exist or you are not a member of it.",
+    "FORBIDDEN": "You don't have the right to do this.",
+    "TENANT_FORBIDDEN": "You don't have access to this company.",
+    "VALIDATION_FAILED": "Some fields are not valid. Check them and try again.",
+    "PROJECT_KEY_TAKEN": "Another project already uses this key.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "The project admin must be an active member of the company.",
+    "NOT_IN_COMPANY": "This person is not an active member of the company.",
+    "LAST_PROJECT_ADMIN": "A project needs at least one project admin. Name another one first."
   },
   "shell": {
     "company": "Company",
@@ -21,6 +33,90 @@
     "noProjects": "No projects yet. Your tenant admin can create the first one.",
     "chooseCompany": "Choose a company in the header to see its projects.",
     "noCompanyTitle": "You are not part of a company yet",
-    "noCompanyBody": "Ask your company's tenant admin to invite you, then sign in again."
+    "noCompanyBody": "Ask your company's tenant admin to invite you, then sign in again.",
+    "noProjectsAdmin": "No projects yet. Create the first one.",
+    "supportAccess": "Support access: read only, and every page you open is recorded in this company's audit log.",
+    "notMember": "Not a member (you see it as tenant admin)"
+  },
+  "projects": {
+    "back": "All projects",
+    "new": {
+      "button": "New project",
+      "title": "New project",
+      "name": "Project name",
+      "key": "Key",
+      "keyHint": "2 to 10 capital letters or digits, starting with a letter, for example MOB",
+      "projectAdmin": "Project admin",
+      "projectAdminHint": "Manages the project members and their roles",
+      "create": "Create project"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "add": "Add member",
+    "addTitle": "Add a member",
+    "editTitle": "Roles of {{name}}",
+    "person": "Person",
+    "roles": "Roles",
+    "projectAdmin": "Project admin",
+    "projectAdminHint": "Can add and remove members and change their roles. It gives no right on the items themselves.",
+    "noRole": "No role yet",
+    "actions": "Actions",
+    "edit": "Change roles",
+    "remove": "Remove"
+  },
+  "roles": {
+    "requester": {
+      "name": "Requester",
+      "help": "Raises business requests and follows them"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Outcomes, priorities, scope and acceptance"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Funds the work; accountable for the business case"
+    },
+    "business_analyst": {
+      "name": "Business Analyst",
+      "help": "Functional requirements, business rules, user stories"
+    },
+    "solution_architect": {
+      "name": "Solution Architect",
+      "help": "Architecture, integrations, constraints"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Delivery Lead",
+      "help": "Runs the process, watches blockers"
+    },
+    "ux_designer": {
+      "name": "UX/UI Designer",
+      "help": "Journeys, wireframes, design"
+    },
+    "tech_lead": {
+      "name": "Tech Lead",
+      "help": "Implementation approach and standards"
+    },
+    "developer": {
+      "name": "Developer",
+      "help": "Implements and records evidence"
+    },
+    "qa_engineer": {
+      "name": "QA Engineer",
+      "help": "Test strategy, cases, results"
+    },
+    "devops_engineer": {
+      "name": "DevOps Engineer",
+      "help": "Environments, pipelines, operations"
+    },
+    "stakeholder": {
+      "name": "Stakeholder / Reviewer",
+      "help": "Gives feedback, records decisions"
+    },
+    "release_owner": {
+      "name": "Release Owner",
+      "help": "Release readiness and closure"
+    }
   }
 }

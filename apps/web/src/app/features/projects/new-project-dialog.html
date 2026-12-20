@@ -1,0 +1,35 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t('projects.new.title') }}</h2>
+  <form [formGroup]="form" (ngSubmit)="save()" id="new-project-form">
+    <mat-dialog-content class="fields">
+      <mat-form-field>
+        <mat-label>{{ t('projects.new.name') }}</mat-label>
+        <input matInput formControlName="name" required />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('projects.new.key') }}</mat-label>
+        <input matInput formControlName="key" required maxlength="10" (input)="upperKey()" />
+        <mat-hint>{{ t('projects.new.keyHint') }}</mat-hint>
+        @if (form.controls.key.hasError('pattern')) {
+          <mat-error>{{ t('projects.new.keyHint') }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('projects.new.projectAdmin') }}</mat-label>
+        <mat-select formControlName="projectAdminUserId" required>
+          @for (person of people(); track person.id) {
+            <mat-option [value]="person.id">{{ person.displayName }} ({{ person.email }})</mat-option>
+          }
+        </mat-select>
+        <mat-hint>{{ t('projects.new.projectAdminHint') }}</mat-hint>
+      </mat-form-field>
+      @if (error(); as key) {
+        <p role="alert" class="error">{{ t(key) }}</p>
+      }
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button type="button" mat-dialog-close>{{ t('common.cancel') }}</button>
+      <button mat-flat-button type="submit" [disabled]="saving()">{{ t('projects.new.create') }}</button>
+    </mat-dialog-actions>
+  </form>
+</ng-container>

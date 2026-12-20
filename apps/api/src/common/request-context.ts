@@ -6,9 +6,12 @@ export interface RequestContext {
   correlationId: string;
   userId: string;
   email: string;
+  platformOperator: boolean;
   /** Set only by TenantGuard, after checking the membership on the server. */
   tenantId?: string;
   tenantAdmin?: boolean;
+  /** Set by TenantGuard when a platform operator uses a support grant. */
+  supportGrantId?: string;
 }
 
 /** A context where the active company is known and checked. */

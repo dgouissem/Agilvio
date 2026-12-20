@@ -1,0 +1,40 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>
+    {{ data.member ? t('members.editTitle', { name: data.member.displayName }) : t('members.addTitle') }}
+  </h2>
+  <mat-dialog-content>
+    @if (!data.member) {
+      <mat-form-field class="person">
+        <mat-label>{{ t('members.person') }}</mat-label>
+        <mat-select [value]="userId()" (selectionChange)="userId.set($event.value)" required>
+          @for (person of data.candidates ?? []; track person.id) {
+            <mat-option [value]="person.id">{{ person.displayName }} ({{ person.email }})</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+
+    <fieldset class="roles">
+      <legend>{{ t('members.roles') }}</legend>
+      @for (role of allRoles; track role) {
+        <mat-checkbox [checked]="roles().has(role)" (change)="toggle(role, $event.checked)">
+          <span class="role-name">{{ t('roles.' + role + '.name') }}</span>
+          <span class="role-help">{{ t('roles.' + role + '.help') }}</span>
+        </mat-checkbox>
+      }
+    </fieldset>
+
+    <mat-slide-toggle [checked]="projectAdmin()" (change)="projectAdmin.set($event.checked)">
+      {{ t('members.projectAdmin') }}
+    </mat-slide-toggle>
+    <p class="hint">{{ t('members.projectAdminHint') }}</p>
+
+    @if (error(); as key) {
+      <p role="alert" class="error">{{ t(key) }}</p>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ t('common.cancel') }}</button>
+    <button mat-flat-button type="button" (click)="save()" [disabled]="saving() || !userId()">{{ t('common.save') }}</button>
+  </mat-dialog-actions>
+</ng-container>
