@@ -8,6 +8,19 @@
       <h1>{{ p.name }}</h1>
       <span class="key">{{ p.key }}</span>
     </header>
+    @if (canAdminister()) {
+      <div class="language">
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ t('projects.language') }}</mat-label>
+          <mat-select [value]="p.language ?? ''" (selectionChange)="setLanguage($event.value || null)">
+            <mat-option value="">{{ t('projects.languageAuto') }}</mat-option>
+            <mat-option value="en">{{ t('languages.en') }}</mat-option>
+            <mat-option value="fr">{{ t('languages.fr') }}</mat-option>
+          </mat-select>
+          <mat-hint>{{ languageSaved() ? t('projects.languageSaved') : t('projects.languageHint') }}</mat-hint>
+        </mat-form-field>
+      </div>
+    }
 
     @if (approvalGaps().length) {
       <section class="approval-gaps" role="status" aria-labelledby="gaps-heading">
@@ -28,6 +41,7 @@
       <section aria-labelledby="items-heading" class="items">
         <div class="section-head">
           <h2 id="items-heading">{{ t('items.title') }}</h2>
+          <button mat-stroked-button type="button" (click)="exportStage()">{{ t('exports.button') }}</button>
           @if (creatable().length) {
             <button mat-flat-button type="button" [matMenuTriggerFor]="newMenu">{{ t('items.newMenu') }}</button>
             <mat-menu #newMenu="matMenu">

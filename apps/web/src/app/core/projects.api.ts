@@ -17,6 +17,11 @@ export class ProjectsApi {
     return firstValueFrom(this.http.post<ProjectSummary>(`${this.api}/projects`, body));
   }
 
+  /** US-416: the project's export language; null follows each person. */
+  setLanguage(id: string, language: 'en' | 'fr' | null) {
+    return firstValueFrom(this.http.patch<ProjectSummary>(`${this.api}/projects/${id}`, { language }));
+  }
+
   members(id: string) {
     return firstValueFrom(this.http.get<ProjectMember[]>(`${this.api}/projects/${id}/members`));
   }

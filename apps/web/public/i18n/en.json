@@ -3,7 +3,8 @@
     "loading": "Loading",
     "cancel": "Cancel",
     "save": "Save",
-    "reload": "Reload"
+    "reload": "Reload",
+    "close": "Close"
   },
   "errors": {
     "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company.",
@@ -58,7 +59,8 @@
     "WRONG_PARENT_STAGE": "This item cannot be started from that one.",
     "ALREADY_LINKED": "This record is already linked to this item.",
     "RISK_ONLY": "Likelihood, impact and mitigation are for risks only.",
-    "SAME_ITEM": "An item cannot be linked to itself."
+    "SAME_ITEM": "An item cannot be linked to itself.",
+    "NO_APPROVED_VERSION": "This item has no approved version yet. Untick \"Approved versions only\" to export the latest version."
   },
   "shell": {
     "company": "Company",
@@ -104,7 +106,11 @@
       "projectAdmin": "Project admin",
       "projectAdminHint": "Manages the project members and their roles",
       "create": "Create project"
-    }
+    },
+    "language": "Export language",
+    "languageAuto": "Each person’s own language",
+    "languageSaved": "Saved",
+    "languageHint": "Documents are exported in this language unless the person picks another."
   },
   "members": {
     "title": "Members",
@@ -258,7 +264,9 @@
       "record_linked": "Linked a risk, dependency or decision to an item",
       "record_unlinked": "Unlinked a risk, dependency or decision from an item",
       "item_link_added": "Linked two items",
-      "item_link_removed": "Removed a link between two items"
+      "item_link_removed": "Removed a link between two items",
+      "export_created": "Exported an item or a stage as Markdown",
+      "project_settings_changed": "Changed project settings"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -274,7 +282,8 @@
       "ItemFile": "File",
       "Comment": "Comment",
       "ApprovalRuleSet": "Approval rules",
-      "ProjectRecord": "Risk, dependency or decision"
+      "ProjectRecord": "Risk, dependency or decision",
+      "Export": "Export"
     }
   },
   "people": {
@@ -1428,5 +1437,23 @@
         "in": "Is replaced by"
       }
     }
+  },
+  "exports": {
+    "button": "Export",
+    "titleItem": "Export {{code}} as Markdown",
+    "titleStage": "Export a whole stage as Markdown",
+    "intro": "The file states the project, item, version, language, date and approval status. Every export is kept and can be downloaded again exactly as it was.",
+    "stage": "Stage",
+    "language": "Document language",
+    "languageAuto": "Automatic",
+    "languageProject": "Project language ({{language}})",
+    "languageHint": "Automatic: the project’s language, then yours, then the company’s, then English.",
+    "approvedOnly": "Approved versions only",
+    "download": "Export and download",
+    "working": "Exporting…",
+    "earlier": "Earlier exports",
+    "none": "No exports yet.",
+    "again": "Download again",
+    "template": "template {{version}}"
   }
 }

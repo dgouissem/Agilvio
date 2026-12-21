@@ -3,7 +3,8 @@
     "loading": "Chargement",
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "close": "Fermer"
   },
   "errors": {
     "loadFailed": "Un problème est survenu lors du chargement des données de cette entreprise. Réessayez ou changez d'entreprise.",
@@ -58,7 +59,8 @@
     "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci.",
     "ALREADY_LINKED": "Cet élément est déjà lié.",
     "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques.",
-    "SAME_ITEM": "Un élément ne peut pas être lié à lui-même."
+    "SAME_ITEM": "Un élément ne peut pas être lié à lui-même.",
+    "NO_APPROVED_VERSION": "Cet élément n’a pas encore de version approuvée. Décochez « Versions approuvées uniquement » pour exporter la dernière version."
   },
   "shell": {
     "company": "Entreprise",
@@ -104,7 +106,11 @@
       "projectAdmin": "Administrateur du projet",
       "projectAdminHint": "Gère les membres du projet et leurs rôles",
       "create": "Créer le projet"
-    }
+    },
+    "language": "Langue d’export",
+    "languageAuto": "La langue de chaque personne",
+    "languageSaved": "Enregistré",
+    "languageHint": "Les documents sont exportés dans cette langue, sauf si la personne en choisit une autre."
   },
   "members": {
     "title": "Membres",
@@ -258,7 +264,9 @@
       "record_linked": "A lié un risque, une dépendance ou une décision à un élément",
       "record_unlinked": "A retiré un risque, une dépendance ou une décision d’un élément",
       "item_link_added": "A lié deux éléments",
-      "item_link_removed": "A retiré un lien entre deux éléments"
+      "item_link_removed": "A retiré un lien entre deux éléments",
+      "export_created": "A exporté un élément ou une étape en Markdown",
+      "project_settings_changed": "A modifié les paramètres du projet"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -274,7 +282,8 @@
       "ItemFile": "Fichier",
       "Comment": "Commentaire",
       "ApprovalRuleSet": "Règles d'approbation",
-      "ProjectRecord": "Risque, dépendance ou décision"
+      "ProjectRecord": "Risque, dépendance ou décision",
+      "Export": "Export"
     }
   },
   "people": {
@@ -1428,5 +1437,23 @@
         "in": "Est remplacé par"
       }
     }
+  },
+  "exports": {
+    "button": "Exporter",
+    "titleItem": "Exporter {{code}} en Markdown",
+    "titleStage": "Exporter toute une étape en Markdown",
+    "intro": "Le fichier indique le projet, l’élément, la version, la langue, la date et le statut d’approbation. Chaque export est conservé et peut être téléchargé à nouveau à l’identique.",
+    "stage": "Étape",
+    "language": "Langue du document",
+    "languageAuto": "Automatique",
+    "languageProject": "Langue du projet ({{language}})",
+    "languageHint": "Automatique : la langue du projet, puis la vôtre, puis celle de l’entreprise, puis l’anglais.",
+    "approvedOnly": "Versions approuvées uniquement",
+    "download": "Exporter et télécharger",
+    "working": "Export en cours…",
+    "earlier": "Exports précédents",
+    "none": "Aucun export pour le moment.",
+    "again": "Télécharger à nouveau",
+    "template": "modèle {{version}}"
   }
 }

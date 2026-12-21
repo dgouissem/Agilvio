@@ -18,7 +18,10 @@ export const setMemberInput = z.object({
   projectAdmin: z.boolean().default(false),
 });
 
-const PROJECT_FIELDS = { id: true, key: true, name: true, createdAt: true } as const;
+/** US-416: the language this project's documents are exported in; null follows each person. */
+export const projectSettingsInput = z.object({ language: z.enum(['en', 'fr']).nullable() });
+
+const PROJECT_FIELDS = { id: true, key: true, name: true, language: true, createdAt: true } as const;
 
 @Injectable()
 export class ProjectsService {
@@ -83,6 +86,25 @@ export class ProjectsService {
       if (!project) throw new NotFoundException({ code: 'NOT_FOUND' });
       const facts = await this.permissions.facts(tx, ctx, projectId);
       return { ...project, permissions: allowedActions(facts!) };
+    });
+  }
+
+  async setSettings(ctx: TenantContext, projectId: string, raw: unknown) {
+    const input = parse(projectSettingsInput, raw);
+    return this.db.withTenant(ctx, async (tx) => {
+      const before = await tx.project.findUnique({ where: { id: projectId }, select: { language: true } });
+      if (!before) throw new NotFoundException({ code: 'NOT_FOUND' });
+      const project = await tx.project.update({ where: { id: projectId }, data: { language: input.language }, select: PROJECT_FIELDS });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'project.settings.changed',
+        recordType: 'Project',
+        recordId: projectId,
+        correlationId: ctx.correlationId,
+        details: { languageBefore: before.language, languageAfter: input.language },
+      });
+      return project;
     });
   }
 

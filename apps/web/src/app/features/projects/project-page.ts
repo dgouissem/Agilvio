@@ -6,6 +6,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -18,13 +20,14 @@ import type { ItemSummary } from '../../core/items.models';
 import { ProjectDashboard } from './project-dashboard';
 import { NewItemDialog, type NewItemData } from '../items/new-item-dialog';
 import { MemberDialog, type MemberDialogData } from './member-dialog';
+import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
 
 /** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
 const STAGE_ORDER = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
 
 @Component({
   selector: 'app-project-page',
-  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatChipsModule, MatMenuModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatChipsModule, MatFormFieldModule, MatMenuModule, MatSelectModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
@@ -43,6 +46,7 @@ export class ProjectPage {
   protected readonly members = signal<ProjectMember[] | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly items = signal<ItemSummary[] | null>(null);
+  protected readonly languageSaved = signal(false);
   /** Stages this project can't get approved (decision 3). */
   protected readonly approvalGaps = signal<{ stage: string; problems: ApprovalProblem[] }[]>([]);
   /** Project members read items; a tenant admin who is not on the project does not. */
@@ -65,6 +69,28 @@ export class ProjectPage {
       this.store.activeTenantId();
       void this.load(id);
     });
+  }
+
+  /** Markdown export of a whole stage (US-415). */
+  protected exportStage() {
+    const p = this.project();
+    if (!p) return;
+    const data: ExportDialogData = { projectId: p.id, stages: STAGE_ORDER, projectLanguage: p.language ?? null };
+    this.dialog.open(ExportDialog, { data });
+  }
+
+  /** US-416: the language this project's documents are exported in. */
+  protected async setLanguage(language: 'en' | 'fr' | null) {
+    const p = this.project();
+    if (!p) return;
+    this.languageSaved.set(false);
+    try {
+      const saved = await this.api.setLanguage(p.id, language);
+      this.project.set({ ...p, language: saved.language ?? null });
+      this.languageSaved.set(true);
+    } catch (e) {
+      this.error.set(errorKey(e));
+    }
   }
 
   private async load(id: string) {
