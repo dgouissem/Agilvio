@@ -10,11 +10,12 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { APP_SETTINGS, type AppLanguage } from '../app-settings';
 import { AuthService } from '../core/auth.service';
 import { CompanyStore } from '../core/company.store';
+import { WorkSignIn } from '../features/welcome/work-sign-in';
 
 /** Header with product name, active company, language and sign-out. */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective, WorkSignIn],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })

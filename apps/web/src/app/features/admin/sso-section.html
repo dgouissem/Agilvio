@@ -1,0 +1,54 @@
+<section *transloco="let t" class="sso" aria-labelledby="sso-title">
+  <h2 id="sso-title">{{ t('sso.title') }}</h2>
+  <p>{{ t('sso.intro') }}</p>
+  @if (state(); as s) {
+    <p>
+      <strong>{{ t('sso.status') }}:</strong>
+      {{ s.connection ? t('sso.connected', { domains: s.connection.domains.join(', ') }) : t('sso.notConnected') }}
+    </p>
+    <ol class="steps">
+      <li>{{ t('sso.step1') }}</li>
+      <li>
+        {{ t('sso.step2') }}
+        <code class="uri">{{ s.redirectUri }}</code>
+      </li>
+      <li>{{ t('sso.step3') }}</li>
+    </ol>
+    <form [formGroup]="form" (ngSubmit)="save()" class="form">
+      <mat-form-field>
+        <mat-label>{{ t('sso.directoryId') }}</mat-label>
+        <input matInput formControlName="directoryId" required autocomplete="off" />
+        <mat-hint>{{ t('sso.directoryIdHint') }}</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('sso.clientId') }}</mat-label>
+        <input matInput formControlName="clientId" required autocomplete="off" />
+        <mat-hint>{{ t('sso.clientIdHint') }}</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('sso.clientSecret') }}</mat-label>
+        <input matInput formControlName="clientSecret" type="password" autocomplete="new-password" />
+        <mat-hint>{{ s.connection ? t('sso.clientSecretKeep') : t('sso.clientSecretHint') }}</mat-hint>
+        @if (form.controls.clientSecret.hasError('required')) {
+          <mat-error>{{ t('sso.clientSecretHint') }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('sso.domains') }}</mat-label>
+        <input matInput formControlName="domains" required placeholder="acme.com, acme.fr" />
+        <mat-hint>{{ t('sso.domainsHint') }}</mat-hint>
+      </mat-form-field>
+      @if (message(); as m) {
+        <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key, m.params) }}</p>
+      }
+      <div class="buttons">
+        <button mat-flat-button type="submit" [disabled]="busy()">{{ t(s.connection ? 'sso.update' : 'sso.connect') }}</button>
+        @if (s.connection) {
+          <button mat-button type="button" (click)="remove()" [disabled]="busy()">{{ t('sso.remove') }}</button>
+        }
+      </div>
+    </form>
+  } @else if (message(); as m) {
+    <p role="alert" class="error">{{ t(m.key) }}</p>
+  }
+</section>

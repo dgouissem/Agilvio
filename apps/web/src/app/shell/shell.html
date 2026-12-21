@@ -60,6 +60,7 @@
         } @else {
           <p>{{ t('welcome.body') }}</p>
           <button mat-flat-button type="button" (click)="auth.login()">{{ t('shell.signIn') }}</button>
+          <app-work-sign-in />
         }
       </section>
     }

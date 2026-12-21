@@ -70,6 +70,9 @@ describe('audit log labels', () => {
     'person.joined',
     'person.deactivated',
     'person.reactivated',
+    'person.joined_via_sso',
+    'sso.saved',
+    'sso.removed',
   ];
 
   it('every audited action has a label in both languages', () => {

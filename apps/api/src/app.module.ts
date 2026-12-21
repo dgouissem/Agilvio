@@ -10,12 +10,13 @@ import { DbModule } from './db/db.module.js';
 import { HealthController } from './health.controller.js';
 import { PeopleModule } from './people/people.module.js';
 import { ProjectsModule } from './projects/projects.module.js';
+import { SsoModule } from './sso/sso.module.js';
 import { SupportModule } from './support/support.module.js';
 import { TenancyModule } from './tenancy/tenancy.module.js';
 import { UsersService } from './users/users.service.js';
 
 @Module({
-  imports: [ConfigModule, DbModule, AccessModule, TenancyModule, ProjectsModule, SupportModule, AuditModule, PeopleModule],
+  imports: [ConfigModule, DbModule, AccessModule, TenancyModule, ProjectsModule, SupportModule, AuditModule, PeopleModule, SsoModule],
   controllers: [HealthController],
   providers: [
     TokenVerifier,

@@ -61,4 +61,34 @@ export class UsersService {
       });
     }
   }
+
+  /**
+   * The company whose Microsoft sign-in this is (US-107), when the email's
+   * domain is one of that company's domains. Refuses anything else, so one
+   * company's directory can not sign people in as another company's staff.
+   */
+  async ssoTenantFor(alias: string, email: string): Promise<string> {
+    const domain = email.split('@')[1] ?? '';
+    const [{ tenantId }] = await this.db.global((tx) =>
+      tx.$queryRaw<{ tenantId: string | null }[]>`SELECT app.sso_tenant_for(${alias}, ${domain}) AS "tenantId"`,
+    );
+    if (!tenantId) throw new ForbiddenException({ code: 'SSO_DOMAIN_NOT_ALLOWED' });
+    return tenantId;
+  }
+
+  /**
+   * First sign-in through the company's Microsoft sign-in: the person joins
+   * the company as an ordinary member (no project roles yet). A deactivated
+   * person stays deactivated.
+   */
+  async joinViaSso(userId: string, tenantId: string): Promise<void> {
+    await this.db.withTenant({ tenantId, userId }, async (tx) => {
+      const existing = await tx.tenantMembership.findUnique({ where: { tenantId_userId: { tenantId, userId } } });
+      if (existing) return;
+      await tx.tenantMembership.create({ data: { tenantId, userId, status: 'active' } });
+      await tx.auditEvent.create({
+        data: { tenantId, actorUserId: userId, action: 'person.joined_via_sso', recordType: 'TenantMembership', recordId: userId },
+      });
+    });
+  }
 }

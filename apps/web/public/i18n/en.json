@@ -22,7 +22,11 @@
     "CANNOT_CHANGE_SELF": "You can't deactivate yourself. Ask another tenant admin.",
     "STILL_INVITED": "This person hasn't accepted the invitation yet.",
     "NOT_INVITED": "This person has already accepted the invitation.",
-    "ACCOUNT_MISMATCH": "This email belongs to a different sign-in account. Contact platform support."
+    "ACCOUNT_MISMATCH": "This email belongs to a different sign-in account. Contact platform support.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Your work account's email domain isn't allowed for this company's Microsoft sign-in. Ask your tenant admin.",
+    "DOMAIN_TAKEN": "Another company already uses the domain {{domain}}. Contact platform support if it is yours.",
+    "ENTRA_SETUP_FAILED": "The sign-in service couldn't set up Microsoft sign-in. Check the directory ID, then try again. Nothing was saved.",
+    "ACCOUNT_LINK_REFUSED": "This email is already linked to another sign-in account. Contact platform support."
   },
   "shell": {
     "company": "Company",
@@ -38,7 +42,11 @@
   "welcome": {
     "title": "Welcome",
     "body": "Sign in with your company account to see your projects.",
-    "unavailable": "The sign-in service can't be reached right now. Try again in a few minutes."
+    "unavailable": "The sign-in service can't be reached right now. Try again in a few minutes.",
+    "workTitle": "Or sign in with your work account",
+    "workEmail": "Work email",
+    "workContinue": "Continue",
+    "workUnknown": "Your company doesn't use Microsoft sign-in here. Use the Sign in button above."
   },
   "home": {
     "projectsTitle": "Projects at {{company}}",
@@ -181,7 +189,10 @@
       "person_invitation_resent": "Invitation sent again",
       "person_joined": "Person accepted the invitation",
       "person_deactivated": "Person deactivated",
-      "person_reactivated": "Person reactivated"
+      "person_reactivated": "Person reactivated",
+      "sso_saved": "Microsoft sign-in saved",
+      "sso_removed": "Microsoft sign-in disconnected",
+      "person_joined_via_sso": "Person joined with Microsoft sign-in"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -190,7 +201,8 @@
       "ProjectMembership": "Project membership",
       "SupportAccessGrant": "Support access",
       "Route": "Page",
-      "TenantMembership": "Company membership"
+      "TenantMembership": "Company membership",
+      "SsoConnection": "Microsoft sign-in"
     }
   },
   "people": {
@@ -222,5 +234,29 @@
       "send": "Send invitation",
       "sent": "Invitation sent."
     }
+  },
+  "sso": {
+    "title": "Microsoft sign-in (Entra ID)",
+    "intro": "Let your staff sign in with their Microsoft work account. Anyone with an email at your domains then joins your company as a member, with no project roles until a project admin adds them.",
+    "status": "Status",
+    "connected": "connected for {{domains}}",
+    "notConnected": "not connected",
+    "step1": "In the Microsoft Entra admin center, register an application (single tenant).",
+    "step2": "Add this web redirect URI to the application:",
+    "step3": "Create a client secret, then copy the directory ID, the application ID and the secret below.",
+    "directoryId": "Directory (tenant) ID",
+    "directoryIdHint": "From the application overview in Entra",
+    "clientId": "Application (client) ID",
+    "clientIdHint": "From the application overview in Entra",
+    "clientSecret": "Client secret",
+    "clientSecretHint": "The secret value from Entra. It is never shown again here.",
+    "clientSecretKeep": "Leave empty to keep the current secret.",
+    "domains": "Email domains",
+    "domainsHint": "Your company email domains, separated by commas. Public domains such as gmail.com are refused.",
+    "connect": "Connect",
+    "update": "Save changes",
+    "remove": "Disconnect",
+    "saved": "Microsoft sign-in saved.",
+    "removed": "Microsoft sign-in disconnected. Your staff now use their platform password."
   }
 }

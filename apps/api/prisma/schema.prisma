@@ -49,6 +49,8 @@ model Tenant {
   projectMemberships ProjectMembership[]
   auditEvents        AuditEvent[]
   supportGrants      SupportAccessGrant[]
+  ssoConnection      SsoConnection?
+  ssoDomains         SsoDomain[]
 
   @@map("tenants")
 }
@@ -176,4 +178,37 @@ model SupportAccessGrant {
 
   @@index([operatorUserId, expiresAt])
   @@map("support_access_grants")
+}
+
+/// A company's Microsoft Entra ID sign-in (US-107). The client secret is
+/// never stored here: it goes straight to Keycloak.
+model SsoConnection {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenantId    String   @unique @map("tenant_id") @db.Uuid
+  provider    String   @default("entra")
+  /// Keycloak identity provider alias, for example entra-acme-bank.
+  idpAlias    String   @unique @map("idp_alias")
+  directoryId String   @map("directory_id")
+  clientId    String   @map("client_id")
+  enabled     Boolean  @default(true)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant      @relation(fields: [tenantId], references: [id])
+  domains SsoDomain[]
+
+  @@unique([tenantId, id])
+  @@map("sso_connections")
+}
+
+/// An email domain routed to a company's Entra sign-in. A domain belongs to
+/// one company only, across the whole platform.
+model SsoDomain {
+  domain       String @id
+  tenantId     String @map("tenant_id") @db.Uuid
+  connectionId String @map("connection_id") @db.Uuid
+
+  tenant     Tenant        @relation(fields: [tenantId], references: [id])
+  connection SsoConnection @relation(fields: [tenantId, connectionId], references: [tenantId, id], onDelete: Cascade)
+
+  @@map("sso_domains")
 }

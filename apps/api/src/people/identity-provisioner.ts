@@ -10,6 +10,22 @@ export interface IdentityProvisioner {
   sendInvitation(subject: string): Promise<void>;
   /** Blocks or allows signing in at all, for every company. */
   setEnabled(subject: string, enabled: boolean): Promise<void>;
+  /**
+   * Creates or updates a company's Microsoft Entra ID sign-in (US-107).
+   * Without a secret, the secret already stored in the sign-in system is kept.
+   */
+  saveEntraProvider(provider: EntraProvider): Promise<void>;
+  removeProvider(alias: string): Promise<void>;
+  /** The address to register in Entra as the app's redirect URI. */
+  redirectUri(alias: string): string;
+}
+
+export interface EntraProvider {
+  alias: string;
+  displayName: string;
+  directoryId: string;
+  clientId: string;
+  clientSecret?: string;
 }
 
 export class ProvisioningError extends Error {}
