@@ -74,7 +74,8 @@
     "people": "People",
     "approvalRules": "Approval rules",
     "myWork": "My work",
-    "search": "Search"
+    "search": "Search",
+    "help": "Help"
   },
   "welcome": {
     "title": "Welcome",
@@ -346,19 +347,23 @@
       "fields": {
         "description": {
           "label": "Description",
-          "help": "What is being asked, in a few sentences."
+          "help": "What is being asked, in a few sentences.",
+          "example": "Let new customers open a current account from the mobile app, without visiting a branch."
         },
         "problem": {
           "label": "Business problem or opportunity",
-          "help": "Why this matters now. At least 50 characters: \"see attached\" is not enough."
+          "help": "Why this matters now. At least 50 characters: \"see attached\" is not enough.",
+          "example": "Customers wait 9 days on average for a branch appointment; 30% give up before opening an account."
         },
         "current_situation": {
           "label": "Current situation",
-          "help": "How it works today and what it costs."
+          "help": "How it works today and what it costs.",
+          "example": "Accounts are opened in branch with paper forms; each opening takes 45 minutes of adviser time."
         },
         "desired_outcome": {
           "label": "Desired outcome",
-          "help": "What will be true when this is done. A number helps reviewers."
+          "help": "What will be true when this is done. A number helps reviewers.",
+          "example": "80% of new accounts opened in the app within 10 minutes, by the end of next year."
         },
         "success_measures": {
           "label": "Success measures",
@@ -368,13 +373,17 @@
             "today": "Today",
             "target": "Target",
             "by_when": "By when"
-          }
+          },
+          "example": "Accounts opened in the app | 0% | 80% | 2027-12-31"
         },
         "business_value": {
-          "label": "Business value and benefits"
+          "label": "Business value and benefits",
+          "help": "What the company gains: money, time, risk, customer satisfaction.",
+          "example": "About 20,000 adviser hours saved a year and fewer lost customers."
         },
         "benefit_types": {
-          "label": "Benefit type"
+          "label": "Benefit type",
+          "help": "Pick every kind of benefit that applies."
         },
         "impacted_groups": {
           "label": "Target users or impacted groups",
@@ -383,36 +392,49 @@
             "group": "Group",
             "how_affected": "How affected",
             "rough_size": "Rough size"
-          }
+          },
+          "example": "New retail customers | Open an account alone | 40,000 a year"
         },
         "in_scope": {
           "label": "In scope",
-          "help": "At least one entry."
+          "help": "At least one entry.",
+          "example": "Current accounts for adults living in France"
         },
         "out_of_scope": {
-          "label": "Out of scope"
+          "label": "Out of scope",
+          "help": "What this request does not cover, to avoid surprises later.",
+          "example": "Business accounts"
         },
         "constraints": {
-          "label": "Constraints"
+          "label": "Constraints",
+          "help": "Limits the solution must respect: law, budget, dates, systems.",
+          "example": "Identity checks must meet the anti-money-laundering rules"
         },
         "assumptions": {
-          "label": "Assumptions"
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "Most customers have a valid ID card and a smartphone camera"
         },
         "urgency": {
-          "label": "Urgency"
+          "label": "Urgency",
+          "help": "How soon this is needed. High or critical needs a reason."
         },
         "urgency_reason": {
           "label": "Reason for urgency",
-          "help": "Needed when urgency is high or critical."
+          "help": "Needed when urgency is high or critical.",
+          "example": "A competitor launches the same service in March."
         },
         "requested_by": {
-          "label": "Requested timeframe"
+          "label": "Requested timeframe",
+          "help": "The date by which the business would like a result."
         },
         "requester": {
-          "label": "Requesting stakeholder"
+          "label": "Requesting stakeholder",
+          "help": "The person asking for this work."
         },
         "business_owner": {
-          "label": "Business owner"
+          "label": "Business owner",
+          "help": "The person accountable for the result in the business."
         },
         "sponsor": {
           "label": "Sponsor",
@@ -422,6 +444,13 @@
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "guide": {
+        "purpose": "A business request says what the business needs and why, before anyone decides how to build it.",
+        "writer": "Written by a Requester or a Product Owner.",
+        "approver": "Approved by the Product Owner under the default rules; your company may set others.",
+        "tips": "Describe the problem, not the solution. Give numbers: how many people, how much time or money. Name what is out of scope.",
+        "next": "Once approved, the Product Owner turns it into an Epic."
       }
     },
     "epic": {
@@ -433,35 +462,46 @@
         },
         "objective": {
           "label": "Objective",
-          "help": "What this Epic sets out to achieve."
+          "help": "What this Epic sets out to achieve.",
+          "example": "Offer a fully digital account opening in the mobile app."
         },
         "business_outcome": {
           "label": "Business outcome",
-          "help": "The change the business will see."
+          "help": "The change the business will see.",
+          "example": "Most new customers join without visiting a branch."
         },
         "strategic_goals": {
           "label": "Strategic alignment",
           "help": "At least one of the company goals."
         },
         "alignment_note": {
-          "label": "How it supports these goals"
+          "label": "How it supports these goals",
+          "help": "One or two sentences on how this Epic serves the chosen goals.",
+          "example": "Supports \"Digital first\" by moving our main sales journey to the app."
         },
         "in_scope": {
           "label": "In scope",
-          "help": "At least one entry."
+          "help": "At least one entry.",
+          "example": "Identity check, account set-up, first card order"
         },
         "out_of_scope": {
-          "label": "Out of scope"
+          "label": "Out of scope",
+          "help": "What this Epic does not cover.",
+          "example": "Loans and savings products"
         },
         "expected_value": {
           "label": "Expected value",
-          "help": "In words; add an amount if you have one."
+          "help": "In words; add an amount if you have one.",
+          "example": "Lower cost per new account and fewer abandoned openings."
         },
         "expected_amount": {
-          "label": "Expected amount"
+          "label": "Expected amount",
+          "help": "An estimate is enough; leave empty if unknown.",
+          "example": "1200000"
         },
         "expected_currency": {
-          "label": "Currency"
+          "label": "Currency",
+          "help": "The currency of the expected amount."
         },
         "success_measures": {
           "label": "Success measures",
@@ -471,44 +511,61 @@
             "baseline": "Baseline",
             "target": "Target",
             "by_when": "By when"
-          }
+          },
+          "example": "Cost per new account | €95 | €30 | 2027-12-31"
         },
         "capabilities": {
           "label": "High-level capabilities",
-          "help": "Each one usually becomes a Feature."
+          "help": "Each one usually becomes a Feature.",
+          "example": "Identity check"
         },
         "assumptions": {
-          "label": "Assumptions"
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "The identity check provider is approved by compliance"
         },
         "stakeholders": {
           "label": "Stakeholders",
+          "help": "People or groups who care about the result, and why.",
           "columns": {
             "who": "Person or name",
             "role": "Role in this Epic",
             "interest": "Interest"
-          }
+          },
+          "example": "Compliance team | Reviewer | Anti-money-laundering rules"
         },
         "sponsor": {
           "label": "Sponsor",
           "help": "Required. By default the Sponsor approves the Epic."
         },
         "priority": {
-          "label": "Priority"
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
         },
         "value_score": {
           "label": "Value score",
-          "help": "From 1 to 100."
+          "help": "From 1 to 100.",
+          "example": "80"
         },
         "start_date": {
-          "label": "Start date"
+          "label": "Start date",
+          "help": "When work is planned to start."
         },
         "target_date": {
-          "label": "Target date"
+          "label": "Target date",
+          "help": "When the outcome should be delivered."
         },
         "attachments": {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "guide": {
+        "purpose": "An Epic is a large piece of work that delivers a business outcome. It groups the Features needed to get there.",
+        "writer": "Written by the Product Owner, from one or more approved business requests.",
+        "approver": "Approved by the Sponsor under the default rules.",
+        "tips": "Link it to the company’s strategic goals. List the capabilities: each one usually becomes a Feature. Add success measures with a baseline and a target.",
+        "next": "Once approved, its capabilities are broken down into Features."
       }
     },
     "feature": {
@@ -520,27 +577,38 @@
         },
         "capability": {
           "label": "Capability delivered",
-          "help": "One of the parent Epic’s capabilities, or a new one."
+          "help": "One of the parent Epic’s capabilities, or a new one.",
+          "example": "Identity check"
         },
         "description": {
-          "label": "Description"
+          "label": "Description",
+          "help": "What the Feature does, in plain words.",
+          "example": "The customer photographs their ID card and takes a selfie; the app checks both match."
         },
         "user_value": {
-          "label": "Value for users"
+          "label": "Value for users",
+          "help": "What changes for the people who use it.",
+          "example": "Proving who you are takes two minutes instead of a branch visit."
         },
         "in_scope": {
           "label": "In scope",
-          "help": "At least one entry."
+          "help": "At least one entry.",
+          "example": "French ID cards and passports"
         },
         "out_of_scope": {
-          "label": "Out of scope"
+          "label": "Out of scope",
+          "help": "What this Feature does not cover.",
+          "example": "Residence permits"
         },
         "business_rules": {
-          "label": "Business rules"
+          "label": "Business rules",
+          "help": "Rules the Feature must follow, one per entry.",
+          "example": "An expired document is refused"
         },
         "acceptance_conditions": {
           "label": "Acceptance conditions",
-          "help": "At least one: how the business will accept this Feature."
+          "help": "At least one: how the business will accept this Feature.",
+          "example": "9 out of 10 test customers pass the check on the first try"
         },
         "open_questions": {
           "label": "Open questions",
@@ -551,27 +619,41 @@
             "answer": "Answer",
             "state": "State",
             "blocking": "Blocks approval"
-          }
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
         },
         "product_owner": {
-          "label": "Product Owner"
+          "label": "Product Owner",
+          "help": "Decides scope and accepts the Feature."
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "Writes the specification and stories."
         },
         "priority": {
-          "label": "Priority"
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
         },
         "size": {
-          "label": "Size"
+          "label": "Size",
+          "help": "A rough size: S, M, L or XL."
         },
         "target_release": {
-          "label": "Target release"
+          "label": "Target release",
+          "help": "The release this Feature is planned for.",
+          "example": "2027.2"
         },
         "attachments": {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "guide": {
+        "purpose": "A Feature is one capability users can see, small enough to deliver in a release.",
+        "writer": "Written by the Product Owner or a Business Analyst, from an approved Epic.",
+        "approver": "Approved by the Product Owner under the default rules (the Sponsor if the Product Owner wrote it).",
+        "tips": "Say what changes for users. Write acceptance conditions the business can check. Close blocking questions before Submit.",
+        "next": "Once approved, the Business Analyst writes its functional specification and user stories."
       }
     },
     "functional_spec": {
@@ -582,7 +664,9 @@
           "help": "One or more approved Features."
         },
         "context": {
-          "label": "Context and purpose"
+          "label": "Context and purpose",
+          "help": "Why this specification exists and what it covers.",
+          "example": "Describes the identity check of the mobile account opening, for Feature FE-0001."
         },
         "actors": {
           "label": "Actors",
@@ -591,7 +675,8 @@
             "actor": "Actor",
             "description": "Description",
             "kind": "Kind"
-          }
+          },
+          "example": "New customer | Opens the account in the app | Person"
         },
         "requirements": {
           "label": "Functional requirements",
@@ -601,7 +686,8 @@
             "text": "Requirement",
             "priority": "Priority",
             "source": "Source"
-          }
+          },
+          "example": "FR-01 | The app reads the name and birth date from the ID card | Must | Compliance"
         },
         "rules": {
           "label": "Business rules",
@@ -610,10 +696,12 @@
             "id": "No.",
             "rule": "Rule",
             "example": "Example"
-          }
+          },
+          "example": "RULE-01 | A document that expires within 30 days is refused | Card valid until next week: refused"
         },
         "data_items": {
           "label": "Data items",
+          "help": "The information the solution reads or stores.",
           "columns": {
             "item": "Data item",
             "meaning": "Meaning",
@@ -621,37 +709,48 @@
             "mandatory": "Mandatory",
             "source": "Source",
             "personal": "Personal data"
-          }
+          },
+          "example": "Birth date | Date of birth on the ID | YYYY-MM-DD | Yes | ID card | Yes"
         },
         "process": {
-          "label": "Process and screens"
+          "label": "Process and screens",
+          "help": "The steps people follow and the screens they see.",
+          "example": "1. The customer scans the card. 2. The app shows the data read. 3. The customer takes a selfie. 4. The app shows the result."
         },
         "exceptions": {
           "label": "Exceptions and error cases",
+          "help": "What can go wrong, and what should happen then.",
           "columns": {
             "scenario": "Scenario",
             "expected": "Expected behaviour"
-          }
+          },
+          "example": "The photo is blurred | Ask the customer to try again, up to 3 times"
         },
         "permissions": {
           "label": "Permissions",
+          "help": "Who may do what, and when.",
           "columns": {
             "actor": "Actor",
             "action": "Action",
             "allowed_when": "Allowed when"
-          }
+          },
+          "example": "Branch adviser | See the check result | The customer asked for help"
         },
         "nfrs": {
           "label": "Non-functional requirements",
+          "help": "Speed, security, availability and other qualities.",
           "columns": {
             "category": "Category",
             "requirement": "Requirement",
             "target": "Target",
             "consulted": "Consulted"
-          }
+          },
+          "example": "Performance | The check answers quickly | Under 5 seconds | Yes"
         },
         "assumptions": {
-          "label": "Assumptions"
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "The provider returns a result for 99% of checks"
         },
         "open_questions": {
           "label": "Open questions",
@@ -662,18 +761,28 @@
             "answer": "Answer",
             "state": "State",
             "blocking": "Blocks approval"
-          }
+          },
+          "example": "Which selfie quality is enough? | Provider | Their default threshold | Answered | No"
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "The author of this specification."
         },
         "solution_architect": {
-          "label": "Solution Architect"
+          "label": "Solution Architect",
+          "help": "Checks that the solution fits the systems."
         },
         "attachments": {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "guide": {
+        "purpose": "A functional specification describes exactly what the solution must do: actors, requirements, rules, data and error cases.",
+        "writer": "Written by a Business Analyst for one or more approved Features.",
+        "approver": "Approved by the Product Owner and the Solution Architect together under the default rules.",
+        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Think about what can go wrong.",
+        "next": "User stories then point to its requirements, and the platform shows any requirement no story covers yet."
       }
     },
     "user_story": {
@@ -689,19 +798,27 @@
         },
         "persona": {
           "label": "As a",
-          "help": "An actor from the specification, or another person."
+          "help": "An actor from the specification, or another person.",
+          "example": "new customer"
         },
         "need": {
-          "label": "I want"
+          "label": "I want",
+          "help": "What the person wants to do, from their point of view.",
+          "example": "to scan my ID card with my phone"
         },
         "benefit": {
-          "label": "So that"
+          "label": "So that",
+          "help": "Why it matters to them.",
+          "example": "I don’t have to type my details"
         },
         "statement": {
-          "label": "Story"
+          "label": "Story",
+          "help": "Built from the three fields above."
         },
         "description": {
-          "label": "Description"
+          "label": "Description",
+          "help": "Anything the team needs beyond the story itself.",
+          "example": "The scan screen opens the back camera and shows a frame for the card."
         },
         "acceptance_criteria": {
           "label": "Acceptance criteria",
@@ -711,34 +828,51 @@
             "when": "When",
             "then": "Then",
             "text": "Or in your words"
-          }
+          },
+          "example": "a valid ID card | I scan it | my name and birth date are filled in"
         },
         "rules": {
-          "label": "Business rules applied"
+          "label": "Business rules applied",
+          "help": "Rules from the specification that apply to this story.",
+          "example": "FS-0001/RULE-01 (or type a rule in your words: \"An expired document is refused\")"
         },
         "priority": {
-          "label": "Priority"
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
         },
         "story_points": {
-          "label": "Story points"
+          "label": "Story points",
+          "help": "The team’s estimate of effort."
         },
         "ready_checklist": {
           "label": "Definition of Ready",
           "help": "Every entry must be ticked before Submit."
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "Writes and answers questions on this story."
         },
         "design_links": {
-          "label": "Design links"
+          "label": "Design links",
+          "help": "Links to mock-ups or design files.",
+          "example": "https://design.example/onboarding/scan"
         },
         "iteration": {
-          "label": "Iteration"
+          "label": "Iteration",
+          "help": "The sprint planned for this story.",
+          "example": "Sprint 14"
         },
         "attachments": {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "guide": {
+        "purpose": "A user story is a small piece of value the team can build in one sprint, told from the user’s point of view.",
+        "writer": "Written by the Product Owner or a Business Analyst, from an approved Feature.",
+        "approver": "Approved by the Product Owner under the default rules.",
+        "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Tick the Definition of Ready before Submit.",
+        "next": "Once approved, the story is ready for the team’s sprint (Azure DevOps sync comes in release 2)."
       }
     }
   },
@@ -1087,7 +1221,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "open": "Notifications, {{count}} unread",
+    "open": "Notifications {{count}} unread",
     "readAll": "Mark all as read",
     "none": "Nothing new.",
     "mention": "{{name}} mentioned you on {{code}}",
@@ -1097,7 +1231,8 @@
     "item_approved": "{{name}} approved {{code}}",
     "item_changes_requested": "{{name}} requested changes on {{code}}",
     "item_rejected": "{{name}} rejected {{code}}",
-    "settingsLink": "Email settings"
+    "settingsLink": "Email settings",
+    "unread": "unread"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -1455,5 +1590,48 @@
     "none": "No exports yet.",
     "again": "Download again",
     "template": "template {{version}}"
+  },
+  "help": {
+    "title": "Help",
+    "nav": "Help",
+    "intro": "How the platform works, what each stage asks for, and who does what. Each form also shows help next to every field, and an example for the fields you type into.",
+    "lifecycleTitle": "The five stages",
+    "lifecycle": "Work flows from a business request to an Epic, its Features, their functional specifications and the user stories. Each item has its own form, versions, reviews and approval. An item can start only from an approved parent.",
+    "guideTitle": "Guide: {{stage}}",
+    "purpose": "What it is",
+    "writer": "Who writes it",
+    "approver": "Who approves it",
+    "tips": "Tips",
+    "next": "What comes next",
+    "showGuide": "Show the guide for this stage",
+    "hideGuide": "Hide the guide",
+    "example": "Example",
+    "showExample": "Show an example",
+    "exampleFor": "Example for {{field}}",
+    "rolesTitle": "Roles",
+    "statusesTitle": "Statuses",
+    "statuses": {
+      "draft": "Being written. Only the owner and contributors can change it.",
+      "in_review": "Submitted: approvers and reviewers are looking at it. It cannot change.",
+      "changes_requested": "An approver asked for changes. The owner edits and submits again.",
+      "approved": "Agreed and locked. Reopen it to make a new version.",
+      "rejected": "Turned down for good.",
+      "superseded": "An older approved version, replaced by a newer approved one."
+    },
+    "faqTitle": "Questions people ask",
+    "faq": {
+      "q1": "Do I lose my work if I close the page?",
+      "a1": "No. Drafts save automatically a moment after you stop typing; the page shows \"Saved\".",
+      "q2": "Why can’t I approve my own item?",
+      "a2": "Nobody approves work they wrote or edited. The platform asks a stand-in approver when needed.",
+      "q3": "What does Submit check?",
+      "a3": "Required fields and the stage’s checks. Errors must be fixed; warnings can be accepted with Submit anyway.",
+      "q4": "How do I change something that was approved?",
+      "a4": "The owner reopens it. That makes a new draft version; the approved one stays on record.",
+      "q5": "Can I write in French and share in English?",
+      "a5": "Each item records the language it is written in. Exports print the labels in the language you choose; the text itself is not translated.",
+      "q6": "Who can see my company’s data?",
+      "a6": "Only people in your company, on the projects they belong to. Platform support can look only through time-limited, read-only access that is recorded in your audit log."
+    }
   }
 }

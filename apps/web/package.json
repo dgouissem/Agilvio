@@ -10,25 +10,28 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/animations": "^22.3.0",
+    "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
+    "@angular/material": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "@angular/material": "^22.3.0",
-    "@angular/cdk": "^22.3.0",
     "@jsverse/transloco": "8.4.1",
     "angular-oauth2-oidc": "22.0.2",
-    "@angular/animations": "^22.3.0"
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "axe-core": "^4.14.1",
     "jsdom": "^31.0.0",
+    "playwright": "^1.63.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

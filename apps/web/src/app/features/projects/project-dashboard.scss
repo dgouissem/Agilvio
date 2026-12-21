@@ -42,7 +42,8 @@
   border-radius: 8px;
   font-size: 13px;
   &.later {
-    opacity: 0.55;
+    // Later stages are shown dashed, not faded, so the text keeps its contrast (WCAG 1.4.3).
+    color: var(--mat-sys-on-surface-variant);
     border-style: dashed;
   }
   &.done {

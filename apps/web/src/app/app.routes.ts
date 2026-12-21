@@ -16,6 +16,7 @@ export const routes: Routes = [
   },
   { path: 'my-work', loadComponent: () => import('./features/work/my-work-page').then((m) => m.MyWorkPage) },
   { path: 'search', loadComponent: () => import('./features/work/search-page').then((m) => m.SearchPage) },
+  { path: 'help', loadComponent: () => import('./features/help/help-page').then((m) => m.HelpPage) },
   { path: 'settings', loadComponent: () => import('./features/admin/settings-page').then((m) => m.SettingsPage) },
   { path: 'people', loadComponent: () => import('./features/admin/people-page').then((m) => m.PeoplePage) },
   { path: 'approval-rules', loadComponent: () => import('./features/admin/approval-rules-page').then((m) => m.ApprovalRulesPage) },

@@ -1,0 +1,46 @@
+<ng-container *transloco="let t">
+  <h1>{{ t('help.title') }}</h1>
+  <p class="intro">{{ t('help.intro') }}</p>
+
+
+  <section id="stages" aria-labelledby="stages-heading">
+    <h2 id="stages-heading">{{ t('help.lifecycleTitle') }}</h2>
+    <p>{{ t('help.lifecycle') }}</p>
+    @for (stage of stages; track stage) {
+      <article class="card" [attr.aria-labelledby]="'guide-' + stage">
+        <h3 [id]="'guide-' + stage">{{ t('help.guideTitle', { stage: t('forms.' + stage + '.title') }) }}</h3>
+        <app-stage-guide [stage]="stage" />
+      </article>
+    }
+  </section>
+
+  <section id="statuses" aria-labelledby="statuses-heading">
+    <h2 id="statuses-heading">{{ t('help.statusesTitle') }}</h2>
+    <dl class="pairs">
+      @for (s of statuses; track s) {
+        <dt>{{ t('items.statuses.' + s) }}</dt>
+        <dd>{{ t('help.statuses.' + s) }}</dd>
+      }
+    </dl>
+  </section>
+
+  <section id="roles" aria-labelledby="roles-heading">
+    <h2 id="roles-heading">{{ t('help.rolesTitle') }}</h2>
+    <dl class="pairs">
+      @for (r of roles; track r) {
+        <dt>{{ t('roles.' + r + '.name') }}</dt>
+        <dd>{{ t('roles.' + r + '.help') }}</dd>
+      }
+    </dl>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">{{ t('help.faqTitle') }}</h2>
+    @for (n of faq; track n) {
+      <details class="faq">
+        <summary>{{ t('help.faq.q' + n) }}</summary>
+        <p>{{ t('help.faq.a' + n) }}</p>
+      </details>
+    }
+  </section>
+</ng-container>

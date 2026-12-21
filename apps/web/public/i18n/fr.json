@@ -74,7 +74,8 @@
     "people": "Personnes",
     "approvalRules": "Règles d'approbation",
     "myWork": "Mon travail",
-    "search": "Recherche"
+    "search": "Recherche",
+    "help": "Aide"
   },
   "welcome": {
     "title": "Bienvenue",
@@ -346,19 +347,23 @@
       "fields": {
         "description": {
           "label": "Description",
-          "help": "Ce qui est demandé, en quelques phrases."
+          "help": "Ce qui est demandé, en quelques phrases.",
+          "example": "Permettre aux nouveaux clients d’ouvrir un compte courant depuis l’application mobile, sans passer en agence."
         },
         "problem": {
           "label": "Problème ou opportunité métier",
-          "help": "Pourquoi c'est important maintenant. Au moins 50 caractères : « voir pièce jointe » ne suffit pas."
+          "help": "Pourquoi c'est important maintenant. Au moins 50 caractères : « voir pièce jointe » ne suffit pas.",
+          "example": "Les clients attendent 9 jours en moyenne un rendez-vous en agence ; 30 % abandonnent avant l’ouverture."
         },
         "current_situation": {
           "label": "Situation actuelle",
-          "help": "Comment cela fonctionne aujourd'hui et ce que cela coûte."
+          "help": "Comment cela fonctionne aujourd'hui et ce que cela coûte.",
+          "example": "Les comptes sont ouverts en agence avec des formulaires papier ; chaque ouverture prend 45 minutes de conseiller."
         },
         "desired_outcome": {
           "label": "Résultat attendu",
-          "help": "Ce qui sera vrai une fois terminé. Un chiffre aide les relecteurs."
+          "help": "Ce qui sera vrai une fois terminé. Un chiffre aide les relecteurs.",
+          "example": "80 % des nouveaux comptes ouverts dans l’application en moins de 10 minutes, d’ici la fin de l’année prochaine."
         },
         "success_measures": {
           "label": "Indicateurs de réussite",
@@ -368,13 +373,17 @@
             "today": "Aujourd'hui",
             "target": "Cible",
             "by_when": "Échéance"
-          }
+          },
+          "example": "Comptes ouverts dans l’application | 0 % | 80 % | 2027-12-31"
         },
         "business_value": {
-          "label": "Valeur métier et bénéfices"
+          "label": "Valeur métier et bénéfices",
+          "help": "Ce que l’entreprise y gagne : argent, temps, risque, satisfaction client.",
+          "example": "Environ 20 000 heures de conseiller économisées par an et moins de clients perdus."
         },
         "benefit_types": {
-          "label": "Type de bénéfice"
+          "label": "Type de bénéfice",
+          "help": "Choisissez tous les types de bénéfice qui s’appliquent."
         },
         "impacted_groups": {
           "label": "Utilisateurs cibles ou groupes concernés",
@@ -383,36 +392,49 @@
             "group": "Groupe",
             "how_affected": "Impact",
             "rough_size": "Taille approximative"
-          }
+          },
+          "example": "Nouveaux clients particuliers | Ouvrent un compte seuls | 40 000 par an"
         },
         "in_scope": {
           "label": "Dans le périmètre",
-          "help": "Au moins une entrée."
+          "help": "Au moins une entrée.",
+          "example": "Comptes courants des majeurs résidant en France"
         },
         "out_of_scope": {
-          "label": "Hors périmètre"
+          "label": "Hors périmètre",
+          "help": "Ce que cette demande ne couvre pas, pour éviter les surprises.",
+          "example": "Comptes professionnels"
         },
         "constraints": {
-          "label": "Contraintes"
+          "label": "Contraintes",
+          "help": "Limites que la solution doit respecter : loi, budget, dates, systèmes.",
+          "example": "Les contrôles d’identité doivent respecter les règles anti-blanchiment"
         },
         "assumptions": {
-          "label": "Hypothèses"
+          "label": "Hypothèses",
+          "help": "Ce que vous tenez pour vrai sans l’avoir encore vérifié.",
+          "example": "La plupart des clients ont une carte d’identité valide et un smartphone avec appareil photo"
         },
         "urgency": {
-          "label": "Urgence"
+          "label": "Urgence",
+          "help": "À quelle échéance c’est nécessaire. Élevée ou critique demande une raison."
         },
         "urgency_reason": {
           "label": "Raison de l'urgence",
-          "help": "Nécessaire quand l'urgence est élevée ou critique."
+          "help": "Nécessaire quand l'urgence est élevée ou critique.",
+          "example": "Un concurrent lance le même service en mars."
         },
         "requested_by": {
-          "label": "Échéance souhaitée"
+          "label": "Échéance souhaitée",
+          "help": "La date à laquelle le métier aimerait un résultat."
         },
         "requester": {
-          "label": "Demandeur"
+          "label": "Demandeur",
+          "help": "La personne qui demande ce travail."
         },
         "business_owner": {
-          "label": "Responsable métier"
+          "label": "Responsable métier",
+          "help": "La personne responsable du résultat côté métier."
         },
         "sponsor": {
           "label": "Sponsor",
@@ -422,6 +444,13 @@
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "guide": {
+        "purpose": "Une demande métier dit ce dont le métier a besoin et pourquoi, avant de décider comment le construire.",
+        "writer": "Rédigée par un Demandeur ou un Product Owner.",
+        "approver": "Approuvée par le Product Owner selon les règles par défaut ; votre entreprise peut en fixer d’autres.",
+        "tips": "Décrivez le problème, pas la solution. Donnez des chiffres : combien de personnes, combien de temps ou d’argent. Dites ce qui est hors périmètre.",
+        "next": "Une fois approuvée, le Product Owner la transforme en Epic."
       }
     },
     "epic": {
@@ -433,35 +462,46 @@
         },
         "objective": {
           "label": "Objectif",
-          "help": "Ce que cet Epic veut atteindre."
+          "help": "Ce que cet Epic veut atteindre.",
+          "example": "Proposer une ouverture de compte entièrement numérique dans l’application."
         },
         "business_outcome": {
           "label": "Résultat métier",
-          "help": "Le changement que le métier constatera."
+          "help": "Le changement que le métier constatera.",
+          "example": "La plupart des nouveaux clients nous rejoignent sans passer en agence."
         },
         "strategic_goals": {
           "label": "Alignement stratégique",
           "help": "Au moins un des objectifs de l’entreprise."
         },
         "alignment_note": {
-          "label": "Comment il sert ces objectifs"
+          "label": "Comment il sert ces objectifs",
+          "help": "Une ou deux phrases sur la façon dont cet Epic sert les objectifs choisis.",
+          "example": "Sert « Le numérique d’abord » en déplaçant notre principal parcours de vente vers l’application."
         },
         "in_scope": {
           "label": "Dans le périmètre",
-          "help": "Au moins une entrée."
+          "help": "Au moins une entrée.",
+          "example": "Contrôle d’identité, ouverture du compte, première commande de carte"
         },
         "out_of_scope": {
-          "label": "Hors périmètre"
+          "label": "Hors périmètre",
+          "help": "Ce que cet Epic ne couvre pas.",
+          "example": "Crédits et produits d’épargne"
         },
         "expected_value": {
           "label": "Valeur attendue",
-          "help": "En mots ; ajoutez un montant si vous en avez un."
+          "help": "En mots ; ajoutez un montant si vous en avez un.",
+          "example": "Un coût par nouveau compte plus bas et moins d’ouvertures abandonnées."
         },
         "expected_amount": {
-          "label": "Montant attendu"
+          "label": "Montant attendu",
+          "help": "Une estimation suffit ; laissez vide si inconnu.",
+          "example": "1200000"
         },
         "expected_currency": {
-          "label": "Devise"
+          "label": "Devise",
+          "help": "La devise du montant attendu."
         },
         "success_measures": {
           "label": "Indicateurs de réussite",
@@ -471,44 +511,61 @@
             "baseline": "Point de départ",
             "target": "Cible",
             "by_when": "Échéance"
-          }
+          },
+          "example": "Coût par nouveau compte | 95 € | 30 € | 2027-12-31"
         },
         "capabilities": {
           "label": "Capacités principales",
-          "help": "Chacune devient en général une Feature."
+          "help": "Chacune devient en général une Feature.",
+          "example": "Contrôle d’identité"
         },
         "assumptions": {
-          "label": "Hypothèses"
+          "label": "Hypothèses",
+          "help": "Ce que vous tenez pour vrai sans l’avoir encore vérifié.",
+          "example": "Le prestataire de contrôle d’identité est validé par la conformité"
         },
         "stakeholders": {
           "label": "Parties prenantes",
+          "help": "Personnes ou groupes concernés par le résultat, et pourquoi.",
           "columns": {
             "who": "Personne ou nom",
             "role": "Rôle dans cet Epic",
             "interest": "Intérêt"
-          }
+          },
+          "example": "Équipe conformité | Relecteur | Règles anti-blanchiment"
         },
         "sponsor": {
           "label": "Sponsor",
           "help": "Obligatoire. Par défaut, le Sponsor approuve l’Epic."
         },
         "priority": {
-          "label": "Priorité"
+          "label": "Priorité",
+          "help": "1 est le plus urgent, 4 le moins."
         },
         "value_score": {
           "label": "Score de valeur",
-          "help": "De 1 à 100."
+          "help": "De 1 à 100.",
+          "example": "80"
         },
         "start_date": {
-          "label": "Date de début"
+          "label": "Date de début",
+          "help": "Quand le travail doit commencer."
         },
         "target_date": {
-          "label": "Date cible"
+          "label": "Date cible",
+          "help": "Quand le résultat doit être livré."
         },
         "attachments": {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "guide": {
+        "purpose": "Un Epic est un grand ensemble de travail qui produit un résultat métier. Il regroupe les Features nécessaires.",
+        "writer": "Rédigé par le Product Owner, à partir d’une ou plusieurs demandes métier approuvées.",
+        "approver": "Approuvé par le Sponsor selon les règles par défaut.",
+        "tips": "Reliez-le aux objectifs stratégiques de l’entreprise. Listez les capacités : chacune devient en général une Feature. Ajoutez des mesures de succès avec une valeur de départ et une cible.",
+        "next": "Une fois approuvé, ses capacités sont découpées en Features."
       }
     },
     "feature": {
@@ -520,27 +577,38 @@
         },
         "capability": {
           "label": "Capacité livrée",
-          "help": "Une des capacités de l’Epic parent, ou une nouvelle."
+          "help": "Une des capacités de l’Epic parent, ou une nouvelle.",
+          "example": "Contrôle d’identité"
         },
         "description": {
-          "label": "Description"
+          "label": "Description",
+          "help": "Ce que fait la Feature, en mots simples.",
+          "example": "Le client photographie sa carte d’identité et prend un selfie ; l’application vérifie qu’ils correspondent."
         },
         "user_value": {
-          "label": "Valeur pour les utilisateurs"
+          "label": "Valeur pour les utilisateurs",
+          "help": "Ce qui change pour les personnes qui l’utilisent.",
+          "example": "Prouver son identité prend deux minutes au lieu d’un passage en agence."
         },
         "in_scope": {
           "label": "Dans le périmètre",
-          "help": "Au moins une entrée."
+          "help": "Au moins une entrée.",
+          "example": "Cartes d’identité et passeports français"
         },
         "out_of_scope": {
-          "label": "Hors périmètre"
+          "label": "Hors périmètre",
+          "help": "Ce que cette Feature ne couvre pas.",
+          "example": "Titres de séjour"
         },
         "business_rules": {
-          "label": "Règles métier"
+          "label": "Règles métier",
+          "help": "Règles que la Feature doit suivre, une par entrée.",
+          "example": "Un document expiré est refusé"
         },
         "acceptance_conditions": {
           "label": "Conditions d’acceptation",
-          "help": "Au moins une : comment le métier acceptera cette Feature."
+          "help": "Au moins une : comment le métier acceptera cette Feature.",
+          "example": "9 clients test sur 10 réussissent le contrôle du premier coup"
         },
         "open_questions": {
           "label": "Questions ouvertes",
@@ -551,27 +619,41 @@
             "answer": "Réponse",
             "state": "État",
             "blocking": "Bloque l’approbation"
-          }
+          },
+          "example": "Accepte-t-on les cartes abîmées ? | Conformité | Non si la photo est illisible | Répondue | Non"
         },
         "product_owner": {
-          "label": "Product Owner"
+          "label": "Product Owner",
+          "help": "Décide du périmètre et accepte la Feature."
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "Rédige la spécification et les stories."
         },
         "priority": {
-          "label": "Priorité"
+          "label": "Priorité",
+          "help": "1 est le plus urgent, 4 le moins."
         },
         "size": {
-          "label": "Taille"
+          "label": "Taille",
+          "help": "Une taille approximative : S, M, L ou XL."
         },
         "target_release": {
-          "label": "Version cible"
+          "label": "Version cible",
+          "help": "La version prévue pour cette Feature.",
+          "example": "2027.2"
         },
         "attachments": {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "guide": {
+        "purpose": "Une Feature est une capacité visible par les utilisateurs, assez petite pour être livrée dans une version.",
+        "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’un Epic approuvé.",
+        "approver": "Approuvée par le Product Owner selon les règles par défaut (le Sponsor si le Product Owner l’a rédigée).",
+        "tips": "Dites ce qui change pour les utilisateurs. Écrivez des conditions d’acceptation vérifiables par le métier. Fermez les questions bloquantes avant de soumettre.",
+        "next": "Une fois approuvée, le Business Analyst rédige sa spécification fonctionnelle et ses user stories."
       }
     },
     "functional_spec": {
@@ -582,7 +664,9 @@
           "help": "Une ou plusieurs Features approuvées."
         },
         "context": {
-          "label": "Contexte et objectif"
+          "label": "Contexte et objectif",
+          "help": "Pourquoi cette spécification existe et ce qu’elle couvre.",
+          "example": "Décrit le contrôle d’identité de l’ouverture de compte mobile, pour la Feature FE-0001."
         },
         "actors": {
           "label": "Acteurs",
@@ -591,7 +675,8 @@
             "actor": "Acteur",
             "description": "Description",
             "kind": "Type"
-          }
+          },
+          "example": "Nouveau client | Ouvre le compte dans l’application | Personne"
         },
         "requirements": {
           "label": "Exigences fonctionnelles",
@@ -601,7 +686,8 @@
             "text": "Exigence",
             "priority": "Priorité",
             "source": "Source"
-          }
+          },
+          "example": "FR-01 | L’application lit le nom et la date de naissance sur la carte | Indispensable | Conformité"
         },
         "rules": {
           "label": "Règles métier",
@@ -610,10 +696,12 @@
             "id": "N°",
             "rule": "Règle",
             "example": "Exemple"
-          }
+          },
+          "example": "RULE-01 | Un document qui expire sous 30 jours est refusé | Carte valable jusqu’à la semaine prochaine : refusée"
         },
         "data_items": {
           "label": "Données",
+          "help": "Les informations que la solution lit ou enregistre.",
           "columns": {
             "item": "Donnée",
             "meaning": "Signification",
@@ -621,37 +709,48 @@
             "mandatory": "Obligatoire",
             "source": "Source",
             "personal": "Donnée personnelle"
-          }
+          },
+          "example": "Date de naissance | Date de naissance sur la pièce | AAAA-MM-JJ | Oui | Carte d’identité | Oui"
         },
         "process": {
-          "label": "Processus et écrans"
+          "label": "Processus et écrans",
+          "help": "Les étapes suivies et les écrans affichés.",
+          "example": "1. Le client scanne sa carte. 2. L’application affiche les données lues. 3. Le client prend un selfie. 4. L’application affiche le résultat."
         },
         "exceptions": {
           "label": "Exceptions et cas d’erreur",
+          "help": "Ce qui peut mal se passer, et ce qui doit alors se produire.",
           "columns": {
             "scenario": "Scénario",
             "expected": "Comportement attendu"
-          }
+          },
+          "example": "La photo est floue | Demander au client de réessayer, jusqu’à 3 fois"
         },
         "permissions": {
           "label": "Droits",
+          "help": "Qui peut faire quoi, et quand.",
           "columns": {
             "actor": "Acteur",
             "action": "Action",
             "allowed_when": "Autorisé quand"
-          }
+          },
+          "example": "Conseiller en agence | Voir le résultat du contrôle | Le client a demandé de l’aide"
         },
         "nfrs": {
           "label": "Exigences non fonctionnelles",
+          "help": "Rapidité, sécurité, disponibilité et autres qualités.",
           "columns": {
             "category": "Catégorie",
             "requirement": "Exigence",
             "target": "Cible",
             "consulted": "Consulté"
-          }
+          },
+          "example": "Performance | Le contrôle répond vite | Moins de 5 secondes | Oui"
         },
         "assumptions": {
-          "label": "Hypothèses"
+          "label": "Hypothèses",
+          "help": "Ce que vous tenez pour vrai sans l’avoir encore vérifié.",
+          "example": "Le prestataire répond pour 99 % des contrôles"
         },
         "open_questions": {
           "label": "Questions ouvertes",
@@ -662,18 +761,28 @@
             "answer": "Réponse",
             "state": "État",
             "blocking": "Bloque l’approbation"
-          }
+          },
+          "example": "Quelle qualité de selfie suffit ? | Prestataire | Leur seuil par défaut | Répondue | Non"
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "L’auteur de cette spécification."
         },
         "solution_architect": {
-          "label": "Architecte solution"
+          "label": "Architecte solution",
+          "help": "Vérifie que la solution s’intègre aux systèmes."
         },
         "attachments": {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "guide": {
+        "purpose": "Une spécification fonctionnelle décrit précisément ce que la solution doit faire : acteurs, exigences, règles, données et cas d’erreur.",
+        "writer": "Rédigée par un Business Analyst pour une ou plusieurs Features approuvées.",
+        "approver": "Approuvée ensemble par le Product Owner et l’Architecte solution selon les règles par défaut.",
+        "tips": "Une exigence par ligne ; la plateforme les numérote FR-01, FR-02… Donnez un exemple pour chaque règle métier. Pensez à ce qui peut mal se passer.",
+        "next": "Les user stories pointent ensuite vers ses exigences, et la plateforme montre celles qu’aucune story ne couvre encore."
       }
     },
     "user_story": {
@@ -689,19 +798,27 @@
         },
         "persona": {
           "label": "En tant que",
-          "help": "Un acteur de la spécification, ou une autre personne."
+          "help": "Un acteur de la spécification, ou une autre personne.",
+          "example": "nouveau client"
         },
         "need": {
-          "label": "Je veux"
+          "label": "Je veux",
+          "help": "Ce que la personne veut faire, de son point de vue.",
+          "example": "scanner ma carte d’identité avec mon téléphone"
         },
         "benefit": {
-          "label": "Afin de"
+          "label": "Afin de",
+          "help": "Pourquoi c’est important pour elle.",
+          "example": "je n’aie pas à saisir mes informations"
         },
         "statement": {
-          "label": "Story"
+          "label": "Story",
+          "help": "Construite à partir des trois champs ci-dessus."
         },
         "description": {
-          "label": "Description"
+          "label": "Description",
+          "help": "Tout ce dont l’équipe a besoin au-delà de la story.",
+          "example": "L’écran de scan ouvre la caméra arrière et affiche un cadre pour la carte."
         },
         "acceptance_criteria": {
           "label": "Critères d’acceptation",
@@ -711,34 +828,51 @@
             "when": "Quand",
             "then": "Alors",
             "text": "Ou avec vos mots"
-          }
+          },
+          "example": "une carte d’identité valide | je la scanne | mon nom et ma date de naissance sont remplis"
         },
         "rules": {
-          "label": "Règles métier appliquées"
+          "label": "Règles métier appliquées",
+          "help": "Règles de la spécification qui s’appliquent à cette story.",
+          "example": "FS-0001/RULE-01 (ou saisissez une règle : « Un document expiré est refusé »)"
         },
         "priority": {
-          "label": "Priorité"
+          "label": "Priorité",
+          "help": "1 est le plus urgent, 4 le moins."
         },
         "story_points": {
-          "label": "Points de story"
+          "label": "Points de story",
+          "help": "L’estimation de l’effort par l’équipe."
         },
         "ready_checklist": {
           "label": "Definition of Ready",
           "help": "Toutes les entrées doivent être cochées avant la soumission."
         },
         "business_analyst": {
-          "label": "Business Analyst"
+          "label": "Business Analyst",
+          "help": "Rédige la story et répond aux questions."
         },
         "design_links": {
-          "label": "Liens de maquettes"
+          "label": "Liens de maquettes",
+          "help": "Liens vers les maquettes ou fichiers de design.",
+          "example": "https://design.example/onboarding/scan"
         },
         "iteration": {
-          "label": "Itération"
+          "label": "Itération",
+          "help": "Le sprint prévu pour cette story.",
+          "example": "Sprint 14"
         },
         "attachments": {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "guide": {
+        "purpose": "Une user story est un petit morceau de valeur que l’équipe peut construire en un sprint, raconté du point de vue de l’utilisateur.",
+        "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’une Feature approuvée.",
+        "approver": "Approuvée par le Product Owner selon les règles par défaut.",
+        "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
+        "next": "Une fois approuvée, la story est prête pour le sprint de l’équipe (la synchronisation Azure DevOps arrive en version 2)."
       }
     }
   },
@@ -1087,7 +1221,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "open": "Notifications, {{count}} non lue(s)",
+    "open": "Notifications {{count}} non lue(s)",
     "readAll": "Tout marquer comme lu",
     "none": "Rien de nouveau.",
     "mention": "{{name}} vous a mentionné sur {{code}}",
@@ -1097,7 +1231,8 @@
     "item_approved": "{{name}} a approuvé {{code}}",
     "item_changes_requested": "{{name}} a demandé des modifications sur {{code}}",
     "item_rejected": "{{name}} a rejeté {{code}}",
-    "settingsLink": "Paramètres des e-mails"
+    "settingsLink": "Paramètres des e-mails",
+    "unread": "non lue(s)"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -1455,5 +1590,48 @@
     "none": "Aucun export pour le moment.",
     "again": "Télécharger à nouveau",
     "template": "modèle {{version}}"
+  },
+  "help": {
+    "title": "Aide",
+    "nav": "Aide",
+    "intro": "Comment fonctionne la plateforme, ce que chaque étape demande et qui fait quoi. Chaque formulaire montre aussi une aide à côté de chaque champ, et un exemple pour les champs à saisir.",
+    "lifecycleTitle": "Les cinq étapes",
+    "lifecycle": "Le travail va d’une demande métier à un Epic, ses Features, leurs spécifications fonctionnelles et les user stories. Chaque élément a son formulaire, ses versions, ses revues et son approbation. Un élément ne peut partir que d’un parent approuvé.",
+    "guideTitle": "Guide : {{stage}}",
+    "purpose": "De quoi il s’agit",
+    "writer": "Qui le rédige",
+    "approver": "Qui l’approuve",
+    "tips": "Conseils",
+    "next": "Et ensuite",
+    "showGuide": "Afficher le guide de cette étape",
+    "hideGuide": "Masquer le guide",
+    "example": "Exemple",
+    "showExample": "Voir un exemple",
+    "exampleFor": "Exemple pour {{field}}",
+    "rolesTitle": "Rôles",
+    "statusesTitle": "Statuts",
+    "statuses": {
+      "draft": "En cours de rédaction. Seuls le responsable et les contributeurs peuvent le modifier.",
+      "in_review": "Soumis : approbateurs et relecteurs l’examinent. Il ne peut pas changer.",
+      "changes_requested": "Un approbateur a demandé des modifications. Le responsable modifie et soumet à nouveau.",
+      "approved": "Validé et verrouillé. Rouvrez-le pour créer une nouvelle version.",
+      "rejected": "Refusé définitivement.",
+      "superseded": "Une ancienne version approuvée, remplacée par une plus récente."
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "q1": "Est-ce que je perds mon travail si je ferme la page ?",
+      "a1": "Non. Les brouillons s’enregistrent automatiquement peu après la fin de la saisie ; la page affiche « Enregistré ».",
+      "q2": "Pourquoi ne puis-je pas approuver mon propre élément ?",
+      "a2": "Personne n’approuve un travail qu’il a rédigé ou modifié. La plateforme sollicite un approbateur suppléant si besoin.",
+      "q3": "Que vérifie la soumission ?",
+      "a3": "Les champs obligatoires et les contrôles de l’étape. Les erreurs doivent être corrigées ; les avertissements peuvent être acceptés avec « Soumettre quand même ».",
+      "q4": "Comment modifier quelque chose d’approuvé ?",
+      "a4": "Le responsable le rouvre. Cela crée une nouvelle version brouillon ; la version approuvée reste dans l’historique.",
+      "q5": "Puis-je rédiger en français et partager en anglais ?",
+      "a5": "Chaque élément enregistre sa langue de rédaction. Les exports affichent les libellés dans la langue choisie ; le texte lui-même n’est pas traduit.",
+      "q6": "Qui peut voir les données de mon entreprise ?",
+      "a6": "Seules les personnes de votre entreprise, sur les projets dont elles font partie. Le support de la plateforme ne peut consulter qu’avec un accès en lecture seule, limité dans le temps et inscrit dans votre journal d’audit."
+    }
   }
 }

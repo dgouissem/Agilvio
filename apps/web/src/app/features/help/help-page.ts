@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { PROJECT_ROLES } from '../../core/api.models';
+import { StageGuide } from './stage-guide';
+
+/** Knowledge centre basics (US-418): stage guides, statuses, roles and common questions, in English and French. */
+@Component({
+  selector: 'app-help-page',
+  imports: [StageGuide, TranslocoDirective],
+  templateUrl: './help-page.html',
+  styleUrl: './help-page.scss',
+})
+export class HelpPage {
+  protected readonly stages = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
+  protected readonly statuses = ['draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'];
+  protected readonly roles = PROJECT_ROLES;
+  protected readonly faq = [1, 2, 3, 4, 5, 6];
+}

@@ -198,3 +198,16 @@ app-form-field.flag-warning {
   gap: 8px;
   margin: 8px 0 16px;
 }
+.stage-guide {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+.stage-guide summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.stage-guide[open] summary {
+  margin-bottom: 8px;
+}

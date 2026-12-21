@@ -44,4 +44,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test -w apps/web
+      # Fails above the bundle budget in angular.json (US-420).
       - run: npm run build -w apps/web
+      - name: Install the browser for the checks
+        run: npx -w apps/web playwright install --with-deps chromium
+      - name: Accessibility scan (WCAG 2.2 AA) and page-load budget
+        run: node apps/web/e2e/a11y-perf.mjs
+
+  supply-chain:
+    name: Licences, SBOM and vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Licence scan
+        run: node scripts/licence-check.mjs --report licence-report.csv
+      - name: Software bill of materials (CycloneDX)
+        run: npm sbom --omit dev --sbom-format cyclonedx > sbom.cdx.json
+      - name: Vulnerability scan (shipped packages, high and critical)
+        run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supply-chain-reports
+          path: |
+            licence-report.csv
+            sbom.cdx.json
