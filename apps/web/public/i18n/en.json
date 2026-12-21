@@ -57,7 +57,8 @@
     "NO_PARENT_STAGE": "This kind of item does not start from another one.",
     "WRONG_PARENT_STAGE": "This item cannot be started from that one.",
     "ALREADY_LINKED": "This record is already linked to this item.",
-    "RISK_ONLY": "Likelihood, impact and mitigation are for risks only."
+    "RISK_ONLY": "Likelihood, impact and mitigation are for risks only.",
+    "SAME_ITEM": "An item cannot be linked to itself."
   },
   "shell": {
     "company": "Company",
@@ -255,7 +256,9 @@
       "record_updated": "Changed a risk, dependency or decision",
       "record_closed": "Closed a risk, dependency or decision",
       "record_linked": "Linked a risk, dependency or decision to an item",
-      "record_unlinked": "Unlinked a risk, dependency or decision from an item"
+      "record_unlinked": "Unlinked a risk, dependency or decision from an item",
+      "item_link_added": "Linked two items",
+      "item_link_removed": "Removed a link between two items"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1387,5 +1390,43 @@
     "next": "Next",
     "pageOf": "Page {{page}} of {{pages}}",
     "pageSize": "Per page"
+  },
+  "trace": {
+    "title": "Traceability",
+    "up": "Where it came from",
+    "down": "What came of it",
+    "noUp": "Nothing above: this item starts the chain.",
+    "noDown": "Nothing below yet.",
+    "uncovered": {
+      "title": "Requirements with no user story yet: {{count}}",
+      "hint": "Write a story for each, or remove the requirement if it is no longer needed."
+    },
+    "links": {
+      "title": "Other links",
+      "none": "No other links.",
+      "start": "Add a link",
+      "type": "Link",
+      "item": "Item",
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Relates to",
+        "in": "Relates to"
+      },
+      "depends_on": {
+        "out": "Depends on",
+        "in": "Is needed by"
+      },
+      "duplicates": {
+        "out": "Duplicates",
+        "in": "Is duplicated by"
+      },
+      "replaces": {
+        "out": "Replaces",
+        "in": "Is replaced by"
+      }
+    }
   }
 }

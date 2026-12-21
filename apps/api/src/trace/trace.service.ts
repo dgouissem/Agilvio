@@ -1,0 +1,212 @@
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { z } from 'zod';
+import { PermissionService } from '../access/permission.service.js';
+import { decide, type Stage } from '../access/permissions.js';
+import { AuditService } from '../audit/audit.service.js';
+import type { TenantContext } from '../common/request-context.js';
+import { TenantDb, type Tx } from '../db/tenant-db.service.js';
+import { ItemsService } from '../items/items.service.js';
+import { parentIds } from '../items/parents.js';
+
+export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
+
+const linkInput = z.object({ toItemId: z.uuid(), type: z.enum(LINK_TYPES) });
+
+interface Node {
+  id: string;
+  projectId: string;
+  code: string;
+  title: string;
+  stage: string;
+  status: string;
+}
+type Tree = Node & { children: Tree[] };
+type Data = Record<string, unknown>;
+
+/** Request → Epic → Feature → specification and story: four steps at most. */
+const MAX_DEPTH = 4;
+
+/**
+ * Traceability (Epic 4, F4.3): from any item, where it came from and what
+ * came of it through the forms' parent links (US-412), the specification
+ * requirements no story covers yet (US-413), and other links between items,
+ * many-to-many and typed (US-414).
+ */
+@Injectable()
+export class TraceService {
+  constructor(
+    private readonly db: TenantDb,
+    private readonly permissions: PermissionService,
+    private readonly audit: AuditService,
+    private readonly items: ItemsService,
+  ) {}
+
+  async trace(ctx: TenantContext, projectId: string, itemId: string) {
+    const facts = await this.items.assertReader(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const all = await this.projectItems(tx, projectId);
+      const self = all.get(itemId);
+      if (!self) throw new NotFoundException({ code: 'NOT_FOUND' });
+
+      const parentsOf = (id: string) => {
+        const i = all.get(id)!;
+        return parentIds(i.stage, i.data).filter((p) => all.has(p));
+      };
+      const children = new Map<string, string[]>();
+      for (const i of all.values()) {
+        for (const p of parentIds(i.stage, i.data)) children.set(p, [...(children.get(p) ?? []), i.id]);
+      }
+      const grow = (id: string, next: (id: string) => string[], depth: number, seen: Set<string>): Tree[] =>
+        depth >= MAX_DEPTH
+          ? []
+          : next(id)
+              .filter((n) => all.has(n) && !seen.has(n))
+              .sort((a, b) => all.get(a)!.code.localeCompare(all.get(b)!.code))
+              .map((n) => ({ ...node(all.get(n)!), children: grow(n, next, depth + 1, new Set([...seen, n])) }));
+
+      const links = await tx.itemLink.findMany({
+        where: { OR: [{ fromItemId: itemId }, { toItemId: itemId }] },
+        orderBy: { createdAt: 'asc' },
+      });
+
+      return {
+        item: node(self),
+        up: grow(itemId, parentsOf, 0, new Set([itemId])),
+        down: grow(itemId, (id) => children.get(id) ?? [], 0, new Set([itemId])),
+        links: links
+          .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))
+          .map((l) => {
+            const out = l.fromItemId === itemId;
+            return { id: l.id, type: l.type, direction: out ? ('out' as const) : ('in' as const), item: node(all.get(out ? l.toItemId : l.fromItemId)!) };
+          }),
+        uncovered: this.uncovered(self, all),
+        canEdit: decide(facts, 'edit', self.stage as Stage).allowed,
+      };
+    });
+  }
+
+  /** Adds a typed link from this item to another of the same project (US-414). */
+  async link(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(linkInput, raw);
+    const from = await this.assertEditor(ctx, projectId, itemId);
+    if (input.toItemId === itemId) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: [{ field: 'toItemId', code: 'SAME_ITEM' }] });
+    return this.db.withTenant(ctx, async (tx) => {
+      const to = await tx.item.findFirst({ where: { id: input.toItemId, projectId }, select: { code: true } });
+      if (!to) throw new NotFoundException({ code: 'NOT_FOUND' });
+      const exists = await tx.itemLink.findFirst({ where: { fromItemId: itemId, toItemId: input.toItemId, type: input.type } });
+      if (exists) throw new ConflictException({ code: 'ALREADY_LINKED' });
+      const link = await tx.itemLink.create({
+        data: { tenantId: ctx.tenantId, fromItemId: itemId, toItemId: input.toItemId, type: input.type, createdById: ctx.userId },
+      });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'item_link.added',
+        recordType: 'Item',
+        recordId: itemId,
+        correlationId: ctx.correlationId,
+        details: { from: from.code, to: to.code, type: input.type },
+      });
+      return { id: link.id };
+    });
+  }
+
+  /** Removes a link; whoever may edit either end may. */
+  async unlink(ctx: TenantContext, projectId: string, itemId: string, linkId: string) {
+    await this.assertEditor(ctx, projectId, itemId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const link = await tx.itemLink.findFirst({
+        where: { id: linkId, OR: [{ fromItemId: itemId }, { toItemId: itemId }] },
+        select: { fromItemId: true, toItemId: true, type: true },
+      });
+      if (!link) throw new NotFoundException({ code: 'NOT_FOUND' });
+      await tx.itemLink.delete({ where: { id: linkId } });
+      const codes = await tx.item.findMany({ where: { id: { in: [link.fromItemId, link.toItemId] } }, select: { id: true, code: true } });
+      const code = (id: string) => codes.find((c) => c.id === id)?.code;
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'item_link.removed',
+        recordType: 'Item',
+        recordId: itemId,
+        correlationId: ctx.correlationId,
+        details: { from: code(link.fromItemId), to: code(link.toItemId), type: link.type },
+      });
+      return { removed: true };
+    });
+  }
+
+  /**
+   * US-413: requirements of a specification that no story points to yet.
+   * On a specification, its own; on a Feature, those of the specifications
+   * covering it. Rejected and replaced stories don't count.
+   */
+  private uncovered(self: ProjectItem, all: Map<string, ProjectItem>) {
+    if (self.stage !== 'functional_spec' && self.stage !== 'feature') return null;
+    const specs =
+      self.stage === 'functional_spec'
+        ? [self]
+        : [...all.values()].filter((i) => i.stage === 'functional_spec' && strings(i.data.features).includes(self.id));
+    const covered = new Set(
+      [...all.values()]
+        .filter((i) => i.stage === 'user_story' && i.status !== 'rejected' && i.status !== 'superseded')
+        .flatMap((i) => strings(i.data.requirements)),
+    );
+    return specs
+      .sort((a, b) => a.code.localeCompare(b.code))
+      .flatMap((spec) =>
+        rows(spec.data.requirements)
+          .filter((r) => typeof r.id === 'string' && !covered.has(`${spec.code}/${r.id}`))
+          .map((r) => ({ specId: spec.id, specCode: spec.code, id: r.id as string, text: typeof r.text === 'string' ? r.text : '' })),
+      );
+  }
+
+  /** Every item of the project with its latest version's data. */
+  private async projectItems(tx: Tx, projectId: string) {
+    const rows = await tx.item.findMany({
+      where: { projectId },
+      select: {
+        id: true,
+        projectId: true,
+        code: true,
+        title: true,
+        stage: true,
+        status: true,
+        versions: { orderBy: { number: 'desc' }, take: 1, select: { data: true } },
+      },
+    });
+    return new Map(rows.map(({ versions, ...i }) => [i.id, { ...i, data: (versions[0]?.data ?? {}) as Data }]));
+  }
+
+  private async assertEditor(ctx: TenantContext, projectId: string, itemId: string) {
+    const item = await this.db.withTenant(ctx, (tx) => tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true, code: true } }));
+    if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
+    await this.permissions.assertProject(ctx, projectId, 'edit', item.stage as Stage);
+    return item;
+  }
+}
+
+type ProjectItem = Node & { data: Data };
+
+function node(i: Node): Node {
+  return { id: i.id, projectId: i.projectId, code: i.code, title: i.title, stage: i.stage, status: i.status };
+}
+
+function strings(v: unknown): string[] {
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : typeof v === 'string' ? [v] : [];
+}
+
+function rows(v: unknown): Data[] {
+  return Array.isArray(v) ? v.filter((r): r is Data => !!r && typeof r === 'object') : [];
+}
+
+function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
+  const result = schema.safeParse(raw ?? {});
+  if (!result.success) {
+    throw new BadRequestException({
+      code: 'VALIDATION_FAILED',
+      fields: result.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })),
+    });
+  }
+  return result.data;
+}

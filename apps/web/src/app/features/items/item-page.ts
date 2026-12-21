@@ -21,6 +21,7 @@ import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
 import { RecordsPanel } from './records-panel';
+import { TracePanel } from './trace-panel';
 import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
@@ -39,7 +40,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TranslocoDirective],
+  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })

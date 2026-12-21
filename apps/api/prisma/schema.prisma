@@ -66,6 +66,7 @@ model Tenant {
   lists              TenantList[]
   projectRecords     ProjectRecord[]
   recordLinks        RecordLink[]
+  itemLinks          ItemLink[]
 
   @@map("tenants")
 }
@@ -270,6 +271,8 @@ model Item {
   history  ItemHistory[]
   comments Comment[]
   records  RecordLink[]
+  linksOut ItemLink[]   @relation("linkFrom")
+  linksIn  ItemLink[]   @relation("linkTo")
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -644,4 +647,25 @@ model RecordLink {
   @@id([recordId, itemId])
   @@index([tenantId, itemId])
   @@map("record_links")
+}
+
+/// Another link between two items of a project (US-414), besides the parent
+/// links of the forms: "depends on", "duplicates"... Read from both ends.
+model ItemLink {
+  id         String   @id @default(uuid()) @db.Uuid
+  tenantId   String   @map("tenant_id") @db.Uuid
+  fromItemId String   @map("from_item_id") @db.Uuid
+  toItemId   String   @map("to_item_id") @db.Uuid
+  /// relates_to, depends_on, duplicates or replaces.
+  type       String
+  createdById String  @map("created_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  from   Item   @relation("linkFrom", fields: [tenantId, fromItemId], references: [tenantId, id])
+  to     Item   @relation("linkTo", fields: [tenantId, toItemId], references: [tenantId, id])
+
+  @@unique([fromItemId, toItemId, type])
+  @@index([tenantId, toItemId])
+  @@map("item_links")
 }

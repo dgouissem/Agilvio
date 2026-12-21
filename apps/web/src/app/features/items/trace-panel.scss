@@ -1,0 +1,48 @@
+.trace {
+  max-width: 900px;
+  margin: 24px 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+h3 {
+  font-size: 15px;
+  margin: 12px 0 4px;
+}
+.tree {
+  margin: 0;
+  padding-left: 18px;
+  li {
+    margin: 4px 0;
+  }
+}
+.muted,
+.hint {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 13px;
+}
+.uncovered {
+  border-left: 4px solid var(--mat-sys-tertiary);
+  background: var(--mat-sys-surface-container);
+  padding: 8px 16px;
+  border-radius: 4px;
+  ul {
+    margin: 4px 0;
+  }
+}
+.link,
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin: 4px 0;
+}
+.wide {
+  flex: 1;
+}
+.error {
+  color: var(--mat-sys-error);
+}
