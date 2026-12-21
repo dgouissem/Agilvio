@@ -12,11 +12,13 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
+import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
+import { Comments } from './comments';
 import { FormField } from './form-field';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 
@@ -32,7 +34,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
+  imports: [Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -40,11 +42,14 @@ export class ItemPage {
   /** Route parameters. */
   readonly id = input.required<string>();
   readonly itemId = input.required<string>();
+  /** A comment to open and highlight, from a notification. */
+  readonly comment = input<string>();
 
   private readonly items = inject(ItemsApi);
   private readonly projects = inject(ProjectsApi);
   private readonly store = inject(CompanyStore);
   private readonly dialog = inject(MatDialog);
+  private readonly commentsApi = inject(CommentsApi);
 
   protected readonly tagsField = TAGS;
   protected readonly contributorsField = CONTRIBUTORS;
@@ -77,6 +82,27 @@ export class ItemPage {
   protected readonly pendingSubmit = signal<{ comment: string } | null>(null);
   protected readonly moving = signal(false);
   protected readonly moveError = signal<string | null>(null);
+
+  /** Comments on the item and its fields (US-215). */
+  protected readonly comments = signal<ItemComment[]>([]);
+  protected readonly commentError = signal<string | null>(null);
+  protected readonly canComment = computed(() => this.detail()?.permissions.includes('comment') ?? false);
+  protected readonly people = computed(() => this.members().map((m) => ({ id: m.id, displayName: m.displayName })));
+  /** The field holding the highlighted comment, opened on arrival. */
+  protected readonly highlightField = computed(() => {
+    const target = this.comments().find((c) => c.id === this.comment());
+    const root = target?.parentId ? this.comments().find((c) => c.id === target.parentId) : target;
+    return root?.field ?? null;
+  });
+  private readonly byField = computed(() => {
+    const map = new Map<string | null, ItemComment[]>();
+    for (const c of this.comments()) {
+      const root = c.parentId ? this.comments().find((p) => p.id === c.parentId) : c;
+      const key = root?.field ?? null;
+      map.set(key, [...(map.get(key) ?? []), c]);
+    }
+    return map;
+  });
   /** The draft changed since the check: its list may be out of date. */
   protected readonly checkStale = computed(() => {
     const result = this.checkResult();
@@ -126,6 +152,7 @@ export class ItemPage {
         this.items.choices(),
       ]);
       if (projectId !== this.id() || itemId !== this.itemId()) return;
+      void this.loadComments();
       this.members.set(members);
       this.choiceLists.set(choices);
       this.show(detail);
@@ -300,6 +327,41 @@ export class ItemPage {
       if (!handle?.(body)) this.moveError.set(errorKey(e));
     } finally {
       this.moving.set(false);
+    }
+  }
+
+  protected commentsFor(field: string | null) {
+    return this.byField().get(field) ?? [];
+  }
+
+  private async loadComments() {
+    try {
+      this.comments.set(await this.commentsApi.list(this.id(), this.itemId()));
+      this.commentError.set(null);
+      const target = this.comment();
+      if (target) setTimeout(() => document.getElementById(`comment-${target}`)?.scrollIntoView({ block: 'center' }), 300);
+    } catch (e) {
+      this.commentError.set(errorKey(e));
+    }
+  }
+
+  protected async addComment(event: { comment: NewComment; done: (ok: boolean) => void }) {
+    try {
+      const added = await this.commentsApi.add(this.id(), this.itemId(), event.comment);
+      this.comments.update((list) => [...list, added]);
+      event.done(true);
+    } catch {
+      event.done(false);
+    }
+  }
+
+  protected async resolveComment(event: { id: string; resolved: boolean }) {
+    try {
+      const updated = await this.commentsApi.setResolved(this.id(), this.itemId(), event.id, event.resolved);
+      this.comments.update((list) => list.map((c) => (c.id === updated.id ? updated : c)));
+      this.commentError.set(null);
+    } catch (e) {
+      this.commentError.set(errorKey(e));
     }
   }
 

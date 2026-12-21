@@ -1,0 +1,103 @@
+import { DatePipe } from '@angular/common';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { Router } from '@angular/router';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { CommentsApi, type AppNotification } from '../core/comments.api';
+import { CompanyStore } from '../core/company.store';
+
+/** Checks for new notifications this often while the app is open. */
+const REFRESH_MS = 60_000;
+
+/** The header's notification list: mentions in comments (US-216). */
+@Component({
+  selector: 'app-notification-bell',
+  imports: [DatePipe, MatButtonModule, MatMenuModule, TranslocoDirective],
+  template: `
+    <ng-container *transloco="let t">
+      <button
+        mat-button
+        type="button"
+        class="bell"
+        [matMenuTriggerFor]="menu"
+        (menuOpened)="refresh()"
+        [attr.aria-label]="t('notifications.open', { count: unread() })"
+      >
+        <span aria-hidden="true">{{ t('notifications.title') }}</span>
+        @if (unread()) {
+          <span class="badge" aria-hidden="true">{{ unread() }}</span>
+        }
+      </button>
+      <mat-menu #menu="matMenu" class="notifications-menu" xPosition="before">
+        <div class="menu-head" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+          <strong>{{ t('notifications.title') }}</strong>
+          @if (unread()) {
+            <button mat-button type="button" (click)="readAll()">{{ t('notifications.readAll') }}</button>
+          }
+        </div>
+        @for (n of list(); track n.id) {
+          <button mat-menu-item type="button" class="entry" [class.unread]="!n.readAt" (click)="open(n)">
+            <span class="line">{{ t('notifications.mention', { name: n.actorName ?? t('items.history.someone'), code: n.item?.code ?? '' }) }}</span>
+            @if (n.excerpt) {
+              <span class="excerpt">{{ n.excerpt }}</span>
+            }
+            <span class="when">{{ n.createdAt | date: 'short' }}</span>
+          </button>
+        } @empty {
+          <p class="none">{{ t('notifications.none') }}</p>
+        }
+      </mat-menu>
+    </ng-container>
+  `,
+  styles: `
+    .badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--mat-sys-error); color: var(--mat-sys-on-error); font-size: 12px; line-height: 18px; text-align: center; }
+    .menu-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px; }
+    .entry { height: auto; min-height: 48px; padding-top: 8px; padding-bottom: 8px; white-space: normal; }
+    .entry.unread .line { font-weight: 600; }
+    .line, .excerpt, .when { display: block; line-height: 1.4; }
+    .excerpt { font-size: 13px; color: var(--mat-sys-on-surface-variant); }
+    .when { font-size: 12px; color: var(--mat-sys-on-surface-variant); }
+    .none { padding: 8px 16px; margin: 0; color: var(--mat-sys-on-surface-variant); }
+  `,
+})
+export class NotificationBell {
+  private readonly api = inject(CommentsApi);
+  private readonly store = inject(CompanyStore);
+  private readonly router = inject(Router);
+  protected readonly list = signal<AppNotification[]>([]);
+  protected readonly unread = signal(0);
+
+  constructor() {
+    effect(() => {
+      // Each company has its own notifications.
+      if (this.store.activeTenantId()) void this.refresh();
+    });
+    const timer = setInterval(() => void this.refresh(), REFRESH_MS);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
+
+  async refresh() {
+    if (!this.store.activeTenantId()) return;
+    try {
+      const result = await this.api.notifications();
+      this.list.set(result.notifications);
+      this.unread.set(result.unread);
+    } catch {
+      // Keep the last list; the next refresh tries again.
+    }
+  }
+
+  protected async open(n: AppNotification) {
+    if (!n.readAt) await this.api.markRead(n.id).catch(() => undefined);
+    void this.refresh();
+    if (n.item) {
+      await this.router.navigate(['/projects', n.item.projectId, 'items', n.item.id], { queryParams: { comment: n.commentId } });
+    }
+  }
+
+  protected async readAll() {
+    await this.api.markAllRead().catch(() => undefined);
+    void this.refresh();
+  }
+}

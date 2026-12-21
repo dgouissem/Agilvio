@@ -40,7 +40,8 @@
     "MOVE_NOT_ALLOWED": "Cette étape n'est pas possible depuis le statut actuel de l'élément. Rechargez pour voir où il en est.",
     "OWNER_ONLY": "Seul le responsable de l'élément peut faire cela.",
     "CHECKS_FAILED": "Corrigez les problèmes listés avant de soumettre.",
-    "CHECKS_WARNINGS": "Lisez les avertissements, puis soumettez quand même si vous le souhaitez."
+    "CHECKS_WARNINGS": "Lisez les avertissements, puis soumettez quand même si vous le souhaitez.",
+    "RESOLVE_THREAD_START": "Résolvez le premier commentaire du fil."
   },
   "shell": {
     "company": "Entreprise",
@@ -220,7 +221,10 @@
       "item_reopened": "Élément rouvert",
       "item_superseded": "Version remplacée",
       "item_blocked": "Élément marqué comme bloqué",
-      "item_unblocked": "Blocage levé"
+      "item_unblocked": "Blocage levé",
+      "comment_added": "Commentaire ajouté",
+      "comment_resolved": "Commentaire résolu",
+      "comment_reopened": "Commentaire rouvert"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -233,7 +237,8 @@
       "SsoConnection": "Connexion Microsoft",
       "Item": "Élément",
       "TenantList": "Liste de l'entreprise",
-      "ItemFile": "Fichier"
+      "ItemFile": "Fichier",
+      "Comment": "Commentaire"
     }
   },
   "people": {
@@ -622,5 +627,30 @@
       "no_measurable_outcome": "Aucune mesure de succès, et le résultat attendu ne contient aucun chiffre. Les relecteurs pourraient demander comment le succès sera mesuré.",
       "date_soon": "La date souhaitée est dans moins de 30 jours."
     }
+  },
+  "comments": {
+    "count": "{{count}} commentaire(s), {{open}} ouvert(s)",
+    "add": "Commenter",
+    "addItem": "Commenter l'élément entier",
+    "itemTitle": "Commentaires sur l'élément entier",
+    "none": "Aucun commentaire pour l'instant.",
+    "reply": "Répondre",
+    "resolve": "Résoudre",
+    "reopen": "Rouvrir",
+    "resolvedBy": "Résolu par {{name}}",
+    "hide": "Masquer les commentaires",
+    "label": "Votre commentaire",
+    "replyLabel": "Votre réponse",
+    "post": "Publier",
+    "mentionHint": "Tapez @ et un nom pour mentionner un collègue ; il sera prévenu.",
+    "mentionList": "Personnes que vous pouvez mentionner",
+    "failed": "Impossible de publier le commentaire. Votre texte est conservé ; réessayez."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications, {{count}} non lue(s)",
+    "readAll": "Tout marquer comme lu",
+    "none": "Rien de nouveau.",
+    "mention": "{{name}} vous a mentionné sur {{code}}"
   }
 }

@@ -41,6 +41,9 @@
       }
     </nav>
 
+    @if (auth.signedIn() && store.activeCompany()) {
+      <app-notification-bell />
+    }
     @if (auth.signedIn()) {
       <span class="user">{{ store.me()?.user?.displayName }}</span>
       <button mat-stroked-button type="button" (click)="auth.logout()">{{ t('shell.signOut') }}</button>

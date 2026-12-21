@@ -1,0 +1,95 @@
+<ng-container *transloco="let t">
+  @if (field() !== null && !open()) {
+    <div class="toggle">
+      @if (threads().length) {
+        <button mat-button type="button" class="count" [attr.aria-expanded]="false" (click)="open.set(true)">
+          {{ t('comments.count', { count: threads().length, open: openCount() }) }}
+        </button>
+      } @else if (canComment()) {
+        <button mat-button type="button" class="count quiet" (click)="open.set(true); startWriting('new')">{{ t('comments.add') }}</button>
+      }
+    </div>
+  } @else {
+    <div class="comments" [class.field]="field() !== null">
+      @for (th of threads(); track th.comment.id) {
+        <article class="thread" [class.resolved]="th.comment.resolvedAt" [class.highlight]="highlight() === th.comment.id" [id]="'comment-' + th.comment.id">
+          @for (c of [th.comment].concat(th.replies); track c.id) {
+            <div class="comment" [class.reply]="c.parentId" [class.highlight]="highlight() === c.id" [id]="c.parentId ? 'comment-' + c.id : null">
+              <div class="meta">
+                <strong>{{ c.authorName ?? t('items.history.someone') }}</strong>
+                <span>{{ c.createdAt | date: 'medium' }}</span>
+                <span>{{ t('items.header.version', { number: c.versionNumber }) }}</span>
+              </div>
+              <p class="body">{{ c.body }}</p>
+            </div>
+          }
+          <div class="thread-actions">
+            @if (th.comment.resolvedAt) {
+              <span class="state">{{ t('comments.resolvedBy', { name: th.comment.resolvedByName ?? '' }) }}</span>
+            }
+            @if (canComment()) {
+              @if (writing() !== th.comment.id) {
+                <button mat-button type="button" (click)="startWriting(th.comment.id)">{{ t('comments.reply') }}</button>
+              }
+              <button mat-button type="button" (click)="resolve.emit({ id: th.comment.id, resolved: !th.comment.resolvedAt })">
+                {{ th.comment.resolvedAt ? t('comments.reopen') : t('comments.resolve') }}
+              </button>
+            }
+          </div>
+          @if (writing() === th.comment.id) {
+            <ng-container *ngTemplateOutlet="composer; context: { parentId: th.comment.id }" />
+          }
+        </article>
+      }
+
+      @if (canComment()) {
+        @if (writing() === 'new') {
+          <ng-container *ngTemplateOutlet="composer; context: { parentId: null }" />
+        } @else {
+          <button mat-stroked-button type="button" (click)="startWriting('new')">{{ t(field() === null ? 'comments.addItem' : 'comments.add') }}</button>
+        }
+      } @else if (!threads().length) {
+        <p class="state">{{ t('comments.none') }}</p>
+      }
+      @if (field() !== null) {
+        <button mat-button type="button" (click)="open.set(false); writing.set(null)">{{ t('comments.hide') }}</button>
+      }
+    </div>
+  }
+
+  <ng-template #composer let-parentId="parentId">
+    <div class="composer">
+      <mat-form-field class="full" subscriptSizing="dynamic">
+        <mat-label>{{ t(parentId ? 'comments.replyLabel' : 'comments.label') }}</mat-label>
+        <textarea
+          #box
+          matInput
+          rows="3"
+          maxlength="4000"
+          [value]="text()"
+          (input)="typed(box)"
+          (click)="typed(box)"
+          (keydown)="keydown($event, box)"
+          [attr.aria-describedby]="'mention-hint'"
+        ></textarea>
+      </mat-form-field>
+      <p class="hint" id="mention-hint">{{ t('comments.mentionHint') }}</p>
+      @if (suggestions().length) {
+        <ul class="suggestions" role="listbox" [attr.aria-label]="t('comments.mentionList')">
+          @for (p of suggestions(); track p.id) {
+            <li role="option" [attr.aria-selected]="$first">
+              <button type="button" (mousedown)="$event.preventDefault()" (click)="pick(p, box)">{{ p.displayName }}</button>
+            </li>
+          }
+        </ul>
+      }
+      @if (failed()) {
+        <p class="error" role="alert">{{ t('comments.failed') }}</p>
+      }
+      <div class="composer-actions">
+        <button mat-button type="button" (click)="writing.set(null)">{{ t('common.cancel') }}</button>
+        <button mat-flat-button type="button" [disabled]="!text().trim() || sending()" (click)="send(parentId)">{{ t('comments.post') }}</button>
+      </div>
+    </div>
+  </ng-template>
+</ng-container>
