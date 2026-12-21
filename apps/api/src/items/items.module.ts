@@ -14,11 +14,13 @@ import { ReviewRemindersService } from '../reviews/review-reminders.service.js';
 import { ReviewRounds } from '../reviews/review-rounds.js';
 import { ReviewsController } from '../reviews/reviews.controller.js';
 import { ReviewsService } from '../reviews/reviews.service.js';
+import { RecordsController } from '../records/records.controller.js';
+import { RecordsService } from '../records/records.service.js';
 
 @Module({
   imports: [ApprovalsModule],
-  controllers: [ItemsController, FormsController, NotificationsController, ReviewsController],
-  providers: [ItemsService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
+  controllers: [ItemsController, FormsController, NotificationsController, ReviewsController, RecordsController],
+  providers: [ItemsService, RecordsService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
   exports: [ItemsService, ItemMovesService, ReviewRemindersService, EmailDispatcherService],
 })
 export class ItemsModule {}

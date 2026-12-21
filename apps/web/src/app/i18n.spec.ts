@@ -97,6 +97,11 @@ describe('audit log labels', () => {
     'approval_rules.draft_discarded',
     'review.decided',
     'review.reviewer_invited',
+    'record.created',
+    'record.updated',
+    'record.closed',
+    'record.linked',
+    'record.unlinked',
   ];
 
   it('every audited action has a label in both languages', () => {

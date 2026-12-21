@@ -55,7 +55,9 @@
     "CANNOT_COMMENT": "Le rôle de cette personne ne permet pas de commenter cette étape.",
     "ALREADY_INVITED": "Cette personne est déjà invitée.",
     "NO_PARENT_STAGE": "Ce type d’élément ne se crée pas depuis un autre.",
-    "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci."
+    "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci.",
+    "ALREADY_LINKED": "Cet élément est déjà lié.",
+    "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques."
   },
   "shell": {
     "company": "Entreprise",
@@ -246,7 +248,12 @@
       "approval_rules_published": "A publié de nouvelles règles d'approbation",
       "approval_rules_draft_discarded": "A abandonné des règles d'approbation non publiées",
       "review_decided": "A donné une décision de revue",
-      "review_reviewer_invited": "A invité un relecteur"
+      "review_reviewer_invited": "A invité un relecteur",
+      "record_created": "A créé un risque, une dépendance ou une décision",
+      "record_updated": "A modifié un risque, une dépendance ou une décision",
+      "record_closed": "A clôturé un risque, une dépendance ou une décision",
+      "record_linked": "A lié un risque, une dépendance ou une décision à un élément",
+      "record_unlinked": "A retiré un risque, une dépendance ou une décision d’un élément"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -261,7 +268,8 @@
       "TenantList": "Liste de l'entreprise",
       "ItemFile": "Fichier",
       "Comment": "Commentaire",
-      "ApprovalRuleSet": "Règles d'approbation"
+      "ApprovalRuleSet": "Règles d'approbation",
+      "ProjectRecord": "Risque, dépendance ou décision"
     }
   },
   "people": {
@@ -1233,5 +1241,62 @@
       "item_rejected": "Un élément que vous avez rédigé est rejeté",
       "mention": "Quelqu'un vous mentionne dans un commentaire"
     }
+  },
+  "records": {
+    "title": "Risques, dépendances et décisions",
+    "intro": "Partagés dans le projet : ce qui est ajouté ici apparaît aussi sur les éléments créés à partir de celui-ci.",
+    "none": "Rien de lié pour l’instant.",
+    "inheritedTitle": "Hérités des éléments parents",
+    "via": "Depuis {{codes}}",
+    "kinds": {
+      "risk": "Risque",
+      "dependency": "Dépendance",
+      "decision": "Décision"
+    },
+    "add": {
+      "risk": "Ajouter un risque",
+      "dependency": "Ajouter une dépendance",
+      "decision": "Consigner une décision"
+    },
+    "linkExisting": "Lier un existant",
+    "chooseExisting": "Choisissez un élément de ce projet",
+    "link": "Lier",
+    "unlink": "Retirer",
+    "edit": "Modifier",
+    "close": "Clôturer",
+    "reopen": "Rouvrir",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "statuses": {
+      "open": "Ouvert",
+      "closed": "Clôturé"
+    },
+    "levels": {
+      "low": "Faible",
+      "medium": "Moyen",
+      "high": "Élevé"
+    },
+    "fields": {
+      "title": "Titre",
+      "description": "Description",
+      "owner": "Responsable",
+      "likelihood": "Probabilité",
+      "impact": "Impact",
+      "mitigation": "Atténuation",
+      "dueDate": {
+        "dependency": "Nécessaire le",
+        "decision": "Décidée le",
+        "risk": "À revoir le"
+      }
+    },
+    "riskLine": "Probabilité : {{likelihood}} ; impact : {{impact}}",
+    "owner": "Responsable : {{name}}",
+    "due": {
+      "dependency": "Nécessaire le {{date}}",
+      "decision": "Décidée le {{date}}",
+      "risk": "À revoir le {{date}}"
+    },
+    "loadFailed": "Impossible de charger les risques, dépendances et décisions.",
+    "mitigationLine": "Atténuation : {{text}}"
   }
 }
