@@ -48,3 +48,13 @@ describe.each(languages)('form labels in %s', (_lang, tree) => {
     expect(ERROR_CODES.filter((c) => typeof lookup(tree, ['formErrors', c]) !== 'string')).toEqual([]);
   });
 });
+
+describe.each(languages)('check messages in %s', (_lang, tree) => {
+  it('"required" and every declared check have a message', () => {
+    expect(typeof lookup(tree, ['checks', 'required'])).toBe('string');
+    const missing = allForms().flatMap((form) =>
+      (form.checks ?? []).filter((c) => typeof lookup(tree, ['checks', form.key, c.id]) !== 'string').map((c) => `${form.key}.${c.id}`),
+    );
+    expect(missing).toEqual([]);
+  });
+});

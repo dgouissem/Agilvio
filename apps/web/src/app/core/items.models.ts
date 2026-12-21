@@ -29,11 +29,32 @@ export type FieldDefinition =
   | (Base & { type: 'attachments' })
   | (Base & { type: 'checklist'; items: { tenantList: string } });
 
+export interface CheckDefinition {
+  id: string;
+  severity: 'error' | 'warning';
+  field: string;
+}
+
 export interface FormDefinition {
   key: string;
   version: number;
   codePrefix: string;
   fields: FieldDefinition[];
+  /** Checks on Submit besides "required"; the conditions stay on the server. */
+  checks?: CheckDefinition[];
+}
+
+/** One finding of the checks on Submit (US-209). */
+export interface CheckFinding {
+  /** 'required', or the id of a declared check. */
+  check: string;
+  field: string;
+}
+
+export interface CheckResult {
+  revision: number;
+  errors: CheckFinding[];
+  warnings: CheckFinding[];
 }
 
 export interface ListEntry {

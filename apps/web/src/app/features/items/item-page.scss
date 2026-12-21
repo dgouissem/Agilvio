@@ -76,3 +76,46 @@
 .state.error {
   color: var(--mat-sys-error);
 }
+.checks {
+  max-width: 900px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border-left: 4px solid var(--mat-sys-error);
+  background: var(--mat-sys-surface-container-low);
+}
+.checks.passed {
+  border-left-color: var(--mat-sys-primary);
+}
+.checks h2 {
+  font-size: 15px;
+  margin: 8px 0 4px;
+}
+.checks ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.checks li.error::marker {
+  color: var(--mat-sys-error);
+}
+.finding {
+  border: 0;
+  padding: 2px 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--mat-sys-outline);
+}
+app-form-field.flag-error,
+app-form-field.flag-warning {
+  display: block;
+  border-left: 3px solid var(--mat-sys-error);
+  padding-left: 8px;
+  scroll-margin: 80px;
+}
+app-form-field.flag-warning {
+  border-left-color: var(--mat-sys-tertiary);
+}

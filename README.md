@@ -28,6 +28,7 @@ catalogue (kept outside this repository).
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 | F2.1 Stage and form definitions | US-201 versioned form definitions, US-202 all field types, US-203 labels in both languages, US-204 company lists | Done; business request is the first form |
 | F2.2 Drafts and autosave | US-205 autosave, US-206 colleague conflict, US-207 title-only drafts, US-208 attachments | Done |
+| F2.3 Checks on Submit | US-209 errors block and warnings do not, each pointing to its field; US-210 checks declared per form as data | Done; a **Check** button runs them until Submit arrives with F2.4 |
 
 ## Run it locally
 

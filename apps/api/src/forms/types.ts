@@ -6,6 +6,7 @@
  * stays the same in every language.
  */
 import type { Stage } from '../access/permissions.js';
+import type { CheckDefinition } from './checks.js';
 
 /** Lists the platform defines; their entries are translated keys. */
 export type ChoiceListKey =
@@ -75,4 +76,6 @@ export interface FormDefinition {
   /** Item code prefix, such as BR for BR-0012. */
   codePrefix: string;
   fields: FieldDefinition[];
+  /** Checks on Submit besides "required" (US-210), in the order shown. */
+  checks?: CheckDefinition[];
 }
