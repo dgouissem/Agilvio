@@ -1,0 +1,53 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { APP_SETTINGS } from '../app-settings';
+import type { ItemStatus } from './items.models';
+
+export type LinkType = 'relates_to' | 'depends_on' | 'duplicates' | 'replaces';
+
+export interface TraceNode {
+  id: string;
+  projectId: string;
+  code: string;
+  title: string;
+  stage: string;
+  status: ItemStatus;
+}
+
+export type TraceTree = TraceNode & { children: TraceTree[] };
+
+/** Traceability of one item (US-412 to US-414). */
+export interface Trace {
+  item: TraceNode;
+  /** Where it came from: parents, their parents... */
+  up: TraceTree[];
+  /** What came of it: children, their children... */
+  down: TraceTree[];
+  links: { id: string; type: LinkType; direction: 'out' | 'in'; item: TraceNode }[];
+  /** Specification requirements no story covers yet; null for other stages. */
+  uncovered: { specId: string; specCode: string; id: string; text: string }[] | null;
+  canEdit: boolean;
+}
+
+@Injectable({ providedIn: 'root' })
+export class TraceApi {
+  private readonly http = inject(HttpClient);
+  private readonly api = APP_SETTINGS.apiUrl;
+
+  private item(projectId: string, itemId: string) {
+    return `${this.api}/projects/${projectId}/items/${itemId}`;
+  }
+
+  get(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<Trace>(`${this.item(projectId, itemId)}/trace`));
+  }
+
+  link(projectId: string, itemId: string, toItemId: string, type: LinkType) {
+    return firstValueFrom(this.http.post<{ id: string }>(`${this.item(projectId, itemId)}/links`, { toItemId, type }));
+  }
+
+  unlink(projectId: string, itemId: string, linkId: string) {
+    return firstValueFrom(this.http.delete<{ removed: boolean }>(`${this.item(projectId, itemId)}/links/${linkId}`));
+  }
+}

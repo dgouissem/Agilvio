@@ -57,7 +57,8 @@
     "NO_PARENT_STAGE": "Ce type d’élément ne se crée pas depuis un autre.",
     "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci.",
     "ALREADY_LINKED": "Cet élément est déjà lié.",
-    "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques."
+    "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques.",
+    "SAME_ITEM": "Un élément ne peut pas être lié à lui-même."
   },
   "shell": {
     "company": "Entreprise",
@@ -255,7 +256,9 @@
       "record_updated": "A modifié un risque, une dépendance ou une décision",
       "record_closed": "A clôturé un risque, une dépendance ou une décision",
       "record_linked": "A lié un risque, une dépendance ou une décision à un élément",
-      "record_unlinked": "A retiré un risque, une dépendance ou une décision d’un élément"
+      "record_unlinked": "A retiré un risque, une dépendance ou une décision d’un élément",
+      "item_link_added": "A lié deux éléments",
+      "item_link_removed": "A retiré un lien entre deux éléments"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1387,5 +1390,43 @@
     "next": "Suivante",
     "pageOf": "Page {{page}} sur {{pages}}",
     "pageSize": "Par page"
+  },
+  "trace": {
+    "title": "Traçabilité",
+    "up": "D’où il vient",
+    "down": "Ce qui en découle",
+    "noUp": "Rien au-dessus : cet élément ouvre la chaîne.",
+    "noDown": "Rien en dessous pour l’instant.",
+    "uncovered": {
+      "title": "Exigences sans user story pour l’instant : {{count}}",
+      "hint": "Écrivez une story pour chacune, ou retirez l’exigence si elle n’est plus utile."
+    },
+    "links": {
+      "title": "Autres liens",
+      "none": "Aucun autre lien.",
+      "start": "Ajouter un lien",
+      "type": "Lien",
+      "item": "Élément",
+      "add": "Ajouter",
+      "remove": "Retirer"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Est lié à",
+        "in": "Est lié à"
+      },
+      "depends_on": {
+        "out": "Dépend de",
+        "in": "Est nécessaire à"
+      },
+      "duplicates": {
+        "out": "Est un doublon de",
+        "in": "A pour doublon"
+      },
+      "replaces": {
+        "out": "Remplace",
+        "in": "Est remplacé par"
+      }
+    }
   }
 }

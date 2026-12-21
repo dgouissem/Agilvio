@@ -1,0 +1,94 @@
+<ng-container *transloco="let t">
+  <section class="trace" aria-labelledby="trace-heading">
+    <h2 id="trace-heading">{{ t('trace.title') }}</h2>
+
+    <ng-template #tree let-nodes>
+      <ul class="tree">
+        @for (n of nodes; track n.id) {
+          <li>
+            <a [routerLink]="['/projects', n.projectId, 'items', n.id]">{{ n.code }}</a>
+            {{ n.title }}
+            <span class="muted">{{ t('items.stages.' + n.stage) }} · {{ t('items.statuses.' + n.status) }}</span>
+            @if (n.children.length) {
+              <ng-container *ngTemplateOutlet="tree; context: { $implicit: n.children }" />
+            }
+          </li>
+        }
+      </ul>
+    </ng-template>
+
+    @if (data(); as d) {
+      @if (d.uncovered?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.uncovered.title', { count: d.uncovered!.length }) }}</strong>
+          <ul>
+            @for (u of d.uncovered; track u.specCode + u.id) {
+              <li>
+                <a [routerLink]="['/projects', d.item.projectId, 'items', u.specId]">{{ u.specCode }}</a> {{ u.id }}: {{ u.text }}
+              </li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.uncovered.hint') }}</p>
+        </div>
+      }
+
+      <div class="columns">
+        <div>
+          <h3>{{ t('trace.up') }}</h3>
+          @if (d.up.length) {
+            <ng-container *ngTemplateOutlet="tree; context: { $implicit: d.up }" />
+          } @else {
+            <p class="muted">{{ t('trace.noUp') }}</p>
+          }
+        </div>
+        <div>
+          <h3>{{ t('trace.down') }}</h3>
+          @if (d.down.length) {
+            <ng-container *ngTemplateOutlet="tree; context: { $implicit: d.down }" />
+          } @else {
+            <p class="muted">{{ t('trace.noDown') }}</p>
+          }
+        </div>
+      </div>
+
+      <h3>{{ t('trace.links.title') }}</h3>
+      @for (l of d.links; track l.id) {
+        <p class="link">
+          <span>{{ t('trace.types.' + l.type + '.' + l.direction) }}</span>
+          <a [routerLink]="['/projects', l.item.projectId, 'items', l.item.id]">{{ l.item.code }}</a>
+          {{ l.item.title }}
+          @if (d.canEdit) {
+            <button mat-button type="button" [disabled]="busy()" (click)="removeLink(l.id)">{{ t('trace.links.remove') }}</button>
+          }
+        </p>
+      } @empty {
+        <p class="muted">{{ t('trace.links.none') }}</p>
+      }
+      @if (d.canEdit) {
+        @if (candidates(); as items) {
+          <div class="add">
+            <mat-form-field>
+              <mat-label>{{ t('trace.links.type') }}</mat-label>
+              <mat-select [(ngModel)]="linkType" name="linkType">
+                @for (type of types; track type) { <mat-option [value]="type">{{ t('trace.types.' + type + '.out') }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field class="wide">
+              <mat-label>{{ t('trace.links.item') }}</mat-label>
+              <mat-select [(ngModel)]="linkTo" name="linkTo">
+                @for (i of items; track i.id) { <mat-option [value]="i.id">{{ i.code }} {{ i.title }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+            <button mat-button type="button" (click)="candidates.set(null)">{{ t('common.cancel') }}</button>
+            <button mat-flat-button type="button" [disabled]="busy() || !linkTo" (click)="addLink()">{{ t('trace.links.add') }}</button>
+          </div>
+        } @else {
+          <button mat-stroked-button type="button" (click)="startLink()">{{ t('trace.links.start') }}</button>
+        }
+      }
+    }
+    @if (error(); as key) {
+      <p role="alert" class="error">{{ t(key) }}</p>
+    }
+  </section>
+</ng-container>
