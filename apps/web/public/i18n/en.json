@@ -696,7 +696,8 @@
     "review_reminder": "Reminder: {{code}} is waiting for your approval",
     "item_approved": "{{name}} approved {{code}}",
     "item_changes_requested": "{{name}} requested changes on {{code}}",
-    "item_rejected": "{{name}} rejected {{code}}"
+    "item_rejected": "{{name}} rejected {{code}}",
+    "settingsLink": "Email settings"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -840,5 +841,19 @@
     "mineTitle": "Waiting for my review",
     "asApprover": "to approve",
     "asReviewer": "for your comments"
+  },
+  "emailSettings": {
+    "title": "Email notifications",
+    "intro": "Choose which notifications also come by email for {{company}}. You always see them in the Notifications menu.",
+    "saved": "Saved.",
+    "kinds": {
+      "review_requested": "You are asked to approve an item",
+      "review_reminder": "Reminder when a review is overdue",
+      "review_invited": "You are invited to review an item",
+      "item_approved": "An item you wrote is approved",
+      "item_changes_requested": "Changes are requested on an item you wrote",
+      "item_rejected": "An item you wrote is rejected",
+      "mention": "Someone mentions you in a comment"
+    }
   }
 }

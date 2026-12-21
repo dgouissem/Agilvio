@@ -696,7 +696,8 @@
     "review_reminder": "Rappel : {{code}} attend votre approbation",
     "item_approved": "{{name}} a approuvé {{code}}",
     "item_changes_requested": "{{name}} a demandé des modifications sur {{code}}",
-    "item_rejected": "{{name}} a rejeté {{code}}"
+    "item_rejected": "{{name}} a rejeté {{code}}",
+    "settingsLink": "Paramètres des e-mails"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -840,5 +841,19 @@
     "mineTitle": "En attente de ma revue",
     "asApprover": "à approuver",
     "asReviewer": "pour vos commentaires"
+  },
+  "emailSettings": {
+    "title": "Notifications par e-mail",
+    "intro": "Choisissez les notifications que vous recevez aussi par e-mail pour {{company}}. Vous les voyez toujours dans le menu Notifications.",
+    "saved": "Enregistré.",
+    "kinds": {
+      "review_requested": "Votre approbation est demandée sur un élément",
+      "review_reminder": "Rappel quand une revue est en retard",
+      "review_invited": "Vous êtes invité à relire un élément",
+      "item_approved": "Un élément que vous avez rédigé est approuvé",
+      "item_changes_requested": "Des modifications sont demandées sur un élément que vous avez rédigé",
+      "item_rejected": "Un élément que vous avez rédigé est rejeté",
+      "mention": "Quelqu'un vous mentionne dans un commentaire"
+    }
   }
 }

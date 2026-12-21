@@ -64,6 +64,15 @@ export class CommentsApi {
     return firstValueFrom(this.http.post(`${this.api}/notifications/${id}/read`, {}));
   }
 
+  /** US-316: which notifications also come by email, by kind. */
+  emailSettings() {
+    return firstValueFrom(this.http.get<{ email: Record<string, boolean> }>(`${this.api}/notifications/settings`));
+  }
+
+  saveEmailSettings(email: Record<string, boolean>) {
+    return firstValueFrom(this.http.put<{ email: Record<string, boolean> }>(`${this.api}/notifications/settings`, { email }));
+  }
+
   markAllRead() {
     return firstValueFrom(this.http.post(`${this.api}/notifications/read-all`, {}));
   }

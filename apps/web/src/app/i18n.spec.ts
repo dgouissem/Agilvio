@@ -111,4 +111,14 @@ describe('audit log labels', () => {
       for (const type of RECORD_TYPES) expect(entries[`audit.recordTypes.${type}`], type).toBeTruthy();
     }
   });
+
+  it('every notification kind has a menu line and an email setting in both languages', async () => {
+    const { NOTIFICATION_KINDS } = await import('./features/notification-settings/notification-settings-page');
+    for (const entries of Object.values(languages)) {
+      for (const kind of NOTIFICATION_KINDS) {
+        expect(entries[`notifications.${kind}`], kind).toBeTruthy();
+        expect(entries[`emailSettings.kinds.${kind}`], kind).toBeTruthy();
+      }
+    }
+  });
 });
