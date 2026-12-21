@@ -1,0 +1,65 @@
+/** US-408 / US-409: the dashboard and the 12-stage navigator. */
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+import en from '../../../../public/i18n/en.json';
+import { WorkApi, type Dashboard } from '../../core/work.api';
+import { ProjectDashboard } from './project-dashboard';
+
+const LATER = ['ux_ui_design', 'technical_spec', 'development_preparation', 'test_strategy', 'implementation', 'qa_validation', 'acceptance_release'];
+const ref = { id: 'i1', projectId: 'p1', code: 'BR-0001', title: 'Mobile account opening', stage: 'business_request', status: 'draft' as const };
+
+const data: Dashboard = {
+  totals: { items: 2, approved: 1, inReview: 0, blocked: 1, overdueReviews: 0 },
+  navigator: [
+    {
+      stage: 'business_request',
+      number: 1,
+      later: false,
+      total: 2,
+      byStatus: { not_started: 0, draft: 1, in_review: 0, changes_requested: 0, approved: 1, rejected: 0, superseded: 0 },
+      filledIn: 2,
+      approved: 1,
+      blocked: 1,
+      done: false,
+    },
+    ...['epic', 'feature', 'functional_spec', 'user_story'].map((stage, i) => ({
+      stage,
+      number: i + 2,
+      later: false as const,
+      total: 0,
+      byStatus: { not_started: 0, draft: 0, in_review: 0, changes_requested: 0, approved: 0, rejected: 0, superseded: 0 },
+      filledIn: 0,
+      approved: 0,
+      blocked: 0,
+      done: false,
+    })),
+    ...LATER.map((stage, i) => ({ stage, number: i + 6, later: true as const })),
+  ],
+  blocked: [{ ...ref, reason: 'Waiting on legal', since: null }],
+  overdueReviews: [],
+  recent: [{ item: ref, action: 'blocked', versionNumber: 1, toStatus: null, actorName: 'Paula Owner', at: '2026-12-21T10:00:00Z' }],
+};
+
+describe('ProjectDashboard', () => {
+  it('shows the 12 stages, filled in apart from approved, later stages marked, and blockers with reasons', async () => {
+    TestBed.configureTestingModule({
+      imports: [ProjectDashboard, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+      providers: [provideRouter([]), { provide: WorkApi, useValue: { dashboard: async () => data } }],
+    });
+    const fixture = TestBed.createComponent(ProjectDashboard);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('.navigator li')).toHaveLength(12);
+    expect(el.querySelectorAll('.navigator li.later')).toHaveLength(7);
+    const first = el.querySelector('.navigator li')!.textContent!;
+    expect(first).toContain('1 of 2 approved');
+    expect(first).toContain('2 of 2 filled in');
+    expect(el.textContent).toContain('Acceptance and release');
+    expect(el.textContent).toContain('Why: Waiting on legal');
+    expect(el.textContent).toContain('Paula Owner marked the item as blocked');
+  });
+});

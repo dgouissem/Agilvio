@@ -23,6 +23,8 @@
     }
 
     @if (canReadItems()) {
+      <app-project-dashboard [projectId]="id()" [refresh]="items()" />
+
       <section aria-labelledby="items-heading" class="items">
         <div class="section-head">
           <h2 id="items-heading">{{ t('items.title') }}</h2>

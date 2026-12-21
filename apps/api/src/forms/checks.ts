@@ -94,6 +94,15 @@ export function runChecks(form: FormDefinition, ctx: CheckContext): CheckFinding
   );
 }
 
+/**
+ * Required fields still empty: "filled in" on the navigator (US-409), kept
+ * apart from approval, as an item can be complete but not yet approved.
+ */
+export function missingRequired(form: FormDefinition, data: Record<string, unknown>): string[] {
+  const ctx = { data } as CheckContext;
+  return form.fields.filter((f) => isRequiredNow(f, ctx) && !hasEnough(f, data[f.key])).map((f) => f.key);
+}
+
 function isRequiredNow(field: FieldDefinition, ctx: CheckContext) {
   if (field.required || field.minItems) return true;
   if (field.requiredWhen) return field.requiredWhen.in.includes(String(ctx.data[field.requiredWhen.field] ?? ''));

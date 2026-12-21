@@ -1,0 +1,103 @@
+<ng-container *transloco="let t">
+  <h1>{{ t('search.title') }}</h1>
+  <form class="filters" (ngSubmit)="applyText()" role="search">
+    <mat-form-field class="words">
+      <mat-label>{{ t('search.words') }}</mat-label>
+      <input matInput name="q" [(ngModel)]="words" maxlength="120" />
+      <mat-hint>{{ t('search.wordsHint') }}</mat-hint>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ t('search.project') }}</mat-label>
+      <mat-select [value]="query().projectId ?? ''" (selectionChange)="setProject($event.value)">
+        <mat-option value="">{{ t('search.all') }}</mat-option>
+        @for (p of store.projects() ?? []; track p.id) {
+          <mat-option [value]="p.id">{{ p.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ t('search.type') }}</mat-label>
+      <mat-select [value]="query().stage ?? ''" (selectionChange)="set({ stage: $event.value || undefined })">
+        <mat-option value="">{{ t('search.all') }}</mat-option>
+        @for (s of stages; track s) { <mat-option [value]="s">{{ t('items.stages.' + s) }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ t('search.status') }}</mat-label>
+      <mat-select [value]="query().status ?? ''" (selectionChange)="set({ status: $event.value || undefined })">
+        <mat-option value="">{{ t('search.all') }}</mat-option>
+        @for (s of statuses; track s) { <mat-option [value]="s">{{ t('items.statuses.' + s) }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ t('search.owner') }}</mat-label>
+      <mat-select [value]="query().ownerId ?? ''" (selectionChange)="set({ ownerId: $event.value || undefined })">
+        <mat-option value="">{{ t('search.anyone') }}</mat-option>
+        @if (myId(); as me) { <mat-option [value]="me">{{ t('search.me') }}</mat-option> }
+        @for (m of members(); track m.id) {
+          @if (m.id !== myId()) { <mat-option [value]="m.id">{{ m.displayName }}</mat-option> }
+        }
+      </mat-select>
+      @if (!query().projectId) { <mat-hint>{{ t('search.ownerHint') }}</mat-hint> }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ t('search.tag') }}</mat-label>
+      <input matInput name="tag" [(ngModel)]="tag" maxlength="40" />
+    </mat-form-field>
+    <mat-checkbox [checked]="!!query().blocked" (change)="set({ blocked: $event.checked || undefined })">{{ t('search.blocked') }}</mat-checkbox>
+    <div class="buttons">
+      <button mat-flat-button type="submit">{{ t('search.go') }}</button>
+      <button mat-button type="button" (click)="clear()">{{ t('search.clear') }}</button>
+    </div>
+  </form>
+
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  } @else if (result(); as r) {
+    <p class="count" role="status">{{ t('search.count', { count: r.total }) }}</p>
+    @if (r.items.length) {
+      <table mat-table [dataSource]="r.items" class="results">
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef>{{ t('items.code') }}</th>
+          <td mat-cell *matCellDef="let i"><a [routerLink]="['/projects', i.projectId, 'items', i.id]">{{ i.code }}</a></td>
+        </ng-container>
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>{{ t('items.titleField') }}</th>
+          <td mat-cell *matCellDef="let i">
+            {{ i.title }}<br /><span class="muted">{{ t('items.stages.' + i.stage) }}</span>
+            @if (i.blockedReason) { <br /><span class="blocked">{{ t('items.blocked.reason', { reason: i.blockedReason }) }}</span> }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ t('items.status') }}</th>
+          <td mat-cell *matCellDef="let i">{{ t('items.statuses.' + i.status) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="owner">
+          <th mat-header-cell *matHeaderCellDef>{{ t('items.owner') }}</th>
+          <td mat-cell *matCellDef="let i">{{ i.ownerName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="project">
+          <th mat-header-cell *matHeaderCellDef>{{ t('search.project') }}</th>
+          <td mat-cell *matCellDef="let i">{{ i.projectName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="updated">
+          <th mat-header-cell *matHeaderCellDef>{{ t('items.updated') }}</th>
+          <td mat-cell *matCellDef="let i">{{ i.updatedAt | date: 'short' }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+      <nav class="pager" [attr.aria-label]="t('search.pages')">
+        <button mat-button type="button" [disabled]="r.page <= 1" (click)="goTo(r.page - 1)">{{ t('search.previous') }}</button>
+        <span>{{ t('search.pageOf', { page: r.page, pages: pages() }) }}</span>
+        <button mat-button type="button" [disabled]="r.page >= pages()" (click)="goTo(r.page + 1)">{{ t('search.next') }}</button>
+        <mat-form-field class="size">
+          <mat-label>{{ t('search.pageSize') }}</mat-label>
+          <mat-select [value]="r.pageSize" (selectionChange)="set({ pageSize: $event.value })">
+            @for (n of pageSizes; track n) { <mat-option [value]="n">{{ n }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+      </nav>
+    }
+  }
+</ng-container>

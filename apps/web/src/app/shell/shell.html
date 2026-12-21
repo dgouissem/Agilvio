@@ -23,6 +23,8 @@
     @if (auth.signedIn() && store.activeCompany(); as company) {
       <nav class="sections" [attr.aria-label]="t('shell.sections')">
         <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ t('shell.projects') }}</a>
+        <a mat-button routerLink="/my-work" routerLinkActive="active">{{ t('shell.myWork') }}</a>
+        <a mat-button routerLink="/search" routerLinkActive="active">{{ t('shell.search') }}</a>
         @if (company.tenantAdmin) {
           <a mat-button routerLink="/people" routerLinkActive="active">{{ t('shell.people') }}</a>
           <a mat-button routerLink="/settings" routerLinkActive="active">{{ t('shell.settings') }}</a>

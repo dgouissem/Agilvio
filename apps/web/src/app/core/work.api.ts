@@ -1,0 +1,90 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { APP_SETTINGS } from '../app-settings';
+import type { ItemStatus } from './items.models';
+
+export interface ItemRef {
+  id: string;
+  projectId: string;
+  code: string;
+  title: string;
+  stage: string;
+  status: ItemStatus;
+  ownerName?: string | null;
+  projectName?: string;
+}
+
+export type NavigatorStage =
+  | { stage: string; number: number; later: true }
+  | {
+      stage: string;
+      number: number;
+      later: false;
+      total: number;
+      byStatus: Record<ItemStatus, number>;
+      /** Every required field has a value; not the same as approved. */
+      filledIn: number;
+      approved: number;
+      blocked: number;
+      done: boolean;
+    };
+
+/** The project dashboard (US-408) and its 12-stage navigator (US-409). */
+export interface Dashboard {
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number };
+  navigator: NavigatorStage[];
+  blocked: (ItemRef & { reason: string; since: string | null })[];
+  overdueReviews: { item: ItemRef; reviewerName: string | null; kind: 'approver' | 'reviewer'; dueAt: string }[];
+  recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];
+}
+
+/** One line of My work (US-410). */
+export interface WorkEntry {
+  type: 'approve' | 'review' | 'draft' | 'rework' | 'mention';
+  item: ItemRef & { projectName: string };
+  dueAt: string | null;
+  overdue: boolean;
+  at: string | null;
+  commentId?: string | null;
+  actorName?: string | null;
+}
+
+export interface SearchQuery {
+  q?: string;
+  projectId?: string;
+  stage?: string;
+  status?: string;
+  ownerId?: string;
+  tag?: string;
+  blocked?: boolean;
+  page: number;
+  pageSize: number;
+}
+
+export interface SearchResult {
+  total: number;
+  page: number;
+  pageSize: number;
+  items: (ItemRef & { projectName: string; blockedReason: string | null; updatedAt: string })[];
+}
+
+@Injectable({ providedIn: 'root' })
+export class WorkApi {
+  private readonly http = inject(HttpClient);
+  private readonly api = APP_SETTINGS.apiUrl;
+
+  dashboard(projectId: string) {
+    return firstValueFrom(this.http.get<Dashboard>(`${this.api}/projects/${projectId}/dashboard`));
+  }
+
+  myWork() {
+    return firstValueFrom(this.http.get<WorkEntry[]>(`${this.api}/me/work`));
+  }
+
+  search(query: SearchQuery) {
+    const params: Record<string, string> = {};
+    for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== '' && v !== null) params[k] = String(v);
+    return firstValueFrom(this.http.get<SearchResult>(`${this.api}/items/search`, { params }));
+  }
+}

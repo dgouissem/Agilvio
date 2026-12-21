@@ -1,0 +1,75 @@
+<ng-container *transloco="let t">
+  @if (data(); as d) {
+    <section class="dashboard" aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">{{ t('dashboard.title') }}</h2>
+      <dl class="totals">
+        <div><dt>{{ t('dashboard.totals.items') }}</dt><dd>{{ d.totals.items }}</dd></div>
+        <div><dt>{{ t('dashboard.totals.inReview') }}</dt><dd>{{ d.totals.inReview }}</dd></div>
+        <div><dt>{{ t('dashboard.totals.approved') }}</dt><dd>{{ d.totals.approved }}</dd></div>
+        <div [class.alert]="d.totals.blocked"><dt>{{ t('dashboard.totals.blocked') }}</dt><dd>{{ d.totals.blocked }}</dd></div>
+        <div [class.alert]="d.totals.overdueReviews"><dt>{{ t('dashboard.totals.overdueReviews') }}</dt><dd>{{ d.totals.overdueReviews }}</dd></div>
+      </dl>
+
+      <h3 id="navigator-heading">{{ t('dashboard.navigator.title') }}</h3>
+      <ol class="navigator" aria-labelledby="navigator-heading">
+        @for (s of d.navigator; track s.stage) {
+          <li class="stage" [class.later]="s.later" [class.done]="!s.later && s.done">
+            <span class="number">{{ s.number }}</span>
+            <span class="name">{{ t('lifecycle.' + s.stage) }}</span>
+            @if (s.later) {
+              <span class="note">{{ t('dashboard.navigator.later') }}</span>
+            } @else if (s.total === 0) {
+              <span class="note">{{ t('dashboard.navigator.none') }}</span>
+            } @else {
+              <span class="line">{{ t('dashboard.navigator.approved', { approved: s.approved, total: s.total }) }}</span>
+              <span class="line muted">{{ t('dashboard.navigator.filledIn', { count: s.filledIn, total: s.total }) }}</span>
+              @if (open(s)) { <span class="line muted">{{ t('dashboard.navigator.open', { count: open(s) }) }}</span> }
+              @if (s.blocked) { <span class="line alert">{{ t('dashboard.navigator.blocked', { count: s.blocked }) }}</span> }
+              @if (s.done) { <span class="badge">{{ t('dashboard.navigator.done') }}</span> }
+            }
+          </li>
+        }
+      </ol>
+
+      <div class="columns">
+        <section aria-labelledby="blocked-heading">
+          <h3 id="blocked-heading">{{ t('dashboard.blocked.title') }}</h3>
+          @for (b of d.blocked; track b.id) {
+            <p class="entry">
+              <a [routerLink]="['/projects', b.projectId, 'items', b.id]">{{ b.code }} {{ b.title }}</a>
+              <span class="muted">{{ t('dashboard.blocked.reason', { reason: b.reason }) }}@if (b.since) { · {{ b.since | date: 'mediumDate' }} }</span>
+            </p>
+          } @empty {
+            <p class="muted">{{ t('dashboard.blocked.none') }}</p>
+          }
+        </section>
+        <section aria-labelledby="overdue-heading">
+          <h3 id="overdue-heading">{{ t('dashboard.overdue.title') }}</h3>
+          @for (r of d.overdueReviews; track r.item.id + r.reviewerName) {
+            <p class="entry">
+              <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }} {{ r.item.title }}</a>
+              <span class="muted">{{ t('dashboard.overdue.line', { name: r.reviewerName ?? '?', date: (r.dueAt | date: 'mediumDate') }) }}</span>
+            </p>
+          } @empty {
+            <p class="muted">{{ t('dashboard.overdue.none') }}</p>
+          }
+        </section>
+        <section aria-labelledby="recent-heading">
+          <h3 id="recent-heading">{{ t('dashboard.recent.title') }}</h3>
+          @for (r of d.recent; track $index) {
+            <p class="entry">
+              <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }}</a>
+              {{ t('items.history.' + r.action, { name: r.actorName ?? t('items.history.someone'), number: r.versionNumber }) }}
+              <span class="muted">· {{ r.at | date: 'short' }}</span>
+            </p>
+          } @empty {
+            <p class="muted">{{ t('dashboard.recent.none') }}</p>
+          }
+        </section>
+      </div>
+    </section>
+  }
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  }
+</ng-container>

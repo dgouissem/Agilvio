@@ -15,6 +15,7 @@ import { CompanyStore } from '../../core/company.store';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { ItemsApi } from '../../core/items.api';
 import type { ItemSummary } from '../../core/items.models';
+import { ProjectDashboard } from './project-dashboard';
 import { NewItemDialog, type NewItemData } from '../items/new-item-dialog';
 import { MemberDialog, type MemberDialogData } from './member-dialog';
 
@@ -23,7 +24,7 @@ const STAGE_ORDER = ['business_request', 'epic', 'feature', 'functional_spec', '
 
 @Component({
   selector: 'app-project-page',
-  imports: [ApprovalProblems, DatePipe, MatButtonModule, MatChipsModule, MatMenuModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatChipsModule, MatMenuModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })

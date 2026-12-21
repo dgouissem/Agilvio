@@ -1,0 +1,37 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  mat-form-field {
+    width: 200px;
+  }
+  .words {
+    width: 320px;
+  }
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+.results {
+  width: 100%;
+}
+.muted,
+.count {
+  color: var(--mat-sys-on-surface-variant);
+}
+.blocked,
+.error {
+  color: var(--mat-sys-error);
+}
+.pager {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+  .size {
+    width: 120px;
+  }
+}

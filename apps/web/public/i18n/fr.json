@@ -69,7 +69,9 @@
     "settings": "Paramètres de l'entreprise",
     "audit": "Journal d'audit",
     "people": "Personnes",
-    "approvalRules": "Règles d'approbation"
+    "approvalRules": "Règles d'approbation",
+    "myWork": "Mon travail",
+    "search": "Recherche"
   },
   "welcome": {
     "title": "Bienvenue",
@@ -1298,5 +1300,92 @@
     },
     "loadFailed": "Impossible de charger les risques, dépendances et décisions.",
     "mitigationLine": "Atténuation : {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Demande métier",
+    "epic": "Epic",
+    "feature": "Feature",
+    "functional_spec": "Spécification fonctionnelle",
+    "user_story": "User stories",
+    "ux_ui_design": "Design UX/UI",
+    "technical_spec": "Spécification technique",
+    "development_preparation": "Préparation du développement",
+    "test_strategy": "Stratégie et cas de test",
+    "implementation": "Réalisation",
+    "qa_validation": "Validation QA",
+    "acceptance_release": "Recette et mise en production"
+  },
+  "dashboard": {
+    "title": "Où en est le projet",
+    "totals": {
+      "items": "Éléments",
+      "inReview": "En revue",
+      "approved": "Approuvés",
+      "blocked": "Bloqués",
+      "overdueReviews": "Revues en retard"
+    },
+    "navigator": {
+      "title": "Les 12 étapes",
+      "later": "Version ultérieure",
+      "none": "Rien pour l’instant",
+      "approved": "{{approved}} sur {{total}} approuvés",
+      "filledIn": "{{count}} sur {{total}} remplis",
+      "open": "{{count}} en cours",
+      "blocked": "{{count}} bloqués",
+      "done": "Étape terminée"
+    },
+    "blocked": {
+      "title": "Bloqués",
+      "reason": "Pourquoi : {{reason}}",
+      "none": "Rien n’est bloqué."
+    },
+    "overdue": {
+      "title": "Revues en retard",
+      "line": "{{name}}, attendue le {{date}}",
+      "none": "Aucune revue en retard."
+    },
+    "recent": {
+      "title": "Derniers changements",
+      "none": "Aucun changement pour l’instant."
+    }
+  },
+  "work": {
+    "title": "Mon travail",
+    "intro": "Vos brouillons, les revues qui vous attendent et les mentions, dans cette entreprise. Les plus urgents d’abord.",
+    "none": "Rien ne vous attend. Bravo.",
+    "counts": "{{reviews}} revues, {{drafts}} brouillons, {{mentions}} mentions",
+    "types": {
+      "approve": "À approuver",
+      "review": "À relire",
+      "draft": "Brouillon",
+      "rework": "Modifications demandées",
+      "mention": "Mention"
+    },
+    "mentionedBy": "{{name}} vous a mentionné",
+    "dueBy": "à faire pour le {{date}}",
+    "overdue": "en retard depuis le {{date}}"
+  },
+  "search": {
+    "title": "Recherche",
+    "words": "Mots du titre ou du code",
+    "wordsHint": "Par exemple « onboarding » ou « FE-0003 »",
+    "project": "Projet",
+    "type": "Type",
+    "status": "Statut",
+    "owner": "Propriétaire",
+    "ownerHint": "Choisissez un projet pour choisir d’autres personnes",
+    "anyone": "Tout le monde",
+    "me": "Moi",
+    "tag": "Étiquette",
+    "blocked": "Bloqués seulement",
+    "all": "Tous",
+    "go": "Rechercher",
+    "clear": "Effacer",
+    "count": "{{count}} éléments trouvés",
+    "pages": "Pages de résultats",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "pageOf": "Page {{page}} sur {{pages}}",
+    "pageSize": "Par page"
   }
 }
