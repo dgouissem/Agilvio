@@ -119,3 +119,51 @@ app-form-field.flag-warning {
 app-form-field.flag-warning {
   border-left-color: var(--mat-sys-tertiary);
 }
+.blocked {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 13px;
+  font-weight: 600;
+}
+.blocked-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 900px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+.record {
+  max-width: 900px;
+  margin-top: 32px;
+}
+.record h2 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+.versions,
+.history {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.versions li,
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+}
+.when {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
+}
+.history q {
+  flex-basis: 100%;
+  color: var(--mat-sys-on-surface-variant);
+}

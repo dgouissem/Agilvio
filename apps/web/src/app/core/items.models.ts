@@ -74,6 +74,9 @@ export interface ItemSummary {
   code: string;
   title: string;
   status: ItemStatus;
+  /** Set while the item is flagged Blocked (US-212). */
+  blockedReason: string | null;
+  blockedAt: string | null;
   ownerId: string;
   createdAt: string;
   updatedAt: string;
@@ -91,6 +94,8 @@ export interface ItemDetail {
   version: {
     id: string;
     number: number;
+    status: ItemStatus;
+    submittedAt: string | null;
     formKey: string;
     formVersion: number;
     contentLanguage: 'en' | 'fr';
@@ -106,6 +111,47 @@ export interface ItemDetail {
   files: ItemFileInfo[];
   canEdit: boolean;
   permissions: string[];
+  /** Moves this person may make now (US-211 to US-213). */
+  moves: { submit: boolean; withdraw: boolean; reopen: boolean; block: boolean };
+  versions: VersionSummary[];
+  history: HistoryEntry[];
+}
+
+export interface VersionSummary {
+  number: number;
+  status: ItemStatus;
+  submittedAt: string | null;
+  decidedAt: string | null;
+  createdAt: string;
+}
+
+export interface HistoryEntry {
+  versionNumber: number;
+  /** submitted, withdrawn, approved, changes_requested, rejected, reopened, superseded, blocked, unblocked */
+  action: string;
+  fromStatus: ItemStatus | null;
+  toStatus: ItemStatus | null;
+  comment: string | null;
+  actorName: string | null;
+  at: string;
+}
+
+/** One version as it was saved, to compare with another (US-214). */
+export interface VersionDetail {
+  number: number;
+  status: ItemStatus;
+  formKey: string;
+  formVersion: number;
+  contentLanguage: 'en' | 'fr';
+  contributorIds: string[];
+  tags: string[];
+  data: Record<string, unknown>;
+  submittedAt: string | null;
+  decidedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  form: FormDefinition;
+  lists: TenantLists;
 }
 
 export interface DraftInput {

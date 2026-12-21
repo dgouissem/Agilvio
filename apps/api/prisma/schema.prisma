@@ -55,6 +55,7 @@ model Tenant {
   itemVersions       ItemVersion[]
   itemCounters       ItemCounter[]
   itemFiles          ItemFile[]
+  itemHistory        ItemHistory[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -233,24 +234,30 @@ enum ItemStatus {
 /// (design decision 1: each item has its own stage). The form content lives in
 /// its versions; this row holds what lists and dashboards need.
 model Item {
-  id          String     @id @default(uuid()) @db.Uuid
-  tenantId    String     @map("tenant_id") @db.Uuid
-  projectId   String     @map("project_id") @db.Uuid
+  id            String     @id @default(uuid()) @db.Uuid
+  tenantId      String     @map("tenant_id") @db.Uuid
+  projectId     String     @map("project_id") @db.Uuid
   /// business_request, epic, feature, functional_spec or user_story.
-  stage       String
+  stage         String
   /// Readable code per company, such as BR-0012.
-  code        String
-  title       String
-  ownerId     String     @map("owner_id") @db.Uuid
-  status      ItemStatus @default(draft)
-  createdById String     @map("created_by") @db.Uuid
-  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  code          String
+  title         String
+  ownerId       String     @map("owner_id") @db.Uuid
+  /// Status of the latest version, kept in step by the API.
+  status        ItemStatus @default(draft)
+  /// The Blocked flag (US-212): can sit on any status; set with a reason.
+  blockedReason String?    @map("blocked_reason")
+  blockedById   String?    @map("blocked_by") @db.Uuid
+  blockedAt     DateTime?  @map("blocked_at") @db.Timestamptz(3)
+  createdById   String     @map("created_by") @db.Uuid
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant   Tenant        @relation(fields: [tenantId], references: [id])
   project  Project       @relation(fields: [tenantId, projectId], references: [tenantId, id])
   versions ItemVersion[]
   files    ItemFile[]
+  history  ItemHistory[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -262,33 +269,62 @@ model Item {
 /// (Epic 2, F2.4). The data is checked against the form definition named by
 /// form_key and form_version on every save.
 model ItemVersion {
-  id              String   @id @default(uuid()) @db.Uuid
-  tenantId        String   @map("tenant_id") @db.Uuid
-  itemId          String   @map("item_id") @db.Uuid
+  id              String     @id @default(uuid()) @db.Uuid
+  tenantId        String     @map("tenant_id") @db.Uuid
+  itemId          String     @map("item_id") @db.Uuid
   number          Int
-  formKey         String   @map("form_key")
-  formVersion     Int      @map("form_version")
-  contentLanguage Language @map("content_language")
-  contributorIds  String[] @map("contributor_ids") @db.Uuid
+  /// Draft and Changes requested may change; every other status is locked
+  /// by a database trigger.
+  status          ItemStatus @default(draft)
+  submittedAt     DateTime?  @map("submitted_at") @db.Timestamptz(3)
+  submittedById   String?    @map("submitted_by") @db.Uuid
+  decidedAt       DateTime?  @map("decided_at") @db.Timestamptz(3)
+  formKey         String     @map("form_key")
+  formVersion     Int        @map("form_version")
+  contentLanguage Language   @map("content_language")
+  contributorIds  String[]   @map("contributor_ids") @db.Uuid
   tags            String[]
-  data            Json     @default("{}")
+  data            Json       @default("{}")
   /// Company lists (goals, Definition of Ready) as they were when this
   /// version left Draft. Null while a draft: drafts use the current lists.
   lists           Json?
   /// Everyone who saved this version: "nobody approves their own work".
-  editorIds       String[] @map("editor_ids") @db.Uuid
+  editorIds       String[]   @map("editor_ids") @db.Uuid
   /// Who saved last, for the "a colleague changed this draft" message.
-  updatedById     String?  @map("updated_by") @db.Uuid
+  updatedById     String?    @map("updated_by") @db.Uuid
   /// Raised on every save; a save based on an older value is refused.
-  revision        Int      @default(1)
-  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  revision        Int        @default(1)
+  createdAt       DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
   item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
 
   @@unique([tenantId, itemId, number])
   @@map("item_versions")
+}
+
+/// Every status move and Blocked change of an item (US-211, US-212): who,
+/// when, and the comment given. Append-only.
+model ItemHistory {
+  id            String      @id @default(uuid()) @db.Uuid
+  tenantId      String      @map("tenant_id") @db.Uuid
+  itemId        String      @map("item_id") @db.Uuid
+  versionNumber Int         @map("version_number")
+  /// submitted, withdrawn, approved, changes_requested, rejected, reopened,
+  /// superseded, blocked or unblocked.
+  action        String
+  fromStatus    ItemStatus? @map("from_status")
+  toStatus      ItemStatus? @map("to_status")
+  comment       String?
+  actorId       String      @map("actor_id") @db.Uuid
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, itemId, createdAt])
+  @@map("item_history")
 }
 
 /// Last number used for each item code prefix (BR, EP, FE, FS, US).

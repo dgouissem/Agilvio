@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
+import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, HostListener, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -16,6 +18,7 @@ import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDeta
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { FormField } from './form-field';
+import { MoveDialog, type MoveDialogData } from './move-dialog';
 
 type FieldErrors = Record<string, { path: string; code: string }[]>;
 
@@ -41,6 +44,7 @@ export class ItemPage {
   private readonly items = inject(ItemsApi);
   private readonly projects = inject(ProjectsApi);
   private readonly store = inject(CompanyStore);
+  private readonly dialog = inject(MatDialog);
 
   protected readonly tagsField = TAGS;
   protected readonly contributorsField = CONTRIBUTORS;
@@ -69,6 +73,10 @@ export class ItemPage {
   protected readonly checkResult = signal<CheckResult | null>(null);
   protected readonly checking = signal(false);
   protected readonly checkFailed = signal(false);
+  /** Submit stopped on warnings: the comment, until the person submits anyway. */
+  protected readonly pendingSubmit = signal<{ comment: string } | null>(null);
+  protected readonly moving = signal(false);
+  protected readonly moveError = signal<string | null>(null);
   /** The draft changed since the check: its list may be out of date. */
   protected readonly checkStale = computed(() => {
     const result = this.checkResult();
@@ -108,6 +116,8 @@ export class ItemPage {
     this.problem.set(null);
     this.fieldErrors.set({});
     this.checkResult.set(null);
+    this.pendingSubmit.set(null);
+    this.moveError.set(null);
     this.autosave.reset();
     try {
       const [detail, members, choices] = await Promise.all([
@@ -214,6 +224,82 @@ export class ItemPage {
       this.checkFailed.set(true);
     } finally {
       this.checking.set(false);
+    }
+  }
+
+  /** Submit (US-211): saves, asks for a comment, then the API runs the checks. */
+  protected async submit() {
+    if (!(await this.saved())) return;
+    const comment = await this.ask({ move: 'submit', required: false, maxLength: 2000 });
+    if (comment === undefined) return;
+    await this.sendSubmit(comment, false);
+  }
+
+  /** After the person read the warnings. */
+  protected async submitAnyway() {
+    const pending = this.pendingSubmit();
+    if (pending) await this.sendSubmit(pending.comment, true);
+  }
+
+  private async sendSubmit(comment: string, acceptWarnings: boolean) {
+    await this.move(
+      () => this.items.submit(this.id(), this.itemId(), { revision: this.revision(), comment: comment || undefined, acceptWarnings }),
+      (body) => {
+        if (body?.code !== 'CHECKS_FAILED' && body?.code !== 'CHECKS_WARNINGS') return false;
+        this.checkResult.set({ revision: this.revision(), errors: body.errors ?? [], warnings: body.warnings ?? [] });
+        this.pendingSubmit.set(body.code === 'CHECKS_WARNINGS' ? { comment } : null);
+        return true;
+      },
+    );
+  }
+
+  protected async withdraw() {
+    const comment = await this.ask({ move: 'withdraw', required: false, maxLength: 2000 });
+    if (comment !== undefined) await this.move(() => this.items.withdraw(this.id(), this.itemId(), comment || undefined));
+  }
+
+  /** Reopen (US-213): a new draft version; the approved one stays on record. */
+  protected async reopen() {
+    const comment = await this.ask({ move: 'reopen', required: false, maxLength: 2000 });
+    if (comment !== undefined) await this.move(() => this.items.reopen(this.id(), this.itemId(), comment || undefined));
+  }
+
+  /** Blocked (US-212): needs a reason. */
+  protected async block() {
+    const reason = await this.ask({ move: 'block', required: true, maxLength: 500 });
+    if (reason) await this.move(() => this.items.block(this.id(), this.itemId(), reason));
+  }
+
+  protected async unblock() {
+    await this.move(() => this.items.unblock(this.id(), this.itemId()));
+  }
+
+  private ask(data: MoveDialogData): Promise<string | undefined> {
+    return firstValueFrom(this.dialog.open<MoveDialog, MoveDialogData, string>(MoveDialog, { data }).afterClosed());
+  }
+
+  /** Pending changes are saved first; a move needs the latest draft. */
+  private async saved() {
+    if (this.readonly()) return true;
+    await this.autosave.flush();
+    return !this.autosave.hasUnsaved && this.autosave.state() !== 'conflict' && this.autosave.state() !== 'invalid';
+  }
+
+  /** Runs a move, then shows the item as it now is. */
+  private async move(
+    call: () => Promise<unknown>,
+    handle?: (body: { code?: string; errors?: CheckFinding[]; warnings?: CheckFinding[] } | null) => boolean,
+  ) {
+    this.moving.set(true);
+    this.moveError.set(null);
+    try {
+      await call();
+      await this.load();
+    } catch (e) {
+      const body = e instanceof HttpErrorResponse ? (e.error as { code?: string; errors?: CheckFinding[]; warnings?: CheckFinding[] }) : null;
+      if (!handle?.(body)) this.moveError.set(errorKey(e));
+    } finally {
+      this.moving.set(false);
     }
   }
 

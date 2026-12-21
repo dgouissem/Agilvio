@@ -1,0 +1,61 @@
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+.head h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.code {
+  font-weight: 600;
+  font-size: 20px;
+}
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.count {
+  color: var(--mat-sys-on-surface-variant);
+}
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.row.heading {
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--mat-sys-surface);
+}
+.row.changed {
+  background: var(--mat-sys-tertiary-container);
+}
+.row.changed > div:last-child {
+  border-left: 3px solid var(--mat-sys-tertiary);
+  padding-left: 8px;
+}
+.tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--mat-sys-tertiary);
+  color: var(--mat-sys-on-tertiary);
+  font-size: 12px;
+}
+.error {
+  color: var(--mat-sys-error);
+}
