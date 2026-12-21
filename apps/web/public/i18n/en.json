@@ -69,7 +69,9 @@
     "settings": "Company settings",
     "audit": "Audit log",
     "people": "People",
-    "approvalRules": "Approval rules"
+    "approvalRules": "Approval rules",
+    "myWork": "My work",
+    "search": "Search"
   },
   "welcome": {
     "title": "Welcome",
@@ -1298,5 +1300,92 @@
     },
     "loadFailed": "Could not load the risks, dependencies and decisions.",
     "mitigationLine": "Mitigation: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Business request",
+    "epic": "Epic",
+    "feature": "Feature",
+    "functional_spec": "Functional specification",
+    "user_story": "User stories",
+    "ux_ui_design": "UX/UI design",
+    "technical_spec": "Technical specification",
+    "development_preparation": "Development preparation",
+    "test_strategy": "Test strategy and cases",
+    "implementation": "Implementation",
+    "qa_validation": "QA validation",
+    "acceptance_release": "Acceptance and release"
+  },
+  "dashboard": {
+    "title": "Where the project stands",
+    "totals": {
+      "items": "Items",
+      "inReview": "In review",
+      "approved": "Approved",
+      "blocked": "Blocked",
+      "overdueReviews": "Overdue reviews"
+    },
+    "navigator": {
+      "title": "The 12 stages",
+      "later": "Later release",
+      "none": "Nothing yet",
+      "approved": "{{approved}} of {{total}} approved",
+      "filledIn": "{{count}} of {{total}} filled in",
+      "open": "{{count}} in progress",
+      "blocked": "{{count}} blocked",
+      "done": "Stage done"
+    },
+    "blocked": {
+      "title": "Blocked",
+      "reason": "Why: {{reason}}",
+      "none": "Nothing is blocked."
+    },
+    "overdue": {
+      "title": "Overdue reviews",
+      "line": "{{name}}, due {{date}}",
+      "none": "No review is overdue."
+    },
+    "recent": {
+      "title": "Recent changes",
+      "none": "No changes yet."
+    }
+  },
+  "work": {
+    "title": "My work",
+    "intro": "Your drafts, reviews waiting for you and mentions, in this company. Soonest due first.",
+    "none": "Nothing waits for you. Well done.",
+    "counts": "{{reviews}} reviews, {{drafts}} drafts, {{mentions}} mentions",
+    "types": {
+      "approve": "To approve",
+      "review": "To review",
+      "draft": "Draft",
+      "rework": "Changes requested",
+      "mention": "Mention"
+    },
+    "mentionedBy": "{{name}} mentioned you",
+    "dueBy": "due {{date}}",
+    "overdue": "overdue since {{date}}"
+  },
+  "search": {
+    "title": "Search",
+    "words": "Words in the title or code",
+    "wordsHint": "For example \"onboarding\" or \"FE-0003\"",
+    "project": "Project",
+    "type": "Type",
+    "status": "Status",
+    "owner": "Owner",
+    "ownerHint": "Choose a project to pick other people",
+    "anyone": "Anyone",
+    "me": "Me",
+    "tag": "Tag",
+    "blocked": "Blocked only",
+    "all": "All",
+    "go": "Search",
+    "clear": "Clear",
+    "count": "{{count}} items found",
+    "pages": "Result pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "pageSize": "Per page"
   }
 }
