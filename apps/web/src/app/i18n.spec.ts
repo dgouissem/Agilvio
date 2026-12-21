@@ -90,6 +90,11 @@ describe('audit log labels', () => {
     'comment.added',
     'comment.resolved',
     'comment.reopened',
+    'approval_rules.draft_started',
+    'approval_rules.stage_saved',
+    'approval_rules.stage_reset',
+    'approval_rules.published',
+    'approval_rules.draft_discarded',
   ];
 
   it('every audited action has a label in both languages', () => {

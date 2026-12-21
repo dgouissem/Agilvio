@@ -1,0 +1,159 @@
+<ng-container *transloco="let t">
+  <h1>{{ t('rulesEditor.title') }}</h1>
+  @if (!store.activeCompany()?.tenantAdmin) {
+    <p role="alert">{{ t('errors.FORBIDDEN') }}</p>
+  } @else {
+    <p class="muted intro">{{ t('rulesEditor.intro') }}</p>
+
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key, m.params ?? {}) }}</p>
+    }
+
+    @if (inForce(); as current) {
+      <p class="in-force">{{ t('rulesEditor.inForce', { version: current.version }) }}</p>
+    }
+
+    @if (draft(); as d) {
+      <section class="draft-banner" [attr.aria-label]="t('rulesEditor.publish')">
+        <p>{{ t('rulesEditor.draftBanner', { version: d.version }) }}</p>
+        <div class="row">
+          <mat-form-field class="grow">
+            <mat-label>{{ t('rulesEditor.publishNote') }}</mat-label>
+            <input matInput maxlength="500" [(ngModel)]="note" />
+            <mat-hint>{{ t('rulesEditor.publishHint') }}</mat-hint>
+          </mat-form-field>
+          <button mat-flat-button type="button" [disabled]="busy() || !note.trim()" (click)="publish()">{{ t('rulesEditor.publish') }}</button>
+          <button mat-button type="button" [disabled]="busy()" (click)="discard()">{{ t('rulesEditor.discard') }}</button>
+        </div>
+      </section>
+    }
+
+    @if (shown(); as set) {
+      <table class="rules">
+        <caption class="cdk-visually-hidden">{{ draft() ? t('rulesEditor.showing') : t('rulesEditor.inForce', { version: set.version }) }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ t('rulesEditor.stage') }}</th>
+            <th scope="col">{{ t('rulesEditor.rule') }}</th>
+            <th scope="col"><span class="cdk-visually-hidden">{{ t('members.actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (stage of set.stages; track stage.stage) {
+            <tr>
+              <th scope="row">
+                {{ t('items.stages.' + stage.stage) }}
+                <mat-chip-set>
+                  <mat-chip [highlighted]="!stage.isDefault">{{ stage.isDefault ? t('rulesEditor.default') : t('rulesEditor.customised') }}</mat-chip>
+                </mat-chip-set>
+              </th>
+              <td>{{ sentence(stage, set.people) }}</td>
+              <td class="actions">
+                <button mat-button type="button" [disabled]="busy()" (click)="editing.set(stage.stage)">{{ t('rulesEditor.edit') }}</button>
+                <button mat-button type="button" [disabled]="busy() || stage.isDefault" (click)="reset(stage.stage)">{{ t('rulesEditor.reset') }}</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    @if (editingRules(); as rules) {
+      <app-stage-editor
+        [rules]="rules"
+        [people]="activePeople()"
+        [busy]="busy()"
+        (saved)="save(rules.stage, $event)"
+        (cancelled)="editing.set(null)"
+      />
+    }
+
+    <section class="locked">
+      <h2>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z" /></svg>
+        {{ t('rulesEditor.locked.title') }}
+      </h2>
+      <p class="muted">{{ t('rulesEditor.locked.hint') }}</p>
+      <ul>
+        <li>{{ t('rulesEditor.locked.ownWork') }}</li>
+        <li>{{ t('rulesEditor.locked.oneApprover') }}</li>
+      </ul>
+    </section>
+
+    <section class="try">
+      <h2>{{ t('rulesEditor.try.title') }}</h2>
+      <p class="muted">{{ t('rulesEditor.try.hint') }}</p>
+      <div class="row">
+        <mat-form-field>
+          <mat-label>{{ t('rulesEditor.try.project') }}</mat-label>
+          <mat-select [(ngModel)]="tryProject">
+            @for (p of store.projects() ?? []; track p.id) {
+              <mat-option [value]="p.id">{{ p.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('rulesEditor.try.author') }}</mat-label>
+          <mat-select [(ngModel)]="tryAuthor">
+            @for (p of activePeople(); track p.id) {
+              <mat-option [value]="p.id">{{ p.displayName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('rulesEditor.try.rules') }}</mat-label>
+          <mat-select [(ngModel)]="tryRules">
+            <mat-option value="draft" [disabled]="!draft()">{{ t('rulesEditor.try.rulesDraft') }}</mat-option>
+            <mat-option value="published">{{ t('rulesEditor.try.rulesPublished') }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <button mat-stroked-button type="button" [disabled]="busy() || !tryProject || !tryAuthor" (click)="tryIt()">{{ t('rulesEditor.try.run') }}</button>
+      </div>
+      @if (tried(); as r) {
+        <p class="muted">{{ t('rulesEditor.try.result', { version: r.ruleSetVersion, project: r.project, author: r.author }) }}</p>
+        <ul class="try-results">
+          @for (s of r.stages; track s.stage) {
+            <li [class.problem]="s.problems.length">
+              <strong>{{ t('items.stages.' + s.stage) }}</strong>
+              <span class="muted"> · {{ s.problems.length ? t('rulesEditor.try.cannot') : t('rulesEditor.try.ok') }}</span>
+              <ol>
+                @for (step of s.steps; track step.position; let first = $first) {
+                  <li>
+                    {{ first ? t('rulesEditor.try.first') : step.afterPrevious ? t('rulesEditor.try.after') : t('rulesEditor.try.parallel') }}:
+                    @for (a of step.approvers; track a.userId; let lastA = $last) {
+                      {{ a.displayName }}@if (a.standIn) { ({{ t('rulesEditor.try.standIn') }})}@if (!lastA) {, }
+                    } @empty {
+                      {{ t('approvals.nobody') }}
+                    }
+                  </li>
+                }
+              </ol>
+              @if (s.problems.length) {
+                <app-approval-problems [problems]="s.problems" />
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="history">
+      <h2>{{ t('rulesEditor.history.title') }}</h2>
+      <ul>
+        @for (v of history(); track v.version) {
+          <li>
+            <strong>{{ t('rulesEditor.history.version', { version: v.version }) }}</strong>
+            @if (v.note) {
+              <span> · {{ v.note }}</span>
+            }
+            <div class="muted">
+              {{ v.publishedBy ? t('rulesEditor.history.by', { name: v.publishedBy, date: (v.publishedAt | date: 'medium') }) : t('rulesEditor.history.byUnknown', { date: (v.publishedAt | date: 'medium') }) }}
+              ·
+              {{ v.changedStages.length ? t('rulesEditor.history.changed', { stages: stageNames(v.changedStages) }) : t('rulesEditor.history.first') }}
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</ng-container>

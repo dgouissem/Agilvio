@@ -76,3 +76,106 @@
 .entry mat-form-field {
   flex: 1;
 }
+.intro {
+  max-width: 760px;
+}
+.in-force {
+  font-weight: 500;
+}
+.draft-banner {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-left: 4px solid var(--mat-sys-primary);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin: 16px 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: baseline;
+}
+.grow {
+  flex: 1 1 320px;
+}
+.narrow {
+  width: 140px;
+}
+.rules {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+  th[scope='row'] {
+    width: 220px;
+    font-weight: 500;
+  }
+}
+.stage-editor {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  padding: 8px 16px 16px;
+  margin: 16px 0;
+}
+.sentence {
+  background: var(--mat-sys-surface-container);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.step-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+}
+.step-actions,
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 16px 0;
+}
+.locked h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.locked,
+.try,
+.history {
+  margin-top: 32px;
+  max-width: 900px;
+}
+.try-results {
+  list-style: none;
+  padding: 0;
+  > li {
+    margin: 8px 0;
+  }
+  .problem strong {
+    color: var(--mat-sys-error);
+  }
+}
+.history ul {
+  padding-left: 20px;
+  li {
+    margin: 8px 0;
+  }
+}
+.stage-editor mat-form-field {
+  width: 280px;
+}
+.stage-editor mat-form-field.narrow {
+  width: 200px;
+}
