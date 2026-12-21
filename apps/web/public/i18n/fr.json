@@ -60,7 +60,16 @@
     "ALREADY_LINKED": "Cet élément est déjà lié.",
     "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques.",
     "SAME_ITEM": "Un élément ne peut pas être lié à lui-même.",
-    "NO_APPROVED_VERSION": "Cet élément n’a pas encore de version approuvée. Décochez « Versions approuvées uniquement » pour exporter la dernière version."
+    "NO_APPROVED_VERSION": "Cet élément n’a pas encore de version approuvée. Décochez « Versions approuvées uniquement » pour exporter la dernière version.",
+    "AI_OFF": "L'IA est désactivée pour cette entreprise. Un administrateur de l'entreprise peut l'activer dans Paramètres.",
+    "AI_OFF_FOR_PROJECT": "L'IA est désactivée pour ce projet.",
+    "AI_NOT_CONFIGURED": "Aucun fournisseur d'IA n'est encore configuré pour la plateforme.",
+    "AI_TERMS_NOT_ACCEPTED": "Lisez et acceptez d'abord les conditions actuelles du fournisseur.",
+    "AI_REJECTED_KEY": "Le fournisseur d'IA n'a pas accepté la clé de la plateforme. Demandez à l'équipe de la plateforme de la vérifier.",
+    "AI_RATE_LIMITED": "Le fournisseur d'IA est surchargé. Réessayez dans une minute.",
+    "AI_TIMEOUT": "Le fournisseur d'IA n'a pas répondu à temps. Réessayez.",
+    "AI_UNREACHABLE": "Le fournisseur d'IA est injoignable. Réessayez plus tard.",
+    "AI_PROVIDER_ERROR": "Le fournisseur d'IA n'a pas pu répondre. Réessayez plus tard."
   },
   "shell": {
     "company": "Entreprise",
@@ -267,7 +276,9 @@
       "item_link_added": "A lié deux éléments",
       "item_link_removed": "A retiré un lien entre deux éléments",
       "export_created": "A exporté un élément ou une étape en Markdown",
-      "project_settings_changed": "A modifié les paramètres du projet"
+      "project_settings_changed": "A modifié les paramètres du projet",
+      "tenant_ai_switched": "IA activée ou désactivée pour l'entreprise",
+      "project_ai_switched": "IA activée ou désactivée pour un projet"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1633,5 +1644,33 @@
       "q6": "Qui peut voir les données de mon entreprise ?",
       "a6": "Seules les personnes de votre entreprise, sur les projets dont elles font partie. Le support de la plateforme ne peut consulter qu’avec un accès en lecture seule, limité dans le temps et inscrit dans votre journal d’audit."
     }
+  },
+  "ai": {
+    "title": "Aide de l'IA",
+    "intro": "L'IA peut proposer des brouillons, des améliorations, des contrôles et des traductions. Ses propositions sont toujours signalées comme venant de l'IA, et seules les personnes décident de ce qui est gardé. L'IA est désactivée tant que vous ne l'activez pas.",
+    "notConfigured": "Aucun fournisseur d'IA n'est encore configuré pour la plateforme : l'IA reste désactivée. L'équipe de la plateforme choisit le fournisseur.",
+    "provider": "Fournisseur",
+    "region": "Lieu de traitement des données",
+    "dataTerms": "Conditions de traitement des données",
+    "dataTermsLink": "Lire les conditions (version {{version}})",
+    "dataTermsVersion": "Version {{version}}",
+    "status": "État",
+    "on": "Activée",
+    "off": "Désactivée",
+    "acceptedOn": "(conditions version {{version}} acceptées le {{date}})",
+    "termsChanged": "Les conditions du fournisseur ont changé. Lisez-les et acceptez la nouvelle version pour garder l'IA activée.",
+    "termsRead": "J'ai lu les conditions de traitement des données de {{provider}} (version {{version}}) et j'accepte que le texte de nos éléments soit envoyé à ce fournisseur quand une personne demande l'aide de l'IA.",
+    "switchOn": "Activer l'IA",
+    "switchOff": "Désactiver l'IA",
+    "switchedOn": "L'IA est activée pour l'entreprise.",
+    "switchedOff": "L'IA est désactivée pour l'entreprise.",
+    "test": "Tester la connexion",
+    "testHint": "Le test envoie un court message de vérification, sans aucune donnée de l'entreprise.",
+    "testOk": "Le fournisseur d'IA a répondu.",
+    "testEmpty": "Le fournisseur d'IA a répondu, mais sans contenu utilisable. Demandez à l'équipe de la plateforme de vérifier la configuration.",
+    "projectSwitch": "Autoriser l'aide de l'IA dans ce projet",
+    "projectHintOn": "L'IA est activée pour l'entreprise. Décochez pour la tenir à l'écart de ce projet.",
+    "projectHintOff": "L'IA est désactivée pour l'entreprise : ce réglage n'a pas d'effet tant qu'un administrateur de l'entreprise ne l'active pas dans Paramètres.",
+    "projectSaved": "Enregistré."
   }
 }

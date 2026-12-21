@@ -54,6 +54,31 @@ const schema = z.object({
   /** How often waiting notification emails are sent; 0 turns email off. */
   EMAIL_NOTIFICATION_MINUTES: z.coerce.number().int().min(0).max(60).default(1),
   INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
+  /**
+   * AI provider behind the adapter (US-502). off: no AI at all. fake: a
+   * built-in stand-in that sends nothing anywhere (tests and local
+   * development). The others are the blind-test candidates (US-501); the
+   * chosen one is set here, so a later switch changes no workflow code.
+   * See docs/ai.md.
+   */
+  AI_PROVIDER: z.enum(['off', 'fake', 'anthropic', 'azure-openai', 'mistral']).default('off'),
+  /** Model or deployment name; each provider has a default. */
+  AI_MODEL: z.string().optional(),
+  /** Secret from Azure Key Vault (an App Service Key Vault reference), never committed. */
+  AI_API_KEY: z.string().optional(),
+  /** Endpoint, e.g. https://<resource>.openai.azure.com/openai/v1 for Azure OpenAI. */
+  AI_BASE_URL: z.string().optional(),
+  /** Where the provider processes data, shown to tenant admins with the data terms. */
+  AI_REGION: z.string().default('EU'),
+  /** Link to the provider's data processing terms, shown before AI is switched on. */
+  AI_DATA_TERMS_URL: z.string().optional(),
+  /** Changes when the terms change, so admins can see which terms they accepted. */
+  AI_DATA_TERMS_VERSION: z.string().default('1'),
+  /** Price per million tokens in euros, for the AIRequest cost (US-517, US-519). */
+  AI_PRICE_INPUT_EUR_PER_MTOK: z.coerce.number().min(0).default(0),
+  AI_PRICE_OUTPUT_EUR_PER_MTOK: z.coerce.number().min(0).default(0),
+  /** Longest wait for one AI answer. */
+  AI_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(600).default(120),
 });
 
 export type AppConfig = z.infer<typeof schema>;

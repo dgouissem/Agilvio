@@ -60,7 +60,16 @@
     "ALREADY_LINKED": "This record is already linked to this item.",
     "RISK_ONLY": "Likelihood, impact and mitigation are for risks only.",
     "SAME_ITEM": "An item cannot be linked to itself.",
-    "NO_APPROVED_VERSION": "This item has no approved version yet. Untick \"Approved versions only\" to export the latest version."
+    "NO_APPROVED_VERSION": "This item has no approved version yet. Untick \"Approved versions only\" to export the latest version.",
+    "AI_OFF": "AI is switched off for this company. A tenant admin can switch it on in Settings.",
+    "AI_OFF_FOR_PROJECT": "AI is switched off for this project.",
+    "AI_NOT_CONFIGURED": "No AI provider is set up for the platform yet.",
+    "AI_TERMS_NOT_ACCEPTED": "Read and accept the provider's current data terms first.",
+    "AI_REJECTED_KEY": "The AI provider did not accept the platform's key. Ask the platform team to check it.",
+    "AI_RATE_LIMITED": "The AI provider is busy. Try again in a minute.",
+    "AI_TIMEOUT": "The AI provider did not answer in time. Try again.",
+    "AI_UNREACHABLE": "The AI provider could not be reached. Try again later.",
+    "AI_PROVIDER_ERROR": "The AI provider could not answer. Try again later."
   },
   "shell": {
     "company": "Company",
@@ -267,7 +276,9 @@
       "item_link_added": "Linked two items",
       "item_link_removed": "Removed a link between two items",
       "export_created": "Exported an item or a stage as Markdown",
-      "project_settings_changed": "Changed project settings"
+      "project_settings_changed": "Changed project settings",
+      "tenant_ai_switched": "AI switched on or off for the company",
+      "project_ai_switched": "AI switched on or off for a project"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1633,5 +1644,33 @@
       "q6": "Who can see my company’s data?",
       "a6": "Only people in your company, on the projects they belong to. Platform support can look only through time-limited, read-only access that is recorded in your audit log."
     }
+  },
+  "ai": {
+    "title": "AI help",
+    "intro": "AI can suggest drafts, improvements, checks and translations. Suggestions are always marked as AI, and only people decide what stays. AI is off until you switch it on.",
+    "notConfigured": "No AI provider is set up for the platform yet, so AI stays off. The platform team sets the provider.",
+    "provider": "Provider",
+    "region": "Where data is processed",
+    "dataTerms": "Data terms",
+    "dataTermsLink": "Read the data terms (version {{version}})",
+    "dataTermsVersion": "Version {{version}}",
+    "status": "Status",
+    "on": "On",
+    "off": "Off",
+    "acceptedOn": "(data terms version {{version}} accepted on {{date}})",
+    "termsChanged": "The provider's data terms have changed. Read them and accept the new version to keep AI on.",
+    "termsRead": "I have read the data terms of {{provider}} (version {{version}}) and agree that our item text is sent to this provider when people ask for AI help.",
+    "switchOn": "Switch AI on",
+    "switchOff": "Switch AI off",
+    "switchedOn": "AI is on for the company.",
+    "switchedOff": "AI is off for the company.",
+    "test": "Test the connection",
+    "testHint": "The test sends a short check message, with none of the company's data.",
+    "testOk": "The AI provider answered.",
+    "testEmpty": "The AI provider answered, but with nothing usable. Ask the platform team to check the set-up.",
+    "projectSwitch": "Allow AI help in this project",
+    "projectHintOn": "AI is on for the company. Untick to keep it out of this project.",
+    "projectHintOff": "AI is off for the company, so this setting has no effect until a tenant admin switches it on in Settings.",
+    "projectSaved": "Saved."
   }
 }

@@ -179,3 +179,28 @@
 .stage-editor mat-form-field.narrow {
   width: 200px;
 }
+.ai {
+  margin-top: 40px;
+  max-width: 640px;
+}
+.ai .provider {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+.ai .provider dt {
+  font-weight: 500;
+}
+.ai .provider dd {
+  margin: 0;
+}
+.ai .buttons {
+  margin-top: 12px;
+}
+.ai .hint {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875rem;
+}
+.ai .warning {
+  color: var(--mat-sys-error);
+}

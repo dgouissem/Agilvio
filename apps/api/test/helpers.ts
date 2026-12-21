@@ -10,7 +10,9 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS } from '../src/tokens.js';
+import { AI_PROVIDER, FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS } from '../src/tokens.js';
+import type { AiProvider } from '../src/ai/provider.js';
+import { FakeAiProvider } from '../src/ai/providers/fake.js';
 import type { Email, Mailer } from '../src/notifications/mailer.js';
 import type { EntraProvider, IdentityProvisioner } from '../src/people/identity-provisioner.js';
 import type { FileStore, ScanOutcome } from '../src/files/file-store.js';
@@ -133,6 +135,7 @@ export async function createTestApp(
   provisioner = new FakeProvisioner(),
   files = new FakeFileStore(),
   mailer = new FakeMailer(),
+  ai: AiProvider | null = new FakeAiProvider(),
 ) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(FILE_STORE)
@@ -143,6 +146,8 @@ export async function createTestApp(
     .useValue(provisioner)
     .overrideProvider(MAILER)
     .useValue(mailer)
+    .overrideProvider(AI_PROVIDER)
+    .useValue(ai)
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

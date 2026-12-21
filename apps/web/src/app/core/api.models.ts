@@ -16,7 +16,7 @@ export interface ActiveCompany {
   slug: string;
   tenantAdmin: boolean;
   supportAccess?: boolean;
-  settings: { productName: string; logoUrl: string | null; defaultLanguage: 'en' | 'fr' } | null;
+  settings: { productName: string; logoUrl: string | null; defaultLanguage: 'en' | 'fr'; aiEnabled?: boolean } | null;
 }
 
 export interface ProjectSummary {
@@ -25,6 +25,8 @@ export interface ProjectSummary {
   name: string;
   /** Language this project's documents are exported in; null follows each person (US-416). */
   language?: 'en' | 'fr' | null;
+  /** AI may be used here when the company has it on (US-503). */
+  aiEnabled?: boolean;
   createdAt: string;
   myRoles?: ProjectRole[];
   iAmProjectAdmin?: boolean;

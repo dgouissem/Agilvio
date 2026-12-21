@@ -84,6 +84,12 @@ export class CompanyStore {
     if (company) this.activeCompany.set({ ...company, settings: saved });
   }
 
+  /** Updates settings changed elsewhere (the AI switch, US-503) without a reload. */
+  patchSettings(patch: Partial<NonNullable<ActiveCompany['settings']>>): void {
+    const company = this.activeCompany();
+    if (company?.settings) this.activeCompany.set({ ...company, settings: { ...company.settings, ...patch } });
+  }
+
   /** Reloads the project list of the active company, for example after creating one. */
   async refreshProjects(): Promise<void> {
     const tenantId = this.activeTenantId();

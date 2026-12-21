@@ -21,6 +21,9 @@ export default defineConfig({
       // Background jobs run only when a test calls them.
       REVIEW_REMINDER_MINUTES: '0',
       EMAIL_NOTIFICATION_MINUTES: '0',
+      // Prices for the AIRequest cost; the provider itself is the fake one.
+      AI_PRICE_INPUT_EUR_PER_MTOK: '2',
+      AI_PRICE_OUTPUT_EUR_PER_MTOK: '10',
     },
   },
 });

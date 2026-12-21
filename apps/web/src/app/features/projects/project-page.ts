@@ -1,7 +1,9 @@
+import { AiApi } from '../../core/ai.api';
 import { ApprovalsApi, type ApprovalProblem } from '../../core/approvals.api';
 import { ApprovalProblems } from '../items/approval-problems';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
@@ -27,7 +29,7 @@ const STAGE_ORDER = ['business_request', 'epic', 'feature', 'functional_spec', '
 
 @Component({
   selector: 'app-project-page',
-  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatChipsModule, MatFormFieldModule, MatMenuModule, MatSelectModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatCheckboxModule, MatChipsModule, MatFormFieldModule, MatMenuModule, MatSelectModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
@@ -41,12 +43,17 @@ export class ProjectPage {
   private readonly itemsApi = inject(ItemsApi);
   private readonly router = inject(Router);
   private readonly approvalsApi = inject(ApprovalsApi);
+  private readonly aiApi = inject(AiApi);
 
   protected readonly project = signal<ProjectDetail | null>(null);
   protected readonly members = signal<ProjectMember[] | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly items = signal<ItemSummary[] | null>(null);
   protected readonly languageSaved = signal(false);
+  protected readonly aiSaved = signal(false);
+  /** US-503: tenant admins switch AI per project. */
+  protected readonly isTenantAdmin = computed(() => this.store.activeCompany()?.tenantAdmin ?? false);
+  protected readonly companyAiOn = computed(() => this.store.activeCompany()?.settings?.aiEnabled ?? false);
   /** Stages this project can't get approved (decision 3). */
   protected readonly approvalGaps = signal<{ stage: string; problems: ApprovalProblem[] }[]>([]);
   /** Project members read items; a tenant admin who is not on the project does not. */
@@ -88,6 +95,20 @@ export class ProjectPage {
       const saved = await this.api.setLanguage(p.id, language);
       this.project.set({ ...p, language: saved.language ?? null });
       this.languageSaved.set(true);
+    } catch (e) {
+      this.error.set(errorKey(e));
+    }
+  }
+
+  /** US-503: keep AI out of this project, or let it back in. */
+  protected async setAi(enabled: boolean) {
+    const p = this.project();
+    if (!p) return;
+    this.aiSaved.set(false);
+    try {
+      const saved = await this.aiApi.setProject(p.id, enabled);
+      this.project.set({ ...p, aiEnabled: saved.aiEnabled });
+      this.aiSaved.set(true);
     } catch (e) {
       this.error.set(errorKey(e));
     }

@@ -1,0 +1,52 @@
+<section *transloco="let t" class="ai" aria-labelledby="ai-title">
+  <h2 id="ai-title">{{ t('ai.title') }}</h2>
+  <p>{{ t('ai.intro') }}</p>
+  @if (status(); as s) {
+    @if (!s.configured || !s.provider) {
+      <p>{{ t('ai.notConfigured') }}</p>
+    } @else {
+      <dl class="provider">
+        <dt>{{ t('ai.provider') }}</dt>
+        <dd>{{ s.provider.label }} ({{ s.provider.model }})</dd>
+        <dt>{{ t('ai.region') }}</dt>
+        <dd>{{ s.provider.region }}</dd>
+        <dt>{{ t('ai.dataTerms') }}</dt>
+        <dd>
+          @if (s.provider.dataTermsUrl) {
+            <a [href]="s.provider.dataTermsUrl" target="_blank" rel="noopener">{{ t('ai.dataTermsLink', { version: s.provider.dataTermsVersion }) }}</a>
+          } @else {
+            {{ t('ai.dataTermsVersion', { version: s.provider.dataTermsVersion }) }}
+          }
+        </dd>
+      </dl>
+      <p>
+        <strong>{{ t('ai.status') }}:</strong>
+        {{ s.enabled ? t('ai.on') : t('ai.off') }}
+        @if (s.enabled && s.acceptedTerms; as a) {
+          {{ t('ai.acceptedOn', { version: a.termsVersion, date: (a.acceptedAt | date: 'longDate' : undefined : lang()) }) }}
+        }
+      </p>
+      @if (s.enabled && s.acceptedTerms && s.acceptedTerms.termsVersion !== s.provider.dataTermsVersion) {
+        <p role="status" class="warning">{{ t('ai.termsChanged') }}</p>
+      }
+      @if (!s.enabled || (s.acceptedTerms && s.acceptedTerms.termsVersion !== s.provider.dataTermsVersion)) {
+        <mat-checkbox [checked]="termsRead()" (change)="termsRead.set($event.checked)">
+          {{ t('ai.termsRead', { provider: s.provider.label, version: s.provider.dataTermsVersion }) }}
+        </mat-checkbox>
+      }
+      <div class="buttons">
+        @if (!s.enabled || (s.acceptedTerms && s.acceptedTerms.termsVersion !== s.provider.dataTermsVersion)) {
+          <button mat-flat-button type="button" (click)="switchOn()" [disabled]="busy() || !termsRead()">{{ t('ai.switchOn') }}</button>
+        }
+        @if (s.enabled) {
+          <button mat-button type="button" (click)="switchOff()" [disabled]="busy()">{{ t('ai.switchOff') }}</button>
+        }
+        <button mat-button type="button" (click)="test()" [disabled]="busy()">{{ t('ai.test') }}</button>
+      </div>
+      <p class="hint">{{ t('ai.testHint') }}</p>
+    }
+  }
+  @if (message(); as m) {
+    <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+  }
+</section>

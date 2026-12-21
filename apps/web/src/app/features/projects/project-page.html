@@ -21,6 +21,16 @@
         </mat-form-field>
       </div>
     }
+    @if (isTenantAdmin()) {
+      <div class="ai-switch">
+        <mat-checkbox [checked]="p.aiEnabled ?? true" (change)="setAi($event.checked)" aria-describedby="ai-switch-hint">
+          {{ t('ai.projectSwitch') }}
+        </mat-checkbox>
+        <p id="ai-switch-hint" class="hint" [attr.role]="aiSaved() ? 'status' : null">
+          {{ aiSaved() ? t('ai.projectSaved') : companyAiOn() ? t('ai.projectHintOn') : t('ai.projectHintOff') }}
+        </p>
+      </div>
+    }
 
     @if (approvalGaps().length) {
       <section class="approval-gaps" role="status" aria-labelledby="gaps-heading">

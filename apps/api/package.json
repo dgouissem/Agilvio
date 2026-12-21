@@ -13,6 +13,9 @@
     "tenant:create": "tsx scripts/create-tenant.ts",
     "operator:set": "tsx scripts/set-operator.ts",
     "export:template": "tsx scripts/export-template.ts",
+    "prompts:lock": "tsx scripts/prompts.ts lock",
+    "prompts:copilot": "tsx scripts/prompts.ts copilot",
+    "ai:blind-test": "tsx scripts/ai-blind-test.ts",
     "company:export": "tsx scripts/company-data.ts export",
     "company:erase": "tsx scripts/company-data.ts erase",
     "test": "vitest run",
@@ -20,6 +23,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0",
     "@azure/identity": "4.14.1",
     "@azure/storage-blob": "12.34.0",
     "@nestjs/common": "12.7.3",
