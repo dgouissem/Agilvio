@@ -16,6 +16,7 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   actor_kind: ['internal', 'external'],
   nfr_category: ['performance', 'security', 'privacy', 'availability', 'accessibility', 'usability', 'other'],
   question_state: ['open', 'closed'],
+  currency: ['EUR', 'USD', 'GBP', 'CHF'],
 };
 
 export interface ListEntry {

@@ -12,6 +12,8 @@ import { errorKey } from '../../core/projects.api';
 export interface NewItemData {
   projectId: string;
   stage: string;
+  /** Start from this item (US-406): its link is filled in. */
+  parentId?: string;
 }
 
 /** A new item needs only a title; the form is filled afterwards (US-207). */
@@ -20,7 +22,7 @@ export interface NewItemData {
   imports: [ReactiveFormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
-      <h2 mat-dialog-title>{{ t('items.newTitle') }}</h2>
+      <h2 mat-dialog-title>{{ t('items.newStage.' + data.stage) }}</h2>
       <form [formGroup]="form" (ngSubmit)="create()">
         <mat-dialog-content>
           <mat-form-field class="full">
@@ -46,7 +48,7 @@ export interface NewItemData {
 })
 export class NewItemDialog {
   private readonly api = inject(ItemsApi);
-  private readonly data = inject<NewItemData>(MAT_DIALOG_DATA);
+  protected readonly data = inject<NewItemData>(MAT_DIALOG_DATA);
   private readonly ref = inject(MatDialogRef<NewItemDialog, ItemSummary>);
   protected readonly error = signal<string | null>(null);
   protected readonly saving = signal(false);
@@ -62,7 +64,11 @@ export class NewItemDialog {
     this.saving.set(true);
     this.error.set(null);
     try {
-      this.ref.close(await this.api.create(this.data.projectId, { stage: this.data.stage, title: this.form.getRawValue().title }));
+      this.ref.close(await this.api.create(this.data.projectId, {
+          stage: this.data.stage,
+          title: this.form.getRawValue().title,
+          ...(this.data.parentId ? { parentId: this.data.parentId } : {}),
+        }));
     } catch (e) {
       this.error.set(errorKey(e));
     } finally {

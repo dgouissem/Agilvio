@@ -7,6 +7,7 @@ import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
 import { runChecks } from '../forms/checks.js';
+import { derivedOptions, optionValues } from '../forms/derived-options.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
@@ -15,7 +16,20 @@ import { canMove, EDITABLE } from './moves.js';
 const createInput = z.object({
   stage: z.enum(STAGES),
   title: z.string().trim().min(1).max(120),
+  /** Start from this item (US-406): a Feature from its Epic, a story from its Feature. */
+  parentId: z.uuid().optional(),
 });
+
+/**
+ * Which stages may start from which parent, and the link field the new
+ * item's form fills with it (US-406).
+ */
+const FROM_PARENT: Partial<Record<Stage, { parent: Stage; field: string; many: boolean }>> = {
+  epic: { parent: 'business_request', field: 'source_requests', many: true },
+  feature: { parent: 'epic', field: 'parent_epic', many: false },
+  functional_spec: { parent: 'feature', field: 'features', many: true },
+  user_story: { parent: 'feature', field: 'parent_feature', many: false },
+};
 
 const saveInput = z.object({
   /** The revision the person started from; a newer one means a colleague saved. */
@@ -89,6 +103,7 @@ export class ItemsService {
     if (!form) throw new BadRequestException({ code: 'FORM_NOT_AVAILABLE', stage: input.stage });
 
     return this.db.withTenant(ctx, async (tx) => {
+      const data = await this.startingData(tx, projectId, input.stage, input.parentId);
       const code = await this.nextCode(tx, ctx.tenantId, CODE_PREFIX[input.stage]);
       const language = await this.languageFor(tx, ctx);
       const item = await tx.item.create({
@@ -112,6 +127,7 @@ export class ItemsService {
           formVersion: form.version,
           contentLanguage: language,
           editorIds: [ctx.userId],
+          ...(data ? { data: data.values } : {}),
         },
       });
       await this.audit.record(tx, {
@@ -121,7 +137,7 @@ export class ItemsService {
         recordType: 'Item',
         recordId: item.id,
         correlationId: ctx.correlationId,
-        details: { code, stage: input.stage },
+        details: { code, stage: input.stage, ...(data ? { from: data.parentCode } : {}) },
       });
       return item;
     });
@@ -133,6 +149,7 @@ export class ItemsService {
       const { item, version, form } = await this.load(tx, projectId, itemId);
       const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
       const linkable = await this.linkableItems(tx, projectId, form, itemId);
+      const options = await derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>);
       const files = await tx.itemFile.findMany({
         where: { itemId },
         select: { id: true, name: true, contentType: true, size: true, scanStatus: true, createdAt: true },
@@ -151,7 +168,7 @@ export class ItemsService {
         this.history(tx, itemId),
       ]);
       const isEditor = item.ownerId === ctx.userId || version.contributorIds.includes(ctx.userId);
-      const may = (action: Action) => decide(facts, action, item.stage as Stage).allowed;
+      const may = (action: Action, stage = item.stage as Stage) => decide(facts, action, stage).allowed;
       return {
         item,
         version: {
@@ -171,6 +188,8 @@ export class ItemsService {
         form,
         lists,
         linkable,
+        /** Choices that come from linked items, per derived_choice field. */
+        options,
         files,
         canEdit: mayEdit,
         /** The moves this person may make now; the API checks again. */
@@ -183,6 +202,8 @@ export class ItemsService {
         versions,
         history,
         permissions: allowedActions(facts).stages[item.stage as Stage],
+        /** Stages this person may start from this item (US-406). */
+        startable: childStages(item.stage as Stage).filter((stage) => may('create', stage)),
       };
     });
   }
@@ -310,14 +331,42 @@ export class ItemsService {
         })
       : [];
     const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
+    const options = optionValues(await derivedOptions(tx, projectId, form, data));
     return runChecks(form, {
       data,
       ownerId: item.ownerId,
       activeMembers: new Set(members.map((m) => m.userId)),
       linkedStatus: new Map(linked.map((l) => [l.id, l.versions.length ? 'approved' : (l.status as string)])),
       tenantLists: listKeys(lists),
+      options,
       today: new Date(),
     });
+  }
+
+  /**
+   * Choices from linked items for the saved draft; the screen asks again
+   * after autosave stores a new parent.
+   */
+  async options(ctx: TenantContext, projectId: string, itemId: string) {
+    await this.assertReader(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const { version, form } = await this.load(tx, projectId, itemId);
+      return derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>);
+    });
+  }
+
+  /**
+   * The new item's first draft when it starts from a parent (US-406): the
+   * link to the parent, which must be in the same project.
+   */
+  private async startingData(tx: Tx, projectId: string, stage: Stage, parentId: string | undefined) {
+    if (!parentId) return undefined;
+    const rule = FROM_PARENT[stage];
+    if (!rule) throw new BadRequestException({ code: 'NO_PARENT_STAGE', stage });
+    const parent = await tx.item.findFirst({ where: { id: parentId, projectId }, select: { stage: true, code: true } });
+    if (!parent) throw new NotFoundException({ code: 'NOT_FOUND' });
+    if (parent.stage !== rule.parent) throw new BadRequestException({ code: 'WRONG_PARENT_STAGE', expected: rule.parent });
+    return { parentCode: parent.code, values: { [rule.field]: rule.many ? [parentId] : parentId } };
   }
 
   /** Status moves and Blocked changes, newest first, with who made them. */
@@ -400,6 +449,11 @@ export class ItemsService {
 }
 
 export type LoadedItem = Awaited<ReturnType<ItemsService['load']>>;
+
+/** Stages that can start from an item of this stage, in lifecycle order. */
+export function childStages(stage: Stage): Stage[] {
+  return STAGES.filter((s) => FROM_PARENT[s]?.parent === stage);
+}
 
 /** A project member's facts, for asking whether their roles may own a stage. */
 function factsFor(roles: string[]) {

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
-import type { CheckResult, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
+import type { CheckResult, DerivedOption, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
 
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
@@ -14,12 +14,17 @@ export class ItemsApi {
     return firstValueFrom(this.http.get<ItemSummary[]>(`${this.api}/projects/${projectId}/items`));
   }
 
-  create(projectId: string, body: { stage: string; title: string }) {
+  create(projectId: string, body: { stage: string; title: string; parentId?: string }) {
     return firstValueFrom(this.http.post<ItemSummary>(`${this.api}/projects/${projectId}/items`, body));
   }
 
   get(projectId: string, itemId: string) {
     return firstValueFrom(this.http.get<ItemDetail>(`${this.api}/projects/${projectId}/items/${itemId}`));
+  }
+
+  /** Choices from linked items for the saved draft (US-403 to US-405). */
+  options(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<Record<string, DerivedOption[]>>(`${this.api}/projects/${projectId}/items/${itemId}/options`));
   }
 
   saveDraft(projectId: string, itemId: string, body: DraftInput) {

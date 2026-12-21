@@ -26,8 +26,13 @@
       <section aria-labelledby="items-heading" class="items">
         <div class="section-head">
           <h2 id="items-heading">{{ t('items.title') }}</h2>
-          @if (canCreateRequest()) {
-            <button mat-flat-button type="button" (click)="newRequest()">{{ t('items.new') }}</button>
+          @if (creatable().length) {
+            <button mat-flat-button type="button" [matMenuTriggerFor]="newMenu">{{ t('items.newMenu') }}</button>
+            <mat-menu #newMenu="matMenu">
+              @for (stage of creatable(); track stage) {
+                <button mat-menu-item type="button" (click)="newItem(stage)">{{ t('items.stages.' + stage) }}</button>
+              }
+            </mat-menu>
           }
         </div>
         @if (items(); as list) {

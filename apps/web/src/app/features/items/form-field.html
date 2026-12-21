@@ -31,6 +31,60 @@
         @if (help) { <mat-hint>{{ help }}</mat-hint> }
       </mat-form-field>
     }
+    @case ('auto_id') {
+      <span class="auto-id" [attr.aria-label]="label">{{ text() || '–' }}</span>
+    }
+    @case ('derived_choice') {
+      @let offered = derived();
+      <mat-form-field>
+        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
+        @if (f.many) {
+          <mat-select multiple [value]="chosenOffered()" [disabled]="readonly()" (selectionChange)="setChosen($event.value)">
+            @for (o of offered; track o.value) {
+              <mat-option [value]="o.value">{{ o.label }}{{ o.gone ? ' ' + t('items.derived.gone') : '' }}</mat-option>
+            }
+          </mat-select>
+        } @else {
+          <mat-select [value]="others().length ? '' : (value() ?? '')" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+            <mat-option value="">{{ t('items.choose') }}</mat-option>
+            @for (o of offered; track o.value) {
+              <mat-option [value]="o.value">{{ o.label }}{{ o.gone ? ' ' + t('items.derived.gone') : '' }}</mat-option>
+            }
+          </mat-select>
+        }
+        <mat-hint>{{ offered.length ? help : t('items.derived.none.' + f.source) }}</mat-hint>
+      </mat-form-field>
+      @if (f.allowOther) {
+        @if (f.many) {
+          <mat-form-field>
+            <mat-label>{{ t('items.derived.others') }}</mat-label>
+            <mat-chip-grid #otherGrid [disabled]="readonly()">
+              @for (entry of others(); track entry) {
+                <mat-chip-row (removed)="removeOther(entry)">
+                  {{ entry }}
+                  <button matChipRemove type="button" [attr.aria-label]="t('lists.remove') + ' ' + entry">×</button>
+                </mat-chip-row>
+              }
+              <input [matChipInputFor]="otherGrid" [matChipInputSeparatorKeyCodes]="separators" (matChipInputTokenEnd)="addOther($event)" maxlength="300" />
+            </mat-chip-grid>
+          </mat-form-field>
+        } @else {
+          <mat-form-field>
+            <mat-label>{{ t('items.derived.other') }}</mat-label>
+            <input matInput [value]="others()[0] ?? ''" [readonly]="readonly()" maxlength="300" (input)="set($any($event.target).value || null)" />
+          </mat-form-field>
+        }
+      }
+    }
+    @case ('statement') {
+      <p class="statement" [attr.aria-label]="label">
+        @if (statement(); as s) {
+          {{ t('items.statement', s) }}
+        } @else {
+          <span class="muted">{{ t('items.statementEmpty') }}</span>
+        }
+      </p>
+    }
     @case ('boolean') {
       <mat-checkbox [checked]="value() === true" [disabled]="readonly()" (change)="set($event.checked)">{{ compact() ? '' : label }}</mat-checkbox>
     }

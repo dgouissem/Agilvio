@@ -9,7 +9,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { errorKey } from '../../core/projects.api';
-import type { ChoiceSource, ColumnField, FieldContext, FieldDefinition } from '../../core/items.models';
+import type { ChoiceSource, ColumnField, DerivedOption, FieldContext, FieldDefinition } from '../../core/items.models';
+import { numberRows } from './row-numbers';
 
 type Row = Record<string, unknown>;
 
@@ -75,6 +76,57 @@ export class FormField {
     return f.type === 'checklist' ? this.choices({ tenantList: f.items.tenantList }) : [];
   }
 
+  /**
+   * Choices from linked items. A value chosen earlier that is no longer
+   * offered stays visible, marked, so the person sees what to change.
+   */
+  protected derived(): (DerivedOption & { gone?: boolean })[] {
+    const f = this.field();
+    if (f.type !== 'derived_choice') return [];
+    const offered = this.context().options?.[f.key] ?? [];
+    const known = new Set(offered.map((o) => o.value));
+    const chosen = f.many ? this.strings() : this.text() ? [this.text()] : [];
+    const gone = f.allowOther ? [] : chosen.filter((v) => !known.has(v)).map((v) => ({ value: v, label: v, gone: true }));
+    return [...offered, ...gone];
+  }
+
+  /** Free-text entries of a derived choice: what is not among the choices. */
+  protected others(): string[] {
+    const known = new Set(this.derived().map((o) => o.value));
+    const f = this.field();
+    if (f.type !== 'derived_choice') return [];
+    return (f.many ? this.strings() : this.text() ? [this.text()] : []).filter((v) => !known.has(v));
+  }
+
+  protected chosenOffered(): string[] {
+    const known = new Set(this.derived().map((o) => o.value));
+    return this.strings().filter((v) => known.has(v));
+  }
+
+  protected setChosen(values: string[]) {
+    this.set([...values, ...this.others()]);
+  }
+
+  protected addOther(event: MatChipInputEvent) {
+    const entry = event.value.trim();
+    if (entry && !this.strings().includes(entry)) this.set([...this.strings(), entry]);
+    event.chipInput.clear();
+  }
+
+  protected removeOther(entry: string) {
+    this.set(this.strings().filter((v) => v !== entry));
+  }
+
+  /** The three parts of the story statement, from the draft. */
+  protected statement(): { persona: string; need: string; benefit: string } | null {
+    const f = this.field();
+    if (f.type !== 'statement') return null;
+    const data = this.context().data ?? {};
+    const part = (key: string) => (typeof data[key] === 'string' ? (data[key] as string).trim() : '');
+    const [persona, need, benefit] = f.parts.map(part);
+    return persona || need || benefit ? { persona: persona || '…', need: need || '…', benefit: benefit || '…' } : null;
+  }
+
   protected linkable() {
     const f = this.field();
     return f.type === 'link' ? (this.context().linkable[f.target] ?? []) : [];
@@ -128,7 +180,7 @@ export class FormField {
   }
 
   protected setCell(index: number, column: string, value: unknown) {
-    this.set(this.rows().map((r, i) => (i === index ? { ...r, [column]: value } : r)));
+    this.set(numberRows(this.rows().map((r, i) => (i === index ? { ...r, [column]: value } : r)), this.columns()));
   }
 
   protected addRow() {

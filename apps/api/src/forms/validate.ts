@@ -137,8 +137,10 @@ function checkField(field: FieldDefinition, value: unknown, path: string, ctx: V
         }
         // A row left completely empty is dropped. Paths of later rows still
         // point at what the person sent.
-        if (Object.keys(out).length) rows.push(out);
+        // A row with nothing but its platform number is empty too.
+        if (Object.keys(out).some((k) => columns.get(k)?.type !== 'auto_id')) rows.push(out);
       });
+      for (const column of field.columns) if (column.type === 'auto_id') numberRows(rows, column.key, column.prefix);
       return rows.length ? rows : EMPTY;
     }
     case 'attachments': {
@@ -164,6 +166,18 @@ function checkField(field: FieldDefinition, value: unknown, path: string, ctx: V
       });
       return out.length ? out : EMPTY;
     }
+    case 'derived_choice': {
+      const values = field.many ? value : [value];
+      if (!isStringArray(values)) return fail('WRONG_TYPE');
+      const entries = [...new Set(values.map((v) => v.trim()).filter(Boolean))];
+      if (entries.length > DEFAULT_MAX_ROWS) return fail('TOO_MANY');
+      if (entries.some((e) => e.length > DEFAULT_LIST_ITEM)) return fail('TOO_LONG');
+      if (!entries.length) return EMPTY;
+      return field.many ? entries : entries[0];
+    }
+    case 'statement':
+      // Built from other fields when shown; never stored.
+      return EMPTY;
     case 'checklist': {
       if (!isStringArray(value)) return fail('WRONG_TYPE');
       const allowed = ctx.tenantLists[field.items.tenantList] ?? [];
@@ -216,6 +230,32 @@ function checkSimple(field: ColumnField, value: unknown, path: string, ctx: Vali
     }
     case 'boolean':
       return typeof value === 'boolean' ? value : fail('WRONG_TYPE');
+    case 'auto_id': {
+      // Numbers are given by numberRows; a value that isn't one is replaced.
+      if (typeof value !== 'string') return EMPTY;
+      return new RegExp(`^${field.prefix}-\\d{2,3}$`).test(value) ? value : EMPTY;
+    }
+  }
+}
+
+/**
+ * Gives each row without a number the next one (FR-01, FR-02...). Numbers
+ * already given never change, so stories and tests can point to them; a
+ * duplicate gets a new number.
+ */
+export function numberRows(rows: Record<string, unknown>[], column: string, prefix: string) {
+  const numberOf = (v: unknown) => (typeof v === 'string' ? Number(v.slice(prefix.length + 1)) : NaN);
+  let last = Math.max(0, ...rows.map((r) => numberOf(r[column])).filter(Number.isFinite));
+  const seen = new Set<string>();
+  for (const row of rows) {
+    const current = row[column];
+    if (typeof current === 'string' && !seen.has(current)) {
+      seen.add(current);
+      continue;
+    }
+    last += 1;
+    row[column] = `${prefix}-${String(last).padStart(2, '0')}`;
+    seen.add(row[column] as string);
   }
 }
 

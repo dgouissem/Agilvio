@@ -14,6 +14,11 @@ const context: FieldContext = {
   lists: { definition_of_ready: [{ key: 'estimated' }, { key: 'c-1', label: 'Security reviewed' }], strategic_goals: [] },
   linkable: { business_request: [{ id: 'i1', code: 'BR-0001', title: 'Mobile account opening', status: 'approved' }] },
   choiceLists: { urgency: ['low', 'medium', 'high', 'critical'] },
+  options: {
+    capability: [{ value: 'Identity check', label: 'Identity check' }],
+    reqs: [{ value: 'FS-0001/FR-01', label: 'FS-0001 FR-01: Scan the ID card' }],
+  },
+  data: { persona: 'new customer', need: 'to open an account on my phone', benefit: 'I do not visit a branch' },
 };
 
 const ALL_TYPES: FieldDefinition[] = [
@@ -32,6 +37,7 @@ const ALL_TYPES: FieldDefinition[] = [
   { key: 'attachments', type: 'attachments' },
   { key: 'ready', type: 'checklist', items: { tenantList: 'definition_of_ready' } },
   { key: 'must', type: 'boolean' },
+  { key: 'capability', type: 'derived_choice', source: 'epic_capabilities', many: false, allowOther: true },
 ];
 
 describe('FormField', () => {
@@ -119,5 +125,42 @@ describe('FormField', () => {
     fixture.componentRef.setInput('errors', [{ path: '0.by_when', code: 'NOT_A_DATE' }]);
     fixture.detectChanges();
     expect(el.textContent).toContain('Enter a real date.');
+  });
+
+  it('numbers filled rows of a table with platform numbers, as the API does', () => {
+    const table: FieldDefinition = {
+      key: 'requirements',
+      type: 'repeatable',
+      columns: [{ key: 'id', type: 'auto_id', prefix: 'FR' }, { key: 'text', type: 'long_text' }],
+    };
+    const el = render(table, [{ id: 'FR-02', text: 'Scan the ID card' }, {}]);
+    expect(el.textContent).toContain('FR-02');
+    const cell = el.querySelectorAll('tbody textarea')[1] as HTMLTextAreaElement;
+    cell.value = 'Take a selfie';
+    cell.dispatchEvent(new Event('input'));
+    expect(emitted).toEqual([[{ id: 'FR-02', text: 'Scan the ID card' }, { id: 'FR-03', text: 'Take a selfie' }]]);
+  });
+
+  it('keeps a requirement that is no longer offered visible, marked', () => {
+    const field: FieldDefinition = { key: 'reqs', type: 'derived_choice', source: 'spec_requirements', many: true, allowOther: false };
+    render(field, ['FS-0001/FR-01', 'FS-0001/FR-09']);
+    const options = (fixture.componentInstance as unknown as { derived(): { value: string; gone?: boolean }[] }).derived();
+    expect(options).toEqual([
+      { value: 'FS-0001/FR-01', label: 'FS-0001 FR-01: Scan the ID card' },
+      { value: 'FS-0001/FR-09', label: 'FS-0001/FR-09', gone: true },
+    ]);
+  });
+
+  it('takes a capability typed by hand when none fits', () => {
+    const el = render({ key: 'capability', type: 'derived_choice', source: 'epic_capabilities', many: false, allowOther: true }, null);
+    const other = el.querySelector('input') as HTMLInputElement;
+    other.value = 'Video call with an adviser';
+    other.dispatchEvent(new Event('input'));
+    expect(emitted).toEqual(['Video call with an adviser']);
+  });
+
+  it('shows the story statement from three fields', () => {
+    const el = render({ key: 'statement', type: 'statement', parts: ['persona', 'need', 'benefit'] });
+    expect(el.textContent).toContain('As a new customer, I want to open an account on my phone so that I do not visit a branch.');
   });
 });

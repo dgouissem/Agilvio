@@ -53,7 +53,9 @@
     "NOT_OPEN_FOR_INPUT": "Les relecteurs ne peuvent être invités que pendant la rédaction ou la revue de l'élément.",
     "CANNOT_INVITE_SELF": "Vous ne pouvez pas vous inviter vous-même.",
     "CANNOT_COMMENT": "Le rôle de cette personne ne permet pas de commenter cette étape.",
-    "ALREADY_INVITED": "Cette personne est déjà invitée."
+    "ALREADY_INVITED": "Cette personne est déjà invitée.",
+    "NO_PARENT_STAGE": "Ce type d’élément ne se crée pas depuis un autre.",
+    "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci."
   },
   "shell": {
     "company": "Entreprise",
@@ -399,6 +401,323 @@
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
       }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Demandes métier d’origine",
+          "help": "Au moins une demande métier approuvée."
+        },
+        "objective": {
+          "label": "Objectif",
+          "help": "Ce que cet Epic veut atteindre."
+        },
+        "business_outcome": {
+          "label": "Résultat métier",
+          "help": "Le changement que le métier constatera."
+        },
+        "strategic_goals": {
+          "label": "Alignement stratégique",
+          "help": "Au moins un des objectifs de l’entreprise."
+        },
+        "alignment_note": {
+          "label": "Comment il sert ces objectifs"
+        },
+        "in_scope": {
+          "label": "Dans le périmètre",
+          "help": "Au moins une entrée."
+        },
+        "out_of_scope": {
+          "label": "Hors périmètre"
+        },
+        "expected_value": {
+          "label": "Valeur attendue",
+          "help": "En mots ; ajoutez un montant si vous en avez un."
+        },
+        "expected_amount": {
+          "label": "Montant attendu"
+        },
+        "expected_currency": {
+          "label": "Devise"
+        },
+        "success_measures": {
+          "label": "Indicateurs de réussite",
+          "help": "Une ligne par indicateur.",
+          "columns": {
+            "measure": "Indicateur",
+            "baseline": "Point de départ",
+            "target": "Cible",
+            "by_when": "Échéance"
+          }
+        },
+        "capabilities": {
+          "label": "Capacités principales",
+          "help": "Chacune devient en général une Feature."
+        },
+        "assumptions": {
+          "label": "Hypothèses"
+        },
+        "stakeholders": {
+          "label": "Parties prenantes",
+          "columns": {
+            "who": "Personne ou nom",
+            "role": "Rôle dans cet Epic",
+            "interest": "Intérêt"
+          }
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Obligatoire. Par défaut, le Sponsor approuve l’Epic."
+        },
+        "priority": {
+          "label": "Priorité"
+        },
+        "value_score": {
+          "label": "Score de valeur",
+          "help": "De 1 à 100."
+        },
+        "start_date": {
+          "label": "Date de début"
+        },
+        "target_date": {
+          "label": "Date cible"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      }
+    },
+    "feature": {
+      "title": "Feature",
+      "fields": {
+        "parent_epic": {
+          "label": "Epic parent",
+          "help": "Un Epic approuvé."
+        },
+        "capability": {
+          "label": "Capacité livrée",
+          "help": "Une des capacités de l’Epic parent, ou une nouvelle."
+        },
+        "description": {
+          "label": "Description"
+        },
+        "user_value": {
+          "label": "Valeur pour les utilisateurs"
+        },
+        "in_scope": {
+          "label": "Dans le périmètre",
+          "help": "Au moins une entrée."
+        },
+        "out_of_scope": {
+          "label": "Hors périmètre"
+        },
+        "business_rules": {
+          "label": "Règles métier"
+        },
+        "acceptance_conditions": {
+          "label": "Conditions d’acceptation",
+          "help": "Au moins une : comment le métier acceptera cette Feature."
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          }
+        },
+        "product_owner": {
+          "label": "Product Owner"
+        },
+        "business_analyst": {
+          "label": "Business Analyst"
+        },
+        "priority": {
+          "label": "Priorité"
+        },
+        "size": {
+          "label": "Taille"
+        },
+        "target_release": {
+          "label": "Version cible"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      }
+    },
+    "functional_spec": {
+      "title": "Spécification fonctionnelle",
+      "fields": {
+        "features": {
+          "label": "Features couvertes",
+          "help": "Une ou plusieurs Features approuvées."
+        },
+        "context": {
+          "label": "Contexte et objectif"
+        },
+        "actors": {
+          "label": "Acteurs",
+          "help": "Toutes les personnes et tous les systèmes qui interviennent.",
+          "columns": {
+            "actor": "Acteur",
+            "description": "Description",
+            "kind": "Type"
+          }
+        },
+        "requirements": {
+          "label": "Exigences fonctionnelles",
+          "help": "Les numéros (FR-01, FR-02…) sont donnés à l’enregistrement et ne changent plus.",
+          "columns": {
+            "id": "N°",
+            "text": "Exigence",
+            "priority": "Priorité",
+            "source": "Source"
+          }
+        },
+        "rules": {
+          "label": "Règles métier",
+          "help": "Les numéros (RULE-01…) sont donnés à l’enregistrement et ne changent plus.",
+          "columns": {
+            "id": "N°",
+            "rule": "Règle",
+            "example": "Exemple"
+          }
+        },
+        "data_items": {
+          "label": "Données",
+          "columns": {
+            "item": "Donnée",
+            "meaning": "Signification",
+            "format": "Format",
+            "mandatory": "Obligatoire",
+            "source": "Source",
+            "personal": "Donnée personnelle"
+          }
+        },
+        "process": {
+          "label": "Processus et écrans"
+        },
+        "exceptions": {
+          "label": "Exceptions et cas d’erreur",
+          "columns": {
+            "scenario": "Scénario",
+            "expected": "Comportement attendu"
+          }
+        },
+        "permissions": {
+          "label": "Droits",
+          "columns": {
+            "actor": "Acteur",
+            "action": "Action",
+            "allowed_when": "Autorisé quand"
+          }
+        },
+        "nfrs": {
+          "label": "Exigences non fonctionnelles",
+          "columns": {
+            "category": "Catégorie",
+            "requirement": "Exigence",
+            "target": "Cible",
+            "consulted": "Consulté"
+          }
+        },
+        "assumptions": {
+          "label": "Hypothèses"
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          }
+        },
+        "business_analyst": {
+          "label": "Business Analyst"
+        },
+        "solution_architect": {
+          "label": "Architecte solution"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      }
+    },
+    "user_story": {
+      "title": "User story",
+      "fields": {
+        "parent_feature": {
+          "label": "Feature parente",
+          "help": "Une Feature approuvée."
+        },
+        "requirements": {
+          "label": "Exigences couvertes",
+          "help": "Issues des spécifications approuvées de la Feature parente."
+        },
+        "persona": {
+          "label": "En tant que",
+          "help": "Un acteur de la spécification, ou une autre personne."
+        },
+        "need": {
+          "label": "Je veux"
+        },
+        "benefit": {
+          "label": "Afin de"
+        },
+        "statement": {
+          "label": "Story"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "acceptance_criteria": {
+          "label": "Critères d’acceptation",
+          "help": "Étant donné, Quand et Alors ensemble, ou un texte libre.",
+          "columns": {
+            "given": "Étant donné",
+            "when": "Quand",
+            "then": "Alors",
+            "text": "Ou avec vos mots"
+          }
+        },
+        "rules": {
+          "label": "Règles métier appliquées"
+        },
+        "priority": {
+          "label": "Priorité"
+        },
+        "story_points": {
+          "label": "Points de story"
+        },
+        "ready_checklist": {
+          "label": "Definition of Ready",
+          "help": "Toutes les entrées doivent être cochées avant la soumission."
+        },
+        "business_analyst": {
+          "label": "Business Analyst"
+        },
+        "design_links": {
+          "label": "Liens de maquettes"
+        },
+        "iteration": {
+          "label": "Itération"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      }
     }
   },
   "choices": {
@@ -458,6 +777,12 @@
     "question_state": {
       "open": "Ouverte",
       "closed": "Close"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
     }
   },
   "lists": {
@@ -501,8 +826,6 @@
   "items": {
     "title": "Éléments",
     "none": "Aucun élément pour l'instant.",
-    "new": "Nouvelle demande métier",
-    "newTitle": "Nouvelle demande métier",
     "titleField": "Titre",
     "titleHint": "Seule information nécessaire pour enregistrer un premier brouillon",
     "create": "Créer",
@@ -656,7 +979,35 @@
       "superseded": "La version {{number}} a été remplacée par une version approuvée plus récente",
       "blocked": "{{name}} a marqué l'élément comme bloqué",
       "unblocked": "{{name}} a levé le blocage"
-    }
+    },
+    "newMenu": "Nouvel élément",
+    "newStage": {
+      "business_request": "Nouvelle demande métier",
+      "epic": "Nouvel Epic",
+      "feature": "Nouvelle Feature",
+      "functional_spec": "Nouvelle spécification fonctionnelle",
+      "user_story": "Nouvelle user story"
+    },
+    "start": {
+      "label": "Démarrer depuis cet élément",
+      "epic": "Nouvel Epic depuis cette demande",
+      "feature": "Nouvelle Feature depuis cet Epic",
+      "functional_spec": "Nouvelle spécification pour cette Feature",
+      "user_story": "Nouvelle user story pour cette Feature"
+    },
+    "derived": {
+      "gone": "(plus proposé)",
+      "other": "Ou saisissez-en une autre",
+      "others": "Autres, hors liste",
+      "none": {
+        "epic_capabilities": "Choisissez d’abord un Epic parent approuvé pour voir ses capacités.",
+        "spec_requirements": "Aucune spécification approuvée ne couvre encore la Feature parente.",
+        "spec_actors": "Aucune spécification approuvée ne couvre encore la Feature parente.",
+        "spec_rules": "Aucune spécification approuvée ne couvre encore la Feature parente."
+      }
+    },
+    "statement": "En tant que {{persona}}, je veux {{need}} afin de {{benefit}}.",
+    "statementEmpty": "Remplissez « En tant que », « Je veux » et « Afin de » pour voir la story."
   },
   "checks": {
     "required": "Obligatoire : à remplir avant la soumission.",
@@ -665,6 +1016,33 @@
       "business_owner_inactive": "Le responsable métier n'est plus membre actif du projet. Choisissez quelqu'un d'autre.",
       "no_measurable_outcome": "Aucune mesure de succès, et le résultat attendu ne contient aucun chiffre. Les relecteurs pourraient demander comment le succès sera mesuré.",
       "date_soon": "La date souhaitée est dans moins de 30 jours."
+    },
+    "epic": {
+      "source_not_approved": "Chaque demande métier d’origine doit être approuvée.",
+      "sponsor_is_owner": "Le sponsor est le propriétaire de l’Epic. Par défaut, le Sponsor approuve l’Epic : il approuverait donc son propre travail.",
+      "measure_without_date": "Un indicateur de réussite n’a pas d’échéance.",
+      "too_many_capabilities": "Plus de 10 capacités. Cela signifie souvent que l’Epic devrait être découpé."
+    },
+    "feature": {
+      "parent_not_approved": "L’Epic parent doit être approuvé.",
+      "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+      "no_business_analyst": "Aucun Business Analyst n’est désigné. Quelqu’un devra écrire la spécification.",
+      "size_xl": "La Feature est de taille XL. Cela signifie souvent qu’elle devrait être découpée."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Chaque Feature couverte doit être approuvée.",
+      "unknown_actor": "Un droit cite un acteur absent du tableau des acteurs.",
+      "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+      "personal_data_no_privacy": "Des données personnelles sont listées mais aucune exigence de confidentialité. Les relecteurs pourraient poser la question.",
+      "requirement_without_source": "Une exigence n’a pas de source."
+    },
+    "user_story": {
+      "parent_not_approved": "La Feature parente doit être approuvée.",
+      "requirement_not_in_spec": "Une exigence ne figure plus dans une spécification approuvée de la Feature parente. Choisissez à nouveau.",
+      "criterion_incomplete": "Un critère d’acceptation a une partie de Étant donné, Quand et Alors, mais pas les trois.",
+      "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
+      "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
+      "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
     }
   },
   "comments": {

@@ -42,6 +42,17 @@ export class ItemsController {
     return this.items.get(ctx, projectId, itemId);
   }
 
+  /** Choices that come from linked items (US-403 to US-405). */
+  @Get(':itemId/options')
+  @Requires({ on: 'project', action: 'view' })
+  options(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.items.options(ctx, projectId, itemId);
+  }
+
   @Put(':itemId/draft')
   @Requires({ on: 'project', action: 'view' })
   save(

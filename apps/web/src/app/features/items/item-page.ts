@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
@@ -16,7 +16,7 @@ import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
 import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
-import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
+import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
@@ -24,6 +24,7 @@ import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
+import { NewItemDialog, type NewItemData } from './new-item-dialog';
 
 type FieldErrors = Record<string, { path: string; code: string }[]>;
 
@@ -52,6 +53,7 @@ export class ItemPage {
   private readonly projects = inject(ProjectsApi);
   private readonly store = inject(CompanyStore);
   private readonly dialog = inject(MatDialog);
+  private readonly router = inject(Router);
   private readonly commentsApi = inject(CommentsApi);
   private readonly approvalsApi = inject(ApprovalsApi);
 
@@ -73,6 +75,9 @@ export class ItemPage {
   protected readonly revision = signal(0);
 
   protected readonly files = signal<ItemFileInfo[]>([]);
+  /** Choices from linked items; asked again when a parent link is saved. */
+  protected readonly options = signal<Record<string, DerivedOption[]>>({});
+  private optionsFor = '';
   protected readonly autosave = new Autosaver(() => this.saveNow());
   /** Why the last save failed, when the server said (shown with the indicator). */
   protected readonly problem = signal<{ key: string; params?: Record<string, string> } | null>(null);
@@ -129,6 +134,8 @@ export class ItemPage {
     lists: this.detail()?.lists ?? {},
     linkable: this.detail()?.linkable ?? {},
     choiceLists: this.choiceLists(),
+    options: this.options(),
+    data: this.data(),
     files: this.files(),
     upload: (file) => this.upload(file),
     openFile: (fileId) => this.openFile(fileId),
@@ -179,7 +186,40 @@ export class ItemPage {
     this.data.set(detail.version.data ?? {});
     this.revision.set(detail.version.revision);
     this.files.set(detail.files ?? []);
+    this.options.set(detail.options ?? {});
+    this.optionsFor = this.linkValues();
     this.autosave.savedAt.set(detail.version.updatedAt);
+  }
+
+  /** The link fields' values: when they change, the choices they offer change. */
+  private linkValues() {
+    const form = this.detail()?.form;
+    if (!form?.fields.some((f) => f.type === 'derived_choice')) return '';
+    const data = this.data();
+    return JSON.stringify(form.fields.filter((f) => f.type === 'link').map((f) => data[f.key] ?? null));
+  }
+
+  private async refreshOptions() {
+    const links = this.linkValues();
+    if (links === this.optionsFor) return;
+    this.optionsFor = links;
+    try {
+      this.options.set(await this.items.options(this.id(), this.itemId()));
+    } catch {
+      // The choices stay as they were; the next save asks again.
+      this.optionsFor = '';
+    }
+  }
+
+  /** Starts a Feature from this Epic, a story from this Feature... (US-406). */
+  protected startChild(stage: string) {
+    const data: NewItemData = { projectId: this.id(), stage, parentId: this.itemId() };
+    this.dialog
+      .open(NewItemDialog, { data })
+      .afterClosed()
+      .subscribe((item?: ItemSummary) => {
+        if (item) void this.router.navigate(['/projects', this.id(), 'items', item.id]);
+      });
   }
 
   /** Warns before closing the tab while something is not saved yet. */
@@ -226,6 +266,7 @@ export class ItemPage {
       this.revision.set(result.revision);
       this.problem.set(null);
       this.fieldErrors.set({});
+      void this.refreshOptions();
       return { ok: true, savedAt: result.savedAt };
     } catch (e) {
       const body =

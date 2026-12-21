@@ -1,13 +1,17 @@
 import type { Stage } from '../access/permissions.js';
 import { BUSINESS_REQUEST_V1 } from './definitions/business-request.js';
+import { EPIC_V1 } from './definitions/epic.js';
+import { FEATURE_V1 } from './definitions/feature.js';
+import { FUNCTIONAL_SPEC_V1 } from './definitions/functional-spec.js';
+import { USER_STORY_V1 } from './definitions/user-story.js';
 import type { FormDefinition } from './types.js';
 
 /**
  * Every form definition ever published, oldest first per stage. A saved
  * version names the definition version it used, so old items keep working
- * after a form changes. Forms for stages 2 to 5 arrive with US-402 to US-405.
+ * after a form changes.
  */
-const ALL: FormDefinition[] = [BUSINESS_REQUEST_V1];
+const ALL: FormDefinition[] = [BUSINESS_REQUEST_V1, EPIC_V1, FEATURE_V1, FUNCTIONAL_SPEC_V1, USER_STORY_V1];
 
 /** Item code prefixes are fixed even before a stage's form exists. */
 export const CODE_PREFIX: Record<Stage, string> = {

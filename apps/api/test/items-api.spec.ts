@@ -64,10 +64,10 @@ describe('creating and reading items', () => {
     expect(body.canEdit).toBe(true);
   });
 
-  it('refuses a stage the role cannot write, and stages whose form is not built yet', async () => {
+  it('refuses a stage the role cannot write', async () => {
     await http().post(items()).set(as(developer.token)).send({ stage: 'business_request', title: 'No' }).expect(403);
     await http().post(items()).set(as(requester.token)).send({ stage: 'epic', title: 'No' }).expect(403);
-    await http().post(items()).set(as(po)).send({ stage: 'epic', title: 'Later' }).expect(400, { code: 'FORM_NOT_AVAILABLE', stage: 'epic' });
+    await http().post(items()).set(as(po)).send({ stage: 'nonsense', title: 'No' }).expect(400);
     await http().post(items()).set(as(po)).send({ stage: 'business_request', title: '' }).expect(400);
   });
 
