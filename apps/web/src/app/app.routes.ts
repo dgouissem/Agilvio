@@ -6,6 +6,10 @@ export const routes: Routes = [
     path: 'projects/:id',
     loadComponent: () => import('./features/projects/project-page').then((m) => m.ProjectPage),
   },
+  {
+    path: 'projects/:id/items/:itemId',
+    loadComponent: () => import('./features/items/item-page').then((m) => m.ItemPage),
+  },
   { path: 'settings', loadComponent: () => import('./features/admin/settings-page').then((m) => m.SettingsPage) },
   { path: 'people', loadComponent: () => import('./features/admin/people-page').then((m) => m.PeoplePage) },
   { path: 'audit', loadComponent: () => import('./features/admin/audit-page').then((m) => m.AuditPage) },

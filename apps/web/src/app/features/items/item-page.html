@@ -1,0 +1,95 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id()]">{{ t('items.back') }}</a>
+
+  @if (loadError(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  } @else if (detail(); as d) {
+    <header class="head">
+      <span class="code">{{ d.item.code }}</span>
+      <span class="stage">{{ t('forms.' + d.form.key + '.title') }}</span>
+      <span class="status">{{ t('items.statuses.' + d.item.status) }}</span>
+      <span class="version">{{ t('items.header.version', { number: d.version.number }) }}</span>
+    </header>
+    @if (readonly()) {
+      <p class="note">{{ t('items.readOnly') }}</p>
+    }
+
+    <form class="item" (submit)="$event.preventDefault(); save()">
+      <section class="strip" [attr.aria-label]="t('items.header.title')">
+        <mat-form-field class="title">
+          <mat-label>{{ t('items.header.title') }}</mat-label>
+          <input matInput name="title" required maxlength="120" [value]="title()" [readonly]="readonly()" (input)="change(title, $any($event.target).value)" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('items.header.owner') }}</mat-label>
+          <mat-select [value]="ownerId()" [disabled]="readonly()" (selectionChange)="change(ownerId, $event.value)">
+            @for (m of members(); track m.id) {
+              <mat-option [value]="m.id">{{ m.displayName }}</mat-option>
+            }
+          </mat-select>
+          @for (e of errorsFor('ownerId'); track e.code) {
+            <mat-error>{{ t('formErrors.' + e.code) }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('items.header.contentLanguage') }}</mat-label>
+          <mat-select [value]="contentLanguage()" [disabled]="readonly()" (selectionChange)="change(contentLanguage, $event.value)">
+            @for (lang of languages; track lang) {
+              <mat-option [value]="lang">{{ t('languages.' + lang) }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <app-form-field
+          class="wide"
+          [field]="contributorsField"
+          [value]="contributorIds()"
+          labelKey="items.header.contributors"
+          helpKey="items.header.contributorsHint"
+          [context]="context()"
+          [readonly]="readonly()"
+          [errors]="errorsFor('contributorIds')"
+          (valueChange)="change(contributorIds, $any($event))"
+        />
+        <app-form-field
+          class="wide"
+          [field]="tagsField"
+          [value]="tags()"
+          labelKey="items.header.tags"
+          [context]="context()"
+          [readonly]="readonly()"
+          [errors]="errorsFor('tags')"
+          (valueChange)="change(tags, $any($event))"
+        />
+      </section>
+
+      @for (field of d.form.fields; track field.key) {
+        <app-form-field
+          [field]="field"
+          [value]="data()[field.key]"
+          [labelKey]="labelKey(field)"
+          [helpKey]="helpKey(field)"
+          [context]="context()"
+          [readonly]="readonly()"
+          [errors]="errorsFor(field.key)"
+          (valueChange)="setField(field.key, $event)"
+        />
+      }
+
+      @if (!readonly()) {
+        <div class="actions">
+          @if (message(); as m) {
+            <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">
+              {{ t(m.key) }}
+              @if (m.reload) {
+                <button mat-button type="button" (click)="load()">{{ t('common.reload') }}</button>
+              }
+            </p>
+          }
+          <button mat-flat-button type="submit" [disabled]="saving() || !dirty() || !title().trim()">{{ t('items.save') }}</button>
+        </div>
+      }
+    </form>
+  } @else {
+    <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
+  }
+</ng-container>

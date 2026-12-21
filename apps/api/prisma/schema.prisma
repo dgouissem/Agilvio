@@ -9,10 +9,10 @@
 //   (prisma/migrations/*_rls), not here: Prisma does not model policies.
 
 generator client {
-  provider               = "prisma-client"
-  output                 = "../src/generated/prisma"
-  moduleFormat           = "esm"
-  importFileExtension    = "js"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
 }
 
 datasource db {
@@ -51,6 +51,10 @@ model Tenant {
   supportGrants      SupportAccessGrant[]
   ssoConnection      SsoConnection?
   ssoDomains         SsoDomain[]
+  items              Item[]
+  itemVersions       ItemVersion[]
+  itemCounters       ItemCounter[]
+  lists              TenantList[]
 
   @@map("tenants")
 }
@@ -115,6 +119,7 @@ model Project {
 
   tenant  Tenant              @relation(fields: [tenantId], references: [id])
   members ProjectMembership[]
+  items   Item[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, key])
@@ -211,4 +216,102 @@ model SsoDomain {
   connection SsoConnection @relation(fields: [tenantId, connectionId], references: [tenantId, id], onDelete: Cascade)
 
   @@map("sso_domains")
+}
+
+enum ItemStatus {
+  not_started
+  draft
+  in_review
+  changes_requested
+  approved
+  rejected
+  superseded
+}
+
+/// One Business request, Epic, Feature, Functional spec or User story
+/// (design decision 1: each item has its own stage). The form content lives in
+/// its versions; this row holds what lists and dashboards need.
+model Item {
+  id          String     @id @default(uuid()) @db.Uuid
+  tenantId    String     @map("tenant_id") @db.Uuid
+  projectId   String     @map("project_id") @db.Uuid
+  /// business_request, epic, feature, functional_spec or user_story.
+  stage       String
+  /// Readable code per company, such as BR-0012.
+  code        String
+  title       String
+  ownerId     String     @map("owner_id") @db.Uuid
+  status      ItemStatus @default(draft)
+  createdById String     @map("created_by") @db.Uuid
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant   Tenant        @relation(fields: [tenantId], references: [id])
+  project  Project       @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  versions ItemVersion[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, projectId, stage])
+  @@map("items")
+}
+
+/// One version of an item's form (1, 2, 3...). Approved versions are locked
+/// (Epic 2, F2.4). The data is checked against the form definition named by
+/// form_key and form_version on every save.
+model ItemVersion {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  itemId          String   @map("item_id") @db.Uuid
+  number          Int
+  formKey         String   @map("form_key")
+  formVersion     Int      @map("form_version")
+  contentLanguage Language @map("content_language")
+  contributorIds  String[] @map("contributor_ids") @db.Uuid
+  tags            String[]
+  data            Json     @default("{}")
+  /// Company lists (goals, Definition of Ready) as they were when this
+  /// version left Draft. Null while a draft: drafts use the current lists.
+  lists           Json?
+  /// Everyone who saved this version: "nobody approves their own work".
+  editorIds       String[] @map("editor_ids") @db.Uuid
+  /// Raised on every save; a save based on an older value is refused.
+  revision        Int      @default(1)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@unique([tenantId, itemId, number])
+  @@map("item_versions")
+}
+
+/// Last number used for each item code prefix (BR, EP, FE, FS, US).
+model ItemCounter {
+  tenantId String @map("tenant_id") @db.Uuid
+  prefix   String
+  last     Int
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@id([tenantId, prefix])
+  @@map("item_counters")
+}
+
+/// A company's own list used by the forms: strategic_goals or
+/// definition_of_ready (US-204). Missing row: the platform default.
+model TenantList {
+  tenantId    String   @map("tenant_id") @db.Uuid
+  key         String
+  /// [{ key, label }] in the order shown. Default entries have no label:
+  /// the screen shows their translated name.
+  entries     Json
+  updatedById String?  @map("updated_by") @db.Uuid
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@id([tenantId, key])
+  @@map("tenant_lists")
 }

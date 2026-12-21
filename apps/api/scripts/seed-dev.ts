@@ -17,11 +17,19 @@ async function seed(slug: string, name: string, adminEmail: string, adminName: s
   }
   await db.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+    const admin = await tx.user.findUniqueOrThrow({ where: { email: adminEmail } });
     for (const [key, projectName] of projects) {
-      await tx.project.upsert({
+      const project = await tx.project.upsert({
         where: { tenantId_key: { tenantId: tenantId!, key } },
         update: {},
         create: { tenantId: tenantId!, key, name: projectName },
+      });
+      // The admin runs the dev projects as project admin and Product Owner,
+      // so items can be created straight away.
+      await tx.projectMembership.upsert({
+        where: { tenantId_projectId_userId: { tenantId: tenantId!, projectId: project.id, userId: admin.id } },
+        update: {},
+        create: { tenantId: tenantId!, projectId: project.id, userId: admin.id, roles: ['product_owner'], projectAdmin: true },
       });
     }
   });

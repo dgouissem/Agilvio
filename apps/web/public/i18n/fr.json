@@ -2,7 +2,8 @@
   "common": {
     "loading": "Chargement",
     "cancel": "Annuler",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "reload": "Recharger"
   },
   "errors": {
     "loadFailed": "Un problème est survenu lors du chargement des données de cette entreprise. Réessayez ou changez d'entreprise.",
@@ -26,7 +27,12 @@
     "SSO_DOMAIN_NOT_ALLOWED": "Le domaine de l'e-mail de votre compte professionnel n'est pas autorisé pour la connexion Microsoft de cette entreprise. Contactez votre administrateur.",
     "DOMAIN_TAKEN": "Une autre entreprise utilise déjà le domaine {{domain}}. Contactez le support de la plateforme s'il vous appartient.",
     "ENTRA_SETUP_FAILED": "Le service de connexion n'a pas pu configurer la connexion Microsoft. Vérifiez l'ID d'annuaire, puis réessayez. Rien n'a été enregistré.",
-    "ACCOUNT_LINK_REFUSED": "Cet e-mail est déjà lié à un autre compte de connexion. Contactez le support de la plateforme."
+    "ACCOUNT_LINK_REFUSED": "Cet e-mail est déjà lié à un autre compte de connexion. Contactez le support de la plateforme.",
+    "DRAFT_CHANGED": "Quelqu'un d'autre a enregistré ce brouillon depuis que vous l'avez ouvert. Rechargez pour voir ses changements ; vos changements non enregistrés seront perdus.",
+    "NOT_AN_EDITOR": "Seuls le responsable et les contributeurs peuvent modifier ce brouillon.",
+    "NOT_EDITABLE": "Cette version ne peut plus être modifiée.",
+    "FORM_NOT_AVAILABLE": "Ce type d'élément ne peut pas encore être créé.",
+    "UNKNOWN_LIST": "Cette liste n'existe pas."
   },
   "shell": {
     "company": "Entreprise",
@@ -192,7 +198,10 @@
       "person_reactivated": "Personne réactivée",
       "sso_saved": "Connexion Microsoft enregistrée",
       "sso_removed": "Connexion Microsoft déconnectée",
-      "person_joined_via_sso": "Personne arrivée par la connexion Microsoft"
+      "person_joined_via_sso": "Personne arrivée par la connexion Microsoft",
+      "item_created": "Élément créé",
+      "item_draft_saved": "Brouillon enregistré",
+      "list_changed": "Liste de l'entreprise modifiée"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -202,7 +211,9 @@
       "SupportAccessGrant": "Accès support",
       "Route": "Page",
       "TenantMembership": "Membre de l'entreprise",
-      "SsoConnection": "Connexion Microsoft"
+      "SsoConnection": "Connexion Microsoft",
+      "Item": "Élément",
+      "TenantList": "Liste de l'entreprise"
     }
   },
   "people": {
@@ -258,5 +269,240 @@
     "remove": "Déconnecter",
     "saved": "Connexion Microsoft enregistrée.",
     "removed": "Connexion Microsoft déconnectée. Vos équipes utilisent désormais leur mot de passe de la plateforme."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Demande métier",
+      "fields": {
+        "description": {
+          "label": "Description",
+          "help": "Ce qui est demandé, en quelques phrases."
+        },
+        "problem": {
+          "label": "Problème ou opportunité métier",
+          "help": "Pourquoi c'est important maintenant. Au moins 50 caractères : « voir pièce jointe » ne suffit pas."
+        },
+        "current_situation": {
+          "label": "Situation actuelle",
+          "help": "Comment cela fonctionne aujourd'hui et ce que cela coûte."
+        },
+        "desired_outcome": {
+          "label": "Résultat attendu",
+          "help": "Ce qui sera vrai une fois terminé. Un chiffre aide les relecteurs."
+        },
+        "success_measures": {
+          "label": "Indicateurs de réussite",
+          "help": "Une ligne par indicateur.",
+          "columns": {
+            "measure": "Indicateur",
+            "today": "Aujourd'hui",
+            "target": "Cible",
+            "by_when": "Échéance"
+          }
+        },
+        "business_value": {
+          "label": "Valeur métier et bénéfices"
+        },
+        "benefit_types": {
+          "label": "Type de bénéfice"
+        },
+        "impacted_groups": {
+          "label": "Utilisateurs cibles ou groupes concernés",
+          "help": "Au moins un groupe.",
+          "columns": {
+            "group": "Groupe",
+            "how_affected": "Impact",
+            "rough_size": "Taille approximative"
+          }
+        },
+        "in_scope": {
+          "label": "Dans le périmètre",
+          "help": "Au moins une entrée."
+        },
+        "out_of_scope": {
+          "label": "Hors périmètre"
+        },
+        "constraints": {
+          "label": "Contraintes"
+        },
+        "assumptions": {
+          "label": "Hypothèses"
+        },
+        "urgency": {
+          "label": "Urgence"
+        },
+        "urgency_reason": {
+          "label": "Raison de l'urgence",
+          "help": "Nécessaire quand l'urgence est élevée ou critique."
+        },
+        "requested_by": {
+          "label": "Échéance souhaitée"
+        },
+        "requester": {
+          "label": "Demandeur"
+        },
+        "business_owner": {
+          "label": "Responsable métier"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Facultatif ici ; obligatoire sur l'Epic."
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Liens vers des documents externes. Le dépôt de fichiers viendra plus tard."
+        }
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée",
+      "critical": "Critique"
+    },
+    "benefit_type": {
+      "revenue": "Chiffre d'affaires",
+      "cost_saving": "Réduction des coûts",
+      "risk_compliance": "Risque ou conformité",
+      "customer_experience": "Expérience client",
+      "employee_efficiency": "Efficacité des équipes",
+      "other": "Autre"
+    },
+    "priority": {
+      "1": "1 Critique",
+      "2": "2 Élevée",
+      "3": "3 Moyenne",
+      "4": "4 Faible"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Obligatoire",
+      "should": "Souhaitable",
+      "could": "Facultatif"
+    },
+    "actor_kind": {
+      "internal": "Interne",
+      "external": "Externe"
+    },
+    "nfr_category": {
+      "performance": "Performance",
+      "security": "Sécurité",
+      "privacy": "Confidentialité",
+      "availability": "Disponibilité",
+      "accessibility": "Accessibilité",
+      "usability": "Ergonomie",
+      "other": "Autre"
+    },
+    "question_state": {
+      "open": "Ouverte",
+      "closed": "Close"
+    }
+  },
+  "lists": {
+    "title": "Listes de l'entreprise",
+    "intro": "Les listes utilisées par vos formulaires. Les changements s'appliquent aux brouillons ; les versions soumises et approuvées gardent la liste avec laquelle elles ont été rédigées.",
+    "strategic_goals": {
+      "name": "Objectifs stratégiques",
+      "help": "Les Epics sont alignés sur un ou plusieurs de ces objectifs.",
+      "empty": "Aucun objectif pour l'instant. Ajoutez ceux de votre entreprise."
+    },
+    "definition_of_ready": {
+      "name": "Definition of Ready",
+      "help": "La liste qu'une user story doit remplir avant le début du travail.",
+      "clear_user_benefit": "La story a un utilisateur et un bénéfice clairs",
+      "testable_criteria": "Les critères d'acceptation sont testables",
+      "dependencies_known": "Les dépendances sont connues",
+      "design_ready": "La maquette est jointe ou inutile",
+      "estimated": "L'équipe l'a estimée",
+      "fits_sprint": "Elle tient dans un sprint"
+    },
+    "entry": "Entrée",
+    "add": "Ajouter une entrée",
+    "remove": "Supprimer",
+    "moveUp": "Monter",
+    "saved": "Liste enregistrée."
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Ce champ ne fait pas partie du formulaire.",
+    "WRONG_TYPE": "Cette valeur n'a pas le bon format.",
+    "TOO_LONG": "C'est trop long.",
+    "TOO_MANY": "Il y a trop d'entrées.",
+    "NOT_A_CHOICE": "Choisissez l'une des options.",
+    "NOT_A_MEMBER": "Choisissez un membre du projet.",
+    "NOT_A_DATE": "Saisissez une date valide.",
+    "OUT_OF_RANGE": "Ce nombre est en dehors des valeurs permises.",
+    "NOT_A_WHOLE_NUMBER": "Saisissez un nombre entier.",
+    "NOT_LINKABLE": "Choisissez un élément de ce projet.",
+    "NOT_A_LINK": "Saisissez une adresse web commençant par https://",
+    "ROLE_CANNOT_OWN": "Les rôles de cette personne ne lui permettent pas d'être responsable de ce type d'élément."
+  },
+  "items": {
+    "title": "Éléments",
+    "none": "Aucun élément pour l'instant.",
+    "new": "Nouvelle demande métier",
+    "newTitle": "Nouvelle demande métier",
+    "titleField": "Titre",
+    "titleHint": "Seule information nécessaire pour enregistrer un premier brouillon",
+    "create": "Créer",
+    "code": "ID",
+    "stage": "Type",
+    "status": "Statut",
+    "owner": "Responsable",
+    "updated": "Dernière modification",
+    "back": "Retour au projet",
+    "header": {
+      "title": "Titre",
+      "owner": "Responsable",
+      "contributors": "Contributeurs",
+      "contributorsHint": "Personnes autorisées à modifier le brouillon",
+      "contentLanguage": "Langue du contenu",
+      "tags": "Étiquettes",
+      "tagsHint": "Appuyez sur Entrée après chaque étiquette",
+      "version": "Version {{number}}"
+    },
+    "save": "Enregistrer le brouillon",
+    "saved": "Brouillon enregistré.",
+    "readOnly": "Vous pouvez lire cet élément mais pas le modifier.",
+    "required": "Obligatoire à la soumission",
+    "addRow": "Ajouter une ligne",
+    "removeRow": "Supprimer la ligne",
+    "addEntry": "Ajouter",
+    "linkLabel": "Libellé",
+    "linkUrl": "Lien",
+    "choose": "Aucun",
+    "yes": "Oui",
+    "no": "Non",
+    "statuses": {
+      "not_started": "Non commencé",
+      "draft": "Brouillon",
+      "in_review": "En revue",
+      "changes_requested": "Modifications demandées",
+      "approved": "Approuvé",
+      "rejected": "Rejeté",
+      "superseded": "Remplacé"
+    },
+    "stages": {
+      "business_request": "Demande métier",
+      "epic": "Epic",
+      "feature": "Feature",
+      "functional_spec": "Spécification fonctionnelle",
+      "user_story": "User story"
+    }
   }
 }

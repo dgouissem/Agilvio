@@ -1,0 +1,289 @@
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { z } from 'zod';
+import { PermissionService } from '../access/permission.service.js';
+import { allowedActions, decide, STAGES, type Stage } from '../access/permissions.js';
+import { AuditService } from '../audit/audit.service.js';
+import type { TenantContext } from '../common/request-context.js';
+import { TenantDb, type Tx } from '../db/tenant-db.service.js';
+import { ListsService, type TenantLists } from '../forms/lists.service.js';
+import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
+import type { FormDefinition, TenantListKey } from '../forms/types.js';
+import { validateFormData } from '../forms/validate.js';
+
+const createInput = z.object({
+  stage: z.enum(STAGES),
+  title: z.string().trim().min(1).max(120),
+});
+
+const saveInput = z.object({
+  /** The revision the person started from; a newer one means a colleague saved. */
+  revision: z.number().int().min(1),
+  title: z.string().trim().min(1).max(120),
+  ownerId: z.string().uuid(),
+  contributorIds: z.array(z.string().uuid()).max(50).default([]),
+  contentLanguage: z.enum(['en', 'fr']),
+  tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
+  data: z.record(z.string(), z.unknown()),
+});
+
+/** Statuses in which the version can still be changed. */
+const EDITABLE = new Set(['draft', 'changes_requested']);
+
+const ITEM_FIELDS = {
+  id: true,
+  projectId: true,
+  stage: true,
+  code: true,
+  title: true,
+  status: true,
+  ownerId: true,
+  createdById: true,
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
+/**
+ * Items of the five stages and their form versions (Epic 2). An item is
+ * created with a title only; its form is saved as a draft that is checked
+ * field by field against the stage's form definition.
+ */
+@Injectable()
+export class ItemsService {
+  constructor(
+    private readonly db: TenantDb,
+    private readonly permissions: PermissionService,
+    private readonly audit: AuditService,
+    private readonly lists: ListsService,
+  ) {}
+
+  /**
+   * Items are read by project members (and support, read only). A tenant
+   * admin who is not on the project manages it but does not read its items.
+   */
+  private async assertView(ctx: TenantContext, projectId: string) {
+    const facts = await this.permissions.assertProject(ctx, projectId, 'view', undefined);
+    if (!facts.isProjectMember && !facts.supportAccess) throw new NotFoundException({ code: 'NOT_FOUND' });
+    return facts;
+  }
+
+  async list(ctx: TenantContext, projectId: string) {
+    await this.assertView(ctx, projectId);
+    return this.db.withTenant(ctx, (tx) =>
+      tx.item.findMany({
+        where: { projectId },
+        select: ITEM_FIELDS,
+        orderBy: [{ updatedAt: 'desc' }],
+      }),
+    );
+  }
+
+  async create(ctx: TenantContext, projectId: string, raw: unknown) {
+    const input = parse(createInput, raw);
+    await this.permissions.assertProject(ctx, projectId, 'create', input.stage);
+    const form = latestForm(input.stage);
+    if (!form) throw new BadRequestException({ code: 'FORM_NOT_AVAILABLE', stage: input.stage });
+
+    return this.db.withTenant(ctx, async (tx) => {
+      const code = await this.nextCode(tx, ctx.tenantId, CODE_PREFIX[input.stage]);
+      const language = await this.languageFor(tx, ctx);
+      const item = await tx.item.create({
+        data: {
+          tenantId: ctx.tenantId,
+          projectId,
+          stage: input.stage,
+          code,
+          title: input.title,
+          ownerId: ctx.userId,
+          createdById: ctx.userId,
+        },
+        select: ITEM_FIELDS,
+      });
+      await tx.itemVersion.create({
+        data: {
+          tenantId: ctx.tenantId,
+          itemId: item.id,
+          number: 1,
+          formKey: form.key,
+          formVersion: form.version,
+          contentLanguage: language,
+          editorIds: [ctx.userId],
+        },
+      });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'item.created',
+        recordType: 'Item',
+        recordId: item.id,
+        correlationId: ctx.correlationId,
+        details: { code, stage: input.stage },
+      });
+      return item;
+    });
+  }
+
+  async get(ctx: TenantContext, projectId: string, itemId: string) {
+    const facts = await this.assertView(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const { item, version, form } = await this.load(tx, projectId, itemId);
+      const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
+      const linkable = await this.linkableItems(tx, projectId, form, itemId);
+      const mayEdit =
+        decide(facts, 'edit', item.stage as Stage).allowed &&
+        EDITABLE.has(version.status) &&
+        (item.ownerId === ctx.userId || version.contributorIds.includes(ctx.userId));
+      return {
+        item,
+        version: {
+          id: version.id,
+          number: version.number,
+          formKey: version.formKey,
+          formVersion: version.formVersion,
+          contentLanguage: version.contentLanguage,
+          contributorIds: version.contributorIds,
+          tags: version.tags,
+          data: version.data,
+          revision: version.revision,
+          updatedAt: version.updatedAt,
+        },
+        form,
+        lists,
+        linkable,
+        canEdit: mayEdit,
+        permissions: allowedActions(facts).stages[item.stage as Stage],
+      };
+    });
+  }
+
+  /** Saves the current draft (explicit save; autosave comes with US-205). */
+  async saveDraft(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(saveInput, raw);
+    const stage = await this.db.withTenant(ctx, async (tx) => {
+      const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true } });
+      if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
+      return item.stage as Stage;
+    });
+    await this.permissions.assertProject(ctx, projectId, 'edit', stage);
+
+    return this.db.withTenant(ctx, async (tx) => {
+      const { item, version, form } = await this.load(tx, projectId, itemId);
+      if (item.ownerId !== ctx.userId && !version.contributorIds.includes(ctx.userId)) {
+        throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
+      }
+      if (!EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
+      if (input.revision !== version.revision) {
+        throw new ConflictException({ code: 'DRAFT_CHANGED', revision: version.revision });
+      }
+
+      const members = await tx.projectMembership.findMany({ where: { projectId }, select: { userId: true, roles: true } });
+      const memberIds = new Set(members.map((m) => m.userId));
+      const fieldErrors: { field: string; code: string }[] = [];
+      const owner = members.find((m) => m.userId === input.ownerId);
+      if (!owner) fieldErrors.push({ field: 'ownerId', code: 'NOT_A_MEMBER' });
+      else if (!decide(factsFor(owner.roles), 'edit', stage).allowed) fieldErrors.push({ field: 'ownerId', code: 'ROLE_CANNOT_OWN' });
+      input.contributorIds.forEach((id, i) => {
+        if (!memberIds.has(id)) fieldErrors.push({ field: `contributorIds.${i}`, code: 'NOT_A_MEMBER' });
+      });
+
+      const lists = await this.lists.read(tx);
+      const linkable = await this.linkableItems(tx, projectId, form, itemId);
+      const result = validateFormData(form, input.data, {
+        members: memberIds,
+        tenantLists: listKeys(lists),
+        linkable: Object.fromEntries(Object.entries(linkable).map(([s, items]) => [s, new Set(items.map((i) => i.id))])),
+      });
+      const errors = [...fieldErrors, ...result.errors.map((e) => ({ ...e, field: `data.${e.field}` }))];
+      if (errors.length) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: errors });
+
+      // Only one save per revision wins, even when two arrive together.
+      const updated = await tx.itemVersion.updateMany({
+        where: { id: version.id, revision: version.revision },
+        data: {
+          contentLanguage: input.contentLanguage,
+          contributorIds: [...new Set(input.contributorIds)],
+          tags: [...new Set(input.tags)],
+          data: result.data as object,
+          editorIds: version.editorIds.includes(ctx.userId) ? version.editorIds : [...version.editorIds, ctx.userId],
+          revision: { increment: 1 },
+        },
+      });
+      if (updated.count !== 1) throw new ConflictException({ code: 'DRAFT_CHANGED' });
+      await tx.item.update({ where: { id: item.id }, data: { title: input.title, ownerId: input.ownerId } });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'item.draft_saved',
+        recordType: 'Item',
+        recordId: item.id,
+        correlationId: ctx.correlationId,
+        details: { code: item.code, version: version.number, ownerChanged: input.ownerId !== item.ownerId },
+      });
+      return { revision: version.revision + 1, data: result.data };
+    });
+  }
+
+  private async load(tx: Tx, projectId: string, itemId: string) {
+    const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: ITEM_FIELDS });
+    if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
+    const version = await tx.itemVersion.findFirstOrThrow({
+      where: { itemId },
+      orderBy: { number: 'desc' },
+    });
+    const form = formVersion(version.formKey, version.formVersion);
+    if (!form) throw new Error(`form ${version.formKey} v${version.formVersion} is not registered`);
+    return { item, version: { ...version, status: item.status }, form };
+  }
+
+  /** Items the form's link fields may point to: same project, target stage. */
+  private async linkableItems(tx: Tx, projectId: string, form: FormDefinition, selfId: string) {
+    const targets = [...new Set(form.fields.flatMap((f) => (f.type === 'link' ? [f.target] : [])))];
+    const result: Record<string, { id: string; code: string; title: string; status: string }[]> = {};
+    for (const stage of targets) {
+      result[stage] = await tx.item.findMany({
+        where: { projectId, stage, id: { not: selfId } },
+        select: { id: true, code: true, title: true, status: true },
+        orderBy: { code: 'asc' },
+      });
+    }
+    return result;
+  }
+
+  private async nextCode(tx: Tx, tenantId: string, prefix: string) {
+    const [{ last }] = await tx.$queryRaw<{ last: number }[]>`
+      INSERT INTO item_counters (tenant_id, prefix, last) VALUES (${tenantId}::uuid, ${prefix}, 1)
+      ON CONFLICT (tenant_id, prefix) DO UPDATE SET last = item_counters.last + 1
+      RETURNING last`;
+    return `${prefix}-${String(last).padStart(4, '0')}`;
+  }
+
+  private async languageFor(tx: Tx, ctx: TenantContext): Promise<'en' | 'fr'> {
+    const [user, settings] = await Promise.all([
+      tx.user.findUnique({ where: { id: ctx.userId }, select: { preferredLanguage: true } }),
+      tx.tenantSettings.findUnique({ where: { tenantId: ctx.tenantId }, select: { defaultLanguage: true } }),
+    ]);
+    return user?.preferredLanguage ?? settings?.defaultLanguage ?? 'en';
+  }
+}
+
+/** A project member's facts, for asking whether their roles may own a stage. */
+function factsFor(roles: string[]) {
+  return { roles, isProjectMember: true, projectAdmin: false, tenantAdmin: false, supportAccess: false };
+}
+
+function listKeys(lists: TenantLists): Record<TenantListKey, string[]> {
+  return Object.fromEntries(Object.entries(lists).map(([k, entries]) => [k, entries.map((e) => e.key)])) as Record<
+    TenantListKey,
+    string[]
+  >;
+}
+
+function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
+  const result = schema.safeParse(raw);
+  if (!result.success) {
+    throw new BadRequestException({
+      code: 'VALIDATION_FAILED',
+      fields: result.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })),
+    });
+  }
+  return result.data;
+}

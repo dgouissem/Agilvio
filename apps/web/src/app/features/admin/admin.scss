@@ -54,3 +54,25 @@
   display: flex;
   gap: 8px;
 }
+.lists {
+  margin-top: 40px;
+  max-width: 640px;
+}
+.list {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  padding: 8px 16px 16px;
+  margin: 0 0 16px;
+}
+.list legend {
+  font-weight: 500;
+  padding: 0 4px;
+}
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.entry mat-form-field {
+  flex: 1;
+}

@@ -9,6 +9,47 @@
       <span class="key">{{ p.key }}</span>
     </header>
 
+    @if (canReadItems()) {
+      <section aria-labelledby="items-heading" class="items">
+        <div class="section-head">
+          <h2 id="items-heading">{{ t('items.title') }}</h2>
+          @if (canCreateRequest()) {
+            <button mat-flat-button type="button" (click)="newRequest()">{{ t('items.new') }}</button>
+          }
+        </div>
+        @if (items(); as list) {
+          @if (list.length === 0) {
+            <p class="none">{{ t('items.none') }}</p>
+          } @else {
+            <table mat-table [dataSource]="list" class="members">
+              <ng-container matColumnDef="code">
+                <th mat-header-cell *matHeaderCellDef>{{ t('items.code') }}</th>
+                <td mat-cell *matCellDef="let i"><a [routerLink]="['/projects', id(), 'items', i.id]">{{ i.code }}</a></td>
+              </ng-container>
+              <ng-container matColumnDef="title">
+                <th mat-header-cell *matHeaderCellDef>{{ t('items.titleField') }}</th>
+                <td mat-cell *matCellDef="let i">{{ i.title }}<br /><span class="email">{{ t('items.stages.' + i.stage) }}</span></td>
+              </ng-container>
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>{{ t('items.status') }}</th>
+                <td mat-cell *matCellDef="let i">{{ t('items.statuses.' + i.status) }}</td>
+              </ng-container>
+              <ng-container matColumnDef="owner">
+                <th mat-header-cell *matHeaderCellDef>{{ t('items.owner') }}</th>
+                <td mat-cell *matCellDef="let i">{{ memberName().get(i.ownerId) ?? '' }}</td>
+              </ng-container>
+              <ng-container matColumnDef="updated">
+                <th mat-header-cell *matHeaderCellDef>{{ t('items.updated') }}</th>
+                <td mat-cell *matCellDef="let i">{{ i.updatedAt | date: 'medium' }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: itemColumns"></tr>
+            </table>
+          }
+        }
+      </section>
+    }
+
     <section aria-labelledby="members-heading">
       <div class="section-head">
         <h2 id="members-heading">{{ t('members.title') }}</h2>

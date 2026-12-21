@@ -2,7 +2,8 @@
   "common": {
     "loading": "Loading",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "reload": "Reload"
   },
   "errors": {
     "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company.",
@@ -26,7 +27,12 @@
     "SSO_DOMAIN_NOT_ALLOWED": "Your work account's email domain isn't allowed for this company's Microsoft sign-in. Ask your tenant admin.",
     "DOMAIN_TAKEN": "Another company already uses the domain {{domain}}. Contact platform support if it is yours.",
     "ENTRA_SETUP_FAILED": "The sign-in service couldn't set up Microsoft sign-in. Check the directory ID, then try again. Nothing was saved.",
-    "ACCOUNT_LINK_REFUSED": "This email is already linked to another sign-in account. Contact platform support."
+    "ACCOUNT_LINK_REFUSED": "This email is already linked to another sign-in account. Contact platform support.",
+    "DRAFT_CHANGED": "Someone else saved this draft since you opened it. Reload to see their changes; your unsaved changes will be lost.",
+    "NOT_AN_EDITOR": "Only the owner and contributors can change this draft.",
+    "NOT_EDITABLE": "This version can't be changed any more.",
+    "FORM_NOT_AVAILABLE": "This kind of item can't be created yet.",
+    "UNKNOWN_LIST": "This list doesn't exist."
   },
   "shell": {
     "company": "Company",
@@ -192,7 +198,10 @@
       "person_reactivated": "Person reactivated",
       "sso_saved": "Microsoft sign-in saved",
       "sso_removed": "Microsoft sign-in disconnected",
-      "person_joined_via_sso": "Person joined with Microsoft sign-in"
+      "person_joined_via_sso": "Person joined with Microsoft sign-in",
+      "item_created": "Item created",
+      "item_draft_saved": "Draft saved",
+      "list_changed": "Company list changed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -202,7 +211,9 @@
       "SupportAccessGrant": "Support access",
       "Route": "Page",
       "TenantMembership": "Company membership",
-      "SsoConnection": "Microsoft sign-in"
+      "SsoConnection": "Microsoft sign-in",
+      "Item": "Item",
+      "TenantList": "Company list"
     }
   },
   "people": {
@@ -258,5 +269,240 @@
     "remove": "Disconnect",
     "saved": "Microsoft sign-in saved.",
     "removed": "Microsoft sign-in disconnected. Your staff now use their platform password."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Business request",
+      "fields": {
+        "description": {
+          "label": "Description",
+          "help": "What is being asked, in a few sentences."
+        },
+        "problem": {
+          "label": "Business problem or opportunity",
+          "help": "Why this matters now. At least 50 characters: \"see attached\" is not enough."
+        },
+        "current_situation": {
+          "label": "Current situation",
+          "help": "How it works today and what it costs."
+        },
+        "desired_outcome": {
+          "label": "Desired outcome",
+          "help": "What will be true when this is done. A number helps reviewers."
+        },
+        "success_measures": {
+          "label": "Success measures",
+          "help": "One row per measure.",
+          "columns": {
+            "measure": "Measure",
+            "today": "Today",
+            "target": "Target",
+            "by_when": "By when"
+          }
+        },
+        "business_value": {
+          "label": "Business value and benefits"
+        },
+        "benefit_types": {
+          "label": "Benefit type"
+        },
+        "impacted_groups": {
+          "label": "Target users or impacted groups",
+          "help": "At least one group.",
+          "columns": {
+            "group": "Group",
+            "how_affected": "How affected",
+            "rough_size": "Rough size"
+          }
+        },
+        "in_scope": {
+          "label": "In scope",
+          "help": "At least one entry."
+        },
+        "out_of_scope": {
+          "label": "Out of scope"
+        },
+        "constraints": {
+          "label": "Constraints"
+        },
+        "assumptions": {
+          "label": "Assumptions"
+        },
+        "urgency": {
+          "label": "Urgency"
+        },
+        "urgency_reason": {
+          "label": "Reason for urgency",
+          "help": "Needed when urgency is high or critical."
+        },
+        "requested_by": {
+          "label": "Requested timeframe"
+        },
+        "requester": {
+          "label": "Requesting stakeholder"
+        },
+        "business_owner": {
+          "label": "Business owner"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Optional here; required on the Epic."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Links to outside documents. File upload comes later."
+        }
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "benefit_type": {
+      "revenue": "Revenue",
+      "cost_saving": "Cost saving",
+      "risk_compliance": "Risk or compliance",
+      "customer_experience": "Customer experience",
+      "employee_efficiency": "Employee efficiency",
+      "other": "Other"
+    },
+    "priority": {
+      "1": "1 Critical",
+      "2": "2 High",
+      "3": "3 Medium",
+      "4": "4 Low"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Must",
+      "should": "Should",
+      "could": "Could"
+    },
+    "actor_kind": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "nfr_category": {
+      "performance": "Performance",
+      "security": "Security",
+      "privacy": "Privacy",
+      "availability": "Availability",
+      "accessibility": "Accessibility",
+      "usability": "Usability",
+      "other": "Other"
+    },
+    "question_state": {
+      "open": "Open",
+      "closed": "Closed"
+    }
+  },
+  "lists": {
+    "title": "Company lists",
+    "intro": "Lists your forms use. Changes apply to drafts; submitted and approved versions keep the list they were written with.",
+    "strategic_goals": {
+      "name": "Strategic goals",
+      "help": "Epics are aligned to one or more of these goals.",
+      "empty": "No goals yet. Add your company's goals."
+    },
+    "definition_of_ready": {
+      "name": "Definition of Ready",
+      "help": "The checklist a user story must meet before work starts.",
+      "clear_user_benefit": "The story has a clear user and benefit",
+      "testable_criteria": "Acceptance criteria are testable",
+      "dependencies_known": "Dependencies are known",
+      "design_ready": "Design is attached or not needed",
+      "estimated": "The team has estimated it",
+      "fits_sprint": "It fits in one sprint"
+    },
+    "entry": "Entry",
+    "add": "Add an entry",
+    "remove": "Remove",
+    "moveUp": "Move up",
+    "saved": "List saved."
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "This field isn't part of the form.",
+    "WRONG_TYPE": "This value has the wrong format.",
+    "TOO_LONG": "This is too long.",
+    "TOO_MANY": "There are too many entries.",
+    "NOT_A_CHOICE": "Choose one of the options.",
+    "NOT_A_MEMBER": "Choose a member of the project.",
+    "NOT_A_DATE": "Enter a real date.",
+    "OUT_OF_RANGE": "This number is outside the allowed range.",
+    "NOT_A_WHOLE_NUMBER": "Enter a whole number.",
+    "NOT_LINKABLE": "Choose an item of this project.",
+    "NOT_A_LINK": "Enter a web address starting with https://",
+    "ROLE_CANNOT_OWN": "This person's roles can't own this kind of item."
+  },
+  "items": {
+    "title": "Items",
+    "none": "No items yet.",
+    "new": "New business request",
+    "newTitle": "New business request",
+    "titleField": "Title",
+    "titleHint": "The only thing needed to save a first draft",
+    "create": "Create",
+    "code": "ID",
+    "stage": "Kind",
+    "status": "Status",
+    "owner": "Owner",
+    "updated": "Last changed",
+    "back": "Back to the project",
+    "header": {
+      "title": "Title",
+      "owner": "Owner",
+      "contributors": "Contributors",
+      "contributorsHint": "People who may edit the draft",
+      "contentLanguage": "Content language",
+      "tags": "Tags",
+      "tagsHint": "Press Enter after each tag",
+      "version": "Version {{number}}"
+    },
+    "save": "Save draft",
+    "saved": "Draft saved.",
+    "readOnly": "You can read this item but not change it.",
+    "required": "Required on Submit",
+    "addRow": "Add a row",
+    "removeRow": "Remove row",
+    "addEntry": "Add",
+    "linkLabel": "Label",
+    "linkUrl": "Link",
+    "choose": "None",
+    "yes": "Yes",
+    "no": "No",
+    "statuses": {
+      "not_started": "Not started",
+      "draft": "Draft",
+      "in_review": "In review",
+      "changes_requested": "Changes requested",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "superseded": "Superseded"
+    },
+    "stages": {
+      "business_request": "Business request",
+      "epic": "Epic",
+      "feature": "Feature",
+      "functional_spec": "Functional specification",
+      "user_story": "User story"
+    }
   }
 }

@@ -1,0 +1,40 @@
+import type { ChoiceListKey, TenantListKey } from './types.js';
+
+/**
+ * Platform choice lists. Values are stored as these keys (high, not "High" or
+ * "Élevée"), so people in different languages work on the same item; the
+ * labels are in the translation files under choices.<list>.<key>.
+ */
+export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
+  urgency: ['low', 'medium', 'high', 'critical'],
+  benefit_type: ['revenue', 'cost_saving', 'risk_compliance', 'customer_experience', 'employee_efficiency', 'other'],
+  // Same scale as Azure DevOps (field catalogue decision 5).
+  priority: ['1', '2', '3', '4'],
+  size: ['xs', 's', 'm', 'l', 'xl'],
+  story_points: ['1', '2', '3', '5', '8', '13'],
+  requirement_priority: ['must', 'should', 'could'],
+  actor_kind: ['internal', 'external'],
+  nfr_category: ['performance', 'security', 'privacy', 'availability', 'accessibility', 'usability', 'other'],
+  question_state: ['open', 'closed'],
+};
+
+export interface ListEntry {
+  key: string;
+  /** Typed by the company. Absent on platform defaults, which are translated. */
+  label?: string;
+}
+
+/** What a company starts with before editing its lists (US-204). */
+export const DEFAULT_TENANT_LISTS: Record<TenantListKey, ListEntry[]> = {
+  strategic_goals: [],
+  definition_of_ready: [
+    { key: 'clear_user_benefit' },
+    { key: 'testable_criteria' },
+    { key: 'dependencies_known' },
+    { key: 'design_ready' },
+    { key: 'estimated' },
+    { key: 'fits_sprint' },
+  ],
+};
+
+export const TENANT_LIST_KEYS = Object.keys(DEFAULT_TENANT_LISTS) as TenantListKey[];
