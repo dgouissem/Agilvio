@@ -42,6 +42,7 @@ const SHOWCASE: FormDefinition = {
 
 const ctx: ValidationContext = {
   members: new Set([MEMBER]),
+  files: new Set(['44444444-4444-4444-8444-444444444444']),
   tenantLists: { strategic_goals: ['digital_first'], definition_of_ready: ['estimated', 'fits_sprint'] },
   linkable: { business_request: new Set([REQUEST]) },
 };

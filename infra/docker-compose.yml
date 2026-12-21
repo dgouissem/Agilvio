@@ -30,5 +30,16 @@ services:
     image: axllent/mailpit:v1.35
     ports: ['8025:8025', '1025:1025']
 
+  # Stands in for Azure Blob Storage (attachments, US-208). There is no
+  # malware scanner locally: run the API with FILE_SCAN=skip, or tag a blob
+  # "Malware Scanning scan result" = "No threats found" by hand.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    command: ['azurite-blob', '--blobHost', '0.0.0.0', '--disableTelemetry', '--location', '/data']
+    ports: ['10000:10000']
+    volumes:
+      - blobdata:/data
+
 volumes:
   pgdata:
+  blobdata:

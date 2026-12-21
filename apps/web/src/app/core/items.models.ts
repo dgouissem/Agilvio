@@ -82,6 +82,7 @@ export interface ItemDetail {
   form: FormDefinition;
   lists: TenantLists;
   linkable: Record<string, LinkableItem[]>;
+  files: ItemFileInfo[];
   canEdit: boolean;
   permissions: string[];
 }
@@ -96,10 +97,25 @@ export interface DraftInput {
   data: Record<string, unknown>;
 }
 
+export type ScanStatus = 'pending' | 'clean' | 'malicious' | 'failed';
+
+export interface ItemFileInfo {
+  id: string;
+  name: string;
+  contentType: string;
+  size: number;
+  scanStatus: ScanStatus;
+  createdAt: string;
+}
+
 /** What a field needs besides its value: people, lists and items to pick from. */
 export interface FieldContext {
   members: { id: string; displayName: string }[];
   lists: TenantLists;
   linkable: Record<string, LinkableItem[]>;
   choiceLists: Record<string, readonly string[]>;
+  /** Files uploaded to this item (US-208). */
+  files?: ItemFileInfo[];
+  upload?: (file: File) => Promise<ItemFileInfo>;
+  openFile?: (fileId: string) => Promise<void>;
 }

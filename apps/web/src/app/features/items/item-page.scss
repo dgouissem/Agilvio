@@ -59,3 +59,20 @@
 .error {
   color: var(--mat-sys-error);
 }
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+.state {
+  font-size: 13px;
+  color: var(--mat-sys-on-surface-variant);
+}
+.state.error {
+  color: var(--mat-sys-error);
+}

@@ -10,8 +10,9 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { IDENTITY_PROVISIONER, OIDC_OPTIONS } from '../src/tokens.js';
+import { FILE_STORE, IDENTITY_PROVISIONER, OIDC_OPTIONS } from '../src/tokens.js';
 import type { EntraProvider, IdentityProvisioner } from '../src/people/identity-provisioner.js';
+import type { FileStore, ScanOutcome } from '../src/files/file-store.js';
 
 export const ISSUER = 'https://keycloak.test/realms/delivery-platform';
 export const AUDIENCE = 'delivery-platform-api';
@@ -92,8 +93,38 @@ export class FakeProvisioner implements IdentityProvisioner {
   }
 }
 
-export async function createTestApp(keys: ReturnType<typeof createLocalJWKSet>, provisioner = new FakeProvisioner()) {
+/** Stands in for Azure Blob Storage and the malware scanner. */
+export class FakeFileStore implements FileStore {
+  readonly blobs = new Map<string, { data: Buffer; contentType: string; scan: ScanOutcome }>();
+  failNext = false;
+  /** What the scanner reports for new uploads. */
+  nextScan: ScanOutcome = 'clean';
+
+  async put(tenantId: string, path: string, data: Buffer, contentType: string) {
+    if (this.failNext) {
+      this.failNext = false;
+      throw new Error('storage is down');
+    }
+    this.blobs.set(`${tenantId}/${path}`, { data, contentType, scan: this.nextScan });
+  }
+
+  async readUrl(tenantId: string, path: string, fileName: string) {
+    return `https://blob.test/t-${tenantId}/${path}?sig=fake&name=${encodeURIComponent(fileName)}`;
+  }
+
+  async scanResult(tenantId: string, path: string) {
+    return this.blobs.get(`${tenantId}/${path}`)?.scan ?? 'pending';
+  }
+}
+
+export async function createTestApp(
+  keys: ReturnType<typeof createLocalJWKSet>,
+  provisioner = new FakeProvisioner(),
+  files = new FakeFileStore(),
+) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(FILE_STORE)
+    .useValue(files)
     .overrideProvider(OIDC_OPTIONS)
     .useValue({ issuer: ISSUER, audience: AUDIENCE, keys })
     .overrideProvider(IDENTITY_PROVISIONER)

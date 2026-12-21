@@ -12,6 +12,8 @@ export interface ValidationContext {
   members: ReadonlySet<string>;
   /** Entry keys of the company lists in force for this version. */
   tenantLists: Record<TenantListKey, readonly string[]>;
+  /** IDs of the files uploaded to this item (US-208). */
+  files: ReadonlySet<string>;
   /** IDs of the items of each stage in the project that may be linked. */
   linkable: Record<string, ReadonlySet<string>>;
 }
@@ -140,23 +142,27 @@ function checkField(field: FieldDefinition, value: unknown, path: string, ctx: V
       return rows.length ? rows : EMPTY;
     }
     case 'attachments': {
+      // Each entry is an uploaded file of this item or a link to an outside document.
       if (!Array.isArray(value)) return fail('WRONG_TYPE');
       if (value.length > DEFAULT_MAX_ROWS) return fail('TOO_MANY');
-      const links: { label?: string; url: string }[] = [];
+      const out: ({ label?: string; url: string } | { label?: string; fileId: string })[] = [];
       value.forEach((entry, i) => {
         const at = `${path}.${i}`;
-        if (!isPlainObject(entry) || typeof entry['url'] !== 'string') {
-          errors.push({ field: at, code: 'WRONG_TYPE' });
+        if (!isPlainObject(entry)) return void errors.push({ field: at, code: 'WRONG_TYPE' });
+        const label = typeof entry['label'] === 'string' ? entry['label'].trim() : '';
+        if (label.length > DEFAULT_SHORT) return void errors.push({ field: `${at}.label`, code: 'TOO_LONG' });
+        if (typeof entry['fileId'] === 'string') {
+          if (!ctx.files.has(entry['fileId'])) return void errors.push({ field: `${at}.fileId`, code: 'NOT_LINKABLE' });
+          out.push(label ? { label, fileId: entry['fileId'] } : { fileId: entry['fileId'] });
           return;
         }
+        if (typeof entry['url'] !== 'string') return void errors.push({ field: at, code: 'WRONG_TYPE' });
         const url = entry['url'].trim();
-        const label = typeof entry['label'] === 'string' ? entry['label'].trim() : '';
         if (!url && !label) return;
         if (!isWebLink(url)) return void errors.push({ field: `${at}.url`, code: 'NOT_A_LINK' });
-        if (label.length > DEFAULT_SHORT) return void errors.push({ field: `${at}.label`, code: 'TOO_LONG' });
-        links.push(label ? { label, url } : { url });
+        out.push(label ? { label, url } : { url });
       });
-      return links.length ? links : EMPTY;
+      return out.length ? out : EMPTY;
     }
     case 'checklist': {
       if (!isStringArray(value)) return fail('WRONG_TYPE');

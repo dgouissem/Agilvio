@@ -7,5 +7,6 @@ import { ItemsService } from './items.service.js';
 @Module({
   controllers: [ItemsController, FormsController],
   providers: [ItemsService, ListsService],
+  exports: [ItemsService],
 })
 export class ItemsModule {}

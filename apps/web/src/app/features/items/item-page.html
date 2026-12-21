@@ -14,7 +14,7 @@
       <p class="note">{{ t('items.readOnly') }}</p>
     }
 
-    <form class="item" (submit)="$event.preventDefault(); save()">
+    <form class="item" (submit)="$event.preventDefault()">
       <section class="strip" [attr.aria-label]="t('items.header.title')">
         <mat-form-field class="title">
           <mat-label>{{ t('items.header.title') }}</mat-label>
@@ -76,16 +76,28 @@
       }
 
       @if (!readonly()) {
-        <div class="actions">
-          @if (message(); as m) {
-            <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">
-              {{ t(m.key) }}
-              @if (m.reload) {
-                <button mat-button type="button" (click)="load()">{{ t('common.reload') }}</button>
+        <div class="actions" aria-live="polite">
+          @switch (autosave.state()) {
+            @case ('saving') { <span class="state">{{ t('items.autosave.saving') }}</span> }
+            @case ('waiting') { <span class="state">{{ t('items.autosave.unsaved') }}</span> }
+            @case ('failed') { <span class="state error" role="alert">{{ t('items.autosave.failed') }}</span> }
+            @case ('invalid') {
+              @if (problem(); as p) { <span class="state error" role="alert">{{ t(p.key, p.params) }}</span> }
+            }
+            @case ('conflict') {
+              @if (problem(); as p) {
+                <div class="banner" role="alert">
+                  <span>{{ t(p.key, p.params) }}</span>
+                  <button mat-flat-button type="button" (click)="reload()">{{ t('common.reload') }}</button>
+                </div>
               }
-            </p>
+            }
+            @default {
+              @if (autosave.savedAt(); as at) {
+                <span class="state">{{ t('items.autosave.saved', { time: (at | date: 'shortTime') }) }}</span>
+              }
+            }
           }
-          <button mat-flat-button type="submit" [disabled]="saving() || !dirty() || !title().trim()">{{ t('items.save') }}</button>
         </div>
       }
     </form>

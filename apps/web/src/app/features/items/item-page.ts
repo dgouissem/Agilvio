@@ -1,5 +1,6 @@
+import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, HostListener, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -11,8 +12,9 @@ import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
-import type { FieldContext, FieldDefinition, ItemDetail } from '../../core/items.models';
+import type { FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
+import { Autosaver, type SaveOutcome } from './autosave';
 import { FormField } from './form-field';
 
 type FieldErrors = Record<string, { path: string; code: string }[]>;
@@ -22,12 +24,12 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
 
 /**
  * One item: header strip (title, owner, contributors, language, tags) and the
- * stage's form, drawn from its definition (US-201). Saving is explicit here;
- * autosave comes with US-205.
+ * stage's form, drawn from its definition (US-201). Changes save themselves
+ * about a second after typing stops (US-205).
  */
 @Component({
   selector: 'app-item-page',
-  imports: [FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
+  imports: [DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -57,9 +59,10 @@ export class ItemPage {
   protected readonly data = signal<Record<string, unknown>>({});
   protected readonly revision = signal(0);
 
-  protected readonly dirty = signal(false);
-  protected readonly saving = signal(false);
-  protected readonly message = signal<{ kind: 'saved' | 'error'; key: string; reload?: boolean } | null>(null);
+  protected readonly files = signal<ItemFileInfo[]>([]);
+  protected readonly autosave = new Autosaver(() => this.saveNow());
+  /** Why the last save failed, when the server said (shown with the indicator). */
+  protected readonly problem = signal<{ key: string; params?: Record<string, string> } | null>(null);
   protected readonly fieldErrors = signal<FieldErrors>({});
 
   protected readonly context = computed<FieldContext>(() => ({
@@ -67,10 +70,14 @@ export class ItemPage {
     lists: this.detail()?.lists ?? {},
     linkable: this.detail()?.linkable ?? {},
     choiceLists: this.choiceLists(),
+    files: this.files(),
+    upload: (file) => this.upload(file),
+    openFile: (fileId) => this.openFile(fileId),
   }));
   protected readonly readonly = computed(() => !this.detail()?.canEdit);
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => void this.autosave.flush().then(() => this.autosave.stop()));
     effect(() => {
       const [projectId, itemId] = [this.id(), this.itemId()];
       this.store.activeTenantId();
@@ -80,8 +87,9 @@ export class ItemPage {
 
   protected async load(projectId = this.id(), itemId = this.itemId()) {
     this.loadError.set(null);
-    this.message.set(null);
+    this.problem.set(null);
     this.fieldErrors.set({});
+    this.autosave.reset();
     try {
       const [detail, members, choices] = await Promise.all([
         this.items.get(projectId, itemId),
@@ -106,7 +114,14 @@ export class ItemPage {
     this.tags.set(detail.version.tags);
     this.data.set(detail.version.data ?? {});
     this.revision.set(detail.version.revision);
-    this.dirty.set(false);
+    this.files.set(detail.files ?? []);
+    this.autosave.savedAt.set(detail.version.updatedAt);
+  }
+
+  /** Warns before closing the tab while something is not saved yet. */
+  @HostListener('window:beforeunload', ['$event'])
+  protected beforeUnload(event: BeforeUnloadEvent) {
+    if (this.autosave.hasUnsaved) event.preventDefault();
   }
 
   protected labelKey(field: FieldDefinition) {
@@ -119,26 +134,21 @@ export class ItemPage {
 
   protected change<T>(target: { set(v: T): void }, value: T) {
     target.set(value);
-    this.dirty.set(true);
-    this.message.set(null);
+    this.autosave.changed();
   }
 
   protected setField(key: string, value: unknown) {
     this.data.update((d) => ({ ...d, [key]: value }));
-    this.dirty.set(true);
-    this.message.set(null);
+    this.autosave.changed();
   }
 
   protected errorsFor(key: string) {
     return this.fieldErrors()[key] ?? [];
   }
 
-  protected async save() {
-    const detail = this.detail();
-    if (!detail || !this.title().trim()) return;
-    this.saving.set(true);
-    this.message.set(null);
-    this.fieldErrors.set({});
+  /** One save of the whole draft; the autosaver decides when. */
+  private async saveNow(): Promise<SaveOutcome> {
+    if (!this.detail() || !this.title().trim()) return { ok: false, reason: 'invalid' };
     try {
       const result = await this.items.saveDraft(this.id(), this.itemId(), {
         revision: this.revision(),
@@ -150,16 +160,46 @@ export class ItemPage {
         data: this.data(),
       });
       this.revision.set(result.revision);
-      this.data.set(result.data);
-      this.dirty.set(false);
-      this.message.set({ kind: 'saved', key: 'items.saved' });
+      this.problem.set(null);
+      this.fieldErrors.set({});
+      return { ok: true, savedAt: result.savedAt };
     } catch (e) {
-      const body = e instanceof HttpErrorResponse ? (e.error as { code?: string; fields?: { field: string; code?: string }[] }) : null;
-      if (body?.code === 'VALIDATION_FAILED' && body.fields) this.fieldErrors.set(groupErrors(body.fields));
-      this.message.set({ kind: 'error', key: errorKey(e), reload: body?.code === 'DRAFT_CHANGED' });
-    } finally {
-      this.saving.set(false);
+      const body =
+        e instanceof HttpErrorResponse
+          ? (e.error as { code?: string; fields?: { field: string; code?: string }[]; savedBy?: string | null; savedAt?: string })
+          : null;
+      if (body?.code === 'DRAFT_CHANGED') {
+        const time = body.savedAt ? new Date(body.savedAt).toLocaleTimeString() : '';
+        this.problem.set(
+          body.savedBy ? { key: 'items.conflict', params: { name: body.savedBy, time } } : { key: 'items.conflictSomeone', params: { time } },
+        );
+        return { ok: false, reason: 'conflict' };
+      }
+      if (e instanceof HttpErrorResponse && e.status >= 400 && e.status < 500) {
+        if (body?.code === 'VALIDATION_FAILED' && body.fields) this.fieldErrors.set(groupErrors(body.fields));
+        this.problem.set({ key: errorKey(e) });
+        return { ok: false, reason: 'invalid' };
+      }
+      return { ok: false, reason: 'failed' };
     }
+  }
+
+  protected async reload() {
+    await this.load();
+  }
+
+  private async upload(file: File): Promise<ItemFileInfo> {
+    await this.autosave.flush();
+    const info = await this.items.upload(this.id(), this.itemId(), file);
+    this.files.update((list) => [...list, info]);
+    return info;
+  }
+
+  private async openFile(fileId: string) {
+    const { url } = await this.items.fileLink(this.id(), this.itemId(), fileId);
+    // A short-lived download link from the company's storage.
+    // The link answers as a download, so the page stays where it is.
+    location.assign(url);
   }
 }
 
