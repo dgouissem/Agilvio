@@ -43,7 +43,11 @@
     "CHECKS_WARNINGS": "Lisez les avertissements, puis soumettez quand même si vous le souhaitez.",
     "RESOLVE_THREAD_START": "Résolvez le premier commentaire du fil.",
     "NO_ELIGIBLE_APPROVER": "Personne ne peut encore approuver cet élément. Voir « Qui devra approuver » plus bas.",
-    "NO_APPROVAL_RULES": "Votre entreprise n'a pas encore de règles d'approbation. Contactez le support."
+    "NO_APPROVAL_RULES": "Votre entreprise n'a pas encore de règles d'approbation. Contactez le support.",
+    "STAGE_NEEDS_APPROVER": "Chaque étape demande au moins un approbateur.",
+    "NOTHING_TO_PUBLISH": "Le brouillon est identique aux règles en vigueur : il n'y a rien à publier.",
+    "NO_DRAFT": "Il n'y a aucune modification non publiée.",
+    "NOT_A_MEMBER": "Cette personne n'est pas un membre actif de l'entreprise."
   },
   "shell": {
     "company": "Entreprise",
@@ -54,7 +58,8 @@
     "projects": "Projets",
     "settings": "Paramètres de l'entreprise",
     "audit": "Journal d'audit",
-    "people": "Personnes"
+    "people": "Personnes",
+    "approvalRules": "Règles d'approbation"
   },
   "welcome": {
     "title": "Bienvenue",
@@ -226,7 +231,12 @@
       "item_unblocked": "Blocage levé",
       "comment_added": "Commentaire ajouté",
       "comment_resolved": "Commentaire résolu",
-      "comment_reopened": "Commentaire rouvert"
+      "comment_reopened": "Commentaire rouvert",
+      "approval_rules_draft_started": "A commencé à modifier les règles d'approbation",
+      "approval_rules_stage_saved": "A modifié une étape des règles d'approbation",
+      "approval_rules_stage_reset": "A rétabli une étape des règles d'approbation par défaut",
+      "approval_rules_published": "A publié de nouvelles règles d'approbation",
+      "approval_rules_draft_discarded": "A abandonné des règles d'approbation non publiées"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -240,7 +250,8 @@
       "Item": "Élément",
       "TenantList": "Liste de l'entreprise",
       "ItemFile": "Fichier",
-      "Comment": "Commentaire"
+      "Comment": "Commentaire",
+      "ApprovalRuleSet": "Règles d'approbation"
     }
   },
   "people": {
@@ -677,6 +688,98 @@
       "ONLY_AUTHORSPerson": "La personne désignée dans les règles d'approbation a rédigé ou modifié cette version.",
       "NOT_ENOUGH": "Cette étape demande {{needed}} approbations ({{role}}), mais seules {{found}} personnes peuvent en donner une.",
       "NOT_ENOUGHPerson": "Cette étape demande {{needed}} approbations, mais seules {{found}} personnes peuvent en donner une."
+    }
+  },
+  "rulesEditor": {
+    "title": "Règles d'approbation",
+    "intro": "Qui doit approuver chaque type d'élément avant qu'il soit considéré comme approuvé. Vos modifications sont enregistrées en brouillon et s'appliquent à partir de la prochaine soumission, une fois publiées. Les éléments déjà en revue gardent les règles sous lesquelles ils ont été soumis.",
+    "inForce": "Règles en vigueur : version {{version}}",
+    "draftBanner": "Vous avez des modifications non publiées (brouillon version {{version}}). Elles ne s'appliquent qu'après publication.",
+    "publishNote": "Ce qui a changé et pourquoi",
+    "publishHint": "Affiché dans l'historique, par exemple « Les sponsors approuvent aussi les Features ».",
+    "publish": "Publier",
+    "discard": "Abandonner les modifications",
+    "published": "La version {{version}} est maintenant en vigueur.",
+    "discarded": "Modifications non publiées abandonnées.",
+    "saved": "Enregistré dans le brouillon. Publiez pour l'appliquer.",
+    "resetDone": "{{stage}} revient aux règles par défaut dans le brouillon. Publiez pour l'appliquer.",
+    "stage": "Étape",
+    "rule": "Règle",
+    "showing": "Affichage du brouillon",
+    "default": "Par défaut",
+    "customised": "Personnalisée",
+    "edit": "Modifier",
+    "reset": "Rétablir par défaut",
+    "locked": {
+      "title": "Règles verrouillées",
+      "hint": "Intégrées à la plateforme pour toutes les entreprises. Elles ne peuvent pas être désactivées.",
+      "ownWork": "Personne n'approuve son propre travail : le propriétaire de l'élément et toutes les personnes ayant modifié la version en revue ne sont jamais sollicités et ne comptent pas dans le nombre requis.",
+      "oneApprover": "Chaque étape demande au moins un approbateur, et chaque palier sollicite au moins une personne."
+    },
+    "editor": {
+      "title": "Modifier : {{stage}}",
+      "step": "Palier {{n}}",
+      "kind": "Qui",
+      "kindRole": "Un rôle",
+      "kindPerson": "Une personne désignée",
+      "role": "Rôle",
+      "person": "Personne",
+      "howMany": "Combien",
+      "atLeast": "Au moins un certain nombre",
+      "everyone": "Toutes les personnes ayant le rôle",
+      "count": "Nombre d'approbations",
+      "order": "Ordre",
+      "parallel": "En même temps que le palier précédent",
+      "after": "Après l'approbation du palier précédent",
+      "standIn": "Suppléant s'ils ont rédigé l'élément",
+      "standInNone": "Personne",
+      "standInRole": "Rôle : {{role}}",
+      "moveUp": "Monter le palier",
+      "moveDown": "Descendre le palier",
+      "remove": "Supprimer le palier",
+      "addStep": "Ajouter un palier",
+      "reasonToReject": "Un motif est obligatoire pour rejeter",
+      "reasonForChanges": "Un motif est obligatoire pour demander des modifications",
+      "reasonToApprove": "Un motif est obligatoire pour approuver",
+      "reviewDays": "Jours ouvrés de revue avant un rappel",
+      "preview": "En clair",
+      "save": "Enregistrer dans le brouillon",
+      "needOne": "Chaque étape demande au moins un palier."
+    },
+    "try": {
+      "title": "Essayer",
+      "hint": "Choisissez un projet et un auteur pour voir qui serait sollicité, et dans quel ordre, avant de publier.",
+      "project": "Projet",
+      "author": "Rédigé par",
+      "rules": "Règles",
+      "rulesDraft": "Brouillon",
+      "rulesPublished": "Règles en vigueur",
+      "run": "Essayer",
+      "result": "Version {{version}} sur {{project}}, rédigé par {{author}}",
+      "standIn": "suppléant",
+      "first": "D'abord",
+      "parallel": "En même temps",
+      "after": "Ensuite",
+      "ok": "Peut être approuvé",
+      "cannot": "Ne peut pas être approuvé sur ce projet"
+    },
+    "history": {
+      "title": "Historique",
+      "version": "Version {{version}}",
+      "by": "Publiée par {{name}} le {{date}}",
+      "byUnknown": "Publiée le {{date}}",
+      "changed": "Modifié : {{stages}}",
+      "first": "Première version"
+    },
+    "sentence": {
+      "first": "{{stage}} : approbation par {{who}}.",
+      "parallel": "En même temps : {{who}}.",
+      "after": "Ensuite : {{who}}.",
+      "standIn": "Si ce sont eux qui l'ont rédigé, {{standIn}} approuve à leur place.",
+      "count": "{{count}} personnes ayant le rôle {{role}}",
+      "everyone": "toutes les personnes ayant le rôle {{role}}",
+      "someone": "une personne qui a quitté l'entreprise",
+      "none": "{{stage}} : aucun approbateur pour le moment."
     }
   }
 }

@@ -1,0 +1,100 @@
+<ng-container *transloco="let t">
+  <section class="stage-editor" [attr.aria-label]="t('rulesEditor.editor.title', { stage: t('items.stages.' + rules().stage) })">
+    <h2>{{ t('rulesEditor.editor.title', { stage: t('items.stages.' + rules().stage) }) }}</h2>
+    <p class="sentence" aria-live="polite"><strong>{{ t('rulesEditor.editor.preview') }}:</strong> {{ sentence() }}</p>
+
+    @for (step of steps(); track step; let i = $index; let last = $last) {
+      <fieldset class="step-card">
+        <legend>{{ t('rulesEditor.editor.step', { n: i + 1 }) }}</legend>
+        <div class="row">
+          <mat-form-field>
+            <mat-label>{{ t('rulesEditor.editor.kind') }}</mat-label>
+            <mat-select [(ngModel)]="step.kind" (ngModelChange)="touch()">
+              <mat-option value="role">{{ t('rulesEditor.editor.kindRole') }}</mat-option>
+              <mat-option value="person">{{ t('rulesEditor.editor.kindPerson') }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          @if (step.kind === 'role') {
+            <mat-form-field>
+              <mat-label>{{ t('rulesEditor.editor.role') }}</mat-label>
+              <mat-select [(ngModel)]="step.role" (ngModelChange)="touch()">
+                @for (r of roles; track r) {
+                  <mat-option [value]="r">{{ t('roles.' + r + '.name') }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>{{ t('rulesEditor.editor.howMany') }}</mat-label>
+              <mat-select [(ngModel)]="step.everyone" (ngModelChange)="touch()">
+                <mat-option [value]="false">{{ t('rulesEditor.editor.atLeast') }}</mat-option>
+                <mat-option [value]="true">{{ t('rulesEditor.editor.everyone') }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            @if (!step.everyone) {
+              <mat-form-field class="narrow">
+                <mat-label>{{ t('rulesEditor.editor.count') }}</mat-label>
+                <input matInput type="number" min="1" max="20" [(ngModel)]="step.minCount" (ngModelChange)="touch()" />
+              </mat-form-field>
+            }
+          } @else {
+            <mat-form-field>
+              <mat-label>{{ t('rulesEditor.editor.person') }}</mat-label>
+              <mat-select [(ngModel)]="step.userId" (ngModelChange)="touch()">
+                @for (p of people(); track p.id) {
+                  <mat-option [value]="p.id">{{ p.displayName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+        </div>
+        <div class="row">
+          @if (i > 0) {
+            <mat-form-field>
+              <mat-label>{{ t('rulesEditor.editor.order') }}</mat-label>
+              <mat-select [(ngModel)]="step.afterPrevious" (ngModelChange)="touch()">
+                <mat-option [value]="false">{{ t('rulesEditor.editor.parallel') }}</mat-option>
+                <mat-option [value]="true">{{ t('rulesEditor.editor.after') }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          }
+          <mat-form-field>
+            <mat-label>{{ t('rulesEditor.editor.standIn') }}</mat-label>
+            <mat-select [(ngModel)]="step.standIn" (ngModelChange)="touch()">
+              <mat-option value="">{{ t('rulesEditor.editor.standInNone') }}</mat-option>
+              @for (r of roles; track r) {
+                <mat-option [value]="'role:' + r">{{ t('rulesEditor.editor.standInRole', { role: t('roles.' + r + '.name') }) }}</mat-option>
+              }
+              @for (p of people(); track p.id) {
+                <mat-option [value]="'user:' + p.id">{{ p.displayName }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="step-actions">
+          <button mat-button type="button" [disabled]="i === 0" (click)="move(i, -1); touch()">{{ t('rulesEditor.editor.moveUp') }}</button>
+          <button mat-button type="button" [disabled]="last" (click)="move(i, 1); touch()">{{ t('rulesEditor.editor.moveDown') }}</button>
+          <button mat-button type="button" [disabled]="steps().length === 1" (click)="remove(i); touch()">{{ t('rulesEditor.editor.remove') }}</button>
+        </div>
+      </fieldset>
+    }
+    @if (!steps().length) {
+      <p role="alert" class="error">{{ t('rulesEditor.editor.needOne') }}</p>
+    }
+    <button mat-stroked-button type="button" [disabled]="steps().length >= 10" (click)="add(); touch()">{{ t('rulesEditor.editor.addStep') }}</button>
+
+    <div class="settings">
+      <mat-checkbox [(ngModel)]="settings.reasonToReject" (ngModelChange)="touch()">{{ t('rulesEditor.editor.reasonToReject') }}</mat-checkbox>
+      <mat-checkbox [(ngModel)]="settings.reasonForChanges" (ngModelChange)="touch()">{{ t('rulesEditor.editor.reasonForChanges') }}</mat-checkbox>
+      <mat-checkbox [(ngModel)]="settings.reasonToApprove" (ngModelChange)="touch()">{{ t('rulesEditor.editor.reasonToApprove') }}</mat-checkbox>
+      <mat-form-field class="narrow">
+        <mat-label>{{ t('rulesEditor.editor.reviewDays') }}</mat-label>
+        <input matInput type="number" min="1" max="60" [(ngModel)]="settings.reviewDays" (ngModelChange)="touch()" />
+      </mat-form-field>
+    </div>
+
+    <div class="buttons">
+      <button mat-flat-button type="button" [disabled]="busy() || !valid()" (click)="save()">{{ t('rulesEditor.editor.save') }}</button>
+      <button mat-button type="button" (click)="cancelled.emit()">{{ t('common.cancel') }}</button>
+    </div>
+  </section>
+</ng-container>

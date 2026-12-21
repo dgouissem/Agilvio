@@ -30,6 +30,60 @@ export interface Approvers {
   askNames: string[];
 }
 
+export const STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'] as const;
+export type Stage = (typeof STAGES)[number];
+
+/** One step of a stage's approval rules (US-301). */
+export interface RuleStep {
+  role: string | null;
+  userId: string | null;
+  everyone: boolean;
+  minCount: number;
+  afterPrevious: boolean;
+  standInRole: string | null;
+  standInUserId: string | null;
+}
+
+export interface StageSettings {
+  reasonToReject: boolean;
+  reasonForChanges: boolean;
+  reasonToApprove: boolean;
+  reviewDays: number;
+}
+
+export interface StageRules extends StageSettings {
+  stage: Stage;
+  steps: (RuleStep & { position: number })[];
+  isDefault: boolean;
+}
+
+/** A company's rule set: the one in force, a past version, or the draft. */
+export interface RuleSet {
+  id: string;
+  version: number;
+  status: 'draft' | 'published';
+  note: string | null;
+  publishedAt: string | null;
+  people: Record<string, string>;
+  stages: StageRules[];
+}
+
+export interface RuleSetHistoryEntry {
+  version: number;
+  note: string | null;
+  publishedAt: string;
+  publishedBy: string | null;
+  changedStages: Stage[];
+}
+
+export interface TryResult {
+  ruleSetVersion: number;
+  status: 'draft' | 'published';
+  project: string;
+  author: string;
+  stages: { stage: Stage; steps: ApproverStep[]; problems: ApprovalProblem[] }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApprovalsApi {
   private readonly http = inject(HttpClient);
@@ -43,5 +97,39 @@ export class ApprovalsApi {
     return firstValueFrom(
       this.http.get<{ ruleSetVersion: number; stages: { stage: string; problems: ApprovalProblem[] }[] }>(`${this.api}/projects/${projectId}/approval-check`),
     );
+  }
+
+  rules() {
+    return firstValueFrom(this.http.get<RuleSet>(`${this.api}/approval-rules`));
+  }
+
+  /** The draft, or null when nobody is editing (the API answers with an empty body). */
+  async draft(): Promise<RuleSet | null> {
+    const draft = await firstValueFrom(this.http.get<RuleSet | null>(`${this.api}/approval-rules/draft`));
+    return draft && draft.id ? draft : null;
+  }
+
+  saveStage(stage: Stage, body: StageSettings & { steps: RuleStep[] }) {
+    return firstValueFrom(this.http.put<RuleSet>(`${this.api}/approval-rules/draft/stages/${stage}`, body));
+  }
+
+  resetStage(stage: Stage) {
+    return firstValueFrom(this.http.post<RuleSet>(`${this.api}/approval-rules/draft/stages/${stage}/reset`, {}));
+  }
+
+  publish(note: string) {
+    return firstValueFrom(this.http.post<RuleSet>(`${this.api}/approval-rules/draft/publish`, { note }));
+  }
+
+  discard() {
+    return firstValueFrom(this.http.delete<void>(`${this.api}/approval-rules/draft`));
+  }
+
+  history() {
+    return firstValueFrom(this.http.get<RuleSetHistoryEntry[]>(`${this.api}/approval-rules/history`));
+  }
+
+  tryRules(body: { projectId: string; authorId: string; rules: 'draft' | 'published' }) {
+    return firstValueFrom(this.http.post<TryResult>(`${this.api}/approval-rules/try`, body));
   }
 }

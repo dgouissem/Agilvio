@@ -134,13 +134,13 @@ describe('locked rules in the database (US-303, US-304)', () => {
     });
   });
 
-  it('only one draft at a time, and rule sets are never deleted', async () => {
+  it('only one draft at a time, and published rule sets are never deleted', async () => {
     await asApiRole(acme.tenantId, async (q) => {
       await q(`INSERT INTO approval_rule_sets (id, tenant_id, version) VALUES (gen_random_uuid(), $1, 2)`, [acme.tenantId]);
       await expect(q(`INSERT INTO approval_rule_sets (id, tenant_id, version) VALUES (gen_random_uuid(), $1, 3)`, [acme.tenantId])).rejects.toThrow(/one_draft/);
     });
     await asApiRole(acme.tenantId, async (q) => {
-      await expect(q(`DELETE FROM approval_rule_sets`)).rejects.toThrow(/permission denied/);
+      await expect(q(`DELETE FROM approval_rule_sets`)).rejects.toThrow(/published approval rules can not be deleted/);
     });
   });
 });

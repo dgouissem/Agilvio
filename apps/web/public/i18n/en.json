@@ -43,7 +43,11 @@
     "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish.",
     "RESOLVE_THREAD_START": "Resolve the first comment of the thread.",
     "NO_ELIGIBLE_APPROVER": "Nobody can approve this item yet. See \"Who will be asked to approve\" below.",
-    "NO_APPROVAL_RULES": "Your company has no approval rules yet. Contact support."
+    "NO_APPROVAL_RULES": "Your company has no approval rules yet. Contact support.",
+    "STAGE_NEEDS_APPROVER": "Every stage needs at least one approver.",
+    "NOTHING_TO_PUBLISH": "The draft is the same as the rules in force: there is nothing to publish.",
+    "NO_DRAFT": "There are no unpublished changes.",
+    "NOT_A_MEMBER": "This person is not an active member of the company."
   },
   "shell": {
     "company": "Company",
@@ -54,7 +58,8 @@
     "projects": "Projects",
     "settings": "Company settings",
     "audit": "Audit log",
-    "people": "People"
+    "people": "People",
+    "approvalRules": "Approval rules"
   },
   "welcome": {
     "title": "Welcome",
@@ -226,7 +231,12 @@
       "item_unblocked": "Blocked cleared",
       "comment_added": "Comment added",
       "comment_resolved": "Comment resolved",
-      "comment_reopened": "Comment reopened"
+      "comment_reopened": "Comment reopened",
+      "approval_rules_draft_started": "Started changing the approval rules",
+      "approval_rules_stage_saved": "Changed a stage of the approval rules",
+      "approval_rules_stage_reset": "Reset a stage of the approval rules to the default",
+      "approval_rules_published": "Published new approval rules",
+      "approval_rules_draft_discarded": "Discarded unpublished approval rules"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -240,7 +250,8 @@
       "Item": "Item",
       "TenantList": "Company list",
       "ItemFile": "File",
-      "Comment": "Comment"
+      "Comment": "Comment",
+      "ApprovalRuleSet": "Approval rules"
     }
   },
   "people": {
@@ -677,6 +688,98 @@
       "ONLY_AUTHORSPerson": "The person named in the approval rules wrote or edited this version.",
       "NOT_ENOUGH": "This step needs {{needed}} {{role}} approvals, but only {{found}} people can give one.",
       "NOT_ENOUGHPerson": "This step needs {{needed}} approvals, but only {{found}} people can give one."
+    }
+  },
+  "rulesEditor": {
+    "title": "Approval rules",
+    "intro": "Who must approve each kind of item before it counts as Approved. Your changes are saved as a draft and apply from the next submission once you publish them. Items already in review keep the rules they were submitted under.",
+    "inForce": "Rules in force: version {{version}}",
+    "draftBanner": "You have unpublished changes (draft version {{version}}). They apply only once you publish them.",
+    "publishNote": "What changed and why",
+    "publishHint": "Shown in the history, for example \"Sponsors also sign off Features\".",
+    "publish": "Publish",
+    "discard": "Discard changes",
+    "published": "Version {{version}} is now in force.",
+    "discarded": "Unpublished changes discarded.",
+    "saved": "Saved to the draft. Publish to apply it.",
+    "resetDone": "{{stage}} is back to the default in the draft. Publish to apply it.",
+    "stage": "Stage",
+    "rule": "Rule",
+    "showing": "Showing the draft",
+    "default": "Default",
+    "customised": "Customised",
+    "edit": "Edit",
+    "reset": "Reset to default",
+    "locked": {
+      "title": "Locked rules",
+      "hint": "Built into the platform for every company. They can not be switched off.",
+      "ownWork": "Nobody approves their own work: the item's owner and everyone who edited the version under review are never asked, and don't count toward how many.",
+      "oneApprover": "Every stage needs at least one approver, and every step asks at least one person."
+    },
+    "editor": {
+      "title": "Edit: {{stage}}",
+      "step": "Step {{n}}",
+      "kind": "Who",
+      "kindRole": "A role",
+      "kindPerson": "A named person",
+      "role": "Role",
+      "person": "Person",
+      "howMany": "How many",
+      "atLeast": "At least a number of them",
+      "everyone": "Everyone with the role",
+      "count": "Number of approvals",
+      "order": "Order",
+      "parallel": "At the same time as the step before",
+      "after": "After the step before has approved",
+      "standIn": "Stand-in if they wrote the item",
+      "standInNone": "Nobody",
+      "standInRole": "Role: {{role}}",
+      "moveUp": "Move step up",
+      "moveDown": "Move step down",
+      "remove": "Remove step",
+      "addStep": "Add a step",
+      "reasonToReject": "A reason is required to reject",
+      "reasonForChanges": "A reason is required to request changes",
+      "reasonToApprove": "A reason is required to approve",
+      "reviewDays": "Working days to review before a reminder",
+      "preview": "In plain words",
+      "save": "Save to draft",
+      "needOne": "Every stage needs at least one step."
+    },
+    "try": {
+      "title": "Try it",
+      "hint": "Pick a project and an author to see who would be asked, in what order, before you publish.",
+      "project": "Project",
+      "author": "Written by",
+      "rules": "Rules",
+      "rulesDraft": "Draft",
+      "rulesPublished": "Rules in force",
+      "run": "Try",
+      "result": "Version {{version}} on {{project}}, written by {{author}}",
+      "standIn": "stand-in",
+      "first": "First",
+      "parallel": "At the same time",
+      "after": "Then",
+      "ok": "Can be approved",
+      "cannot": "Can't be approved on this project"
+    },
+    "history": {
+      "title": "History",
+      "version": "Version {{version}}",
+      "by": "Published by {{name}} on {{date}}",
+      "byUnknown": "Published on {{date}}",
+      "changed": "Changed: {{stages}}",
+      "first": "First version"
+    },
+    "sentence": {
+      "first": "{{stage}}: approved by {{who}}.",
+      "parallel": "At the same time: {{who}}.",
+      "after": "Then: {{who}}.",
+      "standIn": "If they wrote it, {{standIn}} approves instead.",
+      "count": "{{count}} people with the role {{role}}",
+      "everyone": "everyone with the role {{role}}",
+      "someone": "a person who left the company",
+      "none": "{{stage}}: no approver yet."
     }
   }
 }

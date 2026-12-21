@@ -2,6 +2,8 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { STAGES, type Stage } from '../access/permissions.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
+import { DEFAULT_SETTINGS, isDefaultStage } from './default-template.js';
 import { resolveApprovers, type Member, type Resolution } from './resolve.js';
 
 const STEP_FIELDS = {
@@ -32,26 +34,42 @@ export class ApprovalsService {
 
   /** The published rule set: the latest one, or the given version. */
   async ruleSet(tx: Tx, version?: number) {
+    const set = await this.findSet(tx, { status: 'published', ...(version ? { version } : {}) });
+    // Every company is created with one (US-302); a missing set is a setup fault.
+    if (!set) throw new ConflictException({ code: 'NO_APPROVAL_RULES' });
+    return set;
+  }
+
+  /**
+   * One rule set with its five stages, each marked Default or Customised
+   * (US-306), and the names of the people it mentions.
+   */
+  async findSet(tx: Tx, where: Prisma.ApprovalRuleSetWhereInput) {
     const set = await tx.approvalRuleSet.findFirst({
-      where: { status: 'published', ...(version ? { version } : {}) },
+      where,
       orderBy: { version: 'desc' },
       include: {
         stages: { select: { stage: true, reasonToReject: true, reasonForChanges: true, reasonToApprove: true, reviewDays: true } },
         steps: { select: STEP_FIELDS, orderBy: [{ stage: 'asc' }, { position: 'asc' }] },
       },
     });
-    // Every company is created with one (US-302); a missing set is a setup fault.
-    if (!set) throw new ConflictException({ code: 'NO_APPROVAL_RULES' });
+    if (!set) return null;
+    const ids = [set.publishedById, set.createdById, ...set.steps.flatMap((s) => [s.userId, s.standInUserId])].filter((id): id is string => !!id);
+    const users = ids.length ? await tx.user.findMany({ where: { id: { in: [...new Set(ids)] } }, select: { id: true, displayName: true } }) : [];
     return {
       id: set.id,
       version: set.version,
+      status: set.status,
       note: set.note,
       publishedAt: set.publishedAt,
-      stages: STAGES.map((stage) => ({
-        stage,
-        ...set.stages.find((s) => s.stage === stage),
-        steps: set.steps.filter((s) => s.stage === stage),
-      })),
+      publishedById: set.publishedById,
+      createdAt: set.createdAt,
+      people: Object.fromEntries(users.map((u) => [u.id, u.displayName])) as Record<string, string>,
+      stages: STAGES.map((stage) => {
+        const settings = set.stages.find((s) => s.stage === stage) ?? { ...DEFAULT_SETTINGS, stage };
+        const steps = set.steps.filter((s) => s.stage === stage);
+        return { ...settings, stage, steps, isDefault: isDefaultStage(stage, { ...settings, steps }) };
+      }),
     };
   }
 
