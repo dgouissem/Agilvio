@@ -13,6 +13,7 @@ export type Severity = 'error' | 'warning';
 export type RowCondition =
   | { empty: string }
   | { equals: string; value: unknown }
+  | { in: string; values: unknown[] }
   /** Some of these columns are filled and some are not (Given/When/Then). */
   | { partly: string[] };
 
@@ -40,7 +41,11 @@ export type Condition =
   /** A value in one table column that is missing from another table's column. */
   | { columnNotIn: { field: string; column: string }; source: { field: string; column: string } }
   /** Not every entry of the checklist's company list is ticked. */
-  | { checklistIncomplete: string };
+  | { checklistIncomplete: string }
+  /** No row of the table meets every row condition. */
+  | { noRow: string; where: RowCondition[] }
+  /** A chosen value is not among the choices its linked items offer now. */
+  | { notInOptions: string };
 
 export interface CheckDefinition {
   /** Message key: checks.<form>.<id>. */
@@ -60,6 +65,8 @@ export interface CheckContext {
   linkedStatus: ReadonlyMap<string, string>;
   /** Entry keys of the company lists in force. */
   tenantLists: Record<string, readonly string[]>;
+  /** Choices offered by linked items, per derived_choice field. */
+  options?: Record<string, readonly string[]>;
   today: Date;
 }
 
@@ -144,6 +151,13 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     return Array.isArray(v) && v.length > c.max;
   }
   if ('valueIn' in c) return c.values.includes(String(value(c.valueIn, ctx) ?? ''));
+  if ('noRow' in c) return !rows(value(c.noRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
+  if ('notInOptions' in c) {
+    const v = value(c.notInOptions, ctx);
+    const chosen = Array.isArray(v) ? v.map(String) : typeof v === 'string' ? [v] : [];
+    const offered = new Set(ctx.options?.[c.notInOptions] ?? []);
+    return chosen.some((x) => !offered.has(x));
+  }
   if ('anyRow' in c) return rows(value(c.anyRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
   if ('columnNotIn' in c) {
     const known = new Set(rows(value(c.source.field, ctx)).map((r) => normal(r[c.source.column])));
@@ -161,6 +175,7 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
 function rowHolds(w: RowCondition, row: Record<string, unknown>) {
   if ('empty' in w) return isEmpty(row[w.empty]);
   if ('equals' in w) return row[w.equals] === w.value;
+  if ('in' in w) return w.values.includes(row[w.in]);
   const filled = w.partly.filter((col) => !isEmpty(row[col])).length;
   return filled > 0 && filled < w.partly.length;
 }

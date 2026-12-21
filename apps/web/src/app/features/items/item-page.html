@@ -24,6 +24,13 @@
     @if (readonly()) {
       <p class="note">{{ t('items.readOnly') }}</p>
     }
+    @if (d.startable.length) {
+      <div class="start" role="group" [attr.aria-label]="t('items.start.label')">
+        @for (stage of d.startable; track stage) {
+          <button mat-stroked-button type="button" (click)="startChild(stage)">{{ t('items.start.' + stage) }}</button>
+        }
+      </div>
+    }
 
     @if (checkResult(); as r) {
       <section class="checks" [class.passed]="!r.errors.length && !r.warnings.length" role="status" [attr.aria-label]="t('items.check.run')">

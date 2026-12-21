@@ -18,7 +18,8 @@ export type ChoiceListKey =
   | 'requirement_priority'
   | 'actor_kind'
   | 'nfr_category'
-  | 'question_state';
+  | 'question_state'
+  | 'currency';
 
 /** Lists each company edits itself (US-204). */
 export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
@@ -46,7 +47,16 @@ export type ColumnField =
   | (Base & { type: 'number'; min?: number; max?: number; integer?: boolean })
   | (Base & { type: 'date' })
   | (Base & { type: 'person' })
-  | (Base & { type: 'boolean' });
+  | (Base & { type: 'boolean' })
+  /** A row number the platform gives, such as FR-03; stable once given (US-404). */
+  | (Base & { type: 'auto_id'; prefix: string });
+
+/**
+ * Choices that come from other items (US-403 to US-405): the parent Epic's
+ * capabilities, or the requirements, actors and rules of the approved
+ * functional specifications covering the parent Feature.
+ */
+export type DerivedSource = 'epic_capabilities' | 'spec_requirements' | 'spec_actors' | 'spec_rules';
 
 export type FieldDefinition =
   | ColumnField
@@ -64,7 +74,11 @@ export type FieldDefinition =
   /** Links to outside documents. Uploaded files come with US-208. */
   | (Base & { type: 'attachments' })
   /** Tick boxes from a company list, such as the Definition of Ready. */
-  | (Base & { type: 'checklist'; items: { tenantList: TenantListKey } });
+  | (Base & { type: 'checklist'; items: { tenantList: TenantListKey } })
+  /** Choices from linked items; allowOther also takes free text. */
+  | (Base & { type: 'derived_choice'; source: DerivedSource; many: boolean; allowOther: boolean })
+  /** Shown, never typed: "As a …, I want … so that …" built from three fields. */
+  | (Base & { type: 'statement'; parts: [string, string, string] });
 
 export type FieldType = FieldDefinition['type'];
 

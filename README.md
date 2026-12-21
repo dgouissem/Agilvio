@@ -35,6 +35,7 @@ catalogue (kept outside this repository).
 | F3.2 Approval-rules editor | US-306 overview in plain sentences, Default or Customised; US-307 edit, add, remove and reorder steps; US-308 Try it on a project and author; US-309 publish with a note, history of versions; US-310 reset a stage to the default | Done |
 | F3.3 Reviews | US-311 approve, request changes or reject with a reason (required as the company's rules say); US-312 parallel and sequential steps asked in turn; US-313 owner invites reviewers who comment but never approve; US-314 due date in working days, one in-app reminder after it, "Waiting for my review" list. The database refuses a request to the item's author | Done |
 | F3.4 Notifications | US-315 every notification (review requests, reminders, invitations, decisions, mentions) is also emailed once, in the reader's language, through standard SMTP; US-316 each person chooses which emails they get, per company; in-app notifications are always on | Done |
+| F4.1 Stage 2-5 forms | US-402 Epic, US-403 Feature (capability chosen from the approved parent Epic), US-404 functional specification (requirements and rules numbered FR-01, RULE-01, never renumbered), US-405 user story (requirements, actors and rules from the approved specifications of its Feature; "As a… I want… so that…" shown as you type); US-406 start an Epic from a request, a Feature from an Epic, a specification or story from a Feature, with the link filled in | Done; US-407 (shared risks, dependencies, decisions) next |
 
 ## Run it locally
 

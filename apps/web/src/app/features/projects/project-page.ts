@@ -2,6 +2,7 @@ import { ApprovalsApi, type ApprovalProblem } from '../../core/approvals.api';
 import { ApprovalProblems } from '../items/approval-problems';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -18,9 +19,11 @@ import { NewItemDialog, type NewItemData } from '../items/new-item-dialog';
 import { MemberDialog, type MemberDialogData } from './member-dialog';
 
 /** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
+const STAGE_ORDER = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
+
 @Component({
   selector: 'app-project-page',
-  imports: [ApprovalProblems, DatePipe, MatButtonModule, MatChipsModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, DatePipe, MatButtonModule, MatChipsModule, MatMenuModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
@@ -43,7 +46,10 @@ export class ProjectPage {
   protected readonly approvalGaps = signal<{ stage: string; problems: ApprovalProblem[] }[]>([]);
   /** Project members read items; a tenant admin who is not on the project does not. */
   protected readonly canReadItems = computed(() => this.project()?.permissions.stages['business_request']?.includes('view') ?? false);
-  protected readonly canCreateRequest = computed(() => this.project()?.permissions.stages['business_request']?.includes('create') ?? false);
+  /** Stages this person may create items of, in lifecycle order. */
+  protected readonly creatable = computed(() =>
+    STAGE_ORDER.filter((stage) => this.project()?.permissions.stages[stage]?.includes('create')),
+  );
   protected readonly itemColumns = ['code', 'title', 'status', 'owner', 'updated'];
   protected readonly memberName = computed(() => new Map((this.members() ?? []).map((m) => [m.id, m.displayName])));
   protected readonly canAdminister = computed(() => this.project()?.permissions.project.includes('administer') ?? false);
@@ -111,8 +117,8 @@ export class ProjectPage {
       });
   }
 
-  protected newRequest() {
-    const data: NewItemData = { projectId: this.id(), stage: 'business_request' };
+  protected newItem(stage: string) {
+    const data: NewItemData = { projectId: this.id(), stage };
     this.dialog
       .open(NewItemDialog, { data })
       .afterClosed()

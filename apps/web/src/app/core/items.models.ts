@@ -16,7 +16,9 @@ export type ColumnField =
   | (Base & { type: 'number'; min?: number; max?: number; integer?: boolean })
   | (Base & { type: 'date' })
   | (Base & { type: 'person' })
-  | (Base & { type: 'boolean' });
+  | (Base & { type: 'boolean' })
+  /** A row number the platform gives, such as FR-03 (US-404). */
+  | (Base & { type: 'auto_id'; prefix: string });
 
 export type FieldDefinition =
   | ColumnField
@@ -27,7 +29,17 @@ export type FieldDefinition =
   | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number })
   | (Base & { type: 'list'; maxLength?: number; maxItems?: number })
   | (Base & { type: 'attachments' })
-  | (Base & { type: 'checklist'; items: { tenantList: string } });
+  | (Base & { type: 'checklist'; items: { tenantList: string } })
+  /** Choices from linked items (US-403 to US-405); allowOther also takes free text. */
+  | (Base & { type: 'derived_choice'; source: string; many: boolean; allowOther: boolean })
+  /** Shown, never typed: "As a …, I want … so that …" from three fields. */
+  | (Base & { type: 'statement'; parts: [string, string, string] });
+
+/** One choice offered by a linked item. */
+export interface DerivedOption {
+  value: string;
+  label: string;
+}
 
 export interface CheckDefinition {
   id: string;
@@ -108,9 +120,13 @@ export interface ItemDetail {
   form: FormDefinition;
   lists: TenantLists;
   linkable: Record<string, LinkableItem[]>;
+  /** Choices from linked items, per derived_choice field. */
+  options: Record<string, DerivedOption[]>;
   files: ItemFileInfo[];
   canEdit: boolean;
   permissions: string[];
+  /** Stages this person may start from this item (US-406). */
+  startable: string[];
   /** Moves this person may make now (US-211 to US-213). */
   moves: { submit: boolean; withdraw: boolean; reopen: boolean; block: boolean };
   versions: VersionSummary[];
@@ -181,6 +197,10 @@ export interface FieldContext {
   lists: TenantLists;
   linkable: Record<string, LinkableItem[]>;
   choiceLists: Record<string, readonly string[]>;
+  /** Choices from linked items, per derived_choice field. */
+  options?: Record<string, DerivedOption[]>;
+  /** The whole draft, for fields shown from other fields (the story statement). */
+  data?: Record<string, unknown>;
   /** Files uploaded to this item (US-208). */
   files?: ItemFileInfo[];
   upload?: (file: File) => Promise<ItemFileInfo>;

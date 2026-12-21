@@ -1,0 +1,106 @@
+import type { Tx } from '../db/tenant-db.service.js';
+import type { DerivedSource, FormDefinition } from './types.js';
+
+/** One choice offered by a linked item; the label is what the screen shows. */
+export interface DerivedOption {
+  value: string;
+  label: string;
+}
+
+type Data = Record<string, unknown>;
+
+/**
+ * Choices that come from other items (US-403 to US-405), per derived_choice
+ * field of the form: the capabilities of the parent Epic, or the actors,
+ * requirements and rules of the approved functional specifications that
+ * cover the story's parent Feature. Only approved versions count, so a
+ * specification being reworked keeps offering what was agreed.
+ */
+export async function derivedOptions(tx: Tx, projectId: string, form: FormDefinition, data: Data) {
+  const fields = form.fields.flatMap((f) => (f.type === 'derived_choice' ? [f] : []));
+  const result: Record<string, DerivedOption[]> = {};
+  if (!fields.length) return result;
+
+  const cache = new Map<DerivedSource, DerivedOption[]>();
+  for (const field of fields) {
+    if (!cache.has(field.source)) cache.set(field.source, await load(tx, projectId, field.source, data));
+    result[field.key] = cache.get(field.source)!;
+  }
+  return result;
+}
+
+/** Only the values, for the checks on Submit. */
+export function optionValues(options: Record<string, DerivedOption[]>) {
+  return Object.fromEntries(Object.entries(options).map(([k, list]) => [k, list.map((o) => o.value)]));
+}
+
+async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data): Promise<DerivedOption[]> {
+  if (source === 'epic_capabilities') {
+    const epicId = stringOf(data.parent_epic);
+    if (!epicId) return [];
+    const epic = await approvedData(tx, projectId, 'epic', epicId);
+    return strings(epic[0]?.data.capabilities).map((c) => ({ value: c, label: c }));
+  }
+
+  const featureId = stringOf(data.parent_feature);
+  if (!featureId) return [];
+  const specs = (await approvedData(tx, projectId, 'functional_spec')).filter((s) =>
+    strings(s.data.features).includes(featureId),
+  );
+  const out: DerivedOption[] = [];
+  const seen = new Set<string>();
+  const add = (value: string, label: string) => {
+    if (seen.has(value)) return;
+    seen.add(value);
+    out.push({ value, label });
+  };
+  for (const spec of specs) {
+    if (source === 'spec_actors') {
+      for (const row of rows(spec.data.actors)) {
+        const actor = stringOf(row.actor);
+        if (actor) add(actor, actor);
+      }
+    } else {
+      const [table, text] = source === 'spec_requirements' ? ['requirements', 'text'] : ['rules', 'rule'];
+      for (const row of rows(spec.data[table])) {
+        const id = stringOf(row.id);
+        if (!id) continue;
+        add(`${spec.code}/${id}`, `${spec.code} ${id}: ${short(stringOf(row[text]) ?? '')}`);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The latest approved version of each item of a stage (or of one item),
+ * oldest code first.
+ */
+async function approvedData(tx: Tx, projectId: string, stage: string, itemId?: string) {
+  const items = await tx.item.findMany({
+    where: { projectId, stage, ...(itemId ? { id: itemId } : {}) },
+    select: {
+      code: true,
+      versions: { where: { status: 'approved' }, orderBy: { number: 'desc' }, take: 1, select: { data: true } },
+    },
+    orderBy: { code: 'asc' },
+  });
+  return items.flatMap((i) => (i.versions[0] ? [{ code: i.code, data: (i.versions[0].data ?? {}) as Data }] : []));
+}
+
+function stringOf(v: unknown) {
+  return typeof v === 'string' && v.trim() ? v : undefined;
+}
+
+function strings(v: unknown): string[] {
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+}
+
+function rows(v: unknown): Data[] {
+  return Array.isArray(v) ? v.filter((r): r is Data => !!r && typeof r === 'object') : [];
+}
+
+function short(text: string) {
+  const line = text.replace(/\s+/g, ' ').trim();
+  return line.length > 80 ? `${line.slice(0, 79)}…` : line;
+}
