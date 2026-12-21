@@ -41,7 +41,9 @@
     "OWNER_ONLY": "Only the item's owner can do this.",
     "CHECKS_FAILED": "Fix the problems listed before you submit.",
     "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish.",
-    "RESOLVE_THREAD_START": "Resolve the first comment of the thread."
+    "RESOLVE_THREAD_START": "Resolve the first comment of the thread.",
+    "NO_ELIGIBLE_APPROVER": "Nobody can approve this item yet. See \"Who will be asked to approve\" below.",
+    "NO_APPROVAL_RULES": "Your company has no approval rules yet. Contact support."
   },
   "shell": {
     "company": "Company",
@@ -652,5 +654,29 @@
     "readAll": "Mark all as read",
     "none": "Nothing new.",
     "mention": "{{name}} mentioned you on {{code}}"
+  },
+  "approvals": {
+    "askedTitle": "Who is asked to approve",
+    "wouldAskTitle": "Who will be asked to approve",
+    "blocked": "This item can not be submitted yet: nobody can approve it.",
+    "needed": "{{count}} approval(s) needed",
+    "after": "after the step before",
+    "parallel": "at the same time as the step before",
+    "standIn": "stand-in",
+    "nobody": "Nobody yet",
+    "namedPerson": "Named person",
+    "ownWork": "Nobody approves their own work: the item's owner and everyone who edited this version are never asked.",
+    "ask": "Ask {{names}} to add the right person to the project.",
+    "askAdmin": "Ask your company admin to add the right person to the project.",
+    "gapsTitle": "Some items on this project can't be approved yet",
+    "gapsHint": "A project admin can add people with these roles; a company admin can change the approval rules.",
+    "problems": {
+      "NOBODY": "Nobody on this project is a {{role}}.",
+      "NOBODYPerson": "The person named in the approval rules is not on this project.",
+      "ONLY_AUTHORS": "Every {{role}} on this project wrote or edited this version, and no stand-in is available.",
+      "ONLY_AUTHORSPerson": "The person named in the approval rules wrote or edited this version.",
+      "NOT_ENOUGH": "This step needs {{needed}} {{role}} approvals, but only {{found}} people can give one.",
+      "NOT_ENOUGHPerson": "This step needs {{needed}} approvals, but only {{found}} people can give one."
+    }
   }
 }

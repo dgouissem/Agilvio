@@ -188,6 +188,36 @@
       </div>
     </form>
 
+    @if (approvers(); as a) {
+      <section class="record" aria-labelledby="approvers-heading">
+        <h2 id="approvers-heading">{{ t(d.version.status === 'in_review' ? 'approvals.askedTitle' : 'approvals.wouldAskTitle') }}</h2>
+        @if (a.problems.length) {
+          <div class="approval-problems" role="alert">
+            <strong>{{ t('approvals.blocked') }}</strong>
+            <app-approval-problems [problems]="a.problems" [askNames]="a.askNames" />
+          </div>
+        }
+        <ol class="approver-steps">
+          @for (s of a.steps; track s.position) {
+            <li>
+              <span class="step-who">{{ s.role ? t('roles.' + s.role + '.name') : t('approvals.namedPerson') }}</span>
+              <span class="when">
+                {{ t('approvals.needed', { count: s.needed }) }}@if ($index > 0) { · {{ t(s.afterPrevious ? 'approvals.after' : 'approvals.parallel') }} }
+              </span>
+              <span>
+                @for (p of s.approvers; track p.userId) {
+                  {{ p.displayName }}@if (p.standIn) { ({{ t('approvals.standIn') }}) }@if (!$last) {, }
+                } @empty {
+                  {{ t('approvals.nobody') }}
+                }
+              </span>
+            </li>
+          }
+        </ol>
+        <p class="note">{{ t('approvals.ownWork') }}</p>
+      </section>
+    }
+
     <section class="record" aria-labelledby="comments-heading">
       <h2 id="comments-heading">{{ t('comments.itemTitle') }}</h2>
       @if (commentError(); as key) {

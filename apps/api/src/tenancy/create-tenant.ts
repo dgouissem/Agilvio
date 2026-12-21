@@ -45,6 +45,8 @@ export async function createTenant(owner: PrismaClient, raw: CreateTenantInput) 
         defaultLanguage: input.defaultLanguage,
       },
     });
+    // Approvals work from day one: version 1 of the default template (US-302).
+    await tx.$executeRaw`SELECT app.seed_default_approval_rules(${tenantId}::uuid)`;
     const admin = await tx.user.upsert({
       where: { email: input.adminEmail },
       update: {},

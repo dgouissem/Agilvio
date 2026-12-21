@@ -1,3 +1,5 @@
+import { ApprovalsApi, type ApprovalProblem } from '../../core/approvals.api';
+import { ApprovalProblems } from '../items/approval-problems';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
@@ -18,7 +20,7 @@ import { MemberDialog, type MemberDialogData } from './member-dialog';
 /** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
 @Component({
   selector: 'app-project-page',
-  imports: [DatePipe, MatButtonModule, MatChipsModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, DatePipe, MatButtonModule, MatChipsModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
@@ -31,11 +33,14 @@ export class ProjectPage {
   private readonly store = inject(CompanyStore);
   private readonly itemsApi = inject(ItemsApi);
   private readonly router = inject(Router);
+  private readonly approvalsApi = inject(ApprovalsApi);
 
   protected readonly project = signal<ProjectDetail | null>(null);
   protected readonly members = signal<ProjectMember[] | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly items = signal<ItemSummary[] | null>(null);
+  /** Stages this project can't get approved (decision 3). */
+  protected readonly approvalGaps = signal<{ stage: string; problems: ApprovalProblem[] }[]>([]);
   /** Project members read items; a tenant admin who is not on the project does not. */
   protected readonly canReadItems = computed(() => this.project()?.permissions.stages['business_request']?.includes('view') ?? false);
   protected readonly canCreateRequest = computed(() => this.project()?.permissions.stages['business_request']?.includes('create') ?? false);
@@ -60,14 +65,18 @@ export class ProjectPage {
     this.project.set(null);
     this.members.set(null);
     this.items.set(null);
+    this.approvalGaps.set([]);
     try {
       const [project, members] = await Promise.all([this.api.get(id), this.api.members(id)]);
       if (id !== this.id()) return;
       this.project.set(project);
       this.members.set(members);
       if (this.canReadItems()) {
-        const items = await this.itemsApi.list(id);
-        if (id === this.id()) this.items.set(items);
+        const [items, check] = await Promise.all([this.itemsApi.list(id), this.approvalsApi.projectCheck(id).catch(() => null)]);
+        if (id === this.id()) {
+          this.items.set(items);
+          this.approvalGaps.set(check?.stages ?? []);
+        }
       }
     } catch (e) {
       this.error.set(errorKey(e));

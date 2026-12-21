@@ -12,12 +12,14 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
+import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
 import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
+import { ApprovalProblems } from './approval-problems';
 import { Comments } from './comments';
 import { FormField } from './form-field';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
@@ -34,7 +36,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -50,6 +52,7 @@ export class ItemPage {
   private readonly store = inject(CompanyStore);
   private readonly dialog = inject(MatDialog);
   private readonly commentsApi = inject(CommentsApi);
+  private readonly approvalsApi = inject(ApprovalsApi);
 
   protected readonly tagsField = TAGS;
   protected readonly contributorsField = CONTRIBUTORS;
@@ -86,6 +89,9 @@ export class ItemPage {
   /** Comments on the item and its fields (US-215). */
   protected readonly comments = signal<ItemComment[]>([]);
   protected readonly commentError = signal<string | null>(null);
+
+  /** Who is, or would be, asked to approve (US-301); problems block Submit (US-305). */
+  protected readonly approvers = signal<Approvers | null>(null);
   protected readonly canComment = computed(() => this.detail()?.permissions.includes('comment') ?? false);
   protected readonly people = computed(() => this.members().map((m) => ({ id: m.id, displayName: m.displayName })));
   /** The field holding the highlighted comment, opened on arrival. */
@@ -153,6 +159,7 @@ export class ItemPage {
       ]);
       if (projectId !== this.id() || itemId !== this.itemId()) return;
       void this.loadComments();
+      void this.loadApprovers();
       this.members.set(members);
       this.choiceLists.set(choices);
       this.show(detail);
@@ -272,6 +279,12 @@ export class ItemPage {
     await this.move(
       () => this.items.submit(this.id(), this.itemId(), { revision: this.revision(), comment: comment || undefined, acceptWarnings }),
       (body) => {
+        if (body?.code === 'NO_ELIGIBLE_APPROVER') {
+          void this.loadApprovers();
+          this.moveError.set('errors.NO_ELIGIBLE_APPROVER');
+          setTimeout(() => document.getElementById('approvers-heading')?.scrollIntoView({ block: 'center' }), 200);
+          return true;
+        }
         if (body?.code !== 'CHECKS_FAILED' && body?.code !== 'CHECKS_WARNINGS') return false;
         this.checkResult.set({ revision: this.revision(), errors: body.errors ?? [], warnings: body.warnings ?? [] });
         this.pendingSubmit.set(body.code === 'CHECKS_WARNINGS' ? { comment } : null);
@@ -327,6 +340,14 @@ export class ItemPage {
       if (!handle?.(body)) this.moveError.set(errorKey(e));
     } finally {
       this.moving.set(false);
+    }
+  }
+
+  private async loadApprovers() {
+    try {
+      this.approvers.set(await this.approvalsApi.forItem(this.id(), this.itemId()));
+    } catch {
+      this.approvers.set(null);
     }
   }
 
