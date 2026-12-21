@@ -1,0 +1,131 @@
+<ng-container *transloco="let t">
+  <section class="records" aria-labelledby="records-heading">
+    <h2 id="records-heading">{{ t('records.title') }}</h2>
+    <p class="intro">{{ t('records.intro') }}</p>
+
+    <ng-template #recordView let-r let-inherited="inherited">
+      <div class="record" [class.closed]="r.status === 'closed'">
+        <div class="line">
+          <span class="kind kind-{{ r.kind }}">{{ t('records.kinds.' + r.kind) }}</span>
+          <strong>{{ r.code }}</strong>
+          <span class="title">{{ r.title }}</span>
+          <span class="status">{{ t('records.statuses.' + r.status) }}</span>
+        </div>
+        <div class="meta">
+          @if (r.kind === 'risk' && (r.likelihood || r.impact)) {
+            <span>{{ t('records.riskLine', { likelihood: r.likelihood ? t('records.levels.' + r.likelihood) : '–', impact: r.impact ? t('records.levels.' + r.impact) : '–' }) }}</span>
+          }
+          @if (r.ownerName) { <span>{{ t('records.owner', { name: r.ownerName }) }}</span> }
+          @if (r.dueDate) { <span>{{ t('records.due.' + r.kind, { date: r.dueDate }) }}</span> }
+          @if (inherited) { <span class="via">{{ t('records.via', { codes: viaCodes(r.via) }) }}</span> }
+        </div>
+        @if (r.description) { <p class="text">{{ r.description }}</p> }
+        @if (r.mitigation) { <p class="text">{{ t('records.mitigationLine', { text: r.mitigation }) }}</p> }
+        @if (data()?.canEdit && !inherited) {
+          <div class="buttons">
+            <button mat-button type="button" [disabled]="busy()" (click)="edit(r)">{{ t('records.edit') }}</button>
+            @if (r.status === 'open') {
+              <button mat-button type="button" [disabled]="busy()" (click)="setStatus(r, 'closed')">{{ t('records.close') }}</button>
+            } @else {
+              <button mat-button type="button" [disabled]="busy()" (click)="setStatus(r, 'open')">{{ t('records.reopen') }}</button>
+            }
+            <button mat-button type="button" [disabled]="busy()" (click)="unlink(r)">{{ t('records.unlink') }}</button>
+          </div>
+        }
+      </div>
+    </ng-template>
+
+    @if (data(); as d) {
+      @if (empty()) {
+        <p class="none">{{ t('records.none') }}</p>
+      }
+      @for (r of d.direct; track r.id) {
+        <ng-container *ngTemplateOutlet="recordView; context: { $implicit: r, inherited: false }" />
+      }
+      @if (d.inherited.length) {
+        <h3>{{ t('records.inheritedTitle') }}</h3>
+        @for (r of d.inherited; track r.id) {
+          <ng-container *ngTemplateOutlet="recordView; context: { $implicit: r, inherited: true }" />
+        }
+      }
+
+      @if (d.canEdit) {
+        @if (draft(); as f) {
+          <form class="draft" (ngSubmit)="save()">
+            <h3>{{ f.id ? t('records.edit') : t('records.add.' + f.kind) }}</h3>
+            <mat-form-field>
+              <mat-label>{{ t('records.fields.title') }}</mat-label>
+              <input matInput name="title" required maxlength="160" [ngModel]="f.title" (ngModelChange)="patch({ title: $event })" />
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>{{ t('records.fields.description') }}</mat-label>
+              <textarea matInput name="description" rows="2" maxlength="2000" [ngModel]="f.description ?? ''" (ngModelChange)="patch({ description: $event })"></textarea>
+            </mat-form-field>
+            @if (f.kind === 'risk') {
+              <div class="row">
+                <mat-form-field>
+                  <mat-label>{{ t('records.fields.likelihood') }}</mat-label>
+                  <mat-select name="likelihood" [ngModel]="f.likelihood ?? ''" (ngModelChange)="patch({ likelihood: $event || null })">
+                    <mat-option value="">–</mat-option>
+                    @for (l of levels; track l) { <mat-option [value]="l">{{ t('records.levels.' + l) }}</mat-option> }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field>
+                  <mat-label>{{ t('records.fields.impact') }}</mat-label>
+                  <mat-select name="impact" [ngModel]="f.impact ?? ''" (ngModelChange)="patch({ impact: $event || null })">
+                    <mat-option value="">–</mat-option>
+                    @for (l of levels; track l) { <mat-option [value]="l">{{ t('records.levels.' + l) }}</mat-option> }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <mat-form-field>
+                <mat-label>{{ t('records.fields.mitigation') }}</mat-label>
+                <textarea matInput name="mitigation" rows="2" maxlength="2000" [ngModel]="f.mitigation ?? ''" (ngModelChange)="patch({ mitigation: $event })"></textarea>
+              </mat-form-field>
+            }
+            <div class="row">
+              <mat-form-field>
+                <mat-label>{{ t('records.fields.owner') }}</mat-label>
+                <mat-select name="owner" [ngModel]="f.ownerId ?? ''" (ngModelChange)="patch({ ownerId: $event || null })">
+                  <mat-option value="">–</mat-option>
+                  @for (m of members(); track m.id) { <mat-option [value]="m.id">{{ m.displayName }}</mat-option> }
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>{{ t('records.fields.dueDate.' + f.kind) }}</mat-label>
+                <input matInput type="date" name="dueDate" [ngModel]="f.dueDate ?? ''" (ngModelChange)="patch({ dueDate: $event || null })" />
+              </mat-form-field>
+            </div>
+            <div class="buttons">
+              <button mat-button type="button" (click)="draft.set(null)">{{ t('records.cancel') }}</button>
+              <button mat-flat-button type="submit" [disabled]="busy() || !f.title.trim()">{{ t('records.save') }}</button>
+            </div>
+          </form>
+        } @else if (linkable(); as options) {
+          <div class="buttons">
+            <mat-form-field class="wide">
+              <mat-label>{{ t('records.chooseExisting') }}</mat-label>
+              <mat-select [(ngModel)]="linkId" name="linkId">
+                @for (r of options; track r.id) {
+                  <mat-option [value]="r.id">{{ r.code }} {{ r.title }} ({{ t('records.statuses.' + r.status) }})</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-button type="button" (click)="linkable.set(null)">{{ t('records.cancel') }}</button>
+            <button mat-flat-button type="button" [disabled]="busy() || !linkId" (click)="link()">{{ t('records.link') }}</button>
+          </div>
+        } @else {
+          <div class="buttons">
+            @for (k of kinds; track k) {
+              <button mat-stroked-button type="button" (click)="start(k)">{{ t('records.add.' + k) }}</button>
+            }
+            <button mat-button type="button" (click)="chooseExisting()">{{ t('records.linkExisting') }}</button>
+          </div>
+        }
+      }
+    }
+    @if (error(); as key) {
+      <p role="alert" class="error">{{ t(key) }}</p>
+    }
+  </section>
+</ng-container>

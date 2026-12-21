@@ -20,6 +20,7 @@ import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefin
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
+import { RecordsPanel } from './records-panel';
 import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
@@ -38,7 +39,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, ReviewPanel, TranslocoDirective],
+  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -141,6 +142,8 @@ export class ItemPage {
     openFile: (fileId) => this.openFile(fileId),
   }));
   protected readonly readonly = computed(() => !this.detail()?.canEdit);
+  /** The saved parent links: records of parents show here too (US-407). */
+  protected readonly parentLinks = signal('');
 
   constructor() {
     inject(DestroyRef).onDestroy(() => void this.autosave.flush().then(() => this.autosave.stop()));
@@ -188,13 +191,14 @@ export class ItemPage {
     this.files.set(detail.files ?? []);
     this.options.set(detail.options ?? {});
     this.optionsFor = this.linkValues();
+    this.parentLinks.set(this.linkValues(true));
     this.autosave.savedAt.set(detail.version.updatedAt);
   }
 
   /** The link fields' values: when they change, the choices they offer change. */
-  private linkValues() {
+  private linkValues(always = false) {
     const form = this.detail()?.form;
-    if (!form?.fields.some((f) => f.type === 'derived_choice')) return '';
+    if (!form || (!always && !form.fields.some((f) => f.type === 'derived_choice'))) return '';
     const data = this.data();
     return JSON.stringify(form.fields.filter((f) => f.type === 'link').map((f) => data[f.key] ?? null));
   }
@@ -267,6 +271,7 @@ export class ItemPage {
       this.problem.set(null);
       this.fieldErrors.set({});
       void this.refreshOptions();
+      this.parentLinks.set(this.linkValues(true));
       return { ok: true, savedAt: result.savedAt };
     } catch (e) {
       const body =

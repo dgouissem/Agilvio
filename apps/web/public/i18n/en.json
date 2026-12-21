@@ -55,7 +55,9 @@
     "CANNOT_COMMENT": "This person's role can not comment on this stage.",
     "ALREADY_INVITED": "This person is already invited.",
     "NO_PARENT_STAGE": "This kind of item does not start from another one.",
-    "WRONG_PARENT_STAGE": "This item cannot be started from that one."
+    "WRONG_PARENT_STAGE": "This item cannot be started from that one.",
+    "ALREADY_LINKED": "This record is already linked to this item.",
+    "RISK_ONLY": "Likelihood, impact and mitigation are for risks only."
   },
   "shell": {
     "company": "Company",
@@ -246,7 +248,12 @@
       "approval_rules_published": "Published new approval rules",
       "approval_rules_draft_discarded": "Discarded unpublished approval rules",
       "review_decided": "Gave a review decision",
-      "review_reviewer_invited": "Invited a reviewer"
+      "review_reviewer_invited": "Invited a reviewer",
+      "record_created": "Raised a risk, dependency or decision",
+      "record_updated": "Changed a risk, dependency or decision",
+      "record_closed": "Closed a risk, dependency or decision",
+      "record_linked": "Linked a risk, dependency or decision to an item",
+      "record_unlinked": "Unlinked a risk, dependency or decision from an item"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -261,7 +268,8 @@
       "TenantList": "Company list",
       "ItemFile": "File",
       "Comment": "Comment",
-      "ApprovalRuleSet": "Approval rules"
+      "ApprovalRuleSet": "Approval rules",
+      "ProjectRecord": "Risk, dependency or decision"
     }
   },
   "people": {
@@ -1233,5 +1241,62 @@
       "item_rejected": "An item you wrote is rejected",
       "mention": "Someone mentions you in a comment"
     }
+  },
+  "records": {
+    "title": "Risks, dependencies and decisions",
+    "intro": "Shared by the project: one raised here also shows on the items that start from this one.",
+    "none": "Nothing linked yet.",
+    "inheritedTitle": "From parent items",
+    "via": "From {{codes}}",
+    "kinds": {
+      "risk": "Risk",
+      "dependency": "Dependency",
+      "decision": "Decision"
+    },
+    "add": {
+      "risk": "Add a risk",
+      "dependency": "Add a dependency",
+      "decision": "Record a decision"
+    },
+    "linkExisting": "Link an existing one",
+    "chooseExisting": "Choose a record of this project",
+    "link": "Link",
+    "unlink": "Unlink",
+    "edit": "Edit",
+    "close": "Close",
+    "reopen": "Reopen",
+    "save": "Save",
+    "cancel": "Cancel",
+    "statuses": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "levels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "owner": "Owner",
+      "likelihood": "Likelihood",
+      "impact": "Impact",
+      "mitigation": "Mitigation",
+      "dueDate": {
+        "dependency": "Needed by",
+        "decision": "Decided on",
+        "risk": "Review by"
+      }
+    },
+    "riskLine": "Likelihood {{likelihood}}, impact {{impact}}",
+    "owner": "Owner: {{name}}",
+    "due": {
+      "dependency": "Needed by {{date}}",
+      "decision": "Decided on {{date}}",
+      "risk": "Review by {{date}}"
+    },
+    "loadFailed": "Could not load the risks, dependencies and decisions.",
+    "mitigationLine": "Mitigation: {{text}}"
   }
 }

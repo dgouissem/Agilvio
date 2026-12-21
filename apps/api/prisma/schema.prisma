@@ -64,6 +64,8 @@ model Tenant {
   reviews            Review[]
   notificationPrefs  NotificationPreference[]
   lists              TenantList[]
+  projectRecords     ProjectRecord[]
+  recordLinks        RecordLink[]
 
   @@map("tenants")
 }
@@ -129,6 +131,7 @@ model Project {
   tenant  Tenant              @relation(fields: [tenantId], references: [id])
   members ProjectMembership[]
   items   Item[]
+  records ProjectRecord[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, key])
@@ -266,6 +269,7 @@ model Item {
   files    ItemFile[]
   history  ItemHistory[]
   comments Comment[]
+  records  RecordLink[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -587,4 +591,57 @@ model NotificationPreference {
 
   @@id([tenantId, userId, kind])
   @@map("notification_preferences")
+}
+
+/// A risk, dependency or decision of a project (US-407). It lives outside
+/// any one item, so one raised on an Epic shows on its Features too, and it
+/// can change (be mitigated, closed) after the items it touches are approved.
+model ProjectRecord {
+  id          String    @id @default(uuid()) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  projectId   String    @map("project_id") @db.Uuid
+  /// risk, dependency or decision.
+  kind        String
+  /// Readable code per company, such as RISK-0003.
+  code        String
+  title       String
+  description String?
+  /// open or closed.
+  status      String    @default("open")
+  ownerId     String?   @map("owner_id") @db.Uuid
+  /// Risk only: low, medium or high.
+  likelihood  String?
+  impact      String?
+  mitigation  String?
+  /// Dependency: needed by; decision: decided on.
+  dueDate     DateTime? @map("due_date") @db.Date
+  createdById String    @map("created_by") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant       @relation(fields: [tenantId], references: [id])
+  project Project      @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  links   RecordLink[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, projectId, kind])
+  @@map("project_records")
+}
+
+/// A record linked to an item it affects (US-407).
+model RecordLink {
+  tenantId   String   @map("tenant_id") @db.Uuid
+  recordId   String   @map("record_id") @db.Uuid
+  itemId     String   @map("item_id") @db.Uuid
+  linkedById String   @map("linked_by") @db.Uuid
+  linkedAt   DateTime @default(now()) @map("linked_at") @db.Timestamptz(3)
+
+  tenant Tenant        @relation(fields: [tenantId], references: [id])
+  record ProjectRecord @relation(fields: [tenantId, recordId], references: [tenantId, id])
+  item   Item          @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@id([recordId, itemId])
+  @@index([tenantId, itemId])
+  @@map("record_links")
 }

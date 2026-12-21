@@ -12,6 +12,7 @@ import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
 import { canMove, EDITABLE } from './moves.js';
+import { childStages, FROM_PARENT } from './parents.js';
 
 const createInput = z.object({
   stage: z.enum(STAGES),
@@ -19,17 +20,6 @@ const createInput = z.object({
   /** Start from this item (US-406): a Feature from its Epic, a story from its Feature. */
   parentId: z.uuid().optional(),
 });
-
-/**
- * Which stages may start from which parent, and the link field the new
- * item's form fills with it (US-406).
- */
-const FROM_PARENT: Partial<Record<Stage, { parent: Stage; field: string; many: boolean }>> = {
-  epic: { parent: 'business_request', field: 'source_requests', many: true },
-  feature: { parent: 'epic', field: 'parent_epic', many: false },
-  functional_spec: { parent: 'feature', field: 'features', many: true },
-  user_story: { parent: 'feature', field: 'parent_feature', many: false },
-};
 
 const saveInput = z.object({
   /** The revision the person started from; a newer one means a colleague saved. */
@@ -449,11 +439,6 @@ export class ItemsService {
 }
 
 export type LoadedItem = Awaited<ReturnType<ItemsService['load']>>;
-
-/** Stages that can start from an item of this stage, in lifecycle order. */
-export function childStages(stage: Stage): Stage[] {
-  return STAGES.filter((s) => FROM_PARENT[s]?.parent === stage);
-}
 
 /** A project member's facts, for asking whether their roles may own a stage. */
 function factsFor(roles: string[]) {
