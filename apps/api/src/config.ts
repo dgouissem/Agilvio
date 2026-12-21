@@ -37,6 +37,8 @@ const schema = z.object({
    * tagged it "No threats found". skip: no scanner (local development only).
    */
   FILE_SCAN: z.enum(['defender', 'skip']).default('defender'),
+  /** How often the API looks for overdue reviews to remind (US-314); 0 turns it off. */
+  REVIEW_REMINDER_MINUTES: z.coerce.number().int().min(0).max(1440).default(60),
   INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
 });
 

@@ -1,0 +1,85 @@
+<ng-container *transloco="let t">
+  @if (data(); as d) {
+    @if (d.round || d.reviewers.length || d.me.canInvite) {
+      <section class="record review-panel" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading">{{ t('reviews.title') }}</h2>
+        @if (error(); as key) {
+          <p role="alert" class="error">{{ t(key) }}</p>
+        }
+
+        @if (d.me.canDecide) {
+          <div class="my-turn" role="status">
+            <p>
+              <strong>{{ t('reviews.yourTurn') }}</strong>
+              @if (d.me.dueAt) {
+                {{ t('reviews.dueBy', { date: (d.me.dueAt | date: 'mediumDate') }) }}
+              }
+            </p>
+            <div class="decisions">
+              <button mat-flat-button type="button" [disabled]="busy()" (click)="decide('approve')">{{ t('items.moves.approve.button') }}</button>
+              <button mat-stroked-button type="button" [disabled]="busy()" (click)="decide('request_changes')">{{ t('items.moves.request_changes.button') }}</button>
+              <button mat-stroked-button type="button" class="reject" [disabled]="busy()" (click)="decide('reject')">{{ t('items.moves.reject.button') }}</button>
+            </div>
+          </div>
+        }
+
+        @if (d.round) {
+          <p class="muted">{{ t('reviews.round', { version: d.versionNumber, round: d.round, rules: d.ruleSetVersion ?? '' }) }}</p>
+          <ol class="steps">
+            @for (s of d.steps; track s.position; let first = $first) {
+              <li>
+                <span class="step-head">
+                  {{ t('reviews.step', { n: s.position }) }} ·
+                  {{ t('reviews.progress', { approved: s.approved, needed: s.needed }) }}@if (!first) { · {{ t(s.afterPrevious ? 'approvals.after' : 'approvals.parallel') }} }
+                </span>
+                <ul class="people">
+                  @for (p of s.people; track p.id) {
+                    <li [class]="'status-' + p.status">
+                      <span class="who">{{ p.displayName ?? t('items.history.someone') }}@if (p.standIn) { ({{ t('approvals.standIn') }}) }</span>
+                      <span class="state">{{ t('reviews.statuses.' + p.status) }}</span>
+                      @if (p.status === 'pending' && p.dueAt) {
+                        <span class="due" [class.overdue]="p.overdue">{{ t(p.overdue ? 'reviews.overdue' : 'reviews.dueBy', { date: (p.dueAt | date: 'mediumDate') }) }}</span>
+                      }
+                      @if (p.decidedAt) {
+                        <span class="due">{{ p.decidedAt | date: 'medium' }}</span>
+                      }
+                      @if (p.reason) {
+                        <blockquote>{{ p.reason }}</blockquote>
+                      }
+                    </li>
+                  }
+                </ul>
+              </li>
+            }
+          </ol>
+        }
+
+        <h3>{{ t('reviews.reviewersTitle') }}</h3>
+        <p class="muted">{{ t('reviews.reviewersHint') }}</p>
+        <ul class="people">
+          @for (r of d.reviewers; track r.id) {
+            <li>
+              <span class="who">{{ r.displayName }}</span>
+              <span class="due">{{ t('reviews.invitedBy', { name: r.invitedBy ?? '' }) }}</span>
+            </li>
+          } @empty {
+            <li class="muted">{{ t('reviews.noReviewers') }}</li>
+          }
+        </ul>
+        @if (d.me.canInvite) {
+          <div class="invite">
+            <mat-form-field>
+              <mat-label>{{ t('reviews.invite') }}</mat-label>
+              <mat-select [(ngModel)]="inviteId">
+                @for (m of invitable(); track m.id) {
+                  <mat-option [value]="m.id">{{ m.displayName }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-stroked-button type="button" [disabled]="busy() || !inviteId" (click)="invite()">{{ t('reviews.inviteButton') }}</button>
+          </div>
+        }
+      </section>
+    }
+  }
+</ng-container>

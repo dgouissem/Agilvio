@@ -47,7 +47,13 @@
     "STAGE_NEEDS_APPROVER": "Chaque étape demande au moins un approbateur.",
     "NOTHING_TO_PUBLISH": "Le brouillon est identique aux règles en vigueur : il n'y a rien à publier.",
     "NO_DRAFT": "Il n'y a aucune modification non publiée.",
-    "NOT_A_MEMBER": "Cette personne n'est pas un membre actif de l'entreprise."
+    "NOT_A_MEMBER": "Cette personne n'est pas un membre actif de l'entreprise.",
+    "NOT_AN_APPROVER": "Votre approbation n'est pas demandée pour cette version.",
+    "REASON_REQUIRED": "Votre entreprise demande un motif pour cette décision.",
+    "NOT_OPEN_FOR_INPUT": "Les relecteurs ne peuvent être invités que pendant la rédaction ou la revue de l'élément.",
+    "CANNOT_INVITE_SELF": "Vous ne pouvez pas vous inviter vous-même.",
+    "CANNOT_COMMENT": "Le rôle de cette personne ne permet pas de commenter cette étape.",
+    "ALREADY_INVITED": "Cette personne est déjà invitée."
   },
   "shell": {
     "company": "Entreprise",
@@ -236,7 +242,9 @@
       "approval_rules_stage_saved": "A modifié une étape des règles d'approbation",
       "approval_rules_stage_reset": "A rétabli une étape des règles d'approbation par défaut",
       "approval_rules_published": "A publié de nouvelles règles d'approbation",
-      "approval_rules_draft_discarded": "A abandonné des règles d'approbation non publiées"
+      "approval_rules_draft_discarded": "A abandonné des règles d'approbation non publiées",
+      "review_decided": "A donné une décision de revue",
+      "review_reviewer_invited": "A invité un relecteur"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -599,6 +607,24 @@
         "title": "Marquer comme bloqué",
         "text": "Indiquez ce qui bloque cet élément, pour que tout le projet le voie.",
         "confirm": "Marquer comme bloqué"
+      },
+      "approve": {
+        "button": "Approuver",
+        "title": "Approuver cette version",
+        "text": "Votre approbation est enregistrée avec la version. L'élément est approuvé quand chaque palier a assez d'approbations.",
+        "confirm": "Approuver"
+      },
+      "request_changes": {
+        "button": "Demander des modifications",
+        "title": "Demander des modifications",
+        "text": "L'élément retourne à ses rédacteurs. Indiquez ce qui doit changer ; chaque palier relit à nouveau après la prochaine soumission.",
+        "confirm": "Demander des modifications"
+      },
+      "reject": {
+        "button": "Rejeter",
+        "title": "Rejeter cet élément",
+        "text": "Le rejet est définitif : l'élément ne peut plus être soumis. Indiquez pourquoi.",
+        "confirm": "Rejeter"
       }
     },
     "blocked": {
@@ -664,7 +690,13 @@
     "open": "Notifications, {{count}} non lue(s)",
     "readAll": "Tout marquer comme lu",
     "none": "Rien de nouveau.",
-    "mention": "{{name}} vous a mentionné sur {{code}}"
+    "mention": "{{name}} vous a mentionné sur {{code}}",
+    "review_requested": "{{name}} vous demande d'approuver {{code}}",
+    "review_invited": "{{name}} vous invite à relire {{code}}",
+    "review_reminder": "Rappel : {{code}} attend votre approbation",
+    "item_approved": "{{name}} a approuvé {{code}}",
+    "item_changes_requested": "{{name}} a demandé des modifications sur {{code}}",
+    "item_rejected": "{{name}} a rejeté {{code}}"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -781,5 +813,32 @@
       "someone": "une personne qui a quitté l'entreprise",
       "none": "{{stage}} : aucun approbateur pour le moment."
     }
+  },
+  "reviews": {
+    "title": "Revues",
+    "yourTurn": "Votre décision est attendue.",
+    "dueBy": "Échéance le {{date}}",
+    "overdue": "En retard depuis le {{date}}",
+    "round": "Version {{version}}, soumission {{round}}, règles d'approbation version {{rules}}",
+    "step": "Palier {{n}}",
+    "progress": "{{approved}} approbation(s) sur {{needed}}",
+    "statuses": {
+      "waiting": "Attend le palier précédent",
+      "pending": "Sollicité",
+      "approved": "Approuvé",
+      "changes_requested": "A demandé des modifications",
+      "rejected": "Rejeté",
+      "not_needed": "Plus nécessaire",
+      "cancelled": "Retiré"
+    },
+    "reviewersTitle": "Relecteurs invités",
+    "reviewersHint": "Des collègues dont le propriétaire a sollicité l'avis. Ils commentent mais n'approuvent pas.",
+    "noReviewers": "Personne n'est invité.",
+    "invitedBy": "invité par {{name}}",
+    "invite": "Inviter un relecteur",
+    "inviteButton": "Inviter",
+    "mineTitle": "En attente de ma revue",
+    "asApprover": "à approuver",
+    "asReviewer": "pour vos commentaires"
   }
 }

@@ -7,9 +7,9 @@ import { MatInputModule } from '@angular/material/input';
 import { TranslocoDirective } from '@jsverse/transloco';
 
 export interface MoveDialogData {
-  /** submit, withdraw, reopen or block: translation keys items.moves.<move>.* */
-  move: 'submit' | 'withdraw' | 'reopen' | 'block';
-  /** Block needs a reason; the others take an optional comment. */
+  /** submit, withdraw, reopen, block or a review decision: translation keys items.moves.<move>.* */
+  move: 'submit' | 'withdraw' | 'reopen' | 'block' | 'approve' | 'request_changes' | 'reject';
+  /** Block needs a reason, and decisions where the company requires one; the others take an optional comment. */
   required: boolean;
   maxLength: number;
 }

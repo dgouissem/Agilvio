@@ -32,7 +32,8 @@ catalogue (kept outside this repository).
 | F2.4 Statuses, versions and Reopen | US-211 seven statuses with allowed moves only, each in history and the audit log; US-212 Blocked with a reason; US-213 Reopen as a new draft version, the old one Superseded once the new one is approved; US-214 compare two versions | Done; Approve, Request changes and Reject arrive with reviews (Epic 3) |
 | F2.5 Comments | US-215 comments on a whole item or one field, with replies, resolve and reopen; US-216 @mentions notify colleagues in the app (Notifications menu) | Done; email notices can be added once the email provider is chosen |
 | F3.1 Approval-rules engine | US-301 rule sets with versions and steps per company; US-302 default template at set-up; US-303 nobody approves their own work; US-304 every stage keeps an approver (database-enforced); US-305 Submit blocked with who to ask | Done |
-| F3.2 Approval-rules editor | US-306 overview in plain sentences, Default or Customised; US-307 edit, add, remove and reorder steps; US-308 Try it on a project and author; US-309 publish with a note, history of versions; US-310 reset a stage to the default | Done; reviews are F3.3 |
+| F3.2 Approval-rules editor | US-306 overview in plain sentences, Default or Customised; US-307 edit, add, remove and reorder steps; US-308 Try it on a project and author; US-309 publish with a note, history of versions; US-310 reset a stage to the default | Done |
+| F3.3 Reviews | US-311 approve, request changes or reject with a reason (required as the company's rules say); US-312 parallel and sequential steps asked in turn; US-313 owner invites reviewers who comment but never approve; US-314 due date in working days, one in-app reminder after it, "Waiting for my review" list. The database refuses a request to the item's author | Done; email notifications come with F3.4 |
 
 ## Run it locally
 

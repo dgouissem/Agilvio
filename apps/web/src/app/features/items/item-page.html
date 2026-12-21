@@ -189,8 +189,9 @@
     </form>
 
     @if (approvers(); as a) {
+      @if (d.version.status === 'draft' || d.version.status === 'changes_requested') {
       <section class="record" aria-labelledby="approvers-heading">
-        <h2 id="approvers-heading">{{ t(d.version.status === 'in_review' ? 'approvals.askedTitle' : 'approvals.wouldAskTitle') }}</h2>
+        <h2 id="approvers-heading">{{ t('approvals.wouldAskTitle') }}</h2>
         @if (a.problems.length) {
           <div class="approval-problems" role="alert">
             <strong>{{ t('approvals.blocked') }}</strong>
@@ -216,7 +217,16 @@
         </ol>
         <p class="note">{{ t('approvals.ownWork') }}</p>
       </section>
+      }
     }
+
+    <app-review-panel
+      [projectId]="id()"
+      [itemId]="itemId()"
+      [versionStatus]="d.version.status + ':' + d.version.number"
+      [members]="people()"
+      (decided)="load()"
+    />
 
     <section class="record" aria-labelledby="comments-heading">
       <h2 id="comments-heading">{{ t('comments.itemTitle') }}</h2>

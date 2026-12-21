@@ -61,6 +61,7 @@ model Tenant {
   approvalRuleSets   ApprovalRuleSet[]
   approvalStageRules ApprovalStageRule[]
   approvalSteps      ApprovalStep[]
+  reviews            Review[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -428,7 +429,8 @@ model Notification {
   id        String    @id @default(uuid()) @db.Uuid
   tenantId  String    @map("tenant_id") @db.Uuid
   userId    String    @map("user_id") @db.Uuid
-  /// mention
+  /// mention, review_requested, review_invited, review_reminder,
+  /// item_approved, item_changes_requested or item_rejected
   kind      String
   actorId   String    @map("actor_id") @db.Uuid
   itemId    String?   @map("item_id") @db.Uuid
@@ -515,4 +517,54 @@ model ApprovalStep {
 
   @@unique([tenantId, ruleSetId, stage, position])
   @@map("approval_steps")
+}
+
+/// Where one person's part in a review stands (Epic 3, F3.3).
+enum ReviewStatus {
+  /// A later step in sequence: not asked yet.
+  waiting
+  /// Asked, no decision yet (or an invited reviewer).
+  pending
+  approved
+  changes_requested
+  rejected
+  /// The step got enough approvals, or another approver decided for the item.
+  not_needed
+  /// The version was withdrawn from review.
+  cancelled
+}
+
+/// One person asked about one submission of a version (US-311 to US-314):
+/// an approver from the company's rules, or a reviewer the owner invited who
+/// comments but never decides. Each Submit is a new round.
+model Review {
+  id            String       @id @default(uuid()) @db.Uuid
+  tenantId      String       @map("tenant_id") @db.Uuid
+  itemId        String       @map("item_id") @db.Uuid
+  versionNumber Int          @map("version_number")
+  /// 1 for the first Submit of the version, 2 after changes were requested...
+  round         Int
+  /// approver or reviewer
+  kind          String
+  /// The approval step (approvers only), its need and its order.
+  stepPosition  Int?         @map("step_position")
+  needed        Int?
+  afterPrevious Boolean      @default(false) @map("after_previous")
+  userId        String       @map("user_id") @db.Uuid
+  /// Asked as the stand-in because the step's own people wrote the item.
+  standIn       Boolean      @default(false) @map("stand_in")
+  status        ReviewStatus
+  reason        String?
+  askedAt       DateTime?    @map("asked_at") @db.Timestamptz(3)
+  dueAt         DateTime?    @map("due_at") @db.Timestamptz(3)
+  remindedAt    DateTime?    @map("reminded_at") @db.Timestamptz(3)
+  decidedAt     DateTime?    @map("decided_at") @db.Timestamptz(3)
+  invitedById   String?      @map("invited_by") @db.Uuid
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, itemId, versionNumber, round])
+  @@index([tenantId, userId, status])
+  @@map("reviews")
 }
