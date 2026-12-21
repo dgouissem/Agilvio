@@ -1,4 +1,4 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose';
 import { OIDC_OPTIONS } from '../tokens.js';
 
@@ -7,7 +7,15 @@ export interface OidcOptions {
   audience: string;
   /** Key source. Defaults to the Keycloak realm's JWKS endpoint. */
   keys?: JWTVerifyGetKey;
+  /**
+   * Keycloak clients whose tokens the API refuses outright (US-518): the AI
+   * service never acts in the platform, so it can never approve, reject or
+   * overwrite anything, even with a valid token.
+   */
+  refusedClients?: readonly string[];
 }
+
+export const DEFAULT_REFUSED_CLIENTS = ['delivery-platform-ai'];
 
 export interface VerifiedIdentity {
   subject: string;
@@ -33,12 +41,21 @@ export class TokenVerifier {
   }
 
   async verify(token: string): Promise<VerifiedIdentity> {
+    let payload: Awaited<ReturnType<typeof jwtVerify>>['payload'];
     try {
-      const { payload } = await jwtVerify(token, this.keys, {
+      ({ payload } = await jwtVerify(token, this.keys, {
         issuer: this.options.issuer,
         audience: this.options.audience,
         algorithms: ['RS256', 'PS256', 'ES256'],
-      });
+      }));
+    } catch {
+      throw new UnauthorizedException({ code: 'INVALID_TOKEN' });
+    }
+    const client = typeof payload['azp'] === 'string' ? payload['azp'] : undefined;
+    if (client && (this.options.refusedClients ?? DEFAULT_REFUSED_CLIENTS).includes(client)) {
+      throw new ForbiddenException({ code: 'AI_SERVICE_REFUSED' });
+    }
+    try {
       if (!payload.sub || typeof payload['email'] !== 'string') {
         throw new Error('token has no subject or email');
       }

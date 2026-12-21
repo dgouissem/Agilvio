@@ -44,6 +44,31 @@
         <button mat-button type="button" (click)="test()" [disabled]="busy()">{{ t('ai.test') }}</button>
       </div>
       <p class="hint">{{ t('ai.testHint') }}</p>
+
+      <h3>{{ t('ai.budgetTitle') }}</h3>
+      <p>{{ t('ai.budgetIntro') }}</p>
+      <p id="ai-spent">
+        {{ t('ai.spent', { spent: (s.usage.spentEur | eur: lang()), limit: (s.usage.limitEur | eur: lang() : 0 : 2) }) }}
+      </p>
+      <mat-progress-bar mode="determinate" [value]="percent(s)" [color]="s.usage.warning ? 'warn' : 'primary'" aria-labelledby="ai-spent" />
+      @if (s.usage.paused) {
+        <p role="status" class="warning">{{ t('ai.paused') }}</p>
+      } @else if (s.usage.warning) {
+        <p role="status" class="warning">{{ t('ai.nearLimit') }}</p>
+      }
+      <form class="limit" (submit)="$event.preventDefault(); saveLimit()">
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ t('ai.limit') }}</mat-label>
+          <input matInput name="limit" inputmode="decimal" [value]="limit()" (input)="limit.set($any($event.target).value)" />
+          <span matTextSuffix>€</span>
+          <mat-hint>{{ t('ai.limitHint') }}</mat-hint>
+        </mat-form-field>
+        <button mat-flat-button type="submit" [disabled]="busy()">{{ t('common.save') }}</button>
+      </form>
+      @if (limitMessage(); as m) {
+        <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+      }
+      <p><a routerLink="/ai-usage">{{ t('ai.reportLink') }}</a></p>
     }
   }
   @if (message(); as m) {

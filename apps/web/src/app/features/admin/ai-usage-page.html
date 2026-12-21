@@ -1,0 +1,87 @@
+<ng-container *transloco="let t">
+  <div class="ai-usage">
+    <a mat-button routerLink="/settings">{{ t('ai.backToSettings') }}</a>
+    <h1>{{ t('ai.reportTitle') }}</h1>
+    @if (!store.activeCompany()?.tenantAdmin) {
+      <p role="alert">{{ t('errors.FORBIDDEN') }}</p>
+    } @else {
+      <mat-form-field class="month" subscriptSizing="dynamic">
+        <mat-label>{{ t('ai.month') }}</mat-label>
+        <input matInput type="month" [value]="month()" (change)="setMonth($any($event.target).value)" />
+      </mat-form-field>
+      @if (error(); as key) {
+        <p role="alert" class="error">{{ t(key) }}</p>
+      } @else if (report(); as r) {
+        <div class="totals">
+          <p><strong>{{ t('ai.requests') }}:</strong> {{ r.total.requests }}</p>
+          <p><strong>{{ t('ai.cost') }}:</strong> {{ r.total.costEur | eur: lang() : 2 : 4 }}</p>
+          <p><strong>{{ t('ai.tokens') }}:</strong> {{ r.total.inputTokens + r.total.outputTokens | number: '1.0-0' : lang() }}</p>
+        </div>
+        @if (r.total.requests === 0) {
+          <p>{{ t('ai.noRequests') }}</p>
+        } @else {
+          <h2>{{ t('ai.byPerson') }}</h2>
+          <table>
+            <thead><tr><th scope="col">{{ t('ai.person') }}</th><th scope="col" class="num">{{ t('ai.requests') }}</th><th scope="col" class="num">{{ t('ai.cost') }}</th></tr></thead>
+            <tbody>
+              @for (l of r.byPerson; track l.userId) {
+                <tr><td>{{ l.name ?? t('ai.formerMember') }}</td><td class="num">{{ l.requests }}</td><td class="num">{{ l.costEur | eur: lang() : 2 : 4 }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <h2>{{ t('ai.byProject') }}</h2>
+          <table>
+            <thead><tr><th scope="col">{{ t('ai.project') }}</th><th scope="col" class="num">{{ t('ai.requests') }}</th><th scope="col" class="num">{{ t('ai.cost') }}</th></tr></thead>
+            <tbody>
+              @for (l of r.byProject; track l.projectId) {
+                <tr><td>{{ l.name ?? t('ai.noProject') }}</td><td class="num">{{ l.requests }}</td><td class="num">{{ l.costEur | eur: lang() : 2 : 4 }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <h2>{{ t('ai.byPurpose') }}</h2>
+          <table>
+            <thead><tr><th scope="col">{{ t('ai.purpose') }}</th><th scope="col" class="num">{{ t('ai.requests') }}</th><th scope="col" class="num">{{ t('ai.cost') }}</th></tr></thead>
+            <tbody>
+              @for (l of r.byPurpose; track l.purpose) {
+                <tr><td>{{ label('purposes', l.purpose) }}</td><td class="num">{{ l.requests }}</td><td class="num">{{ l.costEur | eur: lang() : 2 : 4 }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <h2>{{ t('ai.requestList') }}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ t('ai.when') }}</th>
+                <th scope="col">{{ t('ai.person') }}</th>
+                <th scope="col">{{ t('ai.project') }}</th>
+                <th scope="col">{{ t('ai.item') }}</th>
+                <th scope="col">{{ t('ai.purpose') }}</th>
+                <th scope="col">{{ t('ai.prompt') }}</th>
+                <th scope="col">{{ t('ai.model') }}</th>
+                <th scope="col" class="num">{{ t('ai.tokens') }}</th>
+                <th scope="col" class="num">{{ t('ai.cost') }}</th>
+                <th scope="col">{{ t('ai.outcome') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (q of r.requests; track q.id) {
+                <tr>
+                  <td>{{ q.createdAt | date: 'short' : undefined : lang() }}</td>
+                  <td>{{ q.personName ?? t('ai.formerMember') }}</td>
+                  <td>{{ q.projectName ?? '–' }}</td>
+                  <td>{{ q.itemCode ?? '–' }}</td>
+                  <td>{{ label('purposes', q.purpose) }}</td>
+                  <td>{{ q.promptId }} v{{ q.promptVersion }}</td>
+                  <td>{{ q.provider }} · {{ q.model }}</td>
+                  <td class="num">{{ q.inputTokens + q.outputTokens | number: '1.0-0' : lang() }}</td>
+                  <td class="num">{{ q.costEur | eur: lang() : 2 : 4 }}</td>
+                  <td>{{ label('outcomes', q.outcome) }}@if (q.errorCode) { ({{ q.errorCode }}) }</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      }
+    }
+  </div>
+</ng-container>

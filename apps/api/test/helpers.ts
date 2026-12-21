@@ -27,7 +27,7 @@ export async function createIssuer() {
   const keys = createLocalJWKSet({ keys: [jwk] });
 
   async function token(
-    claims: { sub: string; email: string; email_verified?: boolean; name?: string; idp?: string },
+    claims: { sub: string; email?: string; email_verified?: boolean; name?: string; idp?: string; azp?: string },
     overrides: { issuer?: string; audience?: string; expiresIn?: string } = {},
   ) {
     return new SignJWT({ email_verified: true, name: claims.email, ...claims })

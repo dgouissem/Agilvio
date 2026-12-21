@@ -83,6 +83,8 @@ model TenantSettings {
   aiEnabled       Boolean  @default(false) @map("ai_enabled")
   /// The provider data terms shown when AI was switched on: { provider, model, termsVersion, acceptedBy, acceptedAt }.
   aiTerms         Json?    @map("ai_terms")
+  /// Monthly AI budget in euros (US-519, decision Q7): warning at 80 %, paused at 100 %.
+  aiMonthlyLimitEur Decimal @default(50) @map("ai_monthly_limit_eur") @db.Decimal(10, 2)
   updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
@@ -746,5 +748,6 @@ model AiRequest {
   item    Item?    @relation(fields: [tenantId, itemId], references: [tenantId, id])
 
   @@index([tenantId, createdAt])
+  @@index([tenantId, userId, createdAt])
   @@map("ai_requests")
 }

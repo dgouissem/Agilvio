@@ -61,6 +61,7 @@ beforeAll(async () => {
   globexAdminToken = await issuer.token({ sub: randomUUID(), email: globex.adminEmail });
   pat = await createPerson(owner, issuer, acme.tenantId, 'Pat Projectadmin');
   await addToProjects(owner, acme.tenantId, pat.userId, [acme.projectIds[0]], ['product_owner'], true);
+  await addToProjects(owner, acme.tenantId, pat.userId, [acme.projectIds[1]], ['product_owner']);
 });
 
 afterAll(async () => {
