@@ -58,6 +58,9 @@ model Tenant {
   itemHistory        ItemHistory[]
   comments           Comment[]
   notifications      Notification[]
+  approvalRuleSets   ApprovalRuleSet[]
+  approvalStageRules ApprovalStageRule[]
+  approvalSteps      ApprovalStep[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -282,6 +285,8 @@ model ItemVersion {
   submittedAt     DateTime?  @map("submitted_at") @db.Timestamptz(3)
   submittedById   String?    @map("submitted_by") @db.Uuid
   decidedAt       DateTime?  @map("decided_at") @db.Timestamptz(3)
+  /// The approval rule-set version this version was submitted under.
+  ruleSetVersion  Int?       @map("rule_set_version")
   formKey         String     @map("form_key")
   formVersion     Int        @map("form_version")
   contentLanguage Language   @map("content_language")
@@ -435,4 +440,79 @@ model Notification {
 
   @@index([tenantId, userId, createdAt])
   @@map("notifications")
+}
+
+enum RuleSetStatus {
+  draft
+  published
+}
+
+/// A company's approval policy for all five stages (US-301). It has
+/// versions like a document: edits go into a draft, Publish makes it the one
+/// in force. Reviews keep the version they were submitted under.
+model ApprovalRuleSet {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  version       Int
+  status        RuleSetStatus @default(draft)
+  /// Short note given at Publish ("Compliance approves specs").
+  note          String?
+  createdById   String?       @map("created_by") @db.Uuid
+  publishedById String?       @map("published_by") @db.Uuid
+  publishedAt   DateTime?     @map("published_at") @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant              @relation(fields: [tenantId], references: [id])
+  stages ApprovalStageRule[]
+  steps  ApprovalStep[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, version])
+  @@map("approval_rule_sets")
+}
+
+/// Settings of one stage in a rule set: reasons required and review time.
+model ApprovalStageRule {
+  tenantId         String  @map("tenant_id") @db.Uuid
+  ruleSetId        String  @map("rule_set_id") @db.Uuid
+  stage            String
+  reasonToReject   Boolean @default(true) @map("reason_to_reject")
+  reasonForChanges Boolean @default(true) @map("reason_for_changes")
+  reasonToApprove  Boolean @default(false) @map("reason_to_approve")
+  /// Working days before reviewers get a reminder.
+  reviewDays       Int     @default(5) @map("review_days")
+
+  tenant  Tenant          @relation(fields: [tenantId], references: [id])
+  ruleSet ApprovalRuleSet @relation(fields: [tenantId, ruleSetId], references: [tenantId, id])
+
+  @@id([tenantId, ruleSetId, stage])
+  @@map("approval_stage_rules")
+}
+
+/// One group of approvers inside a stage (US-301): who, how many, in which
+/// order, and who stands in when the only approver is the author.
+model ApprovalStep {
+  id            String  @id @default(uuid()) @db.Uuid
+  tenantId      String  @map("tenant_id") @db.Uuid
+  ruleSetId     String  @map("rule_set_id") @db.Uuid
+  stage         String
+  /// 1, 2, 3... within the stage.
+  position      Int
+  /// A project role, or one named person.
+  role          String?
+  userId        String? @map("user_id") @db.Uuid
+  /// Everyone with the role must approve, or at least min_count of them.
+  everyone      Boolean @default(false)
+  minCount      Int     @default(1) @map("min_count")
+  /// Asked at the same time as the step before it (parallel), or after it.
+  afterPrevious Boolean @default(false) @map("after_previous")
+  /// Who is asked instead when the author is the only possible approver.
+  standInRole   String? @map("stand_in_role")
+  standInUserId String? @map("stand_in_user_id") @db.Uuid
+
+  tenant  Tenant          @relation(fields: [tenantId], references: [id])
+  ruleSet ApprovalRuleSet @relation(fields: [tenantId, ruleSetId], references: [tenantId, id])
+
+  @@unique([tenantId, ruleSetId, stage, position])
+  @@map("approval_steps")
 }

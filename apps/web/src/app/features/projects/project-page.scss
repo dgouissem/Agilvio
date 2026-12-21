@@ -43,3 +43,19 @@
   font-size: 12px;
   font-weight: 600;
 }
+.approval-gaps {
+  max-width: 900px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
+.approval-gaps h2 {
+  font-size: 16px;
+  margin: 4px 0 8px;
+}
+.approval-gaps .hint {
+  margin: 8px 0 4px;
+  font-size: 13px;
+}

@@ -9,6 +9,19 @@
       <span class="key">{{ p.key }}</span>
     </header>
 
+    @if (approvalGaps().length) {
+      <section class="approval-gaps" role="status" aria-labelledby="gaps-heading">
+        <h2 id="gaps-heading">{{ t('approvals.gapsTitle') }}</h2>
+        @for (g of approvalGaps(); track g.stage) {
+          <div>
+            <strong>{{ t('items.stages.' + g.stage) }}</strong>
+            <app-approval-problems [problems]="g.problems" />
+          </div>
+        }
+        <p class="hint">{{ t('approvals.gapsHint') }}</p>
+      </section>
+    }
+
     @if (canReadItems()) {
       <section aria-labelledby="items-heading" class="items">
         <div class="section-head">

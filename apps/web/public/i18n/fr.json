@@ -41,7 +41,9 @@
     "OWNER_ONLY": "Seul le responsable de l'élément peut faire cela.",
     "CHECKS_FAILED": "Corrigez les problèmes listés avant de soumettre.",
     "CHECKS_WARNINGS": "Lisez les avertissements, puis soumettez quand même si vous le souhaitez.",
-    "RESOLVE_THREAD_START": "Résolvez le premier commentaire du fil."
+    "RESOLVE_THREAD_START": "Résolvez le premier commentaire du fil.",
+    "NO_ELIGIBLE_APPROVER": "Personne ne peut encore approuver cet élément. Voir « Qui devra approuver » plus bas.",
+    "NO_APPROVAL_RULES": "Votre entreprise n'a pas encore de règles d'approbation. Contactez le support."
   },
   "shell": {
     "company": "Entreprise",
@@ -652,5 +654,29 @@
     "readAll": "Tout marquer comme lu",
     "none": "Rien de nouveau.",
     "mention": "{{name}} vous a mentionné sur {{code}}"
+  },
+  "approvals": {
+    "askedTitle": "Qui doit approuver",
+    "wouldAskTitle": "Qui devra approuver",
+    "blocked": "Cet élément ne peut pas encore être soumis : personne ne peut l'approuver.",
+    "needed": "{{count}} approbation(s) nécessaire(s)",
+    "after": "après l'étape précédente",
+    "parallel": "en même temps que l'étape précédente",
+    "standIn": "suppléant",
+    "nobody": "Personne pour l'instant",
+    "namedPerson": "Personne désignée",
+    "ownWork": "Personne n'approuve son propre travail : le responsable de l'élément et toute personne ayant modifié cette version ne sont jamais sollicités.",
+    "ask": "Demandez à {{names}} d'ajouter la bonne personne au projet.",
+    "askAdmin": "Demandez à l'administrateur de l'entreprise d'ajouter la bonne personne au projet.",
+    "gapsTitle": "Certains éléments de ce projet ne peuvent pas encore être approuvés",
+    "gapsHint": "Un administrateur du projet peut ajouter des personnes ayant ces rôles ; un administrateur de l'entreprise peut modifier les règles d'approbation.",
+    "problems": {
+      "NOBODY": "Personne sur ce projet n'a le rôle {{role}}.",
+      "NOBODYPerson": "La personne désignée dans les règles d'approbation n'est pas sur ce projet.",
+      "ONLY_AUTHORS": "Toutes les personnes ayant le rôle {{role}} sur ce projet ont rédigé ou modifié cette version, et aucun suppléant n'est disponible.",
+      "ONLY_AUTHORSPerson": "La personne désignée dans les règles d'approbation a rédigé ou modifié cette version.",
+      "NOT_ENOUGH": "Cette étape demande {{needed}} approbations ({{role}}), mais seules {{found}} personnes peuvent en donner une.",
+      "NOT_ENOUGHPerson": "Cette étape demande {{needed}} approbations, mais seules {{found}} personnes peuvent en donner une."
+    }
   }
 }

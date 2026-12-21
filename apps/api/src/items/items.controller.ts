@@ -176,4 +176,15 @@ export class ItemsController {
   ) {
     return this.comments.setResolved(ctx, projectId, itemId, commentId, false);
   }
+
+  /** Who is, or would be, asked to approve the current version (US-301). */
+  @Get(':itemId/approvers')
+  @Requires({ on: 'project', action: 'view' })
+  approvers(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.moves.approvers(ctx, projectId, itemId);
+  }
 }

@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import { z } from 'zod';
 import { PermissionService } from '../access/permission.service.js';
 import type { Stage } from '../access/permissions.js';
+import { ApprovalsService } from '../approvals/approvals.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
@@ -36,6 +37,7 @@ export class ItemMovesService {
     private readonly audit: AuditService,
     private readonly items: ItemsService,
     private readonly lists: ListsService,
+    private readonly approvals: ApprovalsService,
   ) {}
 
   /** Submit: runs the checks, locks the version and sends it to review. */
@@ -53,13 +55,15 @@ export class ItemMovesService {
       const errors = findings.filter((f) => f.severity === 'error').map(({ check, field }) => ({ check, field }));
       const warnings = findings.filter((f) => f.severity === 'warning').map(({ check, field }) => ({ check, field }));
       if (errors.length) throw new UnprocessableEntityException({ code: 'CHECKS_FAILED', errors, warnings });
+      // US-305: nobody eligible to approve stops Submit, with who to ask.
+      const { ruleSetVersion } = await this.approvals.assertSatisfiable(tx, projectId, loaded.item.stage as Stage, authorsOf(loaded));
       if (warnings.length && !input.acceptWarnings) throw new ConflictException({ code: 'CHECKS_WARNINGS', errors, warnings });
 
       // The version keeps the company lists it was written against.
       const lists = await this.lists.read(tx);
       await tx.itemVersion.update({
         where: { id: loaded.version.id },
-        data: { status: 'in_review', submittedAt: new Date(), submittedById: ctx.userId, lists: lists as object },
+        data: { status: 'in_review', submittedAt: new Date(), submittedById: ctx.userId, lists: lists as object, ruleSetVersion },
       });
       await this.record(tx, ctx, loaded, 'submit', input.comment);
       return { status: 'in_review' as const, warnings };
@@ -75,7 +79,7 @@ export class ItemMovesService {
       this.assertLinked(ctx, loaded);
       if (!canMove('withdraw', loaded.version.status)) throw notAllowed('withdraw', loaded.version.status);
       // Status first: the lock lets a version that is back in Draft change.
-      await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { status: 'draft', submittedAt: null, submittedById: null } });
+      await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { status: 'draft', submittedAt: null, submittedById: null, ruleSetVersion: null } });
       // A draft uses the company's current lists again.
       await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { lists: Prisma.DbNull } });
       await this.record(tx, ctx, loaded, 'withdraw', input.comment);
@@ -156,6 +160,20 @@ export class ItemMovesService {
         details: { code: item.code },
       });
       return { blockedReason: null, blockedAt: null };
+    });
+  }
+
+  /**
+   * Who is (or would be) asked to approve the current version (US-301). A
+   * version in review keeps the rules it was submitted under.
+   */
+  async approvers(ctx: TenantContext, projectId: string, itemId: string) {
+    await this.items.assertReader(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const loaded = await this.items.load(tx, projectId, itemId);
+      const version = loaded.version.status === 'draft' || loaded.version.status === 'changes_requested' ? undefined : (loaded.version.ruleSetVersion ?? undefined);
+      const resolution = await this.approvals.resolve(tx, projectId, loaded.item.stage as Stage, authorsOf(loaded), version);
+      return { ...resolution, askNames: resolution.problems.length ? await this.approvals.whoToAsk(tx, projectId) : [] };
     });
   }
 
@@ -279,6 +297,11 @@ export class ItemMovesService {
   ) {
     return tx.itemHistory.create({ data: { tenantId: ctx.tenantId, itemId, versionNumber, actorId: ctx.userId, ...entry } });
   }
+}
+
+/** Locked rule (decision 2): the owner and everyone who edited the version. */
+export function authorsOf({ item, version }: LoadedItem) {
+  return [...new Set([item.ownerId, ...version.editorIds])];
 }
 
 function notAllowed(move: Move, status: string) {
