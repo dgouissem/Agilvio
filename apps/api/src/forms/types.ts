@@ -1,0 +1,78 @@
+/**
+ * Stage forms are data, not screen code (US-201). A form definition lists the
+ * fields of one stage in order; the API checks saved data against it and the
+ * web app draws the form from it. Labels are not here: each field key has a
+ * label and help text in the translation files (US-203), so the definition
+ * stays the same in every language.
+ */
+import type { Stage } from '../access/permissions.js';
+
+/** Lists the platform defines; their entries are translated keys. */
+export type ChoiceListKey =
+  | 'urgency'
+  | 'benefit_type'
+  | 'priority'
+  | 'size'
+  | 'story_points'
+  | 'requirement_priority'
+  | 'actor_kind'
+  | 'nfr_category'
+  | 'question_state';
+
+/** Lists each company edits itself (US-204). */
+export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
+
+export type ChoiceSource = { list: ChoiceListKey } | { tenantList: TenantListKey };
+
+/** What "Required" means for Submit (enforced by the checks of F2.3). */
+export interface Requirement {
+  required?: boolean;
+  /** For lists and tables: at least this many entries. */
+  minItems?: number;
+  /** Required only when another field has one of these values. */
+  requiredWhen?: { field: string; in: string[] };
+}
+
+interface Base extends Requirement {
+  key: string;
+}
+
+/** Simple types that may also be a column of a repeatable table. */
+export type ColumnField =
+  | (Base & { type: 'short_text'; maxLength?: number })
+  | (Base & { type: 'long_text'; maxLength?: number })
+  | (Base & { type: 'choice'; choices: ChoiceSource })
+  | (Base & { type: 'number'; min?: number; max?: number; integer?: boolean })
+  | (Base & { type: 'date' })
+  | (Base & { type: 'person' })
+  | (Base & { type: 'boolean' });
+
+export type FieldDefinition =
+  | ColumnField
+  | (Base & { type: 'multi_choice'; choices: ChoiceSource })
+  /** Free words for filtering, such as "regulatory". */
+  | (Base & { type: 'tags' })
+  /** Several project members. */
+  | (Base & { type: 'people' })
+  /** Other items of the same project, of one stage. */
+  | (Base & { type: 'link'; target: Stage; many: boolean })
+  /** A small table: one row per measure, risk, requirement... */
+  | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number })
+  /** A list of one-line entries, such as "In scope". */
+  | (Base & { type: 'list'; maxLength?: number; maxItems?: number })
+  /** Links to outside documents. Uploaded files come with US-208. */
+  | (Base & { type: 'attachments' })
+  /** Tick boxes from a company list, such as the Definition of Ready. */
+  | (Base & { type: 'checklist'; items: { tenantList: TenantListKey } });
+
+export type FieldType = FieldDefinition['type'];
+
+export interface FormDefinition {
+  /** The stage this form is for; also the translation prefix forms.<key>. */
+  key: Stage;
+  /** Raised whenever fields change. Saved versions keep the version they used. */
+  version: number;
+  /** Item code prefix, such as BR for BR-0012. */
+  codePrefix: string;
+  fields: FieldDefinition[];
+}

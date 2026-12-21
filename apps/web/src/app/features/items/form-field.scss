@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+mat-form-field {
+  width: 100%;
+}
+mat-form-field.cell {
+  width: auto;
+  min-width: 0;
+}
+mat-form-field.wide {
+  flex: 1;
+}
+.group {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  padding: 8px 16px 16px;
+  margin: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+legend {
+  font-weight: 500;
+  padding: 0 4px;
+}
+.help {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+}
+.entry mat-form-field.cell:first-child {
+  flex: 1;
+}
+table.rows {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+}
+table.rows th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 4px;
+}
+table.rows td {
+  vertical-align: top;
+  padding: 0 4px;
+}
+table.rows td app-form-field mat-form-field {
+  width: 100%;
+}
+.req {
+  color: var(--mat-sys-error);
+  margin-left: 2px;
+}
+.error {
+  color: var(--mat-sys-error);
+  font-size: 12px;
+  margin: 0;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

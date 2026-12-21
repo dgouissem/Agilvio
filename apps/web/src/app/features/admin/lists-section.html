@@ -1,0 +1,37 @@
+<section *transloco="let t" class="lists" aria-labelledby="lists-title">
+  <h2 id="lists-title">{{ t('lists.title') }}</h2>
+  <p>{{ t('lists.intro') }}</p>
+  @if (drafts(); as d) {
+    @for (list of keys; track list) {
+      <fieldset class="list">
+        <legend>{{ t('lists.' + list + '.name') }}</legend>
+        <p class="muted">{{ t('lists.' + list + '.help') }}</p>
+        @for (entry of d[list]; track $index; let i = $index) {
+          <div class="entry">
+            <mat-form-field>
+              <mat-label>{{ t('lists.entry') }} {{ i + 1 }}</mat-label>
+              <input matInput maxlength="200" [value]="labelOf(list, entry)" (input)="edit(list, i, $any($event.target).value)" />
+            </mat-form-field>
+            <button mat-button type="button" [disabled]="i === 0" (click)="moveUp(list, i)">{{ t('lists.moveUp') }}</button>
+            <button mat-button type="button" (click)="remove(list, i)">{{ t('lists.remove') }}</button>
+          </div>
+        } @empty {
+          @if (list === 'strategic_goals') {
+            <p class="muted">{{ t('lists.strategic_goals.empty') }}</p>
+          }
+        }
+        @if (message(); as m) {
+          @if (m.list === list) {
+            <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+          }
+        }
+        <div class="buttons">
+          <button mat-stroked-button type="button" (click)="add(list)">{{ t('lists.add') }}</button>
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="save(list)">{{ t('common.save') }}</button>
+        </div>
+      </fieldset>
+    }
+  } @else if (message(); as m) {
+    <p role="alert" class="error">{{ t(m.key) }}</p>
+  }
+</section>

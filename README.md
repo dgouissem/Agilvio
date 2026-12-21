@@ -26,6 +26,7 @@ catalogue (kept outside this repository).
 | F1.2 Sign-in and accounts | US-105 Keycloak sign-in, US-106 invitations and deactivation, US-107 Microsoft Entra ID sign-in | Done |
 | F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
+| F2.1 Stage and form definitions | US-201 versioned form definitions, US-202 all field types, US-203 labels in both languages, US-204 company lists | Done; business request is the first form |
 
 ## Run it locally
 
@@ -124,3 +125,8 @@ merge, turn on branch protection for `main` with the CI checks required.
 - All screen text goes in `apps/web/public/i18n/en.json` and `fr.json`; a test
   fails if the two files differ in keys.
 - Keys, IDs and API names are language-neutral.
+- A stage form is data in `apps/api/src/forms/definitions/`, registered in
+  `registry.ts`. Changing a published form means a new version, never an
+  edit: saved items keep the version they were written with. Every field,
+  column and choice needs a label in both languages (`forms.<stage>.fields.*`,
+  `choices.*`); `test/form-labels.spec.ts` fails otherwise.

@@ -1,0 +1,222 @@
+<ng-container *transloco="let t">
+  @let f = field();
+  @let label = t(labelKey());
+  @let help = helpKey() && t(helpKey()!) !== helpKey() ? t(helpKey()!) : '';
+  @switch (f.type) {
+    @case ('short_text') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <input matInput [attr.aria-label]="compact() ? label : null" [value]="text()" [readonly]="readonly()" [attr.maxlength]="f.maxLength ?? 120" (input)="set($any($event.target).value)" />
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('long_text') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <textarea matInput [attr.aria-label]="compact() ? label : null" rows="3" [value]="text()" [readonly]="readonly()" (input)="set($any($event.target).value)"></textarea>
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('number') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <input matInput type="number" [attr.aria-label]="compact() ? label : null" [value]="number() ?? ''" [readonly]="readonly()" [attr.min]="f.min" [attr.max]="f.max" (input)="setNumber($any($event.target).value)" />
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('date') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <input matInput type="date" [attr.aria-label]="compact() ? label : null" [value]="text()" [readonly]="readonly()" (input)="set($any($event.target).value || null)" />
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('boolean') {
+      <mat-checkbox [checked]="value() === true" [disabled]="readonly()" (change)="set($event.checked)">{{ compact() ? '' : label }}</mat-checkbox>
+    }
+    @case ('choice') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <mat-select [attr.aria-label]="compact() ? label : null" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+          <mat-option value="">{{ t('items.choose') }}</mat-option>
+          @for (c of choices(f.choices); track c.key) {
+            <mat-option [value]="c.key">{{ c.label ?? t(c.labelKey!) }}</mat-option>
+          }
+        </mat-select>
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('multi_choice') {
+      <mat-form-field>
+        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
+        <mat-select multiple [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
+          @for (c of choices(f.choices); track c.key) {
+            <mat-option [value]="c.key">{{ c.label ?? t(c.labelKey!) }}</mat-option>
+          }
+        </mat-select>
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('person') {
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <mat-select [attr.aria-label]="compact() ? label : null" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+          <mat-option value="">{{ t('items.choose') }}</mat-option>
+          @for (m of context().members; track m.id) {
+            <mat-option [value]="m.id">{{ m.displayName }}</mat-option>
+          }
+        </mat-select>
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('people') {
+      <mat-form-field>
+        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
+        <mat-select multiple [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
+          @for (m of context().members; track m.id) {
+            <mat-option [value]="m.id">{{ m.displayName }}</mat-option>
+          }
+        </mat-select>
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('link') {
+      <mat-form-field>
+        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
+        @if (f.many) {
+          <mat-select multiple [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
+            @for (i of linkable(); track i.id) {
+              <mat-option [value]="i.id">{{ i.code }} {{ i.title }} ({{ t('items.statuses.' + i.status) }})</mat-option>
+            }
+          </mat-select>
+        } @else {
+          <mat-select [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+            <mat-option value="">{{ t('items.choose') }}</mat-option>
+            @for (i of linkable(); track i.id) {
+              <mat-option [value]="i.id">{{ i.code }} {{ i.title }} ({{ t('items.statuses.' + i.status) }})</mat-option>
+            }
+          </mat-select>
+        }
+        @if (help) { <mat-hint>{{ help }}</mat-hint> }
+      </mat-form-field>
+    }
+    @case ('tags') {
+      <mat-form-field>
+        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
+        <mat-chip-grid #grid [disabled]="readonly()">
+          @for (tag of strings(); track tag) {
+            <mat-chip-row (removed)="set(strings().filter((x) => x !== tag))">
+              {{ tag }}
+              <button matChipRemove type="button" [attr.aria-label]="t('lists.remove') + ' ' + tag">×</button>
+            </mat-chip-row>
+          }
+          <input [matChipInputFor]="grid" [matChipInputSeparatorKeyCodes]="separators" (matChipInputTokenEnd)="addTag($event)" maxlength="40" />
+        </mat-chip-grid>
+        <mat-hint>{{ help || t('items.header.tagsHint') }}</mat-hint>
+      </mat-form-field>
+    }
+    @case ('checklist') {
+      <fieldset class="group">
+        <legend>{{ label }}@if (needed()) {<span class="req" [attr.title]="t('items.required')">*</span>}</legend>
+        @if (help) { <p class="help">{{ help }}</p> }
+        @for (c of checklist(); track c.key) {
+          <mat-checkbox [checked]="strings().includes(c.key)" [disabled]="readonly()" (change)="toggle(c.key, $event.checked)">{{ c.label ?? t(c.labelKey!) }}</mat-checkbox>
+        }
+      </fieldset>
+    }
+    @case ('list') {
+      <fieldset class="group">
+        <legend>{{ label }}@if (needed()) {<span class="req" [attr.title]="t('items.required')">*</span>}</legend>
+        @if (help) { <p class="help">{{ help }}</p> }
+        @for (entry of strings(); track $index) {
+          <div class="entry">
+            <mat-form-field class="cell">
+              <input matInput [attr.aria-label]="label + ' ' + ($index + 1)" [value]="entry" [readonly]="readonly()" [attr.maxlength]="f.maxLength ?? 300" (input)="setEntry($index, $any($event.target).value)" />
+            </mat-form-field>
+            @if (!readonly()) {
+              <button mat-button type="button" (click)="removeEntry($index)">{{ t('lists.remove') }}</button>
+            }
+            @for (e of entryErrors($index); track e.path) {
+              <span class="error" role="alert">{{ t('formErrors.' + e.code) }}</span>
+            }
+          </div>
+        }
+        @if (!readonly()) {
+          <button mat-stroked-button type="button" (click)="addEntry()">{{ t('items.addEntry') }}</button>
+        }
+      </fieldset>
+    }
+    @case ('repeatable') {
+      <fieldset class="group">
+        <legend>{{ label }}@if (needed()) {<span class="req" [attr.title]="t('items.required')">*</span>}</legend>
+        @if (help) { <p class="help">{{ help }}</p> }
+        <table class="rows">
+          <thead>
+            <tr>
+              @for (c of columns(); track c.key) { <th scope="col">{{ t(columnLabelKey(c.key)) }}</th> }
+              @if (!readonly()) { <th><span class="sr">{{ t('items.removeRow') }}</span></th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track $index; let i = $index) {
+              <tr>
+                @for (c of columns(); track c.key) {
+                  <td>
+                    <app-form-field
+                      [field]="c"
+                      [value]="row[c.key]"
+                      [labelKey]="columnLabelKey(c.key)"
+                      [context]="context()"
+                      [readonly]="readonly()"
+                      [errors]="cellErrors(i, c.key)"
+                      [compact]="true"
+                      (valueChange)="setCell(i, c.key, $event)"
+                    />
+                  </td>
+                }
+                @if (!readonly()) {
+                  <td><button mat-button type="button" (click)="removeRow(i)">{{ t('items.removeRow') }}</button></td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (!readonly()) {
+          <button mat-stroked-button type="button" (click)="addRow()">{{ t('items.addRow') }}</button>
+        }
+      </fieldset>
+    }
+    @case ('attachments') {
+      <fieldset class="group">
+        <legend>{{ label }}</legend>
+        @if (help) { <p class="help">{{ help }}</p> }
+        @for (link of rows(); track $index; let i = $index) {
+          <div class="entry">
+            @if (readonly()) {
+              <a [href]="link['url']" target="_blank" rel="noopener noreferrer">{{ link['label'] || link['url'] }}</a>
+            } @else {
+              <mat-form-field class="cell">
+                <mat-label>{{ t('items.linkLabel') }}</mat-label>
+                <input matInput [value]="link['label'] ?? ''" (input)="setCell(i, 'label', $any($event.target).value)" maxlength="120" />
+              </mat-form-field>
+              <mat-form-field class="cell wide">
+                <mat-label>{{ t('items.linkUrl') }}</mat-label>
+                <input matInput type="url" placeholder="https://" [value]="link['url'] ?? ''" (input)="setCell(i, 'url', $any($event.target).value)" />
+              </mat-form-field>
+              <button mat-button type="button" (click)="removeRow(i)">{{ t('lists.remove') }}</button>
+            }
+            @for (e of entryErrors(i); track e.path) {
+              <span class="error" role="alert">{{ t('formErrors.' + e.code) }}</span>
+            }
+          </div>
+        }
+        @if (!readonly()) {
+          <button mat-stroked-button type="button" (click)="set([...rows(), { label: '', url: '' }])">{{ t('items.addEntry') }}</button>
+        }
+      </fieldset>
+    }
+  }
+  @for (e of ownErrors(); track e.code) {
+    <p class="error" role="alert">{{ t('formErrors.' + e.code) }}</p>
+  }
+</ng-container>

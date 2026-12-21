@@ -4,17 +4,21 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
-import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { ProjectDetail, ProjectMember } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
+import { ItemsApi } from '../../core/items.api';
+import type { ItemSummary } from '../../core/items.models';
+import { NewItemDialog, type NewItemData } from '../items/new-item-dialog';
 import { MemberDialog, type MemberDialogData } from './member-dialog';
 
-/** A project's members and their roles (US-108, US-109). */
+/** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
 @Component({
   selector: 'app-project-page',
-  imports: [MatButtonModule, MatChipsModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [DatePipe, MatButtonModule, MatChipsModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
@@ -25,10 +29,18 @@ export class ProjectPage {
   private readonly api = inject(ProjectsApi);
   private readonly dialog = inject(MatDialog);
   private readonly store = inject(CompanyStore);
+  private readonly itemsApi = inject(ItemsApi);
+  private readonly router = inject(Router);
 
   protected readonly project = signal<ProjectDetail | null>(null);
   protected readonly members = signal<ProjectMember[] | null>(null);
   protected readonly error = signal<string | null>(null);
+  protected readonly items = signal<ItemSummary[] | null>(null);
+  /** Project members read items; a tenant admin who is not on the project does not. */
+  protected readonly canReadItems = computed(() => this.project()?.permissions.stages['business_request']?.includes('view') ?? false);
+  protected readonly canCreateRequest = computed(() => this.project()?.permissions.stages['business_request']?.includes('create') ?? false);
+  protected readonly itemColumns = ['code', 'title', 'status', 'owner', 'updated'];
+  protected readonly memberName = computed(() => new Map((this.members() ?? []).map((m) => [m.id, m.displayName])));
   protected readonly canAdminister = computed(() => this.project()?.permissions.project.includes('administer') ?? false);
   protected readonly columns = computed(() =>
     this.canAdminister() ? ['person', 'roles', 'actions'] : ['person', 'roles'],
@@ -47,11 +59,16 @@ export class ProjectPage {
     this.error.set(null);
     this.project.set(null);
     this.members.set(null);
+    this.items.set(null);
     try {
       const [project, members] = await Promise.all([this.api.get(id), this.api.members(id)]);
       if (id !== this.id()) return;
       this.project.set(project);
       this.members.set(members);
+      if (this.canReadItems()) {
+        const items = await this.itemsApi.list(id);
+        if (id === this.id()) this.items.set(items);
+      }
     } catch (e) {
       this.error.set(errorKey(e));
     }
@@ -82,6 +99,16 @@ export class ProjectPage {
       .afterClosed()
       .subscribe((saved) => {
         if (saved) void this.load(this.id());
+      });
+  }
+
+  protected newRequest() {
+    const data: NewItemData = { projectId: this.id(), stage: 'business_request' };
+    this.dialog
+      .open(NewItemDialog, { data })
+      .afterClosed()
+      .subscribe((item?: ItemSummary) => {
+        if (item) void this.router.navigate(['/projects', this.id(), 'items', item.id]);
       });
   }
 }
