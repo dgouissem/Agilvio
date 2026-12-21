@@ -528,6 +528,27 @@
       "clean": "Analysé",
       "malicious": "Bloqué : logiciel malveillant détecté",
       "failed": "N'a pas pu être analysé"
+    },
+    "check": {
+      "run": "Vérifier",
+      "hint": "Lance les vérifications que fera la soumission",
+      "running": "Vérification…",
+      "passed": "Aucun problème trouvé. Cet élément est prêt à être soumis.",
+      "errors": "{{count}} à corriger avant la soumission",
+      "warnings": "{{count}} à considérer (elles n'empêchent pas la soumission)",
+      "close": "Fermer",
+      "stale": "Le brouillon a changé depuis cette vérification. Vérifiez à nouveau pour mettre la liste à jour.",
+      "failed": "Impossible de lancer les vérifications. Réessayez.",
+      "separator": " : "
+    }
+  },
+  "checks": {
+    "required": "Obligatoire : à remplir avant la soumission.",
+    "business_request": {
+      "problem_too_short": "Décrivez le problème en au moins 50 caractères, pour que les relecteurs le comprennent sans les pièces jointes.",
+      "business_owner_inactive": "Le responsable métier n'est plus membre actif du projet. Choisissez quelqu'un d'autre.",
+      "no_measurable_outcome": "Aucune mesure de succès, et le résultat attendu ne contient aucun chiffre. Les relecteurs pourraient demander comment le succès sera mesuré.",
+      "date_soon": "La date souhaitée est dans moins de 30 jours."
     }
   }
 }

@@ -46,4 +46,15 @@ export class ItemsController {
   ) {
     return this.items.saveDraft(ctx, projectId, itemId, body);
   }
+
+  /** Checks on Submit, run on demand until Submit exists (US-209). */
+  @Post(':itemId/check')
+  @Requires({ on: 'project', action: 'view' })
+  check(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.items.check(ctx, projectId, itemId);
+  }
 }

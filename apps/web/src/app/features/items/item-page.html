@@ -14,6 +14,42 @@
       <p class="note">{{ t('items.readOnly') }}</p>
     }
 
+    @if (checkResult(); as r) {
+      <section class="checks" [class.passed]="!r.errors.length && !r.warnings.length" role="status" [attr.aria-label]="t('items.check.run')">
+        @if (!r.errors.length && !r.warnings.length) {
+          <p>{{ t('items.check.passed') }}</p>
+        }
+        @if (r.errors.length) {
+          <h2 class="errors">{{ t('items.check.errors', { count: r.errors.length }) }}</h2>
+          <ul>
+            @for (f of r.errors; track f.check + f.field) {
+              <li class="error">
+                <button type="button" class="finding" (click)="goTo(f)">
+                  <strong>{{ t(findingLabel(f)) }}</strong>{{ t('items.check.separator') }}{{ t(findingKey(f)) }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+        @if (r.warnings.length) {
+          <h2 class="warnings">{{ t('items.check.warnings', { count: r.warnings.length }) }}</h2>
+          <ul>
+            @for (f of r.warnings; track f.check + f.field) {
+              <li class="warning">
+                <button type="button" class="finding" (click)="goTo(f)">
+                  <strong>{{ t(findingLabel(f)) }}</strong>{{ t('items.check.separator') }}{{ t(findingKey(f)) }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+        @if (checkStale()) {
+          <p class="note">{{ t('items.check.stale') }}</p>
+        }
+        <button mat-button type="button" (click)="checkResult.set(null)">{{ t('items.check.close') }}</button>
+      </section>
+    }
+
     <form class="item" (submit)="$event.preventDefault()">
       <section class="strip" [attr.aria-label]="t('items.header.title')">
         <mat-form-field class="title">
@@ -64,6 +100,9 @@
 
       @for (field of d.form.fields; track field.key) {
         <app-form-field
+          [id]="'field-' + field.key"
+          [class.flag-error]="flagged()[field.key] === 'error'"
+          [class.flag-warning]="flagged()[field.key] === 'warning'"
           [field]="field"
           [value]="data()[field.key]"
           [labelKey]="labelKey(field)"
@@ -75,8 +114,8 @@
         />
       }
 
-      @if (!readonly()) {
-        <div class="actions" aria-live="polite">
+      <div class="actions" aria-live="polite">
+        @if (!readonly()) {
           @switch (autosave.state()) {
             @case ('saving') { <span class="state">{{ t('items.autosave.saving') }}</span> }
             @case ('waiting') { <span class="state">{{ t('items.autosave.unsaved') }}</span> }
@@ -98,8 +137,14 @@
               }
             }
           }
-        </div>
-      }
+        }
+        @if (checkFailed()) {
+          <span class="state error" role="alert">{{ t('items.check.failed') }}</span>
+        }
+        <button mat-stroked-button type="button" [disabled]="checking()" [title]="t('items.check.hint')" (click)="runCheck()">
+          {{ checking() ? t('items.check.running') : t('items.check.run') }}
+        </button>
+      </div>
     </form>
   } @else {
     <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />

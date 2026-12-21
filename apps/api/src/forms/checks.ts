@@ -1,0 +1,176 @@
+/**
+ * Checks on Submit (US-209, US-210). Each form declares its checks as data:
+ * a check fires when all its conditions hold, and points to one field.
+ * Errors block the submit; warnings are shown and let the person carry on.
+ * "Required" checks come from the fields themselves (required, minItems,
+ * requiredWhen), so they are never declared twice.
+ */
+import type { FieldDefinition, FormDefinition } from './types.js';
+
+export type Severity = 'error' | 'warning';
+
+/** A condition on one row of a repeatable table. */
+export type RowCondition =
+  | { empty: string }
+  | { equals: string; value: unknown }
+  /** Some of these columns are filled and some are not (Given/When/Then). */
+  | { partly: string[] };
+
+/**
+ * Field references are form field keys; `$owner` is the item's owner.
+ * A table column is referenced with its table: `{ field, column }` forms.
+ */
+export type Condition =
+  | { empty: string }
+  | { shorterThan: string; min: number }
+  /** Free text without any digit, for "measurable outcome" warnings. */
+  | { noNumber: string }
+  /** A date set, and less than this many days from today. */
+  | { dateWithinDays: string; days: number }
+  /** A person who is no longer an active member of the project. */
+  | { notActiveMember: string }
+  /** A link to an item that is not Approved. */
+  | { linkedNotApproved: string }
+  | { sameValue: [string, string] }
+  /** More entries or rows than this. */
+  | { moreThan: string; max: number }
+  | { valueIn: string; values: string[] }
+  /** At least one row of the table meets every row condition. */
+  | { anyRow: string; where: RowCondition[] }
+  /** A value in one table column that is missing from another table's column. */
+  | { columnNotIn: { field: string; column: string }; source: { field: string; column: string } }
+  /** Not every entry of the checklist's company list is ticked. */
+  | { checklistIncomplete: string };
+
+export interface CheckDefinition {
+  /** Message key: checks.<form>.<id>. */
+  id: string;
+  severity: Severity;
+  /** The field the message points to. */
+  field: string;
+  when: Condition[];
+}
+
+export interface CheckContext {
+  data: Record<string, unknown>;
+  ownerId: string;
+  /** Active members of the project. */
+  activeMembers: ReadonlySet<string>;
+  /** Status of every item a link field points to. */
+  linkedStatus: ReadonlyMap<string, string>;
+  /** Entry keys of the company lists in force. */
+  tenantLists: Record<string, readonly string[]>;
+  today: Date;
+}
+
+export interface CheckFinding {
+  severity: Severity;
+  /** 'required', or the id of a declared check. */
+  check: string;
+  field: string;
+}
+
+export function runChecks(form: FormDefinition, ctx: CheckContext): CheckFinding[] {
+  const findings: CheckFinding[] = [];
+  for (const field of form.fields) {
+    if (isRequiredNow(field, ctx) && !hasEnough(field, ctx.data[field.key])) {
+      findings.push({ severity: 'error', check: 'required', field: field.key });
+    }
+  }
+  for (const check of form.checks ?? []) {
+    if (check.when.every((c) => holds(c, form, ctx))) findings.push({ severity: check.severity, check: check.id, field: check.field });
+  }
+  // Errors first, then in form order.
+  const order = new Map(form.fields.map((f, i) => [f.key, i]));
+  return findings.sort(
+    (a, b) => (a.severity === b.severity ? 0 : a.severity === 'error' ? -1 : 1) || (order.get(a.field) ?? -1) - (order.get(b.field) ?? -1),
+  );
+}
+
+function isRequiredNow(field: FieldDefinition, ctx: CheckContext) {
+  if (field.required || field.minItems) return true;
+  if (field.requiredWhen) return field.requiredWhen.in.includes(String(ctx.data[field.requiredWhen.field] ?? ''));
+  return false;
+}
+
+function hasEnough(field: FieldDefinition, value: unknown) {
+  if (Array.isArray(value)) return value.length >= (field.minItems ?? 1);
+  return !isEmpty(value);
+}
+
+function value(ref: string, ctx: CheckContext): unknown {
+  return ref === '$owner' ? ctx.ownerId : ctx.data[ref];
+}
+
+function isEmpty(v: unknown) {
+  return v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
+}
+
+function rows(v: unknown): Record<string, unknown>[] {
+  return Array.isArray(v) ? v.filter((r): r is Record<string, unknown> => typeof r === 'object' && r !== null) : [];
+}
+
+function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
+  if ('empty' in c) return isEmpty(value(c.empty, ctx));
+  if ('shorterThan' in c) {
+    const v = value(c.shorterThan, ctx);
+    return typeof v === 'string' && v.trim().length > 0 && v.trim().length < c.min;
+  }
+  if ('noNumber' in c) {
+    const v = value(c.noNumber, ctx);
+    return !(typeof v === 'string' && /\d/.test(v));
+  }
+  if ('dateWithinDays' in c) {
+    const v = value(c.dateWithinDays, ctx);
+    if (typeof v !== 'string') return false;
+    const days = (Date.parse(`${v}T00:00:00Z`) - Date.UTC(ctx.today.getUTCFullYear(), ctx.today.getUTCMonth(), ctx.today.getUTCDate())) / 86_400_000;
+    return days < c.days;
+  }
+  if ('notActiveMember' in c) {
+    const v = value(c.notActiveMember, ctx);
+    return typeof v === 'string' && !ctx.activeMembers.has(v);
+  }
+  if ('linkedNotApproved' in c) {
+    const v = value(c.linkedNotApproved, ctx);
+    const ids = Array.isArray(v) ? v : typeof v === 'string' ? [v] : [];
+    return ids.some((id) => ctx.linkedStatus.get(String(id)) !== 'approved');
+  }
+  if ('sameValue' in c) {
+    const [a, b] = c.sameValue.map((r) => value(r, ctx));
+    return !isEmpty(a) && a === b;
+  }
+  if ('moreThan' in c) {
+    const v = value(c.moreThan, ctx);
+    return Array.isArray(v) && v.length > c.max;
+  }
+  if ('valueIn' in c) return c.values.includes(String(value(c.valueIn, ctx) ?? ''));
+  if ('anyRow' in c) return rows(value(c.anyRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
+  if ('columnNotIn' in c) {
+    const known = new Set(rows(value(c.source.field, ctx)).map((r) => normal(r[c.source.column])));
+    return rows(value(c.columnNotIn.field, ctx)).some((r) => !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])));
+  }
+  if ('checklistIncomplete' in c) {
+    const v = value(c.checklistIncomplete, ctx);
+    const ticked = new Set(Array.isArray(v) ? v.map(String) : []);
+    const list = checklistList(c.checklistIncomplete, form, ctx);
+    return list.some((k) => !ticked.has(k));
+  }
+  return false;
+}
+
+function rowHolds(w: RowCondition, row: Record<string, unknown>) {
+  if ('empty' in w) return isEmpty(row[w.empty]);
+  if ('equals' in w) return row[w.equals] === w.value;
+  const filled = w.partly.filter((col) => !isEmpty(row[col])).length;
+  return filled > 0 && filled < w.partly.length;
+}
+
+function normal(v: unknown) {
+  return String(v ?? '').trim().toLowerCase();
+}
+
+/** Entry keys of the company list a checklist field ticks from. */
+function checklistList(key: string, form: FormDefinition, ctx: CheckContext) {
+  const field = form.fields.find((f) => f.key === key);
+  return field?.type === 'checklist' ? (ctx.tenantLists[field.items.tenantList] ?? []) : [];
+}

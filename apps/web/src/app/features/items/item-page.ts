@@ -12,7 +12,7 @@ import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
-import type { FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
+import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { FormField } from './form-field';
@@ -65,6 +65,24 @@ export class ItemPage {
   protected readonly problem = signal<{ key: string; params?: Record<string, string> } | null>(null);
   protected readonly fieldErrors = signal<FieldErrors>({});
 
+  /** The last "Check" result (US-209); Submit will run the same checks. */
+  protected readonly checkResult = signal<CheckResult | null>(null);
+  protected readonly checking = signal(false);
+  protected readonly checkFailed = signal(false);
+  /** The draft changed since the check: its list may be out of date. */
+  protected readonly checkStale = computed(() => {
+    const result = this.checkResult();
+    return !!result && (result.revision !== this.revision() || this.autosave.state() === 'waiting' || this.autosave.state() === 'saving');
+  });
+  /** Fields with a finding, highlighted in the form. */
+  protected readonly flagged = computed(() => {
+    const result = this.checkResult();
+    const out: Record<string, 'error' | 'warning'> = {};
+    for (const w of result?.warnings ?? []) out[w.field] = 'warning';
+    for (const e of result?.errors ?? []) out[e.field] = 'error';
+    return out;
+  });
+
   protected readonly context = computed<FieldContext>(() => ({
     members: this.members().map((m) => ({ id: m.id, displayName: m.displayName })),
     lists: this.detail()?.lists ?? {},
@@ -89,6 +107,7 @@ export class ItemPage {
     this.loadError.set(null);
     this.problem.set(null);
     this.fieldErrors.set({});
+    this.checkResult.set(null);
     this.autosave.reset();
     try {
       const [detail, members, choices] = await Promise.all([
@@ -182,6 +201,36 @@ export class ItemPage {
       }
       return { ok: false, reason: 'failed' };
     }
+  }
+
+  /** Saves what is pending, then runs the checks on the saved draft. */
+  protected async runCheck() {
+    this.checking.set(true);
+    this.checkFailed.set(false);
+    try {
+      if (!this.readonly()) await this.autosave.flush();
+      this.checkResult.set(await this.items.check(this.id(), this.itemId()));
+    } catch {
+      this.checkFailed.set(true);
+    } finally {
+      this.checking.set(false);
+    }
+  }
+
+  protected findingKey(finding: CheckFinding) {
+    return finding.check === 'required' ? 'checks.required' : `checks.${this.detail()!.form.key}.${finding.check}`;
+  }
+
+  protected findingLabel(finding: CheckFinding) {
+    return `forms.${this.detail()!.form.key}.fields.${finding.field}.label`;
+  }
+
+  /** Takes the person to the field a finding points to. */
+  protected goTo(finding: CheckFinding) {
+    const host = document.getElementById(`field-${finding.field}`);
+    if (!host) return;
+    host.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    host.querySelector<HTMLElement>('input, textarea, mat-select, button, [tabindex]')?.focus({ preventScroll: true });
   }
 
   protected async reload() {

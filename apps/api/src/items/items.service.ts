@@ -6,6 +6,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
+import { runChecks } from '../forms/checks.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
@@ -250,6 +251,45 @@ export class ItemsService {
         details: { code: item.code, version: version.number, ownerChanged: input.ownerId !== item.ownerId },
       });
       return { revision: version.revision + 1, data: result.data, savedAt: new Date().toISOString() };
+    });
+  }
+
+  /**
+   * Runs the checks on Submit against the saved draft (US-209). Errors will
+   * block Submit (F2.4); warnings are shown and let the person carry on.
+   */
+  async check(ctx: TenantContext, projectId: string, itemId: string) {
+    await this.assertReader(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const loaded = await this.load(tx, projectId, itemId);
+      const findings = await this.runChecks(tx, projectId, loaded);
+      return {
+        revision: loaded.version.revision,
+        errors: findings.filter((f) => f.severity === 'error').map(({ check, field }) => ({ check, field })),
+        warnings: findings.filter((f) => f.severity === 'warning').map(({ check, field }) => ({ check, field })),
+      };
+    });
+  }
+
+  private async runChecks(tx: Tx, projectId: string, { item, version, form }: Awaited<ReturnType<ItemsService['load']>>) {
+    const data = (version.data ?? {}) as Record<string, unknown>;
+    const members = await tx.projectMembership.findMany({
+      where: { projectId, membership: { status: 'active' } },
+      select: { userId: true },
+    });
+    const linkKeys = form.fields.filter((f) => f.type === 'link').map((f) => f.key);
+    const linkedIds = linkKeys.flatMap((k) => [data[k]].flat()).filter((v): v is string => typeof v === 'string');
+    const linked = linkedIds.length
+      ? await tx.item.findMany({ where: { projectId, id: { in: linkedIds } }, select: { id: true, status: true } })
+      : [];
+    const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
+    return runChecks(form, {
+      data,
+      ownerId: item.ownerId,
+      activeMembers: new Set(members.map((m) => m.userId)),
+      linkedStatus: new Map(linked.map((l) => [l.id, l.status as string])),
+      tenantLists: listKeys(lists),
+      today: new Date(),
     });
   }
 

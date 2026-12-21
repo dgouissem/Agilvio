@@ -54,4 +54,17 @@ export const BUSINESS_REQUEST_V1: FormDefinition = {
     { key: 'sponsor', type: 'person' },
     ...SHARED_TAIL,
   ],
+  checks: [
+    // Catches "see attached" or "urgent".
+    { id: 'problem_too_short', severity: 'error', field: 'problem', when: [{ shorterThan: 'problem', min: 50 }] },
+    { id: 'business_owner_inactive', severity: 'error', field: 'business_owner', when: [{ notActiveMember: 'business_owner' }] },
+    // Outcomes must be "measurable or explainable", so this only warns.
+    {
+      id: 'no_measurable_outcome',
+      severity: 'warning',
+      field: 'success_measures',
+      when: [{ empty: 'success_measures' }, { noNumber: 'desired_outcome' }],
+    },
+    { id: 'date_soon', severity: 'warning', field: 'requested_by', when: [{ dateWithinDays: 'requested_by', days: 30 }] },
+  ],
 };

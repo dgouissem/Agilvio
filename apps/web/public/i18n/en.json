@@ -528,6 +528,27 @@
       "clean": "Checked",
       "malicious": "Blocked: malware found",
       "failed": "Couldn't be checked"
+    },
+    "check": {
+      "run": "Check",
+      "hint": "Runs the checks that Submit will run",
+      "running": "Checking…",
+      "passed": "No problems found. This item is ready to submit.",
+      "errors": "{{count}} to fix before Submit",
+      "warnings": "{{count}} to consider (they will not stop Submit)",
+      "close": "Close",
+      "stale": "The draft changed since this check. Check again to update the list.",
+      "failed": "Couldn't run the checks. Try again.",
+      "separator": ": "
+    }
+  },
+  "checks": {
+    "required": "Required: fill this in before you submit.",
+    "business_request": {
+      "problem_too_short": "Describe the problem in at least 50 characters, so reviewers understand it without the attachments.",
+      "business_owner_inactive": "The business owner is no longer an active member of the project. Choose someone else.",
+      "no_measurable_outcome": "No success measure, and the desired outcome has no number in it. Reviewers may ask how success will be measured.",
+      "date_soon": "The requested date is less than 30 days away."
     }
   }
 }

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
-import type { DraftInput, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
+import type { CheckResult, DraftInput, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
 
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
@@ -26,6 +26,11 @@ export class ItemsApi {
     return firstValueFrom(
       this.http.put<{ revision: number; data: Record<string, unknown>; savedAt: string }>(`${this.api}/projects/${projectId}/items/${itemId}/draft`, body),
     );
+  }
+
+  /** Runs the checks on Submit against the saved draft. */
+  check(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.post<CheckResult>(`${this.api}/projects/${projectId}/items/${itemId}/check`, {}));
   }
 
   upload(projectId: string, itemId: string, file: File) {
