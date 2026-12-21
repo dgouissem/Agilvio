@@ -69,7 +69,9 @@
     "AI_RATE_LIMITED": "Le fournisseur d'IA est surchargé. Réessayez dans une minute.",
     "AI_TIMEOUT": "Le fournisseur d'IA n'a pas répondu à temps. Réessayez.",
     "AI_UNREACHABLE": "Le fournisseur d'IA est injoignable. Réessayez plus tard.",
-    "AI_PROVIDER_ERROR": "Le fournisseur d'IA n'a pas pu répondre. Réessayez plus tard."
+    "AI_PROVIDER_ERROR": "Le fournisseur d'IA n'a pas pu répondre. Réessayez plus tard.",
+    "AI_LIMIT_REACHED": "Le budget d'IA de l'entreprise pour ce mois est épuisé : l'IA est suspendue jusqu'au 1er du mois suivant. Un administrateur de l'entreprise peut relever la limite dans Paramètres.",
+    "AI_SERVICE_REFUSED": "Le service d'IA ne peut pas agir dans la plateforme."
   },
   "shell": {
     "company": "Entreprise",
@@ -278,7 +280,8 @@
       "export_created": "A exporté un élément ou une étape en Markdown",
       "project_settings_changed": "A modifié les paramètres du projet",
       "tenant_ai_switched": "IA activée ou désactivée pour l'entreprise",
-      "project_ai_switched": "IA activée ou désactivée pour un projet"
+      "project_ai_switched": "IA activée ou désactivée pour un projet",
+      "tenant_ai_limit_changed": "Limite mensuelle d'IA modifiée"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1671,6 +1674,47 @@
     "projectSwitch": "Autoriser l'aide de l'IA dans ce projet",
     "projectHintOn": "L'IA est activée pour l'entreprise. Décochez pour la tenir à l'écart de ce projet.",
     "projectHintOff": "L'IA est désactivée pour l'entreprise : ce réglage n'a pas d'effet tant qu'un administrateur de l'entreprise ne l'active pas dans Paramètres.",
-    "projectSaved": "Enregistré."
+    "projectSaved": "Enregistré.",
+    "budgetTitle": "Budget mensuel",
+    "budgetIntro": "L'IA est incluse jusqu'à une limite mensuelle pour l'entreprise. Les personnes sont prévenues à 80 %, et l'IA est suspendue à 100 % jusqu'au 1er du mois suivant ou jusqu'à ce que vous releviez la limite.",
+    "spent": "Ce mois-ci : {{spent}} sur {{limit}}",
+    "nearLimit": "L'entreprise a utilisé plus de 80 % du budget d'IA de ce mois.",
+    "paused": "Le budget d'IA de ce mois est épuisé : l'IA est suspendue. Relevez la limite pour la reprendre tout de suite.",
+    "limit": "Limite mensuelle",
+    "limitHint": "En euros. 0 suspend l'IA.",
+    "limitInvalid": "Saisissez un montant de 0 ou plus.",
+    "limitSaved": "Limite enregistrée.",
+    "reportLink": "Voir qui a utilisé l'IA, et pour quoi",
+    "reportTitle": "Utilisation de l'IA",
+    "backToSettings": "Paramètres de l'entreprise",
+    "month": "Mois",
+    "requests": "Demandes",
+    "cost": "Coût",
+    "tokens": "Jetons",
+    "noRequests": "Aucune demande d'IA ce mois-ci.",
+    "byPerson": "Par personne",
+    "byProject": "Par projet",
+    "byPurpose": "Par usage",
+    "requestList": "Demandes",
+    "person": "Personne",
+    "project": "Projet",
+    "item": "Élément",
+    "purpose": "Usage",
+    "prompt": "Consigne",
+    "model": "Fournisseur et modèle",
+    "when": "Date",
+    "outcome": "Résultat",
+    "formerMember": "Ancien membre",
+    "noProject": "Aucun projet (configuration de l'entreprise)",
+    "purposes": {
+      "connection_test": "Test de connexion",
+      "blind_test": "Test à l'aveugle des fournisseurs"
+    },
+    "outcomes": {
+      "ok": "Réponse reçue",
+      "refused": "Refusée par le fournisseur",
+      "truncated": "Réponse tronquée",
+      "failed": "Échec"
+    }
   }
 }

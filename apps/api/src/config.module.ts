@@ -8,7 +8,7 @@ const config = loadConfig();
 @Module({
   providers: [
     { provide: APP_CONFIG, useValue: config },
-    { provide: OIDC_OPTIONS, useValue: { issuer: config.OIDC_ISSUER, audience: config.OIDC_AUDIENCE } },
+    { provide: OIDC_OPTIONS, useValue: { issuer: config.OIDC_ISSUER, audience: config.OIDC_AUDIENCE, refusedClients: config.AI_SERVICE_CLIENT_IDS } },
   ],
   exports: [APP_CONFIG, OIDC_OPTIONS],
 })

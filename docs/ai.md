@@ -104,3 +104,32 @@ Anthropic. The decision goes into `docs/adr/0004-ai-provider-choice.md`.
    variables for the pilot.
 
 Keep the run folder out of the repository: it holds pilot text.
+
+## Safety, logging and cost (F5.5, US-516 to US-519)
+
+- **AI sees only what the person may see (US-516).** `AiService.run` checks
+  that the person may view the project before anything is sent, and
+  `AiService.itemMaterial` is the only way to give the AI an item: it loads
+  the item inside the active company, checks the person may view its stage,
+  and with `approvedOnly` never returns a draft. A tenant admin who is not on
+  a project can't read its items, so neither can their AI requests. Tests:
+  `apps/api/test/ai-safety.spec.ts` (they run in CI and block the build).
+- **Who used AI on what (US-517).** Settings → AI help → "See who used AI on
+  what" (`/ai-usage`): one month at a time, totals by person, project and
+  purpose, and every request with its prompt version, provider, model,
+  tokens, cost and outcome. API: `GET /tenant/ai/report?month=YYYY-MM`.
+- **AI can't approve, reject or overwrite (US-518).** The AI never holds a
+  platform identity: its answers go back to the person who asked, as text.
+  Tokens issued to the Keycloak clients in `AI_SERVICE_CLIENT_IDS` (default
+  `delivery-platform-ai`) are refused on every endpoint with
+  `AI_SERVICE_REFUSED`, even with a valid signature. A test also checks that
+  the AI code imports nothing from items, reviews or approvals and writes no
+  item, version, review or comment.
+- **Monthly limit (US-519, decision Q7).** Each company starts at EUR 50 a
+  month (UTC calendar month). At 80 % the AI section and every AI answer
+  carry a warning; at 100 % AI requests are refused with `AI_LIMIT_REACHED`
+  (HTTP 429) until the 1st or until a tenant admin raises the limit (audited
+  as `tenant.ai_limit_changed`; 0 pauses AI). The connection test still
+  works while paused. The check runs before each request, so requests
+  already running when the limit is reached can finish: the overshoot is at
+  most a few requests.

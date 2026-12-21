@@ -47,6 +47,7 @@ catalogue (kept outside this repository).
 | Feature | Stories | State |
 | --- | --- | --- |
 | F5.1 AI provider choice and set-up | US-501 blind-test kit: anonymised items sent to each candidate, drafts scored without knowing the provider, results with cost per draft and EU data terms (`npm run ai:blind-test -w apps/api`; 20 items written for the test until the pilot's consent arrives); US-502 provider adapter with Azure OpenAI, Mistral and Anthropic behind it, chosen by `AI_PROVIDER`; US-503 AI off by default, switched on per company after reading the data terms, and off per project, both audited; US-504 versioned prompts in `apps/api/prompts`, prompt version on every AI request, coding-tool files generated from them. See `docs/ai.md` | Done; provider choice waits for the blind test (ADR 0004) |
+| F5.5 Safety, logging and cost | US-516 AI sees only what the requesting person may see (company, project and stage checked; approved sources only when asked); US-517 every AI request logged and a monthly report by person, project and purpose (`/ai-usage`); US-518 the AI service's tokens are refused on every endpoint, and the AI code can't write items or decisions; US-519 monthly limit per company, EUR 50 to start, warning at 80 %, paused at 100 % | Done |
 
 ## Run it locally
 

@@ -58,6 +58,7 @@ describe('audit log labels', () => {
     'tenant.created',
     'tenant.settings_changed',
     'tenant.ai_switched',
+    'tenant.ai_limit_changed',
     'project.ai_switched',
     'project.created',
     'project.member.added',

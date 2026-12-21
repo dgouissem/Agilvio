@@ -79,6 +79,14 @@ const schema = z.object({
   AI_PRICE_OUTPUT_EUR_PER_MTOK: z.coerce.number().min(0).default(0),
   /** Longest wait for one AI answer. */
   AI_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(600).default(120),
+  /**
+   * Keycloak clients that stand for the AI service. Their tokens are refused
+   * on every endpoint (US-518): AI suggests through people, never acts.
+   */
+  AI_SERVICE_CLIENT_IDS: z
+    .string()
+    .default('delivery-platform-ai')
+    .transform((v) => v.split(',').map((x) => x.trim()).filter(Boolean)),
 });
 
 export type AppConfig = z.infer<typeof schema>;

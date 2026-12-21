@@ -204,3 +204,36 @@
 .ai .warning {
   color: var(--mat-sys-error);
 }
+.ai .limit {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ai mat-progress-bar {
+  max-width: 400px;
+}
+.ai-usage table {
+  width: 100%;
+}
+.ai-usage .totals {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.ai-usage .num {
+  text-align: right;
+}
+.ai-usage .month {
+  margin: 8px 0 24px;
+}
+.ai-usage th {
+  text-align: left;
+}
+.ai-usage th.num {
+  text-align: right;
+}
+.ai-usage td,
+.ai-usage th {
+  padding: 4px 8px;
+}
