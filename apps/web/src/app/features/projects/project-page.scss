@@ -72,3 +72,11 @@
 .language mat-form-field {
   width: 100%;
 }
+.ai-switch {
+  margin: 8px 0 16px;
+}
+.ai-switch .hint {
+  margin: 0 0 0 40px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}

@@ -21,7 +21,7 @@ export const setMemberInput = z.object({
 /** US-416: the language this project's documents are exported in; null follows each person. */
 export const projectSettingsInput = z.object({ language: z.enum(['en', 'fr']).nullable() });
 
-const PROJECT_FIELDS = { id: true, key: true, name: true, language: true, createdAt: true } as const;
+const PROJECT_FIELDS = { id: true, key: true, name: true, language: true, aiEnabled: true, createdAt: true } as const;
 
 @Injectable()
 export class ProjectsService {

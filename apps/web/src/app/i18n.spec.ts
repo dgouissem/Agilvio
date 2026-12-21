@@ -57,6 +57,8 @@ describe('audit log labels', () => {
   const ACTIONS = [
     'tenant.created',
     'tenant.settings_changed',
+    'tenant.ai_switched',
+    'project.ai_switched',
     'project.created',
     'project.member.added',
     'project.member.changed',

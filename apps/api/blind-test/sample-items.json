@@ -1,0 +1,146 @@
+{
+  "synthetic": true,
+  "note": "Written for the test; not pilot items. Contact details are made up and show the anonymiser at work.",
+  "items": [
+    {
+      "id": "EN-01",
+      "language": "en",
+      "code": "BR-1",
+      "title": "Online appointment booking for branch advisers",
+      "text": "Customers phone the branch to book a meeting with an adviser and often wait 10 minutes on hold. We want customers to book, move or cancel a meeting online, choosing the branch, the topic (mortgage, savings, insurance) and a free slot. Advisers keep their calendar in the existing scheduling tool. Goal: halve phone calls about appointments within six months."
+    },
+    {
+      "id": "EN-02",
+      "language": "en",
+      "code": "BR-2",
+      "title": "Paperless expense claims for staff",
+      "text": "Staff print expense receipts, staple them to a form and post them to finance. Claims take three weeks to be paid and 15% come back because a receipt is missing. We want staff to photograph receipts on their phone, submit a claim, and have their manager approve it. Finance must still be able to check VAT. Contact: Jane Smith, jane.smith@example.com."
+    },
+    {
+      "id": "EN-03",
+      "language": "en",
+      "code": "BR-3",
+      "title": "Card freeze from the mobile app",
+      "text": "When customers lose their card they call the hotline, which is busy at weekends. Customers should be able to freeze and unfreeze their card in the mobile app instantly. A frozen card must refuse new payments but keep standing orders. Fraud team wants a log of every freeze."
+    },
+    {
+      "id": "EN-04",
+      "language": "en",
+      "code": "BR-4",
+      "title": "Library book reservation alerts",
+      "text": "Readers reserve books but only find out they are available when they next visit. Send a notification (email or SMS, as the reader prefers) when a reserved book is ready, and again two days before the reservation expires. Readers without email or phone must still be told at the desk."
+    },
+    {
+      "id": "EN-05",
+      "language": "en",
+      "code": "BR-5",
+      "title": "Self-service address change",
+      "text": "Changing an address requires a signed letter and takes ten days. Customers want to update their postal address online. A proof of address is needed for regulatory reasons when the country changes. Joint account holders must both be informed."
+    },
+    {
+      "id": "EN-06",
+      "language": "en",
+      "code": "BR-6",
+      "title": "Delivery slot choice for online groceries",
+      "text": "Customers cannot choose when groceries arrive; 20% of deliveries fail because nobody is home. Let customers pick a one-hour slot at checkout, with prices that vary by demand, and change it up to 12 hours before. Drivers' route planning must use the chosen slots."
+    },
+    {
+      "id": "EN-07",
+      "language": "en",
+      "code": "BR-7",
+      "title": "Accessible statements for visually impaired customers",
+      "text": "Our PDF statements cannot be read by screen readers. Customers who are blind or partially sighted must be able to read their monthly statements, either as accessible PDF or as an HTML page, and order large-print or braille paper copies. Regulators expect this by next year."
+    },
+    {
+      "id": "EN-08",
+      "language": "en",
+      "code": "BR-8",
+      "title": "Overtime approval for warehouse shifts",
+      "text": "Shift leaders approve overtime on paper and payroll retypes it. Errors cost us about 40 hours of rework each month. Shift leaders should approve overtime in the rota app, and approved hours should flow to payroll automatically. Union rules cap overtime at 10 hours a week."
+    },
+    {
+      "id": "EN-09",
+      "language": "en",
+      "code": "BR-9",
+      "title": "Savings goals in the banking app",
+      "text": "Young customers ask for a way to save for a goal (a trip, a laptop). Let them create a goal with a target amount and date, move money into it, and see progress. Optional round-ups of card payments. Marketing wants to measure how many goals are completed."
+    },
+    {
+      "id": "EN-10",
+      "language": "en",
+      "code": "BR-10",
+      "title": "Clinic waiting-list cancellations",
+      "text": "When a patient cancels, the slot is often lost because staff have no time to call the waiting list. Offer freed slots automatically to waiting patients by text message, first come first served, with a 30-minute window to accept. Call +44 20 7946 0958 for the clinic manager, Dr Ahmed Khan."
+    },
+    {
+      "id": "FR-01",
+      "language": "fr",
+      "code": "BR-101",
+      "title": "Prise de rendez-vous en ligne avec un conseiller",
+      "text": "Les clients appellent l'agence pour prendre rendez-vous et attendent souvent au téléphone. Nous voulons qu'ils puissent réserver, déplacer ou annuler un rendez-vous en ligne, en choisissant l'agence, le motif (crédit immobilier, épargne, assurance) et un créneau libre. Objectif : réduire de moitié les appels liés aux rendez-vous en six mois."
+    },
+    {
+      "id": "FR-02",
+      "language": "fr",
+      "code": "BR-102",
+      "title": "Ouverture de compte pour les mineurs",
+      "text": "Les parents doivent venir en agence avec leur enfant pour ouvrir un compte jeune. Nous voulons permettre l'ouverture à distance par un représentant légal, avec vérification de l'identité du parent et du lien de filiation. Le mineur doit avoir une carte à autorisation systématique."
+    },
+    {
+      "id": "FR-03",
+      "language": "fr",
+      "code": "BR-103",
+      "title": "Alerte de solde bas",
+      "text": "Des clients se retrouvent à découvert sans le savoir. Ils souhaitent recevoir une alerte quand leur solde passe sous un seuil qu'ils choisissent, par notification ou SMS. L'alerte doit arriver dans les 15 minutes. Le service client veut pouvoir voir les alertes envoyées."
+    },
+    {
+      "id": "FR-04",
+      "language": "fr",
+      "code": "BR-104",
+      "title": "Dématérialisation des notes de frais",
+      "text": "Les salariés impriment leurs justificatifs et les envoient par courrier à la comptabilité. Le remboursement prend trois semaines. Nous voulons qu'ils photographient les justificatifs, soumettent la note et que le manager valide. La comptabilité doit pouvoir contrôler la TVA. Contact : Marie Dupont, marie.dupont@exemple.fr."
+    },
+    {
+      "id": "FR-05",
+      "language": "fr",
+      "code": "BR-105",
+      "title": "Suivi de commande pour un site de meubles",
+      "text": "Les clients appellent pour savoir où en est leur commande, livrée en 4 à 8 semaines. Nous voulons une page de suivi avec les étapes (fabrication, expédition, livraison), la date prévue et un moyen de choisir le créneau de livraison. Les retards doivent être annoncés automatiquement."
+    },
+    {
+      "id": "FR-06",
+      "language": "fr",
+      "code": "BR-106",
+      "title": "Signature électronique des contrats d'assurance",
+      "text": "Les contrats sont envoyés par courrier, signés et renvoyés ; 30 % reviennent incomplets. Nous voulons une signature électronique qualifiée depuis l'espace client, avec un rappel automatique après trois jours. Le contrat signé doit être archivé dix ans."
+    },
+    {
+      "id": "FR-07",
+      "language": "fr",
+      "code": "BR-107",
+      "title": "Réservation de salles de réunion",
+      "text": "Les salles sont réservées par messagerie et sont souvent occupées en double. Les salariés doivent voir les salles libres, réserver, et libérer automatiquement une salle si personne ne s'est présenté après 15 minutes. Les salles ont des équipements différents (écran, visio)."
+    },
+    {
+      "id": "FR-08",
+      "language": "fr",
+      "code": "BR-108",
+      "title": "Opposition sur un prélèvement",
+      "text": "Pour contester un prélèvement, le client doit appeler son conseiller. Il souhaite pouvoir faire opposition à un prélèvement ou à un créancier depuis l'application, avec effet le jour même. Le client doit être averti des conséquences possibles avec le créancier."
+    },
+    {
+      "id": "FR-09",
+      "language": "fr",
+      "code": "BR-109",
+      "title": "Inscription en ligne à la cantine scolaire",
+      "text": "Les familles remplissent un formulaire papier chaque trimestre. La mairie veut une inscription en ligne avec choix des jours, tarif calculé selon le quotient familial et paiement par carte. Les régimes alimentaires (allergies, sans porc) doivent être signalés au prestataire. Téléphone du service : 01 23 45 67 89."
+    },
+    {
+      "id": "FR-10",
+      "language": "fr",
+      "code": "BR-110",
+      "title": "Historique des virements exportable",
+      "text": "Les clients professionnels doivent copier à la main leurs virements pour leur comptable. Nous voulons un export des opérations sur une période choisie, aux formats CSV et PDF, avec le libellé, la référence et le bénéficiaire. IBAN de test : FR76 3000 6000 0112 3456 7890 189."
+    }
+  ]
+}

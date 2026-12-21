@@ -8,13 +8,14 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { APP_SETTINGS } from '../../app-settings';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey } from '../../core/projects.api';
+import { AiSection } from './ai-section';
 import { ListsSection } from './lists-section';
 import { SsoSection } from './sso-section';
 
-/** Tenant admin: product name, logo and default language (US-114), and Microsoft sign-in (US-107). */
+/** Tenant admin: product name, logo and default language (US-114), Microsoft sign-in (US-107) and AI help (US-503). */
 @Component({
   selector: 'app-settings-page',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective, ListsSection, SsoSection],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective, ListsSection, SsoSection, AiSection],
   templateUrl: './settings-page.html',
   styleUrl: './admin.scss',
 })

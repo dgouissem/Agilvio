@@ -16,6 +16,7 @@ catalogue (kept outside this repository).
 | `apps/api` | NestJS 12 modular monolith, REST under `/api/v1`, Prisma 7 on PostgreSQL 16 |
 | `apps/api/prisma` | Data model and migrations, including the hand-written row-level security migration |
 | `infra` | Local PostgreSQL and Keycloak (Docker Compose), Keycloak realm with test users |
+| `apps/api/prompts` | Versioned master copy of every AI prompt (release 2) |
 | `docs/adr` | Architecture decision records |
 
 ## Release 1 progress
@@ -40,6 +41,12 @@ catalogue (kept outside this repository).
 | F4.3 Traceability | US-412 from any item, where it came from and what came of it (request → Epic → Feature → specification and story, both ways); US-413 specification requirements no story covers, shown on the specification and its Feature; US-414 other links between items (relates to, depends on, duplicates, replaces), many-to-many, read from both ends | Done |
 | F4.4 Markdown export | US-415 export an item or a whole stage as Markdown, stating project, item, version, languages, date and approval status (optionally approved versions only); US-416 export language: the person's pick, then the project's, theirs, the company's, English (project admins set the project language); US-417 versioned export templates with their own copy of the form words, template version and file kept with each export and downloadable again unchanged (`npm run export:template -w apps/api` adds a version when the app's words change) | Done |
 | F4.5 Knowledge centre and pilot readiness | US-418 help next to every field and an example for every typed field, a guide per stage on the item page, and a Help page (stages, statuses, roles, questions), in English and French; US-419 company data export in a documented format and a tested erasure procedure (`npm run company:export` / `company:erase`, see `docs/company-data.md`); US-420 WCAG 2.2 AA scans (components and signed-in pages), page-load and API response-time budgets, licence scan, SBOM and vulnerability scan in CI (see `docs/quality-checks.md`) | Done |
+
+## Release 2 progress
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F5.1 AI provider choice and set-up | US-501 blind-test kit: anonymised items sent to each candidate, drafts scored without knowing the provider, results with cost per draft and EU data terms (`npm run ai:blind-test -w apps/api`; 20 items written for the test until the pilot's consent arrives); US-502 provider adapter with Azure OpenAI, Mistral and Anthropic behind it, chosen by `AI_PROVIDER`; US-503 AI off by default, switched on per company after reading the data terms, and off per project, both audited; US-504 versioned prompts in `apps/api/prompts`, prompt version on every AI request, coding-tool files generated from them. See `docs/ai.md` | Done; provider choice waits for the blind test (ADR 0004) |
 
 ## Run it locally
 

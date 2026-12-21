@@ -1,0 +1,106 @@
+# AI help: provider, switches, prompts and the blind test
+
+Release 2, Epic 5. This page covers F5.1 (US-501 to US-504). Later Features
+(drafting, checks, translation, limits) build on the same pieces.
+
+## How it fits together
+
+```
+screen ─► API endpoint ─► AiService ─► AiProvider (adapter) ─► provider
+                            │  checks company and project switches
+                            │  renders a versioned prompt (apps/api/prompts)
+                            └► writes one AIRequest row per call, whatever the outcome
+```
+
+- `apps/api/src/ai/provider.ts` is the adapter interface. Nothing outside
+  `src/ai/providers/` knows a vendor's SDK, request format or model names
+  (spec v0.8 section 7, "Neutral by design").
+- `AiService` is the only way into the adapter. It refuses when AI is off for
+  the company (`AI_OFF`) or the project (`AI_OFF_FOR_PROJECT`), renders the
+  prompt, calls the provider with a timeout, and logs the request in
+  `ai_requests`: person, project, item, purpose, prompt id and version,
+  provider, model, sources, tokens, cost in euros, outcome
+  (`ok`, `refused`, `truncated`, `failed`), error code and duration. The
+  API role can add rows but never change or delete them.
+
+## Configuration (US-502)
+
+| Variable | Meaning |
+| --- | --- |
+| `AI_PROVIDER` | `off` (default: no AI at all), `fake` (built-in stand-in that sends nothing anywhere; tests and local development), `anthropic`, `azure-openai`, `mistral` |
+| `AI_MODEL` | Model or, for Azure OpenAI, the deployment name. Defaults: `claude-opus-5-5`, `mistral-large-latest`; Azure has none |
+| `AI_API_KEY` | The provider key. In Azure, an App Service Key Vault reference (`@Microsoft.KeyVault(...)`), never a value in a file |
+| `AI_BASE_URL` | Endpoint. Required for Azure OpenAI: `https://<resource>.openai.azure.com/openai/v1` |
+| `AI_REGION` | Where the provider processes data; shown to tenant admins (default `EU`) |
+| `AI_DATA_TERMS_URL`, `AI_DATA_TERMS_VERSION` | The provider's data processing terms and their version. Change the version when the terms change: companies then have to accept the new terms to keep AI on |
+| `AI_PRICE_INPUT_EUR_PER_MTOK`, `AI_PRICE_OUTPUT_EUR_PER_MTOK` | Euros per million tokens, for the cost on each AIRequest (and the monthly limit in F5.5) |
+| `AI_TIMEOUT_SECONDS` | Longest wait for one answer (default 120) |
+
+Switching provider is a configuration change: set the variables and restart.
+The Anthropic adapter ignores any `ANTHROPIC_*` variables on the server, so
+only the platform's configuration decides where requests go and who pays. It
+asks the API to retry a declined request on a suitable model
+(`fallbacks: "default"`); if the whole chain declines, the AIRequest is
+logged as `refused` and nothing is shown as a suggestion.
+
+## Company and project switches (US-503)
+
+- AI is **off** for every company until a tenant admin switches it on in
+  **Settings → AI help**. The section shows the provider, model, where data
+  is processed and the data terms. Switching on needs the admin to tick that
+  they have read the current terms version; the accepted version, who
+  accepted and when are stored with the company settings.
+- When `AI_DATA_TERMS_VERSION` changes, the section asks the admin to accept
+  the new version.
+- A tenant admin can keep AI out of one project with **Allow AI help in this
+  project** on the project page. AI works in a project only when both are on.
+- Both switches are audited: `tenant.ai_switched`, `project.ai_switched`.
+- **Test the connection** sends a short check message with no company data,
+  so it works before AI is switched on. It is logged as an AIRequest with
+  purpose `connection_test`.
+
+## Prompts (US-504)
+
+See `apps/api/prompts/README.md`. In short: one folder per prompt, one file
+per version, never edited once published (`versions.lock.json` and a test
+enforce it), shared rules in `house-rules` included with
+`{{include:house-rules}}`, people's text always inside `<material>` tags,
+and coding-tool files generated into `prompts/generated` with
+`npm run prompts:copilot -w apps/api`.
+
+## Choosing the provider: the blind test (US-501)
+
+Candidates, as spec v0.8 suggests: a model hosted on Azure, Mistral, and
+Anthropic. The decision goes into `docs/adr/0004-ai-provider-choice.md`.
+
+1. **Before you start.** A trial account for each candidate, its prices in
+   euros, and its EU data terms (where data is processed, how long it is
+   kept, whether it is used for training). Copy
+   `apps/api/blind-test/providers.example.json`, fill it in, and put each key
+   in the environment variable it names. Keys never go in the file.
+2. **Items.** Decision Q5: about 20 real pilot items in English and French,
+   with the pilot company's **written consent**, names and personal data
+   removed. Until the consent arrives, use the 20 items written for the test
+   in `apps/api/blind-test/sample-items.json` (10 English, 10 French). A file
+   of real items has `"synthetic": false`, and the run refuses it without
+   `--consent "<reference of the signed consent>"`.
+3. **Run.** From `apps/api`:
+   ```bash
+   npm run ai:blind-test -- run --items blind-test/sample-items.json \
+     --providers blind-test/providers.json --out ../../blind-test-run \
+     --names names.txt
+   ```
+   `names.txt` lists people and company names to remove, one per line.
+   Emails, phone numbers and IBANs are always removed. Every item is sent to
+   every provider with the same prompt (`blind-test-draft`).
+4. **Score.** Give the testers `sheet.md` and `scores.csv`; keep `key.json`
+   with the organiser. Each draft is labelled A, B or C, shuffled per item.
+   Testers score usefulness, faithfulness and language from 1 to 5.
+5. **Reveal.** `npm run ai:blind-test -- reveal --dir ../../blind-test-run`
+   writes `results.md`: average scores per provider (overall, English,
+   French), cost per draft, seconds per draft, failures, and the EU data
+   terms side by side.
+6. **Decide.** Fill in ADR 0004, then set `AI_PROVIDER` and the other
+   variables for the pilot.
+
+Keep the run folder out of the repository: it holds pilot text.
