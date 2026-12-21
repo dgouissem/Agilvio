@@ -9,6 +9,7 @@ import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { formVersion } from '../forms/registry.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { ListsService } from '../forms/lists.service.js';
+import { ReviewRounds } from '../reviews/review-rounds.js';
 import { ItemsService, type LoadedItem } from './items.service.js';
 import { canMove, MOVE_RULES, SUPERSEDED, type Move } from './moves.js';
 
@@ -38,6 +39,7 @@ export class ItemMovesService {
     private readonly items: ItemsService,
     private readonly lists: ListsService,
     private readonly approvals: ApprovalsService,
+    private readonly rounds: ReviewRounds,
   ) {}
 
   /** Submit: runs the checks, locks the version and sends it to review. */
@@ -56,7 +58,8 @@ export class ItemMovesService {
       const warnings = findings.filter((f) => f.severity === 'warning').map(({ check, field }) => ({ check, field }));
       if (errors.length) throw new UnprocessableEntityException({ code: 'CHECKS_FAILED', errors, warnings });
       // US-305: nobody eligible to approve stops Submit, with who to ask.
-      const { ruleSetVersion } = await this.approvals.assertSatisfiable(tx, projectId, loaded.item.stage as Stage, authorsOf(loaded));
+      const resolution = await this.approvals.assertSatisfiable(tx, projectId, loaded.item.stage as Stage, authorsOf(loaded));
+      const { ruleSetVersion } = resolution;
       if (warnings.length && !input.acceptWarnings) throw new ConflictException({ code: 'CHECKS_WARNINGS', errors, warnings });
 
       // The version keeps the company lists it was written against.
@@ -66,6 +69,10 @@ export class ItemMovesService {
         data: { status: 'in_review', submittedAt: new Date(), submittedById: ctx.userId, lists: lists as object, ruleSetVersion },
       });
       await this.record(tx, ctx, loaded, 'submit', input.comment);
+      // US-312: the first group of steps is asked now, later ones in turn.
+      const rules = await this.approvals.ruleSet(tx, ruleSetVersion);
+      const reviewDays = rules.stages.find((s) => s.stage === loaded.item.stage)?.reviewDays ?? 5;
+      await this.rounds.start(tx, ctx, { itemId: loaded.item.id, versionNumber: loaded.version.number }, resolution, reviewDays);
       return { status: 'in_review' as const, warnings };
     });
   }
@@ -82,6 +89,7 @@ export class ItemMovesService {
       await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { status: 'draft', submittedAt: null, submittedById: null, ruleSetVersion: null } });
       // A draft uses the company's current lists again.
       await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { lists: Prisma.DbNull } });
+      await this.rounds.close(tx, { itemId: loaded.item.id, versionNumber: loaded.version.number }, 'cancelled');
       await this.record(tx, ctx, loaded, 'withdraw', input.comment);
       return { status: 'draft' as const };
     });
@@ -207,11 +215,13 @@ export class ItemMovesService {
 
   /**
    * The effect of a review decision on the version (approve, request changes,
-   * reject). Reviews (Epic 3) decide who may call it; it trusts its caller.
+   * reject). ReviewsService decides who may call it; it trusts its caller.
    */
   async applyDecision(tx: Tx, ctx: TenantContext, loaded: LoadedItem, move: 'approve' | 'request_changes' | 'reject', note?: string) {
     if (!canMove(move, loaded.version.status)) throw notAllowed(move, loaded.version.status);
     const to = MOVE_RULES[move].to;
+    // Whatever the outcome, nobody else needs to decide on this round.
+    await this.rounds.close(tx, { itemId: loaded.item.id, versionNumber: loaded.version.number }, 'not_needed');
     await tx.itemVersion.update({ where: { id: loaded.version.id }, data: { status: to, decidedAt: new Date() } });
     if (move === 'approve') {
       // Reopen kept the earlier approved version on record: it is now replaced.

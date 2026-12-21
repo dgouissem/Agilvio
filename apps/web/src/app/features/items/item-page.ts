@@ -20,6 +20,7 @@ import type { CheckFinding, CheckResult, FieldContext, FieldDefinition, ItemDeta
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
+import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
@@ -36,7 +37,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RouterLink, ReviewPanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })

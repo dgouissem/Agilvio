@@ -9,6 +9,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import type { ProjectSummary } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { NewProjectDialog } from '../projects/new-project-dialog';
+import { MyReviews } from './my-reviews';
 
 /**
  * Start page: the active company's projects. The project dashboard of the
@@ -16,7 +17,7 @@ import { NewProjectDialog } from '../projects/new-project-dialog';
  */
 @Component({
   selector: 'app-home',
-  imports: [MatButtonModule, MatCardModule, MatListModule, MatProgressBarModule, RouterLink, TranslocoDirective],
+  imports: [MatButtonModule, MatCardModule, MatListModule, MatProgressBarModule, MyReviews, RouterLink, TranslocoDirective],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

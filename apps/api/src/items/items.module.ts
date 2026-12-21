@@ -7,11 +7,15 @@ import { ItemMovesService } from './item-moves.service.js';
 import { NotificationsController } from './notifications.controller.js';
 import { ItemsController } from './items.controller.js';
 import { ItemsService } from './items.service.js';
+import { ReviewRemindersService } from '../reviews/review-reminders.service.js';
+import { ReviewRounds } from '../reviews/review-rounds.js';
+import { ReviewsController } from '../reviews/reviews.controller.js';
+import { ReviewsService } from '../reviews/reviews.service.js';
 
 @Module({
   imports: [ApprovalsModule],
-  controllers: [ItemsController, FormsController, NotificationsController],
-  providers: [ItemsService, ItemMovesService, CommentsService, ListsService],
-  exports: [ItemsService, ItemMovesService],
+  controllers: [ItemsController, FormsController, NotificationsController, ReviewsController],
+  providers: [ItemsService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService],
+  exports: [ItemsService, ItemMovesService, ReviewRemindersService],
 })
 export class ItemsModule {}

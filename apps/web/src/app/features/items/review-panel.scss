@@ -1,0 +1,85 @@
+.my-turn {
+  border-left: 4px solid var(--mat-sys-primary);
+  background: var(--mat-sys-surface-container);
+  padding: 8px 16px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  p {
+    margin: 4px 0 8px;
+  }
+}
+.decisions,
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.reject {
+  color: var(--mat-sys-error);
+}
+.steps {
+  padding-left: 20px;
+  > li {
+    margin: 8px 0;
+  }
+}
+.step-head {
+  font-weight: 500;
+}
+.people {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+    padding: 2px 0;
+  }
+}
+.state {
+  font-size: 13px;
+}
+.status-approved .state {
+  color: var(--mat-sys-primary);
+  font-weight: 500;
+}
+.status-changes_requested .state,
+.status-rejected .state,
+.overdue {
+  color: var(--mat-sys-error);
+  font-weight: 500;
+}
+.status-not_needed,
+.status-cancelled,
+.status-waiting {
+  color: var(--mat-sys-on-surface-variant);
+}
+.due,
+.muted {
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+blockquote {
+  flex-basis: 100%;
+  margin: 2px 0 4px 12px;
+  padding-left: 8px;
+  border-left: 2px solid var(--mat-sys-outline-variant);
+}
+.error {
+  color: var(--mat-sys-error);
+}
+.record {
+  max-width: 900px;
+  margin-top: 32px;
+}
+.record h2 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+}
+h3 {
+  font-size: 15px;
+  margin: 16px 0 4px;
+}

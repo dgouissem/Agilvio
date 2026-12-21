@@ -47,7 +47,13 @@
     "STAGE_NEEDS_APPROVER": "Every stage needs at least one approver.",
     "NOTHING_TO_PUBLISH": "The draft is the same as the rules in force: there is nothing to publish.",
     "NO_DRAFT": "There are no unpublished changes.",
-    "NOT_A_MEMBER": "This person is not an active member of the company."
+    "NOT_A_MEMBER": "This person is not an active member of the company.",
+    "NOT_AN_APPROVER": "You are not asked to approve this version.",
+    "REASON_REQUIRED": "Your company asks for a reason with this decision.",
+    "NOT_OPEN_FOR_INPUT": "Reviewers can only be invited while the item is being written or reviewed.",
+    "CANNOT_INVITE_SELF": "You can not invite yourself.",
+    "CANNOT_COMMENT": "This person's role can not comment on this stage.",
+    "ALREADY_INVITED": "This person is already invited."
   },
   "shell": {
     "company": "Company",
@@ -236,7 +242,9 @@
       "approval_rules_stage_saved": "Changed a stage of the approval rules",
       "approval_rules_stage_reset": "Reset a stage of the approval rules to the default",
       "approval_rules_published": "Published new approval rules",
-      "approval_rules_draft_discarded": "Discarded unpublished approval rules"
+      "approval_rules_draft_discarded": "Discarded unpublished approval rules",
+      "review_decided": "Gave a review decision",
+      "review_reviewer_invited": "Invited a reviewer"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -599,6 +607,24 @@
         "title": "Mark as blocked",
         "text": "Say what is blocking this item, so everyone on the project can see it.",
         "confirm": "Mark as blocked"
+      },
+      "approve": {
+        "button": "Approve",
+        "title": "Approve this version",
+        "text": "Your approval is recorded with the version. The item is approved once every step has enough approvals.",
+        "confirm": "Approve"
+      },
+      "request_changes": {
+        "button": "Request changes",
+        "title": "Request changes",
+        "text": "The item goes back to its writers. Say what needs to change; every step reviews again after the next Submit.",
+        "confirm": "Request changes"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this item",
+        "text": "Rejected is final: the item can not be submitted again. Say why.",
+        "confirm": "Reject"
       }
     },
     "blocked": {
@@ -664,7 +690,13 @@
     "open": "Notifications, {{count}} unread",
     "readAll": "Mark all as read",
     "none": "Nothing new.",
-    "mention": "{{name}} mentioned you on {{code}}"
+    "mention": "{{name}} mentioned you on {{code}}",
+    "review_requested": "{{name}} asks you to approve {{code}}",
+    "review_invited": "{{name}} invites you to review {{code}}",
+    "review_reminder": "Reminder: {{code}} is waiting for your approval",
+    "item_approved": "{{name}} approved {{code}}",
+    "item_changes_requested": "{{name}} requested changes on {{code}}",
+    "item_rejected": "{{name}} rejected {{code}}"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -781,5 +813,32 @@
       "someone": "a person who left the company",
       "none": "{{stage}}: no approver yet."
     }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "yourTurn": "Your decision is needed.",
+    "dueBy": "Due {{date}}",
+    "overdue": "Overdue since {{date}}",
+    "round": "Version {{version}}, submission {{round}}, approval rules version {{rules}}",
+    "step": "Step {{n}}",
+    "progress": "{{approved}} of {{needed}} approval(s)",
+    "statuses": {
+      "waiting": "Waiting for the step before",
+      "pending": "Asked",
+      "approved": "Approved",
+      "changes_requested": "Requested changes",
+      "rejected": "Rejected",
+      "not_needed": "Not needed",
+      "cancelled": "Withdrawn"
+    },
+    "reviewersTitle": "Invited reviewers",
+    "reviewersHint": "Colleagues the owner asked for input. They comment but don't approve.",
+    "noReviewers": "Nobody invited.",
+    "invitedBy": "invited by {{name}}",
+    "invite": "Invite a reviewer",
+    "inviteButton": "Invite",
+    "mineTitle": "Waiting for my review",
+    "asApprover": "to approve",
+    "asReviewer": "for your comments"
   }
 }

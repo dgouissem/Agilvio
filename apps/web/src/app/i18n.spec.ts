@@ -95,6 +95,8 @@ describe('audit log labels', () => {
     'approval_rules.stage_reset',
     'approval_rules.published',
     'approval_rules.draft_discarded',
+    'review.decided',
+    'review.reviewer_invited',
   ];
 
   it('every audited action has a label in both languages', () => {
