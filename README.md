@@ -30,10 +30,11 @@ catalogue (kept outside this repository).
 | F2.2 Drafts and autosave | US-205 autosave, US-206 colleague conflict, US-207 title-only drafts, US-208 attachments | Done |
 | F2.3 Checks on Submit | US-209 errors block and warnings do not, each pointing to its field; US-210 checks declared per form as data | Done; Submit runs them (F2.4) and a **Check** button runs them on demand |
 | F2.4 Statuses, versions and Reopen | US-211 seven statuses with allowed moves only, each in history and the audit log; US-212 Blocked with a reason; US-213 Reopen as a new draft version, the old one Superseded once the new one is approved; US-214 compare two versions | Done; Approve, Request changes and Reject arrive with reviews (Epic 3) |
-| F2.5 Comments | US-215 comments on a whole item or one field, with replies, resolve and reopen; US-216 @mentions notify colleagues in the app (Notifications menu) | Done; email notices can be added once the email provider is chosen |
+| F2.5 Comments | US-215 comments on a whole item or one field, with replies, resolve and reopen; US-216 @mentions notify colleagues in the app (Notifications menu) | Done; emailed since F3.4 |
 | F3.1 Approval-rules engine | US-301 rule sets with versions and steps per company; US-302 default template at set-up; US-303 nobody approves their own work; US-304 every stage keeps an approver (database-enforced); US-305 Submit blocked with who to ask | Done |
 | F3.2 Approval-rules editor | US-306 overview in plain sentences, Default or Customised; US-307 edit, add, remove and reorder steps; US-308 Try it on a project and author; US-309 publish with a note, history of versions; US-310 reset a stage to the default | Done |
-| F3.3 Reviews | US-311 approve, request changes or reject with a reason (required as the company's rules say); US-312 parallel and sequential steps asked in turn; US-313 owner invites reviewers who comment but never approve; US-314 due date in working days, one in-app reminder after it, "Waiting for my review" list. The database refuses a request to the item's author | Done; email notifications come with F3.4 |
+| F3.3 Reviews | US-311 approve, request changes or reject with a reason (required as the company's rules say); US-312 parallel and sequential steps asked in turn; US-313 owner invites reviewers who comment but never approve; US-314 due date in working days, one in-app reminder after it, "Waiting for my review" list. The database refuses a request to the item's author | Done |
+| F3.4 Notifications | US-315 every notification (review requests, reminders, invitations, decisions, mentions) is also emailed once, in the reader's language, through standard SMTP; US-316 each person chooses which emails they get, per company; in-app notifications are always on | Done |
 
 ## Run it locally
 
@@ -60,6 +61,16 @@ and send the "set your password" email. Keycloak sends it through the SMTP
 server set in the realm, so any mail provider works. Locally every email lands
 in Mailpit: http://localhost:8025. Deactivating someone blocks that company at
 once, and disables their sign-in if they have no other active company.
+
+### Notification emails (US-315, US-316)
+
+The API emails each notification once, in the reader's language, through any
+standard SMTP server: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
+`SMTP_PASSWORD` and `MAIL_FROM`. The provider for Azure is chosen at
+deployment. Locally the emails land in Mailpit (http://localhost:8025). A
+background job sends what is waiting every `EMAIL_NOTIFICATION_MINUTES`
+(default 1; 0 turns email off). People choose which emails they get from the
+Notifications menu, "Email settings".
 
 ### Microsoft Entra ID sign-in (US-107)
 

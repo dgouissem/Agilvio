@@ -18,6 +18,9 @@ export default defineConfig({
         'postgresql://dp_owner:dp_owner@localhost:5432/delivery_platform_test',
       OIDC_ISSUER: 'https://keycloak.test/realms/delivery-platform',
       OIDC_AUDIENCE: 'delivery-platform-api',
+      // Background jobs run only when a test calls them.
+      REVIEW_REMINDER_MINUTES: '0',
+      EMAIL_NOTIFICATION_MINUTES: '0',
     },
   },
 });

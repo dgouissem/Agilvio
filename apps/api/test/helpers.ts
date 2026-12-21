@@ -10,7 +10,8 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { FILE_STORE, IDENTITY_PROVISIONER, OIDC_OPTIONS } from '../src/tokens.js';
+import { FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS } from '../src/tokens.js';
+import type { Email, Mailer } from '../src/notifications/mailer.js';
 import type { EntraProvider, IdentityProvisioner } from '../src/people/identity-provisioner.js';
 import type { FileStore, ScanOutcome } from '../src/files/file-store.js';
 
@@ -94,6 +95,16 @@ export class FakeProvisioner implements IdentityProvisioner {
 }
 
 /** Stands in for Azure Blob Storage and the malware scanner. */
+/** Keeps the emails the API sends, instead of sending them. */
+export class FakeMailer implements Mailer {
+  readonly sent: Email[] = [];
+  failFor = new Set<string>();
+  async send(email: Email) {
+    if (this.failFor.has(email.to)) throw new Error('mailbox unavailable');
+    this.sent.push(email);
+  }
+}
+
 export class FakeFileStore implements FileStore {
   readonly blobs = new Map<string, { data: Buffer; contentType: string; scan: ScanOutcome }>();
   failNext = false;
@@ -121,6 +132,7 @@ export async function createTestApp(
   keys: ReturnType<typeof createLocalJWKSet>,
   provisioner = new FakeProvisioner(),
   files = new FakeFileStore(),
+  mailer = new FakeMailer(),
 ) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(FILE_STORE)
@@ -129,6 +141,8 @@ export async function createTestApp(
     .useValue({ issuer: ISSUER, audience: AUDIENCE, keys })
     .overrideProvider(IDENTITY_PROVISIONER)
     .useValue(provisioner)
+    .overrideProvider(MAILER)
+    .useValue(mailer)
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

@@ -1,0 +1,120 @@
+import type { Email } from './mailer.js';
+
+export const NOTIFICATION_KINDS = [
+  'mention',
+  'review_requested',
+  'review_invited',
+  'review_reminder',
+  'item_approved',
+  'item_changes_requested',
+  'item_rejected',
+] as const;
+export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
+
+export type Lang = 'en' | 'fr';
+
+export interface EmailFacts {
+  kind: NotificationKind;
+  lang: Lang;
+  /** The company's product name (US-114), never the brand. */
+  productName: string;
+  actor: string;
+  code: string;
+  title: string;
+  /** Link to the item, and to the email settings page. */
+  link: string;
+  settingsLink: string;
+  /** The comment, for mentions. */
+  excerpt?: string | null;
+  /** When the review is due, for requests and reminders. */
+  dueAt?: Date | null;
+}
+
+type Text = { subject: string; lines: string[] };
+
+const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) => Text>> = {
+  en: {
+    mention: (f) => ({
+      subject: `${f.actor} mentioned you on ${f.code}`,
+      lines: [`${f.actor} mentioned you in a comment on ${f.code} "${f.title}":`, ...(f.excerpt ? [`"${f.excerpt}"`] : [])],
+    }),
+    review_requested: (f, due) => ({
+      subject: `${f.actor} asks you to approve ${f.code}`,
+      lines: [`${f.actor} submitted ${f.code} "${f.title}" and you are asked to approve it.`, ...(due ? [`Please decide by ${due}.`] : [])],
+    }),
+    review_invited: (f) => ({
+      subject: `${f.actor} invites you to review ${f.code}`,
+      lines: [`${f.actor} would like your comments on ${f.code} "${f.title}". You are not asked to approve it.`],
+    }),
+    review_reminder: (f, due) => ({
+      subject: `Reminder: ${f.code} is waiting for your approval`,
+      lines: [`${f.code} "${f.title}" is still waiting for your decision.`, ...(due ? [`It was due on ${due}.`] : [])],
+    }),
+    item_approved: (f) => ({ subject: `${f.actor} approved ${f.code}`, lines: [`${f.code} "${f.title}" is approved.`] }),
+    item_changes_requested: (f) => ({
+      subject: `${f.actor} requested changes on ${f.code}`,
+      lines: [`${f.actor} requested changes on ${f.code} "${f.title}". The reason is on the item.`],
+    }),
+    item_rejected: (f) => ({ subject: `${f.actor} rejected ${f.code}`, lines: [`${f.actor} rejected ${f.code} "${f.title}". The reason is on the item.`] }),
+  },
+  fr: {
+    mention: (f) => ({
+      subject: `${f.actor} vous a mentionné sur ${f.code}`,
+      lines: [`${f.actor} vous a mentionné dans un commentaire sur ${f.code} « ${f.title} » :`, ...(f.excerpt ? [`« ${f.excerpt} »`] : [])],
+    }),
+    review_requested: (f, due) => ({
+      subject: `${f.actor} vous demande d'approuver ${f.code}`,
+      lines: [`${f.actor} a soumis ${f.code} « ${f.title} » et votre approbation est demandée.`, ...(due ? [`Merci de décider avant le ${due}.`] : [])],
+    }),
+    review_invited: (f) => ({
+      subject: `${f.actor} vous invite à relire ${f.code}`,
+      lines: [`${f.actor} souhaite avoir vos commentaires sur ${f.code} « ${f.title} ». Votre approbation n'est pas demandée.`],
+    }),
+    review_reminder: (f, due) => ({
+      subject: `Rappel : ${f.code} attend votre approbation`,
+      lines: [`${f.code} « ${f.title} » attend toujours votre décision.`, ...(due ? [`L'échéance était le ${due}.`] : [])],
+    }),
+    item_approved: (f) => ({ subject: `${f.actor} a approuvé ${f.code}`, lines: [`${f.code} « ${f.title} » est approuvé.`] }),
+    item_changes_requested: (f) => ({
+      subject: `${f.actor} a demandé des modifications sur ${f.code}`,
+      lines: [`${f.actor} a demandé des modifications sur ${f.code} « ${f.title} ». Le motif figure sur l'élément.`],
+    }),
+    item_rejected: (f) => ({
+      subject: `${f.actor} a rejeté ${f.code}`,
+      lines: [`${f.actor} a rejeté ${f.code} « ${f.title} ». Le motif figure sur l'élément.`],
+    }),
+  },
+};
+
+const COMMON: Record<Lang, { open: string; footer: (product: string) => string; settings: string }> = {
+  en: {
+    open: 'Open it',
+    footer: (product) => `You receive this email from ${product}.`,
+    settings: 'Choose which emails you get',
+  },
+  fr: {
+    open: "L'ouvrir",
+    footer: (product) => `Vous recevez cet e-mail de ${product}.`,
+    settings: 'Choisir les e-mails que vous recevez',
+  },
+};
+
+/** One notification as an email in the reader's language (US-315). */
+export function renderEmail(facts: EmailFacts, to: string): Email {
+  const due = facts.dueAt
+    ? new Intl.DateTimeFormat(facts.lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(facts.dueAt)
+    : '';
+  const { subject, lines } = TEXTS[facts.lang][facts.kind](facts, due);
+  const common = COMMON[facts.lang];
+  const text = [...lines, '', `${common.open}: ${facts.link}`, '', '--', common.footer(facts.productName), `${common.settings}: ${facts.settingsLink}`].join('\n');
+  const html = [
+    ...lines.map((l) => `<p>${escape(l)}</p>`),
+    `<p><a href="${escape(facts.link)}">${escape(common.open)}</a></p>`,
+    `<hr><p style="color:#666;font-size:12px">${escape(common.footer(facts.productName))}<br><a href="${escape(facts.settingsLink)}">${escape(common.settings)}</a></p>`,
+  ].join('\n');
+  return { to, subject: `[${facts.productName}] ${subject}`, text, html };
+}
+
+function escape(value: string) {
+  return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+}

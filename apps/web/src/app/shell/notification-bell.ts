@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CommentsApi, type AppNotification } from '../core/comments.api';
 import { CompanyStore } from '../core/company.store';
@@ -13,7 +13,7 @@ const REFRESH_MS = 60_000;
 /** The header's notification list: mentions (US-216), review requests, reminders and decisions (F3.3). */
 @Component({
   selector: 'app-notification-bell',
-  imports: [DatePipe, MatButtonModule, MatMenuModule, TranslocoDirective],
+  imports: [DatePipe, MatButtonModule, MatMenuModule, RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       <button
@@ -47,6 +47,7 @@ const REFRESH_MS = 60_000;
         } @empty {
           <p class="none">{{ t('notifications.none') }}</p>
         }
+        <a mat-menu-item routerLink="/notification-settings" class="settings-link">{{ t('notifications.settingsLink') }}</a>
       </mat-menu>
     </ng-container>
   `,
@@ -58,6 +59,7 @@ const REFRESH_MS = 60_000;
     .line, .excerpt, .when { display: block; line-height: 1.4; }
     .excerpt { font-size: 13px; color: var(--mat-sys-on-surface-variant); }
     .when { font-size: 12px; color: var(--mat-sys-on-surface-variant); }
+    .settings-link { border-top: 1px solid var(--mat-sys-outline-variant); font-size: 13px; }
     .none { padding: 8px 16px; margin: 0; color: var(--mat-sys-on-surface-variant); }
   `,
 })

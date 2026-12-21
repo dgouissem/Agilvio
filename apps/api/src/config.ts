@@ -39,6 +39,20 @@ const schema = z.object({
   FILE_SCAN: z.enum(['defender', 'skip']).default('defender'),
   /** How often the API looks for overdue reviews to remind (US-314); 0 turns it off. */
   REVIEW_REMINDER_MINUTES: z.coerce.number().int().min(0).max(1440).default(60),
+  /**
+   * Notification emails (US-315) go through any standard SMTP server.
+   * Locally Mailpit catches them (http://localhost:8025). The provider for
+   * Azure is chosen at deployment (decision of 2026-12-20).
+   */
+  SMTP_HOST: z.string().default('localhost'),
+  SMTP_PORT: z.coerce.number().int().default(1025),
+  /** true: TLS from the start (port 465); false: STARTTLS when offered. */
+  SMTP_SECURE: z.stringbool().default(false),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  MAIL_FROM: z.string().default('Delivery Platform (pilot) <no-reply@delivery-platform.local>'),
+  /** How often waiting notification emails are sent; 0 turns email off. */
+  EMAIL_NOTIFICATION_MINUTES: z.coerce.number().int().min(0).max(60).default(1),
   INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
 });
 

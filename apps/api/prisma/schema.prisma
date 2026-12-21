@@ -62,6 +62,7 @@ model Tenant {
   approvalStageRules ApprovalStageRule[]
   approvalSteps      ApprovalStep[]
   reviews            Review[]
+  notificationPrefs  NotificationPreference[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -426,21 +427,26 @@ model Comment {
 /// Something a person should know about, shown in the app (US-216: a
 /// mention). Each person sees only their own.
 model Notification {
-  id        String    @id @default(uuid()) @db.Uuid
-  tenantId  String    @map("tenant_id") @db.Uuid
-  userId    String    @map("user_id") @db.Uuid
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @map("tenant_id") @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
   /// mention, review_requested, review_invited, review_reminder,
   /// item_approved, item_changes_requested or item_rejected
-  kind      String
-  actorId   String    @map("actor_id") @db.Uuid
-  itemId    String?   @map("item_id") @db.Uuid
-  commentId String?   @map("comment_id") @db.Uuid
-  readAt    DateTime? @map("read_at") @db.Timestamptz(3)
-  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  kind       String
+  actorId    String    @map("actor_id") @db.Uuid
+  itemId     String?   @map("item_id") @db.Uuid
+  commentId  String?   @map("comment_id") @db.Uuid
+  readAt     DateTime? @map("read_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  /// Email copy (US-315): pending, sending, sent, skipped (turned off) or
+  /// failed. Each notification is emailed at most once.
+  emailState String    @default("pending") @map("email_state")
+  emailedAt  DateTime? @map("emailed_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
 
   @@index([tenantId, userId, createdAt])
+  @@index([tenantId, emailState])
   @@map("notifications")
 }
 
@@ -567,4 +573,18 @@ model Review {
   @@index([tenantId, itemId, versionNumber, round])
   @@index([tenantId, userId, status])
   @@map("reviews")
+}
+
+/// A person's email choice for one kind of notification in one company
+/// (US-316). No row means email is on; in-app notifications are always on.
+model NotificationPreference {
+  tenantId String  @map("tenant_id") @db.Uuid
+  userId   String  @map("user_id") @db.Uuid
+  kind     String
+  email    Boolean
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@id([tenantId, userId, kind])
+  @@map("notification_preferences")
 }
