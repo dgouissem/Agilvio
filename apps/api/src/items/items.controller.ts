@@ -3,6 +3,7 @@ import { PermissionGuard } from '../access/permission.guard.js';
 import { Requires } from '../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../common/request-context.js';
 import { TenantGuard } from '../tenancy/tenant.guard.js';
+import { CommentsService } from './comments.service.js';
 import { ItemMovesService } from './item-moves.service.js';
 import { ItemsService } from './items.service.js';
 
@@ -16,6 +17,7 @@ export class ItemsController {
   constructor(
     private readonly items: ItemsService,
     private readonly moves: ItemMovesService,
+    private readonly comments: CommentsService,
   ) {}
 
   @Get()
@@ -129,5 +131,49 @@ export class ItemsController {
     @Param('number', ParseIntPipe) number: number,
   ) {
     return this.moves.version(ctx, projectId, itemId, number);
+  }
+
+  /** Comments on the item and its fields (US-215). */
+  @Get(':itemId/comments')
+  @Requires({ on: 'project', action: 'view' })
+  listComments(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.comments.list(ctx, projectId, itemId);
+  }
+
+  @Post(':itemId/comments')
+  @Requires({ on: 'project', action: 'view' })
+  addComment(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Body() body: unknown,
+  ) {
+    return this.comments.add(ctx, projectId, itemId, body);
+  }
+
+  @Post(':itemId/comments/:commentId/resolve')
+  @Requires({ on: 'project', action: 'view' })
+  resolveComment(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Param('commentId', ParseUUIDPipe) commentId: string,
+  ) {
+    return this.comments.setResolved(ctx, projectId, itemId, commentId, true);
+  }
+
+  @Post(':itemId/comments/:commentId/reopen')
+  @Requires({ on: 'project', action: 'view' })
+  reopenComment(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Param('commentId', ParseUUIDPipe) commentId: string,
+  ) {
+    return this.comments.setResolved(ctx, projectId, itemId, commentId, false);
   }
 }

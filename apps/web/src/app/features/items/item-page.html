@@ -126,6 +126,16 @@
           [errors]="errorsFor(field.key)"
           (valueChange)="setField(field.key, $event)"
         />
+        <app-comments
+          [comments]="commentsFor(field.key)"
+          [field]="field.key"
+          [members]="people()"
+          [canComment]="canComment()"
+          [open]="highlightField() === field.key"
+          [highlight]="comment() ?? null"
+          (add)="addComment($event)"
+          (resolve)="resolveComment($event)"
+        />
       }
 
       <div class="actions" aria-live="polite">
@@ -177,6 +187,21 @@
         }
       </div>
     </form>
+
+    <section class="record" aria-labelledby="comments-heading">
+      <h2 id="comments-heading">{{ t('comments.itemTitle') }}</h2>
+      @if (commentError(); as key) {
+        <p role="alert" class="error">{{ t(key) }}</p>
+      }
+      <app-comments
+        [comments]="commentsFor(null)"
+        [members]="people()"
+        [canComment]="canComment()"
+        [highlight]="comment() ?? null"
+        (add)="addComment($event)"
+        (resolve)="resolveComment($event)"
+      />
+    </section>
 
     <section class="record" aria-labelledby="versions-heading">
       <h2 id="versions-heading">{{ t('items.versions.title') }}</h2>

@@ -40,7 +40,8 @@
     "MOVE_NOT_ALLOWED": "This step is not possible from the item's current status. Reload to see where it stands.",
     "OWNER_ONLY": "Only the item's owner can do this.",
     "CHECKS_FAILED": "Fix the problems listed before you submit.",
-    "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish."
+    "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish.",
+    "RESOLVE_THREAD_START": "Resolve the first comment of the thread."
   },
   "shell": {
     "company": "Company",
@@ -220,7 +221,10 @@
       "item_reopened": "Item reopened",
       "item_superseded": "Version superseded",
       "item_blocked": "Item marked as blocked",
-      "item_unblocked": "Blocked cleared"
+      "item_unblocked": "Blocked cleared",
+      "comment_added": "Comment added",
+      "comment_resolved": "Comment resolved",
+      "comment_reopened": "Comment reopened"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -233,7 +237,8 @@
       "SsoConnection": "Microsoft sign-in",
       "Item": "Item",
       "TenantList": "Company list",
-      "ItemFile": "File"
+      "ItemFile": "File",
+      "Comment": "Comment"
     }
   },
   "people": {
@@ -622,5 +627,30 @@
       "no_measurable_outcome": "No success measure, and the desired outcome has no number in it. Reviewers may ask how success will be measured.",
       "date_soon": "The requested date is less than 30 days away."
     }
+  },
+  "comments": {
+    "count": "{{count}} comment(s), {{open}} open",
+    "add": "Comment",
+    "addItem": "Comment on the whole item",
+    "itemTitle": "Comments on the whole item",
+    "none": "No comments yet.",
+    "reply": "Reply",
+    "resolve": "Resolve",
+    "reopen": "Reopen",
+    "resolvedBy": "Resolved by {{name}}",
+    "hide": "Hide comments",
+    "label": "Your comment",
+    "replyLabel": "Your reply",
+    "post": "Post",
+    "mentionHint": "Type @ and a name to mention a colleague; they will be notified.",
+    "mentionList": "People you can mention",
+    "failed": "Couldn't post the comment. Your text is kept; try again."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications, {{count}} unread",
+    "readAll": "Mark all as read",
+    "none": "Nothing new.",
+    "mention": "{{name}} mentioned you on {{code}}"
   }
 }

@@ -11,11 +11,12 @@ import { APP_SETTINGS, type AppLanguage } from '../app-settings';
 import { AuthService } from '../core/auth.service';
 import { CompanyStore } from '../core/company.store';
 import { WorkSignIn } from '../features/welcome/work-sign-in';
+import { NotificationBell } from './notification-bell';
 
 /** Header with product name, active company, language and sign-out. */
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective, WorkSignIn],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule, MatSelectModule, MatFormFieldModule, TranslocoDirective, WorkSignIn, NotificationBell],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })

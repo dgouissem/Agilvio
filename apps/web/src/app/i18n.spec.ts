@@ -87,6 +87,9 @@ describe('audit log labels', () => {
     'item.superseded',
     'item.blocked',
     'item.unblocked',
+    'comment.added',
+    'comment.resolved',
+    'comment.reopened',
   ];
 
   it('every audited action has a label in both languages', () => {

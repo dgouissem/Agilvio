@@ -56,6 +56,8 @@ model Tenant {
   itemCounters       ItemCounter[]
   itemFiles          ItemFile[]
   itemHistory        ItemHistory[]
+  comments           Comment[]
+  notifications      Notification[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -258,6 +260,7 @@ model Item {
   versions ItemVersion[]
   files    ItemFile[]
   history  ItemHistory[]
+  comments Comment[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -385,4 +388,51 @@ model ItemFile {
   @@unique([tenantId, id])
   @@index([tenantId, itemId])
   @@map("item_files")
+}
+
+/// A comment on an item, on the whole item or on one field (US-215).
+/// Replies point to the comment they answer (one level).
+model Comment {
+  id            String    @id @default(uuid()) @db.Uuid
+  tenantId      String    @map("tenant_id") @db.Uuid
+  itemId        String    @map("item_id") @db.Uuid
+  /// The version that was current when the comment was written.
+  versionNumber Int       @map("version_number")
+  /// A form field key; null for the whole item.
+  field         String?
+  parentId      String?   @map("parent_id") @db.Uuid
+  body          String
+  authorId      String    @map("author_id") @db.Uuid
+  /// People mentioned with @ (US-216).
+  mentionIds    String[]  @map("mention_ids") @db.Uuid
+  resolvedAt    DateTime? @map("resolved_at") @db.Timestamptz(3)
+  resolvedById  String?   @map("resolved_by") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@unique([tenantId, id])
+  @@index([tenantId, itemId, createdAt])
+  @@map("comments")
+}
+
+/// Something a person should know about, shown in the app (US-216: a
+/// mention). Each person sees only their own.
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  /// mention
+  kind      String
+  actorId   String    @map("actor_id") @db.Uuid
+  itemId    String?   @map("item_id") @db.Uuid
+  commentId String?   @map("comment_id") @db.Uuid
+  readAt    DateTime? @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@index([tenantId, userId, createdAt])
+  @@map("notifications")
 }
