@@ -98,3 +98,19 @@ table.rows td app-form-field mat-form-field {
   border-left: 3px solid var(--mat-sys-primary);
   background: var(--mat-sys-surface-container-low);
 }
+.example {
+  margin: 2px 0 8px;
+  font-size: 0.85rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+.example summary {
+  cursor: pointer;
+  color: var(--mat-sys-primary, #005cbb);
+  width: fit-content;
+}
+.example p {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-left: 3px solid rgba(0, 0, 0, 0.15);
+  white-space: pre-line;
+}

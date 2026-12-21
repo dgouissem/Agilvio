@@ -22,6 +22,10 @@
         }
       </div>
     }
+    <details class="stage-guide">
+      <summary>{{ t('help.showGuide') }}</summary>
+      <app-stage-guide [stage]="d.form.key" />
+    </details>
     @if (readonly()) {
       <p class="note">{{ t('items.readOnly') }}</p>
     }

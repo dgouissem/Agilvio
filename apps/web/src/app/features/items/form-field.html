@@ -2,6 +2,8 @@
   @let f = field();
   @let label = t(labelKey());
   @let help = helpKey() && t(helpKey()!) !== helpKey() ? t(helpKey()!) : '';
+  @let exampleKey = helpKey()?.endsWith('.help') ? helpKey()!.slice(0, -5) + '.example' : null;
+  @let example = !compact() && exampleKey && t(exampleKey) !== exampleKey ? t(exampleKey) : '';
   @switch (f.type) {
     @case ('short_text') {
       <mat-form-field [class.cell]="compact()">
@@ -295,6 +297,12 @@
         }
       </fieldset>
     }
+  }
+  @if (example) {
+    <details class="example">
+      <summary>{{ t('help.example') }}</summary>
+      <p>{{ example }}</p>
+    </details>
   }
   @for (e of ownErrors(); track e.code) {
     <p class="error" role="alert">{{ t('formErrors.' + e.code) }}</p>

@@ -104,6 +104,12 @@ export class KeycloakProvisioner implements IdentityProvisioner {
     if (existing) await this.raw('DELETE', `/identity-provider/instances/${encodeURIComponent(alias)}`);
   }
 
+  /** Deletes a sign-in account for good (US-419, company erasure). Gone already is fine. */
+  async deleteAccount(subject: string): Promise<void> {
+    const existing = await this.find(`/users/${encodeURIComponent(subject)}`);
+    if (existing) await this.raw('DELETE', `/users/${encodeURIComponent(subject)}`);
+  }
+
   redirectUri(alias: string): string {
     return `${this.config.OIDC_ISSUER}/broker/${alias}/endpoint`;
   }

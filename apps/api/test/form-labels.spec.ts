@@ -58,3 +58,24 @@ describe.each(languages)('check messages in %s', (_lang, tree) => {
     expect(missing).toEqual([]);
   });
 });
+
+/** Field types a person types into, where an example shows what good looks like. */
+const TYPED = new Set(['short_text', 'long_text', 'list', 'repeatable', 'number']);
+
+describe.each(languages)('help in %s (US-418)', (_lang, tree) => {
+  it.each(allForms().map((f) => [`${f.key} v${f.version}`, f] as const))('%s: every field has help', (_name, form) => {
+    const missing = form.fields.filter((f) => !String(lookup(tree, ['forms', form.key, 'fields', f.key, 'help']) ?? '').trim());
+    expect(missing.map((f) => f.key)).toEqual([]);
+  });
+
+  it.each(allForms().map((f) => [`${f.key} v${f.version}`, f] as const))('%s: every typed field has an example', (_name, form) => {
+    const needs = form.fields.filter((f) => TYPED.has(f.type) || (f.type === 'derived_choice' && f.allowOther));
+    const missing = needs.filter((f) => !String(lookup(tree, ['forms', form.key, 'fields', f.key, 'example']) ?? '').trim());
+    expect(missing.map((f) => f.key)).toEqual([]);
+  });
+
+  it.each(allForms().map((f) => [f.key, f] as const))('%s has a stage guide', (_name, form) => {
+    const parts = ['purpose', 'writer', 'approver', 'tips', 'next'];
+    expect(parts.filter((p) => typeof lookup(tree, ['forms', form.key, 'guide', p]) !== 'string')).toEqual([]);
+  });
+});

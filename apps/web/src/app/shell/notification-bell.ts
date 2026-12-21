@@ -22,11 +22,11 @@ const REFRESH_MS = 60_000;
         class="bell"
         [matMenuTriggerFor]="menu"
         (menuOpened)="refresh()"
-        [attr.aria-label]="t('notifications.open', { count: unread() })"
       >
-        <span aria-hidden="true">{{ t('notifications.title') }}</span>
+        <!-- The name read out is the visible text, plus "unread" (WCAG 2.5.3). -->
+        {{ t('notifications.title') }}
         @if (unread()) {
-          <span class="badge" aria-hidden="true">{{ unread() }}</span>
+          <span class="badge">{{ unread() }}</span><span class="sr"> {{ t('notifications.unread') }}</span>
         }
       </button>
       <mat-menu #menu="matMenu" class="notifications-menu" xPosition="before">
@@ -57,6 +57,7 @@ const REFRESH_MS = 60_000;
     .entry { height: auto; min-height: 48px; padding-top: 8px; padding-bottom: 8px; white-space: normal; }
     .entry.unread .line { font-weight: 600; }
     .line, .excerpt, .when { display: block; line-height: 1.4; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .excerpt { font-size: 13px; color: var(--mat-sys-on-surface-variant); }
     .when { font-size: 12px; color: var(--mat-sys-on-surface-variant); }
     .settings-link { border-top: 1px solid var(--mat-sys-outline-variant); font-size: 13px; }

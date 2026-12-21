@@ -1,0 +1,6 @@
+{
+  "elkjs": {
+    "licence": "EPL-2.0",
+    "reason": "Weak copyleft. Comes with the Prisma command-line tool (Prisma Studio graph layout); used unmodified, not part of the API or the web app."
+  }
+}
