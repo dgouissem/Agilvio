@@ -67,6 +67,7 @@ model Tenant {
   projectRecords     ProjectRecord[]
   recordLinks        RecordLink[]
   itemLinks          ItemLink[]
+  exports            Export[]
 
   @@map("tenants")
 }
@@ -127,12 +128,15 @@ model Project {
   tenantId  String   @map("tenant_id") @db.Uuid
   key       String
   name      String
+  /// Language documents are exported in unless the person picks one (US-416).
+  language  Language?
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   tenant  Tenant              @relation(fields: [tenantId], references: [id])
   members ProjectMembership[]
   items   Item[]
   records ProjectRecord[]
+  exports Export[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, key])
@@ -273,6 +277,7 @@ model Item {
   records  RecordLink[]
   linksOut ItemLink[]   @relation("linkFrom")
   linksIn  ItemLink[]   @relation("linkTo")
+  exports  Export[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -668,4 +673,35 @@ model ItemLink {
   @@unique([fromItemId, toItemId, type])
   @@index([tenantId, toItemId])
   @@map("item_links")
+}
+
+/// One Markdown export of an item or of a whole stage (US-415 to US-417).
+/// Keeps the template version and language it was made with, the item
+/// versions it holds, and the file itself. Never changed or removed.
+model Export {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenantId        String   @map("tenant_id") @db.Uuid
+  projectId       String   @map("project_id") @db.Uuid
+  /// item or stage
+  scope           String
+  stage           String
+  itemId          String?  @map("item_id") @db.Uuid
+  /// Only approved versions were exported.
+  approvedOnly    Boolean  @default(false) @map("approved_only")
+  language        Language
+  templateVersion Int      @map("template_version")
+  /// The item versions in the file: [{ itemId, code, versionNumber, status }].
+  sources         Json
+  fileName        String   @map("file_name")
+  content         String
+  sha256          String
+  createdById     String   @map("created_by") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item?   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, projectId, createdAt])
+  @@map("exports")
 }

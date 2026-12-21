@@ -23,6 +23,8 @@ export interface ProjectSummary {
   id: string;
   key: string;
   name: string;
+  /** Language this project's documents are exported in; null follows each person (US-416). */
+  language?: 'en' | 'fr' | null;
   createdAt: string;
   myRoles?: ProjectRole[];
   iAmProjectAdmin?: boolean;

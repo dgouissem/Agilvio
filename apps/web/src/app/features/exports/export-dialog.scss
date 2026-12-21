@@ -1,0 +1,8 @@
+.full { width: 100%; min-width: 380px; display: block; }
+.intro { margin-top: 0; }
+h3 { margin: 20px 0 8px; font-size: 1rem; }
+.earlier { list-style: none; padding: 0; margin: 0; }
+.earlier li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.muted { color: rgba(0, 0, 0, 0.6); font-size: 0.85rem; }
+.error { color: #b3261e; }
+.approved { display: block; margin-top: 12px; }

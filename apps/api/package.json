@@ -12,6 +12,7 @@
     "db:seed-dev": "tsx scripts/seed-dev.ts",
     "tenant:create": "tsx scripts/create-tenant.ts",
     "operator:set": "tsx scripts/set-operator.ts",
+    "export:template": "tsx scripts/export-template.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit"

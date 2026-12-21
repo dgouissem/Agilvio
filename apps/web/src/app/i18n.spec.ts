@@ -104,6 +104,8 @@ describe('audit log labels', () => {
     'record.unlinked',
     'item_link.added',
     'item_link.removed',
+    'export.created',
+    'project.settings.changed',
   ];
 
   it('every audited action has a label in both languages', () => {

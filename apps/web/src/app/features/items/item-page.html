@@ -12,6 +12,7 @@
       @if (d.item.blockedReason) {
         <span class="blocked" role="status">{{ t('items.blocked.flag') }}</span>
       }
+      <button mat-stroked-button type="button" class="export" (click)="exportItem()">{{ t('exports.button') }}</button>
     </header>
     @if (d.item.blockedReason; as reason) {
       <div class="blocked-note">

@@ -59,3 +59,16 @@
   margin: 8px 0 4px;
   font-size: 13px;
 }
+.section-head {
+  gap: 8px;
+}
+.section-head h2 {
+  margin-right: auto;
+}
+.language {
+  margin: 8px 0 16px;
+  max-width: 360px;
+}
+.language mat-form-field {
+  width: 100%;
+}

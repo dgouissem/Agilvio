@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { PermissionGuard } from '../access/permission.guard.js';
 import { NoPermissionNeeded, Requires } from '../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../common/request-context.js';
@@ -26,6 +26,12 @@ export class ProjectsController {
   @Requires({ on: 'project', action: 'view' })
   get(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) id: string) {
     return this.projects.get(ctx, id);
+  }
+
+  @Patch(':id')
+  @Requires({ on: 'project', action: 'administer' })
+  setSettings(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) id: string, @Body() body: unknown) {
+    return this.projects.setSettings(ctx, id, body);
   }
 
   @Get(':id/members')

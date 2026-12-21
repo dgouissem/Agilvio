@@ -25,6 +25,7 @@ import { TracePanel } from './trace-panel';
 import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
+import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 import { NewItemDialog, type NewItemData } from './new-item-dialog';
 
@@ -360,6 +361,14 @@ export class ItemPage {
 
   protected async unblock() {
     await this.move(() => this.items.unblock(this.id(), this.itemId()));
+  }
+
+  /** Markdown export of this item (US-415). */
+  protected exportItem() {
+    const d = this.detail();
+    if (!d) return;
+    const data: ExportDialogData = { projectId: this.id(), itemId: d.item.id, itemCode: d.item.code };
+    this.dialog.open(ExportDialog, { data });
   }
 
   private ask(data: MoveDialogData): Promise<string | undefined> {
