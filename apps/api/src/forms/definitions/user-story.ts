@@ -34,8 +34,8 @@ export const USER_STORY_V1: FormDefinition = {
     { key: 'story_points', type: 'choice', choices: { list: 'story_points' } },
     { key: 'ready_checklist', type: 'checklist', items: { tenantList: 'definition_of_ready' } },
     { key: 'business_analyst', type: 'person' },
-    { key: 'design_links', type: 'list', maxLength: 500 },
-    { key: 'iteration', type: 'short_text', maxLength: 60 },
+    { key: 'design_links', type: 'list', maxLength: 500, noAiDraft: true },
+    { key: 'iteration', type: 'short_text', maxLength: 60, noAiDraft: true },
     ...SHARED_TAIL,
   ],
   checks: [

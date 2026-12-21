@@ -1,0 +1,188 @@
+<ng-container *transloco="let t">
+  @if (availability(); as a) {
+    @if (a.available) {
+      <section class="ai" aria-labelledby="ai-help-heading">
+        <h2 id="ai-help-heading">{{ t('aiHelp.title') }} <span class="badge">{{ t('aiHelp.badge') }}</span></h2>
+        <p class="note">{{ t('aiHelp.intro') }}</p>
+        @if (a.usage.warning) {
+          <p class="note warn">{{ t('ai.nearLimit') }}</p>
+        }
+
+        <div class="tools">
+          <form class="tool" (submit)="$event.preventDefault(); explain()">
+            <h3>{{ t('aiHelp.explain.title') }}</h3>
+            <mat-form-field>
+              <mat-label>{{ t('aiHelp.explain.about') }}</mat-label>
+              <mat-select [value]="explainField()" (selectionChange)="explainField.set($event.value)">
+                <mat-option value="">{{ t('aiHelp.explain.wholeStage', { stage: t('forms.' + stage() + '.title') }) }}</mat-option>
+                @for (f of fields(); track f.key) {
+                  <mat-option [value]="f.key">{{ t(label(f.key)) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>{{ t('aiHelp.explain.question') }}</mat-label>
+              <input matInput name="question" maxlength="500" [value]="question()" (input)="question.set($any($event.target).value)" />
+            </mat-form-field>
+            <button mat-stroked-button type="submit" [disabled]="busy() !== null">
+              {{ busy() === 'explain' ? t('aiHelp.working') : t('aiHelp.explain.button') }}
+            </button>
+          </form>
+
+          @if (canEdit()) {
+            <form class="tool" (submit)="$event.preventDefault(); draft()">
+              <h3>{{ t('aiHelp.draft.title') }}</h3>
+              <mat-form-field>
+                <mat-label>{{ t('aiHelp.draft.what') }}</mat-label>
+                <mat-select [value]="draftField()" (selectionChange)="draftField.set($event.value)">
+                  <mat-option value="">{{ t('aiHelp.draft.allEmpty', { count: emptyDraftable().length }) }}</mat-option>
+                  @for (key of draftable(); track key) {
+                    <mat-option [value]="key">{{ t(label(key)) }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <p class="note">{{ t('aiHelp.draft.hint') }}</p>
+              <button mat-stroked-button type="submit" [disabled]="busy() !== null || (!draftField() && !emptyDraftable().length)">
+                {{ busy() === 'draft' ? t('aiHelp.working') : t('aiHelp.draft.button') }}
+              </button>
+            </form>
+
+            <form class="tool" (submit)="$event.preventDefault(); improve()">
+              <h3>{{ t('aiHelp.improve.title') }}</h3>
+              <mat-form-field>
+                <mat-label>{{ t('aiHelp.improve.field') }}</mat-label>
+                <mat-select [value]="improveField()" (selectionChange)="improveField.set($event.value)">
+                  @for (key of improvableNow(); track key) {
+                    <mat-option [value]="key">{{ t(label(key)) }}</mat-option>
+                  } @empty {
+                    <mat-option disabled value="">{{ t('aiHelp.improve.noText') }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>{{ t('aiHelp.improve.mode') }}</mat-label>
+                <mat-select [value]="improveMode()" (selectionChange)="improveMode.set($event.value)">
+                  @for (m of modes; track m) {
+                    <mat-option [value]="m">{{ t('aiHelp.modes.' + m) }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <button mat-stroked-button type="submit" [disabled]="busy() !== null || !improveField()">
+                {{ busy() === 'improve' ? t('aiHelp.working') : t('aiHelp.improve.button') }}
+              </button>
+            </form>
+          }
+        </div>
+
+        @if (error(); as key) {
+          <p role="alert" class="error">{{ t(key) }}</p>
+        }
+
+        @if (answer(); as text) {
+          <div class="answer" role="status">
+            <div class="answer-head">
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <span class="note">{{ t('aiHelp.explain.source') }}</span>
+              <button mat-button type="button" (click)="answer.set(null)">{{ t('aiHelp.close') }}</button>
+            </div>
+            <p class="answer-text">{{ text }}</p>
+          </div>
+        }
+
+        @for (s of suggestions(); track s.id) {
+          <article class="suggestion" [attr.aria-label]="t('aiHelp.suggestion.label')">
+            <header>
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <strong>{{ s.kind === 'improve' && s.mode ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) }) : t('aiHelp.suggestion.draft') }}</strong>
+              <span class="note">
+                {{ t('aiHelp.suggestion.sources') }}
+                @for (code of sourceCodes(s); track code) {
+                  <span class="source">{{ code }}</span>
+                } @empty {
+                  {{ t('aiHelp.suggestion.ownText') }}
+                }
+              </span>
+            </header>
+            <p class="note">{{ t('aiHelp.suggestion.check') }}</p>
+
+            @for (key of offered(s); track key) {
+              <div class="field">
+                <mat-checkbox [checked]="choice(s).selected.includes(key)" (change)="toggle(s, key, $event.checked)">
+                  {{ t(label(key)) }}
+                </mat-checkbox>
+                <div class="compare">
+                  <div class="side">
+                    <span class="side-head">{{ t('aiHelp.suggestion.now') }}</span>
+                    @switch (kind(key)) {
+                      @case ('text') {
+                        <p class="value">{{ text(s.original[key]) || t('aiHelp.suggestion.empty') }}</p>
+                      }
+                      @case ('lines') {
+                        <ul class="value">
+                          @for (l of lines(s.original[key]); track $index) { <li>{{ l }}</li> } @empty { <li class="note">{{ t('aiHelp.suggestion.empty') }}</li> }
+                        </ul>
+                      }
+                      @default {
+                        <ul class="value">
+                          @for (r of rows(s.original[key], key); track $index) {
+                            <li>@for (c of r; track c[0]) { <span>{{ t(columnLabel(key, c[0])) }}: {{ c[1] }}</span>@if (!$last) { · } }</li>
+                          } @empty { <li class="note">{{ t('aiHelp.suggestion.empty') }}</li> }
+                        </ul>
+                      }
+                    }
+                  </div>
+                  <div class="side suggested">
+                    <span class="side-head">{{ t('aiHelp.suggestion.suggested') }}</span>
+                    @switch (kind(key)) {
+                      @case ('none') {
+                        <ul class="value">
+                          @for (r of rows(s.proposed[key], key); track $index) {
+                            <li>@for (c of r; track c[0]) { <span>{{ t(columnLabel(key, c[0])) }}: {{ c[1] }}</span>@if (!$last) { · } }</li>
+                          }
+                        </ul>
+                      }
+                      @default {
+                        <mat-form-field class="edit" subscriptSizing="dynamic">
+                          <mat-label>{{ t(kind(key) === 'lines' ? 'aiHelp.suggestion.editLines' : 'aiHelp.suggestion.edit') }}</mat-label>
+                          <textarea matInput rows="4" [value]="editText(s, key)" (input)="edit(s, key, $any($event.target).value)"></textarea>
+                        </mat-form-field>
+                      }
+                    }
+                  </div>
+                </div>
+              </div>
+            } @empty {
+              <p class="note">{{ t('aiHelp.suggestion.nothing') }}</p>
+            }
+
+            @if (s.openQuestions.length) {
+              <div class="questions">
+                <strong>{{ t('aiHelp.suggestion.openQuestions') }}</strong>
+                <ul>
+                  @for (q of s.openQuestions; track $index) { <li>{{ q }}</li> }
+                </ul>
+              </div>
+            }
+
+            <div class="buttons">
+              <button mat-button type="button" [disabled]="busy() !== null" (click)="reject(s)">{{ t('aiHelp.suggestion.reject') }}</button>
+              <button mat-button type="button" [disabled]="busy() !== null" (click)="askAgain(s)">
+                {{ busy() === 'again-' + s.id ? t('aiHelp.working') : t('aiHelp.suggestion.again') }}
+              </button>
+              @if (offered(s).length > 1) {
+                <button mat-stroked-button type="button" [disabled]="busy() !== null || !choice(s).selected.length" (click)="accept(s, false)">
+                  {{ t('aiHelp.suggestion.acceptSelected', { count: choice(s).selected.length }) }}
+                </button>
+              }
+              <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, offered(s).length === 1 ? false : true)">
+                {{ t(offered(s).length > 1 ? 'aiHelp.suggestion.acceptAll' : 'aiHelp.suggestion.accept') }}
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    } @else if (a.reason === 'AI_LIMIT_REACHED') {
+      <p class="note ai-paused">{{ t('aiHelp.paused') }}</p>
+    }
+  }
+</ng-container>

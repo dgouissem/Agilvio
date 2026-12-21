@@ -1,0 +1,473 @@
+import {
+  BadGatewayException,
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  HttpException,
+  Injectable,
+  NotFoundException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
+import { z } from 'zod';
+import { PermissionService } from '../../access/permission.service.js';
+import { STAGES, type Stage } from '../../access/permissions.js';
+import { AuditService } from '../../audit/audit.service.js';
+import type { TenantContext } from '../../common/request-context.js';
+import { TenantDb } from '../../db/tenant-db.service.js';
+import { formVersion } from '../../forms/registry.js';
+import type { FormDefinition } from '../../forms/types.js';
+import { Prisma } from '../../generated/prisma/client.js';
+import { FROM_PARENT, parentIds } from '../../items/parents.js';
+import { AiService, parse, type AiItemMaterial, type AiResult, type AiSource } from '../ai.service.js';
+import { KNOWLEDGE } from '../generated/knowledge.js';
+import { fieldText, stageText, type Knowledge } from '../knowledge.js';
+import { draftableFields, fieldsText, improvableField, itemText, readDraftAnswer, shapeFor, valueText, type DraftableField } from './fields.js';
+import { readStyle, styleInput, styleText } from './style.js';
+
+type Lang = 'en' | 'fr';
+const LANGUAGE_NAME: Record<Lang, string> = { en: 'English', fr: 'French' };
+const lang = (l: string): Lang => (l === 'fr' ? 'fr' : 'en');
+
+/** Versions a person can still change (as on the item page). */
+const EDITABLE = new Set(['draft', 'changes_requested']);
+/** Approved parents and grandparents an AI draft may read. */
+const MAX_SOURCES = 12;
+
+export const IMPROVE_MODES = ['clearer', 'shorter', 'more_precise'] as const;
+const GOAL: Record<(typeof IMPROVE_MODES)[number], string> = {
+  clearer: 'clearer: easy to understand on first reading, in plain words',
+  shorter: 'shorter: about half as long, keeping everything that matters',
+  more_precise: 'more precise: concrete and checkable, without vague words such as "fast", "easy" or "etc."',
+};
+
+const explainInput = z.object({
+  stage: z.enum(STAGES),
+  field: z.string().max(60).optional(),
+  question: z.string().trim().max(500).optional(),
+  language: z.enum(['en', 'fr']),
+});
+const draftInput = z.object({
+  /** One field, or several; left out: every draftable field that is still empty. */
+  fields: z.array(z.string().max(60)).max(50).optional(),
+  /** "Ask again": the open suggestion this one replaces. */
+  replaces: z.uuid().optional(),
+});
+const improveInput = z.object({
+  field: z.string().max(60),
+  /** The text on screen, which may be newer than the last autosave. */
+  text: z.string().trim().min(1).max(20_000),
+  mode: z.enum(IMPROVE_MODES),
+  replaces: z.uuid().optional(),
+});
+const decisionInput = z.object({
+  decision: z.enum(['accept', 'reject']),
+  /** For accept: the fields taken; left out, all of them. */
+  fields: z.array(z.string().max(60)).max(50).optional(),
+  /** For accept: values the person changed before accepting. */
+  values: z.record(z.string(), z.unknown()).optional(),
+});
+
+const SUGGESTION_SELECT = {
+  id: true,
+  kind: true,
+  mode: true,
+  aiRequestId: true,
+  versionNumber: true,
+  contentLanguage: true,
+  fieldKeys: true,
+  original: true,
+  proposed: true,
+  openQuestions: true,
+  sources: true,
+  status: true,
+  acceptedFields: true,
+  edited: true,
+  createdAt: true,
+} as const;
+
+interface Editable {
+  item: { id: string; code: string; title: string; stage: Stage };
+  version: { number: number; contentLanguage: string; data: Record<string, unknown> };
+  form: FormDefinition;
+  knowledge: Knowledge[string];
+}
+
+/**
+ * Drafting help (F5.2): explain a stage or field (US-505), draft from the
+ * approved parents (US-506), improve a text (US-507) and the suggestion
+ * panel's choices (US-508), in the company's style (US-509).
+ *
+ * The AI only proposes. A suggestion is stored; the person accepts all or
+ * part of it and their own draft save writes it, like any typing.
+ */
+@Injectable()
+export class AiDraftingService {
+  constructor(
+    private readonly ai: AiService,
+    private readonly db: TenantDb,
+    private readonly permissions: PermissionService,
+    private readonly audit: AuditService,
+  ) {}
+
+  /** Whether AI help is offered in this project now, and why not. */
+  async availability(ctx: TenantContext, projectId: string) {
+    await this.permissions.assertProject(ctx, projectId, 'view', undefined);
+    let reason: string | null = null;
+    try {
+      await this.ai.assertAllowed(ctx, projectId);
+    } catch (e) {
+      if (!(e instanceof HttpException)) throw e;
+      reason = (e.getResponse() as { code?: string }).code ?? 'AI_OFF';
+    }
+    const usage = await this.ai.usageFor(ctx);
+    if (!reason && usage.paused) reason = 'AI_LIMIT_REACHED';
+    return { available: reason === null, reason, usage };
+  }
+
+  async style(ctx: TenantContext) {
+    return this.db.withTenant(ctx, async (tx) => {
+      const s = await tx.tenantSettings.findUniqueOrThrow({ where: { tenantId: ctx.tenantId }, select: { aiStyle: true } });
+      return readStyle(s.aiStyle);
+    });
+  }
+
+  /** US-509: tenant admins set the tone, detail level and glossary. Audited. */
+  async setStyle(ctx: TenantContext, raw: unknown) {
+    const style = parse(styleInput, raw);
+    await this.db.withTenant(ctx, async (tx) => {
+      const before = readStyle((await tx.tenantSettings.findUniqueOrThrow({ where: { tenantId: ctx.tenantId }, select: { aiStyle: true } })).aiStyle);
+      if (JSON.stringify(before) === JSON.stringify(style)) return;
+      await tx.tenantSettings.update({ where: { tenantId: ctx.tenantId }, data: { aiStyle: style } });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'tenant.ai_style_changed',
+        recordType: 'TenantSettings',
+        recordId: ctx.tenantId,
+        correlationId: ctx.correlationId,
+        details: { tone: style.tone, detail: style.detail, glossaryTerms: style.glossary.length, glossaryTermsBefore: before.glossary.length },
+      });
+    });
+    return style;
+  }
+
+  /** US-505: what a stage, or one of its fields, needs, in the person's language. */
+  async explain(ctx: TenantContext, projectId: string, raw: unknown) {
+    const input = parse(explainInput, raw);
+    const knowledge = KNOWLEDGE[input.language][input.stage];
+    const field = input.field ? knowledge.fields[input.field] : undefined;
+    if (input.field && !field) throw new BadRequestException({ code: 'UNKNOWN_FIELD' });
+    const result = await this.ai.run(ctx, {
+      purpose: 'explain',
+      promptId: 'explain-stage',
+      projectId,
+      stage: input.stage,
+      sources: [{ kind: 'knowledge_centre', code: input.field ? `${input.stage}.${input.field}` : input.stage }],
+      values: {
+        style: styleText(await this.style(ctx)),
+        language: LANGUAGE_NAME[input.language],
+        stageTitle: knowledge.title,
+        stageGuide: stageText(knowledge),
+        fieldHelp: field ? `Field: ${fieldText(field)}` : '',
+        question: input.question || '(none: explain what is needed)',
+      },
+    });
+    refusedOrEmpty(result, result.text.trim());
+    return { requestId: result.requestId, text: result.text.trim(), finish: result.finish, usage: result.usage };
+  }
+
+  /** US-506: a first draft of one field or the whole item, from its approved parents. */
+  async draft(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(draftInput, raw);
+    const editable = await this.loadEditable(ctx, projectId, itemId);
+    const { item, version, form, knowledge } = editable;
+    const all = draftableFields(form);
+    let fields: DraftableField[];
+    if (input.fields) {
+      const unknown = input.fields.filter((k) => !all.some((f) => f.key === k));
+      if (unknown.length) throw new BadRequestException({ code: 'NOT_DRAFTABLE', fields: unknown });
+      fields = all.filter((f) => input.fields!.includes(f.key));
+    } else {
+      fields = all.filter((f) => !valueText(version.data[f.key]));
+    }
+    if (!fields.length) throw new ConflictException({ code: 'NOTHING_TO_DRAFT' });
+
+    const parents = await this.approvedParents(ctx, projectId, item.stage, version.data);
+    if (FROM_PARENT[item.stage] && !parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
+    const language = lang(version.contentLanguage);
+    const sources: AiSource[] = [
+      ...parents.map((p) => p.source),
+      { kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number },
+    ];
+    const result = await this.ai.run(ctx, {
+      purpose: 'draft',
+      promptId: 'draft-item',
+      projectId,
+      itemId,
+      stage: item.stage,
+      sources,
+      values: {
+        style: styleText(await this.style(ctx)),
+        language: LANGUAGE_NAME[language],
+        stageTitle: knowledge.title,
+        shape: shapeFor(fields),
+        sources: parents.length
+          ? parents.map((p) => this.materialText(p, language)).join('\n\n')
+          : '(no approved items: this stage starts from the current draft)',
+        current: [`Title: ${item.title}`, itemText(version.data, form, knowledge.fields)].filter(Boolean).join('\n'),
+        fields: fieldsText(fields, knowledge.fields),
+      },
+    });
+    const answer = result.finish === 'refused' ? null : readDraftAnswer(result.text, fields);
+    refusedOrEmpty(result, answer && (Object.keys(answer.values).length || answer.openQuestions.length) ? 'ok' : '');
+    return this.saveSuggestion(ctx, editable, projectId, result, {
+      kind: 'draft',
+      fieldKeys: fields.map((f) => f.key),
+      original: Object.fromEntries(fields.flatMap((f) => (version.data[f.key] === undefined ? [] : [[f.key, version.data[f.key]]]))),
+      proposed: answer!.values,
+      openQuestions: answer!.openQuestions,
+      sources,
+      replaces: input.replaces,
+    });
+  }
+
+  /** US-507: the same text, clearer, shorter or more precise, shown next to the original. */
+  async improve(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(improveInput, raw);
+    const editable = await this.loadEditable(ctx, projectId, itemId);
+    const { item, version, form, knowledge } = editable;
+    const field = improvableField(form, input.field);
+    if (!field) throw new BadRequestException({ code: 'NOT_IMPROVABLE' });
+    const help = knowledge.fields[field.key];
+    const sources: AiSource[] = [{ kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number }];
+    const result = await this.ai.run(ctx, {
+      purpose: 'improve',
+      promptId: 'improve-text',
+      projectId,
+      itemId,
+      stage: item.stage,
+      sources,
+      values: {
+        style: styleText(await this.style(ctx)),
+        goal: GOAL[input.mode],
+        language: LANGUAGE_NAME[lang(version.contentLanguage)],
+        fieldLabel: help?.label ?? field.key,
+        fieldHelp: help?.help ?? '',
+        text: input.text,
+      },
+    });
+    const max = field.maxLength ?? (field.type === 'short_text' ? 120 : 20_000);
+    const text = result.finish === 'refused' ? '' : result.text.trim().replace(/^"([\s\S]*)"$/, '$1').slice(0, max);
+    refusedOrEmpty(result, text);
+    return this.saveSuggestion(ctx, editable, projectId, result, {
+      kind: 'improve',
+      mode: input.mode,
+      fieldKeys: [field.key],
+      original: { [field.key]: input.text },
+      proposed: { [field.key]: text },
+      openQuestions: [],
+      sources,
+      replaces: input.replaces,
+    });
+  }
+
+  /** The person's open suggestions on this item (the panel shows them again after a reload). */
+  async openSuggestions(ctx: TenantContext, projectId: string, itemId: string) {
+    await this.permissions.assertProject(ctx, projectId, 'view', undefined);
+    return this.db.withTenant(ctx, (tx) =>
+      tx.aiSuggestion.findMany({
+        where: { projectId, itemId, createdById: ctx.userId, status: 'open' },
+        orderBy: { createdAt: 'desc' },
+        take: 20,
+        select: SUGGESTION_SELECT,
+      }),
+    );
+  }
+
+  /**
+   * US-508: accept all or part (possibly edited) or reject. Every choice is
+   * kept and audited. Accepting returns the values for the person's own
+   * draft save; it does not write the item.
+   */
+  async decide(ctx: TenantContext, projectId: string, itemId: string, suggestionId: string, raw: unknown) {
+    const input = parse(decisionInput, raw);
+    await this.permissions.assertProject(ctx, projectId, 'view', undefined);
+    const suggestion = await this.db.withTenant(ctx, (tx) =>
+      tx.aiSuggestion.findFirst({ where: { id: suggestionId, projectId, itemId, createdById: ctx.userId }, select: SUGGESTION_SELECT }),
+    );
+    if (!suggestion) throw new NotFoundException({ code: 'NOT_FOUND' });
+    if (suggestion.status !== 'open') throw new ConflictException({ code: 'ALREADY_DECIDED', status: suggestion.status });
+    const proposed = suggestion.proposed as Record<string, unknown>;
+
+    let status: 'accepted' | 'partly_accepted' | 'rejected' = 'rejected';
+    let accepted: string[] = [];
+    let applied: Record<string, unknown> | null = null;
+    let edited = false;
+    let code: string;
+    if (input.decision === 'accept') {
+      const editable = await this.loadEditable(ctx, projectId, itemId);
+      code = editable.item.code;
+      if (editable.version.number !== suggestion.versionNumber) throw new ConflictException({ code: 'SUGGESTION_OUTDATED' });
+      const offered = suggestion.fieldKeys.filter((k) => proposed[k] !== undefined);
+      accepted = input.fields ?? offered;
+      if (!accepted.length || accepted.some((k) => !offered.includes(k))) throw new BadRequestException({ code: 'NOT_IN_SUGGESTION' });
+      const values = Object.fromEntries(accepted.map((k) => [k, input.values?.[k] ?? proposed[k]]));
+      // Same shape rules as the AI's own answer: the person's edits are text too.
+      const defs = draftableFields(editable.form).filter((f) => accepted.includes(f.key));
+      const cleaned = readDraftAnswer(JSON.stringify({ fields: values }), defs)?.values ?? {};
+      const empty = accepted.filter((k) => cleaned[k] === undefined);
+      if (empty.length) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: empty.map((field) => ({ field, code: 'WRONG_TYPE' })) });
+      applied = cleaned;
+      edited = accepted.some((k) => JSON.stringify(cleaned[k]) !== JSON.stringify(proposed[k]));
+      status = accepted.length === offered.length ? 'accepted' : 'partly_accepted';
+    } else {
+      code = (await this.db.withTenant(ctx, (tx) => tx.item.findUniqueOrThrow({ where: { id: itemId }, select: { code: true } }))).code;
+    }
+
+    await this.db.withTenant(ctx, async (tx) => {
+      const n = await tx.aiSuggestion.updateMany({
+        where: { id: suggestion.id, status: 'open' },
+        data: { status, acceptedFields: accepted, edited, applied: applied ? (applied as Prisma.InputJsonValue) : Prisma.DbNull, decidedAt: new Date() },
+      });
+      if (n.count !== 1) throw new ConflictException({ code: 'ALREADY_DECIDED' });
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'ai_suggestion.decided',
+        recordType: 'AiSuggestion',
+        recordId: suggestion.id,
+        correlationId: ctx.correlationId,
+        details: { code, itemId, kind: suggestion.kind, status, fields: accepted, edited, aiRequestId: suggestion.aiRequestId },
+      });
+    });
+    return { id: suggestion.id, status, acceptedFields: accepted, edited, applied };
+  }
+
+  /** The item and its current version, if this person may change it now (as for a draft save). */
+  private async loadEditable(ctx: TenantContext, projectId: string, itemId: string): Promise<Editable> {
+    const found = await this.db.withTenant(ctx, (tx) =>
+      tx.item.findFirst({
+        where: { id: itemId, projectId },
+        select: {
+          id: true,
+          code: true,
+          title: true,
+          stage: true,
+          ownerId: true,
+          versions: {
+            orderBy: { number: 'desc' },
+            take: 1,
+            select: { number: true, status: true, contributorIds: true, contentLanguage: true, data: true, formKey: true, formVersion: true },
+          },
+        },
+      }),
+    );
+    const version = found?.versions[0];
+    if (!found || !version || !(STAGES as readonly string[]).includes(found.stage)) throw new NotFoundException({ code: 'NOT_FOUND' });
+    const stage = found.stage as Stage;
+    await this.permissions.assertProject(ctx, projectId, 'edit', stage);
+    if (found.ownerId !== ctx.userId && !version.contributorIds.includes(ctx.userId)) throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
+    if (!EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
+    const form = formVersion(version.formKey, version.formVersion);
+    if (!form) throw new NotFoundException({ code: 'NOT_FOUND' });
+    return {
+      item: { id: found.id, code: found.code, title: found.title, stage },
+      version: { number: version.number, contentLanguage: version.contentLanguage, data: (version.data ?? {}) as Record<string, unknown> },
+      form,
+      knowledge: KNOWLEDGE[lang(version.contentLanguage)][stage],
+    };
+  }
+
+  /**
+   * The approved parents the draft points to, and their approved parents
+   * (an Epic's business requests for a Feature). A parent with no approved
+   * version is left out: drafts are never a source (US-506, US-516).
+   */
+  private async approvedParents(ctx: TenantContext, projectId: string, stage: Stage, data: Record<string, unknown>) {
+    const out: (AiItemMaterial & { code: string })[] = [];
+    const seen = new Set<string>();
+    let level = parentIds(stage, data);
+    for (let depth = 0; depth < 2 && level.length; depth++) {
+      const next: string[] = [];
+      for (const id of level) {
+        if (seen.has(id) || out.length >= MAX_SOURCES) continue;
+        seen.add(id);
+        try {
+          const m = await this.ai.itemMaterial(ctx, projectId, id, { approvedOnly: true });
+          out.push({ ...m, code: m.source.code ?? '' });
+          next.push(...parentIds(m.stage, m.data));
+        } catch (e) {
+          if (e instanceof ConflictException || e instanceof NotFoundException) continue;
+          throw e;
+        }
+      }
+      level = next;
+    }
+    return out;
+  }
+
+  private materialText(m: AiItemMaterial, language: Lang) {
+    const k = KNOWLEDGE[language][m.stage];
+    const form = formVersionFor(m);
+    const body = form ? itemText(m.data, form, k.fields) : '';
+    return `${k.title} ${m.source.code} (approved version ${m.source.versionNumber}): ${m.title}\n${body}`.trim();
+  }
+
+  private async saveSuggestion(
+    ctx: TenantContext,
+    editable: Editable,
+    projectId: string,
+    result: AiResult,
+    s: {
+      kind: 'draft' | 'improve';
+      mode?: string;
+      fieldKeys: string[];
+      original: Record<string, unknown>;
+      proposed: Record<string, unknown>;
+      openQuestions: string[];
+      sources: AiSource[];
+      replaces?: string;
+    },
+  ) {
+    return this.db.withTenant(ctx, async (tx) => {
+      const created = await tx.aiSuggestion.create({
+        data: {
+          tenantId: ctx.tenantId,
+          projectId,
+          itemId: editable.item.id,
+          aiRequestId: result.requestId,
+          kind: s.kind,
+          mode: s.mode ?? null,
+          versionNumber: editable.version.number,
+          contentLanguage: editable.version.contentLanguage,
+          fieldKeys: s.fieldKeys,
+          original: s.original as Prisma.InputJsonValue,
+          proposed: s.proposed as Prisma.InputJsonValue,
+          openQuestions: s.openQuestions,
+          sources: s.sources as unknown as Prisma.InputJsonValue,
+          createdById: ctx.userId,
+        },
+        select: SUGGESTION_SELECT,
+      });
+      if (s.replaces) {
+        // "Ask again": the earlier one is closed as replaced, not as rejected.
+        await tx.aiSuggestion.updateMany({
+          where: { id: s.replaces, itemId: editable.item.id, createdById: ctx.userId, status: 'open' },
+          data: { status: 'replaced', replacedById: created.id, decidedAt: new Date() },
+        });
+      }
+      return { ...created, usage: result.usage, finish: result.finish };
+    });
+  }
+}
+
+/** The approved version's own form: the data was saved against it. */
+function formVersionFor(m: AiItemMaterial) {
+  return formVersion(m.stage, m.formVersion);
+}
+
+/** A refusal or an answer the platform can't use is an error the person sees, with the request id. */
+function refusedOrEmpty(result: AiResult, usable: string) {
+  if (result.finish === 'refused') throw new UnprocessableEntityException({ code: 'AI_REFUSED', requestId: result.requestId });
+  if (!usable) throw new BadGatewayException({ code: 'AI_UNREADABLE_ANSWER', requestId: result.requestId });
+}

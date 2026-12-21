@@ -11,12 +11,13 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AiApi, type AiStatus } from '../../core/ai.api';
 import { CompanyStore } from '../../core/company.store';
 import { EurPipe } from '../../core/eur.pipe';
+import { AiStyleSection } from './ai-style-section';
 import { errorKey } from '../../core/projects.api';
 
-/** Tenant admin: switch AI help on or off after reading the provider's data terms (US-503), and the monthly limit (US-519). */
+/** Tenant admin: switch AI help on or off after reading the provider's data terms (US-503), the monthly limit (US-519) and the writing style (US-509). */
 @Component({
   selector: 'app-ai-section',
-  imports: [EurPipe, DatePipe, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, RouterLink, TranslocoDirective],
+  imports: [AiStyleSection, EurPipe, DatePipe, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, RouterLink, TranslocoDirective],
   templateUrl: './ai-section.html',
   styleUrl: './admin.scss',
 })

@@ -16,6 +16,7 @@
     "prompts:lock": "tsx scripts/prompts.ts lock",
     "prompts:copilot": "tsx scripts/prompts.ts copilot",
     "ai:blind-test": "tsx scripts/ai-blind-test.ts",
+    "ai:knowledge": "tsx scripts/ai-knowledge.ts",
     "company:export": "tsx scripts/company-data.ts export",
     "company:erase": "tsx scripts/company-data.ts erase",
     "test": "vitest run",

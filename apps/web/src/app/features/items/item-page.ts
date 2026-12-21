@@ -18,6 +18,7 @@ import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
+import { AiPanel } from './ai-panel';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
 import { RecordsPanel } from './records-panel';
@@ -42,7 +43,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -250,6 +251,12 @@ export class ItemPage {
 
   protected setField(key: string, value: unknown) {
     this.data.update((d) => ({ ...d, [key]: value }));
+    this.autosave.changed();
+  }
+
+  /** What the person accepted from an AI suggestion: saved like their own typing (US-508). */
+  protected applyAi(values: Record<string, unknown>) {
+    this.data.update((d) => ({ ...d, ...values }));
     this.autosave.changed();
   }
 

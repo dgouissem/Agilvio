@@ -4,6 +4,8 @@ export type ChoiceSource = { list: string } | { tenantList: string };
 
 interface Base {
   key: string;
+  /** AI never drafts this field or column (US-506). */
+  noAiDraft?: true;
   required?: boolean;
   minItems?: number;
   requiredWhen?: { field: string; in: string[] };

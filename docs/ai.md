@@ -1,7 +1,8 @@
 # AI help: provider, switches, prompts and the blind test
 
-Release 2, Epic 5. This page covers F5.1 (US-501 to US-504). Later Features
-(drafting, checks, translation, limits) build on the same pieces.
+Release 2, Epic 5. This page covers F5.1 (US-501 to US-504), F5.5 (US-516
+to US-519) and F5.2 drafting help (US-505 to US-509). Later Features (checks,
+translation) build on the same pieces.
 
 ## How it fits together
 
@@ -123,8 +124,9 @@ Keep the run folder out of the repository: it holds pilot text.
   Tokens issued to the Keycloak clients in `AI_SERVICE_CLIENT_IDS` (default
   `delivery-platform-ai`) are refused on every endpoint with
   `AI_SERVICE_REFUSED`, even with a valid signature. A test also checks that
-  the AI code imports nothing from items, reviews or approvals and writes no
-  item, version, review or comment.
+  the AI code imports nothing from items (except the stage-to-parent map in
+  `items/parents.ts`), reviews or approvals and writes no item, version,
+  review or comment.
 - **Monthly limit (US-519, decision Q7).** Each company starts at EUR 50 a
   month (UTC calendar month). At 80 % the AI section and every AI answer
   carry a warning; at 100 % AI requests are refused with `AI_LIMIT_REACHED`
@@ -133,3 +135,52 @@ Keep the run folder out of the repository: it holds pilot text.
   works while paused. The check runs before each request, so requests
   already running when the limit is reached can finish: the overshoot is at
   most a few requests.
+
+## Drafting help (F5.2, US-505 to US-509)
+
+The item page has an "AI help" panel when AI is on for the company and the
+project (`GET /projects/:id/ai` says whether it is offered and why not). Code:
+`apps/api/src/ai/drafting/`, `apps/web/src/app/features/items/ai-panel.ts`.
+
+- **Ask what this needs (US-505).** Any project member can ask about the
+  whole stage or one field, with an optional question. The answer comes from
+  the knowledge centre text (stage guide, field help and example) in the
+  person's screen language. That text is copied from the web app's
+  translation files into `src/ai/generated/knowledge.ts` by
+  `npm run ai:knowledge -w apps/api`; a test fails when the copy is out of
+  date. Prompt `explain-stage`.
+- **Draft with AI (US-506).** For the owner and contributors of an open
+  draft, on all five stage forms. Without a field chosen it drafts every
+  empty text field; one field can be drafted again even if filled. The
+  sources are the approved parents the draft links to and their approved
+  parents (for a Feature: its Epic and the Epic's business requests), plus
+  the draft itself. A parent with no approved version is never used; if none
+  is approved the answer is `NO_APPROVED_PARENT` and nothing is sent. Only
+  text is drafted: people, links, choices, dates and numbers stay the
+  person's, and fields marked `noAiDraft` in the form definition (target
+  release, iteration, design links, who to ask and the answer of an open
+  question) are never drafted. The AI answers in JSON; the platform keeps
+  only the fields asked for, in their form's shape, and shows what the AI
+  could not find as open questions. Prompt `draft-item`.
+- **Improve a text (US-507).** Clearer, shorter or more precise, on one text
+  field, from the text on screen. Prompt `improve-text`.
+- **Suggestion panel (US-508).** Every draft or rewrite is stored as an
+  `ai_suggestions` row and shown with an AI badge, its sources (item code and
+  approved version) and the current value next to the suggested one. The
+  person ticks the fields to keep, can edit the text first, and accepts the
+  ticked fields or all, rejects, or asks again (the old suggestion closes as
+  `replaced`). Accepting returns the values to the screen, which saves them
+  with the normal draft autosave: the AI never writes the item. Each choice
+  is audited as `ai_suggestion.decided` with the fields kept and whether they
+  were edited; a database trigger keeps a decided suggestion unchanged.
+- **Writing style (US-509).** Settings → AI help → Writing style: tone
+  (plain, formal, friendly), level of detail (brief, standard, detailed) and
+  a glossary of up to 100 terms. Every drafting prompt gets them; the quality
+  checks of F5.3 will use the glossary too. Audited as
+  `tenant.ai_style_changed`. API: `GET|PUT /tenant/ai/style`.
+
+Errors the screen shows: `NO_APPROVED_PARENT`, `NOTHING_TO_DRAFT`,
+`NOT_DRAFTABLE`, `NOT_IMPROVABLE`, `AI_UNREADABLE_ANSWER` (502, the answer
+could not be read), `AI_REFUSED` (422, the provider declined),
+`SUGGESTION_OUTDATED` (the item has a new version since). Every one of these
+requests is still logged in `ai_requests` with its cost.

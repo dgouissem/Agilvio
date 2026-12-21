@@ -71,7 +71,17 @@
     "AI_UNREACHABLE": "The AI provider could not be reached. Try again later.",
     "AI_PROVIDER_ERROR": "The AI provider could not answer. Try again later.",
     "AI_LIMIT_REACHED": "This month's AI budget for the company is used up, so AI is paused until the 1st of next month. A tenant admin can raise the limit in Settings.",
-    "AI_SERVICE_REFUSED": "The AI service can't act in the platform."
+    "AI_SERVICE_REFUSED": "The AI service can't act in the platform.",
+    "NO_APPROVED_PARENT": "AI drafts only from approved parent items. Link an approved parent first.",
+    "NOTHING_TO_DRAFT": "Every text field already has text. Choose one field to draft again.",
+    "NOT_DRAFTABLE": "AI can only draft text fields.",
+    "NOT_IMPROVABLE": "AI can only improve a text field.",
+    "AI_UNREADABLE_ANSWER": "The AI answered in a way the platform could not use. Try again.",
+    "AI_REFUSED": "The AI provider declined this request.",
+    "ALREADY_DECIDED": "This suggestion was already decided.",
+    "SUGGESTION_OUTDATED": "The item has a new version since this suggestion. Ask again.",
+    "NOT_IN_SUGGESTION": "That field is not part of this suggestion.",
+    "UNKNOWN_FIELD": "That field does not exist on this form."
   },
   "shell": {
     "company": "Company",
@@ -281,7 +291,9 @@
       "project_settings_changed": "Changed project settings",
       "tenant_ai_switched": "AI switched on or off for the company",
       "project_ai_switched": "AI switched on or off for a project",
-      "tenant_ai_limit_changed": "Monthly AI limit changed"
+      "tenant_ai_limit_changed": "Monthly AI limit changed",
+      "tenant_ai_style_changed": "AI writing style changed",
+      "ai_suggestion_decided": "AI suggestion decided"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -298,7 +310,8 @@
       "Comment": "Comment",
       "ApprovalRuleSet": "Approval rules",
       "ProjectRecord": "Risk, dependency or decision",
-      "Export": "Export"
+      "Export": "Export",
+      "AiSuggestion": "AI suggestion"
     }
   },
   "people": {
@@ -1708,13 +1721,97 @@
     "noProject": "No project (company set-up)",
     "purposes": {
       "connection_test": "Connection test",
-      "blind_test": "Provider blind test"
+      "blind_test": "Provider blind test",
+      "explain": "Explain a stage or field",
+      "draft": "Draft",
+      "improve": "Improve a text"
     },
     "outcomes": {
       "ok": "Answered",
       "refused": "Declined by the provider",
       "truncated": "Cut short",
       "failed": "Failed"
+    },
+    "style": {
+      "title": "Writing style",
+      "intro": "AI drafts and rewrites follow this style. Glossary terms are kept exactly as written.",
+      "tone": "Tone",
+      "tones": {
+        "plain": "Plain and direct",
+        "formal": "Formal",
+        "friendly": "Friendly"
+      },
+      "detail": "Level of detail",
+      "details": {
+        "brief": "Brief",
+        "standard": "Standard",
+        "detailed": "Detailed"
+      },
+      "glossary": "Glossary",
+      "glossaryHint": "Company terms and what they mean (up to 100).",
+      "term": "Term",
+      "meaning": "Meaning (optional)",
+      "addTerm": "Add a term",
+      "removeTerm": "Remove {{term}}",
+      "save": "Save style",
+      "saved": "Style saved.",
+      "duplicate": "Each term may appear only once.",
+      "noTerms": "No terms yet."
+    }
+  },
+  "aiHelp": {
+    "title": "AI help",
+    "badge": "AI",
+    "intro": "AI suggests; you decide. Nothing changes in the form until you accept a suggestion, and you can edit it first.",
+    "working": "Working…",
+    "close": "Close",
+    "paused": "AI help is paused: this month's AI budget is used up. A tenant admin can raise the limit in Settings.",
+    "explain": {
+      "title": "Ask what this needs",
+      "about": "About",
+      "wholeStage": "The whole {{stage}}",
+      "question": "Your question (optional)",
+      "button": "Ask",
+      "source": "From the knowledge centre guidance"
+    },
+    "draft": {
+      "title": "Draft with AI",
+      "what": "What to draft",
+      "allEmpty": "Every empty text field ({{count}})",
+      "hint": "Uses only the approved parent items and what you have written so far.",
+      "button": "Draft"
+    },
+    "improve": {
+      "title": "Improve a text",
+      "field": "Field",
+      "mode": "Make it",
+      "noText": "Write some text first",
+      "button": "Improve"
+    },
+    "modes": {
+      "clearer": "Clearer",
+      "shorter": "Shorter",
+      "more_precise": "More precise"
+    },
+    "suggestion": {
+      "label": "AI suggestion",
+      "draft": "Suggested draft",
+      "improve": "Suggested rewrite: {{mode}}",
+      "sources": "Sources:",
+      "ownText": "your own text",
+      "check": "Written by AI. Check it against the sources before you use it.",
+      "now": "Now",
+      "suggested": "Suggested",
+      "empty": "Empty",
+      "edit": "Suggested text (you can edit it)",
+      "editLines": "One entry per line (you can edit it)",
+      "nothing": "The AI had nothing to suggest from the material. See its open questions.",
+      "openQuestions": "Open questions from the AI",
+      "reject": "Reject",
+      "again": "Ask again",
+      "acceptSelected": "Accept ticked ({{count}})",
+      "acceptAll": "Accept all",
+      "accept": "Accept"
     }
   }
 }
