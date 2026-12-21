@@ -34,7 +34,7 @@ export class FakeAiProvider implements AiProvider {
     this.asked.push(ask);
     const next = this.queued.shift();
     if (next instanceof Error) throw next;
-    const text = next?.text ?? `[fake answer] ${ask.user.slice(0, 200)}`;
+    const text = next?.text ?? defaultAnswer(ask);
     return {
       text,
       finish: next?.finish ?? 'done',
@@ -47,3 +47,29 @@ export class FakeAiProvider implements AiProvider {
 
 /** About four characters per token: good enough for a stand-in. */
 export const estimateTokens = (text: string) => Math.ceil(text.length / 4);
+
+/**
+ * Predictable answers for local use: a draft in the shape the prompt asks
+ * for, a rewrite of the material, or an echo of the request.
+ */
+function defaultAnswer(ask: AiAsk): string {
+  const shape = /<shape>\s*([\s\S]*?)\s*<\/shape>/.exec(ask.system);
+  if (shape) {
+    try {
+      const parsed = JSON.parse(shape[1]) as { fields: Record<string, unknown> };
+      const fill = (key: string, v: unknown): unknown =>
+        Array.isArray(v)
+          ? v.slice(0, 1).map((x) => fill(key, x))
+          : v && typeof v === 'object'
+            ? Object.fromEntries(Object.keys(v).map((k) => [k, `[fake] ${key} ${k}`]))
+            : `[fake] ${key}`;
+      const fields = Object.fromEntries(Object.entries(parsed.fields).map(([k, v]) => [k, fill(k, v)]));
+      return JSON.stringify({ fields, openQuestions: ['[fake] What is still unknown?'], sources: [] });
+    } catch {
+      // Fall through to the echo.
+    }
+  }
+  const material = /<material>\s*([\s\S]*?)\s*<\/material>/.exec(ask.user);
+  if (material && /rewritten text only/.test(ask.system)) return `[fake] ${material[1]}`;
+  return `[fake answer] ${ask.user.slice(0, 200)}`;
+}

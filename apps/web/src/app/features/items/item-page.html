@@ -37,6 +37,16 @@
       </div>
     }
 
+    <app-ai-panel
+      [projectId]="id()"
+      [itemId]="itemId()"
+      [stage]="d.form.key"
+      [fields]="d.form.fields"
+      [data]="data()"
+      [canEdit]="d.canEdit"
+      (apply)="applyAi($event)"
+    />
+
     @if (checkResult(); as r) {
       <section class="checks" [class.passed]="!r.errors.length && !r.warnings.length" role="status" [attr.aria-label]="t('items.check.run')">
         @if (!r.errors.length && !r.warnings.length) {

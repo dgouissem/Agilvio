@@ -18,12 +18,14 @@ import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { AI_PROVIDER, APP_CONFIG, PROMPT_LIBRARY } from '../tokens.js';
+import { readStyle } from './drafting/style.js';
 import type { PromptLibrary } from './prompts.js';
 import { AiProviderError, type AiProvider } from './provider.js';
 
 /** What the AI was shown, kept on the AIRequest. */
 export interface AiSource {
-  kind: 'item_version' | 'knowledge_centre' | 'none';
+  /** item_draft: the item being written, as its author has it now. */
+  kind: 'item_version' | 'item_draft' | 'knowledge_centre' | 'none';
   id?: string;
   code?: string;
   versionNumber?: number;
@@ -62,6 +64,8 @@ export interface AiItemMaterial {
   title: string;
   status: string;
   contentLanguage: string;
+  /** The form version the data was saved with. */
+  formVersion: number;
   data: Record<string, unknown>;
 }
 
@@ -103,13 +107,14 @@ export class AiService {
     return this.db.withTenant(ctx, async (tx) => {
       const settings = await tx.tenantSettings.findUniqueOrThrow({
         where: { tenantId: ctx.tenantId },
-        select: { aiEnabled: true, aiTerms: true },
+        select: { aiEnabled: true, aiTerms: true, aiStyle: true },
       });
       return {
         configured: this.provider !== null,
         provider: this.provider?.info ?? null,
         enabled: settings.aiEnabled,
         acceptedTerms: settings.aiTerms,
+        style: readStyle(settings.aiStyle),
         usage: await this.usage(tx, ctx.tenantId),
       };
     });
@@ -229,7 +234,7 @@ export class AiService {
             where: options.approvedOnly ? { status: { in: ['approved', 'superseded'] } } : {},
             orderBy: { number: 'desc' },
             take: options.approvedOnly ? 5 : 1,
-            select: { number: true, status: true, contentLanguage: true, data: true },
+            select: { number: true, status: true, contentLanguage: true, data: true, formVersion: true },
           },
         },
       });
@@ -244,6 +249,7 @@ export class AiService {
         title: found.title,
         status: version.status,
         contentLanguage: version.contentLanguage,
+        formVersion: version.formVersion,
         data: (version.data ?? {}) as Record<string, unknown>,
       };
     });
@@ -428,7 +434,7 @@ export function monthStart(month?: string, now = new Date()): Date {
   return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
 }
 
-function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
+export function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
   const result = schema.safeParse(raw);
   if (!result.success) {
     throw new BadRequestException({

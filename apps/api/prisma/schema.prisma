@@ -63,6 +63,7 @@ model Tenant {
   approvalSteps      ApprovalStep[]
   reviews            Review[]
   aiRequests         AiRequest[]
+  aiSuggestions AiSuggestion[]
   notificationPrefs  NotificationPreference[]
   lists              TenantList[]
   projectRecords     ProjectRecord[]
@@ -85,6 +86,8 @@ model TenantSettings {
   aiTerms         Json?    @map("ai_terms")
   /// Monthly AI budget in euros (US-519, decision Q7): warning at 80 %, paused at 100 %.
   aiMonthlyLimitEur Decimal @default(50) @map("ai_monthly_limit_eur") @db.Decimal(10, 2)
+  /// The company's writing style for AI help (US-509): { tone, detail, glossary: [{ term, meaning }] }.
+  aiStyle         Json     @default("{}") @map("ai_style")
   updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
@@ -147,6 +150,7 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   aiRequests AiRequest[]
+  aiSuggestions AiSuggestion[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, key])
@@ -289,6 +293,7 @@ model Item {
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
   aiRequests AiRequest[]
+  aiSuggestions AiSuggestion[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -743,11 +748,55 @@ model AiRequest {
   durationMs    Int      @default(0) @map("duration_ms")
   createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  tenant  Tenant   @relation(fields: [tenantId], references: [id])
-  project Project? @relation(fields: [tenantId, projectId], references: [tenantId, id])
-  item    Item?    @relation(fields: [tenantId, itemId], references: [tenantId, id])
+  tenant      Tenant         @relation(fields: [tenantId], references: [id])
+  project     Project?       @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item        Item?          @relation(fields: [tenantId, itemId], references: [tenantId, id])
+  suggestions AiSuggestion[]
 
   @@index([tenantId, createdAt])
   @@index([tenantId, userId, createdAt])
   @@map("ai_requests")
+}
+
+/// What the AI proposed for an item and what the person chose (US-508).
+/// The AI never writes the item; the person applies what they accept.
+model AiSuggestion {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  projectId       String    @map("project_id") @db.Uuid
+  itemId          String    @map("item_id") @db.Uuid
+  aiRequestId     String    @map("ai_request_id") @db.Uuid
+  /// draft (US-506) or improve (US-507)
+  kind            String
+  /// For improve: clearer, shorter or more_precise.
+  mode            String?
+  versionNumber   Int       @map("version_number")
+  contentLanguage String    @map("content_language")
+  fieldKeys       String[]  @map("field_keys")
+  /// The field values when the AI was asked: { key: value }.
+  original        Json      @default("{}")
+  /// What the AI proposed: { key: value }.
+  proposed        Json      @default("{}")
+  openQuestions   Json      @default("[]") @map("open_questions")
+  sources         Json      @default("[]")
+  /// open, accepted, partly_accepted, rejected or replaced
+  status          String    @default("open")
+  acceptedFields  String[]  @default([]) @map("accepted_fields")
+  /// The person changed the proposed text before accepting it.
+  edited          Boolean   @default(false)
+  /// The values the person accepted, as they applied them.
+  applied         Json?
+  replacedById    String?   @map("replaced_by_id") @db.Uuid
+  createdById     String    @map("created_by_id") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  decidedAt       DateTime? @map("decided_at") @db.Timestamptz(3)
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  project   Project   @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item      Item      @relation(fields: [tenantId, itemId], references: [tenantId, id])
+  aiRequest AiRequest @relation(fields: [aiRequestId], references: [id])
+
+  @@unique([tenantId, id])
+  @@index([tenantId, itemId, createdById, status])
+  @@map("ai_suggestions")
 }

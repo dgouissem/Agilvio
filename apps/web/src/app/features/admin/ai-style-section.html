@@ -1,0 +1,50 @@
+<ng-container *transloco="let t">
+  <h3>{{ t('ai.style.title') }}</h3>
+  <p>{{ t('ai.style.intro') }}</p>
+  <form class="style" (submit)="$event.preventDefault(); save()">
+    <div class="row">
+      <mat-form-field>
+        <mat-label>{{ t('ai.style.tone') }}</mat-label>
+        <mat-select [value]="tone()" (selectionChange)="tone.set($event.value)">
+          @for (x of tones; track x) {
+            <mat-option [value]="x">{{ t('ai.style.tones.' + x) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('ai.style.detail') }}</mat-label>
+        <mat-select [value]="detail()" (selectionChange)="detail.set($event.value)">
+          @for (x of details; track x) {
+            <mat-option [value]="x">{{ t('ai.style.details.' + x) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <h4 id="glossary-heading">{{ t('ai.style.glossary') }}</h4>
+    <p class="hint">{{ t('ai.style.glossaryHint') }}</p>
+    <ul class="glossary" aria-labelledby="glossary-heading">
+      @for (e of glossary(); track $index; let i = $index) {
+        <li>
+          <mat-form-field subscriptSizing="dynamic">
+            <mat-label>{{ t('ai.style.term') }}</mat-label>
+            <input matInput maxlength="80" [name]="'term' + i" [value]="e.term" (input)="setTerm(i, 'term', $any($event.target).value)" />
+          </mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="meaning">
+            <mat-label>{{ t('ai.style.meaning') }}</mat-label>
+            <input matInput maxlength="300" [name]="'meaning' + i" [value]="e.meaning" (input)="setTerm(i, 'meaning', $any($event.target).value)" />
+          </mat-form-field>
+          <button mat-button type="button" [attr.aria-label]="t('ai.style.removeTerm', { term: e.term })" (click)="removeTerm(i)">✕</button>
+        </li>
+      } @empty {
+        <li class="hint">{{ t('ai.style.noTerms') }}</li>
+      }
+    </ul>
+    <div class="actions">
+      <button mat-button type="button" [disabled]="glossary().length >= 100" (click)="addTerm()">{{ t('ai.style.addTerm') }}</button>
+      <button mat-flat-button type="submit" [disabled]="busy()">{{ t('ai.style.save') }}</button>
+    </div>
+  </form>
+  @if (message(); as m) {
+    <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+  }
+</ng-container>

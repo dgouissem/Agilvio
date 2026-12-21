@@ -7,8 +7,8 @@ export const OPEN_QUESTIONS: FieldDefinition = {
   type: 'repeatable',
   columns: [
     { key: 'question', type: 'short_text', maxLength: 300 },
-    { key: 'asked_of', type: 'short_text' },
-    { key: 'answer', type: 'long_text', maxLength: 2000 },
+    { key: 'asked_of', type: 'short_text', noAiDraft: true },
+    { key: 'answer', type: 'long_text', maxLength: 2000, noAiDraft: true },
     { key: 'state', type: 'choice', choices: { list: 'question_state' } },
     { key: 'blocking', type: 'boolean' },
   ],
@@ -36,7 +36,7 @@ export const FEATURE_V1: FormDefinition = {
     { key: 'business_analyst', type: 'person' },
     { key: 'priority', type: 'choice', choices: { list: 'priority' }, required: true },
     { key: 'size', type: 'choice', choices: { list: 'size' } },
-    { key: 'target_release', type: 'short_text', maxLength: 60 },
+    { key: 'target_release', type: 'short_text', maxLength: 60, noAiDraft: true },
     ...SHARED_TAIL,
   ],
   checks: [

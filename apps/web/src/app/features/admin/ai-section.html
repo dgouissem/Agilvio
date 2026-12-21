@@ -69,6 +69,8 @@
         <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
       }
       <p><a routerLink="/ai-usage">{{ t('ai.reportLink') }}</a></p>
+
+      <app-ai-style-section [saved]="s.style" />
     }
   }
   @if (message(); as m) {

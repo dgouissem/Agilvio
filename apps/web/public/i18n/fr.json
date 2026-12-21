@@ -71,7 +71,17 @@
     "AI_UNREACHABLE": "Le fournisseur d'IA est injoignable. Réessayez plus tard.",
     "AI_PROVIDER_ERROR": "Le fournisseur d'IA n'a pas pu répondre. Réessayez plus tard.",
     "AI_LIMIT_REACHED": "Le budget d'IA de l'entreprise pour ce mois est épuisé : l'IA est suspendue jusqu'au 1er du mois suivant. Un administrateur de l'entreprise peut relever la limite dans Paramètres.",
-    "AI_SERVICE_REFUSED": "Le service d'IA ne peut pas agir dans la plateforme."
+    "AI_SERVICE_REFUSED": "Le service d'IA ne peut pas agir dans la plateforme.",
+    "NO_APPROVED_PARENT": "L’IA ne rédige qu’à partir d’éléments parents approuvés. Liez d’abord un parent approuvé.",
+    "NOTHING_TO_DRAFT": "Tous les champs texte sont déjà remplis. Choisissez un champ à rédiger de nouveau.",
+    "NOT_DRAFTABLE": "L’IA ne peut rédiger que des champs texte.",
+    "NOT_IMPROVABLE": "L’IA ne peut améliorer qu’un champ texte.",
+    "AI_UNREADABLE_ANSWER": "L’IA a répondu sous une forme que la plateforme ne peut pas utiliser. Réessayez.",
+    "AI_REFUSED": "Le fournisseur d’IA a refusé cette demande.",
+    "ALREADY_DECIDED": "Cette suggestion a déjà été traitée.",
+    "SUGGESTION_OUTDATED": "L’élément a une nouvelle version depuis cette suggestion. Redemandez.",
+    "NOT_IN_SUGGESTION": "Ce champ ne fait pas partie de cette suggestion.",
+    "UNKNOWN_FIELD": "Ce champ n’existe pas dans ce formulaire."
   },
   "shell": {
     "company": "Entreprise",
@@ -281,7 +291,9 @@
       "project_settings_changed": "A modifié les paramètres du projet",
       "tenant_ai_switched": "IA activée ou désactivée pour l'entreprise",
       "project_ai_switched": "IA activée ou désactivée pour un projet",
-      "tenant_ai_limit_changed": "Limite mensuelle d'IA modifiée"
+      "tenant_ai_limit_changed": "Limite mensuelle d'IA modifiée",
+      "tenant_ai_style_changed": "Style de rédaction IA modifié",
+      "ai_suggestion_decided": "Suggestion de l’IA traitée"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -298,7 +310,8 @@
       "Comment": "Commentaire",
       "ApprovalRuleSet": "Règles d'approbation",
       "ProjectRecord": "Risque, dépendance ou décision",
-      "Export": "Export"
+      "Export": "Export",
+      "AiSuggestion": "Suggestion de l’IA"
     }
   },
   "people": {
@@ -1708,13 +1721,97 @@
     "noProject": "Aucun projet (configuration de l'entreprise)",
     "purposes": {
       "connection_test": "Test de connexion",
-      "blind_test": "Test à l'aveugle des fournisseurs"
+      "blind_test": "Test à l'aveugle des fournisseurs",
+      "explain": "Expliquer une étape ou un champ",
+      "draft": "Rédaction",
+      "improve": "Amélioration d’un texte"
     },
     "outcomes": {
       "ok": "Réponse reçue",
       "refused": "Refusée par le fournisseur",
       "truncated": "Réponse tronquée",
       "failed": "Échec"
+    },
+    "style": {
+      "title": "Style de rédaction",
+      "intro": "Les brouillons et réécritures de l’IA suivent ce style. Les termes du glossaire sont repris tels quels.",
+      "tone": "Ton",
+      "tones": {
+        "plain": "Simple et direct",
+        "formal": "Formel",
+        "friendly": "Chaleureux"
+      },
+      "detail": "Niveau de détail",
+      "details": {
+        "brief": "Bref",
+        "standard": "Standard",
+        "detailed": "Détaillé"
+      },
+      "glossary": "Glossaire",
+      "glossaryHint": "Les termes de l’entreprise et leur sens (100 au plus).",
+      "term": "Terme",
+      "meaning": "Sens (facultatif)",
+      "addTerm": "Ajouter un terme",
+      "removeTerm": "Retirer {{term}}",
+      "save": "Enregistrer le style",
+      "saved": "Style enregistré.",
+      "duplicate": "Chaque terme ne peut figurer qu’une fois.",
+      "noTerms": "Aucun terme pour l’instant."
+    }
+  },
+  "aiHelp": {
+    "title": "Aide IA",
+    "badge": "IA",
+    "intro": "L'IA propose ; vous décidez. Rien ne change dans le formulaire tant que vous n'acceptez pas une suggestion, et vous pouvez la modifier avant.",
+    "working": "En cours…",
+    "close": "Fermer",
+    "paused": "L'aide IA est en pause : le budget IA du mois est épuisé. Un administrateur de l'entreprise peut relever la limite dans les Paramètres.",
+    "explain": {
+      "title": "Demander ce qu’il faut écrire",
+      "about": "Sujet",
+      "wholeStage": "Tout le formulaire {{stage}}",
+      "question": "Votre question (facultatif)",
+      "button": "Demander",
+      "source": "D’après le guide du centre de connaissances"
+    },
+    "draft": {
+      "title": "Rédiger avec l’IA",
+      "what": "Que rédiger",
+      "allEmpty": "Tous les champs texte vides ({{count}})",
+      "hint": "Utilise uniquement les éléments parents approuvés et ce que vous avez déjà écrit.",
+      "button": "Rédiger"
+    },
+    "improve": {
+      "title": "Améliorer un texte",
+      "field": "Champ",
+      "mode": "Le rendre",
+      "noText": "Écrivez d’abord un texte",
+      "button": "Améliorer"
+    },
+    "modes": {
+      "clearer": "Plus clair",
+      "shorter": "Plus court",
+      "more_precise": "Plus précis"
+    },
+    "suggestion": {
+      "label": "Suggestion de l’IA",
+      "draft": "Brouillon proposé",
+      "improve": "Réécriture proposée : {{mode}}",
+      "sources": "Sources :",
+      "ownText": "votre propre texte",
+      "check": "Écrit par l’IA. Vérifiez-le par rapport aux sources avant de l’utiliser.",
+      "now": "Actuel",
+      "suggested": "Proposé",
+      "empty": "Vide",
+      "edit": "Texte proposé (modifiable)",
+      "editLines": "Une entrée par ligne (modifiable)",
+      "nothing": "L’IA n’avait rien à proposer à partir des éléments. Voyez ses questions ouvertes.",
+      "openQuestions": "Questions ouvertes de l’IA",
+      "reject": "Refuser",
+      "again": "Redemander",
+      "acceptSelected": "Accepter la sélection ({{count}})",
+      "acceptAll": "Tout accepter",
+      "accept": "Accepter"
     }
   }
 }

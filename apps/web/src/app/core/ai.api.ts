@@ -30,6 +30,13 @@ export interface AiUsage {
   paused: boolean;
 }
 
+/** The company's writing style for AI help (US-509). */
+export interface AiStyle {
+  tone: 'plain' | 'formal' | 'friendly';
+  detail: 'brief' | 'standard' | 'detailed';
+  glossary: { term: string; meaning: string }[];
+}
+
 export interface AiStatus {
   /** false when the platform has no AI provider set up. */
   configured: boolean;
@@ -37,7 +44,50 @@ export interface AiStatus {
   enabled: boolean;
   acceptedTerms: AcceptedTerms | null;
   usage: AiUsage;
+  style: AiStyle;
 }
+
+/** Whether AI help is offered in a project now, and why not. */
+export interface AiAvailability {
+  available: boolean;
+  reason: string | null;
+  usage: AiUsage;
+}
+
+/** What the AI was shown. */
+export interface AiSource {
+  kind: 'item_version' | 'item_draft' | 'knowledge_centre' | 'none';
+  id?: string;
+  code?: string;
+  versionNumber?: number;
+}
+
+/** What the AI proposed for an item (US-508); open until the person decides. */
+export interface AiSuggestion {
+  id: string;
+  kind: 'draft' | 'improve';
+  mode: 'clearer' | 'shorter' | 'more_precise' | null;
+  aiRequestId: string;
+  versionNumber: number;
+  contentLanguage: string;
+  fieldKeys: string[];
+  original: Record<string, unknown>;
+  proposed: Record<string, unknown>;
+  openQuestions: string[];
+  sources: AiSource[];
+  status: string;
+  createdAt: string;
+}
+
+export interface AiDecision {
+  id: string;
+  status: 'accepted' | 'partly_accepted' | 'rejected';
+  acceptedFields: string[];
+  edited: boolean;
+  applied: Record<string, unknown> | null;
+}
+
+export type ImproveMode = 'clearer' | 'shorter' | 'more_precise';
 
 export interface AiReportLine {
   requests: number;
@@ -106,6 +156,40 @@ export class AiApi {
 
   usage() {
     return firstValueFrom(this.http.get<AiUsage>(`${this.api}/tenant/ai/usage`));
+  }
+
+  setStyle(style: AiStyle) {
+    return firstValueFrom(this.http.put<AiStyle>(`${this.api}/tenant/ai/style`, style));
+  }
+
+  availability(projectId: string) {
+    return firstValueFrom(this.http.get<AiAvailability>(`${this.api}/projects/${projectId}/ai`));
+  }
+
+  /** US-505: what a stage or field needs, in the person's language. */
+  explain(projectId: string, body: { stage: string; field?: string; question?: string; language: string }) {
+    return firstValueFrom(this.http.post<{ text: string; usage: AiUsage }>(`${this.api}/projects/${projectId}/ai/explain`, body));
+  }
+
+  /** US-506: no fields drafts every empty text field. */
+  draft(projectId: string, itemId: string, body: { fields?: string[]; replaces?: string }) {
+    return firstValueFrom(this.http.post<AiSuggestion>(`${this.api}/projects/${projectId}/items/${itemId}/ai/draft`, body));
+  }
+
+  /** US-507 */
+  improve(projectId: string, itemId: string, body: { field: string; text: string; mode: ImproveMode; replaces?: string }) {
+    return firstValueFrom(this.http.post<AiSuggestion>(`${this.api}/projects/${projectId}/items/${itemId}/ai/improve`, body));
+  }
+
+  suggestions(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<AiSuggestion[]>(`${this.api}/projects/${projectId}/items/${itemId}/ai/suggestions`));
+  }
+
+  /** US-508: accept all or part (possibly edited) or reject. */
+  decide(projectId: string, itemId: string, suggestionId: string, body: { decision: 'accept' | 'reject'; fields?: string[]; values?: Record<string, unknown> }) {
+    return firstValueFrom(
+      this.http.post<AiDecision>(`${this.api}/projects/${projectId}/items/${itemId}/ai/suggestions/${suggestionId}/decision`, body),
+    );
   }
 
   setProject(projectId: string, enabled: boolean) {

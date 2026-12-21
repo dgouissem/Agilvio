@@ -237,3 +237,17 @@
 .ai-usage th {
   padding: 4px 8px;
 }
+.glossary {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.glossary li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.glossary .meaning {
+  flex: 1;
+}

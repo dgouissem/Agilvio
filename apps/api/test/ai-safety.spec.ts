@@ -183,7 +183,9 @@ describe('US-518 AI can not approve, reject or overwrite', () => {
     const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts'));
     for (const f of files) {
       const src = readFileSync(join(dir, f), 'utf8');
-      expect(src, f).not.toMatch(/from '\.\.\/(items|reviews|approvals)\//);
+      // items/parents.ts is the stage-to-parent map, data only; nothing else of items.
+      expect(src, f).not.toMatch(/from '(\.\.\/)+(items\/(?!parents\.js')|reviews\/|approvals\/)/);
+      expect(src, f).not.toMatch(/tx\.(aiSuggestion)\.(delete)/);
       expect(src, f).not.toMatch(/tx\.(item|itemVersion|review|comment)\.(create|update|upsert|delete)/);
       expect(src, f).not.toMatch(/\$executeRaw/);
     }

@@ -37,6 +37,12 @@ export interface Requirement {
 
 interface Base extends Requirement {
   key: string;
+  /**
+   * AI never drafts this field or column (US-506): planning and execution
+   * values (release, iteration), links people must supply, and answers to
+   * questions only people can give.
+   */
+  noAiDraft?: true;
 }
 
 /** Simple types that may also be a column of a repeatable table. */
