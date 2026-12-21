@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
-import type { DraftInput, FormDefinition, ItemDetail, ItemSummary, TenantLists } from './items.models';
+import type { DraftInput, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
 
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
@@ -24,8 +24,19 @@ export class ItemsApi {
 
   saveDraft(projectId: string, itemId: string, body: DraftInput) {
     return firstValueFrom(
-      this.http.put<{ revision: number; data: Record<string, unknown> }>(`${this.api}/projects/${projectId}/items/${itemId}/draft`, body),
+      this.http.put<{ revision: number; data: Record<string, unknown>; savedAt: string }>(`${this.api}/projects/${projectId}/items/${itemId}/draft`, body),
     );
+  }
+
+  upload(projectId: string, itemId: string, file: File) {
+    const body = new FormData();
+    body.append('file', file, file.name);
+    return firstValueFrom(this.http.post<ItemFileInfo>(`${this.api}/projects/${projectId}/items/${itemId}/files`, body));
+  }
+
+  /** A download link valid for a few minutes. */
+  fileLink(projectId: string, itemId: string, fileId: string) {
+    return firstValueFrom(this.http.get<{ url: string }>(`${this.api}/projects/${projectId}/items/${itemId}/files/${fileId}`));
   }
 
   /** Platform choice lists never change while the app runs: loaded once. */

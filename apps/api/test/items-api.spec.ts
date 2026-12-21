@@ -103,7 +103,7 @@ describe('saving a draft', () => {
       attachments: [{ label: 'Survey', url: 'https://example.com/survey' }],
     };
     const res = await http().put(`${items()}/${itemId}/draft`).set(as(requester.token)).send({ ...base(), data }).expect(200);
-    expect(res.body).toEqual({ revision: 2, data });
+    expect(res.body).toMatchObject({ revision: 2, data });
     const body = await draft(requester.token, itemId);
     expect(body.version).toMatchObject({ revision: 2, contentLanguage: 'fr', tags: ['mobile'], data });
     const events = await auditEvents(owner, acme.tenantId);
@@ -112,7 +112,8 @@ describe('saving a draft', () => {
   });
 
   it('refuses a save based on an older revision (a colleague saved meanwhile)', async () => {
-    await http().put(`${items()}/${itemId}/draft`).set(as(requester.token)).send({ ...base(), data: {} }).expect(409, { code: 'DRAFT_CHANGED', revision: 2 });
+    const res = await http().put(`${items()}/${itemId}/draft`).set(as(requester.token)).send({ ...base(), data: {} }).expect(409);
+    expect(res.body).toMatchObject({ code: 'DRAFT_CHANGED', revision: 2, savedBy: 'Rita' });
   });
 
   it('points each wrong value to its field', async () => {

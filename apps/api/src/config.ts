@@ -20,6 +20,23 @@ const schema = z.object({
   ENTRA_DISCOVERY_URL: z
     .string()
     .default('https://login.microsoftonline.com/{directory}/v2.0/.well-known/openid-configuration'),
+  /**
+   * Where attachments are stored (US-208): one blob container per company.
+   * Locally the Azurite emulator with its published development key; in
+   * Azure, leave the connection string empty and set the account URL, and
+   * the API signs in with its managed identity.
+   */
+  AZURE_STORAGE_CONNECTION_STRING: z
+    .string()
+    .default(
+      'DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;',
+    ),
+  AZURE_STORAGE_ACCOUNT_URL: z.string().optional(),
+  /**
+   * defender: a file opens only once Microsoft Defender for Storage has
+   * tagged it "No threats found". skip: no scanner (local development only).
+   */
+  FILE_SCAN: z.enum(['defender', 'skip']).default('defender'),
   INVITATION_LIFESPAN_HOURS: z.coerce.number().int().min(1).max(720).default(168),
 });
 

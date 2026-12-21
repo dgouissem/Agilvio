@@ -32,7 +32,11 @@
     "NOT_AN_EDITOR": "Seuls le responsable et les contributeurs peuvent modifier ce brouillon.",
     "NOT_EDITABLE": "Cette version ne peut plus être modifiée.",
     "FORM_NOT_AVAILABLE": "Ce type d'élément ne peut pas encore être créé.",
-    "UNKNOWN_LIST": "Cette liste n'existe pas."
+    "UNKNOWN_LIST": "Cette liste n'existe pas.",
+    "FILE_TOO_LARGE": "Ce fichier dépasse 25 Mo. Partagez plutôt un lien vers celui-ci.",
+    "FILE_MISSING": "Choisissez un fichier à déposer.",
+    "FILE_STORE_FAILED": "Le fichier n'a pas pu être enregistré. Réessayez dans quelques minutes.",
+    "FILE_NOT_CLEAN": "Ce fichier ne peut pas encore être ouvert : il n'a pas passé l'analyse antivirus."
   },
   "shell": {
     "company": "Entreprise",
@@ -201,7 +205,9 @@
       "person_joined_via_sso": "Personne arrivée par la connexion Microsoft",
       "item_created": "Élément créé",
       "item_draft_saved": "Brouillon enregistré",
-      "list_changed": "Liste de l'entreprise modifiée"
+      "list_changed": "Liste de l'entreprise modifiée",
+      "file_uploaded": "Fichier déposé",
+      "file_opened": "Fichier ouvert"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -213,7 +219,8 @@
       "TenantMembership": "Membre de l'entreprise",
       "SsoConnection": "Connexion Microsoft",
       "Item": "Élément",
-      "TenantList": "Liste de l'entreprise"
+      "TenantList": "Liste de l'entreprise",
+      "ItemFile": "Fichier"
     }
   },
   "people": {
@@ -350,7 +357,7 @@
         },
         "attachments": {
           "label": "Pièces jointes",
-          "help": "Liens vers des documents externes. Le dépôt de fichiers viendra plus tard."
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
       }
     }
@@ -503,6 +510,24 @@
       "feature": "Feature",
       "functional_spec": "Spécification fonctionnelle",
       "user_story": "User story"
+    },
+    "autosave": {
+      "saving": "Enregistrement…",
+      "saved": "Enregistré à {{time}}",
+      "failed": "Échec de l'enregistrement. Nouvel essai dans quelques secondes…",
+      "unsaved": "Pas encore enregistré"
+    },
+    "conflict": "{{name}} a enregistré ce brouillon à {{time}}. Rechargez pour voir ses changements ; ce que vous avez saisi depuis n'est pas enregistré.",
+    "conflictSomeone": "Quelqu'un d'autre a enregistré ce brouillon à {{time}}. Rechargez pour voir ses changements ; ce que vous avez saisi depuis n'est pas enregistré.",
+    "upload": "Déposer un fichier",
+    "uploading": "Dépôt de {{name}}…",
+    "uploadHint": "Jusqu'à 25 Mo. Les fichiers sont analysés avant que quiconque puisse les ouvrir.",
+    "open": "Ouvrir",
+    "scan": {
+      "pending": "Analyse antivirus en cours",
+      "clean": "Analysé",
+      "malicious": "Bloqué : logiciel malveillant détecté",
+      "failed": "N'a pas pu être analysé"
     }
   }
 }

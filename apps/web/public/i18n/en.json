@@ -32,7 +32,11 @@
     "NOT_AN_EDITOR": "Only the owner and contributors can change this draft.",
     "NOT_EDITABLE": "This version can't be changed any more.",
     "FORM_NOT_AVAILABLE": "This kind of item can't be created yet.",
-    "UNKNOWN_LIST": "This list doesn't exist."
+    "UNKNOWN_LIST": "This list doesn't exist.",
+    "FILE_TOO_LARGE": "This file is over 25 MB. Share a link to it instead.",
+    "FILE_MISSING": "Choose a file to upload.",
+    "FILE_STORE_FAILED": "The file couldn't be stored. Try again in a few minutes.",
+    "FILE_NOT_CLEAN": "This file can't be opened yet: it hasn't passed the malware scan."
   },
   "shell": {
     "company": "Company",
@@ -201,7 +205,9 @@
       "person_joined_via_sso": "Person joined with Microsoft sign-in",
       "item_created": "Item created",
       "item_draft_saved": "Draft saved",
-      "list_changed": "Company list changed"
+      "list_changed": "Company list changed",
+      "file_uploaded": "File uploaded",
+      "file_opened": "File opened"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -213,7 +219,8 @@
       "TenantMembership": "Company membership",
       "SsoConnection": "Microsoft sign-in",
       "Item": "Item",
-      "TenantList": "Company list"
+      "TenantList": "Company list",
+      "ItemFile": "File"
     }
   },
   "people": {
@@ -350,7 +357,7 @@
         },
         "attachments": {
           "label": "Attachments",
-          "help": "Links to outside documents. File upload comes later."
+          "help": "Upload files or link to outside documents."
         }
       }
     }
@@ -503,6 +510,24 @@
       "feature": "Feature",
       "functional_spec": "Functional specification",
       "user_story": "User story"
+    },
+    "autosave": {
+      "saving": "Saving…",
+      "saved": "Saved at {{time}}",
+      "failed": "Couldn't save. Retrying in a few seconds…",
+      "unsaved": "Not saved yet"
+    },
+    "conflict": "{{name}} saved this draft at {{time}}. Reload to see their changes; what you typed since then is not saved.",
+    "conflictSomeone": "Someone else saved this draft at {{time}}. Reload to see their changes; what you typed since then is not saved.",
+    "upload": "Upload a file",
+    "uploading": "Uploading {{name}}…",
+    "uploadHint": "Up to 25 MB. Files are checked for malware before anyone can open them.",
+    "open": "Open",
+    "scan": {
+      "pending": "Being checked for malware",
+      "clean": "Checked",
+      "malicious": "Blocked: malware found",
+      "failed": "Couldn't be checked"
     }
   }
 }

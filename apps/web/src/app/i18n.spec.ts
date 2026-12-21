@@ -76,6 +76,8 @@ describe('audit log labels', () => {
     'item.created',
     'item.draft_saved',
     'list.changed',
+    'file.uploaded',
+    'file.opened',
   ];
 
   it('every audited action has a label in both languages', () => {

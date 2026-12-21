@@ -26,6 +26,9 @@ const saveInput = z.object({
   data: z.record(z.string(), z.unknown()),
 });
 
+/** Saves closer together than this are one stretch of work in the audit log. */
+const AUDIT_QUIET_MS = 15 * 60_000;
+
 /** Statuses in which the version can still be changed. */
 const EDITABLE = new Set(['draft', 'changes_requested']);
 
@@ -60,14 +63,14 @@ export class ItemsService {
    * Items are read by project members (and support, read only). A tenant
    * admin who is not on the project manages it but does not read its items.
    */
-  private async assertView(ctx: TenantContext, projectId: string) {
+  async assertReader(ctx: TenantContext, projectId: string) {
     const facts = await this.permissions.assertProject(ctx, projectId, 'view', undefined);
     if (!facts.isProjectMember && !facts.supportAccess) throw new NotFoundException({ code: 'NOT_FOUND' });
     return facts;
   }
 
   async list(ctx: TenantContext, projectId: string) {
-    await this.assertView(ctx, projectId);
+    await this.assertReader(ctx, projectId);
     return this.db.withTenant(ctx, (tx) =>
       tx.item.findMany({
         where: { projectId },
@@ -123,11 +126,16 @@ export class ItemsService {
   }
 
   async get(ctx: TenantContext, projectId: string, itemId: string) {
-    const facts = await this.assertView(ctx, projectId);
+    const facts = await this.assertReader(ctx, projectId);
     return this.db.withTenant(ctx, async (tx) => {
       const { item, version, form } = await this.load(tx, projectId, itemId);
       const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
       const linkable = await this.linkableItems(tx, projectId, form, itemId);
+      const files = await tx.itemFile.findMany({
+        where: { itemId },
+        select: { id: true, name: true, contentType: true, size: true, scanStatus: true, createdAt: true },
+        orderBy: { createdAt: 'asc' },
+      });
       const mayEdit =
         decide(facts, 'edit', item.stage as Stage).allowed &&
         EDITABLE.has(version.status) &&
@@ -149,21 +157,39 @@ export class ItemsService {
         form,
         lists,
         linkable,
+        files,
         canEdit: mayEdit,
         permissions: allowedActions(facts).stages[item.stage as Stage],
       };
     });
   }
 
-  /** Saves the current draft (explicit save; autosave comes with US-205). */
-  async saveDraft(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(saveInput, raw);
+  /**
+   * Throws unless the caller may change this item's current version: a role
+   * that writes the stage, owner or contributor, and a version still open.
+   */
+  async assertEditor(ctx: TenantContext, projectId: string, itemId: string) {
     const stage = await this.db.withTenant(ctx, async (tx) => {
       const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true } });
       if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
       return item.stage as Stage;
     });
     await this.permissions.assertProject(ctx, projectId, 'edit', stage);
+    return this.db.withTenant(ctx, async (tx) => {
+      const loaded = await this.load(tx, projectId, itemId);
+      const { item, version } = loaded;
+      if (item.ownerId !== ctx.userId && !version.contributorIds.includes(ctx.userId)) {
+        throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
+      }
+      if (!EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
+      return { ...loaded, stage };
+    });
+  }
+
+  /** Saves the current draft; the screen calls it about a second after each change (US-205). */
+  async saveDraft(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(saveInput, raw);
+    const { stage } = await this.assertEditor(ctx, projectId, itemId);
 
     return this.db.withTenant(ctx, async (tx) => {
       const { item, version, form } = await this.load(tx, projectId, itemId);
@@ -171,9 +197,7 @@ export class ItemsService {
         throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
       }
       if (!EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
-      if (input.revision !== version.revision) {
-        throw new ConflictException({ code: 'DRAFT_CHANGED', revision: version.revision });
-      }
+      if (input.revision !== version.revision) throw await this.changed(tx, version);
 
       const members = await tx.projectMembership.findMany({ where: { projectId }, select: { userId: true, roles: true } });
       const memberIds = new Set(members.map((m) => m.userId));
@@ -187,8 +211,10 @@ export class ItemsService {
 
       const lists = await this.lists.read(tx);
       const linkable = await this.linkableItems(tx, projectId, form, itemId);
+      const files = await tx.itemFile.findMany({ where: { itemId }, select: { id: true } });
       const result = validateFormData(form, input.data, {
         members: memberIds,
+        files: new Set(files.map((f) => f.id)),
         tenantLists: listKeys(lists),
         linkable: Object.fromEntries(Object.entries(linkable).map(([s, items]) => [s, new Set(items.map((i) => i.id))])),
       });
@@ -204,12 +230,17 @@ export class ItemsService {
           tags: [...new Set(input.tags)],
           data: result.data as object,
           editorIds: version.editorIds.includes(ctx.userId) ? version.editorIds : [...version.editorIds, ctx.userId],
+          updatedById: ctx.userId,
           revision: { increment: 1 },
         },
       });
-      if (updated.count !== 1) throw new ConflictException({ code: 'DRAFT_CHANGED' });
+      if (updated.count !== 1) throw await this.changed(tx, version);
       await tx.item.update({ where: { id: item.id }, data: { title: input.title, ownerId: input.ownerId } });
-      await this.audit.record(tx, {
+      // Autosave saves every few seconds; the audit log records a stretch of
+      // work once: a new editor, or the first save after a quiet period.
+      const quiet = Date.now() - version.updatedAt.getTime() > AUDIT_QUIET_MS;
+      const newEditor = version.updatedById !== ctx.userId;
+      if (quiet || newEditor || input.ownerId !== item.ownerId) await this.audit.record(tx, {
         tenantId: ctx.tenantId,
         actorUserId: ctx.userId,
         action: 'item.draft_saved',
@@ -218,7 +249,24 @@ export class ItemsService {
         correlationId: ctx.correlationId,
         details: { code: item.code, version: version.number, ownerChanged: input.ownerId !== item.ownerId },
       });
-      return { revision: version.revision + 1, data: result.data };
+      return { revision: version.revision + 1, data: result.data, savedAt: new Date().toISOString() };
+    });
+  }
+
+  /** "A colleague saved this draft meanwhile" (US-206): who, and when. */
+  private async changed(tx: Tx, version: { id: string }) {
+    const latest = await tx.itemVersion.findUniqueOrThrow({
+      where: { id: version.id },
+      select: { revision: true, updatedAt: true, updatedById: true },
+    });
+    const by = latest.updatedById
+      ? await tx.user.findUnique({ where: { id: latest.updatedById }, select: { displayName: true } })
+      : null;
+    return new ConflictException({
+      code: 'DRAFT_CHANGED',
+      revision: latest.revision,
+      savedBy: by?.displayName ?? null,
+      savedAt: latest.updatedAt.toISOString(),
     });
   }
 

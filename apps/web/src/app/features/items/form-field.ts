@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { errorKey } from '../../core/projects.api';
 import type { ChoiceSource, ColumnField, FieldContext, FieldDefinition } from '../../core/items.models';
 
 type Row = Record<string, unknown>;
@@ -47,6 +48,8 @@ export class FormField {
   readonly valueChange = output<unknown>();
 
   protected readonly separators = [ENTER, COMMA];
+  protected readonly uploading = signal<string | null>(null);
+  protected readonly fileProblem = signal<string | null>(null);
   protected readonly ownErrors = computed(() => this.errors().filter((e) => e.path === ''));
   protected readonly needed = computed(() => {
     const f = this.field();
@@ -134,6 +137,47 @@ export class FormField {
 
   protected removeRow(index: number) {
     this.set(this.rows().filter((_, i) => i !== index));
+  }
+
+  protected fileInfo(id: string) {
+    return this.context().files?.find((f) => f.id === id);
+  }
+
+  protected sizeLabel(bytes: number) {
+    return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  /** 25 MB, checked here for a quick answer; the server checks again. */
+  private static readonly MAX_BYTES = 25 * 1024 * 1024;
+
+  protected async pick(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    const upload = this.context().upload;
+    if (!file || !upload) return;
+    this.fileProblem.set(null);
+    if (file.size > FormField.MAX_BYTES) {
+      this.fileProblem.set('errors.FILE_TOO_LARGE');
+      return;
+    }
+    this.uploading.set(file.name);
+    try {
+      const info = await upload(file);
+      this.set([...this.rows(), { fileId: info.id }]);
+    } catch (e) {
+      this.fileProblem.set(errorKey(e));
+    } finally {
+      this.uploading.set(null);
+    }
+  }
+
+  protected async open(fileId: string) {
+    this.fileProblem.set(null);
+    try {
+      await this.context().openFile?.(fileId);
+    } catch (e) {
+      this.fileProblem.set(errorKey(e));
+    }
   }
 
   protected columnLabelKey(column: string) {

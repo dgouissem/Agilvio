@@ -27,6 +27,7 @@ catalogue (kept outside this repository).
 | F1.3 Projects, roles and rights | US-108 projects, US-109 roles, US-110 permission check, US-111 support access | Done |
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 | F2.1 Stage and form definitions | US-201 versioned form definitions, US-202 all field types, US-203 labels in both languages, US-204 company lists | Done; business request is the first form |
+| F2.2 Drafts and autosave | US-205 autosave, US-206 colleague conflict, US-207 title-only drafts, US-208 attachments | Done |
 
 ## Run it locally
 
@@ -79,6 +80,22 @@ ENTRA_DISCOVERY_URL='http://localhost:8080/realms/{directory}/.well-known/openid
 Then, as `alice`, connect directory `stand-in-entra`, application `entra-app`,
 secret `dev-only-entra-secret`, domain `acme.example`. Sign out and use the
 work email `lea@acme.example` (password `lea-dev`).
+
+### Attachments (US-208)
+
+Files up to 25 MB go to Azure Blob Storage, one container per company
+(`t-<company id>`), and open only through download links valid for 5
+minutes. In Azure, turn on **Microsoft Defender for Storage malware
+scanning** (on upload) for the storage account: the API lets a file open
+only once Defender has tagged it `No threats found`. Set
+`AZURE_STORAGE_ACCOUNT_URL` and give the API's managed identity a role on
+the storage account that can write blobs, read blob index tags (where the
+scan result is) and create user delegation keys; *Storage Blob Data Owner*
+is the built-in role to start from (check its permissions at deployment).
+No key is needed.
+
+Locally, Azurite (in docker compose) plays Azure. Nothing scans locally, so
+start the API with `FILE_SCAN=skip`; without it, files stay "being checked".
 
 ### Platform operator support access (US-111)
 

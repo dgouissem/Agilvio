@@ -54,6 +54,7 @@ model Tenant {
   items              Item[]
   itemVersions       ItemVersion[]
   itemCounters       ItemCounter[]
+  itemFiles          ItemFile[]
   lists              TenantList[]
 
   @@map("tenants")
@@ -249,6 +250,7 @@ model Item {
   tenant   Tenant        @relation(fields: [tenantId], references: [id])
   project  Project       @relation(fields: [tenantId, projectId], references: [tenantId, id])
   versions ItemVersion[]
+  files    ItemFile[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -275,6 +277,8 @@ model ItemVersion {
   lists           Json?
   /// Everyone who saved this version: "nobody approves their own work".
   editorIds       String[] @map("editor_ids") @db.Uuid
+  /// Who saved last, for the "a colleague changed this draft" message.
+  updatedById     String?  @map("updated_by") @db.Uuid
   /// Raised on every save; a save based on an older value is refused.
   revision        Int      @default(1)
   createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -314,4 +318,35 @@ model TenantList {
 
   @@id([tenantId, key])
   @@map("tenant_lists")
+}
+
+enum ScanStatus {
+  pending
+  clean
+  malicious
+  failed
+}
+
+/// A file attached to an item (US-208). The bytes live in the company's own
+/// blob container; this row says what it is and whether the malware scan
+/// passed. A file can be opened only once the scan says it is clean.
+model ItemFile {
+  id          String     @id @default(uuid()) @db.Uuid
+  tenantId    String     @map("tenant_id") @db.Uuid
+  itemId      String     @map("item_id") @db.Uuid
+  name        String
+  contentType String     @map("content_type")
+  size        Int
+  /// Path inside the company's container.
+  blobPath    String     @map("blob_path")
+  scanStatus  ScanStatus @default(pending) @map("scan_status")
+  uploadedBy  String     @map("uploaded_by") @db.Uuid
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@unique([tenantId, id])
+  @@index([tenantId, itemId])
+  @@map("item_files")
 }

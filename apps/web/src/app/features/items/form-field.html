@@ -190,19 +190,32 @@
       <fieldset class="group">
         <legend>{{ label }}</legend>
         @if (help) { <p class="help">{{ help }}</p> }
-        @for (link of rows(); track $index; let i = $index) {
+        @for (entry of rows(); track $index; let i = $index) {
           <div class="entry">
-            @if (readonly()) {
-              <a [href]="link['url']" target="_blank" rel="noopener noreferrer">{{ link['label'] || link['url'] }}</a>
+            @if (entry['fileId']) {
+              @let file = fileInfo($any(entry['fileId']));
+              <span class="file">
+                <strong>{{ file?.name ?? '?' }}</strong>
+                @if (file) {
+                  <span class="muted">{{ sizeLabel(file.size) }} · {{ t('items.scan.' + file.scanStatus) }}</span>
+                }
+              </span>
+              @if (file?.scanStatus !== 'malicious') {
+                <button mat-button type="button" (click)="open($any(entry['fileId']))">{{ t('items.open') }}</button>
+              }
+            } @else if (readonly()) {
+              <a [href]="entry['url']" target="_blank" rel="noopener noreferrer">{{ entry['label'] || entry['url'] }}</a>
             } @else {
               <mat-form-field class="cell">
                 <mat-label>{{ t('items.linkLabel') }}</mat-label>
-                <input matInput [value]="link['label'] ?? ''" (input)="setCell(i, 'label', $any($event.target).value)" maxlength="120" />
+                <input matInput [value]="entry['label'] ?? ''" (input)="setCell(i, 'label', $any($event.target).value)" maxlength="120" />
               </mat-form-field>
               <mat-form-field class="cell wide">
                 <mat-label>{{ t('items.linkUrl') }}</mat-label>
-                <input matInput type="url" placeholder="https://" [value]="link['url'] ?? ''" (input)="setCell(i, 'url', $any($event.target).value)" />
+                <input matInput type="url" placeholder="https://" [value]="entry['url'] ?? ''" (input)="setCell(i, 'url', $any($event.target).value)" />
               </mat-form-field>
+            }
+            @if (!readonly()) {
               <button mat-button type="button" (click)="removeRow(i)">{{ t('lists.remove') }}</button>
             }
             @for (e of entryErrors(i); track e.path) {
@@ -210,8 +223,21 @@
             }
           </div>
         }
+        @if (fileProblem(); as key) {
+          <p class="error" role="alert">{{ t(key) }}</p>
+        }
+        @if (uploading(); as name) {
+          <p class="muted" role="status">{{ t('items.uploading', { name }) }}</p>
+        }
         @if (!readonly()) {
-          <button mat-stroked-button type="button" (click)="set([...rows(), { label: '', url: '' }])">{{ t('items.addEntry') }}</button>
+          <div class="entry">
+            <button mat-stroked-button type="button" (click)="set([...rows(), { label: '', url: '' }])">{{ t('items.addEntry') }}</button>
+            @if (context().upload) {
+              <button mat-stroked-button type="button" [disabled]="uploading()" (click)="picker.click()">{{ t('items.upload') }}</button>
+              <input #picker type="file" hidden (change)="pick($any($event.target))" />
+              <span class="muted">{{ t('items.uploadHint') }}</span>
+            }
+          </div>
         }
       </fieldset>
     }
