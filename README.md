@@ -28,7 +28,8 @@ catalogue (kept outside this repository).
 | F1.4 Audit and languages | US-112 audit log, US-113 English/French with saved preference, US-114 company name, logo, default language | Done |
 | F2.1 Stage and form definitions | US-201 versioned form definitions, US-202 all field types, US-203 labels in both languages, US-204 company lists | Done; business request is the first form |
 | F2.2 Drafts and autosave | US-205 autosave, US-206 colleague conflict, US-207 title-only drafts, US-208 attachments | Done |
-| F2.3 Checks on Submit | US-209 errors block and warnings do not, each pointing to its field; US-210 checks declared per form as data | Done; a **Check** button runs them until Submit arrives with F2.4 |
+| F2.3 Checks on Submit | US-209 errors block and warnings do not, each pointing to its field; US-210 checks declared per form as data | Done; Submit runs them (F2.4) and a **Check** button runs them on demand |
+| F2.4 Statuses, versions and Reopen | US-211 seven statuses with allowed moves only, each in history and the audit log; US-212 Blocked with a reason; US-213 Reopen as a new draft version, the old one Superseded once the new one is approved; US-214 compare two versions | Done; Approve, Request changes and Reject arrive with reviews (Epic 3) |
 
 ## Run it locally
 

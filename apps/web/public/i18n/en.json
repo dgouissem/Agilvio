@@ -36,7 +36,11 @@
     "FILE_TOO_LARGE": "This file is over 25 MB. Share a link to it instead.",
     "FILE_MISSING": "Choose a file to upload.",
     "FILE_STORE_FAILED": "The file couldn't be stored. Try again in a few minutes.",
-    "FILE_NOT_CLEAN": "This file can't be opened yet: it hasn't passed the malware scan."
+    "FILE_NOT_CLEAN": "This file can't be opened yet: it hasn't passed the malware scan.",
+    "MOVE_NOT_ALLOWED": "This step is not possible from the item's current status. Reload to see where it stands.",
+    "OWNER_ONLY": "Only the item's owner can do this.",
+    "CHECKS_FAILED": "Fix the problems listed before you submit.",
+    "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish."
   },
   "shell": {
     "company": "Company",
@@ -207,7 +211,16 @@
       "item_draft_saved": "Draft saved",
       "list_changed": "Company list changed",
       "file_uploaded": "File uploaded",
-      "file_opened": "File opened"
+      "file_opened": "File opened",
+      "item_submitted": "Item submitted",
+      "item_withdrawn": "Item withdrawn from review",
+      "item_approved": "Item approved",
+      "item_changes_requested": "Changes requested",
+      "item_rejected": "Item rejected",
+      "item_reopened": "Item reopened",
+      "item_superseded": "Version superseded",
+      "item_blocked": "Item marked as blocked",
+      "item_unblocked": "Blocked cleared"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -540,6 +553,65 @@
       "stale": "The draft changed since this check. Check again to update the list.",
       "failed": "Couldn't run the checks. Try again.",
       "separator": ": "
+    },
+    "moves": {
+      "comment": "Comment (optional)",
+      "reason": "Reason",
+      "submit": {
+        "button": "Submit",
+        "title": "Submit for review",
+        "text": "The checks run first. Once submitted, this version is locked while it is reviewed.",
+        "confirm": "Submit",
+        "anyway": "Submit anyway"
+      },
+      "withdraw": {
+        "button": "Withdraw",
+        "title": "Withdraw from review",
+        "text": "The version goes back to Draft so you can change it. Submit it again when ready.",
+        "confirm": "Withdraw"
+      },
+      "reopen": {
+        "button": "Reopen",
+        "title": "Reopen this item",
+        "text": "A new draft version starts from the approved one. The approved version stays on record until the new one is approved.",
+        "confirm": "Reopen"
+      },
+      "block": {
+        "button": "Mark as blocked",
+        "title": "Mark as blocked",
+        "text": "Say what is blocking this item, so everyone on the project can see it.",
+        "confirm": "Mark as blocked"
+      }
+    },
+    "blocked": {
+      "flag": "Blocked",
+      "reason": "Blocked: {{reason}}",
+      "clear": "Clear"
+    },
+    "versions": {
+      "title": "Versions",
+      "compare": "Compare versions",
+      "compareTitle": "Compare versions",
+      "back": "Back to the item",
+      "from": "Older version",
+      "to": "Newer version",
+      "onlyChanged": "Only changed fields",
+      "changed": "Changed",
+      "changedCount": "{{count}} field(s) changed"
+    },
+    "history": {
+      "title": "History",
+      "none": "No status changes yet.",
+      "someone": "Someone",
+      "submitted": "{{name}} submitted version {{number}}",
+      "withdrawn": "{{name}} withdrew version {{number}} from review",
+      "approved": "{{name}} approved version {{number}}",
+      "changes_requested": "{{name}} asked for changes to version {{number}}",
+      "rejected": "{{name}} rejected version {{number}}",
+      "reopened": "{{name}} reopened the item as version {{number}}",
+      "superseded": "Version {{number}} was replaced by a newer approved version",
+      "blocked": "{{name}} marked the item as blocked",
+      "unblocked": "{{name}} cleared Blocked"
     }
   },
   "checks": {

@@ -33,3 +33,13 @@
 .items {
   margin-bottom: 32px;
 }
+.blocked {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font-size: 12px;
+  font-weight: 600;
+}

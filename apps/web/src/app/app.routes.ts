@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/projects/project-page').then((m) => m.ProjectPage),
   },
   {
+    path: 'projects/:id/items/:itemId/compare',
+    loadComponent: () => import('./features/items/compare-page').then((m) => m.ComparePage),
+  },
+  {
     path: 'projects/:id/items/:itemId',
     loadComponent: () => import('./features/items/item-page').then((m) => m.ItemPage),
   },

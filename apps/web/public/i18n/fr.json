@@ -36,7 +36,11 @@
     "FILE_TOO_LARGE": "Ce fichier dépasse 25 Mo. Partagez plutôt un lien vers celui-ci.",
     "FILE_MISSING": "Choisissez un fichier à déposer.",
     "FILE_STORE_FAILED": "Le fichier n'a pas pu être enregistré. Réessayez dans quelques minutes.",
-    "FILE_NOT_CLEAN": "Ce fichier ne peut pas encore être ouvert : il n'a pas passé l'analyse antivirus."
+    "FILE_NOT_CLEAN": "Ce fichier ne peut pas encore être ouvert : il n'a pas passé l'analyse antivirus.",
+    "MOVE_NOT_ALLOWED": "Cette étape n'est pas possible depuis le statut actuel de l'élément. Rechargez pour voir où il en est.",
+    "OWNER_ONLY": "Seul le responsable de l'élément peut faire cela.",
+    "CHECKS_FAILED": "Corrigez les problèmes listés avant de soumettre.",
+    "CHECKS_WARNINGS": "Lisez les avertissements, puis soumettez quand même si vous le souhaitez."
   },
   "shell": {
     "company": "Entreprise",
@@ -207,7 +211,16 @@
       "item_draft_saved": "Brouillon enregistré",
       "list_changed": "Liste de l'entreprise modifiée",
       "file_uploaded": "Fichier déposé",
-      "file_opened": "Fichier ouvert"
+      "file_opened": "Fichier ouvert",
+      "item_submitted": "Élément soumis",
+      "item_withdrawn": "Élément retiré de la revue",
+      "item_approved": "Élément approuvé",
+      "item_changes_requested": "Modifications demandées",
+      "item_rejected": "Élément rejeté",
+      "item_reopened": "Élément rouvert",
+      "item_superseded": "Version remplacée",
+      "item_blocked": "Élément marqué comme bloqué",
+      "item_unblocked": "Blocage levé"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -540,6 +553,65 @@
       "stale": "Le brouillon a changé depuis cette vérification. Vérifiez à nouveau pour mettre la liste à jour.",
       "failed": "Impossible de lancer les vérifications. Réessayez.",
       "separator": " : "
+    },
+    "moves": {
+      "comment": "Commentaire (facultatif)",
+      "reason": "Motif",
+      "submit": {
+        "button": "Soumettre",
+        "title": "Soumettre pour revue",
+        "text": "Les vérifications s'exécutent d'abord. Une fois soumise, cette version est verrouillée pendant la revue.",
+        "confirm": "Soumettre",
+        "anyway": "Soumettre quand même"
+      },
+      "withdraw": {
+        "button": "Retirer",
+        "title": "Retirer de la revue",
+        "text": "La version repasse en brouillon pour que vous puissiez la modifier. Soumettez-la à nouveau quand elle est prête.",
+        "confirm": "Retirer"
+      },
+      "reopen": {
+        "button": "Rouvrir",
+        "title": "Rouvrir cet élément",
+        "text": "Une nouvelle version brouillon part de la version approuvée. La version approuvée reste conservée jusqu'à l'approbation de la nouvelle.",
+        "confirm": "Rouvrir"
+      },
+      "block": {
+        "button": "Marquer comme bloqué",
+        "title": "Marquer comme bloqué",
+        "text": "Indiquez ce qui bloque cet élément, pour que tout le projet le voie.",
+        "confirm": "Marquer comme bloqué"
+      }
+    },
+    "blocked": {
+      "flag": "Bloqué",
+      "reason": "Bloqué : {{reason}}",
+      "clear": "Lever"
+    },
+    "versions": {
+      "title": "Versions",
+      "compare": "Comparer les versions",
+      "compareTitle": "Comparer les versions",
+      "back": "Retour à l'élément",
+      "from": "Version la plus ancienne",
+      "to": "Version la plus récente",
+      "onlyChanged": "Seulement les champs modifiés",
+      "changed": "Modifié",
+      "changedCount": "{{count}} champ(s) modifié(s)"
+    },
+    "history": {
+      "title": "Historique",
+      "none": "Aucun changement de statut pour l'instant.",
+      "someone": "Quelqu'un",
+      "submitted": "{{name}} a soumis la version {{number}}",
+      "withdrawn": "{{name}} a retiré la version {{number}} de la revue",
+      "approved": "{{name}} a approuvé la version {{number}}",
+      "changes_requested": "{{name}} a demandé des modifications à la version {{number}}",
+      "rejected": "{{name}} a rejeté la version {{number}}",
+      "reopened": "{{name}} a rouvert l'élément en version {{number}}",
+      "superseded": "La version {{number}} a été remplacée par une version approuvée plus récente",
+      "blocked": "{{name}} a marqué l'élément comme bloqué",
+      "unblocked": "{{name}} a levé le blocage"
     }
   },
   "checks": {

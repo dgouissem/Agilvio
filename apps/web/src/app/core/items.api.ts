@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
-import type { CheckResult, DraftInput, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
+import type { CheckResult, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
 
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
@@ -31,6 +31,34 @@ export class ItemsApi {
   /** Runs the checks on Submit against the saved draft. */
   check(projectId: string, itemId: string) {
     return firstValueFrom(this.http.post<CheckResult>(`${this.api}/projects/${projectId}/items/${itemId}/check`, {}));
+  }
+
+  submit(projectId: string, itemId: string, body: { revision: number; comment?: string; acceptWarnings?: boolean }) {
+    return firstValueFrom(this.http.post<{ status: string }>(`${this.item(projectId, itemId)}/submit`, body));
+  }
+
+  withdraw(projectId: string, itemId: string, comment?: string) {
+    return firstValueFrom(this.http.post<{ status: string }>(`${this.item(projectId, itemId)}/withdraw`, { comment }));
+  }
+
+  reopen(projectId: string, itemId: string, comment?: string) {
+    return firstValueFrom(this.http.post<{ status: string; versionNumber: number }>(`${this.item(projectId, itemId)}/reopen`, { comment }));
+  }
+
+  block(projectId: string, itemId: string, reason: string) {
+    return firstValueFrom(this.http.put(`${this.item(projectId, itemId)}/blocked`, { reason }));
+  }
+
+  unblock(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.delete(`${this.item(projectId, itemId)}/blocked`));
+  }
+
+  version(projectId: string, itemId: string, number: number) {
+    return firstValueFrom(this.http.get<VersionDetail>(`${this.item(projectId, itemId)}/versions/${number}`));
+  }
+
+  private item(projectId: string, itemId: string) {
+    return `${this.api}/projects/${projectId}/items/${itemId}`;
   }
 
   upload(projectId: string, itemId: string, file: File) {

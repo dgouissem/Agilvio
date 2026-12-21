@@ -9,7 +9,18 @@
       <span class="stage">{{ t('forms.' + d.form.key + '.title') }}</span>
       <span class="status">{{ t('items.statuses.' + d.item.status) }}</span>
       <span class="version">{{ t('items.header.version', { number: d.version.number }) }}</span>
+      @if (d.item.blockedReason) {
+        <span class="blocked" role="status">{{ t('items.blocked.flag') }}</span>
+      }
     </header>
+    @if (d.item.blockedReason; as reason) {
+      <div class="blocked-note">
+        <span>{{ t('items.blocked.reason', { reason }) }}</span>
+        @if (d.moves.block) {
+          <button mat-button type="button" [disabled]="moving()" (click)="unblock()">{{ t('items.blocked.clear') }}</button>
+        }
+      </div>
+    }
     @if (readonly()) {
       <p class="note">{{ t('items.readOnly') }}</p>
     }
@@ -46,7 +57,10 @@
         @if (checkStale()) {
           <p class="note">{{ t('items.check.stale') }}</p>
         }
-        <button mat-button type="button" (click)="checkResult.set(null)">{{ t('items.check.close') }}</button>
+        @if (pendingSubmit() && !r.errors.length) {
+          <button mat-flat-button type="button" [disabled]="moving() || checkStale()" (click)="submitAnyway()">{{ t('items.moves.submit.anyway') }}</button>
+        }
+        <button mat-button type="button" (click)="checkResult.set(null); pendingSubmit.set(null)">{{ t('items.check.close') }}</button>
       </section>
     }
 
@@ -141,11 +155,63 @@
         @if (checkFailed()) {
           <span class="state error" role="alert">{{ t('items.check.failed') }}</span>
         }
-        <button mat-stroked-button type="button" [disabled]="checking()" [title]="t('items.check.hint')" (click)="runCheck()">
-          {{ checking() ? t('items.check.running') : t('items.check.run') }}
-        </button>
+        @if (moveError(); as key) {
+          <span class="state error" role="alert">{{ t(key) }}</span>
+        }
+        @if (d.moves.block && !d.item.blockedReason) {
+          <button mat-button type="button" [disabled]="moving()" (click)="block()">{{ t('items.moves.block.button') }}</button>
+        }
+        @if (!readonly()) {
+          <button mat-stroked-button type="button" [disabled]="checking()" [title]="t('items.check.hint')" (click)="runCheck()">
+            {{ checking() ? t('items.check.running') : t('items.check.run') }}
+          </button>
+        }
+        @if (d.moves.withdraw) {
+          <button mat-stroked-button type="button" [disabled]="moving()" (click)="withdraw()">{{ t('items.moves.withdraw.button') }}</button>
+        }
+        @if (d.moves.reopen) {
+          <button mat-flat-button type="button" [disabled]="moving()" (click)="reopen()">{{ t('items.moves.reopen.button') }}</button>
+        }
+        @if (d.moves.submit) {
+          <button mat-flat-button type="button" [disabled]="moving()" (click)="submit()">{{ t('items.moves.submit.button') }}</button>
+        }
       </div>
     </form>
+
+    <section class="record" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">{{ t('items.versions.title') }}</h2>
+      <ul class="versions">
+        @for (v of d.versions; track v.number) {
+          <li>
+            <strong>{{ t('items.header.version', { number: v.number }) }}</strong>
+            <span class="status">{{ t('items.statuses.' + v.status) }}</span>
+            <span class="when">{{ v.createdAt | date: 'medium' }}</span>
+          </li>
+        }
+      </ul>
+      @if (d.versions.length > 1) {
+        <a mat-stroked-button [routerLink]="['compare']" [queryParams]="{ from: d.versions.length - 1, to: d.versions.length }">
+          {{ t('items.versions.compare') }}
+        </a>
+      }
+
+      <h2 id="history-heading">{{ t('items.history.title') }}</h2>
+      @if (d.history.length === 0) {
+        <p class="note">{{ t('items.history.none') }}</p>
+      } @else {
+        <ol class="history" aria-labelledby="history-heading">
+          @for (h of d.history; track $index) {
+            <li>
+              <span>{{ t('items.history.' + h.action, { name: h.actorName ?? t('items.history.someone'), number: h.versionNumber }) }}</span>
+              <span class="when">{{ h.at | date: 'medium' }}</span>
+              @if (h.comment) {
+                <q>{{ h.comment }}</q>
+              }
+            </li>
+          }
+        </ol>
+      }
+    </section>
   } @else {
     <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
   }

@@ -78,6 +78,15 @@ describe('audit log labels', () => {
     'list.changed',
     'file.uploaded',
     'file.opened',
+    'item.submitted',
+    'item.withdrawn',
+    'item.approved',
+    'item.changes_requested',
+    'item.rejected',
+    'item.reopened',
+    'item.superseded',
+    'item.blocked',
+    'item.unblocked',
   ];
 
   it('every audited action has a label in both languages', () => {

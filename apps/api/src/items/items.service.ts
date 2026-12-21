@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
 import { PermissionService } from '../access/permission.service.js';
-import { allowedActions, decide, STAGES, type Stage } from '../access/permissions.js';
+import { allowedActions, decide, STAGES, type Action, type Stage } from '../access/permissions.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
@@ -10,6 +10,7 @@ import { runChecks } from '../forms/checks.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
+import { canMove, EDITABLE } from './moves.js';
 
 const createInput = z.object({
   stage: z.enum(STAGES),
@@ -30,8 +31,6 @@ const saveInput = z.object({
 /** Saves closer together than this are one stretch of work in the audit log. */
 const AUDIT_QUIET_MS = 15 * 60_000;
 
-/** Statuses in which the version can still be changed. */
-const EDITABLE = new Set(['draft', 'changes_requested']);
 
 const ITEM_FIELDS = {
   id: true,
@@ -40,6 +39,8 @@ const ITEM_FIELDS = {
   code: true,
   title: true,
   status: true,
+  blockedReason: true,
+  blockedAt: true,
   ownerId: true,
   createdById: true,
   createdAt: true,
@@ -141,11 +142,23 @@ export class ItemsService {
         decide(facts, 'edit', item.stage as Stage).allowed &&
         EDITABLE.has(version.status) &&
         (item.ownerId === ctx.userId || version.contributorIds.includes(ctx.userId));
+      const [versions, history] = await Promise.all([
+        tx.itemVersion.findMany({
+          where: { itemId },
+          select: { number: true, status: true, submittedAt: true, decidedAt: true, createdAt: true },
+          orderBy: { number: 'asc' },
+        }),
+        this.history(tx, itemId),
+      ]);
+      const isEditor = item.ownerId === ctx.userId || version.contributorIds.includes(ctx.userId);
+      const may = (action: Action) => decide(facts, action, item.stage as Stage).allowed;
       return {
         item,
         version: {
           id: version.id,
           number: version.number,
+          status: version.status,
+          submittedAt: version.submittedAt,
           formKey: version.formKey,
           formVersion: version.formVersion,
           contentLanguage: version.contentLanguage,
@@ -160,6 +173,15 @@ export class ItemsService {
         linkable,
         files,
         canEdit: mayEdit,
+        /** The moves this person may make now; the API checks again. */
+        moves: {
+          submit: may('submit') && isEditor && canMove('submit', version.status),
+          withdraw: may('submit') && isEditor && canMove('withdraw', version.status),
+          reopen: may('reopen') && item.ownerId === ctx.userId && canMove('reopen', version.status),
+          block: may('edit'),
+        },
+        versions,
+        history,
         permissions: allowedActions(facts).stages[item.stage as Stage],
       };
     });
@@ -271,7 +293,7 @@ export class ItemsService {
     });
   }
 
-  private async runChecks(tx: Tx, projectId: string, { item, version, form }: Awaited<ReturnType<ItemsService['load']>>) {
+  async runChecks(tx: Tx, projectId: string, { item, version, form }: LoadedItem) {
     const data = (version.data ?? {}) as Record<string, unknown>;
     const members = await tx.projectMembership.findMany({
       where: { projectId, membership: { status: 'active' } },
@@ -279,18 +301,42 @@ export class ItemsService {
     });
     const linkKeys = form.fields.filter((f) => f.type === 'link').map((f) => f.key);
     const linkedIds = linkKeys.flatMap((k) => [data[k]].flat()).filter((v): v is string => typeof v === 'string');
+    // A linked item counts as approved while it has an approved version, even
+    // when a newer draft of it is open (Reopen).
     const linked = linkedIds.length
-      ? await tx.item.findMany({ where: { projectId, id: { in: linkedIds } }, select: { id: true, status: true } })
+      ? await tx.item.findMany({
+          where: { projectId, id: { in: linkedIds } },
+          select: { id: true, status: true, versions: { where: { status: 'approved' }, select: { id: true } } },
+        })
       : [];
     const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
     return runChecks(form, {
       data,
       ownerId: item.ownerId,
       activeMembers: new Set(members.map((m) => m.userId)),
-      linkedStatus: new Map(linked.map((l) => [l.id, l.status as string])),
+      linkedStatus: new Map(linked.map((l) => [l.id, l.versions.length ? 'approved' : (l.status as string)])),
       tenantLists: listKeys(lists),
       today: new Date(),
     });
+  }
+
+  /** Status moves and Blocked changes, newest first, with who made them. */
+  async history(tx: Tx, itemId: string) {
+    const rows = await tx.itemHistory.findMany({ where: { itemId }, orderBy: { createdAt: 'desc' }, take: 200 });
+    const people = await tx.user.findMany({
+      where: { id: { in: [...new Set(rows.map((r) => r.actorId))] } },
+      select: { id: true, displayName: true },
+    });
+    const names = new Map(people.map((p) => [p.id, p.displayName]));
+    return rows.map((r) => ({
+      versionNumber: r.versionNumber,
+      action: r.action,
+      fromStatus: r.fromStatus,
+      toStatus: r.toStatus,
+      comment: r.comment,
+      actorName: names.get(r.actorId) ?? null,
+      at: r.createdAt,
+    }));
   }
 
   /** "A colleague saved this draft meanwhile" (US-206): who, and when. */
@@ -310,7 +356,7 @@ export class ItemsService {
     });
   }
 
-  private async load(tx: Tx, projectId: string, itemId: string) {
+  async load(tx: Tx, projectId: string, itemId: string) {
     const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: ITEM_FIELDS });
     if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
     const version = await tx.itemVersion.findFirstOrThrow({
@@ -319,7 +365,7 @@ export class ItemsService {
     });
     const form = formVersion(version.formKey, version.formVersion);
     if (!form) throw new Error(`form ${version.formKey} v${version.formVersion} is not registered`);
-    return { item, version: { ...version, status: item.status }, form };
+    return { item, version, form };
   }
 
   /** Items the form's link fields may point to: same project, target stage. */
@@ -352,6 +398,8 @@ export class ItemsService {
     return user?.preferredLanguage ?? settings?.defaultLanguage ?? 'en';
   }
 }
+
+export type LoadedItem = Awaited<ReturnType<ItemsService['load']>>;
 
 /** A project member's facts, for asking whether their roles may own a stage. */
 function factsFor(roles: string[]) {

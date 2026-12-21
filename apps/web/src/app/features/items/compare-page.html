@@ -1,0 +1,59 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id(), 'items', itemId()]">{{ t('items.versions.back') }}</a>
+
+  @if (loadError(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  } @else if (detail(); as d) {
+    <header class="head">
+      <span class="code">{{ d.item.code }}</span>
+      <h1>{{ t('items.versions.compareTitle') }}</h1>
+    </header>
+
+    <div class="pickers">
+      <mat-form-field>
+        <mat-label>{{ t('items.versions.from') }}</mat-label>
+        <mat-select [value]="fromNumber()" (selectionChange)="pick('from', $event.value)">
+          @for (v of d.versions; track v.number) {
+            <mat-option [value]="v.number">{{ t('items.header.version', { number: v.number }) }} · {{ t('items.statuses.' + v.status) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ t('items.versions.to') }}</mat-label>
+        <mat-select [value]="toNumber()" (selectionChange)="pick('to', $event.value)">
+          @for (v of d.versions; track v.number) {
+            <mat-option [value]="v.number">{{ t('items.header.version', { number: v.number }) }} · {{ t('items.statuses.' + v.status) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-slide-toggle [checked]="onlyChanged()" (change)="onlyChanged.set($event.checked)">{{ t('items.versions.onlyChanged') }}</mat-slide-toggle>
+      <span class="count" role="status">{{ t('items.versions.changedCount', { count: changedCount() }) }}</span>
+    </div>
+
+    @if (left() && right()) {
+      <div class="grid" role="table" [attr.aria-label]="t('items.versions.compareTitle')">
+        <div class="row heading" role="row">
+          <span role="columnheader">{{ t('items.header.version', { number: left()!.number }) }} · {{ t('items.statuses.' + left()!.status) }} · {{ left()!.updatedAt | date: 'medium' }}</span>
+          <span role="columnheader">{{ t('items.header.version', { number: right()!.number }) }} · {{ t('items.statuses.' + right()!.status) }} · {{ right()!.updatedAt | date: 'medium' }}</span>
+        </div>
+        @for (r of shown(); track r.key) {
+          <div class="row" role="row" [class.changed]="r.changed" [attr.data-field]="r.key">
+            <div role="cell">
+              <app-form-field [field]="r.field" [value]="r.left" [labelKey]="r.labelKey" [context]="leftContext()" [readonly]="true" />
+            </div>
+            <div role="cell">
+              @if (r.changed) {
+                <span class="tag">{{ t('items.versions.changed') }}</span>
+              }
+              <app-form-field [field]="r.field" [value]="r.right" [labelKey]="r.labelKey" [context]="rightContext()" [readonly]="true" />
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
+    }
+  } @else {
+    <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('common.loading')" />
+  }
+</ng-container>
