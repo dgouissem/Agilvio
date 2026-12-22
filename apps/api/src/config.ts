@@ -87,6 +87,20 @@ const schema = z.object({
     .string()
     .default('delivery-platform-ai')
     .transform((v) => v.split(',').map((x) => x.trim()).filter(Boolean)),
+  /**
+   * Where integration secrets live (US-601): Azure Key Vault in Azure, with
+   * the API's managed identity. "local" keeps them in an encrypted file, for
+   * development only; the database only ever holds a reference.
+   */
+  SECRET_STORE: z.enum(['keyvault', 'local']).default('keyvault'),
+  AZURE_KEY_VAULT_URL: z.string().optional(),
+  SECRET_STORE_LOCAL_FILE: z.string().default('.data/secrets.json'),
+  /** Key of the local secret file. Development only: never used with Key Vault. */
+  SECRET_STORE_LOCAL_KEY: z.string().min(16).default('local-development-only-key'),
+  /** live: dev.azure.com. fake: a stand-in organisation, for local development only. */
+  ADO_API: z.enum(['live', 'fake']).default('live'),
+  /** Longest wait for one Azure DevOps call. */
+  ADO_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
 });
 
 export type AppConfig = z.infer<typeof schema>;

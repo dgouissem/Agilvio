@@ -1,0 +1,59 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="ado-heading">
+    <h2 id="ado-heading">{{ t('ado.connection.title') }}</h2>
+    <p>{{ t('ado.connection.intro') }}</p>
+    @if (connection(); as c) {
+      <p role="status">
+        <strong>{{ t('ado.connection.status.' + c.status) }}</strong>
+        @if (c.status === 'active' && c.lastTestedAt) {
+          · {{ t(c.lastTestOk ? 'ado.connection.lastTestOk' : 'ado.connection.lastTestFailed', { when: (c.lastTestedAt | date: 'short') }) }}
+        } @else if (c.status === 'active') {
+          · {{ t('ado.connection.notTested') }}
+        }
+      </p>
+    }
+    @if (loaded()) {
+      <form (submit)="$event.preventDefault(); save()">
+        <mat-form-field class="wide">
+          <mat-label>{{ t('ado.connection.organizationUrl') }}</mat-label>
+          <input matInput name="organizationUrl" placeholder="https://dev.azure.com/your-organisation" [value]="organizationUrl()" (input)="organizationUrl.set($any($event.target).value)" required />
+        </mat-form-field>
+        <mat-radio-group class="methods" [value]="authMethod()" (change)="authMethod.set($event.value)" [attr.aria-label]="t('ado.connection.method')">
+          <mat-radio-button value="service_principal">{{ t('ado.connection.methods.service_principal') }}</mat-radio-button>
+          <mat-radio-button value="pat">{{ t('ado.connection.methods.pat') }}</mat-radio-button>
+        </mat-radio-group>
+        <p class="hint">{{ t('ado.connection.methodHints.' + authMethod()) }}</p>
+        @if (authMethod() === 'service_principal') {
+          <mat-form-field class="wide">
+            <mat-label>{{ t('ado.connection.entraTenantId') }}</mat-label>
+            <input matInput name="entraTenantId" [value]="entraTenantId()" (input)="entraTenantId.set($any($event.target).value)" required />
+          </mat-form-field>
+          <mat-form-field class="wide">
+            <mat-label>{{ t('ado.connection.clientId') }}</mat-label>
+            <input matInput name="clientId" [value]="clientId()" (input)="clientId.set($any($event.target).value)" required />
+          </mat-form-field>
+        }
+        <mat-form-field class="wide">
+          <mat-label>{{ t(authMethod() === 'pat' ? 'ado.connection.token' : 'ado.connection.clientSecret') }}</mat-label>
+          <input matInput type="password" name="secret" autocomplete="off" [value]="secret()" (input)="secret.set($any($event.target).value)" />
+          <mat-hint>{{ t(connection()?.hasSecret ? 'ado.connection.secretKept' : 'ado.connection.secretHint') }}</mat-hint>
+        </mat-form-field>
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="busy()">{{ t('ado.connection.save') }}</button>
+          @if (connection()?.status === 'active') {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="test()">{{ t('ado.connection.test') }}</button>
+            <button mat-button type="button" [disabled]="busy()" (click)="disconnect()">{{ t('ado.connection.disconnect') }}</button>
+          }
+        </div>
+      </form>
+    }
+    @if (testResult(); as r) {
+      <p [attr.role]="r.ok ? 'status' : 'alert'" [class.error]="!r.ok">
+        {{ r.ok ? t('ado.connection.testOk', { count: r.projects }) : t('errors.' + r.code) }}
+      </p>
+    }
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+    }
+  </section>
+</ng-container>

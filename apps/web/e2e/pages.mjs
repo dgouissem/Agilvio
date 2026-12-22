@@ -11,4 +11,6 @@ export const PAGES = [
   '/help',
   '/approval-rules',
   '/audit',
+  '/settings',
+  `${PROJECT}/azure-devops`, // Azure DevOps mapping (stand-in organisation)
 ];

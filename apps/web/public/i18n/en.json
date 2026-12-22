@@ -86,7 +86,18 @@
     "FINDING_CLOSED": "This finding was already dismissed or replaced by a newer check.",
     "SAME_LANGUAGE": "The item is already in that language.",
     "HANDOFF_MODE_NOT_ALLOWED": "Your role may not use this hand-off mode.",
-    "GITHUB_NOT_CONNECTED": "Your company has not connected GitHub yet."
+    "GITHUB_NOT_CONNECTED": "Your company has not connected GitHub yet.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps did not accept the sign-in. Check the IDs and the secret, and that the app is a user of the organisation.",
+    "ADO_NO_ACCESS": "The connection has no access to this in Azure DevOps. Ask your Azure DevOps admin to grant it.",
+    "ADO_NOT_FOUND": "Not found in Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps could not be reached. Try again in a moment.",
+    "ADO_ERROR": "Azure DevOps answered with an error. Try again in a moment.",
+    "ADO_PROJECT_NOT_FOUND": "That Azure DevOps project is not visible to the connection.",
+    "NOT_CONNECTED": "Azure DevOps is not connected.",
+    "SECRET_MISSING": "The stored secret was not found. Enter it again in Company settings.",
+    "SECRET_STORE_NOT_CONFIGURED": "The key vault is not set up for this installation.",
+    "MAPPING_REQUIRED": "This process is customised: map each type and field first.",
+    "MAPPING_INVALID": "The mapping has problems: see the marks in the table."
   },
   "shell": {
     "company": "Company",
@@ -301,7 +312,13 @@
       "ai_suggestion_decided": "AI suggestion decided",
       "ai_finding_dismissed": "AI finding dismissed",
       "agent_handoff_created": "Hand-off package made",
-      "tenant_handoff_roles_changed": "Hand-off roles changed"
+      "tenant_handoff_roles_changed": "Hand-off roles changed",
+      "integration_connected": "Azure DevOps connected",
+      "integration_updated": "Azure DevOps connection changed",
+      "integration_tested": "Azure DevOps connection tested",
+      "integration_disconnected": "Azure DevOps disconnected",
+      "project_ado_mapped": "Project mapped to Azure DevOps",
+      "project_ado_unmapped": "Azure DevOps mapping removed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -321,7 +338,8 @@
       "Export": "Export",
       "AiSuggestion": "AI suggestion",
       "AiFinding": "AI finding",
-      "AgentHandoff": "Hand-off package"
+      "AgentHandoff": "Hand-off package",
+      "IntegrationConnection": "Integration connection"
     }
   },
   "people": {
@@ -1913,6 +1931,90 @@
       "prepareHint": "Put the package on a new branch, once GitHub is connected.",
       "separate": "These are separate rights: neither mode lets anyone publish, merge or deploy.",
       "saved": "Hand-off roles saved."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Connect your company's Azure DevOps organisation so approved Epics, Features and User Stories can appear on your teams' boards. The secret is kept in the company's key vault and never shown again.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected"
+      },
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "notTested": "not tested yet",
+      "organizationUrl": "Organisation address",
+      "method": "How the platform signs in",
+      "methods": {
+        "service_principal": "Microsoft Entra app (recommended)",
+        "pat": "Personal access token"
+      },
+      "methodHints": {
+        "service_principal": "An app registration of your Microsoft Entra tenant, added as a user of the organisation with Basic access and the right to create work items in the mapped projects.",
+        "pat": "Only if an Entra app is not possible: a token scoped to this organisation with Work Items (read and write). Microsoft is restricting tokens, so plan to move to an Entra app."
+      },
+      "entraTenantId": "Directory (tenant) ID",
+      "clientId": "Application (client) ID",
+      "clientSecret": "Client secret",
+      "token": "Personal access token",
+      "secretHint": "Kept in the key vault; never shown again.",
+      "secretKept": "A secret is stored. Leave empty to keep it.",
+      "save": "Save connection",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{count}} project(s) visible.",
+      "disconnect": "Disconnect",
+      "saved": "Connection saved. Test it to check the sign-in.",
+      "disconnected": "Disconnected. The secret was removed; project mappings are kept."
+    },
+    "mapping": {
+      "link": "Azure DevOps",
+      "back": "Back to the project",
+      "title": "Azure DevOps mapping",
+      "intro": "Choose where this project's approved Epics, Features and User Stories land in Azure DevOps, and which Azure DevOps field holds each value.",
+      "notConnected": "Your company has not connected Azure DevOps yet. A company admin does this in Company settings.",
+      "organization": "Organisation: {{url}}",
+      "current": "Mapped to {{project}}, area {{area}} ({{process}} process).",
+      "adoProject": "Azure DevOps project",
+      "area": "Area",
+      "process": "Process: {{name}}.",
+      "processHints": {
+        "agile": "The ready-made Agile mapping is filled in: stories become User Stories.",
+        "scrum": "The ready-made Scrum mapping is filled in: stories become Product Backlog Items.",
+        "custom": "This is a customised process: check each type and field below before saving."
+      },
+      "caption": "Work item type of each stage, and the Azure DevOps field of each value",
+      "field": "Value",
+      "owner": "In charge",
+      "adoField": "Azure DevOps field",
+      "notSynced": "Not synced",
+      "ownershipNote": "Each value has one system in charge. The platform never changes Azure DevOps values; a change made in Azure DevOps to a platform value comes back as a proposed new version for approval.",
+      "save": "Save mapping",
+      "remove": "Remove mapping",
+      "saved": "Mapping saved.",
+      "problems": {
+        "TYPE_NOT_FOUND": "This work item type is not in the project.",
+        "FIELD_NOT_FOUND": "Not on this work item type: it will not be synced.",
+        "FIELD_REQUIRED": "Needed for the sync.",
+        "FIELD_TWICE": "Already used for another value.",
+        "NOT_MAPPED": "Not synced."
+      }
+    },
+    "owners": {
+      "platform": "Platform",
+      "azure_devops": "Azure DevOps"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "acceptance_criteria": "Acceptance criteria",
+      "priority": "Priority",
+      "business_value": "Business value",
+      "state": "Board state",
+      "sprint": "Sprint",
+      "assignee": "Assigned to",
+      "effort": "Effort",
+      "remaining_work": "Remaining work"
     }
   }
 }

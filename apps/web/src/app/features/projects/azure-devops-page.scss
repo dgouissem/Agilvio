@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  max-width: 1200px;
+}
+.pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.pickers .area {
+  min-width: 320px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.mapping {
+  border-collapse: collapse;
+  width: 100%;
+}
+.mapping caption {
+  text-align: left;
+  font-weight: 500;
+  padding: 8px 0;
+}
+.mapping th,
+.mapping td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.mapping td mat-form-field,
+.mapping th mat-form-field {
+  width: 100%;
+  min-width: 180px;
+}
+.owner {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.owner.ado {
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
+.problem {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+.problem.error,
+.error {
+  color: var(--mat-sys-error);
+}
+.hint {
+  color: var(--mat-sys-on-surface-variant);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}

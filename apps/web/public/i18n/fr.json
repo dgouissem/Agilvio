@@ -86,7 +86,18 @@
     "FINDING_CLOSED": "Ce constat a déjà été écarté ou remplacé par une vérification plus récente.",
     "SAME_LANGUAGE": "L’élément est déjà dans cette langue.",
     "HANDOFF_MODE_NOT_ALLOWED": "Votre rôle ne permet pas ce mode de passation.",
-    "GITHUB_NOT_CONNECTED": "Votre entreprise n’a pas encore connecté GitHub."
+    "GITHUB_NOT_CONNECTED": "Votre entreprise n’a pas encore connecté GitHub.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps n’a pas accepté la connexion. Vérifiez les identifiants et le secret, et que l’application est bien utilisatrice de l’organisation.",
+    "ADO_NO_ACCESS": "La connexion n’a pas accès à cela dans Azure DevOps. Demandez à votre administrateur Azure DevOps de l’accorder.",
+    "ADO_NOT_FOUND": "Introuvable dans Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps est injoignable. Réessayez dans un instant.",
+    "ADO_ERROR": "Azure DevOps a répondu par une erreur. Réessayez dans un instant.",
+    "ADO_PROJECT_NOT_FOUND": "Ce projet Azure DevOps n’est pas visible par la connexion.",
+    "NOT_CONNECTED": "Azure DevOps n’est pas connecté.",
+    "SECRET_MISSING": "Le secret enregistré est introuvable. Saisissez-le à nouveau dans les paramètres de l’entreprise.",
+    "SECRET_STORE_NOT_CONFIGURED": "Le coffre de clés n’est pas configuré pour cette installation.",
+    "MAPPING_REQUIRED": "Ce processus est personnalisé : associez d’abord chaque type et chaque champ.",
+    "MAPPING_INVALID": "L’association comporte des problèmes : voir les indications dans le tableau."
   },
   "shell": {
     "company": "Entreprise",
@@ -301,7 +312,13 @@
       "ai_suggestion_decided": "Suggestion de l’IA traitée",
       "ai_finding_dismissed": "Constat de l’IA écarté",
       "agent_handoff_created": "Dossier de passation créé",
-      "tenant_handoff_roles_changed": "Rôles de passation modifiés"
+      "tenant_handoff_roles_changed": "Rôles de passation modifiés",
+      "integration_connected": "Azure DevOps connecté",
+      "integration_updated": "Connexion Azure DevOps modifiée",
+      "integration_tested": "Connexion Azure DevOps testée",
+      "integration_disconnected": "Azure DevOps déconnecté",
+      "project_ado_mapped": "Projet associé à Azure DevOps",
+      "project_ado_unmapped": "Association Azure DevOps supprimée"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -321,7 +338,8 @@
       "Export": "Export",
       "AiSuggestion": "Suggestion de l’IA",
       "AiFinding": "Constat de l’IA",
-      "AgentHandoff": "Dossier de passation"
+      "AgentHandoff": "Dossier de passation",
+      "IntegrationConnection": "Connexion d’intégration"
     }
   },
   "people": {
@@ -1913,6 +1931,90 @@
       "prepareHint": "Déposer le dossier sur une nouvelle branche, une fois GitHub connecté.",
       "separate": "Ce sont des droits séparés : aucun mode ne permet de publier, fusionner ou déployer.",
       "saved": "Rôles de passation enregistrés."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Connectez l’organisation Azure DevOps de votre entreprise pour que les Epics, Features et User Stories approuvées apparaissent sur les tableaux de vos équipes. Le secret est conservé dans le coffre de clés de l’entreprise et n’est plus jamais affiché.",
+      "status": {
+        "active": "Connecté",
+        "disconnected": "Déconnecté"
+      },
+      "lastTestOk": "dernier test réussi le {{when}}",
+      "lastTestFailed": "dernier test échoué le {{when}}",
+      "notTested": "pas encore testé",
+      "organizationUrl": "Adresse de l’organisation",
+      "method": "Mode de connexion de la plateforme",
+      "methods": {
+        "service_principal": "Application Microsoft Entra (recommandé)",
+        "pat": "Jeton d’accès personnel"
+      },
+      "methodHints": {
+        "service_principal": "Une inscription d’application de votre locataire Microsoft Entra, ajoutée comme utilisateur de l’organisation avec l’accès Basic et le droit de créer des éléments de travail dans les projets associés.",
+        "pat": "Seulement si une application Entra n’est pas possible : un jeton limité à cette organisation avec Work Items (lecture et écriture). Microsoft restreint les jetons : prévoyez de passer à une application Entra."
+      },
+      "entraTenantId": "ID de l’annuaire (locataire)",
+      "clientId": "ID de l’application (client)",
+      "clientSecret": "Secret client",
+      "token": "Jeton d’accès personnel",
+      "secretHint": "Conservé dans le coffre de clés ; n’est plus jamais affiché.",
+      "secretKept": "Un secret est enregistré. Laissez vide pour le conserver.",
+      "save": "Enregistrer la connexion",
+      "test": "Tester la connexion",
+      "testOk": "La connexion fonctionne : {{count}} projet(s) visible(s).",
+      "disconnect": "Déconnecter",
+      "saved": "Connexion enregistrée. Testez-la pour vérifier l’accès.",
+      "disconnected": "Déconnecté. Le secret a été supprimé ; les associations de projets sont conservées."
+    },
+    "mapping": {
+      "link": "Azure DevOps",
+      "back": "Retour au projet",
+      "title": "Association Azure DevOps",
+      "intro": "Choisissez où les Epics, Features et User Stories approuvées de ce projet arrivent dans Azure DevOps, et quel champ Azure DevOps reçoit chaque valeur.",
+      "notConnected": "Votre entreprise n’a pas encore connecté Azure DevOps. Un administrateur de l’entreprise le fait dans les paramètres de l’entreprise.",
+      "organization": "Organisation : {{url}}",
+      "current": "Associé à {{project}}, zone {{area}} (processus {{process}}).",
+      "adoProject": "Projet Azure DevOps",
+      "area": "Zone",
+      "process": "Processus : {{name}}.",
+      "processHints": {
+        "agile": "L’association Agile prête à l’emploi est remplie : les stories deviennent des User Stories.",
+        "scrum": "L’association Scrum prête à l’emploi est remplie : les stories deviennent des Product Backlog Items.",
+        "custom": "C’est un processus personnalisé : vérifiez chaque type et chaque champ ci-dessous avant d’enregistrer."
+      },
+      "caption": "Type d’élément de travail de chaque étape, et champ Azure DevOps de chaque valeur",
+      "field": "Valeur",
+      "owner": "Responsable",
+      "adoField": "Champ Azure DevOps",
+      "notSynced": "Non synchronisé",
+      "ownershipNote": "Chaque valeur a un seul système responsable. La plateforme ne modifie jamais les valeurs d’Azure DevOps ; une modification faite dans Azure DevOps sur une valeur de la plateforme revient comme une nouvelle version proposée, à approuver.",
+      "save": "Enregistrer l’association",
+      "remove": "Supprimer l’association",
+      "saved": "Association enregistrée.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Ce type d’élément de travail n’existe pas dans le projet.",
+        "FIELD_NOT_FOUND": "Absent de ce type d’élément de travail : il ne sera pas synchronisé.",
+        "FIELD_REQUIRED": "Nécessaire à la synchronisation.",
+        "FIELD_TWICE": "Déjà utilisé pour une autre valeur.",
+        "NOT_MAPPED": "Non synchronisé."
+      }
+    },
+    "owners": {
+      "platform": "Plateforme",
+      "azure_devops": "Azure DevOps"
+    },
+    "fields": {
+      "title": "Titre",
+      "description": "Description",
+      "acceptance_criteria": "Critères d’acceptation",
+      "priority": "Priorité",
+      "business_value": "Valeur métier",
+      "state": "État sur le tableau",
+      "sprint": "Sprint",
+      "assignee": "Assigné à",
+      "effort": "Effort",
+      "remaining_work": "Travail restant"
     }
   }
 }
