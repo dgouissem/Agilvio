@@ -286,6 +286,7 @@
     }
 
     <app-github-panel [projectId]="id()" [itemId]="itemId()" [refresh]="d.version.status + ':' + d.version.number" />
+    <app-code-panel [projectId]="id()" [itemId]="itemId()" />
 
     <app-trace-panel [projectId]="id()" [itemId]="itemId()" [refresh]="parentLinks()" />
 

@@ -121,6 +121,8 @@ const schema = z.object({
   GITHUB_APP_CLIENT_SECRET: z.string().optional(),
   /** The App's private key (PEM; \n accepted for new lines). Kept in Key Vault and given to the API as an environment value. */
   GITHUB_APP_PRIVATE_KEY: z.string().optional(),
+  /** How often each project's code repositories are searched for item codes (US-707); 0 turns it off. */
+  GITHUB_CODE_SCAN_SECONDS: z.coerce.number().int().min(0).max(86400).default(300),
   GITHUB_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
 });
 

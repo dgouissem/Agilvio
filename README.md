@@ -58,6 +58,7 @@ catalogue (kept outside this repository).
 | F6.4 Sync reliability and monitoring | US-611 background sync jobs, safe to retry, with back-off; US-612 sync status page with plain failures, fix steps, retry and manual fix (audited); US-613 cross-company tests for connections and sync jobs. See `docs/azure-devops.md` | Done |
 | F7.1 GitHub connection | US-701 the company installs the platform's GitHub App (fewest permissions, installation checked against the person who installed it) and chooses the repositories the platform may use; US-702 each project gets a repository, branch and folder (`docs/projects/<key>/` with a subfolder per stage). See `docs/github.md` | Done |
 | F7.2 Publishing documents | US-703 each approved version published as Markdown in the release 1 export layout, through a pull request by default or by direct commit (company setting); US-704 approved versions only, one file per item, history kept in Git, publishing twice changes nothing; US-705 AI master prompts and Copilot files, optional per project; US-706 publish status, links and retry on the item. Hand-off prepare puts the package on a new branch. See `docs/github.md` | Done |
+| F7.3 Links to code | US-707 branches and pull requests whose name or title holds an item code (US-0012) link to the item automatically, from the project's document and code repositories, every few minutes or on request; a link can also be added by its address or removed; US-708 open, merged or closed shown on the item's Code panel and in traceability. See `docs/github.md` | Done |
 
 ## Run it locally
 

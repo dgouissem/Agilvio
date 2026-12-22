@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GitHubError, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubRepository } from './github-client.js';
+import { GitHubError, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRepository } from './github-client.js';
 
 /** A stand-in repository: branches point to commits, commits to trees (path to text). */
 export interface FakeRepo {
@@ -117,6 +117,41 @@ export class FakeGitHubClient implements GitHubClient {
     pull.merged = true;
   }
 
+  /** Local development: a little developer work in acme-bank/mobile-app that names items FE-0001 and US-0001. */
+  seedDemo() {
+    this.addPull('acme-bank/mobile-app', { title: 'FE-0001: card limits screen', branch: 'feature/fe-0001-card-limits' });
+    const merged = this.addPull('acme-bank/mobile-app', { title: 'Card limits API client', branch: 'feature/fe-0001-api-client' });
+    this.merge('acme-bank/mobile-app', merged);
+    this.addBranch('acme-bank/mobile-app', 'spike/us-0001-identity-check');
+    return this;
+  }
+
+  /** A developer's branch, made from the default branch (for tests). */
+  addBranch(fullName: string, branch: string) {
+    const r = this.repo(fullName);
+    const base = [...r.branches.values()][0]!;
+    r.branches.set(branch, base);
+  }
+
+  /** A developer's pull request, from a new branch (for tests). */
+  addPull(fullName: string, input: { title: string; branch: string; base?: string }) {
+    const r = this.repo(fullName);
+    if (!r.branches.has(input.branch)) this.addBranch(fullName, input.branch);
+    const number = r.pulls.length + 1;
+    r.pulls.push({ number, branch: input.branch, base: input.base ?? 'main', title: input.title, body: '', state: 'open', merged: false });
+    return number;
+  }
+
+  /** Closes a pull request without merging, or deletes a branch (for tests). */
+  closePull(fullName: string, number: number) {
+    const p = this.repo(fullName).pulls.find((x) => x.number === number)!;
+    p.state = 'closed';
+  }
+
+  deleteBranch(fullName: string, branch: string) {
+    this.repo(fullName).branches.delete(branch);
+  }
+
   private gitCall(name: string, repo: string, installationId: number) {
     this.calls.push({ method: name, installationId });
     if (this.failGit && this.failGit.times > 0) {
@@ -180,5 +215,25 @@ export class FakeGitHubClient implements GitHubClient {
     const number = r.pulls.length + 1;
     r.pulls.push({ number, branch: input.branch, base: input.base, title: input.title, body: input.body, state: 'open', merged: false });
     return { number, url: `https://github.com/${repo}/pull/${number}`, state: 'open', merged: false };
+  }
+
+  // ----- F7.3 -----
+
+  private info(repo: string, p: FakeRepo['pulls'][number]): GitHubPullInfo {
+    return { number: p.number, url: `https://github.com/${repo}/pull/${p.number}`, state: p.state, merged: p.merged, title: p.title, branch: p.branch };
+  }
+
+  async pulls(installationId: number, repo: string, limit: number) {
+    const r = this.gitCall('pulls', repo, installationId);
+    return [...r.pulls].reverse().slice(0, limit).map((p) => this.info(repo, p));
+  }
+
+  async pull(installationId: number, repo: string, number: number) {
+    const p = this.gitCall('pull', repo, installationId).pulls.find((x) => x.number === number);
+    return p ? this.info(repo, p) : null;
+  }
+
+  async branches(installationId: number, repo: string, limit: number) {
+    return [...this.gitCall('branches', repo, installationId).branches.keys()].slice(0, limit);
   }
 }

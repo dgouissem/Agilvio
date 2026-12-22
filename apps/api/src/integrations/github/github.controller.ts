@@ -7,6 +7,7 @@ import { Ctx, type TenantContext } from '../../common/request-context.js';
 import { TenantGuard } from '../../tenancy/tenant.guard.js';
 import { GitHubService } from './github.service.js';
 import { GitHubPublishService } from './publish.service.js';
+import { CodeLinksService } from './code-links.service.js';
 
 /** GitHub connection (US-701) and a project's repository and folder (US-702). */
 @Controller()
@@ -14,6 +15,7 @@ export class GitHubController {
   constructor(
     private readonly github: GitHubService,
     private readonly publishing: GitHubPublishService,
+    private readonly code: CodeLinksService,
   ) {}
 
   /**
@@ -113,6 +115,52 @@ export class GitHubController {
   @Requires({ on: 'project', action: 'administer' })
   publishPrompts(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string) {
     return this.publishing.publishPromptsNow(ctx, projectId);
+  }
+
+  /** US-707/US-708: the item's branches and pull requests. */
+  @Get('projects/:id/items/:itemId/code-links')
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'project', action: 'view' })
+  codeLinks(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string) {
+    return this.code.forItem(ctx, projectId, itemId);
+  }
+
+  /** US-707 manual link. The service checks the person may link code to this item. */
+  @Post('projects/:id/items/:itemId/code-links')
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'project', action: 'view' })
+  addCodeLink(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string, @Body() body: unknown) {
+    return this.code.add(ctx, projectId, itemId, body);
+  }
+
+  @Delete('projects/:id/items/:itemId/code-links/:linkId')
+  @HttpCode(204)
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'project', action: 'view' })
+  async removeCodeLink(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Param('linkId', ParseUUIDPipe) linkId: string,
+  ) {
+    await this.code.remove(ctx, projectId, itemId, linkId);
+  }
+
+  /** US-707: searches the project's repositories for item codes now. */
+  @Post('projects/:id/github/scan')
+  @HttpCode(200)
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'project', action: 'view' })
+  scan(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string) {
+    return this.code.scanNow(ctx, projectId);
+  }
+
+  /** US-707: the repositories that hold the project's code. */
+  @Put('projects/:id/github/code-repositories')
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'project', action: 'administer' })
+  saveCodeRepositories(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Body() body: unknown) {
+    return this.code.saveRepositories(ctx, projectId, body);
   }
 
   @Get('projects/:id/github')

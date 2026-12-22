@@ -124,7 +124,10 @@
     "GITHUB_FOLDER_IN_USE": "Un autre projet utilise déjà ce dossier, ou un dossier au-dessus ou en dessous.",
     "GITHUB_NOT_MAPPED": "Ce projet n'a pas encore de dépôt GitHub.",
     "GITHUB_PROMPTS_OFF": "La publication des instructions IA est désactivée pour ce projet.",
-    "GITHUB_REJECTED": "GitHub a refusé la modification."
+    "GITHUB_REJECTED": "GitHub a refusé la modification.",
+    "CODE_LINK_URL_INVALID": "Ce n’est pas l’adresse d’une pull request ou d’une branche GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub ne connaît pas cette pull request ou branche (ou l’application ne la voit pas).",
+    "CODE_LINK_EXISTS": "C’est déjà lié à cet élément."
   },
   "shell": {
     "company": "Entreprise",
@@ -362,7 +365,10 @@
       "integration_publish_method_changed": "Méthode de publication GitHub modifiée",
       "item_published_to_github": "Publié sur GitHub",
       "project_prompts_published_to_github": "Instructions IA publiées sur GitHub",
-      "project_github_publish_all": "Éléments approuvés mis en file pour GitHub"
+      "project_github_publish_all": "Éléments approuvés mis en file pour GitHub",
+      "item_code_linked": "Code lié à un élément",
+      "item_code_unlinked": "Lien vers du code retiré d’un élément",
+      "project_code_repositories_changed": "Dépôts de code modifiés"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1676,6 +1682,12 @@
         "out": "Remplace",
         "in": "Est remplacé par"
       }
+    },
+    "code": {
+      "title": "Code",
+      "none": "Aucun code lié à cet élément.",
+      "pull": "PR n°{{number}}",
+      "branch": "Branche"
     }
   },
   "exports": {
@@ -2123,7 +2135,8 @@
       "pull_changes": "Lecture depuis Azure DevOps",
       "link_item": "Lien vers un élément de travail",
       "publish_github": "Publier sur GitHub",
-      "publish_prompts": "Publier les instructions IA sur GitHub"
+      "publish_prompts": "Publier les instructions IA sur GitHub",
+      "scan_code": "Chercher le code sur GitHub"
     },
     "whole": "Tout le projet",
     "attempts": "Essai {{n}} sur {{max}}",
@@ -2308,6 +2321,42 @@
       "askAdmin": "Un administrateur du projet peut relancer.",
       "retrying": "La publication sera retentée automatiquement.",
       "queued": "Publication en cours…"
+    },
+    "code": {
+      "title": "Dépôts de code",
+      "intro": "La plateforme cherche dans {{repository}} et dans les dépôts cochés ici les branches et pull requests qui citent un code d’élément, toutes les quelques minutes.",
+      "legend": "Dépôts qui contiennent le code de ce projet",
+      "save": "Enregistrer les dépôts de code",
+      "saved": "Dépôts de code enregistrés. La plateforme cherche le code maintenant.",
+      "scanned": "Recherche sur GitHub : {{linked}} nouveaux liens, {{updated}} modifiés."
     }
+  },
+  "code": {
+    "title": "Code",
+    "intro": "Les branches et pull requests dont le nom ou le titre contient {{code}} sont liées ici, depuis {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Branches",
+    "state": {
+      "open": "Ouverte",
+      "merged": "Fusionnée",
+      "closed": "Fermée",
+      "active": "Active",
+      "deleted": "Supprimée"
+    },
+    "source": {
+      "auto": "Trouvée par son code",
+      "manual": "Liée à la main"
+    },
+    "since": "depuis {{when}}",
+    "none": "Aucun code n’est encore lié. Mettez le code de l’élément dans un nom de branche ou un titre de pull request, par exemple feature/{{code}}-inscription.",
+    "scan": "Chercher sur GitHub maintenant",
+    "scannedAt": "Dernière recherche {{when}}",
+    "found": "Nouveaux liens vers du code trouvés.",
+    "nothingNew": "Rien de nouveau.",
+    "linkIntro": "Ou collez l’adresse d’une pull request ou d’une branche :",
+    "url": "Adresse de la pull request ou de la branche",
+    "link": "Lier",
+    "remove": "Retirer",
+    "removeLabel": "Retirer le lien vers {{name}}"
   }
 }
