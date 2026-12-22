@@ -87,6 +87,10 @@ export interface GitHubClient {
   pull(installationId: number, repo: string, number: number): Promise<GitHubPullInfo | null>;
   /** Branch names (at most `limit`). */
   branches(installationId: number, repo: string, limit: number): Promise<string[]>;
+
+  // ----- US-805: company erasure -----
+  /** Uninstalls the App from the company's account (as the App). */
+  deleteInstallation(installationId: number): Promise<void>;
 }
 
 type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null; title?: string; head?: { ref?: string } };
@@ -251,6 +255,16 @@ export class HttpGitHubClient implements GitHubClient {
       if (body.length < 100) break;
     }
     return out.slice(0, limit);
+  }
+
+  async deleteInstallation(installationId: number) {
+    try {
+      await this.call(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`, { method: 'DELETE' });
+    } catch (e) {
+      // Already uninstalled on GitHub: nothing left to do.
+      if (!(e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND')) throw e;
+    }
+    this.tokens.delete(installationId);
   }
 
   private async auth(installationId: number) {

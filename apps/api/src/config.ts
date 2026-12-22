@@ -128,6 +128,25 @@ const schema = z.object({
 
 export type AppConfig = z.infer<typeof schema>;
 
+/**
+ * US-804: stand-ins that skip a real control or send nothing out are for
+ * development and tests. In production the API refuses to start with them.
+ */
+export function productionProblems(config: AppConfig, nodeEnv: string | undefined): string[] {
+  if (nodeEnv !== 'production') return [];
+  const problems: string[] = [];
+  if (config.ADO_API === 'fake') problems.push('ADO_API=fake');
+  if (config.GITHUB_API === 'fake') problems.push('GITHUB_API=fake');
+  if (config.AI_PROVIDER === 'fake') problems.push('AI_PROVIDER=fake');
+  if (config.SECRET_STORE === 'local') problems.push('SECRET_STORE=local');
+  if (config.FILE_SCAN === 'skip') problems.push('FILE_SCAN=skip');
+  if (!config.API_PUBLIC_URL.startsWith('https://')) problems.push('API_PUBLIC_URL must be https');
+  return problems;
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  return schema.parse(env);
+  const config = schema.parse(env);
+  const problems = productionProblems(config, env.NODE_ENV);
+  if (problems.length) throw new Error(`Not allowed in production: ${problems.join(', ')}`);
+  return config;
 }

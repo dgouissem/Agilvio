@@ -77,6 +77,7 @@ describe('audit log labels', () => {
     'item.published_to_github',
     'project.prompts_published_to_github',
     'project.github_publish_all',
+    'project.read_from_ado',
     'item.code_linked',
     'item.code_unlinked',
     'project.code_repositories_changed',

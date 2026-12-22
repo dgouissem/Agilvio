@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   <a mat-button [routerLink]="['/projects', id()]">{{ t('github.mapping.back') }}</a>
   <h1>{{ t('github.mapping.title') }}</h1>
-  <p>{{ t('github.mapping.intro') }}</p>
+  <p>{{ t('github.mapping.intro') }} <a [routerLink]="['/help']" fragment="github" [attr.aria-label]="t('help.linkLabel', { topic: 'GitHub' })">{{ t('help.link') }}</a></p>
 
   @if (state(); as s) {
     @if (s.mapping; as m) {

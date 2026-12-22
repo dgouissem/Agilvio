@@ -11,6 +11,8 @@ section 13.
 | Page load | `apps/web/e2e/a11y-perf.mjs` | Largest Contentful Paint of the first page is over 2.5 s. This is the median of three loads on a throttled "slow 4G" phone: 150 ms latency, 1.6 Mbit/s, CPU four times slower. |
 | Bundle size | `apps/web/angular.json` budgets | The initial JavaScript and CSS is over 850 kB. CI warns from 780 kB. |
 | API response times | `apps/api/test/performance.spec.ts` | On a 300-item project, the 95th percentile of reads is over 500 ms or of draft saves over 1 s. The reads are items, dashboard, one item, traceability, My work and search. |
+| Missing texts (US-803) | `apps/api/test/web-texts.spec.ts` | A screen names a translation key, `t('…')` or `translate('…')` in full, that has no text in English or French. The web test `i18n.spec.ts` also fails when the two languages differ in keys or placeholders. |
+| Release 2 readiness (US-802, US-804) | `apps/api/test/release2-readiness.spec.ts` | An integration action has no audit event, a stand-in is accepted in production, or the API's database role may delete the records of what it sent or linked. |
 | Licences | `scripts/licence-check.mjs` | A shipped package's licence is not on the permissive list and has no reviewed entry in `licence-exceptions.json`. CI keeps `licence-report.csv`. |
 | SBOM | `npm sbom` (CycloneDX) | Never fails. CI keeps `sbom.cdx.json`. |
 | Vulnerabilities | `npm audit --omit=dev --audit-level=high` | A shipped package has a known high or critical vulnerability. |

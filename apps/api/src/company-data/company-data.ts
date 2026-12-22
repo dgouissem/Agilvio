@@ -5,6 +5,7 @@
  * scripts/company-data.ts, as the database owner.
  */
 import type { PrismaClient } from '../generated/prisma/client.js';
+import { secretName } from '../integrations/secrets/secret-store.js';
 
 /** Raised whenever the export layout changes. */
 export const EXPORT_FORMAT_VERSION = 1;
@@ -26,6 +27,25 @@ export interface CompanyIdentity {
   removeProvider(alias: string): Promise<void>;
 }
 
+/** The company's connections to its own tools (Epics 6 and 7, US-805). */
+export interface CompanyIntegrations {
+  /** Deletes an integration secret (an Azure DevOps token) from the secret store. */
+  removeSecret(name: string): Promise<void>;
+  /** Uninstalls the platform's GitHub App from the company's GitHub account. */
+  uninstallGitHub(installationId: number): Promise<void>;
+}
+
+/**
+ * What the company's own tools still hold after erasure: the platform does
+ * not delete work items in the company's Azure DevOps or files, branches
+ * and pull requests in its GitHub repositories, which the company owns.
+ */
+export interface LeftInCompanyTools {
+  azureDevOpsWorkItems: number;
+  gitHubFiles: number;
+  gitHubRepositories: string[];
+}
+
 export interface CompanyExport {
   manifest: {
     format: 'delivery-platform-company-export';
@@ -36,6 +56,8 @@ export interface CompanyExport {
     tables: Record<string, number>;
     users: number;
     files: number;
+    /** Integration secrets are never exported: only their names, in integration_connections.secret_ref. */
+    secrets: 'not_exported';
   };
   /** Rows per table, in the database's own column names. */
   tables: Record<string, Row[]>;
@@ -54,6 +76,11 @@ export interface ErasureReceipt {
   /** People who also belong to another company: only their membership went. */
   usersKept: number;
   filesRemoved: boolean;
+  /** Integration secrets deleted from the secret store (names only). */
+  secretsRemoved: string[];
+  /** GitHub App installations removed from the company's GitHub account. */
+  gitHubInstallationsRemoved: number[];
+  leftInCompanyTools: LeftInCompanyTools;
   signInAccountsDeleted: number;
   identityProvidersRemoved: string[];
   /** Database backups still hold the data until they expire. */
@@ -129,6 +156,7 @@ export async function exportCompany(db: PrismaClient, slugOrId: string, files?: 
       tables: Object.fromEntries(Object.entries(tables).map(([t, rows]) => [t, rows.length])),
       users: users.length,
       files: stored.length,
+      secrets: 'not_exported',
     },
     tables,
     users,
@@ -145,7 +173,7 @@ export async function exportCompany(db: PrismaClient, slugOrId: string, files?: 
 export async function eraseCompany(
   db: PrismaClient,
   slugOrId: string,
-  options: { files?: CompanyFiles; identity?: CompanyIdentity; backupRetentionDays: number },
+  options: { files?: CompanyFiles; identity?: CompanyIdentity; integrations?: CompanyIntegrations; backupRetentionDays: number },
 ): Promise<ErasureReceipt> {
   const company = await findCompany(db, slugOrId);
   const result = await db.$transaction(
@@ -166,6 +194,15 @@ export async function eraseCompany(
         members.push({ ...m, others: n });
       }
       await tx.$queryRaw`SELECT set_config('app.user_id', '', true)`;
+
+      // US-805: the connections' secrets and GitHub installation go after the rows; what the company's own tools hold is reported.
+      const connections = await tx.$queryRaw<{ kind: string; secret_ref: string | null; installation_id: string | null }[]>`
+        SELECT kind, secret_ref, settings->>'installationId' AS installation_id FROM integration_connections WHERE tenant_id = ${company.id}::uuid`;
+      const [left] = await tx.$queryRaw<{ work_items: number; files: number; repos: string[] }[]>`
+        SELECT count(*) FILTER (WHERE system = 'azure_devops')::int AS work_items,
+               count(*) FILTER (WHERE system = 'github')::int AS files,
+               coalesce(array_agg(DISTINCT external_project) FILTER (WHERE system = 'github'), '{}') AS repos
+        FROM external_references WHERE tenant_id = ${company.id}::uuid`;
 
       const tables = await companyTables(tx);
       const fks = (await foreignKeys(tx)).filter((f) => tables.includes(f.child) && tables.includes(f.parent));
@@ -198,6 +235,10 @@ export async function eraseCompany(
         usersKept: members.length - usersDeleted,
         subjects: leaving.map((m) => m.subject).filter((s): s is string => Boolean(s)),
         idps: idps.map((i) => i.idp_alias),
+        // The stored name, and the name the platform would use, in case a disconnect left one behind.
+        secrets: [...new Set([...connections.map((c) => c.secret_ref).filter((r): r is string => Boolean(r)), ...connections.filter((c) => c.kind === 'azure_devops').map(() => secretName(company.id, 'azure-devops'))])].sort(),
+        installations: connections.filter((c) => c.kind === 'github' && c.installation_id).map((c) => Number(c.installation_id)),
+        left: { azureDevOpsWorkItems: left?.work_items ?? 0, gitHubFiles: left?.files ?? 0, gitHubRepositories: [...(left?.repos ?? [])].sort() },
       };
     },
     { timeout: 300_000 },
@@ -205,6 +246,18 @@ export async function eraseCompany(
 
   // Outside the database: files and sign-in. Each step is safe to run again.
   if (options.files) await options.files.removeAll(company.id);
+  const secretsRemoved: string[] = [];
+  const gitHubInstallationsRemoved: number[] = [];
+  if (options.integrations) {
+    for (const name of result.secrets) {
+      await options.integrations.removeSecret(name);
+      secretsRemoved.push(name);
+    }
+    for (const id of result.installations) {
+      await options.integrations.uninstallGitHub(id);
+      gitHubInstallationsRemoved.push(id);
+    }
+  }
   let accounts = 0;
   if (options.identity) {
     for (const alias of result.idps) await options.identity.removeProvider(alias);
@@ -221,6 +274,9 @@ export async function eraseCompany(
     usersDeleted: result.usersDeleted,
     usersKept: result.usersKept,
     filesRemoved: Boolean(options.files),
+    secretsRemoved,
+    gitHubInstallationsRemoved,
+    leftInCompanyTools: result.left,
     signInAccountsDeleted: accounts,
     identityProvidersRemoved: options.identity ? result.idps : [],
     backupsExpireBy: new Date(erasedAt.getTime() + options.backupRetentionDays * 86_400_000).toISOString().slice(0, 10),

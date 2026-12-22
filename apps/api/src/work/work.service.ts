@@ -1,7 +1,9 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { z } from 'zod';
 import { STAGES } from '../access/permissions.js';
 import type { TenantContext } from '../common/request-context.js';
+import type { AppConfig } from '../config.js';
+import { APP_CONFIG } from '../tokens.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { missingRequired } from '../forms/checks.js';
 import { formVersion } from '../forms/registry.js';
@@ -56,6 +58,7 @@ export class WorkService {
   constructor(
     private readonly db: TenantDb,
     private readonly items: ItemsService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   async dashboard(ctx: TenantContext, projectId: string) {
@@ -74,10 +77,18 @@ export class WorkService {
       const refs = await tx.externalReference.findMany({ where: { projectId, system: 'azure_devops' }, select: { itemId: true, externalId: true, url: true, adoState: true, adoSprint: true, adoAssignee: true } });
       const failedSends = await tx.syncJob.count({ where: { projectId, status: 'failed' } });
       const ado = new Map(refs.map((r) => [r.itemId, { id: Number(r.externalId), url: r.url, state: r.adoState, sprint: r.adoSprint, assignee: r.adoAssignee }]));
+      // US-801: the GitHub file of each item, its code, and the health of both connections.
+      const files = await tx.externalReference.findMany({ where: { projectId, system: 'github' }, select: { itemId: true, url: true, ghPullUrl: true, ghPullState: true } });
+      const gitHub = new Map(files.map((f) => [f.itemId, { url: f.url }]));
+      const connections = await this.connections(tx, projectId, refs.length, files);
       // US-608: real progress on the board, by Azure DevOps state.
       const boardStates: Record<string, number> = {};
       for (const r of refs) if (r.adoState) boardStates[r.adoState] = (boardStates[r.adoState] ?? 0) + 1;
-      const row = (i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }) => ({ ...this.summary(i, names), azureDevOps: ado.get(i.id) ?? null });
+      const row = (i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }) => ({
+        ...this.summary(i, names),
+        azureDevOps: ado.get(i.id) ?? null,
+        gitHub: gitHub.get(i.id) ?? null,
+      });
 
       const navigator = LIFECYCLE.map((stage, index) => {
         const here = items.filter((i) => i.stage === stage);
@@ -151,6 +162,7 @@ export class WorkService {
         },
         navigator,
         boardStates,
+        connections,
         blocked,
         overdueReviews,
         recent,
@@ -299,6 +311,50 @@ export class WorkService {
 
   private summary(i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }, names: Map<string, string>) {
     return { id: i.id, projectId: i.projectId, code: i.code, title: i.title, stage: i.stage, status: i.status, ownerName: names.get(i.ownerId) ?? null };
+  }
+
+  /**
+   * US-801: where the project's work lives outside the platform and whether
+   * the syncs are healthy: the Azure DevOps project, the GitHub repository,
+   * linked code, and the sync jobs (failed ones, waiting ones, last success).
+   */
+  private async connections(tx: Tx, projectId: string, inAzureDevOps: number, files: { ghPullUrl: string | null; ghPullState: string | null }[]) {
+    const [adoMapping, ghMapping, codeLinks, jobs, lastOk, lastRead] = await Promise.all([
+      tx.adoProjectMapping.findFirst({ where: { projectId }, select: { adoProjectName: true, connection: { select: { status: true, settings: true } } } }),
+      tx.gitHubProjectMapping.findFirst({ where: { projectId }, select: { repositoryFullName: true, branch: true, folder: true, codeScannedAt: true, connection: { select: { status: true } } } }),
+      tx.codeLink.groupBy({ by: ['kind', 'state'], where: { projectId, dismissedAt: null }, _count: { _all: true } }),
+      tx.syncJob.groupBy({ by: ['status'], where: { projectId, status: { in: ['queued', 'running', 'failed'] } }, _count: { _all: true } }),
+      tx.syncJob.findFirst({ where: { projectId, status: 'succeeded' }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true } }),
+      tx.externalReference.findFirst({ where: { projectId, system: 'azure_devops', readAt: { not: null } }, orderBy: { readAt: 'desc' }, select: { readAt: true } }),
+    ]);
+    const count = (kind: string, state: string) => codeLinks.find((c) => c.kind === kind && c.state === state)?._count._all ?? 0;
+    const jobsIn = (status: string) => jobs.find((j) => j.status === status)?._count._all ?? 0;
+    const organization = (adoMapping?.connection.settings as { organizationUrl?: string } | null)?.organizationUrl ?? null;
+    const web = this.config.GITHUB_WEB_URL.replace(/\/$/, '');
+    return {
+      azureDevOps: adoMapping
+        ? {
+            connected: adoMapping.connection.status === 'active',
+            project: adoMapping.adoProjectName,
+            url: organization ? `${organization.replace(/\/$/, '')}/${encodeURIComponent(adoMapping.adoProjectName)}` : null,
+            items: inAzureDevOps,
+            lastReadAt: lastRead?.readAt ?? null,
+          }
+        : null,
+      gitHub: ghMapping
+        ? {
+            connected: ghMapping.connection.status === 'active',
+            repository: ghMapping.repositoryFullName,
+            url: `${web}/${ghMapping.repositoryFullName}/tree/${ghMapping.branch.split('/').map(encodeURIComponent).join('/')}/${ghMapping.folder}`,
+            published: files.length,
+            openPublishPulls: files.filter((f) => f.ghPullUrl && f.ghPullState === 'open').length,
+            pulls: { open: count('pull', 'open'), merged: count('pull', 'merged'), closed: count('pull', 'closed') },
+            branches: count('branch', 'active'),
+            codeScannedAt: ghMapping.codeScannedAt,
+          }
+        : null,
+      sync: { failed: jobsIn('failed'), waiting: jobsIn('queued') + jobsIn('running'), lastSucceededAt: lastOk?.finishedAt ?? null },
+    };
   }
 
   private async names(tx: Tx, ids: string[]) {
