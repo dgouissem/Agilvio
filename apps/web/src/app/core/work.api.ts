@@ -15,6 +15,24 @@ export interface ItemRef {
   projectName?: string;
   /** US-605: its Azure DevOps work item, on the dashboard. */
   azureDevOps?: { id: number; url: string; state?: string | null; sprint?: string | null; assignee?: string | null } | null;
+  /** US-801: its published file on GitHub. */
+  gitHub?: { url: string } | null;
+}
+
+/** US-801: the project's connected tools and the health of their syncs. */
+export interface DashboardConnections {
+  azureDevOps: { connected: boolean; project: string; url: string | null; items: number; lastReadAt: string | null } | null;
+  gitHub: {
+    connected: boolean;
+    repository: string;
+    url: string;
+    published: number;
+    openPublishPulls: number;
+    pulls: { open: number; merged: number; closed: number };
+    branches: number;
+    codeScannedAt: string | null;
+  } | null;
+  sync: { failed: number; waiting: number; lastSucceededAt: string | null };
 }
 
 export type NavigatorStage =
@@ -38,6 +56,7 @@ export interface Dashboard {
   navigator: NavigatorStage[];
   /** US-608: items on the Azure DevOps board, by its state. */
   boardStates?: Record<string, number>;
+  connections?: DashboardConnections;
   blocked: (ItemRef & { reason: string; since: string | null })[];
   overdueReviews: { item: ItemRef; reviewerName: string | null; kind: 'approver' | 'reviewer'; dueAt: string }[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];

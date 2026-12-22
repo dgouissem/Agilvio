@@ -483,7 +483,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Written by the Product Owner or a Business Analyst, from an approved Feature.",
         "approver": "Approved by the Product Owner under the default rules.",
         "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Tick the Definition of Ready before Submit.",
-        "next": "Once approved, the story is ready for the team’s sprint (Azure DevOps sync comes in release 2)."
+        "next": "Once approved, the story goes to the team’s Azure DevOps board when the project is connected, ready for a sprint."
       },
       "fields": {
         "parent_feature": {
@@ -1056,7 +1056,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’une Feature approuvée.",
         "approver": "Approuvée par le Product Owner selon les règles par défaut.",
         "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
-        "next": "Une fois approuvée, la story est prête pour le sprint de l’équipe (la synchronisation Azure DevOps arrive en version 2)."
+        "next": "Une fois approuvée, la story part sur le tableau Azure DevOps de l’équipe quand le projet est connecté, prête pour un sprint."
       },
       "fields": {
         "parent_feature": {

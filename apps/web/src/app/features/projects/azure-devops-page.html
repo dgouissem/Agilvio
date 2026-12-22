@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   <a mat-button [routerLink]="['/projects', id()]">{{ t('ado.mapping.back') }}</a>
   <h1>{{ t('ado.mapping.title') }}</h1>
-  <p>{{ t('ado.mapping.intro') }}</p>
+  <p>{{ t('ado.mapping.intro') }} <a [routerLink]="['/help']" fragment="ado" [attr.aria-label]="t('help.linkLabel', { topic: 'Azure DevOps' })">{{ t('help.link') }}</a></p>
   <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('sync.link') }}</a>
 
   @if (state(); as s) {

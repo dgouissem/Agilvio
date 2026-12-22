@@ -3,7 +3,7 @@
     @if (a.available) {
       <section class="ai" aria-labelledby="ai-help-heading">
         <h2 id="ai-help-heading">{{ t('aiHelp.title') }} <span class="badge">{{ t('aiHelp.badge') }}</span></h2>
-        <p class="note">{{ t('aiHelp.intro') }}</p>
+        <p class="note">{{ t('aiHelp.intro') }} <a [routerLink]="['/help']" fragment="ai" [attr.aria-label]="t('help.linkLabel', { topic: t('aiHelp.title') })">{{ t('help.link') }}</a></p>
         @if (a.usage.warning) {
           <p class="note warn">{{ t('ai.nearLimit') }}</p>
         }

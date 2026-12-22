@@ -368,7 +368,8 @@
       "project_github_publish_all": "Éléments approuvés mis en file pour GitHub",
       "item_code_linked": "Code lié à un élément",
       "item_code_unlinked": "Lien vers du code retiré d’un élément",
-      "project_code_repositories_changed": "Dépôts de code modifiés"
+      "project_code_repositories_changed": "Dépôts de code modifiés",
+      "project_read_from_ado": "Tableau relu depuis Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -978,7 +979,7 @@
         "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’une Feature approuvée.",
         "approver": "Approuvée par le Product Owner selon les règles par défaut.",
         "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
-        "next": "Une fois approuvée, la story est prête pour le sprint de l’équipe (la synchronisation Azure DevOps arrive en version 2)."
+        "next": "Une fois approuvée, la story part sur le tableau Azure DevOps de l’équipe quand le projet est connecté, prête pour un sprint."
       }
     }
   },
@@ -1605,7 +1606,24 @@
       "title": "Derniers changements",
       "none": "Aucun changement pour l’instant."
     },
-    "board": "Sur le tableau Azure DevOps"
+    "board": "Sur le tableau Azure DevOps",
+    "connections": {
+      "title": "Outils connectés",
+      "ado": "Azure DevOps",
+      "github": "GitHub",
+      "disconnected": "déconnecté",
+      "adoItems": "{{count}} éléments dans Azure DevOps",
+      "lastRead": "Tableau lu {{when}}",
+      "published": "{{count}} documents publiés",
+      "toMerge": "{{count}} pull requests à fusionner",
+      "code": "Code : {{open}} pull requests ouvertes, {{merged}} fusionnées, {{branches}} branches",
+      "sync": "État des synchronisations",
+      "failed": "{{count}} synchronisations en échec : voir pourquoi",
+      "healthy": "Toutes les synchronisations fonctionnent.",
+      "waiting": "{{count}} en attente",
+      "lastOk": "Dernier succès {{when}}",
+      "file": "Fichier GitHub"
+    }
   },
   "work": {
     "title": "Mon travail",
@@ -1749,7 +1767,37 @@
       "a5": "Chaque élément enregistre sa langue de rédaction. Les exports affichent les libellés dans la langue choisie ; le texte lui-même n’est pas traduit.",
       "q6": "Qui peut voir les données de mon entreprise ?",
       "a6": "Seules les personnes de votre entreprise, sur les projets dont elles font partie. Le support de la plateforme ne peut consulter qu’avec un accès en lecture seule, limité dans le temps et inscrit dans votre journal d’audit."
-    }
+    },
+    "tools": {
+      "title": "Outils connectés",
+      "intro": "L’assistant IA, Azure DevOps et GitHub. Un administrateur de l’entreprise active chacun pour l’entreprise, et un administrateur de projet pour le projet.",
+      "ai": {
+        "title": "Assistant IA",
+        "p1": "L’assistant propose du texte pour un champ, améliore ou complète ce que vous avez écrit, traduit, et signale ce qui manque, est vague ou se contredit. Il ne modifie jamais un formulaire de lui-même : vous acceptez, modifiez ou rejetez chaque proposition.",
+        "p2": "Il ne lit que ce que vous pouvez lire : l’élément, ses parents approuvés et le centre de connaissances du projet.",
+        "p3": "Chaque demande est enregistrée (qui, quand, quelle version de prompt, quel coût), et l’entreprise a une limite de dépense mensuelle. Une fois la limite atteinte, l’assistant s’arrête jusqu’au mois suivant ou jusqu’à ce qu’un administrateur la relève.",
+        "p4": "Un administrateur peut désactiver l’assistant pour l’entreprise ou pour un projet.",
+        "p5": "Exemple : sur une Feature, demandez des critères d’acceptation. L’assistant propose « Étant donné un client avec une pièce d’identité valide, quand il la scanne, alors les champs sont remplis ». Vous la gardez, la reformulez ou l’écartez."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Quand un Epic, une Feature ou une user story est approuvé, il part dans le projet Azure DevOps du projet sous forme d’élément de travail. Une nouvelle approbation met à jour le même élément de travail.",
+        "p2": "La plateforme est responsable du contenu approuvé (titre, description, critères d’acceptation, priorité). Azure DevOps est responsable du travail : état sur le tableau, sprint, personne assignée, effort. Ces informations reviennent toutes les quelques minutes et s’affichent sur l’élément et le tableau de bord.",
+        "p3": "Si quelqu’un modifie du contenu approuvé dans Azure DevOps, le responsable de l’élément reçoit une proposition : l’appliquer comme nouvelle version, qui doit être approuvée, ou garder le texte approuvé, qui est renvoyé.",
+        "p4": "Si un envoi échoue, la page d’état de la synchronisation dit pourquoi et comment corriger, avec un bouton Réessayer pour les administrateurs de projet.",
+        "p5": "Exemple : la Feature « Scanner la pièce d’identité » est approuvée et devient l’élément de travail 1234. L’équipe la passe en Active dans le sprint 12 : la page de l’élément affiche Active, sprint 12."
+      },
+      "github": {
+        "title": "GitHub",
+        "p1": "Chaque version approuvée est écrite en fichier Markdown dans le dépôt du projet, un fichier par élément, par pull request ou directement, selon le choix de l’entreprise. Les versions précédentes restent dans l’historique Git.",
+        "p2": "En option, les prompts de référence IA et les fichiers des outils de code (pour GitHub Copilot) sont aussi publiés.",
+        "p3": "Les branches et pull requests qui citent un code d’élément, comme feature/us-0012-connexion, sont liées à cet élément. L’élément et la vue de traçabilité montrent si chaque pull request est ouverte, fusionnée ou fermée.",
+        "p4": "Les développeurs peuvent aussi lier une pull request en collant son adresse, ou retirer un lien erroné.",
+        "p5": "Exemple : un développeur ouvre la pull request « FE-0001: card limits screen ». Quelques minutes plus tard, FE-0001 l’affiche comme Ouverte. Une fois fusionnée, elle s’affiche comme Fusionnée."
+      }
+    },
+    "link": "Aide",
+    "linkLabel": "Aide sur {{topic}}"
   },
   "ai": {
     "title": "Aide de l'IA",

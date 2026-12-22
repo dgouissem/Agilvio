@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { companyTables, deletionOrder, eraseCompany, exportCompany, type CompanyFiles, type CompanyIdentity } from '../src/company-data/company-data.js';
+import { companyTables, deletionOrder, eraseCompany, exportCompany, type CompanyFiles, type CompanyIdentity, type CompanyIntegrations } from '../src/company-data/company-data.js';
 import { addMember, addToProjects, apiRoleClient, createCompany, createIssuer, createPerson, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
 const owner = ownerPrisma();
@@ -65,6 +65,34 @@ async function populate(company: Company, writer: Person, reviewer: Person) {
   await http().post(`/api/v1/projects/${project}/exports`).set(h).send({ itemId: a, language: 'en' }).expect(201);
 }
 
+/**
+ * Release 2 data (US-805): connections to Azure DevOps (with a secret) and
+ * GitHub, mappings, sent and published items, sync jobs, a proposal, a code
+ * link and an AI request, as the integrations write them.
+ */
+async function populateRelease2(company: Company, person: Person, installationId: number) {
+  const projectId = company.projectIds[0]!;
+  await owner.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT set_config('app.tenant_id', ${company.tenantId}, true)`;
+    const item = await tx.item.findFirstOrThrow({ where: { projectId }, orderBy: { code: 'asc' } });
+    const by = { createdById: person.userId, updatedById: person.userId };
+    const ado = await tx.integrationConnection.create({
+      data: { tenantId: company.tenantId, kind: 'azure_devops', status: 'active', settings: { organizationUrl: 'https://dev.azure.com/acme', authMethod: 'pat' }, secretRef: `t-${company.tenantId}-azure-devops`, ...by },
+    });
+    const gh = await tx.integrationConnection.create({
+      data: { tenantId: company.tenantId, kind: 'github', status: 'active', settings: { installationId, account: 'acme-bank', accountType: 'Organization', repositorySelection: 'selected', repositories: [{ id: 901, fullName: 'acme-bank/delivery-docs' }] }, ...by },
+    });
+    await tx.adoProjectMapping.create({ data: { tenantId: company.tenantId, projectId, connectionId: ado.id, adoProjectId: 'p-1', adoProjectName: 'Mobile', areaPath: 'Mobile', process: 'agile', processName: 'Agile', types: {}, ...by } });
+    await tx.gitHubProjectMapping.create({ data: { tenantId: company.tenantId, projectId, connectionId: gh.id, repositoryId: 901n, repositoryFullName: 'acme-bank/delivery-docs', branch: 'main', folder: 'docs/projects/mob', ...by } });
+    await tx.externalReference.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'azure_devops', externalProject: 'p-1', externalId: '101', url: 'https://dev.azure.com/acme/Mobile/_workitems/edit/101' } });
+    await tx.externalReference.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'github', externalProject: 'acme-bank/delivery-docs', externalId: `docs/projects/mob/01-business-request/${item.code}.md`, url: 'https://github.com/acme-bank/delivery-docs/blob/main/x.md' } });
+    await tx.syncJob.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, kind: 'push_item', dedupeKey: `push:${item.id}`, status: 'succeeded', createdById: person.userId } });
+    await tx.adoProposal.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, workItemId: '101', adoRev: 3, approvedVersion: 1, fields: { title: { sent: 'a', now: 'b' } } } });
+    await tx.codeLink.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, repositoryId: 902n, repositoryFullName: 'acme-bank/mobile-app', kind: 'pull', branch: 'feature/x', number: 7, url: 'https://github.com/acme-bank/mobile-app/pull/7', state: 'open', source: 'auto' } });
+    await tx.aiRequest.create({ data: { tenantId: company.tenantId, userId: person.userId, projectId, itemId: item.id, purpose: 'draft', promptId: 'draft-field', promptVersion: 1, provider: 'fake', model: 'fake', outcome: 'ok' } });
+  });
+}
+
 /** Rows per company table for one company, read as the owner in its context. */
 async function counts(tenantId: string) {
   return owner.$transaction(async (tx) => {
@@ -96,6 +124,8 @@ beforeAll(async () => {
 
   await populate(acme, rita, paula);
   await populate(globex, gus, paula);
+  await populateRelease2(acme, rita, 4242);
+  await populateRelease2(globex, gus, 5151);
 });
 
 afterAll(async () => {
@@ -115,12 +145,19 @@ describe('company export (US-419)', () => {
     expect(data.manifest).toMatchObject({ format: 'delivery-platform-company-export', formatVersion: 1, company: { id: acme.tenantId, slug: acme.slug }, files: 1 });
     expect(Object.keys(data.manifest.tables).sort()).toEqual((await companyTables(owner)).sort());
     expect(data.manifest.tables).toEqual(await counts(acme.tenantId));
-    for (const t of ['items', 'item_versions', 'item_history', 'item_files', 'comments', 'reviews', 'notifications', 'project_records', 'item_links', 'exports', 'audit_events', 'approval_rule_sets']) {
+    for (const t of [
+      'items', 'item_versions', 'item_history', 'item_files', 'comments', 'reviews', 'notifications', 'project_records', 'item_links', 'exports', 'audit_events', 'approval_rule_sets',
+      // Release 2 (US-805): AI logs, sync records, what was sent or published, and code links.
+      'integration_connections', 'ado_project_mappings', 'github_project_mappings', 'external_references', 'sync_jobs', 'ado_proposals', 'code_links', 'ai_requests',
+    ]) {
       expect(data.manifest.tables[t], t).toBeGreaterThan(0);
     }
-    expect(JSON.stringify(data.tables)).not.toContain(globex.tenantId);
+    expect(JSON.stringify(data.tables, (_k, v) => (typeof v === 'bigint' ? v.toString() : v))).not.toContain(globex.tenantId);
     expect(data.users.map((u) => u.id).sort()).toEqual([acme.adminUserId, rita.userId, paula.userId].sort());
     expect(Object.keys(data.users[0]!).sort()).toEqual(['created_at', 'display_name', 'email', 'id', 'preferred_language']);
+    // A secret's name is exported, never its value (the database holds none).
+    expect(data.manifest.secrets).toBe('not_exported');
+    expect(data.tables.integration_connections!.find((c) => c.kind === 'azure_devops')).toMatchObject({ secret_ref: `t-${acme.tenantId}-azure-devops` });
   });
 });
 
@@ -149,7 +186,11 @@ describe('company erasure (US-419)', () => {
     const identity: CompanyIdentity = { deleteAccount: async (s) => void deleted.push(s), removeProvider: async () => undefined };
     const subjects = await owner.user.findMany({ where: { id: { in: [rita.userId, paula.userId] } }, select: { id: true, keycloakSubject: true } });
 
-    const receipt = await eraseCompany(owner, acme.slug, { files, identity, backupRetentionDays: 35 });
+    const secrets: string[] = [];
+    const uninstalled: number[] = [];
+    const integrations: CompanyIntegrations = { removeSecret: async (n) => void secrets.push(n), uninstallGitHub: async (i) => void uninstalled.push(i) };
+
+    const receipt = await eraseCompany(owner, acme.slug, { files, identity, integrations, backupRetentionDays: 35 });
 
     expect(receipt.tables).toEqual(acmeBefore);
     expect(Object.values(await counts(acme.tenantId)).every((n) => n === 0)).toBe(true);
@@ -167,6 +208,15 @@ describe('company erasure (US-419)', () => {
     expect(deleted).toContain(ritaSubject);
     expect(deleted).not.toContain(subjects.find((s) => s.id === paula.userId)!.keycloakSubject);
     expect(receipt.backupsExpireBy).toMatch(/^\d{4}-\d\d-\d\d$/);
+    // US-805: the integration secret and the GitHub App installation go; what the company's own tools hold is reported.
+    expect(secrets).toEqual([`t-${acme.tenantId}-azure-devops`]);
+    expect(uninstalled).toEqual([4242]);
+    expect(receipt).toMatchObject({
+      secretsRemoved: secrets,
+      gitHubInstallationsRemoved: [4242],
+      leftInCompanyTools: { azureDevOpsWorkItems: 1, gitHubFiles: 1, gitHubRepositories: ['acme-bank/delivery-docs'] },
+    });
+    for (const t of ['integration_connections', 'external_references', 'sync_jobs', 'ado_proposals', 'code_links', 'ai_requests']) expect(receipt.tables[t], t).toBeGreaterThan(0);
 
     // Globex still works for Paula and Gus.
     await http().get(`/api/v1/projects/${globex.projectIds[0]}/items`).set(as(paula, globex.tenantId)).expect(200);

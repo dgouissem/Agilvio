@@ -368,7 +368,8 @@
       "project_github_publish_all": "Approved items queued for GitHub",
       "item_code_linked": "Code linked to an item",
       "item_code_unlinked": "Code link removed from an item",
-      "project_code_repositories_changed": "Code repositories changed"
+      "project_code_repositories_changed": "Code repositories changed",
+      "project_read_from_ado": "Board read back from Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -978,7 +979,7 @@
         "writer": "Written by the Product Owner or a Business Analyst, from an approved Feature.",
         "approver": "Approved by the Product Owner under the default rules.",
         "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Tick the Definition of Ready before Submit.",
-        "next": "Once approved, the story is ready for the team’s sprint (Azure DevOps sync comes in release 2)."
+        "next": "Once approved, the story goes to the team’s Azure DevOps board when the project is connected, ready for a sprint."
       }
     }
   },
@@ -1605,7 +1606,24 @@
       "title": "Recent changes",
       "none": "No changes yet."
     },
-    "board": "On the Azure DevOps board"
+    "board": "On the Azure DevOps board",
+    "connections": {
+      "title": "Connected tools",
+      "ado": "Azure DevOps",
+      "github": "GitHub",
+      "disconnected": "disconnected",
+      "adoItems": "{{count}} items in Azure DevOps",
+      "lastRead": "Board read {{when}}",
+      "published": "{{count}} documents published",
+      "toMerge": "{{count}} pull requests to merge",
+      "code": "Code: {{open}} pull requests open, {{merged}} merged, {{branches}} branches",
+      "sync": "Sync health",
+      "failed": "{{count}} syncs failed: see why",
+      "healthy": "All syncs are working.",
+      "waiting": "{{count}} waiting",
+      "lastOk": "Last success {{when}}",
+      "file": "GitHub file"
+    }
   },
   "work": {
     "title": "My work",
@@ -1749,7 +1767,37 @@
       "a5": "Each item records the language it is written in. Exports print the labels in the language you choose; the text itself is not translated.",
       "q6": "Who can see my company’s data?",
       "a6": "Only people in your company, on the projects they belong to. Platform support can look only through time-limited, read-only access that is recorded in your audit log."
-    }
+    },
+    "tools": {
+      "title": "Connected tools",
+      "intro": "The AI assistant, Azure DevOps and GitHub. A tenant admin turns each one on for the company, and a project admin for the project.",
+      "ai": {
+        "title": "AI assistant",
+        "p1": "The assistant suggests text for a field, improves or completes what you wrote, translates, and points out what is missing, vague or contradictory. It never changes a form by itself: you accept, edit or reject each suggestion.",
+        "p2": "It reads only what you can read: the item, its approved parents and the project’s knowledge centre.",
+        "p3": "Every request is logged (who, when, which prompt version, cost), and the company has a monthly spending limit. When the limit is reached, the assistant stops until the next month or until an admin raises it.",
+        "p4": "An admin can turn the assistant off for the company or for one project.",
+        "p5": "Example: on a Feature, ask for acceptance criteria. The assistant proposes \"Given a customer with a valid ID, when they scan it, then the fields are filled in\". You keep it, reword it, or discard it."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "When an Epic, Feature or user story is approved, it goes to the project’s Azure DevOps project as a work item. A new approval updates the same work item.",
+        "p2": "The platform owns the approved content (title, description, acceptance criteria, priority). Azure DevOps owns the work: board state, sprint, assignee, effort. Those come back every few minutes and show on the item and the dashboard.",
+        "p3": "If someone changes approved content in Azure DevOps, the item owner gets a proposal: apply it as a new version, which needs approval, or keep the approved text, which is sent back.",
+        "p4": "If a send fails, the sync status page says why and how to fix it, with a Retry button for project admins.",
+        "p5": "Example: the Feature \"Scan ID card\" is approved and becomes work item 1234. The team moves it to Active in sprint 12: the item page shows Active, sprint 12."
+      },
+      "github": {
+        "title": "GitHub",
+        "p1": "Each approved version is written as a Markdown file in the project’s repository, one file per item, through a pull request or directly, as the company chose. Older versions stay in the Git history.",
+        "p2": "Optionally, the AI master prompts and coding-tool files (for GitHub Copilot) are published too.",
+        "p3": "Branches and pull requests that name an item code, like feature/us-0012-sign-in, are linked to that item. The item and the traceability view show whether each pull request is open, merged or closed.",
+        "p4": "Developers can also link a pull request by pasting its address, or remove a wrong link.",
+        "p5": "Example: a developer opens the pull request \"FE-0001: card limits screen\". A few minutes later, FE-0001 shows it as Open. Once it is merged, it shows Merged."
+      }
+    },
+    "link": "Help",
+    "linkLabel": "Help on {{topic}}"
   },
   "ai": {
     "title": "AI help",

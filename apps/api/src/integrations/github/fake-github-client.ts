@@ -236,4 +236,9 @@ export class FakeGitHubClient implements GitHubClient {
   async branches(installationId: number, repo: string, limit: number) {
     return [...this.gitCall('branches', repo, installationId).branches.keys()].slice(0, limit);
   }
+
+  async deleteInstallation(installationId: number) {
+    this.calls.push({ method: 'deleteInstallation', installationId });
+    this.installations.delete(installationId);
+  }
 }

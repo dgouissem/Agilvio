@@ -1,4 +1,4 @@
-# A company's data: export and deletion (US-419)
+# A company's data: export and deletion (US-419, US-805)
 
 A pilot agreement lets a company ask for all its data, and later ask for it
 to be deleted. A platform operator does both with one script, run as the
@@ -32,6 +32,15 @@ The main tables are:
 - `audit_events`: the audit log.
 - The approval rules: `approval_rule_sets`, `approval_stage_rules` and `approval_steps`.
 
+Release 2 adds (US-805), all in the same export:
+
+- AI logs: `ai_requests` (who asked, which prompt version, provider, outcome, cost), `ai_suggestions` and `ai_findings`, and the company's AI settings.
+- Connections: `integration_connections` (Azure DevOps and GitHub settings; for a secret, only its name in `secret_ref`), `ado_project_mappings` and `github_project_mappings`.
+- Sync records: `sync_jobs`, `external_references` (the Azure DevOps work item or GitHub file each item became), `ado_proposals` and `code_links`.
+
+Integration secrets (an Azure DevOps token) are never exported: the
+database holds only their name, and `manifest.json` says `"secrets": "not_exported"`.
+
 Form field keys are listed in `apps/api/src/forms/definitions`.
 
 The export is read inside the company's own row-level-security context, so
@@ -56,6 +65,20 @@ Then, outside the database, it:
 
 4. Deletes the company's Azure Blob container (`t-<company id>`). Leave this out with `--no-files`.
 5. Removes the company's Entra ID sign-in from Keycloak, and deletes the Keycloak accounts of the people removed in step 2. Leave this out with `--no-sign-in`.
+6. Deletes the company's integration secrets from Key Vault (`t-<company id>-azure-devops`), and uninstalls the platform's GitHub App from the company's GitHub account. Leave this out with `--no-integrations`.
+
+**What stays in the company's own tools.** The platform does not delete what
+it wrote into tools the company owns: work items in its Azure DevOps, and the
+published files, branches and pull requests in its GitHub repositories. The
+receipt lists them under `leftInCompanyTools` (work items, files and
+repositories), so the company can remove them itself if it wants to.
+
+**The AI provider.** AI requests go to the provider the platform is set up
+with (`AI_PROVIDER`: Azure OpenAI, Anthropic or Mistral). The platform keeps
+its own log in `ai_requests` (deleted in step 1) and stores nothing else at
+the provider. What the provider itself keeps, and for how long, depends on its
+terms and the account's settings: check it for the account in use before the
+pilot, and write it in the receipt.
 
 The receipt lists the rows deleted per table and the people deleted and
 kept. It also gives `backupsExpireBy`: database backups still hold the data
@@ -66,7 +89,7 @@ through Azure Backup is ever turned on, those backups keep the data for
 their own retention and must be added to the receipt. Send the receipt to the company, and keep it as the record of
 the deletion. The company's own audit log is deleted with it.
 
-Steps 4 and 5 can be run again safely if one fails.
+Steps 4 to 6 can be run again safely if one fails.
 
 `apps/api/test/company-data.spec.ts` tests the whole procedure on every
 build. It fills two companies through the API. It then checks that:

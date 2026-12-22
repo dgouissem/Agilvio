@@ -110,44 +110,65 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     }
     let edits = 0;
     let missing = 0;
+    let board = 0;
     for (const ref of mine) {
       const wi = found.get(Number(ref.externalId));
       if (!wi) missing++;
-      const proposal = await this.db.withTenant(ctx, (tx) => this.record(tx, ctx, ref, wi ?? null, types[ref.item.stage as SyncedStage]));
-      if (proposal) edits++;
+      const r = await this.db.withTenant(ctx, (tx) => this.record(tx, ctx, ref, wi ?? null, types[ref.item.stage as SyncedStage]));
+      if (r.proposal) edits++;
+      if (r.board) board++;
     }
-    return { read: found.size, missing, edits };
+    // US-802: a read-back that changed something is in the audit log (counts only, no content).
+    if (board || edits || missing) {
+      await this.db.withTenant(ctx, (tx) =>
+        this.audit.record(tx, {
+          tenantId: ctx.tenantId,
+          actorUserId: null,
+          action: 'project.read_from_ado',
+          recordType: 'Project',
+          recordId: job.projectId,
+          correlationId: job.id,
+          details: { read: found.size, boardChanges: board, proposals: edits, missing },
+        }),
+      );
+    }
+    return { read: found.size, missing, edits, board };
   }
 
   /**
    * Saves what Azure DevOps says about one work item and, when a person
    * changed a platform-owned field there, opens (or refreshes) a proposal.
    */
-  private async record(tx: Tx, ctx: TenantContext, loaded: { id: string; sentAt: Date | null }, wi: AdoWorkItem | null, mapping: ProjectTypes[SyncedStage]) {
+  private async record(tx: Tx, ctx: TenantContext, loaded: { id: string; sentAt: Date | null }, wi: AdoWorkItem | null, mapping: ProjectTypes[SyncedStage]): Promise<{ proposal: boolean; board: boolean }> {
+    const none = { proposal: false, board: false };
     // Read again: a send may have finished since the work item was read.
     const ref = await tx.externalReference.findUnique({ where: { id: loaded.id }, include: { item: { select: { id: true, code: true, title: true, ownerId: true, projectId: true } } } });
-    if (!ref) return false;
+    if (!ref) return none;
     if (!wi) {
       if (!ref.missing) await tx.externalReference.update({ where: { id: ref.id }, data: { missing: true, readAt: new Date() } });
-      return false;
+      return none;
     }
-    if (ref.sentAt?.getTime() !== loaded.sentAt?.getTime() || (ref.adoRev ?? 0) > wi.rev) return false;
+    if (ref.sentAt?.getTime() !== loaded.sentAt?.getTime() || (ref.adoRev ?? 0) > wi.rev) return none;
     const field = (key: MappedField) => (mapping.fields[key] ? wi.fields[mapping.fields[key]!] : undefined);
+    const execution = {
+      adoState: text(field('state')),
+      adoSprint: text(field('sprint')),
+      adoAssignee: personName(field('assignee')),
+      adoEffort: num(field('effort')),
+      adoRemainingWork: num(field('remaining_work')),
+    };
+    const board = (Object.keys(execution) as (keyof typeof execution)[]).some((k) => (ref[k] ?? null) !== (execution[k] ?? null));
     await tx.externalReference.update({
       where: { id: ref.id },
       data: {
-        adoState: text(field('state')),
-        adoSprint: text(field('sprint')),
-        adoAssignee: personName(field('assignee')),
-        adoEffort: num(field('effort')),
-        adoRemainingWork: num(field('remaining_work')),
+        ...execution,
         adoChangedAt: wi.fields['System.ChangedDate'] ? new Date(String(wi.fields['System.ChangedDate'])) : null,
         adoRev: wi.rev,
         readAt: new Date(),
         missing: false,
       },
     });
-    if (ref.adoRev === wi.rev || !ref.sentFields || ref.sentVersion === null) return false;
+    if (ref.adoRev === wi.rev || !ref.sentFields || ref.sentVersion === null) return { proposal: false, board };
 
     // US-609: a person changed what the platform owns.
     const sent = ref.sentFields as Record<string, unknown>;
@@ -160,7 +181,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
         changed[key] = { sent: long ? plainText(String(sent[key] ?? '')) : sent[key], now: long ? plainText(String(now ?? '')) : (now ?? null) };
       }
     }
-    if (!Object.keys(changed).length) return false;
+    if (!Object.keys(changed).length) return { proposal: false, board };
     const data = {
       workItemId: ref.externalId,
       adoRev: wi.rev,
@@ -172,7 +193,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     const open = await tx.adoProposal.findFirst({ where: { itemId: ref.itemId, status: 'open' }, select: { id: true } });
     if (open) {
       await tx.adoProposal.update({ where: { id: open.id }, data });
-      return true;
+      return { proposal: true, board };
     }
     const created = await tx.adoProposal.create({ data: { tenantId: ctx.tenantId, projectId: ref.projectId, itemId: ref.itemId, ...data } });
     await tx.notification.create({ data: { tenantId: ctx.tenantId, userId: ref.item.ownerId, kind: 'ado_edit', actorId: ref.item.ownerId, itemId: ref.itemId } });
@@ -185,7 +206,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
       correlationId: ctx.correlationId,
       details: { code: ref.item.code, proposalId: created.id, workItemId: Number(ref.externalId), fields: Object.keys(changed), changedBy: data.changedBy },
     });
-    return true;
+    return { proposal: true, board };
   }
 
   // ----- US-609: the owner decides -----

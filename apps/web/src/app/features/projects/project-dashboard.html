@@ -25,6 +25,48 @@
         </dl>
       }
 
+      @if (d.connections; as c) {
+        @if (c.azureDevOps || c.gitHub) {
+          <section class="connections" aria-labelledby="connections-heading">
+            <h3 id="connections-heading">{{ t('dashboard.connections.title') }}</h3>
+            <div class="tools">
+              @if (c.azureDevOps; as a) {
+                <div class="tool">
+                  <h4>{{ t('dashboard.connections.ado') }}</h4>
+                  <p>
+                    @if (a.url) { <a [href]="a.url" target="_blank" rel="noopener">{{ a.project }}</a> } @else { {{ a.project }} }
+                    @if (!a.connected) { <span class="alert"> · {{ t('dashboard.connections.disconnected') }}</span> }
+                  </p>
+                  <p class="muted">{{ t('dashboard.connections.adoItems', { count: a.items }) }}</p>
+                  @if (a.lastReadAt) { <p class="muted">{{ t('dashboard.connections.lastRead', { when: (a.lastReadAt | date: 'short') }) }}</p> }
+                </div>
+              }
+              @if (c.gitHub; as g) {
+                <div class="tool">
+                  <h4>{{ t('dashboard.connections.github') }}</h4>
+                  <p>
+                    <a [href]="g.url" target="_blank" rel="noopener">{{ g.repository }}</a>
+                    @if (!g.connected) { <span class="alert"> · {{ t('dashboard.connections.disconnected') }}</span> }
+                  </p>
+                  <p class="muted">{{ t('dashboard.connections.published', { count: g.published }) }}@if (g.openPublishPulls) { · {{ t('dashboard.connections.toMerge', { count: g.openPublishPulls }) }} }</p>
+                  <p class="muted">{{ t('dashboard.connections.code', { open: g.pulls.open, merged: g.pulls.merged, branches: g.branches }) }}</p>
+                </div>
+              }
+              <div class="tool" [class.alert]="c.sync.failed">
+                <h4>{{ t('dashboard.connections.sync') }}</h4>
+                @if (c.sync.failed) {
+                  <p><a [routerLink]="['/projects', projectId(), 'azure-devops', 'sync']">{{ t('dashboard.connections.failed', { count: c.sync.failed }) }}</a></p>
+                } @else {
+                  <p>{{ t('dashboard.connections.healthy') }}</p>
+                }
+                @if (c.sync.waiting) { <p class="muted">{{ t('dashboard.connections.waiting', { count: c.sync.waiting }) }}</p> }
+                @if (c.sync.lastSucceededAt) { <p class="muted">{{ t('dashboard.connections.lastOk', { when: (c.sync.lastSucceededAt | date: 'short') }) }}</p> }
+              </div>
+            </div>
+          </section>
+        }
+      }
+
       <h3 id="navigator-heading">{{ t('dashboard.navigator.title') }}</h3>
       <ol class="navigator" aria-labelledby="navigator-heading">
         @for (s of d.navigator; track s.stage) {
@@ -53,6 +95,7 @@
             <p class="entry">
               <a [routerLink]="['/projects', b.projectId, 'items', b.id]">{{ b.code }} {{ b.title }}</a>
               @if (b.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
+              @if (b.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               <span class="muted">{{ t('dashboard.blocked.reason', { reason: b.reason }) }}@if (b.since) { · {{ b.since | date: 'mediumDate' }} }</span>
             </p>
           } @empty {
@@ -65,6 +108,7 @@
             <p class="entry">
               <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }} {{ r.item.title }}</a>
               @if (r.item.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
+              @if (r.item.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               <span class="muted">{{ t('dashboard.overdue.line', { name: r.reviewerName ?? '?', date: (r.dueAt | date: 'mediumDate') }) }}</span>
             </p>
           } @empty {
@@ -77,6 +121,7 @@
             <p class="entry">
               <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }}</a>
               @if (r.item.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
+              @if (r.item.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               {{ t('items.history.' + r.action, { name: r.actorName ?? t('items.history.someone'), number: r.versionNumber }) }}
               <span class="muted">· {{ r.at | date: 'short' }}</span>
             </p>

@@ -5,14 +5,15 @@
  *   npm run company:export -w apps/api -- --company acme-bank --out ./acme-bank-export
  *   npm run company:erase  -w apps/api -- --company acme-bank --confirm acme-bank --receipt ./acme-bank-erasure.json
  *
- * Add --no-files or --no-sign-in to leave Azure Blob Storage or Keycloak
+ * Add --no-files, --no-sign-in or --no-integrations to leave Azure Blob
+ * Storage, Keycloak, or the integration secrets and GitHub App installation
  * alone (for example when they were already cleaned by hand).
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadConfig } from '../src/config.js';
-import { azureCompanyFiles, keycloakIdentity } from '../src/company-data/adapters.js';
+import { azureCompanyFiles, companyIntegrations, keycloakIdentity } from '../src/company-data/adapters.js';
 import { eraseCompany, exportCompany } from '../src/company-data/company-data.js';
 import { ownerClient } from './owner-client.js';
 
@@ -25,6 +26,7 @@ const { values, positionals } = parseArgs({
     receipt: { type: 'string' },
     'no-files': { type: 'boolean', default: false },
     'no-sign-in': { type: 'boolean', default: false },
+    'no-integrations': { type: 'boolean', default: false },
     'backup-retention-days': { type: 'string', default: '35' },
   },
 });
@@ -56,6 +58,7 @@ try {
     const receipt = await eraseCompany(db, company, {
       files,
       identity: values['no-sign-in'] ? undefined : keycloakIdentity(config),
+      integrations: values['no-integrations'] ? undefined : companyIntegrations(config),
       backupRetentionDays: Number(values['backup-retention-days']),
     });
     const text = JSON.stringify(receipt, null, 2) + '\n';

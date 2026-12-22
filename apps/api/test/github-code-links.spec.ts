@@ -170,6 +170,21 @@ describe('US-707 / US-708 links found by the item code', () => {
     ]);
   });
 
+  it('the dashboard shows the repository and the code (US-801)', async () => {
+    const dash = (await http().get(`/api/v1/projects/${mob}/dashboard`).set(as(bea.token)).expect(200)).body;
+    expect(dash.connections.gitHub).toMatchObject({
+      connected: true,
+      repository: DOCS,
+      url: `https://github.com/${DOCS}/tree/main/docs/projects/mob`,
+      published: 0,
+      pulls: { open: 0, merged: 1, closed: 1 },
+      // chore/br-0002-styles; feature/br-0001-identity-check was deleted.
+      branches: 1,
+    });
+    expect(dash.connections.azureDevOps).toBeNull();
+    expect(dash.connections.sync.failed).toBe(0);
+  });
+
   it('runs every few minutes as a sync job for each project with a GitHub home', async () => {
     // The search queued when the code repositories were chosen runs first.
     await app.get(SyncJobsService).runDue();

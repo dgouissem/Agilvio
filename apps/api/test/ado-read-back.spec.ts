@@ -173,6 +173,14 @@ describe('US-608 board state, sprint and assignee read back', () => {
     expect((await asOwner((tx) => tx.item.findUniqueOrThrow({ where: { id: feature.id } }))).status).toBe('approved');
     const dash = (await http().get(`/api/v1/projects/${mob}/dashboard`).set(as(paula.token)).expect(200)).body;
     expect(dash.boardStates).toMatchObject({ Active: 1, New: 1 });
+    // US-801: the dashboard shows where the work is and that the sync is healthy.
+    expect(dash.connections.azureDevOps).toMatchObject({ connected: true, items: 2 });
+    expect(dash.connections.azureDevOps.lastReadAt).toBeTruthy();
+    expect(dash.connections.sync).toMatchObject({ failed: 0 });
+    // US-802: a read-back that changed the board is in the audit log, with counts only.
+    const read = await asOwner((tx) => tx.auditEvent.findFirstOrThrow({ where: { action: 'project.read_from_ado', recordId: mob }, orderBy: { createdAt: 'desc' } }));
+    expect(read).toMatchObject({ actorUserId: null, details: { boardChanges: 1, proposals: 0, missing: 0 } });
+    expect(JSON.stringify(read.details)).not.toContain('Dana');
   });
 
   it("the platform's own changes are not taken for a person's edit", async () => {
