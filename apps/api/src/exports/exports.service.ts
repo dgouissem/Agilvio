@@ -185,7 +185,8 @@ export class ExportsService {
     if (!facts.isProjectMember) throw new NotFoundException({ code: 'NOT_FOUND' });
   }
 
-  private async describe(
+  /** One item version as an export or a hand-off package (US-520) prints it. */
+  async describe(
     tx: Tx,
     item: { id: string; code: string; title: string; ownerId: string },
     stage: Stage,

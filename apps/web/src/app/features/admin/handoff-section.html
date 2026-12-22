@@ -1,0 +1,28 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="handoff-heading">
+    <h2 id="handoff-heading">{{ t('handoff.settings.title') }}</h2>
+    <p>{{ t('handoff.settings.intro') }}</p>
+    @if (roles(); as r) {
+      <form (submit)="$event.preventDefault(); save()">
+        @for (mode of modes; track mode) {
+          <mat-form-field class="wide">
+            <mat-label>{{ t('handoff.modes.' + mode) }}</mat-label>
+            <mat-select multiple [value]="r[mode]" (selectionChange)="set(mode, $event.value)">
+              @for (role of allRoles; track role) {
+                <mat-option [value]="role">{{ t('roles.' + role + '.name') }}</mat-option>
+              }
+            </mat-select>
+            <mat-hint>{{ t('handoff.settings.' + mode + 'Hint') }}</mat-hint>
+          </mat-form-field>
+        }
+        <p class="hint">{{ t('handoff.settings.separate') }}</p>
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="busy()">{{ t('common.save') }}</button>
+        </div>
+      </form>
+    }
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+    }
+  </section>
+</ng-container>

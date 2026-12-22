@@ -261,3 +261,9 @@ function linked(id: string, item: ExportItem) {
   const l = item.linked[id];
   return l ? `${l.code} ${line(l.title)}` : id;
 }
+
+/**
+ * The lines one field prints as, for the agent hand-off package (US-520),
+ * so a field reads the same in an export and in a package.
+ */
+export const fieldLines = value;

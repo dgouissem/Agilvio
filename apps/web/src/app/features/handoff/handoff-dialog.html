@@ -1,0 +1,56 @@
+<ng-container *transloco="let t">
+  <h2 mat-dialog-title>{{ t('handoff.title', { code: data.itemCode }) }}</h2>
+  <mat-dialog-content>
+    <p class="intro">{{ t('handoff.intro') }}</p>
+    @if (state(); as s) {
+      @if (s.approvedVersion === null) {
+        <p class="muted" role="status">{{ t('handoff.noApproved') }}</p>
+      } @else if (!s.modes.export && !s.modes.prepare) {
+        <p class="muted" role="status">{{ t('handoff.noMode') }}</p>
+      } @else {
+        <p>{{ t('handoff.fromVersion', { number: s.approvedVersion }) }}</p>
+        @if (s.modes.export) {
+          <mat-form-field class="full" subscriptSizing="dynamic">
+            <mat-label>{{ t('exports.language') }}</mat-label>
+            <mat-select [value]="language()" (selectionChange)="language.set($event.value)">
+              <mat-option value="en">{{ t('languages.en') }}</mat-option>
+              <mat-option value="fr">{{ t('languages.fr') }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        }
+        @if (s.modes.prepare) {
+          <h3>{{ t('handoff.prepare.title') }}</h3>
+          <p class="muted">{{ t(s.prepareReady ? 'handoff.prepare.hint' : 'handoff.prepare.notReady') }}</p>
+        }
+      }
+      @if (error(); as key) {
+        <p role="alert" class="error">{{ t(key) }}</p>
+      }
+
+      <h3>{{ t('handoff.earlier') }}</h3>
+      @if (s.packages.length === 0) {
+        <p class="muted">{{ t('handoff.none') }}</p>
+      } @else {
+        <ul class="earlier">
+          @for (p of s.packages; track p.id) {
+            <li>
+              <span>
+                <strong>{{ p.fileName }}</strong><br />
+                <span class="muted">{{ p.createdAt | date: 'short' }} · {{ p.createdByName }} · {{ t('handoff.modes.' + p.mode) }}</span>
+              </span>
+              <button mat-button type="button" (click)="again(p.id)">{{ t('exports.again') }}</button>
+            </li>
+          }
+        </ul>
+      }
+    } @else if (error(); as key) {
+      <p role="alert" class="error">{{ t(key) }}</p>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ t('common.close') }}</button>
+    @if (state()?.modes?.export && state()?.approvedVersion !== null) {
+      <button mat-flat-button type="button" [disabled]="busy()" (click)="download()">{{ busy() ? t('exports.working') : t('handoff.download') }}</button>
+    }
+  </mat-dialog-actions>
+</ng-container>

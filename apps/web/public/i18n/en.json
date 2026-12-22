@@ -84,7 +84,9 @@
     "UNKNOWN_FIELD": "That field does not exist on this form.",
     "NO_OPEN_COMMENTS": "There are no open comments to summarise.",
     "FINDING_CLOSED": "This finding was already dismissed or replaced by a newer check.",
-    "SAME_LANGUAGE": "The item is already in that language."
+    "SAME_LANGUAGE": "The item is already in that language.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Your role may not use this hand-off mode.",
+    "GITHUB_NOT_CONNECTED": "Your company has not connected GitHub yet."
   },
   "shell": {
     "company": "Company",
@@ -297,7 +299,9 @@
       "tenant_ai_limit_changed": "Monthly AI limit changed",
       "tenant_ai_style_changed": "AI writing style changed",
       "ai_suggestion_decided": "AI suggestion decided",
-      "ai_finding_dismissed": "AI finding dismissed"
+      "ai_finding_dismissed": "AI finding dismissed",
+      "agent_handoff_created": "Hand-off package made",
+      "tenant_handoff_roles_changed": "Hand-off roles changed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -316,7 +320,8 @@
       "ProjectRecord": "Risk, dependency or decision",
       "Export": "Export",
       "AiSuggestion": "AI suggestion",
-      "AiFinding": "AI finding"
+      "AiFinding": "AI finding",
+      "AgentHandoff": "Hand-off package"
     }
   },
   "people": {
@@ -1880,6 +1885,34 @@
       "newVersion": "Save as a new draft version",
       "reopenComment": "Reopened to save an AI translation.",
       "notTranslated": "These fields came back unusable and stay in {{from}}; translate them yourself or ask again:"
+    }
+  },
+  "handoff": {
+    "button": "Hand-off package",
+    "title": "Hand-off package for {{code}}",
+    "intro": "One Markdown file with the approved brief, context, requirements, data items, acceptance criteria and open questions, for a coding agent or a person to start from. A person always starts the agent; the package never publishes, merges or deploys anything.",
+    "fromVersion": "Made from approved version {{number}}. Later drafts are not included.",
+    "noApproved": "This item has no approved version yet. A hand-off package is made from approved content only.",
+    "noMode": "Your role on this project may not make hand-off packages. Your company admin chooses the roles in Company settings.",
+    "download": "Download the package",
+    "earlier": "Packages already made",
+    "none": "None yet.",
+    "modes": {
+      "export": "Export only",
+      "prepare": "Prepare a branch"
+    },
+    "prepare": {
+      "title": "Prepare a branch",
+      "hint": "Puts the package on a new branch of the project's repository. It opens no pull request.",
+      "notReady": "Available once your company connects GitHub."
+    },
+    "settings": {
+      "title": "Agent hand-off",
+      "intro": "Who may give approved work to a coding agent, mode by mode. A role must be on the project too.",
+      "exportHint": "Download the hand-off package of an approved item.",
+      "prepareHint": "Put the package on a new branch, once GitHub is connected.",
+      "separate": "These are separate rights: neither mode lets anyone publish, merge or deploy.",
+      "saved": "Hand-off roles saved."
     }
   }
 }
