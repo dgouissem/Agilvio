@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TenancyModule } from '../tenancy/tenancy.module.js';
-import { ADO_CLIENT, APP_CONFIG, SECRET_STORE, SYNC_HANDLERS } from '../tokens.js';
+import { ADO_CLIENT, APP_CONFIG, GITHUB_CLIENT, SECRET_STORE, SYNC_HANDLERS } from '../tokens.js';
 import { SyncJobsController } from './sync/sync-jobs.controller.js';
 import { SyncJobsService } from './sync/sync-jobs.service.js';
 import type { AppConfig } from '../config.js';
@@ -12,16 +12,21 @@ import { AdoReadBackService } from './azure-devops/read-back.service.js';
 import { AdoSendService } from './azure-devops/send.service.js';
 import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
+import { FakeGitHubClient } from './github/fake-github-client.js';
+import { GitHubController } from './github/github.controller.js';
+import { HttpGitHubClient } from './github/github-client.js';
+import { GitHubService } from './github/github.service.js';
 
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
   imports: [TenancyModule],
-  controllers: [AzureDevOpsController, SyncJobsController],
+  controllers: [AzureDevOpsController, SyncJobsController, GitHubController],
   providers: [
     AzureDevOpsService,
     AdoSendService,
     AdoReadBackService,
     SyncJobsService,
+    GitHubService,
     // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
@@ -37,7 +42,12 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
       inject: [APP_CONFIG],
       useFactory: (config: AppConfig) => (config.ADO_API === 'fake' ? new FakeAdoClient() : new HttpAdoClient(config)),
     },
+    {
+      provide: GITHUB_CLIENT,
+      inject: [APP_CONFIG],
+      useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN) : new HttpGitHubClient(config)),
+    },
   ],
-  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService],
+  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService, GitHubService],
 })
 export class IntegrationsModule {}

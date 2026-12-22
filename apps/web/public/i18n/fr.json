@@ -106,7 +106,22 @@
     "WORK_ITEM_NOT_FOUND": "Aucun élément de travail avec cet ID.",
     "WORK_ITEM_WRONG_TYPE": "Cet élément de travail n’est pas du type prévu pour cette étape.",
     "WORK_ITEM_OTHER_PROJECT": "Cet élément de travail est dans un autre projet Azure DevOps.",
-    "STAGE_NOT_SYNCED": "Les éléments de cette étape ne vont pas dans Azure DevOps."
+    "STAGE_NOT_SYNCED": "Les éléments de cette étape ne vont pas dans Azure DevOps.",
+    "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas encore configurée sur cette plateforme.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub n'a pas accepté la connexion. Réessayez l'installation.",
+    "GITHUB_NO_ACCESS": "L'application GitHub n'a pas accès à cet élément.",
+    "GITHUB_NOT_FOUND": "Introuvable sur GitHub, ou l'application ne peut pas le voir.",
+    "GITHUB_UNREACHABLE": "GitHub est injoignable. Réessayez plus tard.",
+    "GITHUB_ERROR": "GitHub a répondu par une erreur. Réessayez plus tard.",
+    "GITHUB_STATE_INVALID": "Cette installation GitHub n'a pas été lancée ici par vous. Relancez-la depuis Paramètres.",
+    "GITHUB_STATE_EXPIRED": "L'installation a pris trop de temps. Relancez-la depuis Paramètres.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Votre compte GitHub n'a pas accès à cette installation.",
+    "GITHUB_INSTALLATION_IN_USE": "Cette installation est déjà utilisée par une autre entreprise. Installez l'application sur votre propre organisation.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Un dépôt choisi n'est pas accessible à l'application.",
+    "GITHUB_REPOSITORY_IN_USE": "Un projet utilise encore ce dépôt. Déplacez d'abord le projet.",
+    "GITHUB_REPOSITORY_MISSING": "Un dépôt choisi n'est plus accessible à l'application. Ajoutez-le de nouveau sur GitHub ou retirez-le ici.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Ce dépôt ne fait pas partie de ceux choisis par l'entreprise.",
+    "GITHUB_FOLDER_IN_USE": "Un autre projet utilise déjà ce dossier, ou un dossier au-dessus ou en dessous."
   },
   "shell": {
     "company": "Entreprise",
@@ -337,7 +352,10 @@
       "ado_proposal_opened": "Texte approuvé modifié dans Azure DevOps",
       "ado_proposal_applied": "Nouvelle version commencée depuis une modification Azure DevOps",
       "ado_proposal_kept_approved": "Texte approuvé conservé face à une modification Azure DevOps",
-      "item_linked_to_ado": "Relié à un élément de travail Azure DevOps"
+      "item_linked_to_ado": "Relié à un élément de travail Azure DevOps",
+      "integration_repositories_chosen": "Dépôts choisis",
+      "project_github_mapped": "Dossier GitHub du projet défini",
+      "project_github_unmapped": "Dossier GitHub du projet retiré"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -2163,6 +2181,62 @@
         "up_to_date": "À jour",
         "waiting": "Déjà en attente"
       }
+    }
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Installez l'application GitHub de la plateforme sur votre organisation pour publier les documents approuvés dans vos dépôts. Sur GitHub, ne donnez à l'application que les dépôts nécessaires ; ici, choisissez ceux que la plateforme peut utiliser.",
+      "notConfigured": "L'application GitHub n'est pas encore configurée sur cette plateforme. Contactez l'équipe de la plateforme.",
+      "status": {
+        "active": "Connecté",
+        "disconnected": "Déconnecté"
+      },
+      "account": "Organisation : {{account}}",
+      "selection": {
+        "all": "L'application peut accéder à tous les dépôts de l'organisation. Pensez à la limiter sur GitHub.",
+        "selected": "L'application n'accède qu'aux dépôts choisis sur GitHub."
+      },
+      "lastTestOk": "dernier test réussi le {{when}}",
+      "lastTestFailed": "dernier test échoué le {{when}}",
+      "notTested": "pas encore testé",
+      "install": "Installer sur GitHub",
+      "reinstall": "Réinstaller ou changer d'organisation",
+      "manage": "Gérer l'application sur GitHub",
+      "repositories": "Dépôts que la plateforme peut utiliser",
+      "repositoriesHint": "Seuls ces dépôts sont proposés aux administrateurs de projet. Les autres restent invisibles pour la plateforme.",
+      "noRepositories": "L'application n'accède encore à aucun dépôt. Ajoutez-en sur GitHub, puis rechargez.",
+      "missing": "Choisis auparavant mais plus accessibles : {{names}}",
+      "private": "privé",
+      "saveRepositories": "Enregistrer les dépôts",
+      "repositoriesSaved": "Dépôts enregistrés.",
+      "test": "Tester la connexion",
+      "testOk": "La connexion fonctionne : {{visible}} dépôt(s) visible(s), {{chosen}} choisi(s).",
+      "disconnect": "Déconnecter",
+      "disconnected": "Déconnecté. Les dossiers des projets sont conservés. Pour retirer l'application de votre organisation, utilisez Gérer l'application sur GitHub.",
+      "installing": "Finalisation de l'installation GitHub…",
+      "installed": "GitHub est connecté. Choisissez maintenant les dépôts que la plateforme peut utiliser.",
+      "requested": "L'installation a été envoyée à un propriétaire de l'organisation pour approbation. Revenez une fois qu'il l'aura approuvée.",
+      "back": "Retour aux paramètres"
+    },
+    "mapping": {
+      "link": "Dépôt GitHub",
+      "back": "Retour au projet",
+      "title": "Dépôt GitHub",
+      "intro": "Choisissez où publier les documents approuvés de ce projet : un dépôt et un dossier, avec un sous-dossier par étape.",
+      "notConnected": "GitHub n'est pas encore connecté. Un administrateur de l'entreprise le connecte dans Paramètres.",
+      "noRepositories": "Aucun dépôt n'est encore disponible. Un administrateur de l'entreprise les choisit dans Paramètres.",
+      "current": "Les documents vont dans {{repository}}, branche {{branch}}, dossier {{folder}}.",
+      "open": "Ouvrir sur GitHub",
+      "repository": "Dépôt",
+      "branch": "Branche",
+      "branchHint": "Vide : la branche par défaut du dépôt.",
+      "folder": "Dossier",
+      "folderHint": "Vide : {{folder}}",
+      "stages": "Dossiers par étape",
+      "save": "Enregistrer",
+      "saved": "Enregistré.",
+      "remove": "Retirer"
     }
   }
 }

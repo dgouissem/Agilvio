@@ -14,4 +14,5 @@ export const PAGES = [
   '/settings',
   `${PROJECT}/azure-devops`, // Azure DevOps mapping (stand-in organisation)
   `${PROJECT}/azure-devops/sync`, // Azure DevOps sync status
+  `${PROJECT}/github`, // GitHub repository and folder (stand-in GitHub)
 ];

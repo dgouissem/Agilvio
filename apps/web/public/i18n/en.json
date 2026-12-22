@@ -106,7 +106,22 @@
     "WORK_ITEM_NOT_FOUND": "No work item with that ID was found.",
     "WORK_ITEM_WRONG_TYPE": "That work item is not of the type this stage maps to.",
     "WORK_ITEM_OTHER_PROJECT": "That work item is in another Azure DevOps project.",
-    "STAGE_NOT_SYNCED": "Items of this stage do not go to Azure DevOps."
+    "STAGE_NOT_SYNCED": "Items of this stage do not go to Azure DevOps.",
+    "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform yet.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub did not accept the sign-in. Try installing again.",
+    "GITHUB_NO_ACCESS": "The GitHub app has no access to this.",
+    "GITHUB_NOT_FOUND": "Not found on GitHub, or the app cannot see it.",
+    "GITHUB_UNREACHABLE": "GitHub could not be reached. Try again later.",
+    "GITHUB_ERROR": "GitHub answered with an error. Try again later.",
+    "GITHUB_STATE_INVALID": "This GitHub installation was not started here by you. Start it again from Settings.",
+    "GITHUB_STATE_EXPIRED": "The installation took too long. Start it again from Settings.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Your GitHub account cannot reach this installation.",
+    "GITHUB_INSTALLATION_IN_USE": "This installation is already used by another company. Install the app on your own organisation.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "A chosen repository is not reachable by the app.",
+    "GITHUB_REPOSITORY_IN_USE": "A project still uses this repository. Move the project first.",
+    "GITHUB_REPOSITORY_MISSING": "A chosen repository is no longer reachable by the app. Add it again on GitHub or remove it here.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "This repository is not one the company chose.",
+    "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it."
   },
   "shell": {
     "company": "Company",
@@ -337,7 +352,10 @@
       "ado_proposal_opened": "Edit in Azure DevOps to approved content",
       "ado_proposal_applied": "New version started from an Azure DevOps edit",
       "ado_proposal_kept_approved": "Approved text kept over an Azure DevOps edit",
-      "item_linked_to_ado": "Linked to an Azure DevOps work item"
+      "item_linked_to_ado": "Linked to an Azure DevOps work item",
+      "integration_repositories_chosen": "Repositories chosen",
+      "project_github_mapped": "Project GitHub folder set",
+      "project_github_unmapped": "Project GitHub folder removed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -2163,6 +2181,62 @@
         "up_to_date": "Up to date",
         "waiting": "Already waiting"
       }
+    }
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Install the platform's GitHub app on your organisation so approved documents can be published to your repositories. On GitHub, give the app only the repositories it needs; here, choose which of those the platform may use.",
+      "notConfigured": "The GitHub app is not set up on this platform yet. Ask the platform team.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected"
+      },
+      "account": "Organisation: {{account}}",
+      "selection": {
+        "all": "The app can reach every repository of the organisation. Consider limiting it on GitHub.",
+        "selected": "The app can reach only the repositories chosen on GitHub."
+      },
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "notTested": "not tested yet",
+      "install": "Install on GitHub",
+      "reinstall": "Install again or change organisation",
+      "manage": "Manage the app on GitHub",
+      "repositories": "Repositories the platform may use",
+      "repositoriesHint": "Only these appear to project admins. Others stay invisible to the platform.",
+      "noRepositories": "The app reaches no repository yet. Add some on GitHub, then reload.",
+      "missing": "Chosen earlier but no longer reachable: {{names}}",
+      "private": "private",
+      "saveRepositories": "Save repositories",
+      "repositoriesSaved": "Repositories saved.",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{visible}} repository(ies) visible, {{chosen}} chosen.",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected. Project folders are kept. To remove the app from your organisation, use Manage the app on GitHub.",
+      "installing": "Finishing the GitHub installation…",
+      "installed": "GitHub connected. Now choose the repositories the platform may use.",
+      "requested": "The installation was sent to an owner of the organisation for approval. Come back once they have approved it.",
+      "back": "Back to settings"
+    },
+    "mapping": {
+      "link": "GitHub repository",
+      "back": "Back to the project",
+      "title": "GitHub repository",
+      "intro": "Choose where this project's approved documents are published: one repository and one folder, with a subfolder per stage.",
+      "notConnected": "GitHub is not connected yet. A tenant admin connects it in Settings.",
+      "noRepositories": "No repository is available yet. A tenant admin chooses them in Settings.",
+      "current": "Documents go to {{repository}}, branch {{branch}}, folder {{folder}}.",
+      "open": "Open on GitHub",
+      "repository": "Repository",
+      "branch": "Branch",
+      "branchHint": "Empty: the repository's default branch.",
+      "folder": "Folder",
+      "folderHint": "Empty: {{folder}}",
+      "stages": "Stage folders",
+      "save": "Save",
+      "saved": "Saved.",
+      "remove": "Remove"
     }
   }
 }

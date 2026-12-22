@@ -25,6 +25,11 @@ export const routes: Routes = [
   { path: 'my-work', loadComponent: () => import('./features/work/my-work-page').then((m) => m.MyWorkPage) },
   { path: 'search', loadComponent: () => import('./features/work/search-page').then((m) => m.SearchPage) },
   { path: 'help', loadComponent: () => import('./features/help/help-page').then((m) => m.HelpPage) },
+  { path: 'settings/github/installed', loadComponent: () => import('./features/admin/github-installed-page').then((m) => m.GitHubInstalledPage) },
+  {
+    path: 'projects/:id/github',
+    loadComponent: () => import('./features/projects/github-page').then((m) => m.GitHubPage),
+  },
   { path: 'settings', loadComponent: () => import('./features/admin/settings-page').then((m) => m.SettingsPage) },
   { path: 'ai-usage', loadComponent: () => import('./features/admin/ai-usage-page').then((m) => m.AiUsagePage) },
   { path: 'people', loadComponent: () => import('./features/admin/people-page').then((m) => m.PeoplePage) },

@@ -56,6 +56,7 @@ catalogue (kept outside this repository).
 | F6.2 Sending approved items to Azure DevOps | US-604 sent on approval, updated on each new approved version, parent links follow the chain; US-605 work item ID and link on items and dashboard; US-606 priority, business value, dates, tags and acceptance criteria; US-607 send already-approved items with a preview, no duplicates. See `docs/azure-devops.md` | Done |
 | F6.3 Reading back from Azure DevOps | US-608 board state, sprint, assignee and effort read back every 2 minutes, shown apart from the platform status; US-609 an Azure DevOps edit to approved content becomes a proposal for the owner (new version or keep approved text); US-610 link an existing work item by ID. See `docs/azure-devops.md` | Done |
 | F6.4 Sync reliability and monitoring | US-611 background sync jobs, safe to retry, with back-off; US-612 sync status page with plain failures, fix steps, retry and manual fix (audited); US-613 cross-company tests for connections and sync jobs. See `docs/azure-devops.md` | Done |
+| F7.1 GitHub connection | US-701 the company installs the platform's GitHub App (fewest permissions, installation checked against the person who installed it) and chooses the repositories the platform may use; US-702 each project gets a repository, branch and folder (`docs/projects/<key>/` with a subfolder per stage). See `docs/github.md` | Done |
 
 ## Run it locally
 

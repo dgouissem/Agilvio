@@ -1,0 +1,60 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id()]">{{ t('github.mapping.back') }}</a>
+  <h1>{{ t('github.mapping.title') }}</h1>
+  <p>{{ t('github.mapping.intro') }}</p>
+
+  @if (state(); as s) {
+    @if (s.mapping; as m) {
+      <p role="status" class="current">
+        {{ t('github.mapping.current', { repository: m.repositoryFullName, branch: m.branch, folder: m.folder }) }}
+        <a [href]="m.url" target="_blank" rel="noopener">{{ t('github.mapping.open') }}</a>
+      </p>
+    }
+    @if (!s.connected) {
+      <p role="status">{{ t('github.mapping.notConnected') }}</p>
+    } @else if (!s.repositories.length) {
+      <p role="status">{{ t('github.mapping.noRepositories') }}</p>
+    } @else {
+      <form (submit)="$event.preventDefault(); save()">
+        <div class="fields">
+          <mat-form-field class="repo">
+            <mat-label>{{ t('github.mapping.repository') }}</mat-label>
+            <mat-select [value]="repositoryId()" (selectionChange)="repositoryId.set($event.value); edited()">
+              @for (r of s.repositories; track r.id) {
+                <mat-option [value]="r.id">{{ r.fullName }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ t('github.mapping.branch') }}</mat-label>
+            <input matInput name="branch" [placeholder]="defaultBranch()" [value]="branch()" (input)="branch.set($any($event.target).value); edited()" />
+            <mat-hint>{{ t('github.mapping.branchHint') }}</mat-hint>
+          </mat-form-field>
+          <mat-form-field class="folder">
+            <mat-label>{{ t('github.mapping.folder') }}</mat-label>
+            <input matInput name="folder" [placeholder]="s.suggestedFolder" [value]="folder()" (input)="folder.set($any($event.target).value); edited()" />
+            <mat-hint>{{ t('github.mapping.folderHint', { folder: s.suggestedFolder }) }}</mat-hint>
+          </mat-form-field>
+        </div>
+        <h2>{{ t('github.mapping.stages') }}</h2>
+        <ul class="paths">
+          @for (p of preview(); track p.stage) {
+            <li><span class="stage">{{ t('items.stages.' + p.stage) }}</span> <code>{{ p.path }}</code></li>
+          }
+        </ul>
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="busy() || repositoryId() === null">{{ t('github.mapping.save') }}</button>
+          @if (s.mapping) {
+            <button mat-button type="button" [disabled]="busy()" (click)="remove()">{{ t('github.mapping.remove') }}</button>
+          }
+        </div>
+      </form>
+    }
+    @if (saved()) {
+      <p role="status">{{ t('github.mapping.saved') }}</p>
+    }
+  }
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  }
+</ng-container>
