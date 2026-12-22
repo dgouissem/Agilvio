@@ -35,6 +35,16 @@
           }
         </fieldset>
       }
+      @if (connection()?.status === 'active') {
+        <fieldset class="repos">
+          <legend>{{ t('github.connection.method') }}</legend>
+          <mat-radio-group [value]="connection()!.publishMethod" (change)="setMethod($event.value)" [attr.aria-label]="t('github.connection.method')" [disabled]="busy()">
+            <mat-radio-button value="pull_request">{{ t('github.connection.methods.pull_request') }}</mat-radio-button>
+            <mat-radio-button value="direct">{{ t('github.connection.methods.direct') }}</mat-radio-button>
+          </mat-radio-group>
+          <p class="hint">{{ t('github.connection.methodHints.' + connection()!.publishMethod) }}</p>
+        </fieldset>
+      }
       <div class="actions">
         @if (connection()?.status === 'active') {
           <button mat-flat-button type="button" [disabled]="busy()" (click)="saveRepositories()">{{ t('github.connection.saveRepositories') }}</button>

@@ -121,7 +121,10 @@
     "GITHUB_REPOSITORY_IN_USE": "A project still uses this repository. Move the project first.",
     "GITHUB_REPOSITORY_MISSING": "A chosen repository is no longer reachable by the app. Add it again on GitHub or remove it here.",
     "GITHUB_REPOSITORY_NOT_ALLOWED": "This repository is not one the company chose.",
-    "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it."
+    "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it.",
+    "GITHUB_NOT_MAPPED": "This project has no GitHub repository yet.",
+    "GITHUB_PROMPTS_OFF": "Publishing the AI instructions is off for this project.",
+    "GITHUB_REJECTED": "GitHub refused the change."
   },
   "shell": {
     "company": "Company",
@@ -355,7 +358,11 @@
       "item_linked_to_ado": "Linked to an Azure DevOps work item",
       "integration_repositories_chosen": "Repositories chosen",
       "project_github_mapped": "Project GitHub folder set",
-      "project_github_unmapped": "Project GitHub folder removed"
+      "project_github_unmapped": "Project GitHub folder removed",
+      "integration_publish_method_changed": "GitHub publishing method changed",
+      "item_published_to_github": "Published to GitHub",
+      "project_prompts_published_to_github": "AI instructions published to GitHub",
+      "project_github_publish_all": "Approved items queued for GitHub"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1965,13 +1972,16 @@
     "prepare": {
       "title": "Prepare a branch",
       "hint": "Puts the package on a new branch of the project's repository. It opens no pull request.",
-      "notReady": "Available once your company connects GitHub."
+      "notReady": "Available once this project has a GitHub repository.",
+      "button": "Prepare the branch",
+      "done": "Branch {{branch}} created in {{repository}}.",
+      "open": "Open on GitHub"
     },
     "settings": {
       "title": "Agent hand-off",
       "intro": "Who may give approved work to a coding agent, mode by mode. A role must be on the project too.",
       "exportHint": "Download the hand-off package of an approved item.",
-      "prepareHint": "Put the package on a new branch, once GitHub is connected.",
+      "prepareHint": "Put the package on a new branch of the project's GitHub repository.",
       "separate": "These are separate rights: neither mode lets anyone publish, merge or deploy.",
       "saved": "Hand-off roles saved."
     }
@@ -2093,9 +2103,9 @@
   },
   "sync": {
     "link": "Sync status",
-    "title": "Sync with Azure DevOps",
+    "title": "Sync with Azure DevOps and GitHub",
     "back": "Back to Azure DevOps mapping",
-    "intro": "Every send to and read from Azure DevOps runs in the background and is tried again on its own when Azure DevOps is busy or out of reach. What needs you is listed here.",
+    "intro": "Every send to Azure DevOps or GitHub, and every read from Azure DevOps, runs in the background and is tried again on its own when the service is busy or out of reach. What needs you is listed here.",
     "filter": "Show",
     "all": "All",
     "none": "Nothing to show.",
@@ -2111,7 +2121,9 @@
     "kind": {
       "push_item": "Send to Azure DevOps",
       "pull_changes": "Read back from Azure DevOps",
-      "link_item": "Link to a work item"
+      "link_item": "Link to a work item",
+      "publish_github": "Publish to GitHub",
+      "publish_prompts": "Publish AI instructions to GitHub"
     },
     "whole": "Whole project",
     "attempts": "Try {{n}} of {{max}}",
@@ -2144,7 +2156,17 @@
       "INTERNAL": "Something went wrong on the platform.",
       "other": "The sync failed.",
       "PARENT_NOT_SENT": "Its parent has not reached Azure DevOps yet.",
-      "NO_ITEM": "The item no longer goes to Azure DevOps."
+      "NO_ITEM": "The item no longer goes to Azure DevOps.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub did not accept the platform's app.",
+      "GITHUB_NO_ACCESS": "The GitHub app may not write to this repository or branch.",
+      "GITHUB_NOT_FOUND": "GitHub could not find the repository or branch.",
+      "GITHUB_UNREACHABLE": "GitHub could not be reached.",
+      "GITHUB_ERROR": "GitHub was busy or had a problem.",
+      "GITHUB_REJECTED": "GitHub refused the change.",
+      "GITHUB_NOT_CONNECTED": "The company is not connected to GitHub.",
+      "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform.",
+      "GITHUB_NOT_MAPPED": "The project has no GitHub repository.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "The project's repository is no longer one the company chose."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Ask a company admin to renew the secret in Company settings, Azure DevOps, then press Test and Retry.",
@@ -2162,7 +2184,17 @@
       "INTERNAL": "Retry. If it fails again, tell your platform team the time it happened.",
       "other": "Retry. If it fails again, make the change in Azure DevOps by hand and mark it as fixed.",
       "PARENT_NOT_SENT": "Look at the parent’s sync below and fix it first, then Retry this one.",
-      "NO_ITEM": "Nothing to do: mark it as fixed."
+      "NO_ITEM": "Nothing to do: mark it as fixed.",
+      "GITHUB_SIGN_IN_FAILED": "Ask your platform team to check the GitHub app's settings, then Retry.",
+      "GITHUB_NO_ACCESS": "On GitHub, check the app may reach the repository and that branch rules let it push (or use pull requests), then Retry.",
+      "GITHUB_NOT_FOUND": "Check the repository and branch on the project's GitHub page: they may have been renamed. Fix it, then Retry.",
+      "GITHUB_UNREACHABLE": "It is tried again on its own. If it keeps failing, check GitHub's status page, then Retry.",
+      "GITHUB_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
+      "GITHUB_REJECTED": "Read the message: usually a branch rule. Adjust it or switch to pull requests in Company settings, then Retry.",
+      "GITHUB_NOT_CONNECTED": "Ask a company admin to connect GitHub in Company settings, then Retry.",
+      "GITHUB_NOT_CONFIGURED": "Ask your platform team to set up the GitHub app, then Retry.",
+      "GITHUB_NOT_MAPPED": "Choose a repository on the project's GitHub page, then Retry.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Ask a company admin to choose the repository again in Company settings, or pick another one on the project's GitHub page, then Retry."
     },
     "jobs": "Sync history",
     "backfill": {
@@ -2217,7 +2249,17 @@
       "installing": "Finishing the GitHub installation…",
       "installed": "GitHub connected. Now choose the repositories the platform may use.",
       "requested": "The installation was sent to an owner of the organisation for approval. Come back once they have approved it.",
-      "back": "Back to settings"
+      "back": "Back to settings",
+      "method": "How approved files reach the repository",
+      "methods": {
+        "pull_request": "Through a pull request (recommended)",
+        "direct": "Committed straight to the project's branch"
+      },
+      "methodHints": {
+        "pull_request": "Each approved version opens or updates a pull request; a person merges it, so the repository's rules and reviews apply.",
+        "direct": "Each approved version is committed straight to the project's branch. Use it only where the branch allows the app to push."
+      },
+      "methodSaved": "Publishing method saved."
     },
     "mapping": {
       "link": "GitHub repository",
@@ -2236,7 +2278,36 @@
       "stages": "Stage folders",
       "save": "Save",
       "saved": "Saved.",
-      "remove": "Remove"
+      "remove": "Remove",
+      "publishPrompts": "Also publish the AI instructions",
+      "publishPromptsHint": "The platform's master prompts go to the project folder (ai-prompts), and the coding-tool files generated from them to .github, where GitHub Copilot reads them.",
+      "publishing": "Publishing",
+      "publishingIntro": "Each approved version is published on approval. Items approved before this project had a repository can be published now.",
+      "publishAll": "Publish approved items",
+      "publishAllDone": "{{queued}} item(s) queued for publishing; {{upToDate}} already up to date.",
+      "publishPromptsNow": "Publish AI instructions now",
+      "promptsQueued": "AI instructions queued for publishing.",
+      "promptsPublishedAt": "AI instructions last published on {{when}}.",
+      "syncStatus": "Sync status"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Approved version {{version}} is published as {{path}}.",
+      "openFile": "Open the file",
+      "pull": {
+        "open": "Waiting in pull request #{{number}} to be merged.",
+        "merged": "Merged with pull request #{{number}}.",
+        "closed": "Pull request #{{number}} was closed without merging."
+      },
+      "openPull": "Open the pull request",
+      "direct": "Committed straight to the project's branch.",
+      "when": "Published on {{when}}.",
+      "notApproved": "Published to {{repository}} once a version is approved. Drafts are never published.",
+      "notYet": "Not published yet to {{repository}}.",
+      "failed": "Publishing failed.",
+      "askAdmin": "A project admin can retry it.",
+      "retrying": "Publishing will be tried again on its own.",
+      "queued": "Publishing…"
     }
   }
 }

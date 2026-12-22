@@ -1,6 +1,6 @@
 import type { TenantContext } from '../../common/request-context.js';
 
-export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item'] as const;
+export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts'] as const;
 export type SyncKind = (typeof SYNC_KINDS)[number];
 
 /** What a handler is given: the job, and a context in the job's own company. */
@@ -53,6 +53,14 @@ export const NEEDS_A_PERSON = new Set([
   'NO_HANDLER',
   'ADO_REJECTED',
   'NO_ITEM',
+  'GITHUB_NOT_CONNECTED',
+  'GITHUB_NOT_CONFIGURED',
+  'GITHUB_SIGN_IN_FAILED',
+  'GITHUB_NO_ACCESS',
+  'GITHUB_NOT_FOUND',
+  'GITHUB_REJECTED',
+  'GITHUB_NOT_MAPPED',
+  'GITHUB_REPOSITORY_NOT_ALLOWED',
 ]);
 
 /** Wait before try n+1: 1, 2, 4, 8, 16 minutes, then at most an hour. */

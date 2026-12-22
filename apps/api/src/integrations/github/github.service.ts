@@ -7,6 +7,7 @@ import type { TenantContext } from '../../common/request-context.js';
 import type { AppConfig } from '../../config.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG, GITHUB_CLIENT } from '../../tokens.js';
+import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import { GitHubError, type GitHubClient, type GitHubRepository } from './github-client.js';
 
 const KIND = 'github';
@@ -45,6 +46,8 @@ const mappingInput = z.object({
     .transform((f) => f.replace(/^\/+|\/+$/g, ''))
     .pipe(z.string().max(200).regex(FOLDER).refine((f) => !f.split('/').some((p) => p === '.' || p === '..'), { message: 'invalid_format' }))
     .optional(),
+  /** US-705: also publish the AI master prompts and coding-tool files. */
+  publishPrompts: z.boolean().optional(),
 });
 
 const parse = <T>(schema: z.ZodType<T>, raw: unknown): T => {
@@ -338,7 +341,8 @@ export class GitHubService {
       if (overlap) throw new ConflictException({ code: 'GITHUB_FOLDER_IN_USE', project: overlap.project.key, folder: overlap.folder });
 
       const before = await tx.gitHubProjectMapping.findUnique({ where: { tenantId_projectId: { tenantId: ctx.tenantId, projectId } } });
-      const data = { connectionId: connection.id, repositoryId: BigInt(repository.id), repositoryFullName: repository.fullName, branch, folder, updatedById: ctx.userId };
+      const publishPrompts = input.publishPrompts ?? before?.publishPrompts ?? false;
+      const data = { connectionId: connection.id, repositoryId: BigInt(repository.id), repositoryFullName: repository.fullName, branch, folder, publishPrompts, updatedById: ctx.userId };
       const saved = await tx.gitHubProjectMapping.upsert({
         where: { tenantId_projectId: { tenantId: ctx.tenantId, projectId } },
         create: { ...data, tenantId: ctx.tenantId, projectId, createdById: ctx.userId },
@@ -356,9 +360,15 @@ export class GitHubService {
           repository: repository.fullName,
           branch,
           folder,
-          before: before ? { repository: before.repositoryFullName, branch: before.branch, folder: before.folder } : null,
+          publishPrompts,
+          before: before ? { repository: before.repositoryFullName, branch: before.branch, folder: before.folder, publishPrompts: before.publishPrompts } : null,
         },
       });
+      // US-705: the AI files go out when asked for, and again to a new home.
+      const moved = !before || before.repositoryId !== data.repositoryId || before.branch !== branch || before.folder !== folder;
+      if (publishPrompts && (moved || !before?.publishPrompts)) {
+        await enqueueSyncJob(tx, ctx.tenantId, { projectId, itemId: null, kind: 'publish_prompts', dedupeKey: `gh-prompts:${projectId}`, payload: {}, createdById: ctx.userId });
+      }
     });
     return this.mapping(ctx, projectId);
   }
@@ -428,6 +438,8 @@ export class GitHubService {
       accountType: s.accountType,
       repositorySelection: s.repositorySelection,
       repositories: s.repositories,
+      /** Decision Q4: pull_request (default) or direct. */
+      publishMethod: (s as GitHubSettings & { publishMethod?: string }).publishMethod ?? 'pull_request',
       manageUrl: `${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/${s.accountType === 'Organization' ? `organizations/${encodeURIComponent(s.account)}/` : ''}settings/installations/${s.installationId}`,
       lastTestedAt: row.lastTestedAt,
       lastTestOk: row.lastTestOk,
@@ -436,8 +448,10 @@ export class GitHubService {
     };
   }
 
-  private presentMapping(m: { repositoryId: bigint; repositoryFullName: string; branch: string; folder: string; updatedAt: Date }) {
+  private presentMapping(m: { repositoryId: bigint; repositoryFullName: string; branch: string; folder: string; publishPrompts: boolean; promptsPublishedAt: Date | null; updatedAt: Date }) {
     return {
+      publishPrompts: m.publishPrompts,
+      promptsPublishedAt: m.promptsPublishedAt,
       repositoryId: Number(m.repositoryId),
       repositoryFullName: m.repositoryFullName,
       branch: m.branch,

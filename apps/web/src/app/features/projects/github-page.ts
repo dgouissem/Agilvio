@@ -1,6 +1,8 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -14,7 +16,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-github-page',
-  imports: [RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective],
+  imports: [DatePipe, RouterLink, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective],
   templateUrl: './github-page.html',
   styleUrl: './github-page.scss',
 })
@@ -31,6 +33,8 @@ export class GitHubPage {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly saved = signal(false);
+  protected readonly publishPrompts = signal(false);
+  protected readonly notice = signal<{ key: string; params?: Record<string, unknown> } | null>(null);
 
   protected readonly defaultBranch = computed(() => this.state()?.repositories.find((r) => r.id === this.repositoryId())?.defaultBranch ?? '');
   /** Where each stage's documents will go, as typed. */
@@ -59,6 +63,23 @@ export class GitHubPage {
     this.repositoryId.set(s.mapping?.repositoryId ?? s.repositories[0]?.id ?? null);
     this.branch.set(s.mapping?.branch ?? '');
     this.folder.set(s.mapping?.folder ?? '');
+    this.publishPrompts.set(s.mapping?.publishPrompts ?? false);
+  }
+
+  /** Publishes the approved items not on GitHub yet. */
+  protected async publishAll() {
+    await this.run(async () => {
+      const r = await this.api.publishAll(this.id());
+      this.notice.set({ key: 'github.mapping.publishAllDone', params: r });
+    });
+  }
+
+  /** US-705: the AI files again now. */
+  protected async publishPromptsNow() {
+    await this.run(async () => {
+      await this.api.publishPrompts(this.id());
+      this.notice.set({ key: 'github.mapping.promptsQueued' });
+    });
   }
 
   protected async save() {
@@ -70,6 +91,7 @@ export class GitHubPage {
           repositoryId,
           ...(this.branch().trim() ? { branch: this.branch().trim() } : {}),
           ...(this.folder().trim() ? { folder: this.folder().trim() } : {}),
+          publishPrompts: this.publishPrompts(),
         }),
       );
       this.saved.set(true);
@@ -91,6 +113,7 @@ export class GitHubPage {
     this.busy.set(true);
     this.error.set(null);
     this.saved.set(false);
+    this.notice.set(null);
     try {
       await fn();
     } catch (e) {

@@ -11,6 +11,7 @@ import { ExportsService } from '../exports/exports.service.js';
 import type { ExportItem, Language } from '../exports/model.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
 import { parentIds } from '../items/parents.js';
+import { GitHubPublishService } from '../integrations/github/publish.service.js';
 import { RecordsService } from '../records/records.service.js';
 import { PACKAGE_VERSION, renderPackage, type PackageRecord } from './package.js';
 
@@ -82,6 +83,7 @@ export class HandoffService {
     private readonly exports: ExportsService,
     private readonly lists: ListsService,
     private readonly records: RecordsService,
+    private readonly gitHub: GitHubPublishService,
   ) {}
 
   async roles(ctx: TenantContext): Promise<HandoffRoles> {
@@ -120,8 +122,8 @@ export class HandoffService {
       return {
         modes,
         approvedVersion: approved?.number ?? null,
-        /** Prepare needs the company's GitHub connection (Epic 7). */
-        prepareReady: false,
+        /** Prepare needs the project's home on GitHub (Epic 7). */
+        prepareReady: await this.gitHub.handoffReady(tx, projectId),
         packages: await this.withNames(tx, packages),
       };
     });
@@ -134,11 +136,11 @@ export class HandoffService {
     if (!modes[input.mode]) throw new ForbiddenException({ code: 'HANDOFF_MODE_NOT_ALLOWED', mode: input.mode });
     // Records inherited from the parents, read with the person's own rights.
     const recordSets = await this.records.forItem(ctx, projectId, itemId);
-    return this.db.withTenant(ctx, async (tx) => {
+    const built = await this.db.withTenant(ctx, async (tx) => {
       const item = await this.itemOf(tx, projectId, itemId);
       const version = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved' }, orderBy: { number: 'desc' } });
       if (!version) throw new ConflictException({ code: 'NO_APPROVED_VERSION' });
-      if (input.mode === 'prepare') throw new ConflictException({ code: 'GITHUB_NOT_CONNECTED' });
+      if (input.mode === 'prepare' && !(await this.gitHub.handoffReady(tx, projectId))) throw new ConflictException({ code: 'GITHUB_NOT_CONNECTED' });
 
       const project = await tx.project.findUniqueOrThrow({ where: { id: projectId }, select: { key: true, name: true } });
       const me = await tx.user.findUniqueOrThrow({ where: { id: ctx.userId }, select: { displayName: true } });
@@ -156,6 +158,16 @@ export class HandoffService {
         { itemId, code: item.code, versionNumber: version.number },
         ...context.map((c) => ({ itemId: c.id, code: c.described.code, versionNumber: c.described.version.number })),
       ];
+      return { item, version, language, sources, content, createdAt, me };
+    });
+
+    const { item, version, language, sources, content, createdAt, me } = built;
+    const fileName = `${item.code}-v${version.number}-handoff-${language}.md`;
+    // Prepare (decision Q6): the package on a new branch of the project's repository, outside the database transaction.
+    const target =
+      input.mode === 'prepare' ? await this.gitHub.prepareHandoff(ctx, projectId, { code: item.code, version: version.number, fileName, content }) : null;
+
+    return this.db.withTenant(ctx, async (tx) => {
       const row = await tx.agentHandoff.create({
         data: {
           tenantId: ctx.tenantId,
@@ -166,8 +178,9 @@ export class HandoffService {
           language,
           packageVersion: PACKAGE_VERSION,
           sources,
-          fileName: `${item.code}-v${version.number}-handoff-${language}.md`,
+          fileName,
           content,
+          ...(target ? { target } : {}),
           sha256: createHash('sha256').update(content).digest('hex'),
           createdById: ctx.userId,
           createdAt,
@@ -181,7 +194,7 @@ export class HandoffService {
         recordType: 'AgentHandoff',
         recordId: row.id,
         correlationId: ctx.correlationId,
-        details: { projectId, itemId, code: item.code, versionNumber: version.number, mode: input.mode, language, sources: sources.length },
+        details: { projectId, itemId, code: item.code, versionNumber: version.number, mode: input.mode, language, sources: sources.length, target },
       });
       return { ...row, createdByName: me.displayName, content };
     });

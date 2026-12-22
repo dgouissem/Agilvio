@@ -42,6 +42,8 @@
             <li><span class="stage">{{ t('items.stages.' + p.stage) }}</span> <code>{{ p.path }}</code></li>
           }
         </ul>
+        <mat-checkbox [checked]="publishPrompts()" (change)="publishPrompts.set($event.checked); edited()">{{ t('github.mapping.publishPrompts') }}</mat-checkbox>
+        <p class="hint">{{ t('github.mapping.publishPromptsHint') }}</p>
         <div class="actions">
           <button mat-flat-button type="submit" [disabled]="busy() || repositoryId() === null">{{ t('github.mapping.save') }}</button>
           @if (s.mapping) {
@@ -50,8 +52,25 @@
         </div>
       </form>
     }
+    @if (s.mapping && s.connected) {
+      <h2>{{ t('github.mapping.publishing') }}</h2>
+      <p>{{ t('github.mapping.publishingIntro') }}</p>
+      <div class="actions">
+        <button mat-stroked-button type="button" [disabled]="busy()" (click)="publishAll()">{{ t('github.mapping.publishAll') }}</button>
+        @if (s.mapping.publishPrompts) {
+          <button mat-stroked-button type="button" [disabled]="busy()" (click)="publishPromptsNow()">{{ t('github.mapping.publishPromptsNow') }}</button>
+        }
+        <a mat-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('github.mapping.syncStatus') }}</a>
+      </div>
+      @if (s.mapping.promptsPublishedAt) {
+        <p class="hint">{{ t('github.mapping.promptsPublishedAt', { when: (s.mapping.promptsPublishedAt | date: 'short') }) }}</p>
+      }
+    }
     @if (saved()) {
       <p role="status">{{ t('github.mapping.saved') }}</p>
+    }
+    @if (notice(); as n) {
+      <p role="status">{{ t(n.key, n.params ?? {}) }}</p>
     }
   }
   @if (error(); as key) {

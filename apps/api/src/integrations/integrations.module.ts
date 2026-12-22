@@ -16,6 +16,9 @@ import { FakeGitHubClient } from './github/fake-github-client.js';
 import { GitHubController } from './github/github.controller.js';
 import { HttpGitHubClient } from './github/github-client.js';
 import { GitHubService } from './github/github.service.js';
+import { GitHubPublishService } from './github/publish.service.js';
+import { ExportsService } from '../exports/exports.service.js';
+import { ListsService } from '../forms/lists.service.js';
 
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
@@ -27,13 +30,19 @@ import { GitHubService } from './github/github.service.js';
     AdoReadBackService,
     SyncJobsService,
     GitHubService,
+    GitHubPublishService,
+    // The release 1 export layout, for published files (US-703).
+    ExportsService,
+    ListsService,
     // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
-      inject: [AdoSendService, AdoReadBackService],
-      useFactory: (send: AdoSendService, readBack: AdoReadBackService): SyncHandlers => ({
+      inject: [AdoSendService, AdoReadBackService, GitHubPublishService],
+      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService): SyncHandlers => ({
         push_item: (job) => send.push(job),
         pull_changes: (job) => readBack.pull(job),
+        publish_github: (job) => github.publish(job),
+        publish_prompts: (job) => github.publishPrompts(job),
       }),
     },
     { provide: SECRET_STORE, useClass: ConfiguredSecretStore },
@@ -48,6 +57,6 @@ import { GitHubService } from './github/github.service.js';
       useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN) : new HttpGitHubClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService, GitHubService],
+  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService],
 })
 export class IntegrationsModule {}

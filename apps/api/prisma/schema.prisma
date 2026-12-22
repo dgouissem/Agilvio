@@ -956,6 +956,10 @@ model GitHubProjectMapping {
   branch             String
   /// docs/projects/<project-key> by default; stage subfolders below it.
   folder             String
+  /// US-705: also publish the AI master prompts and coding-tool files.
+  publishPrompts     Boolean   @default(false) @map("publish_prompts")
+  promptsCommit      String?   @map("prompts_commit")
+  promptsPublishedAt DateTime? @map("prompts_published_at") @db.Timestamptz(3)
   createdById        String   @map("created_by") @db.Uuid
   createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedById        String   @map("updated_by") @db.Uuid
@@ -1037,6 +1041,13 @@ model ExternalReference {
   readAt          DateTime? @map("read_at") @db.Timestamptz(3)
   /// The work item is gone (deleted or moved out of reach).
   missing         Boolean   @default(false)
+  /// US-703 (GitHub): pull_request | direct, the branch written to, the commit, and the pull request.
+  ghMethod        String?   @map("gh_method")
+  ghBranch        String?   @map("gh_branch")
+  ghCommit        String?   @map("gh_commit")
+  ghPullNumber    Int?      @map("gh_pull_number")
+  ghPullUrl       String?   @map("gh_pull_url")
+  ghPullState     String?   @map("gh_pull_state")
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 

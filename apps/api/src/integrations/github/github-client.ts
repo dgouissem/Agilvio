@@ -33,7 +33,20 @@ export interface GitHubRepository {
   private: boolean;
 }
 
-/** The GitHub calls the connection needs (F7.1); publishing (F7.2) and code links (F7.3) add theirs. */
+/** One file to write in a commit (F7.2). */
+export interface GitHubFile {
+  path: string;
+  content: string;
+}
+
+export interface GitHubPull {
+  number: number;
+  url: string;
+  state: 'open' | 'closed' | string;
+  merged: boolean;
+}
+
+/** The GitHub calls the connection (F7.1) and publishing (F7.2) need; code links (F7.3) add theirs. */
 export interface GitHubClient {
   /** The App is set up on this platform (id, key, client id and secret). */
   configured(): boolean;
@@ -46,7 +59,28 @@ export interface GitHubClient {
   installation(installationId: number): Promise<GitHubInstallation>;
   /** Repositories the installation can reach on GitHub. */
   repositories(installationId: number): Promise<GitHubRepository[]>;
+
+  // ----- F7.2: writing files (Git data API, so many files make one commit) -----
+  /** The commit a branch points to, or null when there is no such branch. */
+  branchHead(installationId: number, repo: string, branch: string): Promise<string | null>;
+  /** The tree of a commit. */
+  commitTree(installationId: number, repo: string, commit: string): Promise<string>;
+  /** A tree with these files written over baseTree (nothing is committed yet). */
+  createTree(installationId: number, repo: string, baseTree: string, files: GitHubFile[]): Promise<string>;
+  createCommit(installationId: number, repo: string, input: { message: string; tree: string; parent: string }): Promise<string>;
+  /** Creates the branch, or moves it (force only for the platform's own branches). */
+  setBranch(installationId: number, repo: string, branch: string, commit: string, opts: { create: boolean; force?: boolean }): Promise<void>;
+  /** The open pull request from this branch into base, if any. */
+  openPull(installationId: number, repo: string, branch: string, base: string): Promise<GitHubPull | null>;
+  createPull(installationId: number, repo: string, input: { title: string; body: string; branch: string; base: string }): Promise<GitHubPull>;
 }
+
+type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null };
+const toPull = (p: PullBody): GitHubPull => ({ number: p.number, url: p.html_url, state: p.state, merged: Boolean(p.merged_at) });
+/** owner/name, each part escaped. */
+const repoPath = (repo: string) => repo.split('/').map(encodeURIComponent).join('/');
+/** A branch name in an address: its slashes stay. */
+const refPath = (branch: string) => branch.split('/').map(encodeURIComponent).join('/');
 
 /** A short-lived token signed with the App's key (RS256 JWT), to act as the App. */
 export function appJwt(appId: string, privateKey: string, now = Date.now()) {
@@ -117,6 +151,62 @@ export class HttpGitHubClient implements GitHubClient {
       if (repos.length >= body.total_count || body.repositories.length < 100) break;
     }
     return repos.sort((a, b) => a.fullName.localeCompare(b.fullName));
+  }
+
+  async branchHead(installationId: number, repo: string, branch: string) {
+    try {
+      const { body } = await this.call<{ object: { sha: string } }>(`/repos/${repoPath(repo)}/git/ref/heads/${refPath(branch)}`, await this.auth(installationId));
+      return body.object.sha;
+    } catch (e) {
+      if (e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND') return null;
+      throw e;
+    }
+  }
+
+  async commitTree(installationId: number, repo: string, commit: string) {
+    const { body } = await this.call<{ tree: { sha: string } }>(`/repos/${repoPath(repo)}/git/commits/${encodeURIComponent(commit)}`, await this.auth(installationId));
+    return body.tree.sha;
+  }
+
+  async createTree(installationId: number, repo: string, baseTree: string, files: GitHubFile[]) {
+    const { body } = await this.call<{ sha: string }>(`/repos/${repoPath(repo)}/git/trees`, await this.auth(installationId), {
+      method: 'POST',
+      body: { base_tree: baseTree, tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })) },
+    });
+    return body.sha;
+  }
+
+  async createCommit(installationId: number, repo: string, input: { message: string; tree: string; parent: string }) {
+    const { body } = await this.call<{ sha: string }>(`/repos/${repoPath(repo)}/git/commits`, await this.auth(installationId), {
+      method: 'POST',
+      body: { message: input.message, tree: input.tree, parents: [input.parent] },
+    });
+    return body.sha;
+  }
+
+  async setBranch(installationId: number, repo: string, branch: string, commit: string, opts: { create: boolean; force?: boolean }) {
+    const auth = await this.auth(installationId);
+    if (opts.create) await this.call(`/repos/${repoPath(repo)}/git/refs`, auth, { method: 'POST', body: { ref: `refs/heads/${branch}`, sha: commit } });
+    else await this.call(`/repos/${repoPath(repo)}/git/refs/heads/${refPath(branch)}`, auth, { method: 'PATCH', body: { sha: commit, force: Boolean(opts.force) } });
+  }
+
+  async openPull(installationId: number, repo: string, branch: string, base: string) {
+    const owner = repo.split('/')[0]!;
+    const q = new URLSearchParams({ state: 'open', head: `${owner}:${branch}`, base, per_page: '1' });
+    const { body } = await this.call<PullBody[]>(`/repos/${repoPath(repo)}/pulls?${q}`, await this.auth(installationId));
+    return body[0] ? toPull(body[0]) : null;
+  }
+
+  async createPull(installationId: number, repo: string, input: { title: string; body: string; branch: string; base: string }) {
+    const { body } = await this.call<PullBody>(`/repos/${repoPath(repo)}/pulls`, await this.auth(installationId), {
+      method: 'POST',
+      body: { title: input.title, body: input.body, head: input.branch, base: input.base, maintainer_can_modify: true },
+    });
+    return toPull(body);
+  }
+
+  private async auth(installationId: number) {
+    return `token ${await this.installationToken(installationId)}`;
   }
 
   /** A token that acts as the App inside one company's installation only. */

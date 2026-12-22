@@ -15,6 +15,8 @@ export interface HandoffSummary {
   packageVersion: number;
   sources: { itemId: string; code: string; versionNumber: number }[];
   fileName: string;
+  /** prepare: where the package was put. */
+  target?: { repository: string; branch: string; path: string; url: string } | null;
   createdByName: string | null;
   createdAt: string;
 }
@@ -25,7 +27,7 @@ export interface HandoffState {
   /** The modes this person may use, set per role by the company (US-521). */
   modes: Record<HandoffMode, boolean>;
   approvedVersion: number | null;
-  /** Prepare needs the company's GitHub connection. */
+  /** Prepare needs the project's repository on GitHub. */
   prepareReady: boolean;
   packages: HandoffSummary[];
 }

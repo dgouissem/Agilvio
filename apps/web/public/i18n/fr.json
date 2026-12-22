@@ -121,7 +121,10 @@
     "GITHUB_REPOSITORY_IN_USE": "Un projet utilise encore ce dépôt. Déplacez d'abord le projet.",
     "GITHUB_REPOSITORY_MISSING": "Un dépôt choisi n'est plus accessible à l'application. Ajoutez-le de nouveau sur GitHub ou retirez-le ici.",
     "GITHUB_REPOSITORY_NOT_ALLOWED": "Ce dépôt ne fait pas partie de ceux choisis par l'entreprise.",
-    "GITHUB_FOLDER_IN_USE": "Un autre projet utilise déjà ce dossier, ou un dossier au-dessus ou en dessous."
+    "GITHUB_FOLDER_IN_USE": "Un autre projet utilise déjà ce dossier, ou un dossier au-dessus ou en dessous.",
+    "GITHUB_NOT_MAPPED": "Ce projet n'a pas encore de dépôt GitHub.",
+    "GITHUB_PROMPTS_OFF": "La publication des instructions IA est désactivée pour ce projet.",
+    "GITHUB_REJECTED": "GitHub a refusé la modification."
   },
   "shell": {
     "company": "Entreprise",
@@ -355,7 +358,11 @@
       "item_linked_to_ado": "Relié à un élément de travail Azure DevOps",
       "integration_repositories_chosen": "Dépôts choisis",
       "project_github_mapped": "Dossier GitHub du projet défini",
-      "project_github_unmapped": "Dossier GitHub du projet retiré"
+      "project_github_unmapped": "Dossier GitHub du projet retiré",
+      "integration_publish_method_changed": "Méthode de publication GitHub modifiée",
+      "item_published_to_github": "Publié sur GitHub",
+      "project_prompts_published_to_github": "Instructions IA publiées sur GitHub",
+      "project_github_publish_all": "Éléments approuvés mis en file pour GitHub"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1965,13 +1972,16 @@
     "prepare": {
       "title": "Préparer une branche",
       "hint": "Dépose le dossier sur une nouvelle branche du dépôt du projet. Aucune pull request n’est ouverte.",
-      "notReady": "Disponible quand votre entreprise aura connecté GitHub."
+      "notReady": "Disponible dès que ce projet a un dépôt GitHub.",
+      "button": "Préparer la branche",
+      "done": "Branche {{branch}} créée dans {{repository}}.",
+      "open": "Ouvrir sur GitHub"
     },
     "settings": {
       "title": "Passation aux agents",
       "intro": "Qui peut confier un travail approuvé à un agent de développement, mode par mode. Le rôle doit aussi être sur le projet.",
       "exportHint": "Télécharger le dossier de passation d’un élément approuvé.",
-      "prepareHint": "Déposer le dossier sur une nouvelle branche, une fois GitHub connecté.",
+      "prepareHint": "Placer le paquet sur une nouvelle branche du dépôt GitHub du projet.",
       "separate": "Ce sont des droits séparés : aucun mode ne permet de publier, fusionner ou déployer.",
       "saved": "Rôles de passation enregistrés."
     }
@@ -2093,9 +2103,9 @@
   },
   "sync": {
     "link": "État de la synchronisation",
-    "title": "Synchronisation avec Azure DevOps",
+    "title": "Synchronisation avec Azure DevOps et GitHub",
     "back": "Retour à la correspondance Azure DevOps",
-    "intro": "Chaque envoi vers Azure DevOps et chaque lecture depuis Azure DevOps se font en arrière-plan, et sont réessayés d’eux-mêmes quand Azure DevOps est occupé ou injoignable. Ce qui demande votre aide est listé ici.",
+    "intro": "Chaque envoi vers Azure DevOps ou GitHub, et chaque lecture depuis Azure DevOps, se fait en arrière-plan et est retenté automatiquement quand le service est occupé ou injoignable. Ce qui demande votre action est listé ici.",
     "filter": "Afficher",
     "all": "Tout",
     "none": "Rien à afficher.",
@@ -2111,7 +2121,9 @@
     "kind": {
       "push_item": "Envoi vers Azure DevOps",
       "pull_changes": "Lecture depuis Azure DevOps",
-      "link_item": "Lien vers un élément de travail"
+      "link_item": "Lien vers un élément de travail",
+      "publish_github": "Publier sur GitHub",
+      "publish_prompts": "Publier les instructions IA sur GitHub"
     },
     "whole": "Tout le projet",
     "attempts": "Essai {{n}} sur {{max}}",
@@ -2144,7 +2156,17 @@
       "INTERNAL": "Un problème est survenu sur la plateforme.",
       "other": "La synchronisation a échoué.",
       "PARENT_NOT_SENT": "Son parent n’est pas encore dans Azure DevOps.",
-      "NO_ITEM": "L’élément ne va plus dans Azure DevOps."
+      "NO_ITEM": "L’élément ne va plus dans Azure DevOps.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub n'a pas accepté l'application de la plateforme.",
+      "GITHUB_NO_ACCESS": "L'application GitHub ne peut pas écrire dans ce dépôt ou cette branche.",
+      "GITHUB_NOT_FOUND": "GitHub ne trouve pas le dépôt ou la branche.",
+      "GITHUB_UNREACHABLE": "GitHub est injoignable.",
+      "GITHUB_ERROR": "GitHub était occupé ou a rencontré un problème.",
+      "GITHUB_REJECTED": "GitHub a refusé la modification.",
+      "GITHUB_NOT_CONNECTED": "L'entreprise n'est pas connectée à GitHub.",
+      "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas configurée sur cette plateforme.",
+      "GITHUB_NOT_MAPPED": "Le projet n'a pas de dépôt GitHub.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Le dépôt du projet ne fait plus partie de ceux choisis par l'entreprise."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",
@@ -2162,7 +2184,17 @@
       "INTERNAL": "Relancez. Si l’échec persiste, donnez l’heure à l’équipe plateforme.",
       "other": "Relancez. Si l’échec persiste, faites la modification à la main dans Azure DevOps et marquez-la comme corrigée.",
       "PARENT_NOT_SENT": "Regardez la synchronisation du parent ci-dessous et corrigez-la d’abord, puis relancez celle-ci.",
-      "NO_ITEM": "Rien à faire : marquez-la comme corrigée."
+      "NO_ITEM": "Rien à faire : marquez-la comme corrigée.",
+      "GITHUB_SIGN_IN_FAILED": "Demandez à l'équipe de la plateforme de vérifier les paramètres de l'application GitHub, puis relancez.",
+      "GITHUB_NO_ACCESS": "Sur GitHub, vérifiez que l'application accède au dépôt et que les règles de branche l'autorisent à pousser (ou utilisez les pull requests), puis relancez.",
+      "GITHUB_NOT_FOUND": "Vérifiez le dépôt et la branche sur la page GitHub du projet : ils ont peut-être été renommés. Corrigez, puis relancez.",
+      "GITHUB_UNREACHABLE": "C'est retenté automatiquement. Si l'échec persiste, consultez la page d'état de GitHub, puis relancez.",
+      "GITHUB_ERROR": "C'est retenté automatiquement. Si l'échec persiste, relancez plus tard.",
+      "GITHUB_REJECTED": "Lisez le message : en général une règle de branche. Ajustez-la ou passez aux pull requests dans Paramètres de l'entreprise, puis relancez.",
+      "GITHUB_NOT_CONNECTED": "Demandez à un administrateur de l'entreprise de connecter GitHub dans Paramètres de l'entreprise, puis relancez.",
+      "GITHUB_NOT_CONFIGURED": "Demandez à l'équipe de la plateforme de configurer l'application GitHub, puis relancez.",
+      "GITHUB_NOT_MAPPED": "Choisissez un dépôt sur la page GitHub du projet, puis relancez.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Demandez à un administrateur de l'entreprise de choisir à nouveau le dépôt dans Paramètres de l'entreprise, ou choisissez-en un autre sur la page GitHub du projet, puis relancez."
     },
     "jobs": "Historique des synchronisations",
     "backfill": {
@@ -2217,7 +2249,17 @@
       "installing": "Finalisation de l'installation GitHub…",
       "installed": "GitHub est connecté. Choisissez maintenant les dépôts que la plateforme peut utiliser.",
       "requested": "L'installation a été envoyée à un propriétaire de l'organisation pour approbation. Revenez une fois qu'il l'aura approuvée.",
-      "back": "Retour aux paramètres"
+      "back": "Retour aux paramètres",
+      "method": "Comment les fichiers approuvés arrivent dans le dépôt",
+      "methods": {
+        "pull_request": "Par une pull request (recommandé)",
+        "direct": "Commit directement sur la branche du projet"
+      },
+      "methodHints": {
+        "pull_request": "Chaque version approuvée ouvre ou met à jour une pull request ; une personne la fusionne, donc les règles et revues du dépôt s'appliquent.",
+        "direct": "Chaque version approuvée est enregistrée directement sur la branche du projet. À utiliser seulement si la branche autorise l'application à pousser."
+      },
+      "methodSaved": "Méthode de publication enregistrée."
     },
     "mapping": {
       "link": "Dépôt GitHub",
@@ -2236,7 +2278,36 @@
       "stages": "Dossiers par étape",
       "save": "Enregistrer",
       "saved": "Enregistré.",
-      "remove": "Retirer"
+      "remove": "Retirer",
+      "publishPrompts": "Publier aussi les instructions IA",
+      "publishPromptsHint": "Les prompts de référence de la plateforme vont dans le dossier du projet (ai-prompts), et les fichiers d'outils de code générés à partir d'eux dans .github, où GitHub Copilot les lit.",
+      "publishing": "Publication",
+      "publishingIntro": "Chaque version approuvée est publiée dès son approbation. Les éléments approuvés avant que ce projet ait un dépôt peuvent être publiés maintenant.",
+      "publishAll": "Publier les éléments approuvés",
+      "publishAllDone": "{{queued}} élément(s) en attente de publication ; {{upToDate}} déjà à jour.",
+      "publishPromptsNow": "Publier les instructions IA maintenant",
+      "promptsQueued": "Instructions IA en attente de publication.",
+      "promptsPublishedAt": "Instructions IA publiées pour la dernière fois le {{when}}.",
+      "syncStatus": "État de la synchronisation"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "La version approuvée {{version}} est publiée dans {{path}}.",
+      "openFile": "Ouvrir le fichier",
+      "pull": {
+        "open": "En attente de fusion dans la pull request n° {{number}}.",
+        "merged": "Fusionnée avec la pull request n° {{number}}.",
+        "closed": "La pull request n° {{number}} a été fermée sans fusion."
+      },
+      "openPull": "Ouvrir la pull request",
+      "direct": "Enregistrée directement sur la branche du projet.",
+      "when": "Publiée le {{when}}.",
+      "notApproved": "Publiée dans {{repository}} dès qu'une version est approuvée. Les brouillons ne sont jamais publiés.",
+      "notYet": "Pas encore publiée dans {{repository}}.",
+      "failed": "La publication a échoué.",
+      "askAdmin": "Un administrateur du projet peut relancer.",
+      "retrying": "La publication sera retentée automatiquement.",
+      "queued": "Publication en cours…"
     }
   }
 }

@@ -3,8 +3,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRadioModule } from '@angular/material/radio';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { GitHubApi, type GitHubConnection, type GitHubRepository } from '../../core/github.api';
+import { GitHubApi, type GitHubConnection, type GitHubRepository, type PublishMethod } from '../../core/github.api';
 import { errorKey } from '../../core/projects.api';
 
 /**
@@ -13,7 +14,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-github-section',
-  imports: [DatePipe, MatButtonModule, MatCheckboxModule, TranslocoDirective],
+  imports: [DatePipe, MatButtonModule, MatCheckboxModule, MatRadioModule, TranslocoDirective],
   templateUrl: './github-section.html',
   styleUrl: './admin.scss',
 })
@@ -73,6 +74,14 @@ export class GitHubSection {
       this.connection.set(await this.api.chooseRepositories([...this.chosen()]));
       await this.loadRepositories();
       this.message.set({ kind: 'ok', key: 'github.connection.repositoriesSaved' });
+    });
+  }
+
+  /** Decision Q4: pull request (default) or direct commit. */
+  protected async setMethod(method: PublishMethod) {
+    await this.run(async () => {
+      this.connection.set((await this.api.setPublishMethod(method)).connection);
+      this.message.set({ kind: 'ok', key: 'github.connection.methodSaved' });
     });
   }
 

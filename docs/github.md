@@ -1,6 +1,6 @@
 # GitHub publishing (Epic 7)
 
-Approved documents are published to the company's GitHub repositories. This page covers the connection and each project's home (F7.1, US-701 and US-702); publishing (F7.2) and links to code (F7.3) follow.
+Approved documents are published to the company's GitHub repositories. This page covers the connection and each project's home (F7.1, US-701 and US-702) and publishing (F7.2, US-703 to US-706); links to code (F7.3) follow.
 
 ## The platform's GitHub App (set up once, by the platform team)
 
@@ -62,6 +62,42 @@ Each stage has its own subfolder:
 | User story | `05-user-stories/` |
 
 A folder is a relative path inside the repository (letters, digits, `.`, `_`, `-`; no `..`). Two projects never share a folder, or one inside the other, in the same repository. Stored as `github_project_mappings`; audit `project.github_mapped` and `project.github_unmapped`.
+
+## Publishing approved documents (F7.2)
+
+### How files arrive (decision Q4)
+
+A company setting in Company settings, GitHub (`PUT tenant/github/publishing`, audit `integration.publish_method_changed`):
+
+- **Pull request (default).** The platform writes to its own branch for the item, `delivery-platform/<item-code>`, and opens a pull request into the project's branch. A person merges it, so the repository's rules and reviews apply. While that pull request is open, a newer approved version adds a commit to it; once it is merged or closed, the next approval starts the branch again from the project's branch and opens a new pull request.
+- **Direct commit.** Each approved version is committed straight to the project's branch. Branch protection that requires pull requests makes this fail with a plain reason (`GITHUB_REJECTED`).
+
+### What is published (US-703, US-704)
+
+- **On approval** (as for Azure DevOps, decision Q3), every stage: the approval queues a `publish_github` sync job, so publishing never slows the approval and failures are retried (F6.4).
+- **One file per item**: `<folder>/<stage folder>/<item code>.md`, for example `docs/projects/mob/03-features/FE-0001.md`. A new approved version replaces the text of the same file; older versions stay in Git history.
+- **The release 1 export layout** (template version, project, stage, version number, approval status with decision date and approvers, the language it was written in and the document language, then every field). The document language is the project's language, else the company's. The "exported" line shows the approval date and the product name, never the time of publishing, so the same version always gives the same file.
+- **Approved versions only.** Drafts, reopened items and versions in review are never published; a reopened item keeps its last approved file until it is approved again.
+- **Publishing twice changes nothing.** All files of a publish are written as one commit with the Git data API; when the result is the same tree, nothing is committed and no pull request is opened.
+- **Items approved before the project had a repository**: *Publish approved items* on the project's GitHub page queues the ones whose file is missing or older (audit `project.github_publish_all`).
+- Commit and pull request messages give the item code, version and title, and a link back to the item. Audit `item.published_to_github` (repository, path, method, branch, commit, pull request).
+
+### The AI files (US-705)
+
+Optional per project (*Also publish the AI instructions* on the project's GitHub page). From the master copy (US-504, `apps/api/prompts`):
+
+- the coding-tool files generated from it: `.github/copilot-instructions.md` and `.github/prompts/<id>.prompt.md` at the repository root, where GitHub Copilot reads them;
+- the latest version of each master prompt: `<folder>/ai-prompts/<id>.md`.
+
+They are published when the option is turned on or the project moves, and on *Publish AI instructions now* (job `publish_prompts`, audit `project.prompts_published_to_github`). Two projects in one repository write the same `.github` files, so the second changes nothing.
+
+### Status on the item (US-706)
+
+The item page has a GitHub panel (`GET projects/:id/items/:itemId/github`): the published version and path with a link to the file, the pull request and its state, or the reason a publish failed with its fix steps. Project admins get **Retry** there, as on the sync status page (US-612), which now also lists GitHub jobs.
+
+### Hand-off, prepare mode (decision Q6)
+
+Once a project has a repository, **Prepare** in the hand-off dialog puts the hand-off package on a new branch, `agent-handoff/<item-code>-v<version>-<random>`, at `<folder>/handoff/<file>`, made from the project's branch. It opens no pull request and starts nothing; the branch is kept on the package (`agent_handoffs.target`).
 
 ## Local development
 

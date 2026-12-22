@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { saveFile } from '../../core/exports.api';
-import { HandoffApi, type HandoffState } from '../../core/handoff.api';
+import { HandoffApi, type HandoffState, type HandoffSummary } from '../../core/handoff.api';
 import { errorKey } from '../../core/projects.api';
 
 export interface HandoffDialogData {
@@ -19,7 +19,7 @@ export interface HandoffDialogData {
 
 /**
  * Agent hand-off (F5.6): download the Markdown package of the approved
- * version (US-520). Each mode shows only to the roles the company chose
+ * version (US-520), or put it on a new branch (prepare, decision Q6). Each mode shows only to the roles the company chose
  * (US-521); a person always starts any agent themselves.
  */
 @Component({
@@ -36,6 +36,7 @@ export class HandoffDialog {
   protected readonly language = signal<'en' | 'fr'>(this.data.contentLanguage);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly prepared = signal<HandoffSummary['target'] | null>(null);
 
   constructor() {
     void this.load();
@@ -46,6 +47,21 @@ export class HandoffDialog {
     this.error.set(null);
     try {
       saveFile(await this.api.create(this.data.projectId, this.data.itemId, { mode: 'export', language: this.language() }));
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Decision Q6: the package on a new branch of the project's repository. */
+  protected async prepare() {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      const made = await this.api.create(this.data.projectId, this.data.itemId, { mode: 'prepare', language: this.language() });
+      this.prepared.set(made.target ?? null);
       await this.load();
     } catch (e) {
       this.error.set(errorKey(e));
