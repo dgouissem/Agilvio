@@ -62,6 +62,8 @@ describe('audit log labels', () => {
     'tenant.ai_style_changed',
     'ai_suggestion.decided',
     'ai_finding.dismissed',
+    'agent_handoff.created',
+    'tenant.handoff_roles_changed',
     'project.ai_switched',
     'project.created',
     'project.member.added',

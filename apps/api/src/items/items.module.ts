@@ -20,13 +20,15 @@ import { TraceController } from '../trace/trace.controller.js';
 import { TraceService } from '../trace/trace.service.js';
 import { ExportsController } from '../exports/exports.controller.js';
 import { ExportsService } from '../exports/exports.service.js';
+import { HandoffController } from '../handoff/handoff.controller.js';
+import { HandoffService } from '../handoff/handoff.service.js';
 import { WorkController } from '../work/work.controller.js';
 import { WorkService } from '../work/work.service.js';
 
 @Module({
   imports: [ApprovalsModule],
-  controllers: [ItemsController, FormsController, NotificationsController, ReviewsController, RecordsController, WorkController, TraceController, ExportsController],
-  providers: [ItemsService, ExportsService, RecordsService, WorkService, TraceService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
+  controllers: [ItemsController, FormsController, NotificationsController, ReviewsController, RecordsController, WorkController, TraceController, ExportsController, HandoffController],
+  providers: [ItemsService, ExportsService, HandoffService, RecordsService, WorkService, TraceService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
   exports: [ItemsService, ItemMovesService, ReviewRemindersService, EmailDispatcherService],
 })
 export class ItemsModule {}

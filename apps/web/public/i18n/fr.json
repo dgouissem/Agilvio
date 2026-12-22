@@ -84,7 +84,9 @@
     "UNKNOWN_FIELD": "Ce champ n’existe pas dans ce formulaire.",
     "NO_OPEN_COMMENTS": "Il n’y a aucun commentaire ouvert à résumer.",
     "FINDING_CLOSED": "Ce constat a déjà été écarté ou remplacé par une vérification plus récente.",
-    "SAME_LANGUAGE": "L’élément est déjà dans cette langue."
+    "SAME_LANGUAGE": "L’élément est déjà dans cette langue.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Votre rôle ne permet pas ce mode de passation.",
+    "GITHUB_NOT_CONNECTED": "Votre entreprise n’a pas encore connecté GitHub."
   },
   "shell": {
     "company": "Entreprise",
@@ -297,7 +299,9 @@
       "tenant_ai_limit_changed": "Limite mensuelle d'IA modifiée",
       "tenant_ai_style_changed": "Style de rédaction IA modifié",
       "ai_suggestion_decided": "Suggestion de l’IA traitée",
-      "ai_finding_dismissed": "Constat de l’IA écarté"
+      "ai_finding_dismissed": "Constat de l’IA écarté",
+      "agent_handoff_created": "Dossier de passation créé",
+      "tenant_handoff_roles_changed": "Rôles de passation modifiés"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -316,7 +320,8 @@
       "ProjectRecord": "Risque, dépendance ou décision",
       "Export": "Export",
       "AiSuggestion": "Suggestion de l’IA",
-      "AiFinding": "Constat de l’IA"
+      "AiFinding": "Constat de l’IA",
+      "AgentHandoff": "Dossier de passation"
     }
   },
   "people": {
@@ -1880,6 +1885,34 @@
       "newVersion": "Enregistrer comme nouvelle version brouillon",
       "reopenComment": "Rouvert pour enregistrer une traduction de l’IA.",
       "notTranslated": "Ces champs sont revenus inutilisables et restent en {{from}} ; traduisez-les vous-même ou redemandez :"
+    }
+  },
+  "handoff": {
+    "button": "Dossier de passation",
+    "title": "Dossier de passation de {{code}}",
+    "intro": "Un fichier Markdown avec le résumé, le contexte, les exigences, les données, les critères d’acceptation et les questions ouvertes approuvés, pour qu’un agent de développement ou une personne puisse partir de là. C’est toujours une personne qui lance l’agent ; le dossier ne publie, ne fusionne et ne déploie rien.",
+    "fromVersion": "Créé à partir de la version approuvée {{number}}. Les brouillons plus récents n’y sont pas.",
+    "noApproved": "Cet élément n’a pas encore de version approuvée. Un dossier de passation se crée uniquement à partir d’un contenu approuvé.",
+    "noMode": "Votre rôle sur ce projet ne permet pas de créer de dossier de passation. L’administrateur de l’entreprise choisit les rôles dans les paramètres de l’entreprise.",
+    "download": "Télécharger le dossier",
+    "earlier": "Dossiers déjà créés",
+    "none": "Aucun pour l’instant.",
+    "modes": {
+      "export": "Export seul",
+      "prepare": "Préparer une branche"
+    },
+    "prepare": {
+      "title": "Préparer une branche",
+      "hint": "Dépose le dossier sur une nouvelle branche du dépôt du projet. Aucune pull request n’est ouverte.",
+      "notReady": "Disponible quand votre entreprise aura connecté GitHub."
+    },
+    "settings": {
+      "title": "Passation aux agents",
+      "intro": "Qui peut confier un travail approuvé à un agent de développement, mode par mode. Le rôle doit aussi être sur le projet.",
+      "exportHint": "Télécharger le dossier de passation d’un élément approuvé.",
+      "prepareHint": "Déposer le dossier sur une nouvelle branche, une fois GitHub connecté.",
+      "separate": "Ce sont des droits séparés : aucun mode ne permet de publier, fusionner ou déployer.",
+      "saved": "Rôles de passation enregistrés."
     }
   }
 }

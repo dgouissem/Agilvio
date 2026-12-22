@@ -29,6 +29,7 @@ import { ReviewPanel } from './review-panel';
 import { Comments } from './comments';
 import { FormField } from './form-field';
 import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
+import { HandoffDialog, type HandoffDialogData } from '../handoff/handoff-dialog';
 import { StageGuide } from '../help/stage-guide';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 import { NewItemDialog, type NewItemData } from './new-item-dialog';
@@ -428,6 +429,14 @@ export class ItemPage {
     if (!d) return;
     const data: ExportDialogData = { projectId: this.id(), itemId: d.item.id, itemCode: d.item.code };
     this.dialog.open(ExportDialog, { data });
+  }
+
+  /** Agent hand-off package of the approved version (US-520). */
+  protected handOff() {
+    const d = this.detail();
+    if (!d) return;
+    const data: HandoffDialogData = { projectId: this.id(), itemId: d.item.id, itemCode: d.item.code, contentLanguage: this.contentLanguage() };
+    this.dialog.open(HandoffDialog, { data });
   }
 
   private ask(data: MoveDialogData): Promise<string | undefined> {

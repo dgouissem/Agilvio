@@ -71,6 +71,7 @@ model Tenant {
   recordLinks        RecordLink[]
   itemLinks          ItemLink[]
   exports            Export[]
+  agentHandoffs AgentHandoff[]
 
   @@map("tenants")
 }
@@ -89,6 +90,8 @@ model TenantSettings {
   aiMonthlyLimitEur Decimal @default(50) @map("ai_monthly_limit_eur") @db.Decimal(10, 2)
   /// The company's writing style for AI help (US-509): { tone, detail, glossary: [{ term, meaning }] }.
   aiStyle         Json     @default("{}") @map("ai_style")
+  /// US-521: project roles allowed per hand-off mode: { export: [...], prepare: [...] }.
+  handoffRoles    Json     @default("{\"export\": [\"tech_lead\", \"solution_architect\", \"developer\", \"qa_engineer\", \"product_owner\", \"business_analyst\"], \"prepare\": [\"tech_lead\"]}") @map("handoff_roles")
   updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant Tenant @relation(fields: [tenantId], references: [id])
@@ -150,6 +153,7 @@ model Project {
   items      Item[]
   records    ProjectRecord[]
   exports    Export[]
+  agentHandoffs AgentHandoff[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -294,6 +298,7 @@ model Item {
   linksOut ItemLink[]   @relation("linkFrom")
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
+  agentHandoffs AgentHandoff[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -835,4 +840,35 @@ model AiFinding {
 
   @@index([tenantId, itemId, status])
   @@map("ai_findings")
+}
+
+/// US-520: a hand-off package given out for an approved item (spec v0.8 AgentHandoff).
+/// Never changed or removed (UPDATE and DELETE revoked).
+model AgentHandoff {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  projectId      String   @map("project_id") @db.Uuid
+  itemId         String   @map("item_id") @db.Uuid
+  /// The approved version the package was made from.
+  versionNumber  Int      @map("version_number")
+  /// export | prepare (US-521)
+  mode           String
+  language       Language
+  packageVersion Int      @map("package_version")
+  /// The approved versions in the package: [{ itemId, code, versionNumber }].
+  sources        Json
+  fileName       String   @map("file_name")
+  content        String
+  sha256         String
+  /// prepare: where the package was put (repository, branch).
+  target         Json?
+  createdById    String   @map("created_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item    @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, projectId, itemId, createdAt])
+  @@map("agent_handoffs")
 }
