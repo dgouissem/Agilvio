@@ -21,7 +21,7 @@ import { FROM_PARENT, parentIds } from '../../items/parents.js';
 import { AiService, parse, type AiItemMaterial, type AiResult, type AiSource } from '../ai.service.js';
 import { KNOWLEDGE } from '../generated/knowledge.js';
 import { fieldText, stageText, type Knowledge } from '../knowledge.js';
-import { draftableFields, fieldsText, improvableField, itemText, readDraftAnswer, shapeFor, valueText, type DraftableField } from './fields.js';
+import { draftableFields, fieldsText, improvableField, itemText, mergeRows, readDraftAnswer, shapeFor, translatableFields, valueText, type DraftableField } from './fields.js';
 import { readStyle, styleInput, styleText } from './style.js';
 
 export type Lang = 'en' | 'fr';
@@ -86,7 +86,7 @@ const SUGGESTION_SELECT = {
 } as const;
 
 export interface Editable {
-  item: { id: string; code: string; title: string; stage: Stage };
+  item: { id: string; code: string; title: string; stage: Stage; ownerId: string };
   version: { number: number; status: string; contentLanguage: string; data: Record<string, unknown> };
   form: FormDefinition;
   knowledge: Knowledge[string];
@@ -297,6 +297,83 @@ export class AiDraftingService {
     });
   }
 
+  /**
+   * US-515: the item's text in the other language, as a suggestion. Anyone
+   * who may read the item can see a translation; saving it is for the
+   * people who may change the item (see decide). Glossary terms with no
+   * approved translation are flagged for a person.
+   */
+  async translate(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(z.object({ to: z.enum(['en', 'fr']), replaces: z.uuid().optional() }), raw);
+    const e = await this.loadItem(ctx, projectId, itemId, 'view');
+    const from = lang(e.version.contentLanguage);
+    if (from === input.to) throw new BadRequestException({ code: 'SAME_LANGUAGE' });
+    const fields = translatableFields(e.form).filter((f) => valueText(e.version.data[f.key]));
+    const style = await this.style(ctx);
+    const content = fields
+      .map((f) => {
+        const v = e.version.data[f.key];
+        // Tables are sent with their text columns only, row by row.
+        const value = f.type === 'repeatable' && Array.isArray(v)
+          ? v.map((row) => Object.fromEntries(f.textColumns.map((c) => [c.key, (row as Record<string, unknown>)[c.key] ?? ''])))
+          : v;
+        return `${e.knowledge.fields[f.key]?.label ?? f.key} [${f.key}]: ${JSON.stringify(value)}`;
+      })
+      .join('\n');
+    const sources: AiSource[] = [{ kind: (e.version.status === 'approved' ? 'item_version' : 'item_draft'), id: e.item.id, code: e.item.code, versionNumber: e.version.number }];
+    const shape = JSON.parse(shapeFor(fields)) as { fields: unknown };
+    const result = await this.ai.run(ctx, {
+      purpose: 'translate',
+      promptId: 'translate-item',
+      projectId,
+      itemId,
+      stage: e.item.stage,
+      sources,
+      values: {
+        style: styleText(style),
+        stageTitle: KNOWLEDGE[input.to][e.item.stage].title,
+        from: LANGUAGE_NAME[from],
+        to: LANGUAGE_NAME[input.to],
+        shape: JSON.stringify({ title: '…', fields: shape.fields, unsureTerms: ['…'] }, null, 2),
+        title: e.item.title,
+        content: content || '(no text yet)',
+      },
+    });
+    const answer = result.finish === 'refused' ? null : readDraftAnswer(result.text, fields);
+    const parsedTitle = answer ? readTitle(result.text) : '';
+    refusedOrEmpty(result, answer && (Object.keys(answer.values).length || parsedTitle) ? 'ok' : '');
+    const proposed: Record<string, unknown> = {};
+    for (const f of fields) {
+      const v = answer!.values[f.key];
+      if (v === undefined) continue;
+      if (f.type === 'repeatable') {
+        const merged = mergeRows(e.version.data[f.key], v);
+        if (merged) proposed[f.key] = merged;
+      } else if (f.type === 'list') {
+        if (Array.isArray(v) && Array.isArray(e.version.data[f.key]) && v.length === (e.version.data[f.key] as unknown[]).length) proposed[f.key] = v;
+      } else proposed[f.key] = v;
+    }
+    if (parsedTitle) proposed[TITLE_KEY] = parsedTitle.slice(0, 120);
+    // Glossary terms in the text with no approved translation, and terms the AI kept as they were.
+    const text = `${e.item.title}\n${content}`.toLowerCase();
+    const flagged = [
+      ...style.glossary.filter((g) => !g.translation && text.includes(g.term.toLowerCase())).map((g) => g.term),
+      ...unsureTerms(result.text),
+    ];
+    const untranslated = fields.filter((f) => proposed[f.key] === undefined).map((f) => f.key);
+    return this.saveSuggestion(ctx, e, projectId, result, {
+      kind: 'translate',
+      mode: input.to,
+      fieldKeys: [TITLE_KEY, ...fields.map((f) => f.key)],
+      original: { ...Object.fromEntries(fields.map((f) => [f.key, e.version.data[f.key]])), [TITLE_KEY]: e.item.title },
+      proposed,
+      openQuestions: [...new Set(flagged.map((t) => t.trim()).filter(Boolean))].slice(0, 30),
+      sources,
+      replaces: input.replaces,
+      untranslated,
+    });
+  }
+
   /** The person's open suggestions on this item (the panel shows them again after a reload). */
   async openSuggestions(ctx: TenantContext, projectId: string, itemId: string) {
     await this.permissions.assertProject(ctx, projectId, 'view', undefined);
@@ -330,7 +407,35 @@ export class AiDraftingService {
     let applied: Record<string, unknown> | null = null;
     let edited = false;
     let code: string;
-    if (input.decision === 'accept') {
+    let newVersion = false;
+    if (input.decision === 'accept' && suggestion.kind === 'translate') {
+      // A translation is taken whole (never half in one language), into the
+      // open draft, or as a new draft version of an approved item (US-515).
+      const e = await this.loadItem(ctx, projectId, itemId, 'editor');
+      code = e.item.code;
+      if (e.version.number !== suggestion.versionNumber) throw new ConflictException({ code: 'SUGGESTION_OUTDATED' });
+      if (!EDITABLE.has(e.version.status)) {
+        if (e.version.status !== 'approved') throw new ConflictException({ code: 'NOT_EDITABLE', status: e.version.status });
+        // Only the owner may reopen an approved item (US-213).
+        if (e.item.ownerId !== ctx.userId) throw new ForbiddenException({ code: 'OWNER_ONLY' });
+        newVersion = true;
+      }
+      accepted = suggestion.fieldKeys.filter((k) => proposed[k] !== undefined);
+      if (!accepted.length) throw new BadRequestException({ code: 'NOT_IN_SUGGESTION' });
+      const defs = translatableFields(e.form).filter((f) => accepted.includes(f.key));
+      const values = Object.fromEntries(defs.map((f) => [f.key, input.values?.[f.key] ?? proposed[f.key]]));
+      const cleaned = readDraftAnswer(JSON.stringify({ fields: values }), defs)?.values ?? {};
+      applied = {};
+      for (const f of defs) {
+        const v = f.type === 'repeatable' ? mergeRows(e.version.data[f.key], cleaned[f.key]) : cleaned[f.key];
+        if (v === undefined || v === null) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: [{ field: f.key, code: 'WRONG_TYPE' }] });
+        applied[f.key] = v;
+      }
+      const title = input.values?.[TITLE_KEY] ?? proposed[TITLE_KEY];
+      if (typeof title === 'string' && title.trim()) applied[TITLE_KEY] = title.trim().slice(0, 120);
+      edited = Object.keys(applied).some((k) => JSON.stringify(applied![k]) !== JSON.stringify(proposed[k]));
+      status = 'accepted';
+    } else if (input.decision === 'accept') {
       const editable = await this.loadEditable(ctx, projectId, itemId);
       code = editable.item.code;
       if (editable.version.number !== suggestion.versionNumber) throw new ConflictException({ code: 'SUGGESTION_OUTDATED' });
@@ -363,10 +468,12 @@ export class AiDraftingService {
         recordType: 'AiSuggestion',
         recordId: suggestion.id,
         correlationId: ctx.correlationId,
-        details: { code, itemId, kind: suggestion.kind, status, fields: accepted, edited, aiRequestId: suggestion.aiRequestId },
+        details: { code, itemId, kind: suggestion.kind, status, fields: accepted, edited, aiRequestId: suggestion.aiRequestId, ...(newVersion ? { newVersion } : {}) },
       });
     });
-    return { id: suggestion.id, status, acceptedFields: accepted, edited, applied };
+    const result = { id: suggestion.id, status, acceptedFields: accepted, edited, applied };
+    // A translation also tells the page the item's new language, and whether to reopen it first.
+    return suggestion.kind === 'translate' && status === 'accepted' ? { ...result, contentLanguage: suggestion.mode, newVersion } : result;
   }
 
   /** The item and its current version, if this person may change it now (as for a draft save). */
@@ -410,7 +517,7 @@ export class AiDraftingService {
     const form = formVersion(version.formKey, version.formVersion);
     if (!form) throw new NotFoundException({ code: 'NOT_FOUND' });
     return {
-      item: { id: found.id, code: found.code, title: found.title, stage },
+      item: { id: found.id, code: found.code, title: found.title, stage, ownerId: found.ownerId },
       version: { number: version.number, status: version.status, contentLanguage: version.contentLanguage, data: (version.data ?? {}) as Record<string, unknown> },
       form,
       knowledge: KNOWLEDGE[lang(version.contentLanguage)][stage],
@@ -458,7 +565,7 @@ export class AiDraftingService {
     projectId: string,
     result: AiResult,
     s: {
-      kind: 'draft' | 'improve' | 'complete';
+      kind: 'draft' | 'improve' | 'complete' | 'translate';
       mode?: string;
       fieldKeys: string[];
       original: Record<string, unknown>;
@@ -466,6 +573,8 @@ export class AiDraftingService {
       openQuestions: string[];
       sources: AiSource[];
       replaces?: string;
+      /** Translation: fields that came back unusable and stay in the original language. */
+      untranslated?: string[];
     },
   ) {
     return this.db.withTenant(ctx, async (tx) => {
@@ -495,10 +604,34 @@ export class AiDraftingService {
           data: { status: 'replaced', replacedById: created.id, decidedAt: new Date() },
         });
       }
-      return { ...created, usage: result.usage, finish: result.finish };
+      return { ...created, usage: result.usage, finish: result.finish, untranslated: s.untranslated ?? [] };
     });
   }
 }
+
+/** Where a translation keeps the item's title among the field values. */
+export const TITLE_KEY = '@title';
+
+function jsonOf(text: string): Record<string, unknown> {
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  try {
+    const v = start >= 0 && end > start ? JSON.parse(text.slice(start, end + 1)) : null;
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  } catch {
+    return {};
+  }
+}
+
+const readTitle = (text: string) => {
+  const t = jsonOf(text).title;
+  return typeof t === 'string' ? t.trim() : '';
+};
+
+const unsureTerms = (text: string) => {
+  const t = jsonOf(text).unsureTerms;
+  return Array.isArray(t) ? t.filter((x): x is string => typeof x === 'string').map((x) => x.slice(0, 80)) : [];
+};
 
 /**
  * US-511: where each stage collects acceptance criteria, dependencies and

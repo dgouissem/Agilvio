@@ -292,8 +292,9 @@ describe('US-508 suggestion panel choices', () => {
 describe('US-509 company writing style', () => {
   it('lets tenant admins set tone, detail and glossary, audited, and every prompt uses them', async () => {
     const style = { tone: 'formal', detail: 'brief', glossary: [{ term: 'KYC', meaning: 'Know your customer checks' }, { term: 'Customer', meaning: '' }] };
-    expect((await http().put('/api/v1/tenant/ai/style').set(as(adminToken)).send(style).expect(200)).body).toEqual(style);
-    expect((await http().get('/api/v1/tenant/ai').set(as(adminToken)).expect(200)).body.style).toEqual(style);
+    const saved = { ...style, glossary: style.glossary.map((g) => ({ ...g, translation: '' })) };
+    expect((await http().put('/api/v1/tenant/ai/style').set(as(adminToken)).send(style).expect(200)).body).toEqual(saved);
+    expect((await http().get('/api/v1/tenant/ai').set(as(adminToken)).expect(200)).body.style).toEqual(saved);
     const [event] = await auditEvents(owner, acme.tenantId);
     expect(event).toMatchObject({ action: 'tenant.ai_style_changed', details: { tone: 'formal', detail: 'brief', glossaryTerms: 2, glossaryTermsBefore: 0 } });
 

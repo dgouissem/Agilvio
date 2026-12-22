@@ -9,7 +9,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, type AiFinding, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
 import type { FieldDefinition } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
-import { draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
+import { TITLE_KEY, draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
 
 /** What the person has ticked and changed on one suggestion. */
 interface Choice {
@@ -39,8 +39,14 @@ export class AiPanel {
   /** The values on screen, which may be newer than the last save. */
   readonly data = input.required<Record<string, unknown>>();
   readonly canEdit = input.required<boolean>();
+  /** The language the item is written in (US-515). */
+  readonly contentLanguage = input.required<'en' | 'fr'>();
+  /** Whether this person may save a translation: an editor, or the owner of an approved item (who reopens it). */
+  readonly canSaveTranslation = input.required<boolean>();
   /** Accepted values, for the item page to put into the form. */
   readonly apply = output<Record<string, unknown>>();
+  /** An accepted translation: the values with the title, the new language, and whether to reopen first. */
+  readonly translated = output<{ values: Record<string, unknown>; contentLanguage: 'en' | 'fr'; newVersion: boolean }>();
   /** Whether AI help is offered here, for the item page's own AI buttons. */
   readonly available = output<boolean>();
 
@@ -66,6 +72,8 @@ export class AiPanel {
   protected readonly summary = signal<AiCommentSummary | null>(null);
   /** Stages that come from a parent item (US-512). */
   protected readonly hasParent = computed(() => this.stage() !== 'business_request');
+  /** The language a translation goes into: the other one. */
+  protected readonly otherLanguage = computed(() => (this.contentLanguage() === 'fr' ? 'en' : 'fr'));
 
   protected readonly draftable = computed(() => draftableKeys(this.fields()));
   protected readonly improvable = computed(() => improvableKeys(this.fields()));
@@ -89,7 +97,9 @@ export class AiPanel {
       if (!availability.available) return;
       const findings = await this.api.findings(projectId, itemId);
       this.findings.set(findings.length ? findings : null);
-      if (canEdit) this.show(await this.api.suggestions(projectId, itemId));
+      // Readers see their own translations too (US-515); other suggestions are for editors.
+      const mine = await this.api.suggestions(projectId, itemId);
+      this.show(canEdit ? mine : mine.filter((x) => x.kind === 'translate'));
     } catch {
       this.availability.set(null);
       this.available.emit(false);
@@ -97,6 +107,7 @@ export class AiPanel {
   }
 
   protected label(key: string) {
+    if (key === TITLE_KEY) return 'aiHelp.translate.titleField';
     return `forms.${this.stage()}.fields.${key}.label`;
   }
 
@@ -105,6 +116,7 @@ export class AiPanel {
   }
 
   protected kind(key: string): EditKind {
+    if (key === TITLE_KEY) return 'text';
     return editKind(this.byKey().get(key));
   }
 
@@ -122,6 +134,11 @@ export class AiPanel {
 
   protected offered(s: AiSuggestion) {
     return s.fieldKeys.filter((k) => s.proposed[k] !== undefined);
+  }
+
+  /** A translation's fields that came back unusable: they stay in the original language (US-515). */
+  protected notTranslated(s: AiSuggestion) {
+    return s.kind === 'translate' ? s.fieldKeys.filter((k) => s.proposed[k] === undefined) : [];
   }
 
   protected sourceCodes(s: AiSuggestion) {
@@ -215,6 +232,11 @@ export class AiPanel {
     host?.querySelector<HTMLElement>('input, textarea, mat-select, button, [tabindex]')?.focus({ preventScroll: true });
   }
 
+  /** US-515 */
+  protected async translate() {
+    await this.run('translate', async () => this.add(await this.api.translate(this.projectId(), this.itemId(), { to: this.otherLanguage() })));
+  }
+
   /** US-511 */
   protected async complete() {
     await this.run('complete', async () => this.add(await this.api.complete(this.projectId(), this.itemId())));
@@ -251,7 +273,9 @@ export class AiPanel {
     await this.run(`accept-${s.id}`, async () => {
       const res = await this.api.decide(this.projectId(), this.itemId(), s.id, { decision: 'accept', fields, values });
       this.remove(s.id);
-      if (res.applied) this.apply.emit(res.applied);
+      if (res.applied && res.contentLanguage) {
+        this.translated.emit({ values: res.applied, contentLanguage: res.contentLanguage, newVersion: res.newVersion === true });
+      } else if (res.applied) this.apply.emit(res.applied);
     });
   }
 
@@ -266,13 +290,15 @@ export class AiPanel {
   protected async askAgain(s: AiSuggestion) {
     await this.run(`again-${s.id}`, async () => {
       const next =
-        s.kind === 'complete'
+        s.kind === 'translate'
+          ? await this.api.translate(this.projectId(), this.itemId(), { to: s.mode === 'fr' ? 'fr' : 'en', replaces: s.id })
+          : s.kind === 'complete'
           ? await this.api.complete(this.projectId(), this.itemId(), { replaces: s.id })
           : s.kind === 'improve' && s.mode
           ? await this.api.improve(this.projectId(), this.itemId(), {
               field: s.fieldKeys[0],
               text: this.text(s.original[s.fieldKeys[0]]),
-              mode: s.mode,
+              mode: s.mode as ImproveMode,
               replaces: s.id,
             })
           : await this.api.draft(this.projectId(), this.itemId(), { fields: s.fieldKeys, replaces: s.id });

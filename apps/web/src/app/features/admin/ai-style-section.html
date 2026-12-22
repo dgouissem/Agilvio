@@ -33,6 +33,10 @@
             <mat-label>{{ t('ai.style.meaning') }}</mat-label>
             <input matInput maxlength="300" [name]="'meaning' + i" [value]="e.meaning" (input)="setTerm(i, 'meaning', $any($event.target).value)" />
           </mat-form-field>
+          <mat-form-field subscriptSizing="dynamic">
+            <mat-label>{{ t('ai.style.translation') }}</mat-label>
+            <input matInput maxlength="80" [name]="'translation' + i" [value]="e.translation" (input)="setTerm(i, 'translation', $any($event.target).value)" />
+          </mat-form-field>
           <button mat-button type="button" [attr.aria-label]="t('ai.style.removeTerm', { term: e.term })" (click)="removeTerm(i)">✕</button>
         </li>
       } @empty {

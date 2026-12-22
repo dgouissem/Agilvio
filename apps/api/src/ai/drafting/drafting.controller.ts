@@ -62,6 +62,18 @@ export class AiDraftingController {
     return this.drafting.improve(ctx, projectId, itemId, body);
   }
 
+  /** US-515: anyone who may read the item can ask for a translation. */
+  @Post('projects/:id/items/:itemId/ai/translate')
+  @Requires({ on: 'project', action: 'view' })
+  translate(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Body() body: unknown,
+  ) {
+    return this.drafting.translate(ctx, projectId, itemId, body);
+  }
+
   @Get('projects/:id/items/:itemId/ai/suggestions')
   @Requires({ on: 'project', action: 'view' })
   suggestions(

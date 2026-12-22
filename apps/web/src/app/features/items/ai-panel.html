@@ -29,6 +29,14 @@
             </button>
           </form>
 
+          <form class="tool" (submit)="$event.preventDefault(); translate()">
+            <h3>{{ t('aiHelp.translate.title') }}</h3>
+            <p class="note">{{ t('aiHelp.translate.hint', { from: t('aiHelp.translate.languages.' + contentLanguage()), to: t('aiHelp.translate.languages.' + otherLanguage()) }) }}</p>
+            <button mat-stroked-button type="submit" [disabled]="busy() !== null">
+              {{ busy() === 'translate' ? t('aiHelp.working') : t('aiHelp.translate.button', { to: t('aiHelp.translate.languages.' + otherLanguage()) }) }}
+            </button>
+          </form>
+
           @if (canEdit()) {
             <form class="tool" (submit)="$event.preventDefault(); draft()">
               <h3>{{ t('aiHelp.draft.title') }}</h3>
@@ -207,7 +215,13 @@
           <article class="suggestion" [attr.aria-label]="t('aiHelp.suggestion.label')">
             <header>
               <span class="badge">{{ t('aiHelp.badge') }}</span>
-              <strong>{{ s.kind === 'improve' && s.mode ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) }) : t('aiHelp.suggestion.' + s.kind) }}</strong>
+              <strong>{{
+                s.kind === 'improve' && s.mode
+                  ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) })
+                  : s.kind === 'translate'
+                  ? t('aiHelp.suggestion.translate', { to: t('aiHelp.translate.languages.' + s.mode) })
+                  : t('aiHelp.suggestion.' + s.kind)
+              }}</strong>
               <span class="note">
                 {{ t('aiHelp.suggestion.sources') }}
                 @for (code of sourceCodes(s); track code) {
@@ -217,13 +231,17 @@
                 }
               </span>
             </header>
-            <p class="note">{{ t('aiHelp.suggestion.check') }}</p>
+            <p class="note">{{ t(s.kind === 'translate' ? 'aiHelp.translate.check' : 'aiHelp.suggestion.check') }}</p>
 
             @for (key of offered(s); track key) {
               <div class="field">
-                <mat-checkbox [checked]="choice(s).selected.includes(key)" (change)="toggle(s, key, $event.checked)">
-                  {{ t(label(key)) }}
-                </mat-checkbox>
+                @if (s.kind === 'translate') {
+                  <strong class="field-name">{{ t(label(key)) }}</strong>
+                } @else {
+                  <mat-checkbox [checked]="choice(s).selected.includes(key)" (change)="toggle(s, key, $event.checked)">
+                    {{ t(label(key)) }}
+                  </mat-checkbox>
+                }
                 <div class="compare">
                   <div class="side">
                     <span class="side-head">{{ t('aiHelp.suggestion.now') }}</span>
@@ -269,9 +287,18 @@
               <p class="note">{{ t('aiHelp.suggestion.nothing') }}</p>
             }
 
+            @if (notTranslated(s); as left) {
+              @if (left.length) {
+                <p class="note warn">
+                  {{ t('aiHelp.translate.notTranslated', { from: t('aiHelp.translate.languages.' + contentLanguage()) }) }}
+                  @for (key of left; track key) { <span class="source">{{ t(label(key)) }}</span> }
+                </p>
+              }
+            }
+
             @if (s.openQuestions.length) {
               <div class="questions">
-                <strong>{{ t('aiHelp.suggestion.openQuestions') }}</strong>
+                <strong>{{ t(s.kind === 'translate' ? 'aiHelp.translate.terms' : 'aiHelp.suggestion.openQuestions') }}</strong>
                 <ul>
                   @for (q of s.openQuestions; track $index) { <li>{{ q }}</li> }
                 </ul>
@@ -283,14 +310,22 @@
               <button mat-button type="button" [disabled]="busy() !== null" (click)="askAgain(s)">
                 {{ busy() === 'again-' + s.id ? t('aiHelp.working') : t('aiHelp.suggestion.again') }}
               </button>
-              @if (offered(s).length > 1) {
+              @if (s.kind === 'translate') {
+                @if (canSaveTranslation()) {
+                  <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, true)">
+                    {{ t(canEdit() ? 'aiHelp.translate.use' : 'aiHelp.translate.newVersion') }}
+                  </button>
+                }
+              } @else if (offered(s).length > 1) {
                 <button mat-stroked-button type="button" [disabled]="busy() !== null || !choice(s).selected.length" (click)="accept(s, false)">
                   {{ t('aiHelp.suggestion.acceptSelected', { count: choice(s).selected.length }) }}
                 </button>
               }
-              <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, offered(s).length === 1 ? false : true)">
-                {{ t(offered(s).length > 1 ? 'aiHelp.suggestion.acceptAll' : 'aiHelp.suggestion.accept') }}
-              </button>
+              @if (s.kind !== 'translate') {
+                <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, offered(s).length === 1 ? false : true)">
+                  {{ t(offered(s).length > 1 ? 'aiHelp.suggestion.acceptAll' : 'aiHelp.suggestion.accept') }}
+                </button>
+              }
             </div>
           </article>
         }

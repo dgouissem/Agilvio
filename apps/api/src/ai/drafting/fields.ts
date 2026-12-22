@@ -27,6 +27,30 @@ export function draftableFields(form: FormDefinition): DraftableField[] {
   });
 }
 
+/**
+ * Fields whose text is translated (US-515): every text, list and text column,
+ * planning values included (they are content in the item's language too).
+ */
+export function translatableFields(form: FormDefinition): DraftableField[] {
+  return form.fields.flatMap((f): DraftableField[] => {
+    if (f.type === 'short_text' || f.type === 'long_text' || f.type === 'list') return [f];
+    if (f.type === 'repeatable') {
+      const textColumns = f.columns.filter((c) => TEXT.has(c.type));
+      return textColumns.length ? [{ ...f, textColumns }] : [];
+    }
+    return [];
+  });
+}
+
+/**
+ * A translated table keeps its other columns (row numbers, dates, choices)
+ * from the original, row by row. Null when the rows don't line up.
+ */
+export function mergeRows(original: unknown, translated: unknown): Record<string, unknown>[] | null {
+  if (!Array.isArray(original) || !Array.isArray(translated) || original.length !== translated.length) return null;
+  return original.map((row, i) => ({ ...(row as Record<string, unknown>), ...(translated[i] as Record<string, unknown>) }));
+}
+
 /** Text fields that can be improved (US-507). */
 export function improvableField(form: FormDefinition, key: string) {
   const f = form.fields.find((x) => x.key === key);

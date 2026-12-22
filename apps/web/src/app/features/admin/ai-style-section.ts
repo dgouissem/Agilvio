@@ -22,7 +22,7 @@ export class AiStyleSection {
   protected readonly details: AiStyle['detail'][] = ['brief', 'standard', 'detailed'];
   protected readonly tone = signal<AiStyle['tone']>('plain');
   protected readonly detail = signal<AiStyle['detail']>('standard');
-  protected readonly glossary = signal<{ term: string; meaning: string }[]>([]);
+  protected readonly glossary = signal<{ term: string; meaning: string; translation: string }[]>([]);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ kind: 'ok' | 'error'; key: string } | null>(null);
 
@@ -31,20 +31,20 @@ export class AiStyleSection {
   }
 
   protected addTerm() {
-    this.glossary.update((g) => [...g, { term: '', meaning: '' }]);
+    this.glossary.update((g) => [...g, { term: '', meaning: '', translation: '' }]);
   }
 
   protected removeTerm(index: number) {
     this.glossary.update((g) => g.filter((_, i) => i !== index));
   }
 
-  protected setTerm(index: number, part: 'term' | 'meaning', value: string) {
+  protected setTerm(index: number, part: 'term' | 'meaning' | 'translation', value: string) {
     this.glossary.update((g) => g.map((e, i) => (i === index ? { ...e, [part]: value } : e)));
   }
 
   protected async save() {
     const glossary = this.glossary()
-      .map((e) => ({ term: e.term.trim(), meaning: e.meaning.trim() }))
+      .map((e) => ({ term: e.term.trim(), meaning: e.meaning.trim(), translation: e.translation.trim() }))
       .filter((e) => e.term);
     if (new Set(glossary.map((e) => e.term.toLowerCase())).size !== glossary.length) {
       this.message.set({ kind: 'error', key: 'ai.style.duplicate' });
@@ -65,6 +65,6 @@ export class AiStyleSection {
   private show(style: AiStyle) {
     this.tone.set(style.tone);
     this.detail.set(style.detail);
-    this.glossary.set(style.glossary.map((e) => ({ ...e })));
+    this.glossary.set(style.glossary.map((e) => ({ ...e, translation: e.translation ?? '' })));
   }
 }
