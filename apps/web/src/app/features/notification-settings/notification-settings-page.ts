@@ -14,6 +14,7 @@ export const NOTIFICATION_KINDS = [
   'item_changes_requested',
   'item_rejected',
   'mention',
+  'ado_edit',
 ];
 
 /** US-316: which notifications also come by email, for the active company. In-app ones are always on. */

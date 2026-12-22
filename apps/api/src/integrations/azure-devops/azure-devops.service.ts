@@ -68,7 +68,7 @@ interface AdoSettings {
 }
 
 /** Turns an Azure DevOps failure into an answer the screen can explain. */
-function adoFailure(e: unknown): never {
+export function adoFailure(e: unknown): never {
   if (e instanceof AdoError) throw new BadGatewayException({ code: e.code, message: e.message });
   throw e;
 }

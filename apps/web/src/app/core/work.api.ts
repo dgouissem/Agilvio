@@ -14,7 +14,7 @@ export interface ItemRef {
   ownerName?: string | null;
   projectName?: string;
   /** US-605: its Azure DevOps work item, on the dashboard. */
-  azureDevOps?: { id: number; url: string } | null;
+  azureDevOps?: { id: number; url: string; state?: string | null; sprint?: string | null; assignee?: string | null } | null;
 }
 
 export type NavigatorStage =
@@ -36,6 +36,8 @@ export type NavigatorStage =
 export interface Dashboard {
   totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number };
   navigator: NavigatorStage[];
+  /** US-608: items on the Azure DevOps board, by its state. */
+  boardStates?: Record<string, number>;
   blocked: (ItemRef & { reason: string; since: string | null })[];
   overdueReviews: { item: ItemRef; reviewerName: string | null; kind: 'approver' | 'reviewer'; dueAt: string }[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];

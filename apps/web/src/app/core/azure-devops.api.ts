@@ -95,8 +95,35 @@ export interface SyncJob {
 /** US-605: an item's work item in Azure DevOps. */
 export interface ItemAdo {
   mapped: boolean;
-  reference: { externalId: string; url: string; workItemType: string | null; sentVersion: number | null; sentAt: string | null } | null;
+  reference: {
+    externalId: string;
+    url: string;
+    workItemType: string | null;
+    sentVersion: number | null;
+    sentAt: string | null;
+    /** US-608: read back from Azure DevOps. */
+    adoState: string | null;
+    adoSprint: string | null;
+    adoAssignee: string | null;
+    adoEffort: number | null;
+    adoRemainingWork: number | null;
+    adoChangedAt: string | null;
+    readAt: string | null;
+    missing: boolean;
+  } | null;
   lastSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
+  /** US-609: an edit made in Azure DevOps to approved content. */
+  proposal: AdoProposal | null;
+}
+
+export interface AdoProposal {
+  id: string;
+  workItemId: string;
+  changedBy: string | null;
+  changedAt: string | null;
+  approvedVersion: number;
+  fields: Partial<Record<'title' | 'description' | 'acceptance_criteria' | 'priority' | 'business_value', { sent: unknown; now: unknown }>>;
+  createdAt: string;
 }
 
 export type BackfillAction = 'create' | 'update' | 'up_to_date' | 'waiting';
@@ -172,5 +199,13 @@ export class AzureDevOpsApi {
 
   backfill(projectId: string) {
     return firstValueFrom(this.http.post<{ queued: number; counts: Record<BackfillAction, number> }>(`${this.api}/projects/${projectId}/azure-devops/backfill`, {}));
+  }
+
+  linkWorkItem(projectId: string, itemId: string, workItemId: number) {
+    return firstValueFrom(this.http.post<ItemAdo>(`${this.api}/projects/${projectId}/items/${itemId}/azure-devops/link`, { workItemId }));
+  }
+
+  decideProposal(projectId: string, itemId: string, proposalId: string, decision: 'apply' | 'keep_approved') {
+    return firstValueFrom(this.http.post<{ status: string; newVersion: number | null }>(`${this.api}/projects/${projectId}/items/${itemId}/azure-devops/proposals/${proposalId}`, { decision }));
   }
 }

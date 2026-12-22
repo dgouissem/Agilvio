@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-22T08:28:06.045Z",
+ "recordedAt": "2026-12-22T09:38:45.871Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -18,6 +18,32 @@
     }
    ]
   },
+  "/api/v1/projects": [
+   {
+    "id": "745ceb63-ed62-4e9e-8a6e-7e8881b75798",
+    "key": "PAY",
+    "name": "Instant payments",
+    "language": null,
+    "aiEnabled": true,
+    "createdAt": "2026-12-21T07:16:46.972Z",
+    "myRoles": [
+     "product_owner"
+    ],
+    "iAmProjectAdmin": true
+   },
+   {
+    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "key": "MOB",
+    "name": "Mobile onboarding",
+    "language": null,
+    "aiEnabled": true,
+    "createdAt": "2026-12-21T07:16:46.969Z",
+    "myRoles": [
+     "product_owner"
+    ],
+    "iAmProjectAdmin": true
+   }
+  ],
   "/api/v1/tenant": {
    "id": "396cc9f7-518c-403c-8555-4faa9638b8f1",
    "name": "Acme Bank",
@@ -65,32 +91,6 @@
    "tenantAdmin": true,
    "supportAccess": false
   },
-  "/api/v1/projects": [
-   {
-    "id": "745ceb63-ed62-4e9e-8a6e-7e8881b75798",
-    "key": "PAY",
-    "name": "Instant payments",
-    "language": null,
-    "aiEnabled": true,
-    "createdAt": "2026-12-21T07:16:46.972Z",
-    "myRoles": [
-     "product_owner"
-    ],
-    "iAmProjectAdmin": true
-   },
-   {
-    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-    "key": "MOB",
-    "name": "Mobile onboarding",
-    "language": null,
-    "aiEnabled": true,
-    "createdAt": "2026-12-21T07:16:46.969Z",
-    "myRoles": [
-     "product_owner"
-    ],
-    "iAmProjectAdmin": true
-   }
-  ],
   "/api/v1/notifications": {
    "unread": 6,
    "notifications": [
@@ -310,44 +310,6 @@
     "projectAdmin": false
    }
   ],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
-   "ruleSetVersion": 2,
-   "stages": [
-    {
-     "stage": "epic",
-     "problems": [
-      {
-       "position": 1,
-       "role": "sponsor",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "feature",
-     "problems": [
-      {
-       "position": 2,
-       "role": "tech_lead",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "functional_spec",
-     "problems": [
-      {
-       "position": 2,
-       "role": "solution_architect",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    }
-   ]
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
    {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -826,6 +788,44 @@
     "updatedAt": "2026-12-21T07:27:27.104Z"
    }
   ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
+   "ruleSetVersion": 2,
+   "stages": [
+    {
+     "stage": "epic",
+     "problems": [
+      {
+       "position": 1,
+       "role": "sponsor",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "feature",
+     "problems": [
+      {
+       "position": 2,
+       "role": "tech_lead",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "functional_spec",
+     "problems": [
+      {
+       "position": 2,
+       "role": "solution_architect",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    }
+   ]
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/dashboard": {
    "totals": {
     "items": 34,
@@ -968,6 +968,9 @@
      "later": true
     }
    ],
+   "boardStates": {
+    "Active": 1
+   },
    "blocked": [
     {
      "id": "2a3ec699-f9b6-4c08-942c-5d1f15334f46",
@@ -2736,16 +2739,10 @@
    ]
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/comments": [],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
-   "available": true,
-   "reason": null,
-   "usage": {
-    "month": "2026-12-01",
-    "spentEur": 0.0002,
-    "limitEur": 50,
-    "warning": false,
-    "paused": false
-   }
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
    "item": {
@@ -2761,6 +2758,17 @@
    "links": [],
    "uncovered": null,
    "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
+   "available": true,
+   "reason": null,
+   "usage": {
+    "month": "2026-12-01",
+    "spentEur": 0.0002,
+    "limitEur": 50,
+    "warning": false,
+    "paused": false
+   }
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/reviews": {
    "versionNumber": 1,
@@ -2779,11 +2787,6 @@
     "dueAt": null,
     "canInvite": true
    }
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/suggestions": [],
@@ -3086,6 +3089,7 @@
     "user_story"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/azure-devops": {
    "mapped": true,
    "reference": {
@@ -3093,15 +3097,40 @@
     "url": "https://dev.azure.com/acme-bank/11111111-1111-4111-8111-111111111111/_workitems/edit/102",
     "workItemType": "Feature",
     "sentVersion": 1,
-    "sentAt": "2026-12-22T08:27:06.606Z"
+    "sentAt": "2026-12-22T08:27:06.606Z",
+    "adoState": "Active",
+    "adoSprint": "Mobile Banking\\Sprint 3",
+    "adoAssignee": "Dana Developer",
+    "adoEffort": 8,
+    "adoRemainingWork": null,
+    "adoChangedAt": null,
+    "readAt": "2026-12-22T09:37:04.729Z",
+    "missing": false
    },
    "lastSend": {
     "status": "succeeded",
     "errorCode": null,
     "createdAt": "2026-12-22T08:27:01.363Z"
+   },
+   "proposal": {
+    "id": "047bf9da-5c69-4483-931b-dffe992b59eb",
+    "workItemId": "102",
+    "changedBy": "Dana Developer",
+    "changedAt": "2026-12-22T09:37:04.729Z",
+    "approvedVersion": 1,
+    "fields": {
+     "title": {
+      "now": "Identity check with NFC",
+      "sent": "Identity check"
+     },
+     "priority": {
+      "now": 2,
+      "sent": 1
+     }
+    },
+    "createdAt": "2026-12-22T09:37:04.729Z"
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/approvers": {
    "ruleSetVersion": 2,
    "steps": [
@@ -3215,11 +3244,6 @@
    ],
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
    "versionNumber": 1,
    "status": "approved",
@@ -3237,6 +3261,11 @@
     "dueAt": null,
     "canInvite": false
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/suggestions": [],
@@ -3585,6 +3614,7 @@
    ],
    "startable": []
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/azure-devops": {
    "mapped": true,
    "reference": null,
@@ -3592,33 +3622,9 @@
     "status": "failed",
     "errorCode": "NO_HANDLER",
     "createdAt": "2026-12-22T07:55:22.623Z"
-   }
+   },
+   "proposal": null
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
-   "ruleSetVersion": 2,
-   "steps": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "needed": 1,
-     "afterPrevious": false,
-     "approvers": []
-    }
-   ],
-   "problems": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "reason": "ONLY_AUTHORS"
-    }
-   ],
-   "askNames": [
-    "Alice Martin"
-   ]
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/trace": {
    "item": {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -3664,10 +3670,29 @@
    "uncovered": null,
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "needed": 1,
+     "afterPrevious": false,
+     "approvers": []
+    }
+   ],
+   "problems": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "reason": "ONLY_AUTHORS"
+    }
+   ],
+   "askNames": [
+    "Alice Martin"
+   ]
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
    "versionNumber": 1,
@@ -3686,6 +3711,11 @@
     "dueAt": null,
     "canInvite": true
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
@@ -4550,20 +4580,6 @@
     "publishedAt": "2026-12-21T09:09:40.109Z",
     "publishedBy": null,
     "changedStages": []
-   }
-  ],
-  "/api/v1/tenant/members": [
-   {
-    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "email": "alice@acme.example",
-    "displayName": "Alice Martin",
-    "tenantAdmin": true
-   },
-   {
-    "id": "22404476-5317-485a-94ee-9f16d53ec325",
-    "email": "bob@globex.example",
-    "displayName": "Bob Durand",
-    "tenantAdmin": false
    }
   ],
   "/api/v1/audit-events?limit=50": {
@@ -5620,19 +5636,20 @@
    ],
    "nextCursor": "58e6e312-9138-4894-afb6-b3007e0078aa"
   },
-  "/api/v1/tenant/handoff": {
-   "export": [
-    "tech_lead",
-    "solution_architect",
-    "developer",
-    "qa_engineer",
-    "product_owner",
-    "business_analyst"
-   ],
-   "prepare": [
-    "tech_lead"
-   ]
-  },
+  "/api/v1/tenant/members": [
+   {
+    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "email": "alice@acme.example",
+    "displayName": "Alice Martin",
+    "tenantAdmin": true
+   },
+   {
+    "id": "22404476-5317-485a-94ee-9f16d53ec325",
+    "email": "bob@globex.example",
+    "displayName": "Bob Durand",
+    "tenantAdmin": false
+   }
+  ],
   "/api/v1/tenant/azure-devops": {
    "connection": {
     "id": "a4185f54-f873-470c-9fa9-e315f1942734",
@@ -5647,6 +5664,19 @@
     "lastTestMessage": "3 project(s) visible",
     "updatedAt": "2026-12-22T06:11:10.747Z"
    }
+  },
+  "/api/v1/tenant/handoff": {
+   "export": [
+    "tech_lead",
+    "solution_architect",
+    "developer",
+    "qa_engineer",
+    "product_owner",
+    "business_analyst"
+   ],
+   "prepare": [
+    "tech_lead"
+   ]
   },
   "/api/v1/tenant/lists": {
    "strategic_goals": [

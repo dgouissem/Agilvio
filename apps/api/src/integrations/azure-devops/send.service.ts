@@ -1,4 +1,5 @@
 import { ConflictException, Inject, Injectable } from '@nestjs/common';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { PermissionService } from '../../access/permission.service.js';
 import { AuditService } from '../../audit/audit.service.js';
 import type { TenantContext } from '../../common/request-context.js';
@@ -76,7 +77,8 @@ export class AdoSendService {
     // Reopened and not approved again, or never approved: nothing to send.
     if (!version) return { skipped: 'not_approved' };
     let ref = loaded.ref;
-    if (ref && ref.externalProject === mapping.adoProjectId && (ref.sentVersion ?? 0) >= version.number) {
+    // Already there, unless the approved text is being put back (US-609).
+    if (!job.payload.restore && ref && ref.externalProject === mapping.adoProjectId && (ref.sentVersion ?? 0) >= version.number) {
       return { workItemId: Number(ref.externalId), version: ref.sentVersion, upToDate: true };
     }
 
@@ -113,14 +115,17 @@ export class AdoSendService {
     let workItem: AdoWorkItem;
     let created = false;
     let skipped: string[];
+    let sent: Record<string, unknown>;
     if (existingId) {
       const current = await this.ado.getWorkItem(target, existingId);
       const built = fieldOps(values, typeMapping, fields, (current.fields['System.Tags'] as string | undefined) ?? null);
       skipped = built.skipped;
+      sent = built.sent;
       workItem = await this.ado.updateWorkItem(target, existingId, [...built.ops, ...this.parentOps(target.organizationUrl, current, parent)]);
     } else {
       const built = fieldOps(values, typeMapping, fields, null);
       skipped = built.skipped;
+      sent = built.sent;
       const ops: PatchOp[] = [{ op: 'add', path: '/fields/System.AreaPath', value: mapping.areaPath }, ...built.ops];
       if (parent) ops.push({ op: 'add', path: '/relations/-', value: { rel: PARENT_LINK, url: workItemApiUrl(target.organizationUrl, parent) } });
       workItem = await this.ado.createWorkItem(target, mapping.adoProjectId, typeMapping.type, ops);
@@ -129,12 +134,25 @@ export class AdoSendService {
 
     const url = workItemUrl(target.organizationUrl, mapping.adoProjectId, workItem.id);
     await this.db.withTenant(ctx, async (tx) => {
-      const data = { externalId: String(workItem.id), url, workItemType: typeMapping.type, externalProject: mapping.adoProjectId, sentVersion: version.number, sentAt: new Date() };
+      const data = {
+        externalId: String(workItem.id),
+        url,
+        workItemType: typeMapping.type,
+        externalProject: mapping.adoProjectId,
+        sentVersion: version.number,
+        sentAt: new Date(),
+        sentFields: sent as Prisma.InputJsonValue,
+        // Our own change: the read-back does not take it for a person's edit.
+        adoRev: workItem.rev,
+        missing: false,
+      };
       await tx.externalReference.upsert({
         where: { tenantId_itemId_system: { tenantId: ctx.tenantId, itemId: item.id, system: SYSTEM } },
         create: { tenantId: ctx.tenantId, projectId: item.projectId, itemId: item.id, system: SYSTEM, ...data },
         update: data,
       });
+      // The approved content is in Azure DevOps again: an earlier edit there is replaced (it stays on record).
+      await tx.adoProposal.updateMany({ where: { itemId: item.id, status: 'open' }, data: { status: 'superseded' } });
       await this.audit.record(tx, {
         tenantId: ctx.tenantId,
         actorUserId: null,
@@ -192,12 +210,35 @@ export class AdoSendService {
   async forItem(ctx: TenantContext, projectId: string, itemId: string) {
     await this.permissions.assertProject(ctx, projectId, 'view');
     return this.db.withTenant(ctx, async (tx) => {
-      const [ref, job, mapped] = await Promise.all([
-        tx.externalReference.findFirst({ where: { itemId, projectId, system: SYSTEM }, select: { externalId: true, url: true, workItemType: true, sentVersion: true, sentAt: true } }),
+      const [ref, job, mapped, proposal] = await Promise.all([
+        tx.externalReference.findFirst({
+          where: { itemId, projectId, system: SYSTEM },
+          select: {
+            externalId: true,
+            url: true,
+            workItemType: true,
+            sentVersion: true,
+            sentAt: true,
+            // US-608: Azure DevOps fields, apart from the platform status.
+            adoState: true,
+            adoSprint: true,
+            adoAssignee: true,
+            adoEffort: true,
+            adoRemainingWork: true,
+            adoChangedAt: true,
+            readAt: true,
+            missing: true,
+          },
+        }),
         tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_item' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
         this.ready(tx, projectId),
+        // US-609: an edit made in Azure DevOps, waiting for the owner.
+        tx.adoProposal.findFirst({
+          where: { itemId, projectId, status: 'open' },
+          select: { id: true, workItemId: true, changedBy: true, changedAt: true, approvedVersion: true, fields: true, createdAt: true },
+        }),
       ]);
-      return { mapped, reference: ref, lastSend: job };
+      return { mapped, reference: ref, lastSend: job, proposal };
     });
   }
 

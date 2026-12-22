@@ -8,6 +8,7 @@ export const NOTIFICATION_KINDS = [
   'item_approved',
   'item_changes_requested',
   'item_rejected',
+  'ado_edit',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -56,6 +57,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       lines: [`${f.actor} requested changes on ${f.code} "${f.title}". The reason is on the item.`],
     }),
     item_rejected: (f) => ({ subject: `${f.actor} rejected ${f.code}`, lines: [`${f.actor} rejected ${f.code} "${f.title}". The reason is on the item.`] }),
+    ado_edit: (f) => ({
+      subject: `${f.code} was changed in Azure DevOps`,
+      lines: [`Someone changed approved text of ${f.code} "${f.title}" in Azure DevOps. Open the item to start a new version from it or keep the approved text.`],
+    }),
   },
   fr: {
     mention: (f) => ({
@@ -82,6 +87,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
     item_rejected: (f) => ({
       subject: `${f.actor} a rejeté ${f.code}`,
       lines: [`${f.actor} a rejeté ${f.code} « ${f.title} ». Le motif figure sur l'élément.`],
+    }),
+    ado_edit: (f) => ({
+      subject: `${f.code} a été modifié dans Azure DevOps`,
+      lines: [`Quelqu'un a modifié le texte approuvé de ${f.code} « ${f.title} » dans Azure DevOps. Ouvrez l'élément pour en faire une nouvelle version ou garder le texte approuvé.`],
     }),
   },
 };

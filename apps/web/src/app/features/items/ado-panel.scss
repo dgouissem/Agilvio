@@ -1,0 +1,65 @@
+.ado-panel {
+  max-width: 900px;
+  margin: 24px 0;
+}
+.hint,
+.meta {
+  color: var(--mat-sys-on-surface-variant);
+}
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 8px 0;
+}
+.board dt {
+  font-size: 0.85em;
+  color: var(--mat-sys-on-surface-variant);
+}
+.board dd {
+  margin: 0;
+  font-weight: 500;
+}
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.link p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.proposal {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-left: 4px solid var(--mat-sys-tertiary);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-top: 12px;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+td.text {
+  white-space: pre-line;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.warn,
+.error {
+  color: var(--mat-sys-error);
+}

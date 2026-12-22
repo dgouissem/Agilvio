@@ -55,6 +55,15 @@ Decision Q3: an Epic, Feature or User Story goes to Azure DevOps **as soon as it
 - **ID and link (US-605).** The item page shows "Azure DevOps #id" linking to the work item, and whether a send is waiting or failed. The project dashboard shows the link next to items and counts items in Azure DevOps and sync failures.
 - **Items approved before the mapping (US-607).** On the Sync status page, *Send items approved before the mapping* previews each approved Epic, Feature and story (create, update, up to date, already waiting), then queues only what is missing, Epics first. Audit `project.ado_backfill`; each send is audited as `item.sent_to_ado` or `item.updated_in_ado`.
 
+## Reading back (F6.3, US-608 to US-610)
+
+- **Board state, sprint, assignee (US-608).** Every `ADO_READ_BACK_SECONDS` (default 120, so within 5 minutes with the 30-second job runner) each mapped project with work items gets one `pull_changes` job. It reads the work items in batches of 200 and keeps state, sprint, assignee (display name only, never the email), effort and remaining work on the item's link. The item page shows them in an *Azure DevOps* panel, apart from the platform status (which is about approval); the dashboard counts items per board state. A work item deleted in Azure DevOps is flagged.
+- **An edit there to approved content (US-609, decision Q1).** When a person changes a platform-owned field (title, description, acceptance criteria, priority, business value) in Azure DevOps, the read-back compares it with what was sent (ignoring markup and spacing) and opens a proposal: both values are kept, the approved version does not change, and the owner is notified (in the app and by email, kind `ado_edit`, which they can turn off). Our own sends are never taken for an edit. A further edit refreshes the same proposal. The owner either:
+  - **starts a new version from it**: an approved item is reopened, title, priority and business value are copied into the draft, and text changes are shown for the owner to copy into the right fields; the draft needs approval, and its approval sends it back to Azure DevOps (audit `ado_proposal.applied`); or
+  - **keeps the approved text**: it is put back in Azure DevOps (audit `ado_proposal.kept_approved`).
+  A newer approved version sent meanwhile replaces an open proposal (status superseded, still on record).
+- **Link an existing work item (US-610).** On an Epic, Feature or story that has no work item yet, a project admin enters a work item ID. It must be in the mapped Azure DevOps project, of the mapped type, and not linked to another item. If the item is approved, its approved content is then sent to that work item (Azure DevOps keeps the old text in its history); no new work item is created. Audit `item.linked_to_ado`.
+
 ## Background sync jobs (F6.4, US-611 to US-613)
 
 Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.

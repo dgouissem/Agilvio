@@ -18,6 +18,7 @@ import { CommentsApi, type ItemComment, type NewComment } from '../../core/comme
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
+import { AdoPanel } from './ado-panel';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { TITLE_KEY } from './ai-values';
@@ -47,7 +48,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [AdoPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -76,6 +77,7 @@ export class ItemPage {
   protected readonly detail = signal<ItemDetail | null>(null);
   /** US-605: the item's Azure DevOps work item, for Epics, Features and stories. */
   protected readonly ado = signal<ItemAdo | null>(null);
+  protected readonly me = computed(() => this.store.me()?.user.id ?? null);
   protected readonly members = signal<ProjectMember[]>([]);
   protected readonly choiceLists = signal<Record<string, readonly string[]>>({});
   protected readonly loadError = signal<string | null>(null);
@@ -198,6 +200,11 @@ export class ItemPage {
     } catch (e) {
       this.loadError.set(errorKey(e));
     }
+  }
+
+  /** A link or a decision on an Azure DevOps edit: the item may have a new draft. */
+  protected async adoChanged() {
+    await this.load();
   }
 
   private async loadAdo(projectId: string, itemId: string, stage: string) {

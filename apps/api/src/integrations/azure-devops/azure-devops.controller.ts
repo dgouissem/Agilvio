@@ -4,6 +4,7 @@ import { Requires } from '../../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../../common/request-context.js';
 import { TenantGuard } from '../../tenancy/tenant.guard.js';
 import { AzureDevOpsService } from './azure-devops.service.js';
+import { AdoReadBackService } from './read-back.service.js';
 import { AdoSendService } from './send.service.js';
 
 /** Azure DevOps connection (US-601), project mapping (US-602) and field ownership (US-603). */
@@ -13,7 +14,31 @@ export class AzureDevOpsController {
   constructor(
     private readonly ado: AzureDevOpsService,
     private readonly send: AdoSendService,
+    private readonly readBack: AdoReadBackService,
   ) {}
+
+  /** US-610: link an existing work item to the item. */
+  @Post('projects/:id/items/:itemId/azure-devops/link')
+  @HttpCode(200)
+  @Requires({ on: 'project', action: 'administer' })
+  async link(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string, @Body() body: unknown) {
+    await this.readBack.link(ctx, projectId, itemId, body);
+    return this.send.forItem(ctx, projectId, itemId);
+  }
+
+  /** US-609: the owner decides on an edit made in Azure DevOps. */
+  @Post('projects/:id/items/:itemId/azure-devops/proposals/:proposalId')
+  @HttpCode(200)
+  @Requires({ on: 'project', action: 'view' })
+  decideProposal(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Param('proposalId', ParseUUIDPipe) proposalId: string,
+    @Body() body: unknown,
+  ) {
+    return this.readBack.decide(ctx, projectId, itemId, proposalId, body);
+  }
 
   /** US-605: the item's work item in Azure DevOps and its last send. */
   @Get('projects/:id/items/:itemId/azure-devops')

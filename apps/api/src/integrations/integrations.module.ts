@@ -8,6 +8,7 @@ import { HttpAdoClient } from './azure-devops/ado-client.js';
 import { FakeAdoClient } from './azure-devops/fake-ado-client.js';
 import { AzureDevOpsController } from './azure-devops/azure-devops.controller.js';
 import { AzureDevOpsService } from './azure-devops/azure-devops.service.js';
+import { AdoReadBackService } from './azure-devops/read-back.service.js';
 import { AdoSendService } from './azure-devops/send.service.js';
 import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
@@ -19,12 +20,16 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
   providers: [
     AzureDevOpsService,
     AdoSendService,
+    AdoReadBackService,
     SyncJobsService,
-    // What each kind of sync job does; reading back (F6.3) adds its handlers here.
+    // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
-      inject: [AdoSendService],
-      useFactory: (send: AdoSendService): SyncHandlers => ({ push_item: (job) => send.push(job) }),
+      inject: [AdoSendService, AdoReadBackService],
+      useFactory: (send: AdoSendService, readBack: AdoReadBackService): SyncHandlers => ({
+        push_item: (job) => send.push(job),
+        pull_changes: (job) => readBack.pull(job),
+      }),
     },
     { provide: SECRET_STORE, useClass: ConfiguredSecretStore },
     {
@@ -33,6 +38,6 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
       useFactory: (config: AppConfig) => (config.ADO_API === 'fake' ? new FakeAdoClient() : new HttpAdoClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, AdoSendService, SyncJobsService],
+  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService],
 })
 export class IntegrationsModule {}

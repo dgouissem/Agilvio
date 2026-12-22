@@ -102,7 +102,7 @@ export class FakeAdoClient implements AdoClient {
     const t = project.types.find((x) => x.name === type);
     if (!t) throw new AdoError('ADO_ERROR', `Azure DevOps answered 400. Work item type ${type} does not exist.`, 400);
     const id = ++this.nextId;
-    const item = { id, rev: 0, organizationUrl: target.organizationUrl, projectId, type, fields: { 'System.WorkItemType': type, 'System.State': 'New', 'System.TeamProject': project.name } as Record<string, unknown>, relations: [] as { rel: string; url: string }[] };
+    const item = { id, rev: 0, organizationUrl: target.organizationUrl, projectId, type, fields: { 'System.WorkItemType': type, 'System.State': 'New', 'System.TeamProject': project.name, 'System.IterationPath': project.name } as Record<string, unknown>, relations: [] as { rel: string; url: string }[] };
     this.workItems.set(`${target.organizationUrl}#${id}`, item);
     this.apply(item, ops, t.fields.map((f) => f.referenceName));
     return toWorkItem(item);
@@ -122,6 +122,20 @@ export class FakeAdoClient implements AdoClient {
     return toWorkItem(this.item(target, id));
   }
 
+  async getWorkItems(target: AdoTarget, ids: number[]) {
+    this.check(target, 'getWorkItems');
+    this.failIfAsked();
+    return ids.flatMap((id) => {
+      const w = this.workItems.get(`${target.organizationUrl}#${id}`);
+      return w ? [toWorkItem(w)] : [];
+    });
+  }
+
+  /** Removes a work item, as deleting it in Azure DevOps would. */
+  remove(organizationUrl: string, id: number) {
+    this.workItems.delete(`${organizationUrl}#${id}`);
+  }
+
   async findByTag(target: AdoTarget, projectId: string, tag: string) {
     this.check(target, 'findByTag');
     return [...this.workItems.values()]
@@ -130,11 +144,27 @@ export class FakeAdoClient implements AdoClient {
   }
 
   /** Changes a work item as a person would in Azure DevOps (tests, F6.3). */
-  edit(organizationUrl: string, id: number, fields: Record<string, unknown>) {
+  edit(organizationUrl: string, id: number, fields: Record<string, unknown>, by = 'Dana Developer') {
     const item = this.workItems.get(`${organizationUrl}#${id}`);
     if (!item) throw new Error('no such work item');
-    Object.assign(item.fields, fields);
+    Object.assign(item.fields, fields, { 'System.ChangedBy': { displayName: by, uniqueName: 'dana@example.com' }, 'System.ChangedDate': new Date().toISOString() });
     item.rev++;
+  }
+
+  /** A work item made by a person in Azure DevOps, before the platform (US-610). */
+  seed(organizationUrl: string, projectId: string, type: string, fields: Record<string, unknown>) {
+    const project = this.project(projectId);
+    const id = ++this.nextId;
+    this.workItems.set(`${organizationUrl}#${id}`, {
+      id,
+      rev: 1,
+      organizationUrl,
+      projectId,
+      type,
+      fields: { 'System.WorkItemType': type, 'System.State': 'New', 'System.TeamProject': project.name, 'System.IterationPath': project.name, ...fields },
+      relations: [],
+    });
+    return id;
   }
 
   private item(target: AdoTarget, id: number) {

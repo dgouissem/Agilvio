@@ -271,6 +271,20 @@
       }
     }
 
+    @if (ado(); as a) {
+      @if (a.mapped || a.reference) {
+        <app-ado-panel
+          [projectId]="id()"
+          [itemId]="itemId()"
+          [ado]="a"
+          [isOwner]="d.item.ownerId === me()"
+          [canAdminister]="d.permissions.includes('administer')"
+          [approved]="d.version.status === 'approved'"
+          (changed)="adoChanged()"
+        />
+      }
+    }
+
     <app-trace-panel [projectId]="id()" [itemId]="itemId()" [refresh]="parentLinks()" />
 
     <app-records-panel [projectId]="id()" [itemId]="itemId()" [members]="people()" [parents]="parentLinks()" />
