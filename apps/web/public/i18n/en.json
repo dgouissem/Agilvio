@@ -97,7 +97,9 @@
     "SECRET_MISSING": "The stored secret was not found. Enter it again in Company settings.",
     "SECRET_STORE_NOT_CONFIGURED": "The key vault is not set up for this installation.",
     "MAPPING_REQUIRED": "This process is customised: map each type and field first.",
-    "MAPPING_INVALID": "The mapping has problems: see the marks in the table."
+    "MAPPING_INVALID": "The mapping has problems: see the marks in the table.",
+    "SYNC_NOT_FAILED": "Only a failed sync can be retried or marked as fixed.",
+    "SYNC_ALREADY_WAITING": "The same sync is already waiting to run."
   },
   "shell": {
     "company": "Company",
@@ -318,7 +320,10 @@
       "integration_tested": "Azure DevOps connection tested",
       "integration_disconnected": "Azure DevOps disconnected",
       "project_ado_mapped": "Project mapped to Azure DevOps",
-      "project_ado_unmapped": "Azure DevOps mapping removed"
+      "project_ado_unmapped": "Azure DevOps mapping removed",
+      "sync_job_failed": "Sync to Azure DevOps failed",
+      "sync_job_retried": "Sync retried",
+      "sync_job_resolved": "Sync failure fixed by hand"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -339,7 +344,8 @@
       "AiSuggestion": "AI suggestion",
       "AiFinding": "AI finding",
       "AgentHandoff": "Hand-off package",
-      "IntegrationConnection": "Integration connection"
+      "IntegrationConnection": "Integration connection",
+      "SyncJob": "Sync job"
     }
   },
   "people": {
@@ -2015,6 +2021,76 @@
       "assignee": "Assigned to",
       "effort": "Effort",
       "remaining_work": "Remaining work"
+    }
+  },
+  "sync": {
+    "link": "Sync status",
+    "title": "Sync with Azure DevOps",
+    "back": "Back to Azure DevOps mapping",
+    "intro": "Every send to and read from Azure DevOps runs in the background and is tried again on its own when Azure DevOps is busy or out of reach. What needs you is listed here.",
+    "filter": "Show",
+    "all": "All",
+    "none": "Nothing to show.",
+    "refresh": "Refresh",
+    "counts": "{{failed}} failed, {{waiting}} waiting, {{done}} done",
+    "status": {
+      "queued": "Waiting",
+      "running": "Running",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "resolved": "Fixed by hand"
+    },
+    "kind": {
+      "push_item": "Send to Azure DevOps",
+      "pull_changes": "Read back from Azure DevOps",
+      "link_item": "Link to a work item"
+    },
+    "whole": "Whole project",
+    "attempts": "Try {{n}} of {{max}}",
+    "nextTry": "Next try {{when}}",
+    "startedBy": "Started by {{name}}",
+    "what": "What went wrong",
+    "fix": "How to fix it",
+    "retry": "Retry",
+    "markFixed": "Mark as fixed",
+    "note": "What you did",
+    "notePlaceholder": "For example: created work item 1234 by hand",
+    "save": "Save",
+    "cancel": "Cancel",
+    "resolvedBy": "Fixed by {{name}}: {{note}}",
+    "retried": "Queued again.",
+    "resolved": "Marked as fixed.",
+    "code": {
+      "ADO_SIGN_IN_FAILED": "Azure DevOps did not accept the platform’s sign-in.",
+      "ADO_NO_ACCESS": "The platform’s account may not do this in Azure DevOps.",
+      "ADO_NOT_FOUND": "Azure DevOps could not find the project or work item.",
+      "ADO_UNREACHABLE": "Azure DevOps could not be reached.",
+      "ADO_ERROR": "Azure DevOps was busy or had a problem.",
+      "ADO_REJECTED": "Azure DevOps refused the change.",
+      "NOT_CONNECTED": "The company is not connected to Azure DevOps.",
+      "SECRET_MISSING": "The Azure DevOps secret is missing.",
+      "SECRET_STORE_NOT_CONFIGURED": "The secret store is not set up.",
+      "NOT_MAPPED": "This project is not mapped to an Azure DevOps project.",
+      "MAPPING_INVALID": "The mapping no longer matches Azure DevOps.",
+      "NO_HANDLER": "This kind of sync is not available yet.",
+      "INTERNAL": "Something went wrong on the platform.",
+      "other": "The sync failed."
+    },
+    "steps": {
+      "ADO_SIGN_IN_FAILED": "Ask a company admin to renew the secret in Company settings, Azure DevOps, then press Test and Retry.",
+      "ADO_NO_ACCESS": "In Azure DevOps, give the platform’s account the Contributor role on the project (or Edit work items in this area), then Retry.",
+      "ADO_NOT_FOUND": "Check the mapping on the Azure DevOps mapping page: the project or area may have been renamed or the work item deleted. Fix it, then Retry.",
+      "ADO_UNREACHABLE": "It is tried again on its own. If it keeps failing, check the Azure DevOps status page, then Retry.",
+      "ADO_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
+      "ADO_REJECTED": "Read the message: usually a required field or a value Azure DevOps does not allow. Fix the mapping or the item, then Retry, or make the change in Azure DevOps by hand and mark it as fixed.",
+      "NOT_CONNECTED": "Ask a company admin to connect Azure DevOps in Company settings, then Retry.",
+      "SECRET_MISSING": "Ask a company admin to enter the secret again in Company settings, Azure DevOps, then Retry.",
+      "SECRET_STORE_NOT_CONFIGURED": "Ask your platform team to set up the Key Vault, then Retry.",
+      "NOT_MAPPED": "Map this project on the Azure DevOps mapping page, then Retry.",
+      "MAPPING_INVALID": "Open the Azure DevOps mapping page, fix the fields it flags, save, then Retry.",
+      "NO_HANDLER": "Nothing to do yet: mark it as fixed.",
+      "INTERNAL": "Retry. If it fails again, tell your platform team the time it happened.",
+      "other": "Retry. If it fails again, make the change in Azure DevOps by hand and mark it as fixed."
     }
   }
 }

@@ -1,0 +1,64 @@
+:host {
+  display: block;
+  max-width: 1000px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.jobs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.job {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.job.failed {
+  border-left: 4px solid var(--mat-sys-error);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+}
+.status {
+  font-weight: 500;
+}
+.meta,
+.detail {
+  color: var(--mat-sys-on-surface-variant);
+}
+.detail {
+  display: block;
+  font-size: 0.9em;
+}
+dl {
+  margin: 8px 0;
+}
+dt {
+  font-weight: 500;
+}
+dd {
+  margin: 0 0 8px;
+}
+.actions,
+.fix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.fix .note {
+  min-width: 360px;
+  flex: 1;
+}
+.error {
+  color: var(--mat-sys-error);
+}

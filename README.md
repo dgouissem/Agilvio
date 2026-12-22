@@ -53,6 +53,7 @@ catalogue (kept outside this repository).
 | F5.4 Translation | US-515 French/English translation of an item as a suggestion: glossary terms with no approved translation flagged for a person, taken whole, saved into the draft or as a new draft version of an approved item. See `docs/ai.md` | Done |
 | F5.6 Agent hand-off | US-520 Markdown hand-off package of an approved item (brief, context, requirements, data items, acceptance criteria, open questions), kept and logged as AgentHandoff; US-521 export and prepare modes as separate rights per role, set by the tenant admin (prepare waits for the GitHub connection). See `docs/agent-handoff.md` | Done |
 | F6.1 Azure DevOps connection and mapping | US-601 company connection (Entra app or token, secret in Key Vault, connection test); US-602 project mapping for Agile, Scrum and customised processes; US-603 field-ownership table. See `docs/azure-devops.md` | Done |
+| F6.4 Sync reliability and monitoring | US-611 background sync jobs, safe to retry, with back-off; US-612 sync status page with plain failures, fix steps, retry and manual fix (audited); US-613 cross-company tests for connections and sync jobs. See `docs/azure-devops.md` | Done |
 
 ## Run it locally
 

@@ -43,6 +43,20 @@ Decision Q1: the platform owns approved content; Azure DevOps owns how the work 
 
 Each side's fields are read-only in the other: the platform never writes an Azure DevOps field, and Azure DevOps values are shown in the platform without an edit box (F6.3). An edit made in Azure DevOps to a platform field becomes a proposed new version for approval (US-609); it never changes approved content directly.
 
+## Background sync jobs (F6.4, US-611 to US-613)
+
+Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.
+
+- **One job per sync.** Each job has a key saying what it does (for example "send item X, version 3"). While a job with that key is waiting or running, asking again returns the same job: a double click or a repeated approval never sends twice. A unique index in the database enforces it.
+- **Safe to run twice.** The handlers that sending (F6.2) and reading back (F6.3) add must give the same result when a job runs again, for example by updating the work item they created before instead of creating another.
+- **Retries with back-off.** When Azure DevOps is out of reach, busy (429) or has a server error, the job waits 1, 2, 4, 8 and 16 minutes (at most an hour) and tries again, up to 6 tries.
+- **Stops when a person is needed.** A refused sign-in, missing rights, a missing project, a mapping problem or a change Azure DevOps refuses (400) fails at once, with a plain explanation and fix steps; audit `sync_job.failed`.
+- **A stopped worker.** A job is locked for 10 minutes while it runs; if the API stops mid-job, another run takes it over after that. Jobs are claimed with `FOR UPDATE SKIP LOCKED`, so two API instances never run the same job.
+- **Each company apart (US-613).** The runner goes company by company; each job runs in its own company's database context, with that company's connection and secret. Tests check that a job only ever sees its own company's Azure DevOps organisation and that one company can neither list nor retry another's jobs.
+- `SYNC_JOB_SECONDS` (default 30) sets how often due jobs run; 0 turns the runner off.
+
+**Status page.** Project admins open *Sync status* from the project's Azure DevOps page (`projects/:id/azure-devops/sync`). Failures show first, each with what went wrong, how to fix it, **Retry** (audit `sync_job.retried`) and **Mark as fixed**, which asks what was done by hand (audit `sync_job.resolved`).
+
 ## Local development
 
 `ADO_API=fake` replaces Azure DevOps with a stand-in organisation (an Agile project, a Scrum project and a customised process). Secrets starting with `bad` are refused, to see a failed test.

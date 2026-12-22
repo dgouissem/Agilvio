@@ -2,6 +2,7 @@
   <a mat-button [routerLink]="['/projects', id()]">{{ t('ado.mapping.back') }}</a>
   <h1>{{ t('ado.mapping.title') }}</h1>
   <p>{{ t('ado.mapping.intro') }}</p>
+  <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('sync.link') }}</a>
 
   @if (state(); as s) {
     @if (!s.connected) {

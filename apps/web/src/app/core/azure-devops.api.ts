@@ -70,6 +70,28 @@ export interface AdoProjectDetails {
   check: MappingCheck;
 }
 
+export type SyncStatus = 'queued' | 'running' | 'succeeded' | 'failed' | 'resolved';
+
+/** One background sync (US-611/612). */
+export interface SyncJob {
+  id: string;
+  itemId: string | null;
+  item: { code: string; title: string } | null;
+  kind: 'push_item' | 'pull_changes' | 'link_item';
+  status: SyncStatus;
+  attempts: number;
+  maxAttempts: number;
+  nextRunAt: string;
+  startedAt: string | null;
+  finishedAt: string | null;
+  errorCode: string | null;
+  errorMessage: string | null;
+  resolutionNote: string | null;
+  createdByName: string | null;
+  resolvedByName: string | null;
+  createdAt: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AzureDevOpsApi {
   private readonly http = inject(HttpClient);
@@ -109,5 +131,18 @@ export class AzureDevOpsApi {
 
   removeMapping(projectId: string) {
     return firstValueFrom(this.http.delete<void>(`${this.api}/projects/${projectId}/azure-devops`));
+  }
+
+  syncJobs(projectId: string, status?: SyncStatus) {
+    const params: Record<string, string> = status ? { status } : {};
+    return firstValueFrom(this.http.get<{ counts: Partial<Record<SyncStatus, number>>; jobs: SyncJob[] }>(`${this.api}/projects/${projectId}/sync-jobs`, { params }));
+  }
+
+  retrySync(projectId: string, jobId: string) {
+    return firstValueFrom(this.http.post<SyncJob>(`${this.api}/projects/${projectId}/sync-jobs/${jobId}/retry`, {}));
+  }
+
+  resolveSync(projectId: string, jobId: string, note: string) {
+    return firstValueFrom(this.http.post<SyncJob>(`${this.api}/projects/${projectId}/sync-jobs/${jobId}/resolve`, { note }));
   }
 }
