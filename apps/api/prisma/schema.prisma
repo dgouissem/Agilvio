@@ -64,6 +64,7 @@ model Tenant {
   reviews            Review[]
   aiRequests         AiRequest[]
   aiSuggestions AiSuggestion[]
+  aiFindings    AiFinding[]
   notificationPrefs  NotificationPreference[]
   lists              TenantList[]
   projectRecords     ProjectRecord[]
@@ -151,6 +152,7 @@ model Project {
   exports    Export[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
+  aiFindings    AiFinding[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, key])
@@ -294,6 +296,7 @@ model Item {
   exports  Export[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
+  aiFindings    AiFinding[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -752,6 +755,7 @@ model AiRequest {
   project     Project?       @relation(fields: [tenantId, projectId], references: [tenantId, id])
   item        Item?          @relation(fields: [tenantId, itemId], references: [tenantId, id])
   suggestions AiSuggestion[]
+  findings    AiFinding[]
 
   @@index([tenantId, createdAt])
   @@index([tenantId, userId, createdAt])
@@ -766,7 +770,7 @@ model AiSuggestion {
   projectId       String    @map("project_id") @db.Uuid
   itemId          String    @map("item_id") @db.Uuid
   aiRequestId     String    @map("ai_request_id") @db.Uuid
-  /// draft (US-506) or improve (US-507)
+  /// draft (US-506), improve (US-507) or complete (US-511)
   kind            String
   /// For improve: clearer, shorter or more_precise.
   mode            String?
@@ -799,4 +803,36 @@ model AiSuggestion {
   @@unique([tenantId, id])
   @@index([tenantId, itemId, createdById, status])
   @@map("ai_suggestions")
+}
+
+/// What the AI quality review found on an item version (US-510).
+model AiFinding {
+  id            String    @id @default(uuid()) @db.Uuid
+  tenantId      String    @map("tenant_id") @db.Uuid
+  projectId     String    @map("project_id") @db.Uuid
+  itemId        String    @map("item_id") @db.Uuid
+  aiRequestId   String    @map("ai_request_id") @db.Uuid
+  versionNumber Int       @map("version_number")
+  /// missing, vague, contradictory, duplicate or glossary
+  kind          String
+  /// The form field it points to; null for the whole item.
+  field         String?
+  text          String
+  /// How it could be fixed, in a sentence.
+  suggestion    String?
+  /// open, dismissed or replaced
+  status        String    @default("open")
+  dismissReason String?   @map("dismiss_reason")
+  dismissedById String?   @map("dismissed_by_id") @db.Uuid
+  dismissedAt   DateTime? @map("dismissed_at") @db.Timestamptz(3)
+  createdById   String    @map("created_by_id") @db.Uuid
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  project   Project   @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item      Item      @relation(fields: [tenantId, itemId], references: [tenantId, id])
+  aiRequest AiRequest @relation(fields: [aiRequestId], references: [id])
+
+  @@index([tenantId, itemId, status])
+  @@map("ai_findings")
 }

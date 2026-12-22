@@ -50,7 +50,7 @@ export const estimateTokens = (text: string) => Math.ceil(text.length / 4);
 
 /**
  * Predictable answers for local use: a draft in the shape the prompt asks
- * for, a rewrite of the material, or an echo of the request.
+ * for, the prompt's example answer, a rewrite of the material, or an echo.
  */
 function defaultAnswer(ask: AiAsk): string {
   const shape = /<shape>\s*([\s\S]*?)\s*<\/shape>/.exec(ask.system);
@@ -69,6 +69,9 @@ function defaultAnswer(ask: AiAsk): string {
       // Fall through to the echo.
     }
   }
+  // Prompts that show an example answer get that example back.
+  const example = /<example>\s*([\s\S]*?)\s*<\/example>/.exec(ask.system);
+  if (example) return example[1];
   const material = /<material>\s*([\s\S]*?)\s*<\/material>/.exec(ask.user);
   if (material && /rewritten text only/.test(ask.system)) return `[fake] ${material[1]}`;
   return `[fake answer] ${ask.user.slice(0, 200)}`;

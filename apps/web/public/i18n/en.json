@@ -81,7 +81,9 @@
     "ALREADY_DECIDED": "This suggestion was already decided.",
     "SUGGESTION_OUTDATED": "The item has a new version since this suggestion. Ask again.",
     "NOT_IN_SUGGESTION": "That field is not part of this suggestion.",
-    "UNKNOWN_FIELD": "That field does not exist on this form."
+    "UNKNOWN_FIELD": "That field does not exist on this form.",
+    "NO_OPEN_COMMENTS": "There are no open comments to summarise.",
+    "FINDING_CLOSED": "This finding was already dismissed or replaced by a newer check."
   },
   "shell": {
     "company": "Company",
@@ -293,7 +295,8 @@
       "project_ai_switched": "AI switched on or off for a project",
       "tenant_ai_limit_changed": "Monthly AI limit changed",
       "tenant_ai_style_changed": "AI writing style changed",
-      "ai_suggestion_decided": "AI suggestion decided"
+      "ai_suggestion_decided": "AI suggestion decided",
+      "ai_finding_dismissed": "AI finding dismissed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -311,7 +314,8 @@
       "ApprovalRuleSet": "Approval rules",
       "ProjectRecord": "Risk, dependency or decision",
       "Export": "Export",
-      "AiSuggestion": "AI suggestion"
+      "AiSuggestion": "AI suggestion",
+      "AiFinding": "AI finding"
     }
   },
   "people": {
@@ -1724,7 +1728,12 @@
       "blind_test": "Provider blind test",
       "explain": "Explain a stage or field",
       "draft": "Draft",
-      "improve": "Improve a text"
+      "improve": "Improve a text",
+      "quality_review": "Quality check",
+      "complete": "Suggested criteria and questions",
+      "compare_parent": "Comparison with parent",
+      "summarise_comments": "Comment summary",
+      "explain_checks": "Check results explained"
     },
     "outcomes": {
       "ok": "Answered",
@@ -1811,7 +1820,46 @@
       "again": "Ask again",
       "acceptSelected": "Accept ticked ({{count}})",
       "acceptAll": "Accept all",
-      "accept": "Accept"
+      "accept": "Accept",
+      "complete": "Suggested additions"
+    },
+    "check": {
+      "title": "Check with AI",
+      "review": "Check quality",
+      "complete": "Suggest criteria and questions",
+      "compare": "Compare with parent",
+      "summary": "Summarise comments"
+    },
+    "findings": {
+      "title": "Quality findings ({{count}})",
+      "none": "The AI found nothing to point out.",
+      "wholeItem": "Whole item",
+      "fix": "Fix: {{fix}}",
+      "reason": "Why dismiss it?",
+      "confirm": "Dismiss",
+      "dismiss": "Dismiss…",
+      "kinds": {
+        "missing": "Missing",
+        "vague": "Vague",
+        "contradictory": "Contradicts",
+        "duplicate": "Duplicate",
+        "glossary": "Glossary"
+      }
+    },
+    "compare": {
+      "title": "Compared with the approved parent items",
+      "notCovered": "In the parent, not covered here",
+      "notInParent": "Here, not in the parent",
+      "nothing": "Nothing found.",
+      "decide": "Differences can be right: the reviewer decides."
+    },
+    "summary": {
+      "title": "What the open comments ask for ({{count}} comments)",
+      "comment": "comment {{n}}",
+      "unchanged": "The comments themselves are not changed."
+    },
+    "plain": {
+      "button": "Explain in plain words"
     }
   }
 }

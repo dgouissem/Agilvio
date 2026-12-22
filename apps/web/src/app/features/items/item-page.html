@@ -45,6 +45,7 @@
       [data]="data()"
       [canEdit]="d.canEdit"
       (apply)="applyAi($event)"
+      (available)="aiAvailable.set($event)"
     />
 
     @if (checkResult(); as r) {
@@ -60,6 +61,9 @@
                 <button type="button" class="finding" (click)="goTo(f)">
                   <strong>{{ t(findingLabel(f)) }}</strong>{{ t('items.check.separator') }}{{ t(findingKey(f)) }}
                 </button>
+                @if (explanations()[f.check + '|' + f.field]; as plain) {
+                  <p class="plain"><span class="badge">{{ t('aiHelp.badge') }}</span> {{ plain }}</p>
+                }
               </li>
             }
           </ul>
@@ -72,12 +76,23 @@
                 <button type="button" class="finding" (click)="goTo(f)">
                   <strong>{{ t(findingLabel(f)) }}</strong>{{ t('items.check.separator') }}{{ t(findingKey(f)) }}
                 </button>
+                @if (explanations()[f.check + '|' + f.field]; as plain) {
+                  <p class="plain"><span class="badge">{{ t('aiHelp.badge') }}</span> {{ plain }}</p>
+                }
               </li>
             }
           </ul>
         }
         @if (checkStale()) {
           <p class="note">{{ t('items.check.stale') }}</p>
+        }
+        @if (aiAvailable() && (r.errors.length || r.warnings.length)) {
+          <button mat-stroked-button type="button" [disabled]="explaining()" (click)="explainChecks(r)">
+            {{ explaining() ? t('aiHelp.working') : t('aiHelp.plain.button') }}
+          </button>
+          @if (explainError(); as key) {
+            <span class="state error" role="alert">{{ t(key) }}</span>
+          }
         }
         @if (pendingSubmit() && !r.errors.length) {
           <button mat-flat-button type="button" [disabled]="moving() || checkStale()" (click)="submitAnyway()">{{ t('items.moves.submit.anyway') }}</button>

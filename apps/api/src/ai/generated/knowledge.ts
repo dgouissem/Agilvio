@@ -113,6 +113,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "problem_too_short": "Describe the problem in at least 50 characters, so reviewers understand it without the attachments.",
+        "business_owner_inactive": "The business owner is no longer an active member of the project. Choose someone else.",
+        "no_measurable_outcome": "No success measure, and the desired outcome has no number in it. Reviewers may ask how success will be measured.",
+        "date_soon": "The requested date is less than 30 days away."
       }
     },
     "epic": {
@@ -228,6 +235,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "source_not_approved": "Every source business request must be approved.",
+        "sponsor_is_owner": "The sponsor is the Epic’s owner. The Sponsor approves the Epic by default, so this would mean approving your own work.",
+        "measure_without_date": "A success measure has no date.",
+        "too_many_capabilities": "More than 10 capabilities. This often means the Epic should be split."
       }
     },
     "feature": {
@@ -316,6 +330,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "parent_not_approved": "The parent Epic must be approved.",
+        "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+        "no_business_analyst": "No Business Analyst is named. Someone will need to write the specification.",
+        "size_xl": "The Feature is sized XL. This often means it should be split."
       }
     },
     "functional_spec": {
@@ -445,6 +466,14 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "feature_not_approved": "Every Feature covered must be approved.",
+        "unknown_actor": "A permission names an actor that is not in the Actors table.",
+        "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+        "personal_data_no_privacy": "Personal data is listed but no privacy requirement is. Reviewers may ask about it.",
+        "requirement_without_source": "A requirement has no source."
       }
     },
     "user_story": {
@@ -535,6 +564,15 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Attachments",
           "help": "Upload files or link to outside documents."
         }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "parent_not_approved": "The parent Feature must be approved.",
+        "requirement_not_in_spec": "A requirement is not in an approved specification of the parent Feature any more. Choose again.",
+        "criterion_incomplete": "An acceptance criterion has some of Given, When and Then but not all three.",
+        "not_ready": "Not every Definition of Ready entry is ticked.",
+        "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
+        "points_13": "13 points is large for one story. Consider splitting it."
       }
     }
   },
@@ -648,6 +686,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "problem_too_short": "Décrivez le problème en au moins 50 caractères, pour que les relecteurs le comprennent sans les pièces jointes.",
+        "business_owner_inactive": "Le responsable métier n'est plus membre actif du projet. Choisissez quelqu'un d'autre.",
+        "no_measurable_outcome": "Aucune mesure de succès, et le résultat attendu ne contient aucun chiffre. Les relecteurs pourraient demander comment le succès sera mesuré.",
+        "date_soon": "La date souhaitée est dans moins de 30 jours."
       }
     },
     "epic": {
@@ -763,6 +808,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "source_not_approved": "Chaque demande métier d’origine doit être approuvée.",
+        "sponsor_is_owner": "Le sponsor est le propriétaire de l’Epic. Par défaut, le Sponsor approuve l’Epic : il approuverait donc son propre travail.",
+        "measure_without_date": "Un indicateur de réussite n’a pas d’échéance.",
+        "too_many_capabilities": "Plus de 10 capacités. Cela signifie souvent que l’Epic devrait être découpé."
       }
     },
     "feature": {
@@ -851,6 +903,13 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "parent_not_approved": "L’Epic parent doit être approuvé.",
+        "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+        "no_business_analyst": "Aucun Business Analyst n’est désigné. Quelqu’un devra écrire la spécification.",
+        "size_xl": "La Feature est de taille XL. Cela signifie souvent qu’elle devrait être découpée."
       }
     },
     "functional_spec": {
@@ -980,6 +1039,14 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "feature_not_approved": "Chaque Feature couverte doit être approuvée.",
+        "unknown_actor": "Un droit cite un acteur absent du tableau des acteurs.",
+        "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+        "personal_data_no_privacy": "Des données personnelles sont listées mais aucune exigence de confidentialité. Les relecteurs pourraient poser la question.",
+        "requirement_without_source": "Une exigence n’a pas de source."
       }
     },
     "user_story": {
@@ -1070,6 +1137,15 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Pièces jointes",
           "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
         }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "parent_not_approved": "La Feature parente doit être approuvée.",
+        "requirement_not_in_spec": "Une exigence ne figure plus dans une spécification approuvée de la Feature parente. Choisissez à nouveau.",
+        "criterion_incomplete": "Un critère d’acceptation a une partie de Étant donné, Quand et Alors, mais pas les trois.",
+        "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
+        "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
+        "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
       }
     }
   }

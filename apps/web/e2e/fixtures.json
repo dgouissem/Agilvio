@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-21T21:25:33.911Z",
+ "recordedAt": "2026-12-22T00:54:50.454Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -18,6 +18,32 @@
     }
    ]
   },
+  "/api/v1/projects": [
+   {
+    "id": "745ceb63-ed62-4e9e-8a6e-7e8881b75798",
+    "key": "PAY",
+    "name": "Instant payments",
+    "language": null,
+    "aiEnabled": true,
+    "createdAt": "2026-12-21T07:16:46.972Z",
+    "myRoles": [
+     "product_owner"
+    ],
+    "iAmProjectAdmin": true
+   },
+   {
+    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "key": "MOB",
+    "name": "Mobile onboarding",
+    "language": null,
+    "aiEnabled": true,
+    "createdAt": "2026-12-21T07:16:46.969Z",
+    "myRoles": [
+     "product_owner"
+    ],
+    "iAmProjectAdmin": true
+   }
+  ],
   "/api/v1/tenant": {
    "id": "396cc9f7-518c-403c-8555-4faa9638b8f1",
    "name": "Acme Bank",
@@ -52,30 +78,38 @@
    "tenantAdmin": true,
    "supportAccess": false
   },
-  "/api/v1/projects": [
+  "/api/v1/reviews/mine": [
    {
-    "id": "745ceb63-ed62-4e9e-8a6e-7e8881b75798",
-    "key": "PAY",
-    "name": "Instant payments",
-    "language": null,
-    "aiEnabled": true,
-    "createdAt": "2026-12-21T07:16:46.972Z",
-    "myRoles": [
-     "product_owner"
-    ],
-    "iAmProjectAdmin": true
+    "kind": "approver",
+    "item": {
+     "id": "bc7444be-d234-4567-9547-eff53ddf6788",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "BR-0025",
+     "title": "Email test one",
+     "stage": "business_request",
+     "status": "in_review"
+    },
+    "versionNumber": 1,
+    "askedAt": "2026-12-21T13:25:49.417Z",
+    "dueAt": "2026-12-28T13:25:49.417Z",
+    "overdue": false
    },
    {
-    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-    "key": "MOB",
-    "name": "Mobile onboarding",
-    "language": null,
-    "aiEnabled": true,
-    "createdAt": "2026-12-21T07:16:46.969Z",
-    "myRoles": [
-     "product_owner"
-    ],
-    "iAmProjectAdmin": true
+    "kind": "approver",
+    "item": {
+     "id": "60877006-e559-4610-a0ac-0f153a2e02e5",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "BR-0026",
+     "title": "Email test two",
+     "stage": "business_request",
+     "status": "in_review"
+    },
+    "versionNumber": 1,
+    "askedAt": "2026-12-21T13:26:35.302Z",
+    "dueAt": "2026-12-28T13:26:35.302Z",
+    "overdue": false
    }
   ],
   "/api/v1/notifications": {
@@ -179,40 +213,6 @@
     }
    ]
   },
-  "/api/v1/reviews/mine": [
-   {
-    "kind": "approver",
-    "item": {
-     "id": "bc7444be-d234-4567-9547-eff53ddf6788",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "projectName": "Mobile onboarding",
-     "code": "BR-0025",
-     "title": "Email test one",
-     "stage": "business_request",
-     "status": "in_review"
-    },
-    "versionNumber": 1,
-    "askedAt": "2026-12-21T13:25:49.417Z",
-    "dueAt": "2026-12-28T13:25:49.417Z",
-    "overdue": false
-   },
-   {
-    "kind": "approver",
-    "item": {
-     "id": "60877006-e559-4610-a0ac-0f153a2e02e5",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "projectName": "Mobile onboarding",
-     "code": "BR-0026",
-     "title": "Email test two",
-     "stage": "business_request",
-     "status": "in_review"
-    },
-    "versionNumber": 1,
-    "askedAt": "2026-12-21T13:26:35.302Z",
-    "dueAt": "2026-12-28T13:26:35.302Z",
-    "overdue": false
-   }
-  ],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705": {
    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
    "key": "MOB",
@@ -2704,6 +2704,17 @@
     "Alice Martin"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
+   "available": true,
+   "reason": null,
+   "usage": {
+    "month": "2026-12-01",
+    "spentEur": 0.0002,
+    "limitEur": 50,
+    "warning": false,
+    "paused": false
+   }
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
    "direct": [],
    "inherited": [],
@@ -2742,17 +2753,7 @@
     "canInvite": true
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
-   "available": true,
-   "reason": null,
-   "usage": {
-    "month": "2026-12-01",
-    "spentEur": 0.0002,
-    "limitEur": 50,
-    "warning": false,
-    "paused": false
-   }
-  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/suggestions": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d": {
    "item": {
@@ -3167,6 +3168,11 @@
    ],
    "canEdit": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
    "versionNumber": 1,
    "status": "approved",
@@ -3185,11 +3191,7 @@
     "canInvite": false
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551": {
    "item": {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -3628,6 +3630,7 @@
    "inherited": [],
    "canEdit": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
   "/api/v1/me/work": [
    {
@@ -4508,6 +4511,28 @@
   ],
   "/api/v1/audit-events?limit=50": {
    "events": [
+    {
+     "id": "f7bcc520-43fb-427e-8a73-edae108db4ed",
+     "createdAt": "2026-12-22T00:54:18.003Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "ai_finding.dismissed",
+     "recordType": "AiFinding",
+     "recordId": "01007c6c-861c-4b71-bab7-b405f0d34177",
+     "outcome": "success",
+     "correlationId": "b8ed3a82-0251-4908-ac64-c89f2802604c",
+     "details": {
+      "code": "US-0001",
+      "kind": "vague",
+      "field": "description",
+      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+      "reason": "Voulu par le métier"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
     {
      "id": "211451b3-5adf-426a-8a29-de064264f042",
      "createdAt": "2026-12-21T21:25:00.917Z",
@@ -5528,30 +5553,9 @@
       "displayName": "Alice Martin",
       "email": "alice@acme.example"
      }
-    },
-    {
-     "id": "6e7b260f-6439-4c9f-9498-832711614a06",
-     "createdAt": "2026-12-21T10:14:19.760Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.submitted",
-     "recordType": "Item",
-     "recordId": "dd862e77-d433-41fb-8c66-cb2a50f575a2",
-     "outcome": "success",
-     "correlationId": "95339b45-3532-411f-a18d-eb0fe5845f0c",
-     "details": {
-      "to": "in_review",
-      "code": "BR-0022",
-      "from": "draft",
-      "version": 1
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
     }
    ],
-   "nextCursor": "6e7b260f-6439-4c9f-9498-832711614a06"
+   "nextCursor": "2bd5baa1-c844-4234-9474-975b74767450"
   }
  }
 }

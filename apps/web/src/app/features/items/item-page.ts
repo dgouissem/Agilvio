@@ -9,9 +9,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { APP_SETTINGS } from '../../app-settings';
 import type { ProjectMember } from '../../core/api.models';
+import { AiApi } from '../../core/ai.api';
 import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
 import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
@@ -61,6 +62,8 @@ export class ItemPage {
   private readonly router = inject(Router);
   private readonly commentsApi = inject(CommentsApi);
   private readonly approvalsApi = inject(ApprovalsApi);
+  private readonly aiApi = inject(AiApi);
+  private readonly transloco = inject(TranslocoService);
 
   protected readonly tagsField = TAGS;
   protected readonly contributorsField = CONTRIBUTORS;
@@ -87,6 +90,12 @@ export class ItemPage {
   /** Why the last save failed, when the server said (shown with the indicator). */
   protected readonly problem = signal<{ key: string; params?: Record<string, string> } | null>(null);
   protected readonly fieldErrors = signal<FieldErrors>({});
+
+  /** AI help is on here (from the AI panel); check results can be explained in plain words (US-514). */
+  protected readonly aiAvailable = signal(false);
+  protected readonly explanations = signal<Record<string, string>>({});
+  protected readonly explaining = signal(false);
+  protected readonly explainError = signal<string | null>(null);
 
   /** The last "Check" result (US-209); Submit will run the same checks. */
   protected readonly checkResult = signal<CheckResult | null>(null);
@@ -163,6 +172,7 @@ export class ItemPage {
     this.problem.set(null);
     this.fieldErrors.set({});
     this.checkResult.set(null);
+    this.explanations.set({});
     this.pendingSubmit.set(null);
     this.moveError.set(null);
     this.autosave.reset();
@@ -311,10 +321,34 @@ export class ItemPage {
     try {
       if (!this.readonly()) await this.autosave.flush();
       this.checkResult.set(await this.items.check(this.id(), this.itemId()));
+      this.explanations.set({});
     } catch {
       this.checkFailed.set(true);
     } finally {
       this.checking.set(false);
+    }
+  }
+
+  /** US-514: each check result in plain words, shown under it. */
+  protected async explainChecks(result: CheckResult) {
+    const findings = [
+      ...result.errors.map((f) => ({ check: f.check, field: f.field, severity: 'error' as const })),
+      ...result.warnings.map((f) => ({ check: f.check, field: f.field, severity: 'warning' as const })),
+    ];
+    this.explaining.set(true);
+    this.explainError.set(null);
+    try {
+      const res = await this.aiApi.explainChecks(this.id(), this.itemId(), this.transloco.getActiveLang(), findings);
+      const out: Record<string, string> = {};
+      findings.forEach((f, i) => {
+        const text = res.explanations[i];
+        if (text) out[`${f.check}|${f.field}`] = text;
+      });
+      this.explanations.set(out);
+    } catch (e) {
+      this.explainError.set(errorKey(e));
+    } finally {
+      this.explaining.set(false);
     }
   }
 

@@ -1,11 +1,12 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { AiApi, type AiAvailability, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
+import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, type AiFinding, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
 import type { FieldDefinition } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
 import { draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
@@ -25,7 +26,7 @@ interface Choice {
  */
 @Component({
   selector: 'app-ai-panel',
-  imports: [MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective],
+  imports: [RouterLink, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective],
   templateUrl: './ai-panel.html',
   styleUrl: './ai-panel.scss',
 })
@@ -40,6 +41,8 @@ export class AiPanel {
   readonly canEdit = input.required<boolean>();
   /** Accepted values, for the item page to put into the form. */
   readonly apply = output<Record<string, unknown>>();
+  /** Whether AI help is offered here, for the item page's own AI buttons. */
+  readonly available = output<boolean>();
 
   private readonly api = inject(AiApi);
   private readonly transloco = inject(TranslocoService);
@@ -56,6 +59,13 @@ export class AiPanel {
   protected readonly suggestions = signal<AiSuggestion[]>([]);
   protected readonly choices = signal<Record<string, Choice>>({});
   protected readonly modes: ImproveMode[] = ['clearer', 'shorter', 'more_precise'];
+  /** US-510: open findings; reason typed per finding being dismissed. */
+  protected readonly findings = signal<AiFinding[] | null>(null);
+  protected readonly dismissing = signal<Record<string, string>>({});
+  protected readonly comparison = signal<AiComparison | null>(null);
+  protected readonly summary = signal<AiCommentSummary | null>(null);
+  /** Stages that come from a parent item (US-512). */
+  protected readonly hasParent = computed(() => this.stage() !== 'business_request');
 
   protected readonly draftable = computed(() => draftableKeys(this.fields()));
   protected readonly improvable = computed(() => improvableKeys(this.fields()));
@@ -75,9 +85,14 @@ export class AiPanel {
     try {
       const availability = await this.api.availability(projectId);
       this.availability.set(availability);
-      if (availability.available && canEdit) this.show(await this.api.suggestions(projectId, itemId));
+      this.available.emit(availability.available);
+      if (!availability.available) return;
+      const findings = await this.api.findings(projectId, itemId);
+      this.findings.set(findings.length ? findings : null);
+      if (canEdit) this.show(await this.api.suggestions(projectId, itemId));
     } catch {
       this.availability.set(null);
+      this.available.emit(false);
     }
   }
 
@@ -110,7 +125,11 @@ export class AiPanel {
   }
 
   protected sourceCodes(s: AiSuggestion) {
-    return s.sources.flatMap((x) => (x.kind === 'item_version' && x.code ? [`${x.code} v${x.versionNumber}`] : []));
+    return this.codes(s.sources);
+  }
+
+  protected codes(sources: AiSuggestion['sources']) {
+    return sources.flatMap((x) => (x.kind === 'item_version' && x.code ? [`${x.code} v${x.versionNumber}`] : []));
   }
 
   protected choice(s: AiSuggestion): Choice {
@@ -165,6 +184,60 @@ export class AiPanel {
     });
   }
 
+  /** US-510 */
+  protected async review() {
+    await this.run('review', async () => {
+      const res = await this.api.review(this.projectId(), this.itemId(), this.transloco.getActiveLang());
+      this.findings.set(res.findings);
+      this.noteUsage(res.usage);
+    });
+  }
+
+  protected setReason(id: string, reason: string | null) {
+    this.dismissing.update(({ [id]: _, ...rest }) => (reason === null ? rest : { ...rest, [id]: reason }));
+  }
+
+  protected async dismiss(f: AiFinding) {
+    const reason = (this.dismissing()[f.id] ?? '').trim();
+    if (reason.length < 3) return;
+    await this.run(`dismiss-${f.id}`, async () => {
+      await this.api.dismissFinding(this.projectId(), this.itemId(), f.id, reason);
+      this.setReason(f.id, null);
+      this.findings.update((list) => (list ?? []).filter((x) => x.id !== f.id));
+    });
+  }
+
+  /** Takes the person to the field a finding points to. */
+  protected goTo(field: string | null) {
+    if (!field) return;
+    const host = document.getElementById(`field-${field}`);
+    host?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    host?.querySelector<HTMLElement>('input, textarea, mat-select, button, [tabindex]')?.focus({ preventScroll: true });
+  }
+
+  /** US-511 */
+  protected async complete() {
+    await this.run('complete', async () => this.add(await this.api.complete(this.projectId(), this.itemId())));
+  }
+
+  /** US-512 */
+  protected async compare() {
+    await this.run('compare', async () => {
+      const res = await this.api.compare(this.projectId(), this.itemId(), this.transloco.getActiveLang());
+      this.comparison.set(res);
+      this.noteUsage(res.usage);
+    });
+  }
+
+  /** US-513 */
+  protected async summarise() {
+    await this.run('summary', async () => {
+      const res = await this.api.summariseComments(this.projectId(), this.itemId(), this.transloco.getActiveLang());
+      this.summary.set(res);
+      this.noteUsage(res.usage);
+    });
+  }
+
   /** US-508: accept the ticked fields (or all), with the person's edits. */
   protected async accept(s: AiSuggestion, all: boolean) {
     const c = this.choice(s);
@@ -193,7 +266,9 @@ export class AiPanel {
   protected async askAgain(s: AiSuggestion) {
     await this.run(`again-${s.id}`, async () => {
       const next =
-        s.kind === 'improve' && s.mode
+        s.kind === 'complete'
+          ? await this.api.complete(this.projectId(), this.itemId(), { replaces: s.id })
+          : s.kind === 'improve' && s.mode
           ? await this.api.improve(this.projectId(), this.itemId(), {
               field: s.fieldKeys[0],
               text: this.text(s.original[s.fieldKeys[0]]),
