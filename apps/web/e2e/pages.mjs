@@ -13,4 +13,5 @@ export const PAGES = [
   '/audit',
   '/settings',
   `${PROJECT}/azure-devops`, // Azure DevOps mapping (stand-in organisation)
+  `${PROJECT}/azure-devops/sync`, // Azure DevOps sync status
 ];

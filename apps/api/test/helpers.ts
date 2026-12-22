@@ -10,7 +10,8 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE } from '../src/tokens.js';
+import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE, SYNC_HANDLERS } from '../src/tokens.js';
+import type { SyncHandlers } from '../src/integrations/sync/handlers.js';
 import type { AdoClient } from '../src/integrations/azure-devops/ado-client.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
 import type { SecretStore } from '../src/integrations/secrets/secret-store.js';
@@ -153,7 +154,7 @@ export async function createTestApp(
   files = new FakeFileStore(),
   mailer = new FakeMailer(),
   ai: AiProvider | null = new FakeAiProvider(),
-  integrations: { secrets?: SecretStore; ado?: AdoClient } = {},
+  integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers } = {},
 ) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(FILE_STORE)
@@ -170,6 +171,8 @@ export async function createTestApp(
     .useValue(integrations.secrets ?? new FakeSecretStore())
     .overrideProvider(ADO_CLIENT)
     .useValue(integrations.ado ?? new FakeAdoClient())
+    .overrideProvider(SYNC_HANDLERS)
+    .useValue(integrations.syncHandlers ?? {})
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

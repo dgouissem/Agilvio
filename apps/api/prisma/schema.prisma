@@ -72,6 +72,7 @@ model Tenant {
   itemLinks          ItemLink[]
   exports            Export[]
   agentHandoffs AgentHandoff[]
+  syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
   adoProjectMappings AdoProjectMapping[]
 
@@ -156,6 +157,7 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   agentHandoffs AgentHandoff[]
+  syncJobs SyncJob[]
   adoMapping AdoProjectMapping?
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
@@ -302,6 +304,7 @@ model Item {
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
   agentHandoffs AgentHandoff[]
+  syncJobs SyncJob[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -929,4 +932,41 @@ model AdoProjectMapping {
 
   @@unique([tenantId, projectId])
   @@map("ado_project_mappings")
+}
+
+/// US-611: one background sync (spec v0.8 SyncJob), safe to retry. History kept (no DELETE).
+/// One queued or running job per dedupe key (partial unique index sync_jobs_one_active_per_key).
+model SyncJob {
+  id             String    @id @default(uuid()) @db.Uuid
+  tenantId       String    @map("tenant_id") @db.Uuid
+  projectId      String    @map("project_id") @db.Uuid
+  itemId         String?   @map("item_id") @db.Uuid
+  /// push_item | pull_changes | link_item
+  kind           String
+  dedupeKey      String    @map("dedupe_key")
+  payload        Json      @default("{}")
+  /// queued | running | succeeded | failed | resolved
+  status         String    @default("queued")
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(6) @map("max_attempts")
+  nextRunAt      DateTime  @default(now()) @map("next_run_at") @db.Timestamptz(3)
+  lockedUntil    DateTime? @map("locked_until") @db.Timestamptz(3)
+  startedAt      DateTime? @map("started_at") @db.Timestamptz(3)
+  finishedAt     DateTime? @map("finished_at") @db.Timestamptz(3)
+  result         Json?
+  errorCode      String?   @map("error_code")
+  errorMessage   String?   @map("error_message")
+  resolvedById   String?   @map("resolved_by") @db.Uuid
+  resolutionNote String?   @map("resolution_note")
+  createdById    String    @map("created_by") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item?   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, status, nextRunAt])
+  @@index([tenantId, projectId, createdAt])
+  @@map("sync_jobs")
 }

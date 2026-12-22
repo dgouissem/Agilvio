@@ -1,0 +1,88 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id(), 'azure-devops']">{{ t('sync.back') }}</a>
+  <h1>{{ t('sync.title') }}</h1>
+  <p>{{ t('sync.intro') }}</p>
+
+  <div class="bar">
+    <mat-form-field>
+      <mat-label>{{ t('sync.filter') }}</mat-label>
+      <mat-select [value]="filter()" (selectionChange)="filter.set($event.value)">
+        <mat-option value="">{{ t('sync.all') }}</mat-option>
+        @for (s of statuses; track s) {
+          <mat-option [value]="s">{{ t('sync.status.' + s) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <p class="counts">{{ t('sync.counts', summary()) }}</p>
+    <button mat-button type="button" (click)="load()">{{ t('sync.refresh') }}</button>
+  </div>
+
+  @if (error(); as e) {
+    <p role="alert" class="error">{{ t(e) }}</p>
+  }
+  @if (done(); as d) {
+    <p role="status">{{ t(d) }}</p>
+  }
+
+  @if (jobs(); as list) {
+    @if (!list.length) {
+      <p role="status">{{ t('sync.none') }}</p>
+    }
+    <ul class="jobs">
+      @for (j of list; track j.id) {
+        <li class="job" [class.failed]="j.status === 'failed'">
+          <div class="head">
+            <span class="status">{{ t('sync.status.' + j.status) }}</span>
+            <strong>{{ t('sync.kind.' + j.kind) }}</strong>
+            <span>
+              @if (j.item; as it) {
+                <a [routerLink]="['/projects', id(), 'items', j.itemId]">{{ it.code }} {{ it.title }}</a>
+              } @else {
+                {{ t('sync.whole') }}
+              }
+            </span>
+            <span class="meta">{{ j.createdAt | date: 'short' }}@if (j.createdByName) { · {{ t('sync.startedBy', { name: j.createdByName }) }}}</span>
+          </div>
+          @if (j.status === 'queued' && j.attempts > 0) {
+            <p class="meta">{{ t('sync.attempts', { n: j.attempts, max: j.maxAttempts }) }} · {{ t('sync.nextTry', { when: (j.nextRunAt | date: 'shortTime') }) }}</p>
+          }
+          @if (j.errorCode && (j.status === 'failed' || j.status === 'queued' || j.status === 'resolved')) {
+            <dl>
+              <dt>{{ t('sync.what') }}</dt>
+              <dd>
+                {{ t('sync.code.' + codeKey(j.errorCode)) }}
+                @if (j.errorMessage && j.errorMessage !== j.errorCode) {
+                  <span class="detail">{{ j.errorMessage }}</span>
+                }
+              </dd>
+              @if (j.status === 'failed') {
+                <dt>{{ t('sync.fix') }}</dt>
+                <dd>{{ t('sync.steps.' + codeKey(j.errorCode)) }}</dd>
+              }
+            </dl>
+          }
+          @if (j.status === 'resolved') {
+            <p class="meta">{{ t('sync.resolvedBy', { name: j.resolvedByName ?? '', note: j.resolutionNote ?? '' }) }}</p>
+          }
+          @if (j.status === 'failed') {
+            @if (fixing() === j.id) {
+              <form class="fix" (submit)="$event.preventDefault(); saveFix(j)">
+                <mat-form-field class="note">
+                  <mat-label>{{ t('sync.note') }}</mat-label>
+                  <input matInput required minlength="3" maxlength="1000" [placeholder]="t('sync.notePlaceholder')" [value]="note()" (input)="note.set($any($event.target).value)" />
+                </mat-form-field>
+                <button mat-flat-button type="submit" [disabled]="busy() || note().trim().length < 3">{{ t('sync.save') }}</button>
+                <button mat-button type="button" (click)="fixing.set(null)">{{ t('sync.cancel') }}</button>
+              </form>
+            } @else {
+              <div class="actions">
+                <button mat-flat-button type="button" [disabled]="busy()" (click)="retry(j)">{{ t('sync.retry') }}</button>
+                <button mat-stroked-button type="button" [disabled]="busy()" (click)="startFix(j)">{{ t('sync.markFixed') }}</button>
+              </div>
+            }
+          }
+        </li>
+      }
+    </ul>
+  }
+</ng-container>

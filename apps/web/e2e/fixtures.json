@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-22T06:13:27.114Z",
+ "recordedAt": "2026-12-22T07:56:27.703Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -226,27 +226,6 @@
     "overdue": false
    }
   ],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
-   {
-    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "email": "alice@acme.example",
-    "displayName": "Alice Martin",
-    "roles": [
-     "product_owner"
-    ],
-    "projectAdmin": true
-   },
-   {
-    "id": "22404476-5317-485a-94ee-9f16d53ec325",
-    "email": "bob@globex.example",
-    "displayName": "Bob Durand",
-    "roles": [
-     "business_analyst",
-     "requester"
-    ],
-    "projectAdmin": false
-   }
-  ],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705": {
    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
    "key": "MOB",
@@ -310,44 +289,27 @@
     }
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
-   "ruleSetVersion": 2,
-   "stages": [
-    {
-     "stage": "epic",
-     "problems": [
-      {
-       "position": 1,
-       "role": "sponsor",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "feature",
-     "problems": [
-      {
-       "position": 2,
-       "role": "tech_lead",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "functional_spec",
-     "problems": [
-      {
-       "position": 2,
-       "role": "solution_architect",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    }
-   ]
-  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
+   {
+    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "email": "alice@acme.example",
+    "displayName": "Alice Martin",
+    "roles": [
+     "product_owner"
+    ],
+    "projectAdmin": true
+   },
+   {
+    "id": "22404476-5317-485a-94ee-9f16d53ec325",
+    "email": "bob@globex.example",
+    "displayName": "Bob Durand",
+    "roles": [
+     "business_analyst",
+     "requester"
+    ],
+    "projectAdmin": false
+   }
+  ],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
    {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -826,6 +788,44 @@
     "updatedAt": "2026-12-21T07:27:27.104Z"
    }
   ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
+   "ruleSetVersion": 2,
+   "stages": [
+    {
+     "stage": "epic",
+     "problems": [
+      {
+       "position": 1,
+       "role": "sponsor",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "feature",
+     "problems": [
+      {
+       "position": 2,
+       "role": "tech_lead",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "functional_spec",
+     "problems": [
+      {
+       "position": 2,
+       "role": "solution_architect",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    }
+   ]
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/dashboard": {
    "totals": {
     "items": 34,
@@ -2732,22 +2732,6 @@
    "uncovered": null,
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
-   "available": true,
-   "reason": null,
-   "usage": {
-    "month": "2026-12-01",
-    "spentEur": 0.0002,
-    "limitEur": 50,
-    "warning": false,
-    "paused": false
-   }
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/reviews": {
    "versionNumber": 1,
    "status": "draft",
@@ -2765,6 +2749,22 @@
     "dueAt": null,
     "canInvite": true
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
+   "available": true,
+   "reason": null,
+   "usage": {
+    "month": "2026-12-01",
+    "spentEur": 0.0002,
+    "limitEur": 50,
+    "warning": false,
+    "paused": false
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/ai/suggestions": [],
@@ -3067,7 +3067,6 @@
     "user_story"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/approvers": {
    "ruleSetVersion": 2,
    "steps": [
@@ -3106,6 +3105,7 @@
     "Alice Martin"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/trace": {
    "item": {
     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
@@ -3181,11 +3181,6 @@
    ],
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
    "versionNumber": 1,
    "status": "approved",
@@ -3203,6 +3198,11 @@
     "dueAt": null,
     "canInvite": false
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/suggestions": [],
@@ -3621,11 +3621,6 @@
     "Alice Martin"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
    "versionNumber": 1,
    "status": "draft",
@@ -3643,6 +3638,11 @@
     "dueAt": null,
     "canInvite": true
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
@@ -4525,6 +4525,28 @@
   ],
   "/api/v1/audit-events?limit=50": {
    "events": [
+    {
+     "id": "4406d2ff-7ecd-4e2c-8db8-e6ea8c51f730",
+     "createdAt": "2026-12-22T07:55:43.376Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "sync_job.resolved",
+     "recordType": "SyncJob",
+     "recordId": "88277be6-3e40-44a4-8559-83cc6b1dc601",
+     "outcome": "success",
+     "correlationId": "a0373a6c-0a1c-4e60-bc88-9ca0570ac04b",
+     "details": {
+      "code": "ADO_NO_ACCESS",
+      "kind": "push_item",
+      "note": "Élément 1234 créé à la main",
+      "itemId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
     {
      "id": "6f6adf74-2143-4345-9ac9-614a2d7dafa7",
      "createdAt": "2026-12-22T06:11:10.749Z",
@@ -5555,32 +5577,9 @@
       "displayName": "Alice Martin",
       "email": "alice@acme.example"
      }
-    },
-    {
-     "id": "79564c89-e490-4e1a-bd96-3a872f5ed42d",
-     "createdAt": "2026-12-21T10:15:08.732Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "review.decided",
-     "recordType": "Item",
-     "recordId": "f7344572-93db-49e9-8196-36c3f33e5863",
-     "outcome": "success",
-     "correlationId": "cbb4b6da-c42c-4ec2-9571-e07d6e7b7e2e",
-     "details": {
-      "code": "BR-0023",
-      "steps": [
-       1
-      ],
-      "version": 1,
-      "decision": "approve"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
     }
    ],
-   "nextCursor": "79564c89-e490-4e1a-bd96-3a872f5ed42d"
+   "nextCursor": "055402e7-4cb1-491d-be6b-d619dab959dc"
   },
   "/api/v1/tenant/handoff": {
    "export": [
@@ -5750,6 +5749,13 @@
     "id": "33333333-3333-4333-8333-333333333333",
     "name": "Bank Process"
    }
-  ]
+  ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/sync-jobs?status=failed": {
+   "counts": {
+    "queued": 1,
+    "resolved": 1
+   },
+   "jobs": []
+  }
  }
 }

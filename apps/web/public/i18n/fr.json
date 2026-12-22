@@ -97,7 +97,9 @@
     "SECRET_MISSING": "Le secret enregistré est introuvable. Saisissez-le à nouveau dans les paramètres de l’entreprise.",
     "SECRET_STORE_NOT_CONFIGURED": "Le coffre de clés n’est pas configuré pour cette installation.",
     "MAPPING_REQUIRED": "Ce processus est personnalisé : associez d’abord chaque type et chaque champ.",
-    "MAPPING_INVALID": "L’association comporte des problèmes : voir les indications dans le tableau."
+    "MAPPING_INVALID": "L’association comporte des problèmes : voir les indications dans le tableau.",
+    "SYNC_NOT_FAILED": "Seule une synchronisation en échec peut être relancée ou marquée comme corrigée.",
+    "SYNC_ALREADY_WAITING": "La même synchronisation attend déjà son tour."
   },
   "shell": {
     "company": "Entreprise",
@@ -318,7 +320,10 @@
       "integration_tested": "Connexion Azure DevOps testée",
       "integration_disconnected": "Azure DevOps déconnecté",
       "project_ado_mapped": "Projet associé à Azure DevOps",
-      "project_ado_unmapped": "Association Azure DevOps supprimée"
+      "project_ado_unmapped": "Association Azure DevOps supprimée",
+      "sync_job_failed": "Échec de la synchronisation Azure DevOps",
+      "sync_job_retried": "Synchronisation relancée",
+      "sync_job_resolved": "Échec de synchronisation corrigé à la main"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -339,7 +344,8 @@
       "AiSuggestion": "Suggestion de l’IA",
       "AiFinding": "Constat de l’IA",
       "AgentHandoff": "Dossier de passation",
-      "IntegrationConnection": "Connexion d’intégration"
+      "IntegrationConnection": "Connexion d’intégration",
+      "SyncJob": "Tâche de synchronisation"
     }
   },
   "people": {
@@ -2015,6 +2021,76 @@
       "assignee": "Assigné à",
       "effort": "Effort",
       "remaining_work": "Travail restant"
+    }
+  },
+  "sync": {
+    "link": "État de la synchronisation",
+    "title": "Synchronisation avec Azure DevOps",
+    "back": "Retour à la correspondance Azure DevOps",
+    "intro": "Chaque envoi vers Azure DevOps et chaque lecture depuis Azure DevOps se font en arrière-plan, et sont réessayés d’eux-mêmes quand Azure DevOps est occupé ou injoignable. Ce qui demande votre aide est listé ici.",
+    "filter": "Afficher",
+    "all": "Tout",
+    "none": "Rien à afficher.",
+    "refresh": "Actualiser",
+    "counts": "{{failed}} en échec, {{waiting}} en attente, {{done}} terminées",
+    "status": {
+      "queued": "En attente",
+      "running": "En cours",
+      "succeeded": "Terminée",
+      "failed": "En échec",
+      "resolved": "Corrigée à la main"
+    },
+    "kind": {
+      "push_item": "Envoi vers Azure DevOps",
+      "pull_changes": "Lecture depuis Azure DevOps",
+      "link_item": "Lien vers un élément de travail"
+    },
+    "whole": "Tout le projet",
+    "attempts": "Essai {{n}} sur {{max}}",
+    "nextTry": "Prochain essai {{when}}",
+    "startedBy": "Lancée par {{name}}",
+    "what": "Ce qui n’a pas marché",
+    "fix": "Comment corriger",
+    "retry": "Relancer",
+    "markFixed": "Marquer comme corrigée",
+    "note": "Ce que vous avez fait",
+    "notePlaceholder": "Par exemple : élément de travail 1234 créé à la main",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "resolvedBy": "Corrigée par {{name}} : {{note}}",
+    "retried": "Remise en attente.",
+    "resolved": "Marquée comme corrigée.",
+    "code": {
+      "ADO_SIGN_IN_FAILED": "Azure DevOps a refusé la connexion de la plateforme.",
+      "ADO_NO_ACCESS": "Le compte de la plateforme n’a pas le droit de faire cela dans Azure DevOps.",
+      "ADO_NOT_FOUND": "Azure DevOps ne trouve pas le projet ou l’élément de travail.",
+      "ADO_UNREACHABLE": "Azure DevOps est injoignable.",
+      "ADO_ERROR": "Azure DevOps était occupé ou a eu un problème.",
+      "ADO_REJECTED": "Azure DevOps a refusé la modification.",
+      "NOT_CONNECTED": "L’entreprise n’est pas connectée à Azure DevOps.",
+      "SECRET_MISSING": "Le secret Azure DevOps est manquant.",
+      "SECRET_STORE_NOT_CONFIGURED": "Le coffre de secrets n’est pas configuré.",
+      "NOT_MAPPED": "Ce projet n’est relié à aucun projet Azure DevOps.",
+      "MAPPING_INVALID": "La correspondance ne correspond plus à Azure DevOps.",
+      "NO_HANDLER": "Ce type de synchronisation n’est pas encore disponible.",
+      "INTERNAL": "Un problème est survenu sur la plateforme.",
+      "other": "La synchronisation a échoué."
+    },
+    "steps": {
+      "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",
+      "ADO_NO_ACCESS": "Dans Azure DevOps, donnez au compte de la plateforme le rôle Contributor sur le projet (ou le droit de modifier les éléments de cette zone), puis Relancer.",
+      "ADO_NOT_FOUND": "Vérifiez la correspondance : le projet ou la zone a peut-être été renommé, ou l’élément supprimé. Corrigez, puis Relancer.",
+      "ADO_UNREACHABLE": "Elle est réessayée d’elle-même. Si l’échec persiste, consultez la page d’état d’Azure DevOps, puis Relancer.",
+      "ADO_ERROR": "Elle est réessayée d’elle-même. Si l’échec persiste, relancez plus tard.",
+      "ADO_REJECTED": "Lisez le message : souvent un champ obligatoire ou une valeur refusée par Azure DevOps. Corrigez la correspondance ou l’élément, puis Relancer, ou faites la modification à la main dans Azure DevOps et marquez-la comme corrigée.",
+      "NOT_CONNECTED": "Demandez à un administrateur de l’entreprise de connecter Azure DevOps dans Paramètres de l’entreprise, puis Relancer.",
+      "SECRET_MISSING": "Demandez à un administrateur de l’entreprise de saisir à nouveau le secret, puis Relancer.",
+      "SECRET_STORE_NOT_CONFIGURED": "Demandez à l’équipe plateforme de configurer le Key Vault, puis Relancer.",
+      "NOT_MAPPED": "Reliez ce projet sur la page de correspondance Azure DevOps, puis Relancer.",
+      "MAPPING_INVALID": "Ouvrez la page de correspondance Azure DevOps, corrigez les champs signalés, enregistrez, puis Relancer.",
+      "NO_HANDLER": "Rien à faire pour l’instant : marquez-la comme corrigée.",
+      "INTERNAL": "Relancez. Si l’échec persiste, donnez l’heure à l’équipe plateforme.",
+      "other": "Relancez. Si l’échec persiste, faites la modification à la main dans Azure DevOps et marquez-la comme corrigée."
     }
   }
 }

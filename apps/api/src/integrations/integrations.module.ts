@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TenancyModule } from '../tenancy/tenancy.module.js';
-import { ADO_CLIENT, APP_CONFIG, SECRET_STORE } from '../tokens.js';
+import { ADO_CLIENT, APP_CONFIG, SECRET_STORE, SYNC_HANDLERS } from '../tokens.js';
+import { SyncJobsController } from './sync/sync-jobs.controller.js';
+import { SyncJobsService } from './sync/sync-jobs.service.js';
 import type { AppConfig } from '../config.js';
 import { HttpAdoClient } from './azure-devops/ado-client.js';
 import { FakeAdoClient } from './azure-devops/fake-ado-client.js';
@@ -11,9 +13,12 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
   imports: [TenancyModule],
-  controllers: [AzureDevOpsController],
+  controllers: [AzureDevOpsController, SyncJobsController],
   providers: [
     AzureDevOpsService,
+    SyncJobsService,
+    // Sending (F6.2) and reading back (F6.3) add their handlers here.
+    { provide: SYNC_HANDLERS, useValue: {} },
     { provide: SECRET_STORE, useClass: ConfiguredSecretStore },
     {
       provide: ADO_CLIENT,
@@ -21,6 +26,6 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
       useFactory: (config: AppConfig) => (config.ADO_API === 'fake' ? new FakeAdoClient() : new HttpAdoClient(config)),
     },
   ],
-  exports: [AzureDevOpsService],
+  exports: [AzureDevOpsService, SyncJobsService],
 })
 export class IntegrationsModule {}

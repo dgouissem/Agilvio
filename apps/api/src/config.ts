@@ -99,6 +99,8 @@ const schema = z.object({
   SECRET_STORE_LOCAL_KEY: z.string().min(16).default('local-development-only-key'),
   /** live: dev.azure.com. fake: a stand-in organisation, for local development only. */
   ADO_API: z.enum(['live', 'fake']).default('live'),
+  /** How often the API runs due sync jobs (US-611); 0 turns it off. */
+  SYNC_JOB_SECONDS: z.coerce.number().int().min(0).max(3600).default(30),
   /** Longest wait for one Azure DevOps call. */
   ADO_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
 });

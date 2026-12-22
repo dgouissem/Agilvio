@@ -10,3 +10,5 @@ export const PROMPT_LIBRARY = Symbol('PROMPT_LIBRARY');
 export const SECRET_STORE = Symbol('SECRET_STORE');
 /** Calls to Azure DevOps (Epic 6). */
 export const ADO_CLIENT = Symbol('ADO_CLIENT');
+/** The sync job handlers, by kind (F6.4); sending and reading back add theirs. */
+export const SYNC_HANDLERS = Symbol('SYNC_HANDLERS');
