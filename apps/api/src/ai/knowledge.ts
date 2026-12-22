@@ -16,6 +16,8 @@ export interface StageKnowledge {
   title: string;
   guide: { purpose: string; writer: string; approver: string; tips: string; next: string };
   fields: Record<string, FieldKnowledge>;
+  /** The message of each check on Submit (US-514), "required" included. */
+  checks: Record<string, string>;
 }
 
 export type Knowledge = Record<string, StageKnowledge>;
@@ -48,6 +50,10 @@ export function extractKnowledge(i18n: Json): Knowledge {
         next: str(guide.next),
       },
       fields,
+      checks: {
+        required: str(obj(i18n.checks).required),
+        ...Object.fromEntries(Object.entries(obj(obj(i18n.checks)[stage])).map(([k, v]) => [k, str(v)])),
+      },
     };
   }
   return out;

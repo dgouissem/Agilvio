@@ -74,8 +74,122 @@
           }
         </div>
 
+
+        <div class="tool check-tools" role="group" aria-labelledby="ai-check-heading">
+          <h3 id="ai-check-heading">{{ t('aiHelp.check.title') }}</h3>
+          <div class="check-buttons">
+            <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="review()">
+              {{ busy() === 'review' ? t('aiHelp.working') : t('aiHelp.check.review') }}
+            </button>
+            @if (canEdit()) {
+              <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="complete()">
+                {{ busy() === 'complete' ? t('aiHelp.working') : t('aiHelp.check.complete') }}
+              </button>
+            }
+            @if (hasParent()) {
+              <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="compare()">
+                {{ busy() === 'compare' ? t('aiHelp.working') : t('aiHelp.check.compare') }}
+              </button>
+            }
+            <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="summarise()">
+              {{ busy() === 'summary' ? t('aiHelp.working') : t('aiHelp.check.summary') }}
+            </button>
+          </div>
+        </div>
+
         @if (error(); as key) {
           <p role="alert" class="error">{{ t(key) }}</p>
+        }
+
+        @if (findings(); as list) {
+          <div class="answer" role="status" aria-labelledby="ai-findings-heading">
+            <div class="answer-head">
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <strong id="ai-findings-heading">{{ t('aiHelp.findings.title', { count: list.length }) }}</strong>
+              <button mat-button type="button" (click)="findings.set(null)">{{ t('aiHelp.close') }}</button>
+            </div>
+            @if (!list.length) {
+              <p>{{ t('aiHelp.findings.none') }}</p>
+            }
+            <ul class="findings">
+              @for (f of list; track f.id) {
+                <li>
+                  <span class="kind kind-{{ f.kind }}">{{ t('aiHelp.findings.kinds.' + f.kind) }}</span>
+                  @if (f.field) {
+                    <button type="button" class="link" (click)="goTo(f.field)">{{ t(label(f.field)) }}</button>
+                  } @else {
+                    <span class="note">{{ t('aiHelp.findings.wholeItem') }}</span>
+                  }
+                  <span class="finding-text">{{ f.text }}</span>
+                  @if (f.suggestion) {
+                    <span class="note">{{ t('aiHelp.findings.fix', { fix: f.suggestion }) }}</span>
+                  }
+                  @if (canEdit()) {
+                    @if (dismissing()[f.id] !== undefined) {
+                      <form class="dismiss" (submit)="$event.preventDefault(); dismiss(f)">
+                        <mat-form-field subscriptSizing="dynamic">
+                          <mat-label>{{ t('aiHelp.findings.reason') }}</mat-label>
+                          <input matInput maxlength="500" [name]="'reason-' + f.id" [value]="dismissing()[f.id]" (input)="setReason(f.id, $any($event.target).value)" />
+                        </mat-form-field>
+                        <button mat-button type="submit" [disabled]="busy() !== null || dismissing()[f.id].trim().length < 3">{{ t('aiHelp.findings.confirm') }}</button>
+                        <button mat-button type="button" (click)="setReason(f.id, null)">{{ t('common.cancel') }}</button>
+                      </form>
+                    } @else {
+                      <button mat-button type="button" (click)="setReason(f.id, '')">{{ t('aiHelp.findings.dismiss') }}</button>
+                    }
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (comparison(); as c) {
+          <div class="answer" role="status" aria-labelledby="ai-compare-heading">
+            <div class="answer-head">
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <strong id="ai-compare-heading">{{ t('aiHelp.compare.title') }}</strong>
+              <span class="note">
+                {{ t('aiHelp.suggestion.sources') }}
+                @for (code of codes(c.sources); track code) { <span class="source">{{ code }}</span> }
+              </span>
+              <button mat-button type="button" (click)="comparison.set(null)">{{ t('aiHelp.close') }}</button>
+            </div>
+            <h4>{{ t('aiHelp.compare.notCovered') }}</h4>
+            <ul>
+              @for (p of c.notCovered; track $index) {
+                <li>{{ p.text }}@if (p.parentCode) { <span class="source">{{ p.parentCode }}</span> }</li>
+              } @empty { <li class="note">{{ t('aiHelp.compare.nothing') }}</li> }
+            </ul>
+            <h4>{{ t('aiHelp.compare.notInParent') }}</h4>
+            <ul>
+              @for (p of c.notInParent; track $index) {
+                <li>{{ p.text }}@if (p.field) { <button type="button" class="link" (click)="goTo(p.field)">{{ t(label(p.field)) }}</button> }</li>
+              } @empty { <li class="note">{{ t('aiHelp.compare.nothing') }}</li> }
+            </ul>
+            <p class="note">{{ t('aiHelp.compare.decide') }}</p>
+          </div>
+        }
+
+        @if (summary(); as sm) {
+          <div class="answer" role="status" aria-labelledby="ai-summary-heading">
+            <div class="answer-head">
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <strong id="ai-summary-heading">{{ t('aiHelp.summary.title', { count: sm.commentCount }) }}</strong>
+              <button mat-button type="button" (click)="summary.set(null)">{{ t('aiHelp.close') }}</button>
+            </div>
+            <ol>
+              @for (p of sm.points; track $index) {
+                <li>
+                  {{ p.text }}
+                  @for (id of p.commentIds; track id; let n = $index) {
+                    <a class="comment-link" [routerLink]="[]" [queryParams]="{ comment: id }">{{ t('aiHelp.summary.comment', { n: n + 1 }) }}</a>
+                  }
+                </li>
+              }
+            </ol>
+            <p class="note">{{ t('aiHelp.summary.unchanged') }}</p>
+          </div>
         }
 
         @if (answer(); as text) {
@@ -93,7 +207,7 @@
           <article class="suggestion" [attr.aria-label]="t('aiHelp.suggestion.label')">
             <header>
               <span class="badge">{{ t('aiHelp.badge') }}</span>
-              <strong>{{ s.kind === 'improve' && s.mode ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) }) : t('aiHelp.suggestion.draft') }}</strong>
+              <strong>{{ s.kind === 'improve' && s.mode ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) }) : t('aiHelp.suggestion.' + s.kind) }}</strong>
               <span class="note">
                 {{ t('aiHelp.suggestion.sources') }}
                 @for (code of sourceCodes(s); track code) {

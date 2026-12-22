@@ -24,9 +24,9 @@ import { fieldText, stageText, type Knowledge } from '../knowledge.js';
 import { draftableFields, fieldsText, improvableField, itemText, readDraftAnswer, shapeFor, valueText, type DraftableField } from './fields.js';
 import { readStyle, styleInput, styleText } from './style.js';
 
-type Lang = 'en' | 'fr';
-const LANGUAGE_NAME: Record<Lang, string> = { en: 'English', fr: 'French' };
-const lang = (l: string): Lang => (l === 'fr' ? 'fr' : 'en');
+export type Lang = 'en' | 'fr';
+export const LANGUAGE_NAME: Record<Lang, string> = { en: 'English', fr: 'French' };
+export const lang = (l: string): Lang => (l === 'fr' ? 'fr' : 'en');
 
 /** Versions a person can still change (as on the item page). */
 const EDITABLE = new Set(['draft', 'changes_requested']);
@@ -85,9 +85,9 @@ const SUGGESTION_SELECT = {
   createdAt: true,
 } as const;
 
-interface Editable {
+export interface Editable {
   item: { id: string; code: string; title: string; stage: Stage };
-  version: { number: number; contentLanguage: string; data: Record<string, unknown> };
+  version: { number: number; status: string; contentLanguage: string; data: Record<string, unknown> };
   form: FormDefinition;
   knowledge: Knowledge[string];
 }
@@ -191,7 +191,30 @@ export class AiDraftingService {
       fields = all.filter((f) => !valueText(version.data[f.key]));
     }
     if (!fields.length) throw new ConflictException({ code: 'NOTHING_TO_DRAFT' });
+    return this.runDraft(ctx, projectId, editable, fields, { kind: 'draft', promptId: 'draft-item', replaces: input.replaces });
+  }
 
+  /**
+   * US-511: more acceptance criteria (Given / When / Then), dependencies and
+   * open questions. The suggestion adds to what is there; nothing is added
+   * until the person accepts it.
+   */
+  async complete(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(z.object({ replaces: z.uuid().optional() }), raw);
+    const editable = await this.loadEditable(ctx, projectId, itemId);
+    const keys = COMPLETION_FIELDS[editable.item.stage];
+    const fields = draftableFields(editable.form).filter((f) => keys.includes(f.key));
+    return this.runDraft(ctx, projectId, editable, fields, { kind: 'complete', promptId: 'suggest-completion', replaces: input.replaces });
+  }
+
+  private async runDraft(
+    ctx: TenantContext,
+    projectId: string,
+    editable: Editable,
+    fields: DraftableField[],
+    how: { kind: 'draft' | 'complete'; promptId: string; replaces?: string },
+  ) {
+    const { item, version, form, knowledge } = editable;
     const parents = await this.approvedParents(ctx, projectId, item.stage, version.data);
     if (FROM_PARENT[item.stage] && !parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
     const language = lang(version.contentLanguage);
@@ -200,10 +223,10 @@ export class AiDraftingService {
       { kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number },
     ];
     const result = await this.ai.run(ctx, {
-      purpose: 'draft',
-      promptId: 'draft-item',
+      purpose: how.kind,
+      promptId: how.promptId,
       projectId,
-      itemId,
+      itemId: item.id,
       stage: item.stage,
       sources,
       values: {
@@ -220,14 +243,17 @@ export class AiDraftingService {
     });
     const answer = result.finish === 'refused' ? null : readDraftAnswer(result.text, fields);
     refusedOrEmpty(result, answer && (Object.keys(answer.values).length || answer.openQuestions.length) ? 'ok' : '');
+    const original = Object.fromEntries(fields.flatMap((f) => (version.data[f.key] === undefined ? [] : [[f.key, version.data[f.key]]])));
+    // Completion adds entries: the suggested value is what is there plus the new ones.
+    const proposed = how.kind === 'complete' ? addEntries(original, answer!.values) : answer!.values;
     return this.saveSuggestion(ctx, editable, projectId, result, {
-      kind: 'draft',
+      kind: how.kind,
       fieldKeys: fields.map((f) => f.key),
-      original: Object.fromEntries(fields.flatMap((f) => (version.data[f.key] === undefined ? [] : [[f.key, version.data[f.key]]]))),
-      proposed: answer!.values,
+      original,
+      proposed,
       openQuestions: answer!.openQuestions,
       sources,
-      replaces: input.replaces,
+      replaces: how.replaces,
     });
   }
 
@@ -344,7 +370,18 @@ export class AiDraftingService {
   }
 
   /** The item and its current version, if this person may change it now (as for a draft save). */
-  private async loadEditable(ctx: TenantContext, projectId: string, itemId: string): Promise<Editable> {
+  /** For AI services in this folder: the item, if this person may change it now. */
+  async loadEditable(ctx: TenantContext, projectId: string, itemId: string): Promise<Editable> {
+    return this.loadItem(ctx, projectId, itemId, 'edit');
+  }
+
+  /**
+   * The item's current version. "view": anyone who may read the stage
+   * (checks, comparison, summaries). "edit": the owner or a contributor of an
+   * open version (drafting). "editor": the owner or a contributor, whatever
+   * the status (dismissing a finding).
+   */
+  async loadItem(ctx: TenantContext, projectId: string, itemId: string, need: 'view' | 'edit' | 'editor'): Promise<Editable> {
     const found = await this.db.withTenant(ctx, (tx) =>
       tx.item.findFirst({
         where: { id: itemId, projectId },
@@ -365,14 +402,16 @@ export class AiDraftingService {
     const version = found?.versions[0];
     if (!found || !version || !(STAGES as readonly string[]).includes(found.stage)) throw new NotFoundException({ code: 'NOT_FOUND' });
     const stage = found.stage as Stage;
-    await this.permissions.assertProject(ctx, projectId, 'edit', stage);
-    if (found.ownerId !== ctx.userId && !version.contributorIds.includes(ctx.userId)) throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
-    if (!EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
+    await this.permissions.assertProject(ctx, projectId, need === 'view' ? 'view' : 'edit', stage);
+    if (need !== 'view') {
+      if (found.ownerId !== ctx.userId && !version.contributorIds.includes(ctx.userId)) throw new ForbiddenException({ code: 'NOT_AN_EDITOR' });
+      if (need === 'edit' && !EDITABLE.has(version.status)) throw new ConflictException({ code: 'NOT_EDITABLE', status: version.status });
+    }
     const form = formVersion(version.formKey, version.formVersion);
     if (!form) throw new NotFoundException({ code: 'NOT_FOUND' });
     return {
       item: { id: found.id, code: found.code, title: found.title, stage },
-      version: { number: version.number, contentLanguage: version.contentLanguage, data: (version.data ?? {}) as Record<string, unknown> },
+      version: { number: version.number, status: version.status, contentLanguage: version.contentLanguage, data: (version.data ?? {}) as Record<string, unknown> },
       form,
       knowledge: KNOWLEDGE[lang(version.contentLanguage)][stage],
     };
@@ -383,7 +422,7 @@ export class AiDraftingService {
    * (an Epic's business requests for a Feature). A parent with no approved
    * version is left out: drafts are never a source (US-506, US-516).
    */
-  private async approvedParents(ctx: TenantContext, projectId: string, stage: Stage, data: Record<string, unknown>) {
+  async approvedParents(ctx: TenantContext, projectId: string, stage: Stage, data: Record<string, unknown>) {
     const out: (AiItemMaterial & { code: string })[] = [];
     const seen = new Set<string>();
     let level = parentIds(stage, data);
@@ -406,7 +445,7 @@ export class AiDraftingService {
     return out;
   }
 
-  private materialText(m: AiItemMaterial, language: Lang) {
+  materialText(m: AiItemMaterial, language: Lang) {
     const k = KNOWLEDGE[language][m.stage];
     const form = formVersionFor(m);
     const body = form ? itemText(m.data, form, k.fields) : '';
@@ -419,7 +458,7 @@ export class AiDraftingService {
     projectId: string,
     result: AiResult,
     s: {
-      kind: 'draft' | 'improve';
+      kind: 'draft' | 'improve' | 'complete';
       mode?: string;
       fieldKeys: string[];
       original: Record<string, unknown>;
@@ -461,13 +500,47 @@ export class AiDraftingService {
   }
 }
 
+/**
+ * US-511: where each stage collects acceptance criteria, dependencies and
+ * open questions. Dependencies are also listed as open questions
+ * ("Depends on …"), since they become records only when a person adds them.
+ */
+export const COMPLETION_FIELDS: Record<Stage, string[]> = {
+  business_request: ['success_measures', 'assumptions', 'constraints'],
+  epic: ['success_measures', 'assumptions'],
+  feature: ['acceptance_conditions', 'business_rules', 'open_questions'],
+  functional_spec: ['exceptions', 'nfrs', 'open_questions'],
+  user_story: ['acceptance_criteria'],
+};
+
+/** Existing entries first, then the new ones that are not already there. */
+function addEntries(original: Record<string, unknown>, added: Record<string, unknown>) {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(added)) {
+    const before = Array.isArray(original[key]) ? (original[key] as unknown[]) : [];
+    const seen = new Set(before.map(sameEntry));
+    const fresh = (Array.isArray(value) ? value : []).filter((v) => !seen.has(sameEntry(v)));
+    if (fresh.length) out[key] = [...before, ...fresh];
+  }
+  return out;
+}
+
+/** An entry compared without case, spacing or column order (the database reorders JSON keys). */
+function sameEntry(v: unknown): string {
+  if (typeof v === 'string') return v.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (v && typeof v === 'object') {
+    return JSON.stringify(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sameEntry(x)]));
+  }
+  return JSON.stringify(v);
+}
+
 /** The approved version's own form: the data was saved against it. */
 function formVersionFor(m: AiItemMaterial) {
   return formVersion(m.stage, m.formVersion);
 }
 
 /** A refusal or an answer the platform can't use is an error the person sees, with the request id. */
-function refusedOrEmpty(result: AiResult, usable: string) {
+export function refusedOrEmpty(result: AiResult, usable: string) {
   if (result.finish === 'refused') throw new UnprocessableEntityException({ code: 'AI_REFUSED', requestId: result.requestId });
   if (!usable) throw new BadGatewayException({ code: 'AI_UNREADABLE_ANSWER', requestId: result.requestId });
 }

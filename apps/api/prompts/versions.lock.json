@@ -1,8 +1,13 @@
 {
   "blind-test-draft@1": "aeee89a60fbf76da0dd346f2dab99e51e2c623af590c36e82f5b0dd7751c5217",
+  "compare-parent@1": "e17b3b86dbbeac24dfd7813052b18ea4859e42463b7c24c7f6a02fb85b6ca2b1",
   "connection-test@1": "7f41a746d28c78cc6f7ee45069c6593a0929a497b860ec27aed3350e710441bf",
   "draft-item@1": "1595feb3c864f84d889786d540e71472d944a11ee562ebb1c9d4d3495a0d0f9f",
+  "explain-checks@1": "2c705d5af11015c1f58d9b546145d6d99387a5f2d4df44d11165b4b326047a9c",
   "explain-stage@1": "07c0f7cae7e5403060e59968a397bd939005b8ad9b8a07876e6a6712f250ddf6",
   "house-rules@1": "d71c67e0d3037e9181d04ac3a3d18412912262cd6a5474f80259d6d4c0f7440c",
-  "improve-text@1": "a0ce81a3438620368df765fa345cf1abb7235a6fbaa702bb459c5fea97586823"
+  "improve-text@1": "a0ce81a3438620368df765fa345cf1abb7235a6fbaa702bb459c5fea97586823",
+  "quality-review@1": "82c8fc73b71c6d1fe2d94b5e4c6a3a01fbfdf6ebcff63d52e539b1e8eacbe772",
+  "suggest-completion@1": "8f072df050f2f79a76e4327b4a227ca5a0dee8ff102c6bc01487e12044385d35",
+  "summarise-comments@1": "19214f9debfb673e2d36f96016b002d874ffa5a260caa23b84db50b70e2040a9"
 }

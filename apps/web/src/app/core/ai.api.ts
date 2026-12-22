@@ -65,7 +65,7 @@ export interface AiSource {
 /** What the AI proposed for an item (US-508); open until the person decides. */
 export interface AiSuggestion {
   id: string;
-  kind: 'draft' | 'improve';
+  kind: 'draft' | 'improve' | 'complete';
   mode: 'clearer' | 'shorter' | 'more_precise' | null;
   aiRequestId: string;
   versionNumber: number;
@@ -85,6 +85,33 @@ export interface AiDecision {
   acceptedFields: string[];
   edited: boolean;
   applied: Record<string, unknown> | null;
+}
+
+/** What the AI quality review found (US-510). */
+export interface AiFinding {
+  id: string;
+  versionNumber: number;
+  kind: 'missing' | 'vague' | 'contradictory' | 'duplicate' | 'glossary';
+  field: string | null;
+  text: string;
+  suggestion: string | null;
+  status: string;
+  createdAt: string;
+}
+
+/** US-512 */
+export interface AiComparison {
+  notCovered: { text: string; parentCode: string | null }[];
+  notInParent: { text: string; field: string | null }[];
+  sources: AiSource[];
+  usage: AiUsage;
+}
+
+/** US-513 */
+export interface AiCommentSummary {
+  commentCount: number;
+  points: { text: string; commentIds: string[] }[];
+  usage: AiUsage;
 }
 
 export type ImproveMode = 'clearer' | 'shorter' | 'more_precise';
@@ -189,6 +216,45 @@ export class AiApi {
   decide(projectId: string, itemId: string, suggestionId: string, body: { decision: 'accept' | 'reject'; fields?: string[]; values?: Record<string, unknown> }) {
     return firstValueFrom(
       this.http.post<AiDecision>(`${this.api}/projects/${projectId}/items/${itemId}/ai/suggestions/${suggestionId}/decision`, body),
+    );
+  }
+
+  private itemUrl(projectId: string, itemId: string, path: string) {
+    return `${this.api}/projects/${projectId}/items/${itemId}/ai/${path}`;
+  }
+
+  /** US-510 */
+  review(projectId: string, itemId: string, language: string) {
+    return firstValueFrom(this.http.post<{ findings: AiFinding[]; usage: AiUsage }>(this.itemUrl(projectId, itemId, 'review'), { language }));
+  }
+
+  findings(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<AiFinding[]>(this.itemUrl(projectId, itemId, 'findings')));
+  }
+
+  dismissFinding(projectId: string, itemId: string, findingId: string, reason: string) {
+    return firstValueFrom(this.http.post<{ id: string }>(this.itemUrl(projectId, itemId, `findings/${findingId}/dismiss`), { reason }));
+  }
+
+  /** US-511 */
+  complete(projectId: string, itemId: string, body: { replaces?: string } = {}) {
+    return firstValueFrom(this.http.post<AiSuggestion>(this.itemUrl(projectId, itemId, 'complete'), body));
+  }
+
+  /** US-512 */
+  compare(projectId: string, itemId: string, language: string) {
+    return firstValueFrom(this.http.post<AiComparison>(this.itemUrl(projectId, itemId, 'compare'), { language }));
+  }
+
+  /** US-513 */
+  summariseComments(projectId: string, itemId: string, language: string) {
+    return firstValueFrom(this.http.post<AiCommentSummary>(this.itemUrl(projectId, itemId, 'comments-summary'), { language }));
+  }
+
+  /** US-514 */
+  explainChecks(projectId: string, itemId: string, language: string, findings: { check: string; field: string; severity: 'error' | 'warning' }[]) {
+    return firstValueFrom(
+      this.http.post<{ explanations: (string | null)[] }>(this.itemUrl(projectId, itemId, 'explain-checks'), { language, findings }),
     );
   }
 

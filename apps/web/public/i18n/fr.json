@@ -81,7 +81,9 @@
     "ALREADY_DECIDED": "Cette suggestion a déjà été traitée.",
     "SUGGESTION_OUTDATED": "L’élément a une nouvelle version depuis cette suggestion. Redemandez.",
     "NOT_IN_SUGGESTION": "Ce champ ne fait pas partie de cette suggestion.",
-    "UNKNOWN_FIELD": "Ce champ n’existe pas dans ce formulaire."
+    "UNKNOWN_FIELD": "Ce champ n’existe pas dans ce formulaire.",
+    "NO_OPEN_COMMENTS": "Il n’y a aucun commentaire ouvert à résumer.",
+    "FINDING_CLOSED": "Ce constat a déjà été écarté ou remplacé par une vérification plus récente."
   },
   "shell": {
     "company": "Entreprise",
@@ -293,7 +295,8 @@
       "project_ai_switched": "IA activée ou désactivée pour un projet",
       "tenant_ai_limit_changed": "Limite mensuelle d'IA modifiée",
       "tenant_ai_style_changed": "Style de rédaction IA modifié",
-      "ai_suggestion_decided": "Suggestion de l’IA traitée"
+      "ai_suggestion_decided": "Suggestion de l’IA traitée",
+      "ai_finding_dismissed": "Constat de l’IA écarté"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -311,7 +314,8 @@
       "ApprovalRuleSet": "Règles d'approbation",
       "ProjectRecord": "Risque, dépendance ou décision",
       "Export": "Export",
-      "AiSuggestion": "Suggestion de l’IA"
+      "AiSuggestion": "Suggestion de l’IA",
+      "AiFinding": "Constat de l’IA"
     }
   },
   "people": {
@@ -1724,7 +1728,12 @@
       "blind_test": "Test à l'aveugle des fournisseurs",
       "explain": "Expliquer une étape ou un champ",
       "draft": "Rédaction",
-      "improve": "Amélioration d’un texte"
+      "improve": "Amélioration d’un texte",
+      "quality_review": "Vérification de qualité",
+      "complete": "Critères et questions proposés",
+      "compare_parent": "Comparaison avec le parent",
+      "summarise_comments": "Résumé des commentaires",
+      "explain_checks": "Résultats des contrôles expliqués"
     },
     "outcomes": {
       "ok": "Réponse reçue",
@@ -1811,7 +1820,46 @@
       "again": "Redemander",
       "acceptSelected": "Accepter la sélection ({{count}})",
       "acceptAll": "Tout accepter",
-      "accept": "Accepter"
+      "accept": "Accepter",
+      "complete": "Ajouts proposés"
+    },
+    "check": {
+      "title": "Vérifier avec l’IA",
+      "review": "Vérifier la qualité",
+      "complete": "Proposer critères et questions",
+      "compare": "Comparer au parent",
+      "summary": "Résumer les commentaires"
+    },
+    "findings": {
+      "title": "Constats de qualité ({{count}})",
+      "none": "L’IA n’a rien relevé.",
+      "wholeItem": "Tout l’élément",
+      "fix": "Correction : {{fix}}",
+      "reason": "Pourquoi l’écarter ?",
+      "confirm": "Écarter",
+      "dismiss": "Écarter…",
+      "kinds": {
+        "missing": "Manquant",
+        "vague": "Vague",
+        "contradictory": "Contradiction",
+        "duplicate": "Doublon",
+        "glossary": "Glossaire"
+      }
+    },
+    "compare": {
+      "title": "Comparaison avec les éléments parents approuvés",
+      "notCovered": "Dans le parent, non couvert ici",
+      "notInParent": "Ici, absent du parent",
+      "nothing": "Rien trouvé.",
+      "decide": "Un écart peut être voulu : le relecteur décide."
+    },
+    "summary": {
+      "title": "Ce que demandent les commentaires ouverts ({{count}} commentaires)",
+      "comment": "commentaire {{n}}",
+      "unchanged": "Les commentaires eux-mêmes ne sont pas modifiés."
+    },
+    "plain": {
+      "button": "Expliquer simplement"
     }
   }
 }

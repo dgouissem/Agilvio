@@ -1,8 +1,9 @@
 # AI help: provider, switches, prompts and the blind test
 
 Release 2, Epic 5. This page covers F5.1 (US-501 to US-504), F5.5 (US-516
-to US-519) and F5.2 drafting help (US-505 to US-509). Later Features (checks,
-translation) build on the same pieces.
+to US-519), F5.2 drafting help (US-505 to US-509) and F5.3 quality checks
+(US-510 to US-514). Later Features (translation, agent hand-off) build on the
+same pieces.
 
 ## How it fits together
 
@@ -184,3 +185,39 @@ Errors the screen shows: `NO_APPROVED_PARENT`, `NOTHING_TO_DRAFT`,
 could not be read), `AI_REFUSED` (422, the provider declined),
 `SUGGESTION_OUTDATED` (the item has a new version since). Every one of these
 requests is still logged in `ai_requests` with its cost.
+
+## Quality checks (F5.3, US-510 to US-514)
+
+The AI help panel has a "Check with AI" row. Code: `apps/api/src/ai/quality/`.
+
+- **Check quality (US-510).** Anyone who may read the item. The AI looks for
+  missing, vague, contradictory or duplicate requirements, and glossary terms
+  used with another meaning (the US-509 glossary). Each finding points to its
+  field (or the whole item) and is stored in `ai_findings`; a new check
+  replaces the open findings of the previous one. The owner or a contributor
+  dismisses a finding with a reason (audited as `ai_finding.dismissed`; a
+  trigger keeps closed findings unchanged). Prompt `quality-review`.
+- **Suggest criteria and questions (US-511).** For the owner or a
+  contributor of an open draft: more acceptance criteria (Given / When /
+  Then rows for stories, "Given … when … then …" entries for Features), rules
+  or exceptions, and open questions; dependencies come as "Depends on: …"
+  open questions. It is a suggestion of kind `complete` in the same panel:
+  the suggested value is the existing entries plus the new ones, and nothing
+  is added until the person accepts. Fields per stage:
+  `COMPLETION_FIELDS` in `drafting.service.ts`. Prompt `suggest-completion`.
+- **Compare with parent (US-512).** For reviewers and anyone who may read
+  the item: what the approved parents say that the item does not cover, and
+  what the item says that the parents do not. Needs an approved parent
+  (`NO_APPROVED_PARENT`). Not stored. Prompt `compare-parent`.
+- **Summarise comments (US-513).** The open comment threads (resolved ones
+  left out) as a short list of what to fix; each point links to its
+  comments, which open highlighted on the item page. The comments are only
+  read. Prompt `summarise-comments`.
+- **Check results in plain words (US-514).** After "Check" or a stopped
+  Submit, "Explain in plain words" shows an explanation under each error and
+  warning, from the check's own message, the field help and the item.
+  Prompt `explain-checks`; the check messages are part of the generated
+  knowledge text.
+
+All of these answer in JSON; an answer the platform can't read is
+`AI_UNREADABLE_ANSWER` (502), still logged with its cost.
