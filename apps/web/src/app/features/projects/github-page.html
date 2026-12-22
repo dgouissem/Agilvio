@@ -65,6 +65,24 @@
       @if (s.mapping.promptsPublishedAt) {
         <p class="hint">{{ t('github.mapping.promptsPublishedAt', { when: (s.mapping.promptsPublishedAt | date: 'short') }) }}</p>
       }
+
+      <h2>{{ t('github.code.title') }}</h2>
+      <p>{{ t('github.code.intro', { repository: s.mapping.repositoryFullName }) }}</p>
+      <fieldset class="code-repos">
+        <legend>{{ t('github.code.legend') }}</legend>
+        @for (r of s.repositories; track r.id) {
+          @if (r.id !== s.mapping.repositoryId) {
+            <mat-checkbox [checked]="codeRepositories().includes(r.id)" (change)="toggleCode(r.id, $event.checked)">{{ r.fullName }}</mat-checkbox>
+          }
+        }
+      </fieldset>
+      <div class="actions">
+        <button mat-stroked-button type="button" [disabled]="busy()" (click)="saveCode()">{{ t('github.code.save') }}</button>
+        <button mat-button type="button" [disabled]="busy()" (click)="scan()">{{ t('code.scan') }}</button>
+      </div>
+      @if (s.mapping.codeScannedAt) {
+        <p class="hint">{{ t('code.scannedAt', { when: (s.mapping.codeScannedAt | date: 'short') }) }}</p>
+      }
     }
     @if (saved()) {
       <p role="status">{{ t('github.mapping.saved') }}</p>

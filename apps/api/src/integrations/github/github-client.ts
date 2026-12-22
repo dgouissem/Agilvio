@@ -46,6 +46,12 @@ export interface GitHubPull {
   merged: boolean;
 }
 
+/** A pull request as code links (F7.3) see it: its title and head branch hold item codes. */
+export interface GitHubPullInfo extends GitHubPull {
+  title: string;
+  branch: string;
+}
+
 /** The GitHub calls the connection (F7.1) and publishing (F7.2) need; code links (F7.3) add theirs. */
 export interface GitHubClient {
   /** The App is set up on this platform (id, key, client id and secret). */
@@ -73,9 +79,18 @@ export interface GitHubClient {
   /** The open pull request from this branch into base, if any. */
   openPull(installationId: number, repo: string, branch: string, base: string): Promise<GitHubPull | null>;
   createPull(installationId: number, repo: string, input: { title: string; body: string; branch: string; base: string }): Promise<GitHubPull>;
+
+  // ----- F7.3: finding code for items -----
+  /** The most recently updated pull requests, open or not (at most `limit`). */
+  pulls(installationId: number, repo: string, limit: number): Promise<GitHubPullInfo[]>;
+  /** One pull request, or null when there is none with this number. */
+  pull(installationId: number, repo: string, number: number): Promise<GitHubPullInfo | null>;
+  /** Branch names (at most `limit`). */
+  branches(installationId: number, repo: string, limit: number): Promise<string[]>;
 }
 
-type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null };
+type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null; title?: string; head?: { ref?: string } };
+const toPullInfo = (p: PullBody): GitHubPullInfo => ({ ...toPull(p), title: String(p.title ?? '').slice(0, 500), branch: String(p.head?.ref ?? '') });
 const toPull = (p: PullBody): GitHubPull => ({ number: p.number, url: p.html_url, state: p.state, merged: Boolean(p.merged_at) });
 /** owner/name, each part escaped. */
 const repoPath = (repo: string) => repo.split('/').map(encodeURIComponent).join('/');
@@ -203,6 +218,39 @@ export class HttpGitHubClient implements GitHubClient {
       body: { title: input.title, body: input.body, head: input.branch, base: input.base, maintainer_can_modify: true },
     });
     return toPull(body);
+  }
+
+  async pulls(installationId: number, repo: string, limit: number) {
+    const auth = await this.auth(installationId);
+    const out: GitHubPullInfo[] = [];
+    for (let page = 1; out.length < limit && page <= 10; page++) {
+      const q = new URLSearchParams({ state: 'all', sort: 'updated', direction: 'desc', per_page: '100', page: String(page) });
+      const { body } = await this.call<PullBody[]>(`/repos/${repoPath(repo)}/pulls?${q}`, auth);
+      out.push(...body.map(toPullInfo));
+      if (body.length < 100) break;
+    }
+    return out.slice(0, limit);
+  }
+
+  async pull(installationId: number, repo: string, number: number) {
+    try {
+      const { body } = await this.call<PullBody>(`/repos/${repoPath(repo)}/pulls/${number}`, await this.auth(installationId));
+      return toPullInfo(body);
+    } catch (e) {
+      if (e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND') return null;
+      throw e;
+    }
+  }
+
+  async branches(installationId: number, repo: string, limit: number) {
+    const auth = await this.auth(installationId);
+    const out: string[] = [];
+    for (let page = 1; out.length < limit && page <= 10; page++) {
+      const { body } = await this.call<{ name: string }[]>(`/repos/${repoPath(repo)}/branches?per_page=100&page=${page}`, auth);
+      out.push(...body.map((b) => b.name));
+      if (body.length < 100) break;
+    }
+    return out.slice(0, limit);
   }
 
   private async auth(installationId: number) {

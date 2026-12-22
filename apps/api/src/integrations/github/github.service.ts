@@ -448,8 +448,10 @@ export class GitHubService {
     };
   }
 
-  private presentMapping(m: { repositoryId: bigint; repositoryFullName: string; branch: string; folder: string; publishPrompts: boolean; promptsPublishedAt: Date | null; updatedAt: Date }) {
+  private presentMapping(m: { repositoryId: bigint; repositoryFullName: string; branch: string; folder: string; publishPrompts: boolean; promptsPublishedAt: Date | null; codeRepositories: unknown; codeScannedAt: Date | null; updatedAt: Date }) {
     return {
+      codeRepositories: (m.codeRepositories as { id: number; fullName: string }[] | null) ?? [],
+      codeScannedAt: m.codeScannedAt,
       publishPrompts: m.publishPrompts,
       promptsPublishedAt: m.promptsPublishedAt,
       repositoryId: Number(m.repositoryId),

@@ -34,6 +34,8 @@ export class GitHubPage {
   protected readonly error = signal<string | null>(null);
   protected readonly saved = signal(false);
   protected readonly publishPrompts = signal(false);
+  /** US-707: the chosen repositories that hold the project's code. */
+  protected readonly codeRepositories = signal<number[]>([]);
   protected readonly notice = signal<{ key: string; params?: Record<string, unknown> } | null>(null);
 
   protected readonly defaultBranch = computed(() => this.state()?.repositories.find((r) => r.id === this.repositoryId())?.defaultBranch ?? '');
@@ -64,6 +66,28 @@ export class GitHubPage {
     this.branch.set(s.mapping?.branch ?? '');
     this.folder.set(s.mapping?.folder ?? '');
     this.publishPrompts.set(s.mapping?.publishPrompts ?? false);
+    this.codeRepositories.set((s.mapping?.codeRepositories ?? []).map((r) => r.id));
+  }
+
+  protected toggleCode(id: number, on: boolean) {
+    this.codeRepositories.update((ids) => (on ? [...new Set([...ids, id])] : ids.filter((x) => x !== id)));
+  }
+
+  /** US-707: saves the code repositories; a search for item codes follows. */
+  protected async saveCode() {
+    await this.run(async () => {
+      await this.api.saveCodeRepositories(this.id(), this.codeRepositories());
+      this.show(await this.api.mapping(this.id()));
+      this.notice.set({ key: 'github.code.saved' });
+    });
+  }
+
+  protected async scan() {
+    await this.run(async () => {
+      const r = await this.api.scan(this.id());
+      this.show(await this.api.mapping(this.id()));
+      this.notice.set({ key: 'github.code.scanned', params: { linked: r.linked, updated: r.updated } });
+    });
   }
 
   /** Publishes the approved items not on GitHub yet. */

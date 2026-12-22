@@ -77,7 +77,7 @@ export interface SyncJob {
   id: string;
   itemId: string | null;
   item: { code: string; title: string } | null;
-  kind: 'push_item' | 'pull_changes' | 'link_item';
+  kind: 'push_item' | 'pull_changes' | 'link_item' | 'publish_github' | 'publish_prompts' | 'scan_code';
   status: SyncStatus;
   attempts: number;
   maxAttempts: number;

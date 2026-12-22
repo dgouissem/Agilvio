@@ -69,10 +69,27 @@ export class TraceService {
         orderBy: { createdAt: 'asc' },
       });
 
+      const up = grow(itemId, parentsOf, 0, new Set([itemId]));
+      const down = grow(itemId, (id) => children.get(id) ?? [], 0, new Set([itemId]));
+
+      // US-708: traceability goes on to code, the branches and pull requests linked to each item shown.
+      const shown = new Set<string>([itemId]);
+      const collect = (t: Tree[]) => t.forEach((n) => (shown.add(n.id), collect(n.children)));
+      collect(up);
+      collect(down);
+      const codeLinks = await tx.codeLink.findMany({
+        where: { itemId: { in: [...shown] }, dismissedAt: null },
+        orderBy: [{ kind: 'desc' }, { stateChangedAt: 'desc' }],
+        select: { itemId: true, kind: true, repositoryFullName: true, number: true, branch: true, title: true, state: true, url: true },
+      });
+      const code: Record<string, { kind: string; repository: string; number: number | null; branch: string; title: string | null; state: string; url: string }[]> = {};
+      for (const { itemId: id, repositoryFullName: repository, ...rest } of codeLinks) (code[id] ??= []).push({ repository, ...rest });
+
       return {
         item: node(self),
-        up: grow(itemId, parentsOf, 0, new Set([itemId])),
-        down: grow(itemId, (id) => children.get(id) ?? [], 0, new Set([itemId])),
+        up,
+        down,
+        code,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))
           .map((l) => {

@@ -78,6 +78,7 @@ model Tenant {
   integrationConnections IntegrationConnection[]
   adoProjectMappings AdoProjectMapping[]
   githubProjectMappings GitHubProjectMapping[]
+  codeLinks CodeLink[]
 
   @@map("tenants")
 }
@@ -165,6 +166,7 @@ model Project {
   syncJobs SyncJob[]
   adoMapping AdoProjectMapping?
   githubMapping GitHubProjectMapping?
+  codeLinks CodeLink[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -316,6 +318,7 @@ model Item {
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
+  codeLinks     CodeLink[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -960,6 +963,9 @@ model GitHubProjectMapping {
   publishPrompts     Boolean   @default(false) @map("publish_prompts")
   promptsCommit      String?   @map("prompts_commit")
   promptsPublishedAt DateTime? @map("prompts_published_at") @db.Timestamptz(3)
+  /// US-707: [{id, fullName}] of chosen repositories that hold this project's code.
+  codeRepositories   Json      @default("[]") @map("code_repositories")
+  codeScannedAt      DateTime? @map("code_scanned_at") @db.Timestamptz(3)
   createdById        String   @map("created_by") @db.Uuid
   createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedById        String   @map("updated_by") @db.Uuid
@@ -1090,4 +1096,41 @@ model AdoProposal {
 
   @@index([tenantId, itemId, status])
   @@map("ado_proposals")
+}
+
+/// US-707/US-708: a branch or pull request linked to an item, found by the
+/// item's code in its name or title ("auto") or added by a person ("manual").
+/// A removed link stays dismissed so the next search does not add it again.
+model CodeLink {
+  id                 String    @id @default(uuid()) @db.Uuid
+  tenantId           String    @map("tenant_id") @db.Uuid
+  projectId          String    @map("project_id") @db.Uuid
+  itemId             String    @map("item_id") @db.Uuid
+  repositoryId       BigInt    @map("repository_id")
+  repositoryFullName String    @map("repository_full_name")
+  /// pull | branch
+  kind               String
+  /// The pull request's head branch, or the branch itself.
+  branch             String
+  number             Int?
+  title              String?
+  url                String
+  /// open | merged | closed (pull); active | deleted (branch)
+  state              String
+  /// auto | manual
+  source             String
+  stateChangedAt     DateTime  @default(now()) @map("state_changed_at") @db.Timestamptz(3)
+  lastSeenAt         DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  dismissedAt        DateTime? @map("dismissed_at") @db.Timestamptz(3)
+  dismissedById      String?   @map("dismissed_by") @db.Uuid
+  createdById        String?   @map("created_by") @db.Uuid
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item    @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, projectId])
+  @@map("code_links")
 }

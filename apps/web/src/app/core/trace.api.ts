@@ -28,6 +28,18 @@ export interface Trace {
   /** Specification requirements no story covers yet; null for other stages. */
   uncovered: { specId: string; specCode: string; id: string; text: string }[] | null;
   canEdit: boolean;
+  /** US-708: branches and pull requests linked to the item and to each item shown, by item id. */
+  code?: Record<string, TraceCode[]>;
+}
+
+export interface TraceCode {
+  kind: 'pull' | 'branch';
+  repository: string;
+  number: number | null;
+  branch: string;
+  title: string | null;
+  state: string;
+  url: string;
 }
 
 @Injectable({ providedIn: 'root' })

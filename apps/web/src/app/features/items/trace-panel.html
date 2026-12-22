@@ -9,6 +9,9 @@
             <a [routerLink]="['/projects', n.projectId, 'items', n.id]">{{ n.code }}</a>
             {{ n.title }}
             <span class="muted">{{ t('items.stages.' + n.stage) }} · {{ t('items.statuses.' + n.status) }}</span>
+            @for (c of data()?.code?.[n.id] ?? []; track c.url) {
+              <a class="code" [href]="c.url" target="_blank" rel="noopener">{{ c.kind === 'pull' ? t('trace.code.pull', { number: c.number }) : t('trace.code.branch') }} · {{ t('code.state.' + c.state) }}</a>
+            }
             @if (n.children.length) {
               <ng-container *ngTemplateOutlet="tree; context: { $implicit: n.children }" />
             }
@@ -50,6 +53,17 @@
           }
         </div>
       </div>
+
+      <h3>{{ t('trace.code.title') }}</h3>
+      @for (c of d.code?.[d.item.id] ?? []; track c.url) {
+        <p class="link">
+          <a [href]="c.url" target="_blank" rel="noopener">{{ c.kind === 'pull' ? c.repository + ' #' + c.number : c.repository + ': ' + c.branch }}</a>
+          {{ c.title }}
+          <span class="muted">{{ t('code.state.' + c.state) }}</span>
+        </p>
+      } @empty {
+        <p class="muted">{{ t('trace.code.none') }}</p>
+      }
 
       <h3>{{ t('trace.links.title') }}</h3>
       @for (l of d.links; track l.id) {

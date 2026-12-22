@@ -64,10 +64,38 @@ export interface GitHubMappingState {
     folder: string;
     publishPrompts: boolean;
     promptsPublishedAt: string | null;
+    /** US-707: chosen repositories that hold the project's code. */
+    codeRepositories: { id: number; fullName: string }[];
+    codeScannedAt: string | null;
     stagePaths: Record<GitHubStage, string>;
     url: string;
     updatedAt: string;
   } | null;
+}
+
+/** US-707/US-708: a branch or pull request linked to an item. */
+export interface CodeLink {
+  id: string;
+  kind: 'pull' | 'branch';
+  repository: string;
+  branch: string;
+  number: number | null;
+  title: string | null;
+  url: string;
+  /** open | merged | closed (pull request); active | deleted (branch) */
+  state: string;
+  source: 'auto' | 'manual';
+  stateChangedAt: string;
+  lastSeenAt: string;
+}
+
+export interface ItemCode {
+  mapped: boolean;
+  code: string;
+  repositories: string[];
+  scannedAt: string | null;
+  links: CodeLink[];
+  canLink: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -133,5 +161,25 @@ export class GitHubApi {
 
   removeMapping(projectId: string) {
     return firstValueFrom(this.http.delete<void>(`${this.api}/projects/${projectId}/github`));
+  }
+
+  codeLinks(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<ItemCode>(`${this.api}/projects/${projectId}/items/${itemId}/code-links`));
+  }
+
+  addCodeLink(projectId: string, itemId: string, url: string) {
+    return firstValueFrom(this.http.post<CodeLink>(`${this.api}/projects/${projectId}/items/${itemId}/code-links`, { url }));
+  }
+
+  removeCodeLink(projectId: string, itemId: string, linkId: string) {
+    return firstValueFrom(this.http.delete<void>(`${this.api}/projects/${projectId}/items/${itemId}/code-links/${linkId}`));
+  }
+
+  scan(projectId: string) {
+    return firstValueFrom(this.http.post<{ repositories: string[]; linked: number; updated: number; scannedAt: string }>(`${this.api}/projects/${projectId}/github/scan`, {}));
+  }
+
+  saveCodeRepositories(projectId: string, repositoryIds: number[]) {
+    return firstValueFrom(this.http.put<{ codeRepositories: { id: number; fullName: string }[] }>(`${this.api}/projects/${projectId}/github/code-repositories`, { repositoryIds }));
   }
 }

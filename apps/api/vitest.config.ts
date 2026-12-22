@@ -23,6 +23,7 @@ export default defineConfig({
       SYNC_JOB_SECONDS: '0',
       GITHUB_API: 'fake',
       ADO_READ_BACK_SECONDS: '0',
+      GITHUB_CODE_SCAN_SECONDS: '0',
       EMAIL_NOTIFICATION_MINUTES: '0',
       // Prices for the AIRequest cost; the provider itself is the fake one.
       AI_PRICE_INPUT_EUR_PER_MTOK: '2',

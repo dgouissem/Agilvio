@@ -124,7 +124,10 @@
     "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it.",
     "GITHUB_NOT_MAPPED": "This project has no GitHub repository yet.",
     "GITHUB_PROMPTS_OFF": "Publishing the AI instructions is off for this project.",
-    "GITHUB_REJECTED": "GitHub refused the change."
+    "GITHUB_REJECTED": "GitHub refused the change.",
+    "CODE_LINK_URL_INVALID": "This is not the address of a GitHub pull request or branch.",
+    "CODE_LINK_NOT_FOUND": "GitHub has no such pull request or branch (or the app cannot see it).",
+    "CODE_LINK_EXISTS": "This is already linked to the item."
   },
   "shell": {
     "company": "Company",
@@ -362,7 +365,10 @@
       "integration_publish_method_changed": "GitHub publishing method changed",
       "item_published_to_github": "Published to GitHub",
       "project_prompts_published_to_github": "AI instructions published to GitHub",
-      "project_github_publish_all": "Approved items queued for GitHub"
+      "project_github_publish_all": "Approved items queued for GitHub",
+      "item_code_linked": "Code linked to an item",
+      "item_code_unlinked": "Code link removed from an item",
+      "project_code_repositories_changed": "Code repositories changed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1676,6 +1682,12 @@
         "out": "Replaces",
         "in": "Is replaced by"
       }
+    },
+    "code": {
+      "title": "Code",
+      "none": "No code linked to this item.",
+      "pull": "PR #{{number}}",
+      "branch": "Branch"
     }
   },
   "exports": {
@@ -2123,7 +2135,8 @@
       "pull_changes": "Read back from Azure DevOps",
       "link_item": "Link to a work item",
       "publish_github": "Publish to GitHub",
-      "publish_prompts": "Publish AI instructions to GitHub"
+      "publish_prompts": "Publish AI instructions to GitHub",
+      "scan_code": "Look for code on GitHub"
     },
     "whole": "Whole project",
     "attempts": "Try {{n}} of {{max}}",
@@ -2308,6 +2321,42 @@
       "askAdmin": "A project admin can retry it.",
       "retrying": "Publishing will be tried again on its own.",
       "queued": "Publishing…"
+    },
+    "code": {
+      "title": "Code repositories",
+      "intro": "The platform looks in {{repository}} and in the repositories you tick here for branches and pull requests that name an item code, every few minutes.",
+      "legend": "Repositories with this project’s code",
+      "save": "Save code repositories",
+      "saved": "Code repositories saved. The platform is looking for code now.",
+      "scanned": "Looked on GitHub: {{linked}} new links, {{updated}} changed."
     }
+  },
+  "code": {
+    "title": "Code",
+    "intro": "Branches and pull requests whose name or title holds {{code}} are linked here, from {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Branches",
+    "state": {
+      "open": "Open",
+      "merged": "Merged",
+      "closed": "Closed",
+      "active": "Active",
+      "deleted": "Deleted"
+    },
+    "source": {
+      "auto": "Found by its code",
+      "manual": "Linked by hand"
+    },
+    "since": "since {{when}}",
+    "none": "No code is linked yet. Put the item code in a branch name or pull request title, for example feature/{{code}}-sign-up.",
+    "scan": "Look on GitHub now",
+    "scannedAt": "Last looked {{when}}",
+    "found": "New code links found.",
+    "nothingNew": "Nothing new found.",
+    "linkIntro": "Or paste the address of a pull request or branch:",
+    "url": "Pull request or branch address",
+    "link": "Link",
+    "remove": "Remove",
+    "removeLabel": "Remove the link to {{name}}"
   }
 }

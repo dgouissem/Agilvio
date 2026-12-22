@@ -8,7 +8,7 @@ The platform talks to GitHub as one **GitHub App**. Each company installs it on 
 
 Register the App (GitHub, Settings, Developer settings, GitHub Apps, New GitHub App):
 
-- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2). No organisation or account permissions.
+- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2, and reading pull requests for code links in F7.3). No organisation or account permissions.
 - **Setup URL:** `<WEB_ORIGIN>/settings/github/installed`, with *Redirect on update* on.
 - **Callback URL:** `<API_PUBLIC_URL>/api/v1/github/callback`. Leave *Request user authorization (OAuth) during installation* off: the platform asks for it itself, with its own state.
 - **Where it can be installed:** any account.
@@ -23,6 +23,7 @@ API settings (keep the key and the client secret in Key Vault and give them to t
 | `GITHUB_APP_PRIVATE_KEY` | The App's private key (PEM; `\n` accepted for new lines) |
 | `GITHUB_API_URL`, `GITHUB_WEB_URL` | `https://api.github.com` and `https://github.com` (change only for GitHub Enterprise) |
 | `GITHUB_TIMEOUT_SECONDS` | Longest wait for one call (default 30) |
+| `GITHUB_CODE_SCAN_SECONDS` | How often each project's repositories are searched for item codes (default 300; 0 turns it off) |
 | `API_PUBLIC_URL` | Where browsers reach the API (default `http://localhost:3000`), for the callback address |
 
 Without these, the Settings section says the App is not set up yet.
@@ -98,6 +99,27 @@ The item page has a GitHub panel (`GET projects/:id/items/:itemId/github`): the 
 ### Hand-off, prepare mode (decision Q6)
 
 Once a project has a repository, **Prepare** in the hand-off dialog puts the hand-off package on a new branch, `agent-handoff/<item-code>-v<version>-<random>`, at `<folder>/handoff/<file>`, made from the project's branch. It opens no pull request and starts nothing; the branch is kept on the package (`agent_handoffs.target`).
+
+## Links to code (F7.3)
+
+### Found by the item code (US-707)
+
+Developers put the item code in a branch name or pull request title: `feature/us-0012-sign-in`, `US-12: sign in`, `fix/FE_0007`. Case does not matter, and `-` or `_` both work; leading zeros may be left out. Every few minutes (`GITHUB_CODE_SCAN_SECONDS`), a `scan_code` sync job per project reads the latest 200 pull requests (open or not) and up to 1,000 branches of:
+
+- the project's document repository (US-702), and
+- the **code repositories** a project admin ticks on the project's GitHub page, among those the company chose (US-701).
+
+Each code that names an item of the project links that pull request or branch to the item (`code_links`, source `auto`). The platform's own publishing branches (`delivery-platform/...`) are left out; hand-off branches (`agent-handoff/...`) are included, as agents build the code there. **Look on GitHub now** on the item or project page runs the search at once (any project member).
+
+### Linked by hand
+
+On the item page, developers, DevOps engineers, the item's writers and project admins may paste the address of a pull request (`https://github.com/<owner>/<repo>/pull/<n>`) or branch (`.../tree/<branch>`) in one of the company's repositories; the platform checks it exists. **Remove** works for any link; a removed link is kept as dismissed, so the next search does not bring it back (linking it by hand does). Both are in the audit log (`item.code_linked`, `item.code_unlinked`).
+
+### State on the item and in traceability (US-708)
+
+Each search also updates the state: pull requests **open**, **merged** or **closed**, branches **active** or **deleted**, with the time the state last changed. A linked pull request that dropped out of the latest 200 is checked on its own while it is open. The item page's **Code** panel lists them; the traceability panel shows the item's code and a chip on each item up and down the tree (`GET .../trace` returns `code` by item id).
+
+The platform keeps only the repository, branch, number, title, address and state: no commit content and no GitHub user names.
 
 ## Local development
 

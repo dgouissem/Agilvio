@@ -1,0 +1,74 @@
+<ng-container *transloco="let t">
+  @if (state(); as s) {
+    @if (s.mapped || s.links.length) {
+      <section class="ado-panel" aria-labelledby="code-panel-heading">
+        <h2 id="code-panel-heading">{{ t('code.title') }}</h2>
+        <p class="hint">{{ t('code.intro', { code: s.code, repositories: s.repositories.join(', ') }) }}</p>
+
+        @if (pulls(s); as list) {
+          @if (list.length) {
+            <h3>{{ t('code.pulls') }}</h3>
+            <ul class="code-links">
+              @for (l of list; track l.id) {
+                <li>
+                  <span class="state" [class]="'state state-' + l.state">{{ t('code.state.' + l.state) }}</span>
+                  <a [href]="l.url" target="_blank" rel="noopener">{{ l.repository }} #{{ l.number }}</a>
+                  <span>{{ l.title }}</span>
+                  <span class="meta">{{ t('code.source.' + l.source) }} · {{ t('code.since', { when: (l.stateChangedAt | date: 'short') }) }}</span>
+                  @if (s.canLink) {
+                    <button mat-button type="button" [disabled]="busy()" (click)="remove(l)" [attr.aria-label]="t('code.removeLabel', { name: l.repository + ' #' + l.number })">{{ t('code.remove') }}</button>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (branches(s); as list) {
+          @if (list.length) {
+            <h3>{{ t('code.branches') }}</h3>
+            <ul class="code-links">
+              @for (l of list; track l.id) {
+                <li>
+                  <span class="state" [class]="'state state-' + l.state">{{ t('code.state.' + l.state) }}</span>
+                  <a [href]="l.url" target="_blank" rel="noopener">{{ l.repository }}: {{ l.branch }}</a>
+                  <span class="meta">{{ t('code.source.' + l.source) }}</span>
+                  @if (s.canLink) {
+                    <button mat-button type="button" [disabled]="busy()" (click)="remove(l)" [attr.aria-label]="t('code.removeLabel', { name: l.branch })">{{ t('code.remove') }}</button>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (!s.links.length) {
+          <p>{{ t('code.none') }}</p>
+        }
+
+        @if (s.mapped) {
+          <div class="actions">
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="scan()">{{ t('code.scan') }}</button>
+            @if (s.scannedAt) {
+              <span class="meta">{{ t('code.scannedAt', { when: (s.scannedAt | date: 'short') }) }}</span>
+            }
+          </div>
+        }
+        @if (s.canLink) {
+          <form class="link" (submit)="$event.preventDefault(); add()">
+            <p>{{ t('code.linkIntro') }}</p>
+            <mat-form-field class="url">
+              <mat-label>{{ t('code.url') }}</mat-label>
+              <input matInput type="url" [value]="url()" (input)="url.set($any($event.target).value)" placeholder="https://github.com/…/pull/12" />
+            </mat-form-field>
+            <button mat-stroked-button type="submit" [disabled]="busy() || !url().trim()">{{ t('code.link') }}</button>
+          </form>
+        }
+        @if (note(); as key) {
+          <p role="status">{{ t(key) }}</p>
+        }
+        @if (error(); as key) {
+          <p role="alert" class="error">{{ t(key) }}</p>
+        }
+      </section>
+    }
+  }
+</ng-container>

@@ -17,6 +17,7 @@ import { GitHubController } from './github/github.controller.js';
 import { HttpGitHubClient } from './github/github-client.js';
 import { GitHubService } from './github/github.service.js';
 import { GitHubPublishService } from './github/publish.service.js';
+import { CodeLinksService } from './github/code-links.service.js';
 import { ExportsService } from '../exports/exports.service.js';
 import { ListsService } from '../forms/lists.service.js';
 
@@ -31,18 +32,20 @@ import { ListsService } from '../forms/lists.service.js';
     SyncJobsService,
     GitHubService,
     GitHubPublishService,
+    CodeLinksService,
     // The release 1 export layout, for published files (US-703).
     ExportsService,
     ListsService,
     // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
-      inject: [AdoSendService, AdoReadBackService, GitHubPublishService],
-      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService): SyncHandlers => ({
+      inject: [AdoSendService, AdoReadBackService, GitHubPublishService, CodeLinksService],
+      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService, code: CodeLinksService): SyncHandlers => ({
         push_item: (job) => send.push(job),
         pull_changes: (job) => readBack.pull(job),
         publish_github: (job) => github.publish(job),
         publish_prompts: (job) => github.publishPrompts(job),
+        scan_code: (job) => code.scanJob(job),
       }),
     },
     { provide: SECRET_STORE, useClass: ConfiguredSecretStore },
@@ -54,9 +57,9 @@ import { ListsService } from '../forms/lists.service.js';
     {
       provide: GITHUB_CLIENT,
       inject: [APP_CONFIG],
-      useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN) : new HttpGitHubClient(config)),
+      useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN).seedDemo() : new HttpGitHubClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService],
+  exports: [AzureDevOpsService, AdoSendService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService, CodeLinksService],
 })
 export class IntegrationsModule {}
