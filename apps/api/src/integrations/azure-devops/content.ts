@@ -118,7 +118,7 @@ export function platformValues(item: ApprovedItem, itemLink: string): PlatformVa
 }
 
 const DATE_FIELDS = { startDate: 'Microsoft.VSTS.Scheduling.StartDate', targetDate: 'Microsoft.VSTS.Scheduling.TargetDate' } as const;
-const PLATFORM_FIELDS: MappedField[] = ['title', 'description', 'acceptance_criteria', 'priority', 'business_value'];
+export const PLATFORM_FIELDS: MappedField[] = ['title', 'description', 'acceptance_criteria', 'priority', 'business_value'];
 
 /**
  * The field changes to send. Fields the work item type does not have are
@@ -128,18 +128,21 @@ export function fieldOps(values: PlatformValues, mapping: TypeMapping, available
   const has = new Set(available.map((f) => f.toLowerCase()));
   const ops: PatchOp[] = [];
   const skipped: string[] = [];
+  /** What was written, by platform field: compared with Azure DevOps on read-back (US-609). */
+  const sent: Partial<Record<MappedField, unknown>> = {};
   const set = (ref: string, value: unknown) => {
     if (!has.has(ref.toLowerCase())) {
       skipped.push(ref);
-      return;
+      return false;
     }
     ops.push({ op: 'add', path: `/fields/${ref}`, value });
+    return true;
   };
   for (const key of PLATFORM_FIELDS) {
     const ref = mapping.fields[key];
     const value = values[key as keyof PlatformValues];
     if (!ref || value === null) continue;
-    set(ref, value);
+    if (set(ref, value)) sent[key] = value;
   }
   for (const [key, ref] of Object.entries(DATE_FIELDS) as [keyof typeof DATE_FIELDS, string][]) {
     if (values[key]) set(ref, values[key]);
@@ -147,5 +150,30 @@ export function fieldOps(values: PlatformValues, mapping: TypeMapping, available
   const tags = new Set((existingTags ?? '').split(';').map((t) => t.trim()).filter(Boolean));
   for (const t of values.tags) tags.add(t);
   ops.push({ op: 'add', path: '/fields/System.Tags', value: [...tags].join('; ') });
-  return { ops, skipped };
+  return { ops, skipped, sent };
+}
+
+/** Plain text of an HTML value, to compare what Azure DevOps holds with what was sent. */
+export function plainText(html: string) {
+  return html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h\d)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '- ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .split('\n')
+    .map((l) => l.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+/** The same value, whatever Azure DevOps did to its spacing or markup. */
+export function sameValue(sent: unknown, now: unknown) {
+  if (typeof sent === 'number' || typeof now === 'number') return Number(sent) === Number(now);
+  return plainText(String(sent ?? '')) === plainText(String(now ?? ''));
 }

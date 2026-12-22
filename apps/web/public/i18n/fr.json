@@ -57,7 +57,7 @@
     "ALREADY_INVITED": "Cette personne est déjà invitée.",
     "NO_PARENT_STAGE": "Ce type d’élément ne se crée pas depuis un autre.",
     "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci.",
-    "ALREADY_LINKED": "Cet élément est déjà lié.",
+    "ALREADY_LINKED": "Cet élément est déjà relié à un élément de travail.",
     "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques.",
     "SAME_ITEM": "Un élément ne peut pas être lié à lui-même.",
     "NO_APPROVED_VERSION": "Cet élément n’a pas encore de version approuvée. Décochez « Versions approuvées uniquement » pour exporter la dernière version.",
@@ -99,7 +99,14 @@
     "MAPPING_REQUIRED": "Ce processus est personnalisé : associez d’abord chaque type et chaque champ.",
     "MAPPING_INVALID": "L’association comporte des problèmes : voir les indications dans le tableau.",
     "SYNC_NOT_FAILED": "Seule une synchronisation en échec peut être relancée ou marquée comme corrigée.",
-    "SYNC_ALREADY_WAITING": "La même synchronisation attend déjà son tour."
+    "SYNC_ALREADY_WAITING": "La même synchronisation attend déjà son tour.",
+    "PROPOSAL_CLOSED": "Ce changement a déjà été traité.",
+    "NOT_A_DRAFT": "Rouvrez d’abord l’élément : le changement va dans un nouveau brouillon.",
+    "WORK_ITEM_LINKED": "Cet élément de travail est déjà relié à un autre élément.",
+    "WORK_ITEM_NOT_FOUND": "Aucun élément de travail avec cet ID.",
+    "WORK_ITEM_WRONG_TYPE": "Cet élément de travail n’est pas du type prévu pour cette étape.",
+    "WORK_ITEM_OTHER_PROJECT": "Cet élément de travail est dans un autre projet Azure DevOps.",
+    "STAGE_NOT_SYNCED": "Les éléments de cette étape ne vont pas dans Azure DevOps."
   },
   "shell": {
     "company": "Entreprise",
@@ -326,7 +333,11 @@
       "sync_job_resolved": "Échec de synchronisation corrigé à la main",
       "item_sent_to_ado": "Envoyé à Azure DevOps",
       "item_updated_in_ado": "Mis à jour dans Azure DevOps",
-      "project_ado_backfill": "Éléments approuvés envoyés à Azure DevOps"
+      "project_ado_backfill": "Éléments approuvés envoyés à Azure DevOps",
+      "ado_proposal_opened": "Texte approuvé modifié dans Azure DevOps",
+      "ado_proposal_applied": "Nouvelle version commencée depuis une modification Azure DevOps",
+      "ado_proposal_kept_approved": "Texte approuvé conservé face à une modification Azure DevOps",
+      "item_linked_to_ado": "Relié à un élément de travail Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1296,7 +1307,8 @@
     "item_changes_requested": "{{name}} a demandé des modifications sur {{code}}",
     "item_rejected": "{{name}} a rejeté {{code}}",
     "settingsLink": "Paramètres des e-mails",
-    "unread": "non lue(s)"
+    "unread": "non lue(s)",
+    "ado_edit": "{{code}} a été modifié dans Azure DevOps"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -1452,7 +1464,8 @@
       "item_approved": "Un élément que vous avez rédigé est approuvé",
       "item_changes_requested": "Des modifications sont demandées sur un élément que vous avez rédigé",
       "item_rejected": "Un élément que vous avez rédigé est rejeté",
-      "mention": "Quelqu'un vous mentionne dans un commentaire"
+      "mention": "Quelqu'un vous mentionne dans un commentaire",
+      "ado_edit": "Un élément dont vous êtes responsable est modifié dans Azure DevOps"
     }
   },
   "records": {
@@ -1560,7 +1573,8 @@
     "recent": {
       "title": "Derniers changements",
       "none": "Aucun changement pour l’instant."
-    }
+    },
+    "board": "Sur le tableau Azure DevOps"
   },
   "work": {
     "title": "Mon travail",
@@ -2032,6 +2046,31 @@
       "short": "n° {{id}}",
       "sending": "Envoi vers Azure DevOps…",
       "failed": "Non envoyé à Azure DevOps : voir l’état de la synchronisation"
+    },
+    "panel": {
+      "title": "Azure DevOps",
+      "boardIntro": "Ce que dit le tableau de l’équipe. Azure DevOps est responsable de ces valeurs ; le statut ci-dessus concerne l’approbation.",
+      "state": "État sur le tableau",
+      "sprint": "Sprint",
+      "assignee": "Attribué à",
+      "effort": "Effort",
+      "remaining": "Travail restant",
+      "sent": "Version {{version}} envoyée",
+      "read": "lu {{when}}",
+      "missing": "L’élément de travail {{id}} est introuvable dans Azure DevOps (supprimé ou déplacé).",
+      "notSent": "Pas encore dans Azure DevOps : il y sera envoyé une fois approuvé.",
+      "linkIntro": "Travail déjà commencé dans Azure DevOps ? Reliez son élément de travail au lieu d’en créer un nouveau. Le contenu approuvé remplace alors son titre et sa description ; Azure DevOps garde l’ancien texte dans son historique.",
+      "workItemId": "ID de l’élément de travail",
+      "link": "Relier",
+      "proposalTitle": "Modifié dans Azure DevOps",
+      "proposalIntro": "{{name}} a modifié le texte approuvé de la version {{version}} dans Azure DevOps. La version approuvée n’a pas changé.",
+      "field": "Champ",
+      "approvedValue": "Approuvé",
+      "adoValue": "Actuellement dans Azure DevOps",
+      "applyNote": "Commencer une nouvelle version : le titre, la priorité et la valeur métier sont copiés dans un nouveau brouillon, qui doit être approuvé ; recopiez vous-même les changements de texte dans les bons champs. Ou garder le texte approuvé : il est remis dans Azure DevOps.",
+      "apply": "En faire une nouvelle version",
+      "keep": "Garder le texte approuvé",
+      "ownerDecides": "Le responsable de l’élément décide quoi en faire."
     }
   },
   "sync": {

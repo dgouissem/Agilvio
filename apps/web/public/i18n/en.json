@@ -57,7 +57,7 @@
     "ALREADY_INVITED": "This person is already invited.",
     "NO_PARENT_STAGE": "This kind of item does not start from another one.",
     "WRONG_PARENT_STAGE": "This item cannot be started from that one.",
-    "ALREADY_LINKED": "This record is already linked to this item.",
+    "ALREADY_LINKED": "This item is already linked to a work item.",
     "RISK_ONLY": "Likelihood, impact and mitigation are for risks only.",
     "SAME_ITEM": "An item cannot be linked to itself.",
     "NO_APPROVED_VERSION": "This item has no approved version yet. Untick \"Approved versions only\" to export the latest version.",
@@ -99,7 +99,14 @@
     "MAPPING_REQUIRED": "This process is customised: map each type and field first.",
     "MAPPING_INVALID": "The mapping has problems: see the marks in the table.",
     "SYNC_NOT_FAILED": "Only a failed sync can be retried or marked as fixed.",
-    "SYNC_ALREADY_WAITING": "The same sync is already waiting to run."
+    "SYNC_ALREADY_WAITING": "The same sync is already waiting to run.",
+    "PROPOSAL_CLOSED": "This change has already been dealt with.",
+    "NOT_A_DRAFT": "Reopen the item first: the change goes into a new draft.",
+    "WORK_ITEM_LINKED": "That work item is already linked to another item.",
+    "WORK_ITEM_NOT_FOUND": "No work item with that ID was found.",
+    "WORK_ITEM_WRONG_TYPE": "That work item is not of the type this stage maps to.",
+    "WORK_ITEM_OTHER_PROJECT": "That work item is in another Azure DevOps project.",
+    "STAGE_NOT_SYNCED": "Items of this stage do not go to Azure DevOps."
   },
   "shell": {
     "company": "Company",
@@ -326,7 +333,11 @@
       "sync_job_resolved": "Sync failure fixed by hand",
       "item_sent_to_ado": "Sent to Azure DevOps",
       "item_updated_in_ado": "Updated in Azure DevOps",
-      "project_ado_backfill": "Approved items sent to Azure DevOps"
+      "project_ado_backfill": "Approved items sent to Azure DevOps",
+      "ado_proposal_opened": "Edit in Azure DevOps to approved content",
+      "ado_proposal_applied": "New version started from an Azure DevOps edit",
+      "ado_proposal_kept_approved": "Approved text kept over an Azure DevOps edit",
+      "item_linked_to_ado": "Linked to an Azure DevOps work item"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1296,7 +1307,8 @@
     "item_changes_requested": "{{name}} requested changes on {{code}}",
     "item_rejected": "{{name}} rejected {{code}}",
     "settingsLink": "Email settings",
-    "unread": "unread"
+    "unread": "unread",
+    "ado_edit": "{{code}} was changed in Azure DevOps"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -1452,7 +1464,8 @@
       "item_approved": "An item you wrote is approved",
       "item_changes_requested": "Changes are requested on an item you wrote",
       "item_rejected": "An item you wrote is rejected",
-      "mention": "Someone mentions you in a comment"
+      "mention": "Someone mentions you in a comment",
+      "ado_edit": "An item you own is changed in Azure DevOps"
     }
   },
   "records": {
@@ -1560,7 +1573,8 @@
     "recent": {
       "title": "Recent changes",
       "none": "No changes yet."
-    }
+    },
+    "board": "On the Azure DevOps board"
   },
   "work": {
     "title": "My work",
@@ -2032,6 +2046,31 @@
       "short": "#{{id}}",
       "sending": "Sending to Azure DevOps…",
       "failed": "Not sent to Azure DevOps: see the sync status"
+    },
+    "panel": {
+      "title": "Azure DevOps",
+      "boardIntro": "What the team’s board says. Azure DevOps is in charge of these; the platform status above is about approval.",
+      "state": "Board state",
+      "sprint": "Sprint",
+      "assignee": "Assigned to",
+      "effort": "Effort",
+      "remaining": "Remaining work",
+      "sent": "Version {{version}} sent",
+      "read": "read {{when}}",
+      "missing": "Work item {{id}} can no longer be found in Azure DevOps (deleted or moved).",
+      "notSent": "Not in Azure DevOps yet: it goes there when approved.",
+      "linkIntro": "Work already started in Azure DevOps? Link its work item instead of creating a new one. The approved content then replaces its title and description; Azure DevOps keeps the old text in its history.",
+      "workItemId": "Work item ID",
+      "link": "Link",
+      "proposalTitle": "Changed in Azure DevOps",
+      "proposalIntro": "{{name}} changed approved text of version {{version}} in Azure DevOps. The approved version has not changed.",
+      "field": "Field",
+      "approvedValue": "Approved",
+      "adoValue": "Now in Azure DevOps",
+      "applyNote": "Start a new version: title, priority and business value are copied into a new draft, which needs approval; copy any text change into the right fields yourself. Or keep the approved text: it is put back in Azure DevOps.",
+      "apply": "Start a new version from it",
+      "keep": "Keep the approved text",
+      "ownerDecides": "The item’s owner decides what to do with it."
     }
   },
   "sync": {

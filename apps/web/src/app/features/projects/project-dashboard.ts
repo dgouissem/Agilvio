@@ -17,6 +17,11 @@ import { WorkApi, type Dashboard } from '../../core/work.api';
   styleUrl: './project-dashboard.scss',
 })
 export class ProjectDashboard {
+  /** Board states, most items first. */
+  protected boardEntries(states: Record<string, number>) {
+    return Object.entries(states).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }
+
   readonly projectId = input.required<string>();
   /** Changes when the item list changes, so the dashboard reloads. */
   readonly refresh = input<unknown>(null);

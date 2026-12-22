@@ -70,6 +70,8 @@ export interface AdoClient {
   createWorkItem(target: AdoTarget, projectId: string, type: string, ops: PatchOp[]): Promise<AdoWorkItem>;
   updateWorkItem(target: AdoTarget, id: number, ops: PatchOp[]): Promise<AdoWorkItem>;
   getWorkItem(target: AdoTarget, id: number): Promise<AdoWorkItem>;
+  /** F6.3: up to 200 work items at once; a deleted one is left out. */
+  getWorkItems(target: AdoTarget, ids: number[]): Promise<AdoWorkItem[]>;
   /** Work items in the project carrying the tag (finds one created before a crash). */
   findByTag(target: AdoTarget, projectId: string, tag: string): Promise<number[]>;
 }
@@ -166,6 +168,17 @@ export class HttpAdoClient implements AdoClient {
   async getWorkItem(target: AdoTarget, id: number) {
     const { body } = await this.call<RawWorkItem>(target, `/_apis/wit/workitems/${id}?$expand=relations`);
     return toWorkItem(body);
+  }
+
+  async getWorkItems(target: AdoTarget, ids: number[]) {
+    if (!ids.length) return [];
+    if (ids.length > 200) throw new Error('at most 200 work items at once');
+    const { body } = await this.call<{ value: (RawWorkItem | null)[] }>(target, `/_apis/wit/workitemsbatch`, API_VERSION, {
+      method: 'POST',
+      body: { ids, errorPolicy: 'omit' },
+      contentType: 'application/json',
+    });
+    return body.value.filter((w): w is RawWorkItem => !!w).map(toWorkItem);
   }
 
   async findByTag(target: AdoTarget, projectId: string, tag: string) {

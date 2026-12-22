@@ -16,6 +16,15 @@
         }
       </dl>
 
+      @if (d.boardStates && boardEntries(d.boardStates).length) {
+        <h3 id="board-heading">{{ t('dashboard.board') }}</h3>
+        <dl class="totals" aria-labelledby="board-heading">
+          @for (b of boardEntries(d.boardStates); track b[0]) {
+            <div><dt>{{ b[0] }}</dt><dd>{{ b[1] }}</dd></div>
+          }
+        </dl>
+      }
+
       <h3 id="navigator-heading">{{ t('dashboard.navigator.title') }}</h3>
       <ol class="navigator" aria-labelledby="navigator-heading">
         @for (s of d.navigator; track s.stage) {

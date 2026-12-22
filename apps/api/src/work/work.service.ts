@@ -71,9 +71,12 @@ export class WorkService {
       });
       const names = await this.names(tx, [...items.map((i) => i.ownerId)]);
       // US-605: the Azure DevOps work item of each item, to jump across.
-      const refs = await tx.externalReference.findMany({ where: { projectId, system: 'azure_devops' }, select: { itemId: true, externalId: true, url: true } });
+      const refs = await tx.externalReference.findMany({ where: { projectId, system: 'azure_devops' }, select: { itemId: true, externalId: true, url: true, adoState: true, adoSprint: true, adoAssignee: true } });
       const failedSends = await tx.syncJob.count({ where: { projectId, status: 'failed' } });
-      const ado = new Map(refs.map((r) => [r.itemId, { id: Number(r.externalId), url: r.url }]));
+      const ado = new Map(refs.map((r) => [r.itemId, { id: Number(r.externalId), url: r.url, state: r.adoState, sprint: r.adoSprint, assignee: r.adoAssignee }]));
+      // US-608: real progress on the board, by Azure DevOps state.
+      const boardStates: Record<string, number> = {};
+      for (const r of refs) if (r.adoState) boardStates[r.adoState] = (boardStates[r.adoState] ?? 0) + 1;
       const row = (i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }) => ({ ...this.summary(i, names), azureDevOps: ado.get(i.id) ?? null });
 
       const navigator = LIFECYCLE.map((stage, index) => {
@@ -147,6 +150,7 @@ export class WorkService {
           syncFailures: failedSends,
         },
         navigator,
+        boardStates,
         blocked,
         overdueReviews,
         recent,

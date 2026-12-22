@@ -72,6 +72,7 @@ model Tenant {
   itemLinks          ItemLink[]
   exports            Export[]
   agentHandoffs AgentHandoff[]
+  adoProposals AdoProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
@@ -158,6 +159,7 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   agentHandoffs AgentHandoff[]
+  adoProposals AdoProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   adoMapping AdoProjectMapping?
@@ -306,6 +308,7 @@ model Item {
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
   agentHandoffs AgentHandoff[]
+  adoProposals AdoProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   aiRequests AiRequest[]
@@ -476,7 +479,7 @@ model Notification {
   tenantId   String    @map("tenant_id") @db.Uuid
   userId     String    @map("user_id") @db.Uuid
   /// mention, review_requested, review_invited, review_reminder,
-  /// item_approved, item_changes_requested or item_rejected
+  /// item_approved, item_changes_requested, item_rejected or ado_edit
   kind       String
   actorId    String    @map("actor_id") @db.Uuid
   itemId     String?   @map("item_id") @db.Uuid
@@ -991,6 +994,19 @@ model ExternalReference {
   /// The approved version last sent.
   sentVersion     Int?      @map("sent_version")
   sentAt          DateTime? @map("sent_at") @db.Timestamptz(3)
+  /// The platform-owned values as last sent, to spot an edit made in Azure DevOps.
+  sentFields      Json?     @map("sent_fields")
+  /// US-608: read back from Azure DevOps; shown apart from the platform status.
+  adoRev          Int?      @map("ado_rev")
+  adoState        String?   @map("ado_state")
+  adoSprint       String?   @map("ado_sprint")
+  adoAssignee     String?   @map("ado_assignee")
+  adoEffort       Float?    @map("ado_effort")
+  adoRemainingWork Float?   @map("ado_remaining_work")
+  adoChangedAt    DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  readAt          DateTime? @map("read_at") @db.Timestamptz(3)
+  /// The work item is gone (deleted or moved out of reach).
+  missing         Boolean   @default(false)
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -1002,4 +1018,35 @@ model ExternalReference {
   @@unique([tenantId, system, externalProject, externalId])
   @@index([tenantId, projectId])
   @@map("external_references")
+}
+
+/// US-609: an edit made in Azure DevOps to a platform-owned field, waiting
+/// for the owner: a new version from it, or the approved text put back.
+model AdoProposal {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  projectId       String    @map("project_id") @db.Uuid
+  itemId          String    @map("item_id") @db.Uuid
+  workItemId      String    @map("work_item_id")
+  adoRev          Int       @map("ado_rev")
+  /// Display name in Azure DevOps of who changed it.
+  changedBy       String?   @map("changed_by")
+  changedAt       DateTime? @map("changed_at") @db.Timestamptz(3)
+  approvedVersion Int       @map("approved_version")
+  /// Per field: { sent, now } (now is plain text for long text).
+  fields          Json
+  /// open | applied | kept_approved | superseded
+  status          String    @default("open")
+  decidedById     String?   @map("decided_by") @db.Uuid
+  decidedAt       DateTime? @map("decided_at") @db.Timestamptz(3)
+  newVersion      Int?      @map("new_version")
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item    @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@index([tenantId, itemId, status])
+  @@map("ado_proposals")
 }
