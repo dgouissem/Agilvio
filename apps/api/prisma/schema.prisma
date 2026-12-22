@@ -77,6 +77,7 @@ model Tenant {
   syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
   adoProjectMappings AdoProjectMapping[]
+  githubProjectMappings GitHubProjectMapping[]
 
   @@map("tenants")
 }
@@ -163,6 +164,7 @@ model Project {
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   adoMapping AdoProjectMapping?
+  githubMapping GitHubProjectMapping?
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -895,6 +897,7 @@ model IntegrationConnection {
   /// active | disconnected
   status          String
   /// azure_devops: { organizationUrl, authMethod, entraTenantId?, clientId? }
+  /// github: { installationId, account, accountType, repositorySelection, repositories: [{ id, fullName, defaultBranch, private }] }
   settings        Json
   secretRef       String?   @map("secret_ref")
   lastTestedAt    DateTime? @map("last_tested_at") @db.Timestamptz(3)
@@ -906,7 +909,8 @@ model IntegrationConnection {
   updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant   Tenant              @relation(fields: [tenantId], references: [id])
-  mappings AdoProjectMapping[]
+  mappings       AdoProjectMapping[]
+  githubMappings GitHubProjectMapping[]
 
   @@unique([tenantId, kind])
   @@unique([tenantId, id])
@@ -938,6 +942,32 @@ model AdoProjectMapping {
 
   @@unique([tenantId, projectId])
   @@map("ado_project_mappings")
+}
+
+/// US-702: where a project's documents live on GitHub.
+model GitHubProjectMapping {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenantId           String   @map("tenant_id") @db.Uuid
+  projectId          String   @map("project_id") @db.Uuid
+  connectionId       String   @map("connection_id") @db.Uuid
+  repositoryId       BigInt   @map("repository_id")
+  repositoryFullName String   @map("repository_full_name")
+  /// The branch published documents go to (or the base of their pull requests).
+  branch             String
+  /// docs/projects/<project-key> by default; stage subfolders below it.
+  folder             String
+  createdById        String   @map("created_by") @db.Uuid
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedById        String   @map("updated_by") @db.Uuid
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant     Tenant                @relation(fields: [tenantId], references: [id])
+  project    Project               @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  connection IntegrationConnection @relation(fields: [tenantId, connectionId], references: [tenantId, id])
+
+  @@unique([tenantId, projectId])
+  @@unique([tenantId, repositoryId, folder])
+  @@map("github_project_mappings")
 }
 
 /// US-611: one background sync (spec v0.8 SyncJob), safe to retry. History kept (no DELETE).

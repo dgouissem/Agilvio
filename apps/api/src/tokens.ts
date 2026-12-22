@@ -12,3 +12,5 @@ export const SECRET_STORE = Symbol('SECRET_STORE');
 export const ADO_CLIENT = Symbol('ADO_CLIENT');
 /** The sync job handlers, by kind (F6.4); sending and reading back add theirs. */
 export const SYNC_HANDLERS = Symbol('SYNC_HANDLERS');
+/** Calls to GitHub (Epic 7). */
+export const GITHUB_CLIENT = Symbol('GITHUB_CLIENT');

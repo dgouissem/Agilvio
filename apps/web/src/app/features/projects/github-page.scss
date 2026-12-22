@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  max-width: 1000px;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.fields .repo,
+.fields .folder {
+  min-width: 320px;
+}
+.paths {
+  list-style: none;
+  padding: 0;
+}
+.paths li {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) 1fr;
+  gap: 8px;
+  padding: 4px 0;
+}
+.error {
+  color: var(--mat-sys-error);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}

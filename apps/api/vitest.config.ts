@@ -21,6 +21,7 @@ export default defineConfig({
       // Background jobs run only when a test calls them.
       REVIEW_REMINDER_MINUTES: '0',
       SYNC_JOB_SECONDS: '0',
+      GITHUB_API: 'fake',
       ADO_READ_BACK_SECONDS: '0',
       EMAIL_NOTIFICATION_MINUTES: '0',
       // Prices for the AIRequest cost; the provider itself is the fake one.

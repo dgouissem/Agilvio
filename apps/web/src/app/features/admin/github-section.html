@@ -1,0 +1,54 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="github-heading">
+    <h2 id="github-heading">{{ t('github.connection.title') }}</h2>
+    <p>{{ t('github.connection.intro') }}</p>
+    @if (!configured()) {
+      <p role="status">{{ t('github.connection.notConfigured') }}</p>
+    } @else {
+      @if (connection(); as c) {
+        <p role="status">
+          <strong>{{ t('github.connection.status.' + c.status) }}</strong>
+          · {{ t('github.connection.account', { account: c.account }) }}
+          @if (c.status === 'active' && c.lastTestedAt) {
+            · {{ t(c.lastTestOk ? 'github.connection.lastTestOk' : 'github.connection.lastTestFailed', { when: (c.lastTestedAt | date: 'short') }) }}
+          } @else if (c.status === 'active') {
+            · {{ t('github.connection.notTested') }}
+          }
+        </p>
+        @if (c.status === 'active') {
+          <p class="hint">{{ t('github.connection.selection.' + (c.repositorySelection === 'all' ? 'all' : 'selected')) }}</p>
+        }
+      }
+      @if (connection()?.status === 'active' && repositories(); as repos) {
+        <fieldset class="repos">
+          <legend>{{ t('github.connection.repositories') }}</legend>
+          <p class="hint">{{ t('github.connection.repositoriesHint') }}</p>
+          @for (r of repos; track r.id) {
+            <mat-checkbox [checked]="chosen().has(r.id)" (change)="toggle(r.id, $event.checked)">
+              {{ r.fullName }}@if (r.private) { <span class="hint"> ({{ t('github.connection.private') }})</span> }
+            </mat-checkbox>
+          } @empty {
+            <p>{{ t('github.connection.noRepositories') }}</p>
+          }
+          @if (missing().length) {
+            <p role="alert" class="error">{{ t('github.connection.missing', { names: missing().join(', ') }) }}</p>
+          }
+        </fieldset>
+      }
+      <div class="actions">
+        @if (connection()?.status === 'active') {
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="saveRepositories()">{{ t('github.connection.saveRepositories') }}</button>
+          <button mat-stroked-button type="button" [disabled]="busy()" (click)="test()">{{ t('github.connection.test') }}</button>
+          <a mat-button [href]="connection()!.manageUrl" target="_blank" rel="noopener">{{ t('github.connection.manage') }}</a>
+          <button mat-button type="button" [disabled]="busy()" (click)="install()">{{ t('github.connection.reinstall') }}</button>
+          <button mat-button type="button" [disabled]="busy()" (click)="disconnect()">{{ t('github.connection.disconnect') }}</button>
+        } @else {
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="install()">{{ t('github.connection.install') }}</button>
+        }
+      </div>
+    }
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key, m.params ?? {}) }}</p>
+    }
+  </section>
+</ng-container>

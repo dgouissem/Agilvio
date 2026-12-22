@@ -1,0 +1,172 @@
+import { createSign } from 'node:crypto';
+import { Inject, Injectable } from '@nestjs/common';
+import type { AppConfig } from '../../config.js';
+import { APP_CONFIG } from '../../tokens.js';
+
+/** Why a GitHub call failed, in words a person can act on. */
+export class GitHubError extends Error {
+  constructor(
+    readonly code: 'GITHUB_NOT_CONFIGURED' | 'GITHUB_SIGN_IN_FAILED' | 'GITHUB_NO_ACCESS' | 'GITHUB_NOT_FOUND' | 'GITHUB_UNREACHABLE' | 'GITHUB_ERROR',
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
+
+export interface GitHubAccount {
+  login: string;
+  type: 'Organization' | 'User' | string;
+}
+
+export interface GitHubInstallation {
+  id: number;
+  account: GitHubAccount;
+  /** all: every repository of the account; selected: the ones chosen on GitHub. */
+  repositorySelection: 'all' | 'selected' | string;
+}
+
+export interface GitHubRepository {
+  id: number;
+  fullName: string;
+  defaultBranch: string;
+  private: boolean;
+}
+
+/** The GitHub calls the connection needs (F7.1); publishing (F7.2) and code links (F7.3) add theirs. */
+export interface GitHubClient {
+  /** The App is set up on this platform (id, key, client id and secret). */
+  configured(): boolean;
+  /** Where a company admin installs the App on GitHub. */
+  installUrl(): string;
+  /** Where the admin confirms who they are on GitHub after installing; GitHub comes back to redirectUri with a code and the state. */
+  authorizeUrl(state: string, redirectUri: string): string;
+  /** The installations the person who just installed may use (proves the installation is theirs). */
+  userInstallations(code: string): Promise<number[]>;
+  installation(installationId: number): Promise<GitHubInstallation>;
+  /** Repositories the installation can reach on GitHub. */
+  repositories(installationId: number): Promise<GitHubRepository[]>;
+}
+
+/** A short-lived token signed with the App's key (RS256 JWT), to act as the App. */
+export function appJwt(appId: string, privateKey: string, now = Date.now()) {
+  const b64 = (v: object | Buffer) => (Buffer.isBuffer(v) ? v : Buffer.from(JSON.stringify(v))).toString('base64url');
+  const iat = Math.floor(now / 1000) - 60;
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iat, exp: iat + 540, iss: appId })}`;
+  const signature = createSign('RSA-SHA256').update(unsigned).sign(privateKey.replace(/\\n/g, '\n'));
+  return `${unsigned}.${b64(signature)}`;
+}
+
+/** REST calls to GitHub (api-version 2022-11-28). */
+@Injectable()
+export class HttpGitHubClient implements GitHubClient {
+  /** Installation tokens last an hour; reused until five minutes before. */
+  private readonly tokens = new Map<number, { token: string; expires: number }>();
+
+  constructor(@Inject(APP_CONFIG) private readonly config: AppConfig) {}
+
+  configured() {
+    const c = this.config;
+    return Boolean(c.GITHUB_APP_ID && c.GITHUB_APP_SLUG && c.GITHUB_APP_CLIENT_ID && c.GITHUB_APP_CLIENT_SECRET && c.GITHUB_APP_PRIVATE_KEY);
+  }
+
+  installUrl() {
+    this.assertConfigured();
+    return `${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/apps/${encodeURIComponent(this.config.GITHUB_APP_SLUG!)}/installations/new`;
+  }
+
+  authorizeUrl(state: string, redirectUri: string) {
+    this.assertConfigured();
+    const q = new URLSearchParams({ client_id: this.config.GITHUB_APP_CLIENT_ID!, redirect_uri: redirectUri, state });
+    return `${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/login/oauth/authorize?${q}`;
+  }
+
+  async userInstallations(code: string) {
+    this.assertConfigured();
+    let res: Response;
+    try {
+      res = await fetch(`${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/login/oauth/access_token`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client_id: this.config.GITHUB_APP_CLIENT_ID, client_secret: this.config.GITHUB_APP_CLIENT_SECRET, code }),
+        signal: AbortSignal.timeout(this.config.GITHUB_TIMEOUT_SECONDS * 1000),
+      });
+    } catch {
+      throw new GitHubError('GITHUB_UNREACHABLE', 'GitHub could not be reached.');
+    }
+    const body = (await res.json().catch(() => ({}))) as { access_token?: string };
+    if (!res.ok || !body.access_token) throw new GitHubError('GITHUB_SIGN_IN_FAILED', 'GitHub did not confirm who installed the app.', res.status);
+    // The person's token is used for this one call and never kept.
+    const { body: list } = await this.call<{ installations: { id: number }[] }>(`/user/installations?per_page=100`, `token ${body.access_token}`);
+    return list.installations.map((i) => i.id);
+  }
+
+  async installation(installationId: number) {
+    const { body } = await this.call<{ id: number; account: GitHubAccount; repository_selection: string }>(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`);
+    return { id: body.id, account: { login: body.account.login, type: body.account.type }, repositorySelection: body.repository_selection };
+  }
+
+  async repositories(installationId: number) {
+    const repos: GitHubRepository[] = [];
+    for (let page = 1; page <= 10; page++) {
+      const { body } = await this.call<{ total_count: number; repositories: { id: number; full_name: string; default_branch: string; private: boolean }[] }>(
+        `/installation/repositories?per_page=100&page=${page}`,
+        `token ${await this.installationToken(installationId)}`,
+      );
+      repos.push(...body.repositories.map((r) => ({ id: r.id, fullName: r.full_name, defaultBranch: r.default_branch, private: r.private })));
+      if (repos.length >= body.total_count || body.repositories.length < 100) break;
+    }
+    return repos.sort((a, b) => a.fullName.localeCompare(b.fullName));
+  }
+
+  /** A token that acts as the App inside one company's installation only. */
+  protected async installationToken(installationId: number) {
+    const cached = this.tokens.get(installationId);
+    if (cached && cached.expires - Date.now() > 5 * 60_000) return cached.token;
+    const { body } = await this.call<{ token: string; expires_at: string }>(`/app/installations/${installationId}/access_tokens`, `Bearer ${this.jwt()}`, { method: 'POST', body: {} });
+    this.tokens.set(installationId, { token: body.token, expires: new Date(body.expires_at).getTime() });
+    return body.token;
+  }
+
+  private jwt() {
+    this.assertConfigured();
+    try {
+      return appJwt(this.config.GITHUB_APP_ID!, this.config.GITHUB_APP_PRIVATE_KEY!);
+    } catch {
+      throw new GitHubError('GITHUB_NOT_CONFIGURED', 'The GitHub App key is not valid.');
+    }
+  }
+
+  private assertConfigured() {
+    if (!this.configured()) throw new GitHubError('GITHUB_NOT_CONFIGURED', 'The GitHub App is not set up on this platform.');
+  }
+
+  protected async call<T>(path: string, authorization: string, send?: { method: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown }): Promise<{ body: T; status: number }> {
+    let res: Response;
+    try {
+      res = await fetch(`${this.config.GITHUB_API_URL.replace(/\/$/, '')}${path}`, {
+        method: send?.method ?? 'GET',
+        headers: {
+          Authorization: authorization,
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'User-Agent': 'delivery-platform',
+          ...(send?.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: send?.body !== undefined ? JSON.stringify(send.body) : undefined,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(this.config.GITHUB_TIMEOUT_SECONDS * 1000),
+      });
+    } catch {
+      throw new GitHubError('GITHUB_UNREACHABLE', 'GitHub could not be reached.');
+    }
+    if (res.status === 401) throw new GitHubError('GITHUB_SIGN_IN_FAILED', 'GitHub did not accept the app\u2019s credentials.', 401);
+    if (res.status === 403) throw new GitHubError('GITHUB_NO_ACCESS', 'The app has no access to this.', 403);
+    if (res.status === 404) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
+    if (!res.ok) {
+      const detail = String(((await res.json().catch(() => ({}))) as { message?: string }).message ?? '').slice(0, 300);
+      throw new GitHubError('GITHUB_ERROR', `GitHub answered ${res.status}.${detail ? ` ${detail}` : ''}`, res.status);
+    }
+    return { body: (res.status === 204 ? null : await res.json()) as T, status: res.status };
+  }
+}

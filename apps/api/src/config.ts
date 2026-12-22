@@ -8,6 +8,8 @@ const schema = z.object({
   OIDC_AUDIENCE: z.string().default('delivery-platform-api'),
   PORT: z.coerce.number().int().default(3000),
   WEB_ORIGIN: z.string().default('http://localhost:4200'),
+  /** Where browsers reach this API (GitHub sends the admin back here after installing, US-701). */
+  API_PUBLIC_URL: z.string().url().default('http://localhost:3000'),
   /** Keycloak service client that creates accounts and sends invitations (US-106). */
   KEYCLOAK_ADMIN_CLIENT_ID: z.string().default('delivery-platform-admin'),
   KEYCLOAK_ADMIN_CLIENT_SECRET: z.string().default('dev-only-admin-secret'),
@@ -105,6 +107,21 @@ const schema = z.object({
   ADO_READ_BACK_SECONDS: z.coerce.number().int().min(0).max(3600).default(120),
   /** Longest wait for one Azure DevOps call. */
   ADO_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
+  /**
+   * Epic 7: the platform's GitHub App (one for the platform; each company
+   * installs it on its own organisation). live: api.github.com (or a GitHub
+   * Enterprise address); fake: a stand-in, for local development only.
+   */
+  GITHUB_API: z.enum(['live', 'fake']).default('live'),
+  GITHUB_API_URL: z.string().url().default('https://api.github.com'),
+  GITHUB_WEB_URL: z.string().url().default('https://github.com'),
+  GITHUB_APP_ID: z.string().optional(),
+  GITHUB_APP_SLUG: z.string().optional(),
+  GITHUB_APP_CLIENT_ID: z.string().optional(),
+  GITHUB_APP_CLIENT_SECRET: z.string().optional(),
+  /** The App's private key (PEM; \n accepted for new lines). Kept in Key Vault and given to the API as an environment value. */
+  GITHUB_APP_PRIVATE_KEY: z.string().optional(),
+  GITHUB_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
 });
 
 export type AppConfig = z.infer<typeof schema>;

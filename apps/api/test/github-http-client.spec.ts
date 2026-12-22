@@ -1,0 +1,135 @@
+/**
+ * The GitHub REST calls of the connection (F7.1), checked against a local
+ * stand-in server: the App's signed token, installation tokens, paging and
+ * the one-time use of the installing person's code.
+ */
+import { generateKeyPairSync, verify } from 'node:crypto';
+import { createServer, type IncomingMessage, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { loadConfig } from '../src/config.js';
+import { appJwt, GitHubError, HttpGitHubClient } from '../src/integrations/github/github-client.js';
+
+type Seen = { method: string; url: string; auth?: string; version?: string; body: unknown };
+const seen: Seen[] = [];
+let reply: (req: Seen) => { status: number; body: unknown } = () => ({ status: 200, body: {} });
+let server: Server;
+let client: HttpGitHubClient;
+const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+const pem = privateKey.export({ type: 'pkcs1', format: 'pem' }).toString();
+
+const read = (req: IncomingMessage) =>
+  new Promise<string>((resolve) => {
+    let data = '';
+    req.on('data', (c) => (data += c));
+    req.on('end', () => resolve(data));
+  });
+
+beforeAll(async () => {
+  server = createServer(async (req, res) => {
+    const text = await read(req);
+    const s: Seen = { method: req.method!, url: req.url!, auth: req.headers.authorization, version: req.headers['x-github-api-version'] as string, body: text ? JSON.parse(text) : null };
+    seen.push(s);
+    const r = reply(s);
+    res.writeHead(r.status, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(r.body));
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  client = new HttpGitHubClient(
+    loadConfig({
+      ...process.env,
+      GITHUB_API: 'live',
+      GITHUB_API_URL: `${base}/api`,
+      GITHUB_WEB_URL: base,
+      GITHUB_APP_ID: '12345',
+      GITHUB_APP_SLUG: 'delivery-platform',
+      GITHUB_APP_CLIENT_ID: 'Iv1.client',
+      GITHUB_APP_CLIENT_SECRET: 'client-secret',
+      // As kept in an environment value: new lines written as \n.
+      GITHUB_APP_PRIVATE_KEY: pem.replace(/\n/g, '\\n'),
+    }),
+  );
+});
+
+afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
+
+describe('the App token', () => {
+  it('is an RS256 token issued by the App, back-dated a minute and valid under ten', () => {
+    const now = Date.UTC(2026, 11, 22, 10, 0, 0);
+    const token = appJwt('12345', pem, now);
+    const [h, p, sig] = token.split('.');
+    expect(JSON.parse(Buffer.from(h!, 'base64url').toString())).toEqual({ alg: 'RS256', typ: 'JWT' });
+    const claims = JSON.parse(Buffer.from(p!, 'base64url').toString());
+    expect(claims).toEqual({ iss: '12345', iat: now / 1000 - 60, exp: now / 1000 - 60 + 540 });
+    expect(verify('RSA-SHA256', Buffer.from(`${h}.${p}`), publicKey, Buffer.from(sig!, 'base64url'))).toBe(true);
+  });
+
+  it('is not configured without every App setting', () => {
+    const bare = new HttpGitHubClient(loadConfig({ ...process.env, GITHUB_API: 'live' }));
+    expect(bare.configured()).toBe(false);
+    expect(() => bare.installUrl()).toThrow(GitHubError);
+  });
+});
+
+describe('installation calls', () => {
+  it('builds the install and sign-in addresses', () => {
+    expect(client.installUrl()).toMatch(/\/apps\/delivery-platform\/installations\/new$/);
+    const url = new URL(client.authorizeUrl('a.b', 'https://platform.example/settings/github/installed'));
+    expect(url.pathname).toBe('/login/oauth/authorize');
+    expect(Object.fromEntries(url.searchParams)).toEqual({ client_id: 'Iv1.client', redirect_uri: 'https://platform.example/settings/github/installed', state: 'a.b' });
+  });
+
+  it('reads an installation as the App', async () => {
+    reply = () => ({ status: 200, body: { id: 77, account: { login: 'acme-bank', type: 'Organization', email: 'x@y' }, repository_selection: 'selected' } });
+    expect(await client.installation(77)).toEqual({ id: 77, account: { login: 'acme-bank', type: 'Organization' }, repositorySelection: 'selected' });
+    const s = seen.at(-1)!;
+    expect(s).toMatchObject({ method: 'GET', url: '/api/app/installations/77', version: '2022-11-28' });
+    expect(s.auth).toMatch(/^Bearer ey/);
+  });
+
+  it('lists repositories page by page with one installation token, reused while valid', async () => {
+    const repos = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ id: from + i, full_name: `acme-bank/r${String(from + i).padStart(3, '0')}`, default_branch: 'main', private: true }));
+    reply = (s) => {
+      if (s.url === '/api/app/installations/77/access_tokens') return { status: 201, body: { token: 'ghs_installation', expires_at: new Date(Date.now() + 3600_000).toISOString() } };
+      if (s.url.endsWith('&page=1')) return { status: 200, body: { total_count: 130, repositories: repos(1, 100) } };
+      return { status: 200, body: { total_count: 130, repositories: repos(101, 30) } };
+    };
+    seen.length = 0;
+    const list = await client.repositories(77);
+    expect(list).toHaveLength(130);
+    expect(list[0]).toEqual({ id: 1, fullName: 'acme-bank/r001', defaultBranch: 'main', private: true });
+    expect(seen.map((s) => `${s.method} ${s.url}`)).toEqual([
+      'POST /api/app/installations/77/access_tokens',
+      'GET /api/installation/repositories?per_page=100&page=1',
+      'GET /api/installation/repositories?per_page=100&page=2',
+    ]);
+    expect(seen[1]!.auth).toBe('token ghs_installation');
+    await client.repositories(77);
+    expect(seen.filter((s) => s.url.endsWith('/access_tokens'))).toHaveLength(1);
+  });
+
+  it('confirms who installed with the code, and keeps nothing of their token', async () => {
+    reply = (s) =>
+      s.url === '/login/oauth/access_token' ? { status: 200, body: { access_token: 'ghu_person' } } : { status: 200, body: { installations: [{ id: 77 }, { id: 78 }] } };
+    seen.length = 0;
+    expect(await client.userInstallations('the-code')).toEqual([77, 78]);
+    expect(seen[0]).toMatchObject({ method: 'POST', url: '/login/oauth/access_token', body: { client_id: 'Iv1.client', client_secret: 'client-secret', code: 'the-code' } });
+    expect(seen[1]).toMatchObject({ method: 'GET', url: '/api/user/installations?per_page=100', auth: 'token ghu_person' });
+
+    reply = () => ({ status: 200, body: { error: 'bad_verification_code' } });
+    await expect(client.userInstallations('old')).rejects.toMatchObject({ code: 'GITHUB_SIGN_IN_FAILED' });
+  });
+
+  it('turns GitHub answers into codes a person can act on', async () => {
+    for (const [status, code] of [
+      [401, 'GITHUB_SIGN_IN_FAILED'],
+      [403, 'GITHUB_NO_ACCESS'],
+      [404, 'GITHUB_NOT_FOUND'],
+      [500, 'GITHUB_ERROR'],
+    ] as const) {
+      reply = () => ({ status, body: { message: 'nope' } });
+      await expect(client.installation(1)).rejects.toMatchObject({ code });
+    }
+  });
+});
