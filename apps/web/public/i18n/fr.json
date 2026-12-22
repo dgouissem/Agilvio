@@ -323,7 +323,10 @@
       "project_ado_unmapped": "Association Azure DevOps supprimée",
       "sync_job_failed": "Échec de la synchronisation Azure DevOps",
       "sync_job_retried": "Synchronisation relancée",
-      "sync_job_resolved": "Échec de synchronisation corrigé à la main"
+      "sync_job_resolved": "Échec de synchronisation corrigé à la main",
+      "item_sent_to_ado": "Envoyé à Azure DevOps",
+      "item_updated_in_ado": "Mis à jour dans Azure DevOps",
+      "project_ado_backfill": "Éléments approuvés envoyés à Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1530,7 +1533,9 @@
       "inReview": "En revue",
       "approved": "Approuvés",
       "blocked": "Bloqués",
-      "overdueReviews": "Revues en retard"
+      "overdueReviews": "Revues en retard",
+      "inAzureDevOps": "Dans Azure DevOps",
+      "syncFailures": "Échecs de synchronisation"
     },
     "navigator": {
       "title": "Les 12 étapes",
@@ -2021,6 +2026,12 @@
       "assignee": "Assigné à",
       "effort": "Effort",
       "remaining_work": "Travail restant"
+    },
+    "item": {
+      "link": "Azure DevOps n° {{id}}",
+      "short": "n° {{id}}",
+      "sending": "Envoi vers Azure DevOps…",
+      "failed": "Non envoyé à Azure DevOps : voir l’état de la synchronisation"
     }
   },
   "sync": {
@@ -2074,7 +2085,9 @@
       "MAPPING_INVALID": "La correspondance ne correspond plus à Azure DevOps.",
       "NO_HANDLER": "Ce type de synchronisation n’est pas encore disponible.",
       "INTERNAL": "Un problème est survenu sur la plateforme.",
-      "other": "La synchronisation a échoué."
+      "other": "La synchronisation a échoué.",
+      "PARENT_NOT_SENT": "Son parent n’est pas encore dans Azure DevOps.",
+      "NO_ITEM": "L’élément ne va plus dans Azure DevOps."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",
@@ -2090,7 +2103,27 @@
       "MAPPING_INVALID": "Ouvrez la page de correspondance Azure DevOps, corrigez les champs signalés, enregistrez, puis Relancer.",
       "NO_HANDLER": "Rien à faire pour l’instant : marquez-la comme corrigée.",
       "INTERNAL": "Relancez. Si l’échec persiste, donnez l’heure à l’équipe plateforme.",
-      "other": "Relancez. Si l’échec persiste, faites la modification à la main dans Azure DevOps et marquez-la comme corrigée."
+      "other": "Relancez. Si l’échec persiste, faites la modification à la main dans Azure DevOps et marquez-la comme corrigée.",
+      "PARENT_NOT_SENT": "Regardez la synchronisation du parent ci-dessous et corrigez-la d’abord, puis relancez celle-ci.",
+      "NO_ITEM": "Rien à faire : marquez-la comme corrigée."
+    },
+    "jobs": "Historique des synchronisations",
+    "backfill": {
+      "title": "Envoyer les éléments approuvés avant la correspondance",
+      "intro": "Les Epics, Features et stories approuvés avant que ce projet soit relié n’ont pas été envoyés à Azure DevOps. Prévisualisez ce qui serait envoyé : les éléments déjà présents et à jour ne bougent pas, donc lancer l’envoi deux fois ne crée rien en double.",
+      "preview": "Prévisualiser",
+      "summary": "Dans {{project}} : {{create}} à créer, {{update}} à mettre à jour, {{upToDate}} à jour, {{waiting}} déjà en attente.",
+      "item": "Élément",
+      "version": "Version approuvée",
+      "action": "Ce qui se passe",
+      "send": "Envoyer {{count}} éléments",
+      "queued": "En attente. Ils sont envoyés en arrière-plan, les Epics d’abord.",
+      "actions": {
+        "create": "Sera créé",
+        "update": "Sera mis à jour",
+        "up_to_date": "À jour",
+        "waiting": "Déjà en attente"
+      }
     }
   }
 }

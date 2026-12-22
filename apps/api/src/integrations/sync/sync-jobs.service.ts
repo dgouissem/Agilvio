@@ -44,6 +44,28 @@ export interface EnqueueInput {
   dedupeKey: string;
   payload?: Record<string, unknown>;
   createdById: string;
+  /** When to run it; now by default. */
+  runAt?: Date;
+}
+
+/**
+ * Adds a job in the caller's transaction, so it only exists if what asked
+ * for it (an approval) is saved. While a job with the same key is waiting or
+ * running, that job is returned instead: asking twice never makes two.
+ */
+export async function enqueueSyncJob(tx: Tx, tenantId: string, input: EnqueueInput): Promise<{ id: string; created: boolean }> {
+  if (!SYNC_KINDS.includes(input.kind)) throw new Error(`unknown sync kind ${input.kind}`);
+  const id = randomUUID();
+  const runAt = input.runAt ?? new Date();
+  const inserted = await tx.$queryRaw<{ id: string }[]>`
+    INSERT INTO sync_jobs (id, tenant_id, project_id, item_id, kind, dedupe_key, payload, next_run_at, created_by)
+    VALUES (${id}::uuid, ${tenantId}::uuid, ${input.projectId}::uuid, ${input.itemId ?? null}::uuid, ${input.kind}, ${input.dedupeKey},
+            ${JSON.stringify(input.payload ?? {})}::jsonb, ${runAt}, ${input.createdById}::uuid)
+    ON CONFLICT (tenant_id, dedupe_key) WHERE status IN ('queued', 'running') DO NOTHING
+    RETURNING id`;
+  if (inserted.length) return { id, created: true };
+  const existing = await tx.syncJob.findFirstOrThrow({ where: { dedupeKey: input.dedupeKey, status: { in: ['queued', 'running'] } }, select: { id: true } });
+  return { id: existing.id, created: false };
 }
 
 /**
@@ -90,23 +112,9 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
     }
   }
 
-  /**
-   * Adds a job in the caller's transaction. While a job with the same key is
-   * waiting or running, that job is returned instead: asking twice never
-   * makes two.
-   */
-  async enqueue(tx: Tx, tenantId: string, input: EnqueueInput): Promise<{ id: string; created: boolean }> {
-    if (!SYNC_KINDS.includes(input.kind)) throw new Error(`unknown sync kind ${input.kind}`);
-    const id = randomUUID();
-    const inserted = await tx.$queryRaw<{ id: string }[]>`
-      INSERT INTO sync_jobs (id, tenant_id, project_id, item_id, kind, dedupe_key, payload, created_by)
-      VALUES (${id}::uuid, ${tenantId}::uuid, ${input.projectId}::uuid, ${input.itemId ?? null}::uuid, ${input.kind}, ${input.dedupeKey},
-              ${JSON.stringify(input.payload ?? {})}::jsonb, ${input.createdById}::uuid)
-      ON CONFLICT (tenant_id, dedupe_key) WHERE status IN ('queued', 'running') DO NOTHING
-      RETURNING id`;
-    if (inserted.length) return { id, created: true };
-    const existing = await tx.syncJob.findFirstOrThrow({ where: { dedupeKey: input.dedupeKey, status: { in: ['queued', 'running'] } }, select: { id: true } });
-    return { id: existing.id, created: false };
+  /** See enqueueSyncJob. */
+  enqueue(tx: Tx, tenantId: string, input: EnqueueInput) {
+    return enqueueSyncJob(tx, tenantId, input);
   }
 
   /** Runs the jobs that are due, company by company; returns how many ran. */
@@ -115,6 +123,8 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
     let ran = 0;
     for (const { id: tenantId } of companies) {
       const claimed = await this.db.withTenant({ tenantId }, (tx) => this.claim(tx, now));
+      // In the order they were due: a parent queued for its child runs first.
+      claimed.sort((a, b) => a.next_run_at.getTime() - b.next_run_at.getTime());
       for (const job of claimed) {
         await this.runOne(tenantId, job);
         ran++;
@@ -128,17 +138,21 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
    * two workers never run the same job at the same time.
    */
   private claim(tx: Tx, now: Date) {
-    return tx.$queryRaw<{ id: string; project_id: string; item_id: string | null; kind: SyncKind; payload: Record<string, unknown>; attempts: number; max_attempts: number; created_by: string }[]>`
+    return tx.$queryRaw<{ id: string; project_id: string; item_id: string | null; kind: SyncKind; payload: Record<string, unknown>; attempts: number; max_attempts: number; created_by: string; next_run_at: Date }[]>`
       UPDATE sync_jobs SET status = 'running', attempts = attempts + 1, started_at = ${now},
              locked_until = ${now}::timestamptz + make_interval(mins => ${LOCK_MINUTES}), updated_at = ${now}
        WHERE id IN (
          SELECT id FROM sync_jobs
-          WHERE (status = 'queued' AND next_run_at <= ${now})
-             OR (status = 'running' AND locked_until < ${now})
+          WHERE ((status = 'queued' AND next_run_at <= ${now})
+             OR (status = 'running' AND locked_until < ${now}))
+            -- One job per item at a time: another worker may be sending it.
+            AND NOT EXISTS (SELECT 1 FROM sync_jobs r
+                             WHERE r.item_id = sync_jobs.item_id AND r.id <> sync_jobs.id
+                               AND r.status = 'running' AND r.locked_until >= ${now})
           ORDER BY next_run_at
           LIMIT ${BATCH}
           FOR UPDATE SKIP LOCKED)
-      RETURNING id, project_id, item_id, kind, payload, attempts, max_attempts, created_by`;
+      RETURNING id, project_id, item_id, kind, payload, attempts, max_attempts, created_by, next_run_at`;
   }
 
   private async runOne(tenantId: string, job: Awaited<ReturnType<SyncJobsService['claim']>>[number]) {

@@ -323,7 +323,10 @@
       "project_ado_unmapped": "Azure DevOps mapping removed",
       "sync_job_failed": "Sync to Azure DevOps failed",
       "sync_job_retried": "Sync retried",
-      "sync_job_resolved": "Sync failure fixed by hand"
+      "sync_job_resolved": "Sync failure fixed by hand",
+      "item_sent_to_ado": "Sent to Azure DevOps",
+      "item_updated_in_ado": "Updated in Azure DevOps",
+      "project_ado_backfill": "Approved items sent to Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1530,7 +1533,9 @@
       "inReview": "In review",
       "approved": "Approved",
       "blocked": "Blocked",
-      "overdueReviews": "Overdue reviews"
+      "overdueReviews": "Overdue reviews",
+      "inAzureDevOps": "In Azure DevOps",
+      "syncFailures": "Sync failures"
     },
     "navigator": {
       "title": "The 12 stages",
@@ -2021,6 +2026,12 @@
       "assignee": "Assigned to",
       "effort": "Effort",
       "remaining_work": "Remaining work"
+    },
+    "item": {
+      "link": "Azure DevOps #{{id}}",
+      "short": "#{{id}}",
+      "sending": "Sending to Azure DevOps…",
+      "failed": "Not sent to Azure DevOps: see the sync status"
     }
   },
   "sync": {
@@ -2074,7 +2085,9 @@
       "MAPPING_INVALID": "The mapping no longer matches Azure DevOps.",
       "NO_HANDLER": "This kind of sync is not available yet.",
       "INTERNAL": "Something went wrong on the platform.",
-      "other": "The sync failed."
+      "other": "The sync failed.",
+      "PARENT_NOT_SENT": "Its parent has not reached Azure DevOps yet.",
+      "NO_ITEM": "The item no longer goes to Azure DevOps."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Ask a company admin to renew the secret in Company settings, Azure DevOps, then press Test and Retry.",
@@ -2090,7 +2103,27 @@
       "MAPPING_INVALID": "Open the Azure DevOps mapping page, fix the fields it flags, save, then Retry.",
       "NO_HANDLER": "Nothing to do yet: mark it as fixed.",
       "INTERNAL": "Retry. If it fails again, tell your platform team the time it happened.",
-      "other": "Retry. If it fails again, make the change in Azure DevOps by hand and mark it as fixed."
+      "other": "Retry. If it fails again, make the change in Azure DevOps by hand and mark it as fixed.",
+      "PARENT_NOT_SENT": "Look at the parent’s sync below and fix it first, then Retry this one.",
+      "NO_ITEM": "Nothing to do: mark it as fixed."
+    },
+    "jobs": "Sync history",
+    "backfill": {
+      "title": "Send items approved before the mapping",
+      "intro": "Epics, Features and stories approved before this project was mapped have not gone to Azure DevOps. Preview what would be sent: items already there and up to date are left alone, so running it twice creates nothing twice.",
+      "preview": "Preview",
+      "summary": "In {{project}}: {{create}} to create, {{update}} to update, {{upToDate}} up to date, {{waiting}} already waiting.",
+      "item": "Item",
+      "version": "Approved version",
+      "action": "What happens",
+      "send": "Send {{count}} items",
+      "queued": "Queued. They are sent in the background, Epics first.",
+      "actions": {
+        "create": "Will be created",
+        "update": "Will be updated",
+        "up_to_date": "Up to date",
+        "waiting": "Already waiting"
+      }
     }
   }
 }

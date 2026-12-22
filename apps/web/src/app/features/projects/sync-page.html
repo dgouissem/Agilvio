@@ -3,6 +3,47 @@
   <h1>{{ t('sync.title') }}</h1>
   <p>{{ t('sync.intro') }}</p>
 
+  <section class="backfill" aria-labelledby="backfill-heading">
+    <h2 id="backfill-heading">{{ t('sync.backfill.title') }}</h2>
+    <p>{{ t('sync.backfill.intro') }}</p>
+    @if (plan(); as p) {
+      <p role="status">{{ t('sync.backfill.summary', { create: p.counts.create, update: p.counts.update, upToDate: p.counts.up_to_date, waiting: p.counts.waiting, project: p.adoProjectName }) }}</p>
+      @if (p.items.length) {
+        <div class="table-wrap">
+          <table class="plan">
+            <caption class="visually-hidden">{{ t('sync.backfill.title') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ t('sync.backfill.item') }}</th>
+                <th scope="col">{{ t('sync.backfill.version') }}</th>
+                <th scope="col">{{ t('sync.backfill.action') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (i of p.items; track i.id) {
+                <tr>
+                  <td><a [routerLink]="['/projects', id(), 'items', i.id]">{{ i.code }} {{ i.title }}</a></td>
+                  <td>{{ i.version }}</td>
+                  <td>
+                    {{ t('sync.backfill.actions.' + i.action) }}
+                    @if (i.url) { · <a [href]="i.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: i.workItemId }) }}</a> }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <div class="actions">
+        <button mat-flat-button type="button" [disabled]="busy() || !toSend()" (click)="sendAll()">{{ t('sync.backfill.send', { count: toSend() }) }}</button>
+        <button mat-button type="button" (click)="plan.set(null)">{{ t('sync.cancel') }}</button>
+      </div>
+    } @else {
+      <button mat-stroked-button type="button" (click)="preview()">{{ t('sync.backfill.preview') }}</button>
+    }
+  </section>
+
+  <h2>{{ t('sync.jobs') }}</h2>
   <div class="bar">
     <mat-form-field>
       <mat-label>{{ t('sync.filter') }}</mat-label>

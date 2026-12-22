@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-22T07:56:27.703Z",
+ "recordedAt": "2026-12-22T08:28:06.045Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -310,6 +310,44 @@
     "projectAdmin": false
    }
   ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
+   "ruleSetVersion": 2,
+   "stages": [
+    {
+     "stage": "epic",
+     "problems": [
+      {
+       "position": 1,
+       "role": "sponsor",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "feature",
+     "problems": [
+      {
+       "position": 2,
+       "role": "tech_lead",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "functional_spec",
+     "problems": [
+      {
+       "position": 2,
+       "role": "solution_architect",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    }
+   ]
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
    {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -788,51 +826,15 @@
     "updatedAt": "2026-12-21T07:27:27.104Z"
    }
   ],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
-   "ruleSetVersion": 2,
-   "stages": [
-    {
-     "stage": "epic",
-     "problems": [
-      {
-       "position": 1,
-       "role": "sponsor",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "feature",
-     "problems": [
-      {
-       "position": 2,
-       "role": "tech_lead",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "functional_spec",
-     "problems": [
-      {
-       "position": 2,
-       "role": "solution_architect",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    }
-   ]
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/dashboard": {
    "totals": {
     "items": 34,
     "approved": 8,
     "inReview": 3,
     "blocked": 2,
-    "overdueReviews": 0
+    "overdueReviews": 0,
+    "inAzureDevOps": 2,
+    "syncFailures": 1
    },
    "navigator": [
     {
@@ -975,6 +977,7 @@
      "stage": "business_request",
      "status": "in_review",
      "ownerName": "Alice Martin",
+     "azureDevOps": null,
      "reason": "Waiting for legal",
      "since": "2026-12-21T08:29:05.156Z"
     },
@@ -986,6 +989,7 @@
      "stage": "business_request",
      "status": "draft",
      "ownerName": "Alice Martin",
+     "azureDevOps": null,
      "reason": "Waiting for legal",
      "since": "2026-12-21T08:29:22.080Z"
     }
@@ -1000,7 +1004,8 @@
       "title": "Email test two",
       "stage": "business_request",
       "status": "in_review",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1016,7 +1021,8 @@
       "title": "Email test one",
       "stage": "business_request",
       "status": "in_review",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1032,7 +1038,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "approved",
      "versionNumber": 1,
@@ -1048,7 +1055,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1064,7 +1072,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "approved",
      "versionNumber": 1,
@@ -1080,7 +1089,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1096,7 +1106,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "approved",
      "versionNumber": 1,
@@ -1112,7 +1123,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1128,7 +1140,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "approved",
      "versionNumber": 1,
@@ -1144,7 +1157,8 @@
       "title": "Branch-free account opening",
       "stage": "business_request",
       "status": "approved",
-      "ownerName": "Bob Durand"
+      "ownerName": "Bob Durand",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1160,7 +1174,8 @@
       "title": "Status test",
       "stage": "business_request",
       "status": "draft",
-      "ownerName": "Alice Martin"
+      "ownerName": "Alice Martin",
+      "azureDevOps": null
      },
      "action": "reopened",
      "versionNumber": 2,
@@ -1176,7 +1191,8 @@
       "title": "Status test",
       "stage": "business_request",
       "status": "draft",
-      "ownerName": "Alice Martin"
+      "ownerName": "Alice Martin",
+      "azureDevOps": null
      },
      "action": "blocked",
      "versionNumber": 1,
@@ -1192,7 +1208,8 @@
       "title": "Status test",
       "stage": "business_request",
       "status": "draft",
-      "ownerName": "Alice Martin"
+      "ownerName": "Alice Martin",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -1208,7 +1225,8 @@
       "title": "Status test",
       "stage": "business_request",
       "status": "in_review",
-      "ownerName": "Alice Martin"
+      "ownerName": "Alice Martin",
+      "azureDevOps": null
      },
      "action": "blocked",
      "versionNumber": 1,
@@ -1224,7 +1242,8 @@
       "title": "Status test",
       "stage": "business_request",
       "status": "in_review",
-      "ownerName": "Alice Martin"
+      "ownerName": "Alice Martin",
+      "azureDevOps": null
      },
      "action": "submitted",
      "versionNumber": 1,
@@ -2692,7 +2711,6 @@
     "epic"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/approvers": {
    "ruleSetVersion": 2,
    "steps": [
@@ -2716,6 +2734,18 @@
    "askNames": [
     "Alice Martin"
    ]
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
+   "available": true,
+   "reason": null,
+   "usage": {
+    "month": "2026-12-01",
+    "spentEur": 0.0002,
+    "limitEur": 50,
+    "warning": false,
+    "paused": false
+   }
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
    "item": {
@@ -2748,17 +2778,6 @@
     "canDecide": false,
     "dueAt": null,
     "canInvite": true
-   }
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
-   "available": true,
-   "reason": null,
-   "usage": {
-    "month": "2026-12-01",
-    "spentEur": 0.0002,
-    "limitEur": 50,
-    "warning": false,
-    "paused": false
    }
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
@@ -3067,6 +3086,22 @@
     "user_story"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/azure-devops": {
+   "mapped": true,
+   "reference": {
+    "externalId": "102",
+    "url": "https://dev.azure.com/acme-bank/11111111-1111-4111-8111-111111111111/_workitems/edit/102",
+    "workItemType": "Feature",
+    "sentVersion": 1,
+    "sentAt": "2026-12-22T08:27:06.606Z"
+   },
+   "lastSend": {
+    "status": "succeeded",
+    "errorCode": null,
+    "createdAt": "2026-12-22T08:27:01.363Z"
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/approvers": {
    "ruleSetVersion": 2,
    "steps": [
@@ -3105,7 +3140,6 @@
     "Alice Martin"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/trace": {
    "item": {
     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
@@ -3181,6 +3215,11 @@
    ],
    "canEdit": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
    "versionNumber": 1,
    "status": "approved",
@@ -3198,11 +3237,6 @@
     "dueAt": null,
     "canInvite": false
    }
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/suggestions": [],
@@ -3551,6 +3585,39 @@
    ],
    "startable": []
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/azure-devops": {
+   "mapped": true,
+   "reference": null,
+   "lastSend": {
+    "status": "failed",
+    "errorCode": "NO_HANDLER",
+    "createdAt": "2026-12-22T07:55:22.623Z"
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "needed": 1,
+     "afterPrevious": false,
+     "approvers": []
+    }
+   ],
+   "problems": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "reason": "ONLY_AUTHORS"
+    }
+   ],
+   "askNames": [
+    "Alice Martin"
+   ]
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/trace": {
    "item": {
@@ -3597,29 +3664,10 @@
    "uncovered": null,
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
-   "ruleSetVersion": 2,
-   "steps": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "needed": 1,
-     "afterPrevious": false,
-     "approvers": []
-    }
-   ],
-   "problems": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "reason": "ONLY_AUTHORS"
-    }
-   ],
-   "askNames": [
-    "Alice Martin"
-   ]
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
    "versionNumber": 1,
@@ -3638,11 +3686,6 @@
     "dueAt": null,
     "canInvite": true
    }
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
@@ -4525,6 +4568,107 @@
   ],
   "/api/v1/audit-events?limit=50": {
    "events": [
+    {
+     "id": "a58d9ea8-4bd0-4cb3-a4fc-9fcaa2a1690b",
+     "createdAt": "2026-12-22T08:27:06.609Z",
+     "actorUserId": null,
+     "action": "item.sent_to_ado",
+     "recordType": "Item",
+     "recordId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "outcome": "success",
+     "correlationId": "sync-34643b31-48ee-4225-a238-938a9534b9ba",
+     "details": {
+      "code": "FE-0001",
+      "version": 1,
+      "adoProject": "Mobile Banking",
+      "workItemId": 102
+     },
+     "actor": null
+    },
+    {
+     "id": "541f3710-0e97-4c37-ae6e-38e2393290d8",
+     "createdAt": "2026-12-22T08:27:01.608Z",
+     "actorUserId": null,
+     "action": "item.sent_to_ado",
+     "recordType": "Item",
+     "recordId": "40b78bed-734a-4f4e-9972-4b24c8122297",
+     "outcome": "success",
+     "correlationId": "sync-96a477f8-2727-4856-8ad7-61d5ef5f4bb4",
+     "details": {
+      "code": "EP-0001",
+      "version": 1,
+      "adoProject": "Mobile Banking",
+      "workItemId": 101
+     },
+     "actor": null
+    },
+    {
+     "id": "6365a34f-adaf-4c38-ae66-01f8063308fe",
+     "createdAt": "2026-12-22T08:27:01.374Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "project.ado_backfill",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "2c450243-42f2-4a84-ba32-55184884ce46",
+     "details": {
+      "create": 2,
+      "queued": 2,
+      "update": 0,
+      "waiting": 0,
+      "upToDate": 0
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "6ccac504-b31d-4698-b72e-c6b0eb4c9930",
+     "createdAt": "2026-12-22T08:26:55.527Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "project.ado_mapped",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "ab846707-1b5d-4384-8abe-b18932694839",
+     "details": {
+      "types": {
+       "epic": "Epic",
+       "feature": "Feature",
+       "user_story": "User Story"
+      },
+      "process": "agile",
+      "areaPath": "Mobile Banking\\Onboarding",
+      "warnings": 2,
+      "mappingId": "3d7f8f0f-4c9e-4d08-9df0-2b45dc2af676",
+      "adoProject": "Mobile Banking"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "3ee68416-464d-41f4-9c7d-3e0e27fbcc8d",
+     "createdAt": "2026-12-22T07:59:48.501Z",
+     "actorUserId": null,
+     "action": "sync_job.failed",
+     "recordType": "SyncJob",
+     "recordId": "ea536749-87c7-4de4-8a9f-e7d070d0957f",
+     "outcome": "success",
+     "correlationId": "sync-ea536749-87c7-4de4-8a9f-e7d070d0957f",
+     "details": {
+      "code": "NO_HANDLER",
+      "kind": "push_item",
+      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+      "attempts": 3,
+      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705"
+     },
+     "actor": null
+    },
     {
      "id": "4406d2ff-7ecd-4e2c-8db8-e6ea8c51f730",
      "createdAt": "2026-12-22T07:55:43.376Z",
@@ -5472,114 +5616,9 @@
       "displayName": "Alice Martin",
       "email": "alice@acme.example"
      }
-    },
-    {
-     "id": "4ea3265f-0d5f-4f57-972d-df43d7d5a207",
-     "createdAt": "2026-12-21T10:15:57.200Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "review.decided",
-     "recordType": "Item",
-     "recordId": "d5872a76-8690-495c-9e4d-48eb673ad79a",
-     "outcome": "success",
-     "correlationId": "5cdf2f18-e4b7-4c5b-9121-4859c99ca719",
-     "details": {
-      "code": "BR-0024",
-      "steps": [
-       1
-      ],
-      "version": 1,
-      "decision": "approve"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "70c8c0a0-38a2-4e58-a639-e8e782c986fb",
-     "createdAt": "2026-12-21T10:15:52.386Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.submitted",
-     "recordType": "Item",
-     "recordId": "d5872a76-8690-495c-9e4d-48eb673ad79a",
-     "outcome": "success",
-     "correlationId": "2fcb16ac-18f3-46a4-974a-8cc120ff5c5e",
-     "details": {
-      "to": "in_review",
-      "code": "BR-0024",
-      "from": "draft",
-      "version": 1
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "7636a873-61b4-472e-bc30-4f1d47e7dbf9",
-     "createdAt": "2026-12-21T10:15:52.336Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "d5872a76-8690-495c-9e4d-48eb673ad79a",
-     "outcome": "success",
-     "correlationId": "7461d8ff-2d7c-4f6c-a3bc-613ee4dffa4b",
-     "details": {
-      "code": "BR-0024",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "42cd1365-d34b-49b4-a771-622bca3a18d9",
-     "createdAt": "2026-12-21T10:15:52.296Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "d5872a76-8690-495c-9e4d-48eb673ad79a",
-     "outcome": "success",
-     "correlationId": "4f1b5c0a-6a8a-48f4-8b1f-79763a8909b3",
-     "details": {
-      "code": "BR-0024",
-      "stage": "business_request"
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "055402e7-4cb1-491d-be6b-d619dab959dc",
-     "createdAt": "2026-12-21T10:15:08.741Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.approved",
-     "recordType": "Item",
-     "recordId": "f7344572-93db-49e9-8196-36c3f33e5863",
-     "outcome": "success",
-     "correlationId": "cbb4b6da-c42c-4ec2-9571-e07d6e7b7e2e",
-     "details": {
-      "to": "approved",
-      "code": "BR-0023",
-      "from": "in_review",
-      "comment": "Clear and well argued.",
-      "version": 1
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
     }
    ],
-   "nextCursor": "055402e7-4cb1-491d-be6b-d619dab959dc"
+   "nextCursor": "58e6e312-9138-4894-afb6-b3007e0078aa"
   },
   "/api/v1/tenant/handoff": {
    "export": [
@@ -5637,10 +5676,6 @@
     }
    ]
   },
-  "/api/v1/tenant/sso": {
-   "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
-   "connection": null
-  },
   "/api/v1/tenant/ai": {
    "configured": true,
    "provider": {
@@ -5679,10 +5714,68 @@
     "paused": false
    }
   },
+  "/api/v1/tenant/sso": {
+   "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
+   "connection": null
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/azure-devops": {
    "connected": true,
    "organizationUrl": "https://dev.azure.com/acme-bank",
-   "mapping": null,
+   "mapping": {
+    "adoProjectId": "11111111-1111-4111-8111-111111111111",
+    "adoProjectName": "Mobile Banking",
+    "areaPath": "Mobile Banking\\Onboarding",
+    "process": "agile",
+    "processName": "Agile",
+    "types": {
+     "epic": {
+      "type": "Epic",
+      "fields": {
+       "state": "System.State",
+       "title": "System.Title",
+       "effort": "Microsoft.VSTS.Scheduling.Effort",
+       "sprint": "System.IterationPath",
+       "assignee": "System.AssignedTo",
+       "priority": "Microsoft.VSTS.Common.Priority",
+       "description": "System.Description",
+       "business_value": "Microsoft.VSTS.Common.BusinessValue",
+       "remaining_work": null,
+       "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria"
+      }
+     },
+     "feature": {
+      "type": "Feature",
+      "fields": {
+       "state": "System.State",
+       "title": "System.Title",
+       "effort": "Microsoft.VSTS.Scheduling.Effort",
+       "sprint": "System.IterationPath",
+       "assignee": "System.AssignedTo",
+       "priority": "Microsoft.VSTS.Common.Priority",
+       "description": "System.Description",
+       "business_value": "Microsoft.VSTS.Common.BusinessValue",
+       "remaining_work": null,
+       "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria"
+      }
+     },
+     "user_story": {
+      "type": "User Story",
+      "fields": {
+       "state": "System.State",
+       "title": "System.Title",
+       "effort": "Microsoft.VSTS.Scheduling.StoryPoints",
+       "sprint": "System.IterationPath",
+       "assignee": "System.AssignedTo",
+       "priority": "Microsoft.VSTS.Common.Priority",
+       "description": "System.Description",
+       "business_value": "Microsoft.VSTS.Common.BusinessValue",
+       "remaining_work": "Microsoft.VSTS.Scheduling.RemainingWork",
+       "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria"
+      }
+     }
+    },
+    "updatedAt": "2026-12-22T08:26:55.520Z"
+   },
    "ownership": [
     {
      "key": "title",
@@ -5750,12 +5843,312 @@
     "name": "Bank Process"
    }
   ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/azure-devops/projects/11111111-1111-4111-8111-111111111111": {
+   "project": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "name": "Mobile Banking"
+   },
+   "process": "agile",
+   "processName": "Agile",
+   "areaPaths": [
+    "Mobile Banking",
+    "Mobile Banking\\Onboarding",
+    "Mobile Banking\\Payments"
+   ],
+   "workItemTypes": [
+    {
+     "name": "Epic",
+     "referenceName": "Microsoft.VSTS.WorkItemTypes.Epic",
+     "fields": [
+      {
+       "referenceName": "System.Title",
+       "name": "Title"
+      },
+      {
+       "referenceName": "System.Description",
+       "name": "Description"
+      },
+      {
+       "referenceName": "System.State",
+       "name": "State"
+      },
+      {
+       "referenceName": "System.IterationPath",
+       "name": "IterationPath"
+      },
+      {
+       "referenceName": "System.AssignedTo",
+       "name": "AssignedTo"
+      },
+      {
+       "referenceName": "System.AreaPath",
+       "name": "AreaPath"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.Priority",
+       "name": "Priority"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.BusinessValue",
+       "name": "BusinessValue"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.AcceptanceCriteria",
+       "name": "AcceptanceCriteria"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.Effort",
+       "name": "Effort"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.StartDate",
+       "name": "StartDate"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.TargetDate",
+       "name": "TargetDate"
+      }
+     ]
+    },
+    {
+     "name": "Feature",
+     "referenceName": "Microsoft.VSTS.WorkItemTypes.Feature",
+     "fields": [
+      {
+       "referenceName": "System.Title",
+       "name": "Title"
+      },
+      {
+       "referenceName": "System.Description",
+       "name": "Description"
+      },
+      {
+       "referenceName": "System.State",
+       "name": "State"
+      },
+      {
+       "referenceName": "System.IterationPath",
+       "name": "IterationPath"
+      },
+      {
+       "referenceName": "System.AssignedTo",
+       "name": "AssignedTo"
+      },
+      {
+       "referenceName": "System.AreaPath",
+       "name": "AreaPath"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.Priority",
+       "name": "Priority"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.BusinessValue",
+       "name": "BusinessValue"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.AcceptanceCriteria",
+       "name": "AcceptanceCriteria"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.Effort",
+       "name": "Effort"
+      }
+     ]
+    },
+    {
+     "name": "User Story",
+     "referenceName": "Microsoft.VSTS.WorkItemTypes.UserStory",
+     "fields": [
+      {
+       "referenceName": "System.Title",
+       "name": "Title"
+      },
+      {
+       "referenceName": "System.Description",
+       "name": "Description"
+      },
+      {
+       "referenceName": "System.State",
+       "name": "State"
+      },
+      {
+       "referenceName": "System.IterationPath",
+       "name": "IterationPath"
+      },
+      {
+       "referenceName": "System.AssignedTo",
+       "name": "AssignedTo"
+      },
+      {
+       "referenceName": "System.AreaPath",
+       "name": "AreaPath"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.Priority",
+       "name": "Priority"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.BusinessValue",
+       "name": "BusinessValue"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.AcceptanceCriteria",
+       "name": "AcceptanceCriteria"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.StoryPoints",
+       "name": "StoryPoints"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.RemainingWork",
+       "name": "RemainingWork"
+      }
+     ]
+    },
+    {
+     "name": "Task",
+     "referenceName": "Microsoft.VSTS.WorkItemTypes.Task",
+     "fields": [
+      {
+       "referenceName": "System.Title",
+       "name": "Title"
+      },
+      {
+       "referenceName": "System.Description",
+       "name": "Description"
+      },
+      {
+       "referenceName": "System.State",
+       "name": "State"
+      },
+      {
+       "referenceName": "System.IterationPath",
+       "name": "IterationPath"
+      },
+      {
+       "referenceName": "System.AssignedTo",
+       "name": "AssignedTo"
+      },
+      {
+       "referenceName": "System.AreaPath",
+       "name": "AreaPath"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.Priority",
+       "name": "Priority"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.BusinessValue",
+       "name": "BusinessValue"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.AcceptanceCriteria",
+       "name": "AcceptanceCriteria"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.RemainingWork",
+       "name": "RemainingWork"
+      }
+     ]
+    }
+   ],
+   "suggested": {
+    "epic": {
+     "type": "Epic",
+     "fields": {
+      "title": "System.Title",
+      "description": "System.Description",
+      "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria",
+      "priority": "Microsoft.VSTS.Common.Priority",
+      "business_value": "Microsoft.VSTS.Common.BusinessValue",
+      "state": "System.State",
+      "sprint": "System.IterationPath",
+      "assignee": "System.AssignedTo",
+      "effort": "Microsoft.VSTS.Scheduling.Effort",
+      "remaining_work": null
+     }
+    },
+    "feature": {
+     "type": "Feature",
+     "fields": {
+      "title": "System.Title",
+      "description": "System.Description",
+      "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria",
+      "priority": "Microsoft.VSTS.Common.Priority",
+      "business_value": "Microsoft.VSTS.Common.BusinessValue",
+      "state": "System.State",
+      "sprint": "System.IterationPath",
+      "assignee": "System.AssignedTo",
+      "effort": "Microsoft.VSTS.Scheduling.Effort",
+      "remaining_work": null
+     }
+    },
+    "user_story": {
+     "type": "User Story",
+     "fields": {
+      "title": "System.Title",
+      "description": "System.Description",
+      "acceptance_criteria": "Microsoft.VSTS.Common.AcceptanceCriteria",
+      "priority": "Microsoft.VSTS.Common.Priority",
+      "business_value": "Microsoft.VSTS.Common.BusinessValue",
+      "state": "System.State",
+      "sprint": "System.IterationPath",
+      "assignee": "System.AssignedTo",
+      "effort": "Microsoft.VSTS.Scheduling.StoryPoints",
+      "remaining_work": "Microsoft.VSTS.Scheduling.RemainingWork"
+     }
+    }
+   },
+   "check": {
+    "errors": [],
+    "warnings": [
+     {
+      "stage": "epic",
+      "field": "remaining_work",
+      "code": "NOT_MAPPED"
+     },
+     {
+      "stage": "feature",
+      "field": "remaining_work",
+      "code": "NOT_MAPPED"
+     }
+    ]
+   }
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/sync-jobs?status=failed": {
    "counts": {
-    "queued": 1,
-    "resolved": 1
+    "failed": 1,
+    "resolved": 1,
+    "succeeded": 2
    },
-   "jobs": []
+   "jobs": [
+    {
+     "id": "ea536749-87c7-4de4-8a9f-e7d070d0957f",
+     "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "kind": "push_item",
+     "status": "failed",
+     "attempts": 3,
+     "maxAttempts": 6,
+     "nextRunAt": "2026-12-22T07:59:22.623Z",
+     "startedAt": "2026-12-22T07:59:48.486Z",
+     "finishedAt": "2026-12-22T07:59:48.496Z",
+     "result": null,
+     "errorCode": "NO_HANDLER",
+     "errorMessage": "No sync is set up for push_item yet.",
+     "resolvedById": null,
+     "resolutionNote": null,
+     "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "createdAt": "2026-12-22T07:55:22.623Z",
+     "updatedAt": "2026-12-22T07:59:48.499Z",
+     "item": {
+      "code": "US-0001",
+      "title": "Scan my ID card"
+     },
+     "createdByName": "Alice Martin",
+     "resolvedByName": null
+    }
+   ]
   }
  }
 }

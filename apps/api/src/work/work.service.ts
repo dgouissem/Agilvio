@@ -70,6 +70,11 @@ export class WorkService {
         },
       });
       const names = await this.names(tx, [...items.map((i) => i.ownerId)]);
+      // US-605: the Azure DevOps work item of each item, to jump across.
+      const refs = await tx.externalReference.findMany({ where: { projectId, system: 'azure_devops' }, select: { itemId: true, externalId: true, url: true } });
+      const failedSends = await tx.syncJob.count({ where: { projectId, status: 'failed' } });
+      const ado = new Map(refs.map((r) => [r.itemId, { id: Number(r.externalId), url: r.url }]));
+      const row = (i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }) => ({ ...this.summary(i, names), azureDevOps: ado.get(i.id) ?? null });
 
       const navigator = LIFECYCLE.map((stage, index) => {
         const here = items.filter((i) => i.stage === stage);
@@ -99,7 +104,7 @@ export class WorkService {
       const blocked = items
         .filter((i) => i.blockedReason)
         .sort((a, b) => (a.blockedAt?.getTime() ?? 0) - (b.blockedAt?.getTime() ?? 0))
-        .map((i) => ({ ...this.summary(i, names), reason: i.blockedReason, since: i.blockedAt }));
+        .map((i) => ({ ...row(i), reason: i.blockedReason, since: i.blockedAt }));
 
       const ids = items.map((i) => i.id);
       const byId = new Map(items.map((i) => [i.id, i]));
@@ -112,7 +117,7 @@ export class WorkService {
         : [];
       const reviewers = await this.names(tx, overdueRows.map((r) => r.userId));
       const overdueReviews = overdueRows.map((r) => ({
-        item: this.summary(byId.get(r.itemId)!, names),
+        item: row(byId.get(r.itemId)!),
         reviewerName: reviewers.get(r.userId) ?? null,
         kind: r.kind,
         dueAt: r.dueAt,
@@ -123,7 +128,7 @@ export class WorkService {
         : [];
       const actors = await this.names(tx, history.map((h) => h.actorId));
       const recent = history.map((h) => ({
-        item: this.summary(byId.get(h.itemId)!, names),
+        item: row(byId.get(h.itemId)!),
         action: h.action,
         versionNumber: h.versionNumber,
         toStatus: h.toStatus,
@@ -138,6 +143,8 @@ export class WorkService {
           inReview: items.filter((i) => i.status === 'in_review').length,
           blocked: blocked.length,
           overdueReviews: overdueReviews.length,
+          inAzureDevOps: refs.length,
+          syncFailures: failedSends,
         },
         navigator,
         blocked,

@@ -43,6 +43,18 @@ Decision Q1: the platform owns approved content; Azure DevOps owns how the work 
 
 Each side's fields are read-only in the other: the platform never writes an Azure DevOps field, and Azure DevOps values are shown in the platform without an edit box (F6.3). An edit made in Azure DevOps to a platform field becomes a proposed new version for approval (US-609); it never changes approved content directly.
 
+## Sending approved items (F6.2, US-604 to US-607)
+
+Decision Q3: an Epic, Feature or User Story goes to Azure DevOps **as soon as it is approved**, if its project is mapped and the company connected. The approval queues a background job in the same transaction (F6.4); the approval never waits for Azure DevOps.
+
+- **Create or update.** The first approval creates a work item of the mapped type in the mapped area. A later approved version updates the same work item. The link is kept in `external_references` (spec v0.8 ExternalReference), one per item.
+- **Parent links.** A Feature is linked under its Epic's work item, a story under its Feature's (`System.LinkTypes.Hierarchy-Reverse`). A parent approved but not sent yet is queued first and the child waits for it; if the platform chain changes, the parent link is moved.
+- **What is sent (US-606).** Only platform-owned values (decision Q1): title; description (Epic: objective, outcome, value, scope, capabilities, assumptions; Feature: description, user value, scope, business rules; story: the "As a…" statement and description) with a link back to the item; acceptance criteria (Feature conditions as a list, story criteria as Given / when / then); priority 1 to 4 as is; Epic value score as business value; Epic start and target dates; tags. A field the work item type does not have is left out and named in the job result. State, sprint, assignee and effort are never written.
+- **Tags.** Each work item carries the item code and a tag `dp-<item id>`. Tags added in Azure DevOps are kept.
+- **Never twice.** If the platform stopped between Azure DevOps and its own database, the next run finds the work item by its `dp-` tag instead of creating another. A version already sent is not sent again.
+- **ID and link (US-605).** The item page shows "Azure DevOps #id" linking to the work item, and whether a send is waiting or failed. The project dashboard shows the link next to items and counts items in Azure DevOps and sync failures.
+- **Items approved before the mapping (US-607).** On the Sync status page, *Send items approved before the mapping* previews each approved Epic, Feature and story (create, update, up to date, already waiting), then queues only what is missing, Epics first. Audit `project.ado_backfill`; each send is audited as `item.sent_to_ado` or `item.updated_in_ado`.
+
 ## Background sync jobs (F6.4, US-611 to US-613)
 
 Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.

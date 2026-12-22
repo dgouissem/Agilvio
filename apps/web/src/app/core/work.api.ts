@@ -13,6 +13,8 @@ export interface ItemRef {
   status: ItemStatus;
   ownerName?: string | null;
   projectName?: string;
+  /** US-605: its Azure DevOps work item, on the dashboard. */
+  azureDevOps?: { id: number; url: string } | null;
 }
 
 export type NavigatorStage =
@@ -32,7 +34,7 @@ export type NavigatorStage =
 
 /** The project dashboard (US-408) and its 12-stage navigator (US-409). */
 export interface Dashboard {
-  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number };
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number };
   navigator: NavigatorStage[];
   blocked: (ItemRef & { reason: string; since: string | null })[];
   overdueReviews: { item: ItemRef; reviewerName: string | null; kind: 'approver' | 'reviewer'; dueAt: string }[];

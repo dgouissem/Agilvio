@@ -52,6 +52,7 @@ export const NEEDS_A_PERSON = new Set([
   'MAPPING_INVALID',
   'NO_HANDLER',
   'ADO_REJECTED',
+  'NO_ITEM',
 ]);
 
 /** Wait before try n+1: 1, 2, 4, 8, 16 minutes, then at most an hour. */

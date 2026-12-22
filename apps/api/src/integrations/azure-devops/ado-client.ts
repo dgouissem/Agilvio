@@ -41,12 +41,55 @@ export class AdoError extends Error {
   }
 }
 
-/** The Azure DevOps calls F6.1 needs; F6.2 to F6.4 add work item calls. */
+/** One JSON Patch operation on a work item. */
+export interface PatchOp {
+  op: 'add' | 'replace' | 'remove' | 'test';
+  path: string;
+  value?: unknown;
+}
+
+/** A work item as the sync needs it. */
+export interface AdoWorkItem {
+  id: number;
+  rev: number;
+  fields: Record<string, unknown>;
+  /** The parent's id and the position of the parent link, to change it. */
+  parent: { id: number; index: number } | null;
+}
+
+/** The Hierarchy-Reverse link points from a child to its parent. */
+export const PARENT_LINK = 'System.LinkTypes.Hierarchy-Reverse';
+
+/** The Azure DevOps calls the connection, mapping and sync need. */
 export interface AdoClient {
   listProjects(target: AdoTarget): Promise<AdoProject[]>;
   projectProcess(target: AdoTarget, projectId: string): Promise<AdoProcess>;
   areaPaths(target: AdoTarget, projectId: string): Promise<string[]>;
   workItemTypes(target: AdoTarget, projectId: string): Promise<AdoWorkItemType[]>;
+  /** F6.2: creates a work item of the type in the project. */
+  createWorkItem(target: AdoTarget, projectId: string, type: string, ops: PatchOp[]): Promise<AdoWorkItem>;
+  updateWorkItem(target: AdoTarget, id: number, ops: PatchOp[]): Promise<AdoWorkItem>;
+  getWorkItem(target: AdoTarget, id: number): Promise<AdoWorkItem>;
+  /** Work items in the project carrying the tag (finds one created before a crash). */
+  findByTag(target: AdoTarget, projectId: string, tag: string): Promise<number[]>;
+}
+
+/** Browser link to a work item. */
+export function workItemUrl(organizationUrl: string, projectId: string, id: number) {
+  return `${organizationUrl.replace(/\/$/, '')}/${encodeURIComponent(projectId)}/_workitems/edit/${id}`;
+}
+
+/** API address of a work item, as links between work items need it. */
+export function workItemApiUrl(organizationUrl: string, id: number) {
+  return `${organizationUrl.replace(/\/$/, '')}/_apis/wit/workItems/${id}`;
+}
+
+type RawWorkItem = { id: number; rev: number; fields: Record<string, unknown>; relations?: { rel: string; url: string }[] };
+
+export function toWorkItem(raw: RawWorkItem): AdoWorkItem {
+  const index = (raw.relations ?? []).findIndex((r) => r.rel === PARENT_LINK);
+  const parentId = index >= 0 ? Number(raw.relations![index]!.url.split('/').pop()) : NaN;
+  return { id: raw.id, rev: raw.rev, fields: raw.fields ?? {}, parent: index >= 0 && Number.isFinite(parentId) ? { id: parentId, index } : null };
 }
 
 /** REST calls to Azure DevOps Services (dev.azure.com), api-version 7.1. */
@@ -102,6 +145,40 @@ export class HttpAdoClient implements AdoClient {
       .map((t) => ({ name: t.name, referenceName: t.referenceName, fields: (t.fields ?? []).map((f) => ({ referenceName: f.referenceName, name: f.name })) }));
   }
 
+  async createWorkItem(target: AdoTarget, projectId: string, type: string, ops: PatchOp[]) {
+    const { body } = await this.call<RawWorkItem>(target, `/${encodeURIComponent(projectId)}/_apis/wit/workitems/$${encodeURIComponent(type)}?$expand=relations`, API_VERSION, {
+      method: 'POST',
+      body: ops,
+      contentType: 'application/json-patch+json',
+    });
+    return toWorkItem(body);
+  }
+
+  async updateWorkItem(target: AdoTarget, id: number, ops: PatchOp[]) {
+    const { body } = await this.call<RawWorkItem>(target, `/_apis/wit/workitems/${id}?$expand=relations`, API_VERSION, {
+      method: 'PATCH',
+      body: ops,
+      contentType: 'application/json-patch+json',
+    });
+    return toWorkItem(body);
+  }
+
+  async getWorkItem(target: AdoTarget, id: number) {
+    const { body } = await this.call<RawWorkItem>(target, `/_apis/wit/workitems/${id}?$expand=relations`);
+    return toWorkItem(body);
+  }
+
+  async findByTag(target: AdoTarget, projectId: string, tag: string) {
+    // Tags are made by the platform from an id: letters, digits and dashes only.
+    if (!/^[A-Za-z0-9-]+$/.test(tag)) throw new Error('unsafe tag');
+    const { body } = await this.call<{ workItems: { id: number }[] }>(target, `/${encodeURIComponent(projectId)}/_apis/wit/wiql`, API_VERSION, {
+      method: 'POST',
+      body: { query: `SELECT [System.Id] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.Tags] CONTAINS '${tag}'` },
+      contentType: 'application/json',
+    });
+    return body.workItems.map((w) => w.id);
+  }
+
   private async authorization(auth: AdoAuth) {
     if (auth.method === 'pat') return `Basic ${Buffer.from(`:${auth.secret}`).toString('base64')}`;
     try {
@@ -113,12 +190,19 @@ export class HttpAdoClient implements AdoClient {
     }
   }
 
-  private async call<T>(target: AdoTarget, path: string, version = API_VERSION): Promise<{ body: T; continuation: string | null }> {
+  private async call<T>(
+    target: AdoTarget,
+    path: string,
+    version = API_VERSION,
+    send?: { method: 'POST' | 'PATCH'; body: unknown; contentType: string },
+  ): Promise<{ body: T; continuation: string | null }> {
     const url = `${target.organizationUrl}${path}${path.includes('?') ? '&' : '?'}api-version=${version}`;
     let res: Response;
     try {
       res = await fetch(url, {
-        headers: { Authorization: await this.authorization(target.auth), Accept: 'application/json' },
+        method: send?.method ?? 'GET',
+        headers: { Authorization: await this.authorization(target.auth), Accept: 'application/json', ...(send ? { 'Content-Type': send.contentType } : {}) },
+        body: send ? JSON.stringify(send.body) : undefined,
         redirect: 'manual',
         signal: AbortSignal.timeout(this.config.ADO_TIMEOUT_SECONDS * 1000),
       });
@@ -132,7 +216,16 @@ export class HttpAdoClient implements AdoClient {
     }
     if (res.status === 403) throw new AdoError('ADO_NO_ACCESS', 'The account has no access to this.', res.status);
     if (res.status === 404) throw new AdoError('ADO_NOT_FOUND', 'Not found in Azure DevOps.', res.status);
-    if (!res.ok) throw new AdoError('ADO_ERROR', `Azure DevOps answered ${res.status}.`, res.status);
+    if (!res.ok) {
+      // Azure DevOps explains a refused change (a required field, a value it does not allow).
+      let detail = '';
+      try {
+        detail = String(((await res.json()) as { message?: string }).message ?? '').slice(0, 300);
+      } catch {
+        // no explanation
+      }
+      throw new AdoError('ADO_ERROR', `Azure DevOps answered ${res.status}.${detail ? ` ${detail}` : ''}`, res.status);
+    }
     return { body: (await res.json()) as T, continuation: res.headers.get('x-ms-continuationtoken') };
   }
 }
