@@ -26,6 +26,9 @@ export function improvableKeys(fields: readonly FieldDefinition[]): string[] {
 /** How a suggested value can be edited before accepting it. */
 export type EditKind = 'text' | 'lines' | 'none';
 
+/** Where a translation (US-515) carries the item's title among the fields. */
+export const TITLE_KEY = '@title';
+
 export function editKind(field: FieldDefinition | undefined): EditKind {
   if (!field) return 'none';
   if (field.type === 'short_text' || field.type === 'long_text') return 'text';

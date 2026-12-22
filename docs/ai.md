@@ -221,3 +221,13 @@ The AI help panel has a "Check with AI" row. Code: `apps/api/src/ai/quality/`.
 
 All of these answer in JSON; an answer the platform can't read is
 `AI_UNREADABLE_ANSWER` (502), still logged with its cost.
+
+## Translation (F5.4, US-515)
+
+`POST projects/:id/items/:itemId/ai/translate` with `{ to: 'en' | 'fr' }` asks for the item's text (title, text fields, lists and the text columns of tables) in the other language. It is a suggestion like any other (`ai_suggestions.kind = 'translate'`, `mode` holds the target language), so nothing changes until a person chooses to use it.
+
+- Anyone who may read the item can ask for a translation, to read it. Saving it is for the people who may change the item.
+- Glossary terms can carry an approved translation (Settings, AI writing style). The prompt tells the AI to use it. Terms found in the text that have no approved translation, and terms the AI says it kept as they were, are listed on the suggestion for a person to decide.
+- Tables are sent with their text columns only; the other columns (row numbers, dates, choices) are kept from the original row by row. A list or table that comes back with a different number of entries is left out rather than lose an entry, and the panel names the fields that stay in the original language.
+- A translation is taken whole, never field by field, so an item is never half in one language. The person may edit any translated text first.
+- On an open draft the text, title and language go through the normal autosave. On an approved item only its owner can use a translation: the page reopens the item (US-213) and saves the translation as the new draft version, which then goes through review again. The decision is in the audit log as `ai_suggestion.decided` with `kind: translate` and `newVersion`.

@@ -13,7 +13,14 @@ export const styleInput = z.object({
   tone: z.enum(TONES),
   detail: z.enum(DETAILS),
   glossary: z
-    .array(z.object({ term: z.string().trim().min(1).max(80), meaning: z.string().trim().max(300) }))
+    .array(
+      z.object({
+        term: z.string().trim().min(1).max(80),
+        meaning: z.string().trim().max(300),
+        /** The approved translation in the other language (US-515); empty when there is none. */
+        translation: z.string().trim().max(80).default(''),
+      }),
+    )
     .max(MAX_GLOSSARY)
     .refine((g) => new Set(g.map((e) => e.term.toLowerCase())).size === g.length, { message: 'DUPLICATE_TERM' }),
 });
@@ -47,7 +54,7 @@ export function styleText(style: AiStyle): string {
   if (style.glossary.length) {
     lines.push(
       'Company glossary: use these terms exactly as written, with these meanings, instead of synonyms:',
-      ...style.glossary.map((g) => (g.meaning ? `- ${g.term}: ${g.meaning}` : `- ${g.term}`)),
+      ...style.glossary.map((g) => `- ${g.term}${g.meaning ? `: ${g.meaning}` : ''}${g.translation ? ` (approved translation: ${g.translation})` : ''}`),
     );
   }
   return lines.join('\n');

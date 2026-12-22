@@ -19,6 +19,7 @@ import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
+import { TITLE_KEY } from './ai-values';
 import { AiPanel } from './ai-panel';
 import { Autosaver, type SaveOutcome } from './autosave';
 import { ApprovalProblems } from './approval-problems';
@@ -268,6 +269,22 @@ export class ItemPage {
   protected applyAi(values: Record<string, unknown>) {
     this.data.update((d) => ({ ...d, ...values }));
     this.autosave.changed();
+  }
+
+  /**
+   * An accepted translation (US-515): an approved item is reopened first so
+   * the translation becomes a new draft version; then the text, title and
+   * language are saved like the person's own typing.
+   */
+  protected async applyTranslation(t: { values: Record<string, unknown>; contentLanguage: 'en' | 'fr'; newVersion: boolean }) {
+    if (t.newVersion) {
+      await this.move(() => this.items.reopen(this.id(), this.itemId(), this.transloco.translate('aiHelp.translate.reopenComment')));
+      if (this.moveError() || !this.detail()?.canEdit) return;
+    }
+    const { [TITLE_KEY]: title, ...values } = t.values;
+    if (typeof title === 'string' && title.trim()) this.title.set(title);
+    this.contentLanguage.set(t.contentLanguage);
+    this.applyAi(values);
   }
 
   protected errorsFor(key: string) {

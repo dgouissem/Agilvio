@@ -83,7 +83,8 @@
     "NOT_IN_SUGGESTION": "Ce champ ne fait pas partie de cette suggestion.",
     "UNKNOWN_FIELD": "Ce champ n’existe pas dans ce formulaire.",
     "NO_OPEN_COMMENTS": "Il n’y a aucun commentaire ouvert à résumer.",
-    "FINDING_CLOSED": "Ce constat a déjà été écarté ou remplacé par une vérification plus récente."
+    "FINDING_CLOSED": "Ce constat a déjà été écarté ou remplacé par une vérification plus récente.",
+    "SAME_LANGUAGE": "L’élément est déjà dans cette langue."
   },
   "shell": {
     "company": "Entreprise",
@@ -1733,7 +1734,8 @@
       "complete": "Critères et questions proposés",
       "compare_parent": "Comparaison avec le parent",
       "summarise_comments": "Résumé des commentaires",
-      "explain_checks": "Résultats des contrôles expliqués"
+      "explain_checks": "Résultats des contrôles expliqués",
+      "translate": "Traduction"
     },
     "outcomes": {
       "ok": "Réponse reçue",
@@ -1765,7 +1767,8 @@
       "save": "Enregistrer le style",
       "saved": "Style enregistré.",
       "duplicate": "Chaque terme ne peut figurer qu’une fois.",
-      "noTerms": "Aucun terme pour l’instant."
+      "noTerms": "Aucun terme pour l’instant.",
+      "translation": "Traduction approuvée (facultatif)"
     }
   },
   "aiHelp": {
@@ -1821,7 +1824,8 @@
       "acceptSelected": "Accepter la sélection ({{count}})",
       "acceptAll": "Tout accepter",
       "accept": "Accepter",
-      "complete": "Ajouts proposés"
+      "complete": "Ajouts proposés",
+      "translate": "Traduction proposée en {{to}}"
     },
     "check": {
       "title": "Vérifier avec l’IA",
@@ -1860,6 +1864,22 @@
     },
     "plain": {
       "button": "Expliquer simplement"
+    },
+    "translate": {
+      "title": "Traduire",
+      "hint": "Demandez le texte de cet élément en {{to}}. L’original ne change pas tant que vous n’avez pas choisi d’utiliser la traduction.",
+      "button": "Traduire en {{to}}",
+      "languages": {
+        "en": "anglais",
+        "fr": "français"
+      },
+      "titleField": "Titre",
+      "check": "Traduit par l’IA. Vérifiez le sens avant de l’utiliser : tout l’élément changera de langue.",
+      "terms": "Termes sans traduction approuvée : une personne doit décider",
+      "use": "Utiliser cette traduction",
+      "newVersion": "Enregistrer comme nouvelle version brouillon",
+      "reopenComment": "Rouvert pour enregistrer une traduction de l’IA.",
+      "notTranslated": "Ces champs sont revenus inutilisables et restent en {{from}} ; traduisez-les vous-même ou redemandez :"
     }
   }
 }

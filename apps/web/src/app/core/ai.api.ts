@@ -34,7 +34,8 @@ export interface AiUsage {
 export interface AiStyle {
   tone: 'plain' | 'formal' | 'friendly';
   detail: 'brief' | 'standard' | 'detailed';
-  glossary: { term: string; meaning: string }[];
+  /** translation: the approved word in the other language, empty when there is none (US-515). */
+  glossary: { term: string; meaning: string; translation: string }[];
 }
 
 export interface AiStatus {
@@ -65,8 +66,9 @@ export interface AiSource {
 /** What the AI proposed for an item (US-508); open until the person decides. */
 export interface AiSuggestion {
   id: string;
-  kind: 'draft' | 'improve' | 'complete';
-  mode: 'clearer' | 'shorter' | 'more_precise' | null;
+  kind: 'draft' | 'improve' | 'complete' | 'translate';
+  /** improve: how to rewrite; translate: the language it goes into. */
+  mode: 'clearer' | 'shorter' | 'more_precise' | 'en' | 'fr' | null;
   aiRequestId: string;
   versionNumber: number;
   contentLanguage: string;
@@ -85,6 +87,9 @@ export interface AiDecision {
   acceptedFields: string[];
   edited: boolean;
   applied: Record<string, unknown> | null;
+  /** A translation: the item's language from now on, and whether an approved item is reopened first (US-515). */
+  contentLanguage?: 'en' | 'fr';
+  newVersion?: boolean;
 }
 
 /** What the AI quality review found (US-510). */
@@ -213,6 +218,11 @@ export class AiApi {
   }
 
   /** US-508: accept all or part (possibly edited) or reject. */
+  /** US-515: the item's text in the other language, as a suggestion. */
+  translate(projectId: string, itemId: string, body: { to: 'en' | 'fr'; replaces?: string }) {
+    return firstValueFrom(this.http.post<AiSuggestion & { untranslated: string[] }>(this.itemUrl(projectId, itemId, 'translate'), body));
+  }
+
   decide(projectId: string, itemId: string, suggestionId: string, body: { decision: 'accept' | 'reject'; fields?: string[]; values?: Record<string, unknown> }) {
     return firstValueFrom(
       this.http.post<AiDecision>(`${this.api}/projects/${projectId}/items/${itemId}/ai/suggestions/${suggestionId}/decision`, body),

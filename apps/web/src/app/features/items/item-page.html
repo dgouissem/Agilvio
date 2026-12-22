@@ -44,7 +44,10 @@
       [fields]="d.form.fields"
       [data]="data()"
       [canEdit]="d.canEdit"
+      [contentLanguage]="contentLanguage()"
+      [canSaveTranslation]="d.canEdit || d.moves.reopen"
       (apply)="applyAi($event)"
+      (translated)="applyTranslation($event)"
       (available)="aiAvailable.set($event)"
     />
 

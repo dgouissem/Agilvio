@@ -56,7 +56,7 @@ function defaultAnswer(ask: AiAsk): string {
   const shape = /<shape>\s*([\s\S]*?)\s*<\/shape>/.exec(ask.system);
   if (shape) {
     try {
-      const parsed = JSON.parse(shape[1]) as { fields: Record<string, unknown> };
+      const parsed = JSON.parse(shape[1]) as { fields: Record<string, unknown>; title?: string };
       const fill = (key: string, v: unknown): unknown =>
         Array.isArray(v)
           ? v.slice(0, 1).map((x) => fill(key, x))
@@ -64,7 +64,8 @@ function defaultAnswer(ask: AiAsk): string {
             ? Object.fromEntries(Object.keys(v).map((k) => [k, `[fake] ${key} ${k}`]))
             : `[fake] ${key}`;
       const fields = Object.fromEntries(Object.entries(parsed.fields).map(([k, v]) => [k, fill(k, v)]));
-      return JSON.stringify({ fields, openQuestions: ['[fake] What is still unknown?'], sources: [] });
+      const title = typeof parsed.title === 'string' ? { title: '[fake] title' } : {};
+      return JSON.stringify({ ...title, fields, openQuestions: ['[fake] What is still unknown?'], sources: [] });
     } catch {
       // Fall through to the echo.
     }
