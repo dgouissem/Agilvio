@@ -9,7 +9,7 @@
         <p class="muted" role="status">{{ t('handoff.noMode') }}</p>
       } @else {
         <p>{{ t('handoff.fromVersion', { number: s.approvedVersion }) }}</p>
-        @if (s.modes.export) {
+        @if (s.modes.export || (s.modes.prepare && s.prepareReady)) {
           <mat-form-field class="full" subscriptSizing="dynamic">
             <mat-label>{{ t('exports.language') }}</mat-label>
             <mat-select [value]="language()" (selectionChange)="language.set($event.value)">
@@ -21,6 +21,12 @@
         @if (s.modes.prepare) {
           <h3>{{ t('handoff.prepare.title') }}</h3>
           <p class="muted">{{ t(s.prepareReady ? 'handoff.prepare.hint' : 'handoff.prepare.notReady') }}</p>
+          @if (s.prepareReady) {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="prepare()">{{ t('handoff.prepare.button') }}</button>
+          }
+          @if (prepared(); as p) {
+            <p role="status">{{ t('handoff.prepare.done', { branch: p.branch, repository: p.repository }) }} <a [href]="p.url" target="_blank" rel="noopener">{{ t('handoff.prepare.open') }}</a></p>
+          }
         }
       }
       @if (error(); as key) {
@@ -37,6 +43,9 @@
               <span>
                 <strong>{{ p.fileName }}</strong><br />
                 <span class="muted">{{ p.createdAt | date: 'short' }} · {{ p.createdByName }} · {{ t('handoff.modes.' + p.mode) }}</span>
+                @if (p.target; as tg) {
+                  <br /><a [href]="tg.url" target="_blank" rel="noopener">{{ tg.branch }}</a>
+                }
               </span>
               <button mat-button type="button" (click)="again(p.id)">{{ t('exports.again') }}</button>
             </li>

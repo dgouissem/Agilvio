@@ -19,6 +19,7 @@ import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
 import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
 import { AdoPanel } from './ado-panel';
+import { GitHubPanel } from './github-panel';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { TITLE_KEY } from './ai-values';
@@ -48,7 +49,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [AdoPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [AdoPanel, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })

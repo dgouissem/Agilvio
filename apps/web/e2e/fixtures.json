@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-22T10:46:10.078Z",
+ "recordedAt": "2026-12-22T12:59:06.109Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -89,40 +89,6 @@
      "product_owner"
     ],
     "iAmProjectAdmin": true
-   }
-  ],
-  "/api/v1/reviews/mine": [
-   {
-    "kind": "approver",
-    "item": {
-     "id": "bc7444be-d234-4567-9547-eff53ddf6788",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "projectName": "Mobile onboarding",
-     "code": "BR-0025",
-     "title": "Email test one",
-     "stage": "business_request",
-     "status": "in_review"
-    },
-    "versionNumber": 1,
-    "askedAt": "2026-12-21T13:25:49.417Z",
-    "dueAt": "2026-12-28T13:25:49.417Z",
-    "overdue": false
-   },
-   {
-    "kind": "approver",
-    "item": {
-     "id": "60877006-e559-4610-a0ac-0f153a2e02e5",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "projectName": "Mobile onboarding",
-     "code": "BR-0026",
-     "title": "Email test two",
-     "stage": "business_request",
-     "status": "in_review"
-    },
-    "versionNumber": 1,
-    "askedAt": "2026-12-21T13:26:35.302Z",
-    "dueAt": "2026-12-28T13:26:35.302Z",
-    "overdue": false
    }
   ],
   "/api/v1/notifications": {
@@ -226,25 +192,38 @@
     }
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
+  "/api/v1/reviews/mine": [
    {
-    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "email": "alice@acme.example",
-    "displayName": "Alice Martin",
-    "roles": [
-     "product_owner"
-    ],
-    "projectAdmin": true
+    "kind": "approver",
+    "item": {
+     "id": "bc7444be-d234-4567-9547-eff53ddf6788",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "BR-0025",
+     "title": "Email test one",
+     "stage": "business_request",
+     "status": "in_review"
+    },
+    "versionNumber": 1,
+    "askedAt": "2026-12-21T13:25:49.417Z",
+    "dueAt": "2026-12-28T13:25:49.417Z",
+    "overdue": false
    },
    {
-    "id": "22404476-5317-485a-94ee-9f16d53ec325",
-    "email": "bob@globex.example",
-    "displayName": "Bob Durand",
-    "roles": [
-     "business_analyst",
-     "requester"
-    ],
-    "projectAdmin": false
+    "kind": "approver",
+    "item": {
+     "id": "60877006-e559-4610-a0ac-0f153a2e02e5",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "BR-0026",
+     "title": "Email test two",
+     "stage": "business_request",
+     "status": "in_review"
+    },
+    "versionNumber": 1,
+    "askedAt": "2026-12-21T13:26:35.302Z",
+    "dueAt": "2026-12-28T13:26:35.302Z",
+    "overdue": false
    }
   ],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705": {
@@ -309,6 +288,65 @@
      ]
     }
    }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
+   {
+    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "email": "alice@acme.example",
+    "displayName": "Alice Martin",
+    "roles": [
+     "product_owner"
+    ],
+    "projectAdmin": true
+   },
+   {
+    "id": "22404476-5317-485a-94ee-9f16d53ec325",
+    "email": "bob@globex.example",
+    "displayName": "Bob Durand",
+    "roles": [
+     "business_analyst",
+     "requester"
+    ],
+    "projectAdmin": false
+   }
+  ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
+   "ruleSetVersion": 2,
+   "stages": [
+    {
+     "stage": "epic",
+     "problems": [
+      {
+       "position": 1,
+       "role": "sponsor",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "feature",
+     "problems": [
+      {
+       "position": 2,
+       "role": "tech_lead",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    },
+    {
+     "stage": "functional_spec",
+     "problems": [
+      {
+       "position": 2,
+       "role": "solution_architect",
+       "userId": null,
+       "reason": "NOBODY"
+      }
+     ]
+    }
+   ]
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
    {
@@ -788,44 +826,6 @@
     "updatedAt": "2026-12-21T07:27:27.104Z"
    }
   ],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/approval-check": {
-   "ruleSetVersion": 2,
-   "stages": [
-    {
-     "stage": "epic",
-     "problems": [
-      {
-       "position": 1,
-       "role": "sponsor",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "feature",
-     "problems": [
-      {
-       "position": 2,
-       "role": "tech_lead",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
-     "stage": "functional_spec",
-     "problems": [
-      {
-       "position": 2,
-       "role": "solution_architect",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    }
-   ]
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/dashboard": {
    "totals": {
     "items": 34,
@@ -2739,20 +2739,13 @@
     "Alice Martin"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
-   "item": {
-    "id": "c8ceb382-b3ef-4655-83b8-761160382409",
-    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-    "code": "BR-0001",
-    "title": "Mobile account opening",
-    "stage": "business_request",
-    "status": "draft"
-   },
-   "up": [],
-   "down": [],
-   "links": [],
-   "uncovered": null,
-   "canEdit": true
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
    "available": true,
@@ -2768,6 +2761,21 @@
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
    "direct": [],
    "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
+   "item": {
+    "id": "c8ceb382-b3ef-4655-83b8-761160382409",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "BR-0001",
+    "title": "Mobile account opening",
+    "stage": "business_request",
+    "status": "draft"
+   },
+   "up": [],
+   "down": [],
+   "links": [],
+   "uncovered": null,
    "canEdit": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/reviews": {
@@ -3169,6 +3177,33 @@
     "Alice Martin"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": 1,
+   "published": {
+    "version": 1,
+    "path": "docs/projects/mob/03-features/FE-0001.md",
+    "url": "https://github.com/acme-bank/delivery-docs/blob/main/docs/projects/mob/03-features/FE-0001.md",
+    "method": "pull_request",
+    "publishedAt": "2026-12-22T12:58:14.724Z",
+    "pull": {
+     "number": 8,
+     "url": "https://github.com/acme-bank/delivery-docs/pull/8",
+     "state": "open"
+    }
+   },
+   "job": {
+    "id": "4f107f66-2a89-4311-805f-efc99a44f4ec",
+    "status": "succeeded",
+    "errorCode": null,
+    "errorMessage": null,
+    "attempts": 1,
+    "nextRunAt": "2026-12-22T12:58:12.470Z",
+    "updatedAt": "2026-12-22T12:58:14.727Z"
+   },
+   "canRetry": true
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/trace": {
    "item": {
     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
@@ -3244,12 +3279,6 @@
    ],
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
    "versionNumber": 1,
    "status": "approved",
@@ -3268,6 +3297,12 @@
     "canInvite": false
    }
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/suggestions": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551": {
    "item": {
@@ -3614,7 +3649,6 @@
    ],
    "startable": []
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/azure-devops": {
    "mapped": true,
    "reference": null,
@@ -3649,6 +3683,7 @@
     "Alice Martin"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/trace": {
    "item": {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -3694,6 +3729,20 @@
    "uncovered": null,
    "canEdit": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
    "versionNumber": 1,
    "status": "draft",
@@ -3712,12 +3761,6 @@
     "canInvite": true
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
   "/api/v1/me/work": [
    {
@@ -4599,6 +4642,292 @@
   "/api/v1/audit-events?limit=50": {
    "events": [
     {
+     "id": "f3bec097-b97b-4d95-a4e0-d8ac3225c627",
+     "createdAt": "2026-12-22T12:58:14.754Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "f7344572-93db-49e9-8196-36c3f33e5863",
+     "outcome": "success",
+     "correlationId": "sync-2aa92ad3-9631-41ad-a299-9aebb61aece9",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0023.md",
+      "pull": 10,
+      "branch": "delivery-platform/br-0023",
+      "commit": "3daf7123d9d16be5575be2ac11af143456b05042",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "0ea6cb84-7722-46d3-a0b8-0632b01f7ac6",
+     "createdAt": "2026-12-22T12:58:14.740Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
+     "outcome": "success",
+     "correlationId": "sync-daff508a-4731-4912-8060-5a525482c4d5",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0027.md",
+      "pull": 9,
+      "branch": "delivery-platform/br-0027",
+      "commit": "f83dab34d99cb2cc0ee54193e6e68c485fa2f311",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "2affea89-c5c1-46f2-9723-4861408dc252",
+     "createdAt": "2026-12-22T12:58:14.725Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "outcome": "success",
+     "correlationId": "sync-4f107f66-2a89-4311-805f-efc99a44f4ec",
+     "details": {
+      "path": "docs/projects/mob/03-features/FE-0001.md",
+      "pull": 8,
+      "branch": "delivery-platform/fe-0001",
+      "commit": "edef5afdd4c1343388a1834c4f4290c56c876f7a",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "a7a6c898-dfce-4ab4-bdd6-11ed49bccd1f",
+     "createdAt": "2026-12-22T12:58:14.712Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "e03b6252-6d87-4fc8-9f55-b01540fb41c1",
+     "outcome": "success",
+     "correlationId": "sync-98284505-4c2f-4a64-8542-3a604a4680d1",
+     "details": {
+      "path": "docs/projects/mob/04-functional-specs/FS-0001.md",
+      "pull": 7,
+      "branch": "delivery-platform/fs-0001",
+      "commit": "a54ccbd95ba119f1d5a0eca00b641000ba85d685",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "93bde313-28df-4ab9-b9cb-48743fb68961",
+     "createdAt": "2026-12-22T12:58:14.699Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "dd862e77-d433-41fb-8c66-cb2a50f575a2",
+     "outcome": "success",
+     "correlationId": "sync-df627fe3-4dcf-4d11-b15d-a452f5ea7548",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0022.md",
+      "pull": 6,
+      "branch": "delivery-platform/br-0022",
+      "commit": "9e0b4aec56f2125b8b82966aeaf926a526b54136",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "910740bd-cd52-4540-b1d3-9a0f9522f695",
+     "createdAt": "2026-12-22T12:58:14.686Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "d5872a76-8690-495c-9e4d-48eb673ad79a",
+     "outcome": "success",
+     "correlationId": "sync-4ab8231f-1343-46f3-8db1-c37e2fbd641e",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0024.md",
+      "pull": 5,
+      "branch": "delivery-platform/br-0024",
+      "commit": "419631f8a36d253fd513f1310ec5dea7e3f7ad9c",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "90998371-2b66-4aa7-93ee-ea0db5dd5fd2",
+     "createdAt": "2026-12-22T12:58:14.667Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "63b5714a-5e17-4d2a-b3d5-62ccd63938dd",
+     "outcome": "success",
+     "correlationId": "sync-1da1353e-0a1c-4b0c-a35e-d3175b45fd5d",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0021.md",
+      "pull": 4,
+      "branch": "delivery-platform/br-0021",
+      "commit": "790eecaaa7e563fba2fceeae54b19970ba42e1be",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "08eb764e-9729-4a35-a58d-9e8df90b2007",
+     "createdAt": "2026-12-22T12:58:14.650Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "5da95aae-f60b-40cf-8bce-8bb480aad243",
+     "outcome": "success",
+     "correlationId": "sync-0ccb4875-472e-4bf0-85f2-21550925c932",
+     "details": {
+      "path": "docs/projects/mob/01-business-request/BR-0017.md",
+      "pull": 3,
+      "branch": "delivery-platform/br-0017",
+      "commit": "070d698c4e21bf25c1827a14cf26a1f244d34151",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "513f392b-d593-4f13-9d3a-de84be6584cd",
+     "createdAt": "2026-12-22T12:58:14.632Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.published_to_github",
+     "recordType": "Item",
+     "recordId": "40b78bed-734a-4f4e-9972-4b24c8122297",
+     "outcome": "success",
+     "correlationId": "sync-9c844805-f2b0-4db2-831a-ae4381f7c741",
+     "details": {
+      "path": "docs/projects/mob/02-epics/EP-0001.md",
+      "pull": 2,
+      "branch": "delivery-platform/ep-0001",
+      "commit": "6bc8d767452086ca64804ea566b97f4be5da1f25",
+      "method": "pull_request",
+      "version": 1,
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "9f06ac3b-319d-470f-a2bf-f3be88db2a60",
+     "createdAt": "2026-12-22T12:58:14.602Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "project.prompts_published_to_github",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "sync-ba1cbe49-a531-41b7-ad0c-5de1e0b2a058",
+     "details": {
+      "pull": 1,
+      "files": 13,
+      "branch": "delivery-platform/ai-files",
+      "commit": "901811499bec8c8520a84442c963efc747f5fbd6",
+      "method": "pull_request",
+      "repository": "acme-bank/delivery-docs"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "907ff64e-c187-4d91-a762-a414e05281ba",
+     "createdAt": "2026-12-22T12:58:12.472Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "project.github_publish_all",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "8cca0239-b1bd-4112-835a-da1ffba304c6",
+     "details": {
+      "queued": 9,
+      "approved": 9
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "f6351112-b821-4d1a-aebb-ab7a69f56c83",
+     "createdAt": "2026-12-22T12:58:11.250Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "project.github_mapped",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "99e41d4a-0d51-4293-b836-7a1b48ac03d2",
+     "details": {
+      "before": {
+       "branch": "main",
+       "folder": "docs/projects/mob",
+       "repository": "acme-bank/delivery-docs",
+       "publishPrompts": false
+      },
+      "branch": "main",
+      "folder": "docs/projects/mob",
+      "mappingId": "a6c5a464-f69a-4e28-ba48-c34b4a4295d8",
+      "repository": "acme-bank/delivery-docs",
+      "publishPrompts": true
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
      "id": "fa31758c-1caf-4700-b8ea-03a90ee1d727",
      "createdAt": "2026-12-22T10:45:35.157Z",
      "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
@@ -5415,261 +5744,24 @@
       "displayName": "Alice Martin",
       "email": "alice@acme.example"
      }
-    },
-    {
-     "id": "9310b65f-3691-41be-abf4-e836e1988482",
-     "createdAt": "2026-12-21T14:05:29.015Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-     "outcome": "success",
-     "correlationId": "e64426ca-2633-4c92-9fb6-f09cbdd51197",
-     "details": {
-      "code": "US-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "9fe26212-026d-4aca-95a2-49f05fd4b0d4",
-     "createdAt": "2026-12-21T14:05:27.061Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-     "outcome": "success",
-     "correlationId": "6903e489-bea2-4e59-b7be-66efcb6455d0",
-     "details": {
-      "code": "US-0001",
-      "from": "FE-0001",
-      "stage": "user_story"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "481106b5-5233-45f2-8f4d-5ee6f3f32798",
-     "createdAt": "2026-12-21T14:05:25.628Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "e03b6252-6d87-4fc8-9f55-b01540fb41c1",
-     "outcome": "success",
-     "correlationId": "08487df0-6a85-444d-8ff2-8832c1945d64",
-     "details": {
-      "code": "FS-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "4f1bcc56-7b6e-4fb2-a8f8-0e078a8980bd",
-     "createdAt": "2026-12-21T14:05:25.584Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "e03b6252-6d87-4fc8-9f55-b01540fb41c1",
-     "outcome": "success",
-     "correlationId": "4b8e015e-05f1-4313-8980-7f1c0b0200aa",
-     "details": {
-      "code": "FS-0001",
-      "from": "FE-0001",
-      "stage": "functional_spec"
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "a5b90430-1eb3-4816-8f72-eaefd6bb9c09",
-     "createdAt": "2026-12-21T14:05:21.158Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
-     "outcome": "success",
-     "correlationId": "f318c4e8-f685-4d21-aae1-4717eea2cf00",
-     "details": {
-      "code": "FE-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "bd2f347f-57bc-49cd-bc39-780336dfa9eb",
-     "createdAt": "2026-12-21T14:05:19.644Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
-     "outcome": "success",
-     "correlationId": "c2a71cd1-1295-491e-add0-1901a2391253",
-     "details": {
-      "code": "FE-0001",
-      "from": "EP-0001",
-      "stage": "feature"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "ff214b17-9237-497b-8ffb-677da405c614",
-     "createdAt": "2026-12-21T14:05:18.754Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "40b78bed-734a-4f4e-9972-4b24c8122297",
-     "outcome": "success",
-     "correlationId": "4fd65bf7-defb-4cfe-a96b-c364cafee1f8",
-     "details": {
-      "code": "EP-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "88662417-2065-41e9-bb13-7a188273cee2",
-     "createdAt": "2026-12-21T14:05:18.498Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "40b78bed-734a-4f4e-9972-4b24c8122297",
-     "outcome": "success",
-     "correlationId": "fd70a56b-3024-4da1-be0e-b427d6fdfc3f",
-     "details": {
-      "code": "EP-0001",
-      "from": "BR-0027",
-      "stage": "epic"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "21fc41d0-8e7f-4b6f-80f2-dd16b5a7ebba",
-     "createdAt": "2026-12-21T14:05:17.114Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
-     "outcome": "success",
-     "correlationId": "43fa5d5d-917f-482f-8dc0-aa820a9823d3",
-     "details": {
-      "code": "BR-0027",
-      "stage": "business_request"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "bdf1b659-c8bd-4fa6-bd3f-7ccdbceb77ac",
-     "createdAt": "2026-12-21T13:26:35.291Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.submitted",
-     "recordType": "Item",
-     "recordId": "60877006-e559-4610-a0ac-0f153a2e02e5",
-     "outcome": "success",
-     "correlationId": "a7c36d6b-76f6-4b9a-a2cc-727aa945dbdb",
-     "details": {
-      "to": "in_review",
-      "code": "BR-0026",
-      "from": "draft",
-      "version": 1
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "e3d2d591-b597-4dc1-be66-06cbc4812f66",
-     "createdAt": "2026-12-21T13:26:35.256Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "60877006-e559-4610-a0ac-0f153a2e02e5",
-     "outcome": "success",
-     "correlationId": "409c96b5-ab3d-495e-b0ca-3d9665dea2d8",
-     "details": {
-      "code": "BR-0026",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
-    },
-    {
-     "id": "1d6a6673-652f-4aae-b0cc-7b58734c8ff5",
-     "createdAt": "2026-12-21T13:26:35.226Z",
-     "actorUserId": "22404476-5317-485a-94ee-9f16d53ec325",
-     "action": "item.created",
-     "recordType": "Item",
-     "recordId": "60877006-e559-4610-a0ac-0f153a2e02e5",
-     "outcome": "success",
-     "correlationId": "099462c2-6338-46af-9214-0f15ff060e20",
-     "details": {
-      "code": "BR-0026",
-      "stage": "business_request"
-     },
-     "actor": {
-      "id": "22404476-5317-485a-94ee-9f16d53ec325",
-      "displayName": "Bob Durand",
-      "email": "bob@globex.example"
-     }
     }
    ],
-   "nextCursor": "1d6a6673-652f-4aae-b0cc-7b58734c8ff5"
+   "nextCursor": "490ee2e3-29b8-464d-ac70-0e94319bc285"
   },
-  "/api/v1/tenant/handoff": {
-   "export": [
-    "tech_lead",
-    "solution_architect",
-    "developer",
-    "qa_engineer",
-    "product_owner",
-    "business_analyst"
-   ],
-   "prepare": [
-    "tech_lead"
-   ]
+  "/api/v1/tenant/azure-devops": {
+   "connection": {
+    "id": "a4185f54-f873-470c-9fa9-e315f1942734",
+    "status": "active",
+    "organizationUrl": "https://dev.azure.com/acme-bank",
+    "authMethod": "service_principal",
+    "entraTenantId": "8a3c1f0e-1d2b-4c5d-9e8f-0a1b2c3d4e5f",
+    "clientId": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+    "hasSecret": true,
+    "lastTestedAt": "2026-12-22T06:11:10.745Z",
+    "lastTestOk": true,
+    "lastTestMessage": "3 project(s) visible",
+    "updatedAt": "2026-12-22T06:11:10.747Z"
+   }
   },
   "/api/v1/tenant/github": {
    "configured": true,
@@ -5694,12 +5786,26 @@
       "defaultBranch": "main"
      }
     ],
+    "publishMethod": "pull_request",
     "manageUrl": "https://github.com/organizations/acme-bank/settings/installations/4242",
     "lastTestedAt": "2026-12-22T10:45:30.830Z",
     "lastTestOk": true,
     "lastTestMessage": "3 repository(ies) visible, 2 chosen",
     "updatedAt": "2026-12-22T10:45:30.831Z"
    }
+  },
+  "/api/v1/tenant/handoff": {
+   "export": [
+    "tech_lead",
+    "solution_architect",
+    "developer",
+    "qa_engineer",
+    "product_owner",
+    "business_analyst"
+   ],
+   "prepare": [
+    "tech_lead"
+   ]
   },
   "/api/v1/tenant/lists": {
    "strategic_goals": [
@@ -5728,25 +5834,6 @@
      "key": "fits_sprint"
     }
    ]
-  },
-  "/api/v1/tenant/azure-devops": {
-   "connection": {
-    "id": "a4185f54-f873-470c-9fa9-e315f1942734",
-    "status": "active",
-    "organizationUrl": "https://dev.azure.com/acme-bank",
-    "authMethod": "service_principal",
-    "entraTenantId": "8a3c1f0e-1d2b-4c5d-9e8f-0a1b2c3d4e5f",
-    "clientId": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
-    "hasSecret": true,
-    "lastTestedAt": "2026-12-22T06:11:10.745Z",
-    "lastTestOk": true,
-    "lastTestMessage": "3 project(s) visible",
-    "updatedAt": "2026-12-22T06:11:10.747Z"
-   }
-  },
-  "/api/v1/tenant/sso": {
-   "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
-   "connection": null
   },
   "/api/v1/tenant/ai": {
    "configured": true,
@@ -5785,6 +5872,10 @@
     "warning": false,
     "paused": false
    }
+  },
+  "/api/v1/tenant/sso": {
+   "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
+   "connection": null
   },
   "/api/v1/tenant/github/repositories": {
    "repositories": [
@@ -6214,7 +6305,7 @@
    "counts": {
     "failed": 1,
     "resolved": 1,
-    "succeeded": 3
+    "succeeded": 18
    },
    "jobs": [
     {
@@ -6270,6 +6361,8 @@
     "user_story": "05-user-stories"
    },
    "mapping": {
+    "publishPrompts": true,
+    "promptsPublishedAt": "2026-12-22T12:58:14.599Z",
     "repositoryId": 901,
     "repositoryFullName": "acme-bank/delivery-docs",
     "branch": "main",
@@ -6282,7 +6375,7 @@
      "user_story": "docs/projects/mob/05-user-stories/"
     },
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
-    "updatedAt": "2026-12-22T10:45:35.155Z"
+    "updatedAt": "2026-12-22T12:58:14.601Z"
    }
   }
  }

@@ -1,4 +1,13 @@
-import { GitHubError, type GitHubClient, type GitHubInstallation, type GitHubRepository } from './github-client.js';
+import { createHash } from 'node:crypto';
+import { GitHubError, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubRepository } from './github-client.js';
+
+/** A stand-in repository: branches point to commits, commits to trees (path to text). */
+export interface FakeRepo {
+  branches: Map<string, string>;
+  commits: Map<string, { tree: string; parent: string | null; message: string }>;
+  trees: Map<string, Map<string, string>>;
+  pulls: { number: number; branch: string; base: string; title: string; body: string; state: 'open' | 'closed'; merged: boolean }[];
+}
 
 /**
  * A stand-in GitHub for tests and local development (GITHUB_API=fake).
@@ -65,5 +74,111 @@ export class FakeGitHubClient implements GitHubClient {
     const i = this.installations.get(installationId);
     if (!i) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
     return [...i.repos];
+  }
+
+  // ----- F7.2: an in-memory Git -----
+
+  readonly repos = new Map<string, FakeRepo>();
+  /** Fails the next n Git calls with this error (to try retries). */
+  failGit: { error: GitHubError; times: number } | null = null;
+
+  /** The repository, made on first use with an initial commit on its default branch. */
+  repo(fullName: string): FakeRepo {
+    let r = this.repos.get(fullName);
+    if (!r) {
+      const defaultBranch = [...this.installations.values()].flatMap((i) => i.repos).find((x) => x.fullName === fullName)?.defaultBranch ?? 'main';
+      r = { branches: new Map(), commits: new Map(), trees: new Map(), pulls: [] };
+      const tree = this.saveTree(r, new Map([['README.md', `# ${fullName}\n`]]));
+      const commit = this.saveCommit(r, { tree, parent: null, message: 'Initial commit' });
+      r.branches.set(defaultBranch, commit);
+      this.repos.set(fullName, r);
+    }
+    return r;
+  }
+
+  /** The files on a branch, for tests. */
+  files(fullName: string, branch: string): Map<string, string> {
+    const r = this.repo(fullName);
+    const head = r.branches.get(branch);
+    return head ? new Map(r.trees.get(r.commits.get(head)!.tree)!) : new Map();
+  }
+
+  /** Merges an open pull request, as a person would on GitHub. */
+  merge(fullName: string, number: number) {
+    const r = this.repo(fullName);
+    const pull = r.pulls.find((p) => p.number === number && p.state === 'open');
+    if (!pull) throw new Error(`no open pull request ${number}`);
+    const head = r.branches.get(pull.branch)!;
+    const base = r.branches.get(pull.base)!;
+    const files = new Map(r.trees.get(r.commits.get(base)!.tree)!);
+    for (const [path, content] of r.trees.get(r.commits.get(head)!.tree)!) files.set(path, content);
+    r.branches.set(pull.base, this.saveCommit(r, { tree: this.saveTree(r, files), parent: base, message: `Merge pull request #${number}` }));
+    pull.state = 'closed';
+    pull.merged = true;
+  }
+
+  private gitCall(name: string, repo: string, installationId: number) {
+    this.calls.push({ method: name, installationId });
+    if (this.failGit && this.failGit.times > 0) {
+      this.failGit.times--;
+      throw this.failGit.error;
+    }
+    const i = this.installations.get(installationId);
+    if (!i || !i.repos.some((r) => r.fullName === repo)) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
+    return this.repo(repo);
+  }
+
+  private saveTree(r: FakeRepo, files: Map<string, string>) {
+    const sorted = [...files].sort(([a], [b]) => a.localeCompare(b));
+    const sha = createHash('sha1').update(JSON.stringify(sorted)).digest('hex');
+    r.trees.set(sha, new Map(sorted));
+    return sha;
+  }
+
+  private saveCommit(r: FakeRepo, c: { tree: string; parent: string | null; message: string }) {
+    const sha = createHash('sha1').update(JSON.stringify([c, r.commits.size])).digest('hex');
+    r.commits.set(sha, c);
+    return sha;
+  }
+
+  async branchHead(installationId: number, repo: string, branch: string) {
+    return this.gitCall('branchHead', repo, installationId).branches.get(branch) ?? null;
+  }
+
+  async commitTree(installationId: number, repo: string, commit: string) {
+    const c = this.gitCall('commitTree', repo, installationId).commits.get(commit);
+    if (!c) throw new GitHubError('GITHUB_NOT_FOUND', 'No such commit.', 404);
+    return c.tree;
+  }
+
+  async createTree(installationId: number, repo: string, baseTree: string, files: GitHubFile[]) {
+    const r = this.gitCall('createTree', repo, installationId);
+    const next = new Map(r.trees.get(baseTree) ?? []);
+    for (const f of files) next.set(f.path, f.content);
+    return this.saveTree(r, next);
+  }
+
+  async createCommit(installationId: number, repo: string, input: { message: string; tree: string; parent: string }) {
+    const r = this.gitCall('createCommit', repo, installationId);
+    return this.saveCommit(r, { tree: input.tree, parent: input.parent, message: input.message });
+  }
+
+  async setBranch(installationId: number, repo: string, branch: string, commit: string, opts: { create: boolean; force?: boolean }) {
+    const r = this.gitCall('setBranch', repo, installationId);
+    if (opts.create && r.branches.has(branch)) throw new GitHubError('GITHUB_ERROR', 'GitHub answered 422. Reference already exists', 422);
+    if (!opts.create && !r.branches.has(branch)) throw new GitHubError('GITHUB_NOT_FOUND', 'No such branch.', 404);
+    r.branches.set(branch, commit);
+  }
+
+  async openPull(installationId: number, repo: string, branch: string, base: string): Promise<GitHubPull | null> {
+    const p = this.gitCall('openPull', repo, installationId).pulls.find((x) => x.branch === branch && x.base === base && x.state === 'open');
+    return p ? { number: p.number, url: `https://github.com/${repo}/pull/${p.number}`, state: p.state, merged: p.merged } : null;
+  }
+
+  async createPull(installationId: number, repo: string, input: { title: string; body: string; branch: string; base: string }): Promise<GitHubPull> {
+    const r = this.gitCall('createPull', repo, installationId);
+    const number = r.pulls.length + 1;
+    r.pulls.push({ number, branch: input.branch, base: input.base, title: input.title, body: input.body, state: 'open', merged: false });
+    return { number, url: `https://github.com/${repo}/pull/${number}`, state: 'open', merged: false };
   }
 }

@@ -32,4 +32,4 @@ Each package is stored as an `agent_handoffs` row (spec v0.8 AgentHandoff) with 
 
 A person must be on the project and hold one of the mode's roles; otherwise 403 `HANDOFF_MODE_NOT_ALLOWED` (404 for people off the project). Neither mode publishes, merges or deploys: those stay separate rights of the GitHub publishing Features (Epic 7) and of the team's own pipeline. A person always starts any agent.
 
-**Prepare** needs the company's GitHub connection (F7.1). Until it lands, a prepare request answers 409 `GITHUB_NOT_CONNECTED`, and the screen says the mode will be available once GitHub is connected.
+**Prepare** needs the project's GitHub repository (F7.1). It puts the package on a new branch, `agent-handoff/<item-code>-v<version>-<random>`, at `<folder>/handoff/<file>`, with no pull request (see `docs/github.md`). Without a repository, a prepare request answers 409 `GITHUB_NOT_CONNECTED`, and the screen says the mode will be available once the project has one.

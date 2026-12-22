@@ -1,0 +1,46 @@
+<ng-container *transloco="let t">
+  @if (state(); as s) {
+    @if (s.mapped || s.published) {
+      <section class="ado-panel" aria-labelledby="github-panel-heading">
+        <h2 id="github-panel-heading">{{ t('github.item.title') }}</h2>
+        @if (s.published; as p) {
+          <p>
+            {{ t('github.item.published', { version: p.version, path: p.path }) }}
+            <a [href]="p.url" target="_blank" rel="noopener">{{ t('github.item.openFile') }}</a>
+          </p>
+          @if (p.pull; as pr) {
+            <p>
+              {{ t('github.item.pull.' + (pr.state ?? 'open'), { number: pr.number }) }}
+              <a [href]="pr.url" target="_blank" rel="noopener">{{ t('github.item.openPull') }}</a>
+            </p>
+          } @else if (p.method === 'direct') {
+            <p class="hint">{{ t('github.item.direct') }}</p>
+          }
+          @if (p.publishedAt) {
+            <p class="meta">{{ t('github.item.when', { when: (p.publishedAt | date: 'short') }) }}</p>
+          }
+        } @else if (s.approvedVersion === null) {
+          <p class="hint">{{ t('github.item.notApproved', { repository: s.repository }) }}</p>
+        } @else {
+          <p class="hint">{{ t('github.item.notYet', { repository: s.repository }) }}</p>
+        }
+        @if (s.job; as j) {
+          @if (j.status === 'failed') {
+            <p role="alert" class="error">{{ t('github.item.failed') }} {{ t('sync.code.' + j.errorCode) }}</p>
+            <p class="hint">{{ t('sync.steps.' + j.errorCode) }}</p>
+            @if (s.canRetry) {
+              <button mat-stroked-button type="button" [disabled]="busy()" (click)="retry()">{{ t('sync.retry') }}</button>
+            } @else {
+              <p class="hint">{{ t('github.item.askAdmin') }}</p>
+            }
+          } @else if (j.status === 'queued' || j.status === 'running') {
+            <p role="status">{{ t(j.errorCode ? 'github.item.retrying' : 'github.item.queued') }}</p>
+          }
+        }
+        @if (error(); as key) {
+          <p role="alert" class="error">{{ t(key) }}</p>
+        }
+      </section>
+    }
+  }
+</ng-container>

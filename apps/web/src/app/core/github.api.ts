@@ -19,11 +19,32 @@ export interface GitHubConnection {
   accountType: string;
   repositorySelection: 'all' | 'selected' | string;
   repositories: GitHubRepository[];
+  /** Decision Q4: how approved files reach the repository. */
+  publishMethod: PublishMethod;
   manageUrl: string;
   lastTestedAt: string | null;
   lastTestOk: boolean | null;
   lastTestMessage: string | null;
   updatedAt: string;
+}
+
+export type PublishMethod = 'pull_request' | 'direct';
+
+/** US-706: the item's file on GitHub and its last publish. */
+export interface ItemGitHub {
+  mapped: boolean;
+  repository: string | null;
+  approvedVersion: number | null;
+  published: {
+    version: number | null;
+    path: string;
+    url: string;
+    method: PublishMethod | null;
+    publishedAt: string | null;
+    pull: { number: number; url: string; state: string | null } | null;
+  } | null;
+  job: { id: string; status: 'queued' | 'running' | 'succeeded' | 'failed' | 'resolved' | string; errorCode: string | null; errorMessage: string | null; attempts: number; nextRunAt: string | null } | null;
+  canRetry: boolean;
 }
 
 export const GITHUB_STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'] as const;
@@ -41,6 +62,8 @@ export interface GitHubMappingState {
     repositoryFullName: string;
     branch: string;
     folder: string;
+    publishPrompts: boolean;
+    promptsPublishedAt: string | null;
     stagePaths: Record<GitHubStage, string>;
     url: string;
     updatedAt: string;
@@ -80,11 +103,31 @@ export class GitHubApi {
     return firstValueFrom(this.http.delete<GitHubConnection>(`${this.api}/tenant/github`));
   }
 
+  setPublishMethod(method: PublishMethod) {
+    return firstValueFrom(this.http.put<{ configured: boolean; connection: GitHubConnection | null }>(`${this.api}/tenant/github/publishing`, { method }));
+  }
+
+  forItem(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<ItemGitHub>(`${this.api}/projects/${projectId}/items/${itemId}/github`));
+  }
+
+  retry(projectId: string, jobId: string) {
+    return firstValueFrom(this.http.post<unknown>(`${this.api}/projects/${projectId}/sync-jobs/${jobId}/retry`, {}));
+  }
+
+  publishAll(projectId: string) {
+    return firstValueFrom(this.http.post<{ queued: number; upToDate: number }>(`${this.api}/projects/${projectId}/github/publish`, {}));
+  }
+
+  publishPrompts(projectId: string) {
+    return firstValueFrom(this.http.post<{ jobId: string }>(`${this.api}/projects/${projectId}/github/prompts`, {}));
+  }
+
   mapping(projectId: string) {
     return firstValueFrom(this.http.get<GitHubMappingState>(`${this.api}/projects/${projectId}/github`));
   }
 
-  saveMapping(projectId: string, body: { repositoryId: number; branch?: string; folder?: string }) {
+  saveMapping(projectId: string, body: { repositoryId: number; branch?: string; folder?: string; publishPrompts?: boolean }) {
     return firstValueFrom(this.http.put<GitHubMappingState>(`${this.api}/projects/${projectId}/github`, body));
   }
 

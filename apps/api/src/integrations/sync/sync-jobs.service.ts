@@ -9,6 +9,7 @@ import type { AppConfig } from '../../config.js';
 import { PrismaService } from '../../db/prisma.service.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { AdoError } from '../azure-devops/ado-client.js';
+import { GitHubError } from '../github/github-client.js';
 import { APP_CONFIG, SYNC_HANDLERS } from '../../tokens.js';
 import { NEEDS_A_PERSON, SYNC_KINDS, SyncError, backoffSeconds, type SyncHandlers, type SyncKind } from './handlers.js';
 
@@ -165,7 +166,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
       result = (await handler({ id: job.id, tenantId, projectId: job.project_id, itemId: job.item_id, kind: job.kind, payload: job.payload, attempt: job.attempts, ctx })) ?? {};
     } catch (e) {
       failure = describe(e);
-      if (!(e instanceof SyncError) && !(e instanceof AdoError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
+      if (!(e instanceof SyncError) && !(e instanceof AdoError) && !(e instanceof GitHubError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
     }
     const finishedAt = new Date();
     await this.db.withTenant({ tenantId }, async (tx) => {
@@ -284,6 +285,10 @@ function describe(e: unknown): { code: string; message: string; retryable: boole
     // Busy (429) or a server error: try again; refusals need a person.
     const retryable = e.code === 'ADO_UNREACHABLE' || (e.code === 'ADO_ERROR' && (e.status === undefined || e.status === 429 || e.status >= 500));
     return { code: e.code === 'ADO_ERROR' && !retryable ? 'ADO_REJECTED' : e.code, message: e.message, retryable };
+  }
+  if (e instanceof GitHubError) {
+    const retryable = e.code === 'GITHUB_UNREACHABLE' || (e.code === 'GITHUB_ERROR' && (e.status === undefined || e.status === 429 || e.status >= 500));
+    return { code: e.code === 'GITHUB_ERROR' && !retryable ? 'GITHUB_REJECTED' : e.code, message: e.message, retryable };
   }
   const code = (e as { response?: { code?: string } }).response?.code;
   if (code) return { code, message: code, retryable: !NEEDS_A_PERSON.has(code) };

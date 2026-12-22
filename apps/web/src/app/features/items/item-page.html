@@ -285,6 +285,8 @@
       }
     }
 
+    <app-github-panel [projectId]="id()" [itemId]="itemId()" [refresh]="d.version.status + ':' + d.version.number" />
+
     <app-trace-panel [projectId]="id()" [itemId]="itemId()" [refresh]="parentLinks()" />
 
     <app-records-panel [projectId]="id()" [itemId]="itemId()" [members]="people()" [parents]="parentLinks()" />
