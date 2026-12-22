@@ -30,7 +30,7 @@ interface AuditPageResult {
   nextCursor: string | null;
 }
 
-export const RECORD_TYPES = ['Tenant', 'TenantSettings', 'TenantMembership', 'Project', 'ProjectMembership', 'SupportAccessGrant', 'SsoConnection', 'Item', 'ItemFile', 'TenantList', 'Comment', 'ApprovalRuleSet', 'ProjectRecord', 'Export', 'Route', 'AiSuggestion', 'AiFinding', 'AgentHandoff'];
+export const RECORD_TYPES = ['Tenant', 'TenantSettings', 'TenantMembership', 'Project', 'ProjectMembership', 'SupportAccessGrant', 'SsoConnection', 'Item', 'ItemFile', 'TenantList', 'Comment', 'ApprovalRuleSet', 'ProjectRecord', 'Export', 'Route', 'AiSuggestion', 'AiFinding', 'AgentHandoff', 'IntegrationConnection'];
 
 /** Tenant admin: who did what and when, with filters (US-112). */
 @Component({

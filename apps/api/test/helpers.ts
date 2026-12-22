@@ -10,7 +10,10 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { AI_PROVIDER, FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS } from '../src/tokens.js';
+import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE } from '../src/tokens.js';
+import type { AdoClient } from '../src/integrations/azure-devops/ado-client.js';
+import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
+import type { SecretStore } from '../src/integrations/secrets/secret-store.js';
 import type { AiProvider } from '../src/ai/provider.js';
 import { FakeAiProvider } from '../src/ai/providers/fake.js';
 import type { Email, Mailer } from '../src/notifications/mailer.js';
@@ -130,12 +133,27 @@ export class FakeFileStore implements FileStore {
   }
 }
 
+/** Integration secrets kept in memory, by name (US-601). */
+export class FakeSecretStore implements SecretStore {
+  readonly values = new Map<string, string>();
+  async put(name: string, value: string) {
+    this.values.set(name, value);
+  }
+  async get(name: string) {
+    return this.values.get(name) ?? null;
+  }
+  async remove(name: string) {
+    this.values.delete(name);
+  }
+}
+
 export async function createTestApp(
   keys: ReturnType<typeof createLocalJWKSet>,
   provisioner = new FakeProvisioner(),
   files = new FakeFileStore(),
   mailer = new FakeMailer(),
   ai: AiProvider | null = new FakeAiProvider(),
+  integrations: { secrets?: SecretStore; ado?: AdoClient } = {},
 ) {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(FILE_STORE)
@@ -148,6 +166,10 @@ export async function createTestApp(
     .useValue(mailer)
     .overrideProvider(AI_PROVIDER)
     .useValue(ai)
+    .overrideProvider(SECRET_STORE)
+    .useValue(integrations.secrets ?? new FakeSecretStore())
+    .overrideProvider(ADO_CLIENT)
+    .useValue(integrations.ado ?? new FakeAdoClient())
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

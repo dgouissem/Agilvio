@@ -14,6 +14,10 @@ export const routes: Routes = [
     path: 'projects/:id/items/:itemId',
     loadComponent: () => import('./features/items/item-page').then((m) => m.ItemPage),
   },
+  {
+    path: 'projects/:id/azure-devops',
+    loadComponent: () => import('./features/projects/azure-devops-page').then((m) => m.AzureDevOpsPage),
+  },
   { path: 'my-work', loadComponent: () => import('./features/work/my-work-page').then((m) => m.MyWorkPage) },
   { path: 'search', loadComponent: () => import('./features/work/search-page').then((m) => m.SearchPage) },
   { path: 'help', loadComponent: () => import('./features/help/help-page').then((m) => m.HelpPage) },

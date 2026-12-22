@@ -1,0 +1,116 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id()]">{{ t('ado.mapping.back') }}</a>
+  <h1>{{ t('ado.mapping.title') }}</h1>
+  <p>{{ t('ado.mapping.intro') }}</p>
+
+  @if (state(); as s) {
+    @if (!s.connected) {
+      <p role="status">{{ t('ado.mapping.notConnected') }}</p>
+    } @else {
+      <p class="hint">{{ t('ado.mapping.organization', { url: s.organizationUrl }) }}</p>
+      @if (s.mapping; as m) {
+        <p role="status" class="current">{{ t('ado.mapping.current', { project: m.adoProjectName, area: m.areaPath, process: m.processName }) }}</p>
+      }
+
+      <div class="pickers">
+        <mat-form-field>
+          <mat-label>{{ t('ado.mapping.adoProject') }}</mat-label>
+          <mat-select [value]="adoProjectId()" (selectionChange)="pick($event.value)">
+            @for (p of adoProjects() ?? []; track p.id) {
+              <mat-option [value]="p.id">{{ p.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (details(); as d) {
+          <mat-form-field class="area">
+            <mat-label>{{ t('ado.mapping.area') }}</mat-label>
+            <mat-select [value]="areaPath()" (selectionChange)="areaPath.set($event.value)">
+              @for (a of d.areaPaths; track a) {
+                <mat-option [value]="a">{{ a }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+      </div>
+
+      @if (details(); as d) {
+        <p role="status">
+          <strong>{{ t('ado.mapping.process', { name: d.processName }) }}</strong>
+          {{ t('ado.mapping.processHints.' + d.process) }}
+        </p>
+        @if (types(); as ty) {
+          <div class="table-wrap">
+            <table class="mapping">
+              <caption>{{ t('ado.mapping.caption') }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ t('ado.mapping.field') }}</th>
+                  <th scope="col">{{ t('ado.mapping.owner') }}</th>
+                  @for (st of stages; track st) {
+                    <th scope="col">
+                      <mat-form-field subscriptSizing="dynamic">
+                        <mat-label>{{ t('items.stages.' + st) }}</mat-label>
+                        <mat-select [value]="ty[st].type" (selectionChange)="setType(st, $event.value)">
+                          @for (w of d.workItemTypes; track w.name) {
+                            <mat-option [value]="w.name">{{ w.name }}</mat-option>
+                          }
+                        </mat-select>
+                      </mat-form-field>
+                      @for (p of problems(st, null); track p.code) {
+                        <span class="problem error">{{ t('ado.mapping.problems.' + p.code) }}</span>
+                      }
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (f of s.ownership; track f.key) {
+                  <tr>
+                    <th scope="row">{{ t('ado.fields.' + f.key) }}</th>
+                    <td><span class="owner" [class.ado]="f.owner === 'azure_devops'">{{ t('ado.owners.' + f.owner) }}</span></td>
+                    @for (st of stages; track st) {
+                      <td>
+                        <mat-form-field subscriptSizing="dynamic">
+                          <mat-label>{{ t('ado.mapping.adoField') }}</mat-label>
+                          <mat-select [value]="ty[st].fields[f.key] ?? ''" (selectionChange)="setField(st, f.key, $event.value)">
+                            @if (!f.required) {
+                              <mat-option value="">{{ t('ado.mapping.notSynced') }}</mat-option>
+                            }
+                            @if (ty[st].fields[f.key]; as ref) {
+                              @if (!(fieldsOf()[st] ?? []).some((x) => x.referenceName === ref)) {
+                                <mat-option [value]="ref">{{ ref }}</mat-option>
+                              }
+                            }
+                            @for (x of fieldsOf()[st] ?? []; track x.referenceName) {
+                              <mat-option [value]="x.referenceName">{{ x.name }} ({{ x.referenceName }})</mat-option>
+                            }
+                          </mat-select>
+                        </mat-form-field>
+                        @for (p of problems(st, f.key); track p.code) {
+                          <span class="problem" [class.error]="p.code !== 'NOT_MAPPED' && f.required">{{ t('ado.mapping.problems.' + p.code) }}</span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">{{ t('ado.mapping.ownershipNote') }}</p>
+          <div class="actions">
+            <button mat-flat-button type="button" [disabled]="busy() || !areaPath()" (click)="save()">{{ t('ado.mapping.save') }}</button>
+            @if (s.mapping) {
+              <button mat-button type="button" [disabled]="busy()" (click)="remove()">{{ t('ado.mapping.remove') }}</button>
+            }
+          </div>
+        }
+      }
+      @if (saved()) {
+        <p role="status">{{ t('ado.mapping.saved') }}</p>
+      }
+    }
+  }
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  }
+</ng-container>

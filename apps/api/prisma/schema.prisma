@@ -72,6 +72,8 @@ model Tenant {
   itemLinks          ItemLink[]
   exports            Export[]
   agentHandoffs AgentHandoff[]
+  integrationConnections IntegrationConnection[]
+  adoProjectMappings AdoProjectMapping[]
 
   @@map("tenants")
 }
@@ -154,6 +156,7 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   agentHandoffs AgentHandoff[]
+  adoMapping AdoProjectMapping?
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -871,4 +874,59 @@ model AgentHandoff {
 
   @@index([tenantId, projectId, itemId, createdAt])
   @@map("agent_handoffs")
+}
+
+/// US-601: one connection per company and kind (spec v0.8 IntegrationConnection).
+/// The secret is in Key Vault; secret_ref is its name. Never deleted.
+model IntegrationConnection {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  /// azure_devops | github
+  kind            String
+  /// active | disconnected
+  status          String
+  /// azure_devops: { organizationUrl, authMethod, entraTenantId?, clientId? }
+  settings        Json
+  secretRef       String?   @map("secret_ref")
+  lastTestedAt    DateTime? @map("last_tested_at") @db.Timestamptz(3)
+  lastTestOk      Boolean?  @map("last_test_ok")
+  lastTestMessage String?   @map("last_test_message")
+  createdById     String    @map("created_by") @db.Uuid
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedById     String    @map("updated_by") @db.Uuid
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant   Tenant              @relation(fields: [tenantId], references: [id])
+  mappings AdoProjectMapping[]
+
+  @@unique([tenantId, kind])
+  @@unique([tenantId, id])
+  @@map("integration_connections")
+}
+
+/// US-602: where a platform project's items land in Azure DevOps.
+model AdoProjectMapping {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  projectId      String   @map("project_id") @db.Uuid
+  connectionId   String   @map("connection_id") @db.Uuid
+  adoProjectId   String   @map("ado_project_id")
+  adoProjectName String   @map("ado_project_name")
+  areaPath       String   @map("area_path")
+  /// agile | scrum | custom
+  process        String
+  processName    String   @map("process_name")
+  /// Per stage: { type, fields: { title: "System.Title", ... } }
+  types          Json
+  createdById    String   @map("created_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedById    String   @map("updated_by") @db.Uuid
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant     Tenant                @relation(fields: [tenantId], references: [id])
+  project    Project               @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  connection IntegrationConnection @relation(fields: [tenantId, connectionId], references: [tenantId, id])
+
+  @@unique([tenantId, projectId])
+  @@map("ado_project_mappings")
 }

@@ -3,6 +3,7 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { AccessModule } from './access/access.module.js';
 import { AiModule } from './ai/ai.module.js';
+import { IntegrationsModule } from './integrations/integrations.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthGuard } from './auth/auth.guard.js';
 import { TokenVerifier } from './auth/token-verifier.js';
@@ -20,7 +21,7 @@ import { TenancyModule } from './tenancy/tenancy.module.js';
 import { UsersService } from './users/users.service.js';
 
 @Module({
-  imports: [ConfigModule, DbModule, AccessModule, AiModule, TenancyModule, ProjectsModule, SupportModule, AuditModule, PeopleModule, SsoModule, ItemsModule, FilesModule, ApprovalsModule],
+  imports: [ConfigModule, DbModule, AccessModule, AiModule, TenancyModule, ProjectsModule, SupportModule, AuditModule, PeopleModule, SsoModule, ItemsModule, FilesModule, ApprovalsModule, IntegrationsModule],
   controllers: [HealthController],
   providers: [
     TokenVerifier,

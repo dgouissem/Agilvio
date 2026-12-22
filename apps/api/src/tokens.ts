@@ -6,3 +6,7 @@ export const MAILER = Symbol('MAILER');
 /** The configured AiProvider, or null when AI_PROVIDER=off (US-502). */
 export const AI_PROVIDER = Symbol('AI_PROVIDER');
 export const PROMPT_LIBRARY = Symbol('PROMPT_LIBRARY');
+/** Where integration secrets are kept (US-601). */
+export const SECRET_STORE = Symbol('SECRET_STORE');
+/** Calls to Azure DevOps (Epic 6). */
+export const ADO_CLIENT = Symbol('ADO_CLIENT');

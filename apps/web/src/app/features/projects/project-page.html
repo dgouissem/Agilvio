@@ -9,6 +9,7 @@
       <span class="key">{{ p.key }}</span>
     </header>
     @if (canAdminister()) {
+      <a mat-stroked-button class="ado-link" [routerLink]="['/projects', p.id, 'azure-devops']">{{ t('ado.mapping.link') }}</a>
       <div class="language">
         <mat-form-field subscriptSizing="dynamic">
           <mat-label>{{ t('projects.language') }}</mat-label>

@@ -1,0 +1,113 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { APP_SETTINGS } from '../app-settings';
+
+export type AuthMethod = 'service_principal' | 'pat';
+
+/** The company's Azure DevOps connection, without its secret (US-601). */
+export interface AdoConnection {
+  id: string;
+  status: 'active' | 'disconnected';
+  organizationUrl: string;
+  authMethod: AuthMethod;
+  entraTenantId: string | null;
+  clientId: string | null;
+  hasSecret: boolean;
+  lastTestedAt: string | null;
+  lastTestOk: boolean | null;
+  lastTestMessage: string | null;
+  updatedAt: string;
+}
+
+export interface ConnectRequest {
+  organizationUrl: string;
+  authMethod: AuthMethod;
+  entraTenantId?: string;
+  clientId?: string;
+  secret?: string;
+}
+
+export const SYNCED_STAGES = ['epic', 'feature', 'user_story'] as const;
+export type SyncedStage = (typeof SYNCED_STAGES)[number];
+export const MAPPED_FIELDS = ['title', 'description', 'acceptance_criteria', 'priority', 'business_value', 'state', 'sprint', 'assignee', 'effort', 'remaining_work'] as const;
+export type MappedField = (typeof MAPPED_FIELDS)[number];
+export interface TypeMapping {
+  type: string;
+  fields: Record<MappedField, string | null>;
+}
+export type ProjectTypes = Record<SyncedStage, TypeMapping>;
+export type ProcessKind = 'agile' | 'scrum' | 'custom';
+
+export interface MappingCheck {
+  errors: { stage: SyncedStage; field: MappedField | null; code: string }[];
+  warnings: { stage: SyncedStage; field: MappedField; code: string }[];
+}
+
+export interface AdoMappingState {
+  connected: boolean;
+  organizationUrl: string | null;
+  mapping: {
+    adoProjectId: string;
+    adoProjectName: string;
+    areaPath: string;
+    process: ProcessKind;
+    processName: string;
+    types: ProjectTypes;
+    updatedAt: string;
+  } | null;
+  /** US-603: which system is in charge of each field. */
+  ownership: { key: MappedField; owner: 'platform' | 'azure_devops'; required: boolean }[];
+}
+
+export interface AdoProjectDetails {
+  project: { id: string; name: string };
+  process: ProcessKind;
+  processName: string;
+  areaPaths: string[];
+  workItemTypes: { name: string; referenceName: string; fields: { referenceName: string; name: string }[] }[];
+  suggested: ProjectTypes;
+  check: MappingCheck;
+}
+
+@Injectable({ providedIn: 'root' })
+export class AzureDevOpsApi {
+  private readonly http = inject(HttpClient);
+  private readonly api = APP_SETTINGS.apiUrl;
+
+  connection() {
+    return firstValueFrom(this.http.get<{ connection: AdoConnection | null }>(`${this.api}/tenant/azure-devops`));
+  }
+
+  connect(body: ConnectRequest) {
+    return firstValueFrom(this.http.put<AdoConnection>(`${this.api}/tenant/azure-devops`, body));
+  }
+
+  test() {
+    return firstValueFrom(this.http.post<{ ok: boolean; code: string | null; message: string; projects: number }>(`${this.api}/tenant/azure-devops/test`, {}));
+  }
+
+  disconnect() {
+    return firstValueFrom(this.http.delete<AdoConnection>(`${this.api}/tenant/azure-devops`));
+  }
+
+  mapping(projectId: string) {
+    return firstValueFrom(this.http.get<AdoMappingState>(`${this.api}/projects/${projectId}/azure-devops`));
+  }
+
+  adoProjects(projectId: string) {
+    return firstValueFrom(this.http.get<{ id: string; name: string }[]>(`${this.api}/projects/${projectId}/azure-devops/projects`));
+  }
+
+  adoProject(projectId: string, adoProjectId: string) {
+    return firstValueFrom(this.http.get<AdoProjectDetails>(`${this.api}/projects/${projectId}/azure-devops/projects/${adoProjectId}`));
+  }
+
+  saveMapping(projectId: string, body: { adoProjectId: string; areaPath: string; types?: ProjectTypes }) {
+    return firstValueFrom(this.http.put<AdoMappingState & { warnings: MappingCheck['warnings'] }>(`${this.api}/projects/${projectId}/azure-devops`, body));
+  }
+
+  removeMapping(projectId: string) {
+    return firstValueFrom(this.http.delete<void>(`${this.api}/projects/${projectId}/azure-devops`));
+  }
+}
