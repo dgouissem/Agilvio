@@ -10,6 +10,7 @@ import { formVersion } from '../forms/registry.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { ListsService } from '../forms/lists.service.js';
 import { ReviewRounds } from '../reviews/review-rounds.js';
+import { AdoSendService } from '../integrations/azure-devops/send.service.js';
 import { ItemsService, type LoadedItem } from './items.service.js';
 import { canMove, MOVE_RULES, SUPERSEDED, type Move } from './moves.js';
 
@@ -40,6 +41,7 @@ export class ItemMovesService {
     private readonly lists: ListsService,
     private readonly approvals: ApprovalsService,
     private readonly rounds: ReviewRounds,
+    private readonly azureDevOps: AdoSendService,
   ) {}
 
   /** Submit: runs the checks, locks the version and sends it to review. */
@@ -248,6 +250,8 @@ export class ItemMovesService {
       }
     }
     await this.record(tx, ctx, loaded, move, note);
+    // Decision Q3: an approved Epic, Feature or story goes to Azure DevOps (US-604).
+    if (move === 'approve') await this.azureDevOps.onApproved(tx, ctx, loaded.item, loaded.version.number);
   }
 
   /** The person's role on the stage allows the move (screens hide it too). */

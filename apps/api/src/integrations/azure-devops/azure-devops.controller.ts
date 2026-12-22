@@ -4,12 +4,37 @@ import { Requires } from '../../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../../common/request-context.js';
 import { TenantGuard } from '../../tenancy/tenant.guard.js';
 import { AzureDevOpsService } from './azure-devops.service.js';
+import { AdoSendService } from './send.service.js';
 
 /** Azure DevOps connection (US-601), project mapping (US-602) and field ownership (US-603). */
 @Controller()
 @UseGuards(TenantGuard, PermissionGuard)
 export class AzureDevOpsController {
-  constructor(private readonly ado: AzureDevOpsService) {}
+  constructor(
+    private readonly ado: AzureDevOpsService,
+    private readonly send: AdoSendService,
+  ) {}
+
+  /** US-605: the item's work item in Azure DevOps and its last send. */
+  @Get('projects/:id/items/:itemId/azure-devops')
+  @Requires({ on: 'project', action: 'view' })
+  forItem(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string) {
+    return this.send.forItem(ctx, projectId, itemId);
+  }
+
+  /** US-607: what sending the already-approved items would do. */
+  @Get('projects/:id/azure-devops/backfill')
+  @Requires({ on: 'project', action: 'administer' })
+  backfillPreview(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string) {
+    return this.send.backfillPreview(ctx, projectId);
+  }
+
+  @Post('projects/:id/azure-devops/backfill')
+  @HttpCode(200)
+  @Requires({ on: 'project', action: 'administer' })
+  backfill(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string) {
+    return this.send.backfill(ctx, projectId);
+  }
 
   @Get('tenant/azure-devops')
   @Requires({ on: 'tenant', action: 'administer' })

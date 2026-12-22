@@ -72,6 +72,7 @@ model Tenant {
   itemLinks          ItemLink[]
   exports            Export[]
   agentHandoffs AgentHandoff[]
+  externalReferences ExternalReference[]
   syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
   adoProjectMappings AdoProjectMapping[]
@@ -157,6 +158,7 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   agentHandoffs AgentHandoff[]
+  externalReferences ExternalReference[]
   syncJobs SyncJob[]
   adoMapping AdoProjectMapping?
   aiRequests AiRequest[]
@@ -304,6 +306,7 @@ model Item {
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
   agentHandoffs AgentHandoff[]
+  externalReferences ExternalReference[]
   syncJobs SyncJob[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
@@ -969,4 +972,34 @@ model SyncJob {
   @@index([tenantId, status, nextRunAt])
   @@index([tenantId, projectId, createdAt])
   @@map("sync_jobs")
+}
+
+/// US-605 (spec v0.8 ExternalReference): the work item (or later, the
+/// GitHub file) an item became. One per item and system.
+model ExternalReference {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  projectId       String    @map("project_id") @db.Uuid
+  itemId          String    @map("item_id") @db.Uuid
+  /// azure_devops | github
+  system          String
+  externalId      String    @map("external_id")
+  url             String
+  workItemType    String?   @map("work_item_type")
+  /// The Azure DevOps project id the work item lives in.
+  externalProject String?   @map("external_project")
+  /// The approved version last sent.
+  sentVersion     Int?      @map("sent_version")
+  sentAt          DateTime? @map("sent_at") @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item    @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@unique([tenantId, itemId, system])
+  @@unique([tenantId, system, externalProject, externalId])
+  @@index([tenantId, projectId])
+  @@map("external_references")
 }

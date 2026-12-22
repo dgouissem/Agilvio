@@ -8,6 +8,8 @@ import { HttpAdoClient } from './azure-devops/ado-client.js';
 import { FakeAdoClient } from './azure-devops/fake-ado-client.js';
 import { AzureDevOpsController } from './azure-devops/azure-devops.controller.js';
 import { AzureDevOpsService } from './azure-devops/azure-devops.service.js';
+import { AdoSendService } from './azure-devops/send.service.js';
+import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
 
 /** Connections to the delivery tools (Epics 6 and 7). */
@@ -16,9 +18,14 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
   controllers: [AzureDevOpsController, SyncJobsController],
   providers: [
     AzureDevOpsService,
+    AdoSendService,
     SyncJobsService,
-    // Sending (F6.2) and reading back (F6.3) add their handlers here.
-    { provide: SYNC_HANDLERS, useValue: {} },
+    // What each kind of sync job does; reading back (F6.3) adds its handlers here.
+    {
+      provide: SYNC_HANDLERS,
+      inject: [AdoSendService],
+      useFactory: (send: AdoSendService): SyncHandlers => ({ push_item: (job) => send.push(job) }),
+    },
     { provide: SECRET_STORE, useClass: ConfiguredSecretStore },
     {
       provide: ADO_CLIENT,
@@ -26,6 +33,6 @@ import { ConfiguredSecretStore } from './secrets/secret-store.js';
       useFactory: (config: AppConfig) => (config.ADO_API === 'fake' ? new FakeAdoClient() : new HttpAdoClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, SyncJobsService],
+  exports: [AzureDevOpsService, AdoSendService, SyncJobsService],
 })
 export class IntegrationsModule {}

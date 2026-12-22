@@ -17,6 +17,7 @@ import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
 import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
+import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { TITLE_KEY } from './ai-values';
@@ -65,6 +66,7 @@ export class ItemPage {
   private readonly commentsApi = inject(CommentsApi);
   private readonly approvalsApi = inject(ApprovalsApi);
   private readonly aiApi = inject(AiApi);
+  private readonly adoApi = inject(AzureDevOpsApi);
   private readonly transloco = inject(TranslocoService);
 
   protected readonly tagsField = TAGS;
@@ -72,6 +74,8 @@ export class ItemPage {
   protected readonly languages = APP_SETTINGS.languages;
 
   protected readonly detail = signal<ItemDetail | null>(null);
+  /** US-605: the item's Azure DevOps work item, for Epics, Features and stories. */
+  protected readonly ado = signal<ItemAdo | null>(null);
   protected readonly members = signal<ProjectMember[]>([]);
   protected readonly choiceLists = signal<Record<string, readonly string[]>>({});
   protected readonly loadError = signal<string | null>(null);
@@ -190,8 +194,20 @@ export class ItemPage {
       this.members.set(members);
       this.choiceLists.set(choices);
       this.show(detail);
+      void this.loadAdo(projectId, itemId, detail.form.key);
     } catch (e) {
       this.loadError.set(errorKey(e));
+    }
+  }
+
+  private async loadAdo(projectId: string, itemId: string, stage: string) {
+    this.ado.set(null);
+    if (!['epic', 'feature', 'user_story'].includes(stage)) return;
+    try {
+      const ado = await this.adoApi.itemAdo(projectId, itemId);
+      if (projectId === this.id() && itemId === this.itemId()) this.ado.set(ado);
+    } catch {
+      // The link is extra: the item page works without it.
     }
   }
 

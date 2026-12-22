@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ApprovalsModule } from '../approvals/approvals.module.js';
+import { IntegrationsModule } from '../integrations/integrations.module.js';
 import { FormsController } from '../forms/forms.controller.js';
 import { ListsService } from '../forms/lists.service.js';
 import { CommentsService } from './comments.service.js';
@@ -26,7 +27,7 @@ import { WorkController } from '../work/work.controller.js';
 import { WorkService } from '../work/work.service.js';
 
 @Module({
-  imports: [ApprovalsModule],
+  imports: [ApprovalsModule, IntegrationsModule],
   controllers: [ItemsController, FormsController, NotificationsController, ReviewsController, RecordsController, WorkController, TraceController, ExportsController, HandoffController],
   providers: [ItemsService, ExportsService, HandoffService, RecordsService, WorkService, TraceService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
   exports: [ItemsService, ItemMovesService, ReviewRemindersService, EmailDispatcherService],

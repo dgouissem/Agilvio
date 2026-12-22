@@ -92,6 +92,22 @@ export interface SyncJob {
   createdAt: string;
 }
 
+/** US-605: an item's work item in Azure DevOps. */
+export interface ItemAdo {
+  mapped: boolean;
+  reference: { externalId: string; url: string; workItemType: string | null; sentVersion: number | null; sentAt: string | null } | null;
+  lastSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
+}
+
+export type BackfillAction = 'create' | 'update' | 'up_to_date' | 'waiting';
+
+/** US-607: what sending the already-approved items would do. */
+export interface BackfillPlan {
+  adoProjectName: string;
+  counts: Record<BackfillAction, number>;
+  items: { id: string; code: string; title: string; stage: SyncedStage; version: number; action: BackfillAction; workItemId: number | null; url: string | null }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class AzureDevOpsApi {
   private readonly http = inject(HttpClient);
@@ -144,5 +160,17 @@ export class AzureDevOpsApi {
 
   resolveSync(projectId: string, jobId: string, note: string) {
     return firstValueFrom(this.http.post<SyncJob>(`${this.api}/projects/${projectId}/sync-jobs/${jobId}/resolve`, { note }));
+  }
+
+  itemAdo(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<ItemAdo>(`${this.api}/projects/${projectId}/items/${itemId}/azure-devops`));
+  }
+
+  backfillPreview(projectId: string) {
+    return firstValueFrom(this.http.get<BackfillPlan>(`${this.api}/projects/${projectId}/azure-devops/backfill`));
+  }
+
+  backfill(projectId: string) {
+    return firstValueFrom(this.http.post<{ queued: number; counts: Record<BackfillAction, number> }>(`${this.api}/projects/${projectId}/azure-devops/backfill`, {}));
   }
 }

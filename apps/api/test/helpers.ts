@@ -156,7 +156,10 @@ export async function createTestApp(
   ai: AiProvider | null = new FakeAiProvider(),
   integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers } = {},
 ) {
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+  let builder = Test.createTestingModule({ imports: [AppModule] });
+  // Only replaced when a test brings its own: otherwise the real handlers run (against the fake Azure DevOps).
+  if (integrations.syncHandlers) builder = builder.overrideProvider(SYNC_HANDLERS).useValue(integrations.syncHandlers);
+  const moduleRef = await builder
     .overrideProvider(FILE_STORE)
     .useValue(files)
     .overrideProvider(OIDC_OPTIONS)
@@ -171,8 +174,6 @@ export async function createTestApp(
     .useValue(integrations.secrets ?? new FakeSecretStore())
     .overrideProvider(ADO_CLIENT)
     .useValue(integrations.ado ?? new FakeAdoClient())
-    .overrideProvider(SYNC_HANDLERS)
-    .useValue(integrations.syncHandlers ?? {})
     .compile();
   const app: INestApplication = moduleRef.createNestApplication({ logger: false });
   configureApp(app, loadConfig());

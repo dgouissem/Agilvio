@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { AzureDevOpsApi, type SyncJob, type SyncStatus } from '../../core/azure-devops.api';
+import { AzureDevOpsApi, type BackfillPlan, type SyncJob, type SyncStatus } from '../../core/azure-devops.api';
 import { errorKey } from '../../core/projects.api';
 
 /** Codes with their own plain explanation and fix steps; others use "other". */
@@ -24,6 +24,8 @@ const KNOWN_CODES = new Set([
   'MAPPING_INVALID',
   'NO_HANDLER',
   'INTERNAL',
+  'PARENT_NOT_SENT',
+  'NO_ITEM',
 ]);
 
 /**
@@ -51,6 +53,12 @@ export class SyncPage {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly done = signal<string | null>(null);
+  /** US-607: what sending the already-approved items would do. */
+  protected readonly plan = signal<BackfillPlan | null>(null);
+  protected readonly toSend = computed(() => {
+    const c = this.plan()?.counts;
+    return c ? c.create + c.update : 0;
+  });
 
   protected readonly summary = computed(() => {
     const c = this.counts();
@@ -74,6 +82,22 @@ export class SyncPage {
     } catch (e) {
       this.error.set(errorKey(e));
     }
+  }
+
+  protected async preview() {
+    this.error.set(null);
+    this.done.set(null);
+    try {
+      this.plan.set(await this.api.backfillPreview(this.id()));
+    } catch (e) {
+      this.error.set(errorKey(e));
+    }
+  }
+
+  protected async sendAll() {
+    await this.act(() => this.api.backfill(this.id()), 'sync.backfill.queued');
+    this.plan.set(null);
+    this.filter.set('');
   }
 
   protected async retry(job: SyncJob) {

@@ -62,3 +62,29 @@ dd {
 .error {
   color: var(--mat-sys-error);
 }
+
+.backfill {
+  margin-bottom: 24px;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.plan {
+  border-collapse: collapse;
+  width: 100%;
+}
+.plan th,
+.plan td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
