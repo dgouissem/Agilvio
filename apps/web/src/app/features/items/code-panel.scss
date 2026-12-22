@@ -30,3 +30,8 @@
 .url {
   min-width: min(100%, 420px);
 }
+.code-links a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}

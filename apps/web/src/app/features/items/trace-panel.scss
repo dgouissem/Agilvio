@@ -46,6 +46,16 @@ h3 {
 .error {
   color: var(--mat-sys-error);
 }
+/* Links to code keep a 24px target (WCAG 2.2 target size), whatever the font. */
+.code-row {
+  margin: 4px 0;
+}
+.code-row a,
+a.code {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
 a.code {
   font-size: 0.85em;
   margin-left: 8px;
