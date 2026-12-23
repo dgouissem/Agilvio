@@ -70,7 +70,8 @@ afterAll(async () => {
 describe('overview (US-306)', () => {
   it('a new company sees every stage as Default, and the template matches the database', async () => {
     const res = await http().get(rules).set(as(admin)).expect(200);
-    expect(res.body.stages.map((s: { isDefault: boolean }) => s.isDefault)).toEqual([true, true, true, true, true]);
+    expect(res.body.stages.map((s: { isDefault: boolean }) => s.isDefault)).toEqual(STAGES.map(() => true));
+    expect(res.body.missingStages).toEqual([]);
     for (const stage of STAGES) {
       const steps = res.body.stages.find((s: { stage: string }) => s.stage === stage).steps;
       expect(steps.map(({ stage: _s, ...rest }: Record<string, unknown>) => rest)).toEqual(DEFAULT_STEPS[stage]);
@@ -103,7 +104,7 @@ describe('editing a stage (US-307)', () => {
       [1, 'product_owner', false],
       [2, 'tech_lead', true],
     ]);
-    expect(res.body.stages.filter((s: { isDefault: boolean }) => s.isDefault)).toHaveLength(4);
+    expect(res.body.stages.filter((s: { isDefault: boolean }) => s.isDefault)).toHaveLength(STAGES.length - 1);
 
     const inForce = await http().get(rules).set(as(admin)).expect(200);
     expect(inForce.body.version).toBe(1);
@@ -217,7 +218,17 @@ describe('reset to default (US-310)', () => {
     const res = await http().post(`${rules}/draft/stages/business_request/reset`).set(as(admin)).expect(201);
     expect(res.body).toMatchObject({ version: 3, status: 'draft' });
     const isDefault = Object.fromEntries(res.body.stages.map((s: { stage: string; isDefault: boolean }) => [s.stage, s.isDefault]));
-    expect(isDefault).toEqual({ business_request: true, epic: false, feature: false, functional_spec: true, user_story: true });
+    expect(isDefault).toEqual({
+      business_request: true,
+      epic: false,
+      feature: false,
+      functional_spec: true,
+      user_story: true,
+      ux_ui_design: true,
+      technical_spec: true,
+      development_preparation: true,
+      test_strategy: true,
+    });
     await http().post(`${rules}/draft/publish`).set(as(admin)).send({ note: 'Back to the Product Owner' }).expect(201);
     const history = await http().get(`${rules}/history`).set(as(admin)).expect(200);
     expect(history.body[0]).toMatchObject({ version: 3, changedStages: ['business_request'] });

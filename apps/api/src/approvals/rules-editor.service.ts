@@ -164,6 +164,8 @@ export class RulesEditorService {
     return this.db.withTenant(ctx, async (tx) => {
       const draft = await tx.approvalRuleSet.findFirst({ where: { status: 'draft' }, select: { id: true, version: true } });
       if (!draft) throw new NotFoundException({ code: 'NO_DRAFT' });
+      // A draft started before release 3 gets stages 6 to 9 before it is checked.
+      await this.addMissingStages(ctx, tx, draft.id);
       const empty = await this.emptyStages(tx, draft.id);
       if (empty.length) throw new UnprocessableEntityException({ code: 'STAGE_NEEDS_APPROVER', stages: empty });
       const current = await this.approvals.ruleSet(tx);
@@ -240,22 +242,32 @@ export class RulesEditorService {
     });
   }
 
-  /** The id of the company's draft, creating it from the rules in force if needed. */
+  /**
+   * The id of the company's draft, creating it from the rules in force if
+   * needed. Stages the draft has no rules for yet get the default template
+   * (US-1302), so a company published before release 3 gets stages 6 to 9
+   * in its next draft, and nothing changes until it is published.
+   */
   private async ensureDraft(ctx: TenantContext, tx: Tx): Promise<string> {
     const existing = await tx.approvalRuleSet.findFirst({ where: { status: 'draft' }, select: { id: true } });
-    if (existing) return existing.id;
+    if (existing) {
+      await this.addMissingStages(ctx, tx, existing.id);
+      return existing.id;
+    }
     const current = await this.approvals.ruleSet(tx);
     const latest = await tx.approvalRuleSet.aggregate({ _max: { version: true } });
     const draft = await tx.approvalRuleSet.create({
       data: { tenantId: ctx.tenantId, version: (latest._max.version ?? 0) + 1, createdById: ctx.userId },
       select: { id: true, version: true },
     });
+    const copied = current.stages.filter((s) => !s.missing);
     await tx.approvalStageRule.createMany({
-      data: current.stages.map((s) => ({ tenantId: ctx.tenantId, ruleSetId: draft.id, stage: s.stage, ...settingsOf(s) })),
+      data: copied.map((s) => ({ tenantId: ctx.tenantId, ruleSetId: draft.id, stage: s.stage, ...settingsOf(s) })),
     });
     await tx.approvalStep.createMany({
-      data: current.stages.flatMap((s) => s.steps.map((step) => ({ tenantId: ctx.tenantId, ruleSetId: draft.id, ...step }))),
+      data: copied.flatMap((s) => s.steps.map((step) => ({ tenantId: ctx.tenantId, ruleSetId: draft.id, ...step }))),
     });
+    await this.addMissingStages(ctx, tx, draft.id);
     await this.audit.record(tx, {
       tenantId: ctx.tenantId,
       actorUserId: ctx.userId,
@@ -266,6 +278,26 @@ export class RulesEditorService {
       details: { version: draft.version, from: current.version },
     });
     return draft.id;
+  }
+
+  /** Adds the default template for each stage the draft has no rules for. */
+  private async addMissingStages(ctx: TenantContext, tx: Tx, draftId: string) {
+    const present = await tx.approvalStageRule.findMany({ where: { ruleSetId: draftId }, select: { stage: true } });
+    const missing = STAGES.filter((s) => !present.some((p) => p.stage === s));
+    for (const stage of missing) {
+      await tx.$executeRaw`SELECT app.add_default_approval_rules(${ctx.tenantId}::uuid, ${draftId}::uuid, ${stage})`;
+    }
+    if (missing.length) {
+      await this.audit.record(tx, {
+        tenantId: ctx.tenantId,
+        actorUserId: ctx.userId,
+        action: 'approval_rules.stages_added',
+        recordType: 'ApprovalRuleSet',
+        recordId: draftId,
+        correlationId: ctx.correlationId,
+        details: { stages: missing },
+      });
+    }
   }
 
   private async emptyStages(tx: Tx, ruleSetId: string): Promise<Stage[]> {

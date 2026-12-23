@@ -11,6 +11,12 @@
 
     @if (inForce(); as current) {
       <p class="in-force">{{ t('rulesEditor.inForce', { version: current.version }) }}</p>
+      @if (!draft() && current.missingStages.length) {
+        <section class="draft-banner" [attr.aria-label]="t('rulesEditor.startDraft')">
+          <p>{{ t('rulesEditor.missingBanner', { stages: stageNames(current.missingStages) }) }}</p>
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="startDraft()">{{ t('rulesEditor.startDraft') }}</button>
+        </section>
+      }
     }
 
     @if (draft(); as d) {
@@ -44,13 +50,17 @@
               <th scope="row">
                 {{ t('items.stages.' + stage.stage) }}
                 <mat-chip-set>
-                  <mat-chip [highlighted]="!stage.isDefault">{{ stage.isDefault ? t('rulesEditor.default') : t('rulesEditor.customised') }}</mat-chip>
+                  @if (stage.missing) {
+                    <mat-chip highlighted>{{ t('rulesEditor.missing') }}</mat-chip>
+                  } @else {
+                    <mat-chip [highlighted]="!stage.isDefault">{{ stage.isDefault ? t('rulesEditor.default') : t('rulesEditor.customised') }}</mat-chip>
+                  }
                 </mat-chip-set>
               </th>
               <td>{{ sentence(stage, set.people) }}</td>
               <td class="actions">
                 <button mat-button type="button" [disabled]="busy()" (click)="editing.set(stage.stage)">{{ t('rulesEditor.edit') }}</button>
-                <button mat-button type="button" [disabled]="busy() || stage.isDefault" (click)="reset(stage.stage)">{{ t('rulesEditor.reset') }}</button>
+                <button mat-button type="button" [disabled]="busy() || stage.isDefault || stage.missing" (click)="reset(stage.stage)">{{ t('rulesEditor.reset') }}</button>
               </td>
             </tr>
           }

@@ -30,7 +30,17 @@ export interface Approvers {
   askNames: string[];
 }
 
-export const STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'] as const;
+export const STAGES = [
+  'business_request',
+  'epic',
+  'feature',
+  'functional_spec',
+  'user_story',
+  'ux_ui_design',
+  'technical_spec',
+  'development_preparation',
+  'test_strategy',
+] as const;
 export type Stage = (typeof STAGES)[number];
 
 /** One step of a stage's approval rules (US-301). */
@@ -55,6 +65,8 @@ export interface StageRules extends StageSettings {
   stage: Stage;
   steps: (RuleStep & { position: number })[];
   isDefault: boolean;
+  /** The set has no rules for this stage: published before the stage existed (US-1302). */
+  missing: boolean;
 }
 
 /** A company's rule set: the one in force, a past version, or the draft. */
@@ -66,6 +78,7 @@ export interface RuleSet {
   publishedAt: string | null;
   people: Record<string, string>;
   stages: StageRules[];
+  missingStages: Stage[];
 }
 
 export interface RuleSetHistoryEntry {
@@ -95,7 +108,7 @@ export class ApprovalsApi {
 
   projectCheck(projectId: string) {
     return firstValueFrom(
-      this.http.get<{ ruleSetVersion: number; stages: { stage: string; problems: ApprovalProblem[] }[] }>(`${this.api}/projects/${projectId}/approval-check`),
+      this.http.get<{ ruleSetVersion: number; missingStages: Stage[]; stages: { stage: string; problems: ApprovalProblem[] }[] }>(`${this.api}/projects/${projectId}/approval-check`),
     );
   }
 
@@ -107,6 +120,11 @@ export class ApprovalsApi {
   async draft(): Promise<RuleSet | null> {
     const draft = await firstValueFrom(this.http.get<RuleSet | null>(`${this.api}/approval-rules/draft`));
     return draft && draft.id ? draft : null;
+  }
+
+  /** Starts a draft; stages the rules in force lack get the default rules (US-1302). */
+  startDraft() {
+    return firstValueFrom(this.http.post<RuleSet>(`${this.api}/approval-rules/draft`, {}));
   }
 
   saveStage(stage: Stage, body: StageSettings & { steps: RuleStep[] }) {

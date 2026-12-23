@@ -124,6 +124,15 @@ export class ApprovalRulesPage {
     });
   }
 
+  /** US-1302: a draft with the default rules for the stages the rules in force lack. */
+  protected startDraft() {
+    return this.run(async () => {
+      this.draft.set(await this.api.startDraft());
+      this.tried.set(null);
+      return null;
+    });
+  }
+
   protected publish() {
     return this.run(async () => {
       const published = await this.api.publish(this.note.trim());

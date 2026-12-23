@@ -140,7 +140,7 @@ export class GitHubPublishService {
     // Reopened and not approved again: nothing is published, the last approved file stays.
     if (!doc.version) return { skipped: 'not_approved' };
 
-    const path = `${mapping.folder}/${STAGE_FOLDERS[doc.item.stage as Stage]}/${doc.item.code}.md`;
+    const path = `${mapping.folder}/${STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS]}/${doc.item.code}.md`;
     const method = methodOf(settings);
     const write = await this.write(settings.installationId, mapping.repositoryFullName, mapping.branch, method, {
       branch: itemBranch(doc.item.code),

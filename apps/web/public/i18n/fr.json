@@ -127,7 +127,8 @@
     "GITHUB_REJECTED": "GitHub a refusé la modification.",
     "CODE_LINK_URL_INVALID": "Ce n’est pas l’adresse d’une pull request ou d’une branche GitHub.",
     "CODE_LINK_NOT_FOUND": "GitHub ne connaît pas cette pull request ou branche (ou l’application ne la voit pas).",
-    "CODE_LINK_EXISTS": "C’est déjà lié à cet élément."
+    "CODE_LINK_EXISTS": "C’est déjà lié à cet élément.",
+    "APPROVAL_RULES_MISSING_STAGE": "Cette étape n'a pas encore de règles d'approbation. Demandez à un administrateur de l'entreprise de publier les règles d'approbation."
   },
   "shell": {
     "company": "Entreprise",
@@ -322,6 +323,7 @@
       "approval_rules_draft_started": "A commencé à modifier les règles d'approbation",
       "approval_rules_stage_saved": "A modifié une étape des règles d'approbation",
       "approval_rules_stage_reset": "A rétabli une étape des règles d'approbation par défaut",
+      "approval_rules_stages_added": "A ajouté les nouvelles étapes du cycle de vie au brouillon des règles d'approbation",
       "approval_rules_published": "A publié de nouvelles règles d'approbation",
       "approval_rules_draft_discarded": "A abandonné des règles d'approbation non publiées",
       "review_decided": "A donné une décision de revue",
@@ -1134,7 +1136,11 @@
       "epic": "Epic",
       "feature": "Feature",
       "functional_spec": "Spécification fonctionnelle",
-      "user_story": "User story"
+      "user_story": "User story",
+      "ux_ui_design": "Design UX/UI",
+      "technical_spec": "Spécification technique",
+      "development_preparation": "Préparation du développement",
+      "test_strategy": "Stratégie et cas de test"
     },
     "autosave": {
       "saving": "Enregistrement…",
@@ -1456,7 +1462,10 @@
       "everyone": "toutes les personnes ayant le rôle {{role}}",
       "someone": "une personne qui a quitté l'entreprise",
       "none": "{{stage}} : aucun approbateur pour le moment."
-    }
+    },
+    "missing": "Nouvelle",
+    "missingBanner": "De nouvelles étapes n'ont pas encore de règles d'approbation : {{stages}}. Commencez à modifier et elles reçoivent les règles par défaut dans le brouillon. Publiez le brouillon pour les appliquer.",
+    "startDraft": "Commencer à modifier"
   },
   "reviews": {
     "title": "Revues",

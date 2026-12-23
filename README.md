@@ -61,6 +61,14 @@ catalogue (kept outside this repository).
 | F7.3 Links to code | US-707 branches and pull requests whose name or title holds an item code (US-0012) link to the item automatically, from the project's document and code repositories, every few minutes or on request; a link can also be added by its address or removed; US-708 open, merged or closed shown on the item's Code panel and in traceability. See `docs/github.md` | Done |
 | F8.1 Release 2 readiness | US-801 the dashboard shows the Azure DevOps project, the GitHub repository, published documents, linked code and sync health; US-802 every connection change and push is audited (read-backs too); US-803 help for the AI assistant, Azure DevOps and GitHub in English and French, and a test that fails on a missing text; US-804 security review of the new connections (`docs/security-review-release2.md`): stand-ins refused in production, fewer database rights; US-805 company export and erasure cover AI logs, sync records and connections, delete integration secrets and the GitHub installation, and report what stays in the company's own tools (`docs/company-data.md`) | Done |
 
+## Release 3 progress
+
+Backlog: stages 6 to 9 of the lifecycle (UX/UI design, technical specification, development preparation, test strategy and cases); stages 10 to 12 follow in release 4.
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F13.1 Approvals and roles for the new stages | US-1301 stages 6 to 9 exist with their usual writers (UX/UI Designer; Solution Architect or Tech Lead; Tech Lead; QA Engineer) and default approvers (Product Owner; Solution Architect, or a Tech Lead when the architect wrote it; Solution Architect or another Tech Lead; Product Owner and Tech Lead); US-1302 a company whose rules were published before release 3 keeps them unchanged, sees the new stages marked New, and its next draft gets the default rules for them; Submit in a stage with no rules explains why. Nothing can be created in a new stage until its form is built | Done |
+
 ## Run it locally
 
 Needs Node 22 and Docker.
