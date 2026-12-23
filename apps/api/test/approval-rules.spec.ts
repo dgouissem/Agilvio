@@ -90,6 +90,11 @@ describe('default template (US-301, US-302)', () => {
       ['feature', 'product_owner/sponsor'],
       ['functional_spec', 'product_owner/sponsor + solution_architect'],
       ['user_story', 'product_owner/sponsor'],
+      // Release 3, decision Q5 A.
+      ['ux_ui_design', 'product_owner/sponsor'],
+      ['technical_spec', 'solution_architect/tech_lead'],
+      ['development_preparation', 'solution_architect/tech_lead'],
+      ['test_strategy', 'product_owner/sponsor + tech_lead/solution_architect'],
     ]);
     expect(res.body.stages[0]).toMatchObject({ reasonToReject: true, reasonForChanges: true, reasonToApprove: false, reviewDays: 5 });
   });

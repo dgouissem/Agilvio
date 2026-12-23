@@ -128,6 +128,7 @@ describe('audit log labels', () => {
     'approval_rules.draft_started',
     'approval_rules.stage_saved',
     'approval_rules.stage_reset',
+    'approval_rules.stages_added',
     'approval_rules.published',
     'approval_rules.draft_discarded',
     'review.decided',

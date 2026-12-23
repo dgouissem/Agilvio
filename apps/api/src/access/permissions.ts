@@ -10,7 +10,19 @@
  */
 import { PROJECT_ROLES, type ProjectRole } from './roles.js';
 
-export const STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'] as const;
+export const STAGES = [
+  'business_request',
+  'epic',
+  'feature',
+  'functional_spec',
+  'user_story',
+  // Release 3 (stages 6 to 9). Each gets its form in its own Feature; until
+  // then the stage has rules and writers but nothing can be created in it.
+  'ux_ui_design',
+  'technical_spec',
+  'development_preparation',
+  'test_strategy',
+] as const;
 export type Stage = (typeof STAGES)[number];
 
 export const ACTIONS = [
@@ -28,13 +40,17 @@ export const ACTIONS = [
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
-/** Who writes each stage (spec v0.8 section 3.1, "Stages 1 to 5" column). */
+/** Who writes each stage (spec v0.8 section 3.1 and table 4.1, "Usual owner"). */
 const WRITERS: Record<Stage, readonly ProjectRole[]> = {
   business_request: ['requester', 'product_owner'],
   epic: ['product_owner'],
   feature: ['product_owner', 'business_analyst'],
   functional_spec: ['business_analyst'],
   user_story: ['product_owner', 'business_analyst'],
+  ux_ui_design: ['ux_designer'],
+  technical_spec: ['solution_architect', 'tech_lead'],
+  development_preparation: ['tech_lead'],
+  test_strategy: ['qa_engineer'],
 };
 
 /** Roles that only view stages 1 to 5. */

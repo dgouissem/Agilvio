@@ -33,6 +33,11 @@ export const DEFAULT_STEPS: Record<Stage, StepRule[]> = {
   feature: [step(1, 'product_owner', 'sponsor')],
   functional_spec: [step(1, 'product_owner', 'sponsor'), step(2, 'solution_architect', null)],
   user_story: [step(1, 'product_owner', 'sponsor')],
+  // Release 3, decision Q5 A.
+  ux_ui_design: [step(1, 'product_owner', 'sponsor')],
+  technical_spec: [step(1, 'solution_architect', 'tech_lead')],
+  development_preparation: [step(1, 'solution_architect', 'tech_lead')],
+  test_strategy: [step(1, 'product_owner', 'sponsor'), step(2, 'tech_lead', 'solution_architect')],
 };
 
 const STEP_KEYS = ['position', 'role', 'userId', 'everyone', 'minCount', 'afterPrevious', 'standInRole', 'standInUserId'] as const;

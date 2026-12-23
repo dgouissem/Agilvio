@@ -20,6 +20,10 @@ export const CODE_PREFIX: Record<Stage, string> = {
   feature: 'FE',
   functional_spec: 'FS',
   user_story: 'US',
+  ux_ui_design: 'UX',
+  technical_spec: 'TS',
+  development_preparation: 'DP',
+  test_strategy: 'TP',
 };
 
 export function latestForm(stage: Stage): FormDefinition | undefined {

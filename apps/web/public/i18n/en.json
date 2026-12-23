@@ -127,7 +127,8 @@
     "GITHUB_REJECTED": "GitHub refused the change.",
     "CODE_LINK_URL_INVALID": "This is not the address of a GitHub pull request or branch.",
     "CODE_LINK_NOT_FOUND": "GitHub has no such pull request or branch (or the app cannot see it).",
-    "CODE_LINK_EXISTS": "This is already linked to the item."
+    "CODE_LINK_EXISTS": "This is already linked to the item.",
+    "APPROVAL_RULES_MISSING_STAGE": "This stage has no approval rules yet. Ask a company admin to publish the approval rules."
   },
   "shell": {
     "company": "Company",
@@ -322,6 +323,7 @@
       "approval_rules_draft_started": "Started changing the approval rules",
       "approval_rules_stage_saved": "Changed a stage of the approval rules",
       "approval_rules_stage_reset": "Reset a stage of the approval rules to the default",
+      "approval_rules_stages_added": "Added the new lifecycle stages to the approval rules draft",
       "approval_rules_published": "Published new approval rules",
       "approval_rules_draft_discarded": "Discarded unpublished approval rules",
       "review_decided": "Gave a review decision",
@@ -1134,7 +1136,11 @@
       "epic": "Epic",
       "feature": "Feature",
       "functional_spec": "Functional specification",
-      "user_story": "User story"
+      "user_story": "User story",
+      "ux_ui_design": "UX/UI design",
+      "technical_spec": "Technical specification",
+      "development_preparation": "Development preparation",
+      "test_strategy": "Test strategy and cases"
     },
     "autosave": {
       "saving": "Saving…",
@@ -1456,7 +1462,10 @@
       "everyone": "everyone with the role {{role}}",
       "someone": "a person who left the company",
       "none": "{{stage}}: no approver yet."
-    }
+    },
+    "missing": "New",
+    "missingBanner": "New stages have no approval rules yet: {{stages}}. Start editing and they get the default rules in the draft. Publish the draft to use them.",
+    "startDraft": "Start editing"
   },
   "reviews": {
     "title": "Reviews",

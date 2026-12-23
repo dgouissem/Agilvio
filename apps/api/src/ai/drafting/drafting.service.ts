@@ -644,6 +644,11 @@ export const COMPLETION_FIELDS: Record<Stage, string[]> = {
   feature: ['acceptance_conditions', 'business_rules', 'open_questions'],
   functional_spec: ['exceptions', 'nfrs', 'open_questions'],
   user_story: ['acceptance_criteria'],
+  // Stages 6 to 9 get theirs with their forms (US-1307).
+  ux_ui_design: [],
+  technical_spec: [],
+  development_preparation: [],
+  test_strategy: [],
 };
 
 /** Existing entries first, then the new ones that are not already there. */
