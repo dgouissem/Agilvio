@@ -14,3 +14,5 @@ export const ADO_CLIENT = Symbol('ADO_CLIENT');
 export const SYNC_HANDLERS = Symbol('SYNC_HANDLERS');
 /** Calls to GitHub (Epic 7). */
 export const GITHUB_CLIENT = Symbol('GITHUB_CLIENT');
+/** Checks that an outside link answers (US-903). */
+export const LINK_CHECKER = Symbol('LINK_CHECKER');

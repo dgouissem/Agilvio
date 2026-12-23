@@ -128,7 +128,8 @@
     "CODE_LINK_URL_INVALID": "This is not the address of a GitHub pull request or branch.",
     "CODE_LINK_NOT_FOUND": "GitHub has no such pull request or branch (or the app cannot see it).",
     "CODE_LINK_EXISTS": "This is already linked to the item.",
-    "APPROVAL_RULES_MISSING_STAGE": "This stage has no approval rules yet. Ask a company admin to publish the approval rules."
+    "APPROVAL_RULES_MISSING_STAGE": "This stage has no approval rules yet. Ask a company admin to publish the approval rules.",
+    "LINK_NOT_SAVED": "Save the link in the form before checking it."
   },
   "shell": {
     "company": "Company",
@@ -983,6 +984,115 @@
         "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Tick the Definition of Ready before Submit.",
         "next": "Once approved, the story goes to the team’s Azure DevOps board when the project is connected, ready for a sprint."
       }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI design",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this design is part of."
+        },
+        "covered_stories": {
+          "label": "User stories covered",
+          "help": "The approved stories of this Feature that the design shows. Every one needs at least one screen."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Who uses these screens and what they need from them.",
+          "columns": {
+            "persona": "Persona",
+            "need": "What they need"
+          },
+          "example": "First-time customer | Open an account in under 10 minutes on a phone"
+        },
+        "user_journeys": {
+          "label": "User journeys",
+          "help": "The steps a person goes through, from start to end, including the main error paths.",
+          "example": "Welcome, scan ID card, take selfie, check details, confirm. If the scan fails twice: offer a branch visit."
+        },
+        "navigation": {
+          "label": "Navigation",
+          "help": "How the screens connect: menus, back buttons, where each journey starts.",
+          "example": "Opened from the welcome screen; Back returns to the previous step without losing what was typed."
+        },
+        "screens": {
+          "label": "Screens",
+          "help": "One row per screen. Numbers (SCR-01, SCR-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "screen": "Screen",
+            "purpose": "Purpose",
+            "stories": "Stories shown"
+          },
+          "example": "SCR-01 | ID scan | Guide the person to scan the front of the ID card | US-0004"
+        },
+        "design_links": {
+          "label": "Design links",
+          "help": "Links to the design files (Figma, Adobe XD, Miro or any other tool), https only. The platform can check that each link answers; it never opens the file.",
+          "columns": {
+            "url": "Link (https)",
+            "kind": "Kind",
+            "screen": "Screen (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01"
+        },
+        "interaction": {
+          "label": "Interaction and states",
+          "help": "Loading, empty, error and success states; animations and gestures that matter.",
+          "example": "While the scan runs, a progress ring shows; after 20 seconds without a result, the error state offers to try again."
+        },
+        "responsive": {
+          "label": "Screen sizes",
+          "help": "The screen sizes the design covers."
+        },
+        "accessibility_target": {
+          "label": "Accessibility target",
+          "help": "The level the screens must meet."
+        },
+        "accessibility_notes": {
+          "label": "Accessibility notes",
+          "help": "How the design meets the target: contrast, focus order, text alternatives, touch target sizes.",
+          "example": "All text has a contrast of at least 4.5:1; the camera screen gives spoken guidance for people who can't see the frame."
+        },
+        "design_system": {
+          "label": "Design system",
+          "help": "The components and styles used, and any new component this design adds.",
+          "example": "Uses the bank's design system 3.2; adds one new component: the document scan frame."
+        },
+        "ux_feedback": {
+          "label": "Feedback from users",
+          "help": "What tests or interviews found and what was decided.",
+          "columns": {
+            "source": "Source",
+            "finding": "Finding",
+            "decision": "Decision"
+          },
+          "example": "Hallway test, 5 people | 3 of 5 missed the Retry button | Button moved above the photo"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A UX/UI design shows how people will use a Feature: who they are, their journeys, the screens and how the screens meet accessibility needs.",
+        "writer": "Written by a UX Designer for one approved Feature, once its user stories are approved.",
+        "approver": "Approved by the Product Owner under the default rules.",
+        "tips": "Keep the real design in your design tool and paste its links here. Give each screen the stories it shows, so reviewers see that every story has a screen.",
+        "next": "The technical specification and the test strategy then build on the approved design."
+      }
     }
   },
   "choices": {
@@ -1048,6 +1158,22 @@
       "USD": "USD",
       "GBP": "GBP",
       "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Mock-up",
+      "prototype": "Prototype",
+      "other": "Other"
+    },
+    "screen_size": {
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 level AA",
+      "wcag22_aaa": "WCAG 2.2 level AAA",
+      "other": "Other (say which in the notes)"
     }
   },
   "lists": {
@@ -1255,14 +1381,16 @@
       "epic": "New Epic",
       "feature": "New Feature",
       "functional_spec": "New functional specification",
-      "user_story": "New user story"
+      "user_story": "New user story",
+      "ux_ui_design": "New UX/UI design"
     },
     "start": {
       "label": "Start from this item",
       "epic": "New Epic from this request",
       "feature": "New Feature from this Epic",
       "functional_spec": "New specification for this Feature",
-      "user_story": "New user story for this Feature"
+      "user_story": "New user story for this Feature",
+      "ux_ui_design": "New design for this Feature"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -1272,11 +1400,26 @@
         "epic_capabilities": "Choose an approved parent Epic first to see its capabilities.",
         "spec_requirements": "No approved specification covers the parent Feature yet.",
         "spec_actors": "No approved specification covers the parent Feature yet.",
-        "spec_rules": "No approved specification covers the parent Feature yet."
+        "spec_rules": "No approved specification covers the parent Feature yet.",
+        "feature_stories": "Choose an approved Feature first to see its approved user stories."
       }
     },
     "statement": "As a {{persona}}, I want {{need}} so that {{benefit}}.",
-    "statementEmpty": "Fill in \"As a\", \"I want\" and \"So that\" to see the story."
+    "statementEmpty": "Fill in \"As a\", \"I want\" and \"So that\" to see the story.",
+    "linkCheck": {
+      "column": "Link check",
+      "check": "Check link",
+      "checking": "Checking…",
+      "ok": "Answered",
+      "reasons": {
+        "NOT_HTTPS": "Not an https link",
+        "PRIVATE_ADDRESS": "Not a public address",
+        "NOT_FOUND": "Address not found",
+        "TIMEOUT": "No answer in 5 seconds",
+        "NO_ANSWER": "No answer",
+        "HTTP": "Answered with error {{status}}"
+      }
+    }
   },
   "checks": {
     "required": "Required: fill this in before you submit.",
@@ -1312,6 +1455,15 @@
       "not_ready": "Not every Definition of Ready entry is ticked.",
       "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
       "points_13": "13 points is large for one story. Consider splitting it."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "The Feature must be approved.",
+      "story_not_in_feature": "A story covered is not an approved story of this Feature.",
+      "story_without_screen": "A story covered has no screen. Give each story at least one screen.",
+      "screen_story_not_covered": "A screen shows a story that is not in the stories covered.",
+      "link_not_https": "A design link does not start with https://.",
+      "link_unreachable": "A design link did not answer when last checked. Check that it is shared with the reviewers.",
+      "screen_without_story": "A screen shows no story."
     }
   },
   "comments": {

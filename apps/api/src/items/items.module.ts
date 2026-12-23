@@ -10,7 +10,10 @@ import { ItemsController } from './items.controller.js';
 import { ItemsService } from './items.service.js';
 import { EmailDispatcherService } from '../notifications/email-dispatcher.service.js';
 import { SmtpMailer } from '../notifications/mailer.js';
-import { MAILER } from '../tokens.js';
+import type { AppConfig } from '../config.js';
+import { APP_CONFIG, LINK_CHECKER, MAILER } from '../tokens.js';
+import { FakeLinkChecker, HttpLinkChecker } from './link-checker.js';
+import { LinkChecksService } from './link-checks.service.js';
 import { ReviewRemindersService } from '../reviews/review-reminders.service.js';
 import { ReviewRounds } from '../reviews/review-rounds.js';
 import { ReviewsController } from '../reviews/reviews.controller.js';
@@ -29,7 +32,14 @@ import { WorkService } from '../work/work.service.js';
 @Module({
   imports: [ApprovalsModule, IntegrationsModule],
   controllers: [ItemsController, FormsController, NotificationsController, ReviewsController, RecordsController, WorkController, TraceController, ExportsController, HandoffController],
-  providers: [ItemsService, ExportsService, HandoffService, RecordsService, WorkService, TraceService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer }],
+  providers: [ItemsService, ExportsService, HandoffService, RecordsService, WorkService, TraceService, ItemMovesService, CommentsService, ListsService, ReviewRounds, ReviewsService, ReviewRemindersService, EmailDispatcherService, { provide: MAILER, useClass: SmtpMailer },
+    LinkChecksService,
+    {
+      provide: LINK_CHECKER,
+      inject: [APP_CONFIG],
+      useFactory: (config: AppConfig) => (config.LINK_CHECK === 'fake' ? new FakeLinkChecker() : new HttpLinkChecker()),
+    },
+  ],
   exports: [ItemsService, ItemMovesService, ReviewRemindersService, EmailDispatcherService],
 })
 export class ItemsModule {}

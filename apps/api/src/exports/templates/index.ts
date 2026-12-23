@@ -1,12 +1,13 @@
 import type { ExportTemplate } from '../model.js';
 import { TEMPLATE_V1 } from './v1.js';
+import { TEMPLATE_V2 } from './v2.js';
 
 /**
  * Every export template ever used (US-417). Exports keep the version they
  * were made with; old versions stay here so those exports can be produced
  * again word for word. Add new versions at the end.
  */
-export const TEMPLATES: readonly ExportTemplate[] = [TEMPLATE_V1];
+export const TEMPLATES: readonly ExportTemplate[] = [TEMPLATE_V1, TEMPLATE_V2];
 
 export const LATEST_TEMPLATE = TEMPLATES[TEMPLATES.length - 1]!;
 

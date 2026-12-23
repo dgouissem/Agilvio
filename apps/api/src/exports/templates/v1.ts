@@ -243,11 +243,13 @@ function scalar(field: ColumnField, v: unknown, item: ExportItem, labels: Labels
 }
 
 function choiceLabel(
-  source: { list: string } | { tenantList: string },
+  source: { list: string } | { tenantList: string } | { options: string },
   key: string,
   item: ExportItem,
   labels: Labels,
 ): string {
+  // Choices offered by linked items are stored as shown (release 3 stages).
+  if ('options' in source) return key;
   if ('list' in source) return labels.choices[source.list]?.[key] ?? key;
   const entry = (item.version.lists[source.tenantList] ?? []).find((e) => e.key === key);
   return entry ? listLabel(source.tenantList, entry, labels) : key;

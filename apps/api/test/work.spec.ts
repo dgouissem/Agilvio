@@ -98,7 +98,9 @@ describe('project dashboard and navigator (US-408, US-409)', () => {
     expect(stage1).toMatchObject({ stage: 'business_request', number: 1, total: 3, filledIn: 1, approved: 0, blocked: 1, done: false });
     expect(stage1.byStatus).toMatchObject({ draft: 2, in_review: 1 });
     expect(d.navigator).toHaveLength(12);
-    expect(d.navigator.slice(5).every((s: { later: boolean }) => s.later)).toBe(true);
+    // Stage 6 has its form (release 3, F9.1); the stages after it come later.
+    expect(d.navigator[5]).toMatchObject({ stage: 'ux_ui_design', later: false });
+    expect(d.navigator.slice(6).every((s: { later: boolean }) => s.later)).toBe(true);
     expect(d.navigator[11].stage).toBe('acceptance_release');
   });
 

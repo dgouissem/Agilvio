@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
-import type { CheckResult, DerivedOption, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, TenantLists } from './items.models';
+import type { CheckResult, DerivedOption, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, LinkCheck, TenantLists } from './items.models';
 
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
@@ -70,6 +70,16 @@ export class ItemsApi {
     const body = new FormData();
     body.append('file', file, file.name);
     return firstValueFrom(this.http.post<ItemFileInfo>(`${this.api}/projects/${projectId}/items/${itemId}/files`, body));
+  }
+
+  /** US-903: the last answer of each design link of an item. */
+  linkChecks(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<{ checks: LinkCheck[] }>(`${this.item(projectId, itemId)}/link-checks`));
+  }
+
+  /** US-903: ask once whether a saved link answers. */
+  checkLink(projectId: string, itemId: string, url: string) {
+    return firstValueFrom(this.http.post<LinkCheck>(`${this.item(projectId, itemId)}/link-checks`, { url }));
   }
 
   /** A download link valid for a few minutes. */

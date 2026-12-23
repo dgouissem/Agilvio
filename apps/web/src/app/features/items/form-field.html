@@ -103,9 +103,9 @@
       </mat-form-field>
     }
     @case ('multi_choice') {
-      <mat-form-field>
-        <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label>
-        <mat-select multiple [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
+      <mat-form-field [class.cell]="compact()">
+        @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
+        <mat-select multiple [attr.aria-label]="compact() ? label : null" [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
           @for (c of choices(f.choices); track c.key) {
             <mat-option [value]="c.key">{{ c.label ?? t(c.labelKey!) }}</mat-option>
           }
@@ -210,6 +210,7 @@
           <thead>
             <tr>
               @for (c of columns(); track c.key) { <th scope="col">{{ t(columnLabelKey(c.key)) }}</th> }
+              @if (hasLinkColumn()) { <th scope="col">{{ t('items.linkCheck.column') }}</th> }
               @if (!readonly()) { <th><span class="sr">{{ t('items.removeRow') }}</span></th> }
             </tr>
           </thead>
@@ -230,6 +231,19 @@
                     />
                   </td>
                 }
+                @if (hasLinkColumn()) {
+                  @let check = linkCheck(row);
+                  <td class="link-check">
+                    @if (check) {
+                      <span [class.bad]="!check.ok">{{ check.ok ? t('items.linkCheck.ok') : t(reasonKey(check.reason), { status: check.status }) }}</span>
+                    }
+                    @if (context().checkLink && linkUrl(row)) {
+                      <button mat-button type="button" [disabled]="checking() === linkUrl(row)" (click)="checkLink(row)">
+                        {{ checking() === linkUrl(row) ? t('items.linkCheck.checking') : t('items.linkCheck.check') }}
+                      </button>
+                    }
+                  </td>
+                }
                 @if (!readonly()) {
                   <td><button mat-button type="button" (click)="removeRow(i)">{{ t('items.removeRow') }}</button></td>
                 }
@@ -237,6 +251,7 @@
             }
           </tbody>
         </table>
+        @if (checkProblem()) { <p class="error" role="alert">{{ t(checkProblem()!) }}</p> }
         @if (!readonly()) {
           <button mat-stroked-button type="button" (click)="addRow()">{{ t('items.addRow') }}</button>
         }

@@ -22,6 +22,7 @@ export default defineConfig({
       REVIEW_REMINDER_MINUTES: '0',
       SYNC_JOB_SECONDS: '0',
       GITHUB_API: 'fake',
+      LINK_CHECK: 'fake',
       ADO_READ_BACK_SECONDS: '0',
       GITHUB_CODE_SCAN_SECONDS: '0',
       EMAIL_NOTIFICATION_MINUTES: '0',

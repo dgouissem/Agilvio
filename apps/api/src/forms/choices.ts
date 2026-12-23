@@ -17,6 +17,9 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   nfr_category: ['performance', 'security', 'privacy', 'availability', 'accessibility', 'usability', 'other'],
   question_state: ['open', 'closed'],
   currency: ['EUR', 'USD', 'GBP', 'CHF'],
+  design_link_kind: ['wireframe', 'mockup', 'prototype', 'other'],
+  screen_size: ['phone', 'tablet', 'desktop'],
+  accessibility_target: ['wcag22_aa', 'wcag22_aaa', 'other'],
 };
 
 export interface ListEntry {

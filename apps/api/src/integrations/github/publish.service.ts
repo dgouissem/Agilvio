@@ -140,7 +140,10 @@ export class GitHubPublishService {
     // Reopened and not approved again: nothing is published, the last approved file stays.
     if (!doc.version) return { skipped: 'not_approved' };
 
-    const path = `${mapping.folder}/${STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS]}/${doc.item.code}.md`;
+    // Stages 6 to 9 get their folders with F13.3; until then nothing is published for them.
+    const stageFolder = STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS] as string | undefined;
+    if (!stageFolder) return { skipped: 'no_stage_folder' };
+    const path = `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
     const method = methodOf(settings);
     const write = await this.write(settings.installationId, mapping.repositoryFullName, mapping.branch, method, {
       branch: itemBranch(doc.item.code),

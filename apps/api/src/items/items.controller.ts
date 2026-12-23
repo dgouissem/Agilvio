@@ -6,6 +6,7 @@ import { TenantGuard } from '../tenancy/tenant.guard.js';
 import { CommentsService } from './comments.service.js';
 import { ItemMovesService } from './item-moves.service.js';
 import { ItemsService } from './items.service.js';
+import { LinkChecksService } from './link-checks.service.js';
 
 /**
  * The guard checks the project; the service then checks the stage-specific
@@ -18,6 +19,7 @@ export class ItemsController {
     private readonly items: ItemsService,
     private readonly moves: ItemMovesService,
     private readonly comments: CommentsService,
+    private readonly linkChecks: LinkChecksService,
   ) {}
 
   @Get()
@@ -145,6 +147,29 @@ export class ItemsController {
   }
 
   /** Comments on the item and its fields (US-215). */
+  /** US-903: the last answer of each design link. */
+  @Get(':itemId/link-checks')
+  @Requires({ on: 'project', action: 'view' })
+  listLinkChecks(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.linkChecks.list(ctx, projectId, itemId);
+  }
+
+  /** US-903: ask once whether a saved design link answers (editors only). */
+  @Post(':itemId/link-checks')
+  @Requires({ on: 'project', action: 'view' })
+  checkLink(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Body() body: unknown,
+  ) {
+    return this.linkChecks.check(ctx, projectId, itemId, body);
+  }
+
   @Get(':itemId/comments')
   @Requires({ on: 'project', action: 'view' })
   listComments(

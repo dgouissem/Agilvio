@@ -574,6 +574,125 @@ export const KNOWLEDGE: KnowledgeSet = {
         "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
         "points_13": "13 points is large for one story. Consider splitting it."
       }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI design",
+      "guide": {
+        "purpose": "A UX/UI design shows how people will use a Feature: who they are, their journeys, the screens and how the screens meet accessibility needs.",
+        "writer": "Written by a UX Designer for one approved Feature, once its user stories are approved.",
+        "approver": "Approved by the Product Owner under the default rules.",
+        "tips": "Keep the real design in your design tool and paste its links here. Give each screen the stories it shows, so reviewers see that every story has a screen.",
+        "next": "The technical specification and the test strategy then build on the approved design."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this design is part of."
+        },
+        "covered_stories": {
+          "label": "User stories covered",
+          "help": "The approved stories of this Feature that the design shows. Every one needs at least one screen."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Who uses these screens and what they need from them.",
+          "example": "First-time customer | Open an account in under 10 minutes on a phone",
+          "columns": {
+            "persona": "Persona",
+            "need": "What they need"
+          }
+        },
+        "user_journeys": {
+          "label": "User journeys",
+          "help": "The steps a person goes through, from start to end, including the main error paths.",
+          "example": "Welcome, scan ID card, take selfie, check details, confirm. If the scan fails twice: offer a branch visit."
+        },
+        "navigation": {
+          "label": "Navigation",
+          "help": "How the screens connect: menus, back buttons, where each journey starts.",
+          "example": "Opened from the welcome screen; Back returns to the previous step without losing what was typed."
+        },
+        "screens": {
+          "label": "Screens",
+          "help": "One row per screen. Numbers (SCR-01, SCR-02…) are given on save and never change.",
+          "example": "SCR-01 | ID scan | Guide the person to scan the front of the ID card | US-0004",
+          "columns": {
+            "id": "No.",
+            "screen": "Screen",
+            "purpose": "Purpose",
+            "stories": "Stories shown"
+          }
+        },
+        "design_links": {
+          "label": "Design links",
+          "help": "Links to the design files (Figma, Adobe XD, Miro or any other tool), https only. The platform can check that each link answers; it never opens the file.",
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01",
+          "columns": {
+            "url": "Link (https)",
+            "kind": "Kind",
+            "screen": "Screen (SCR-…)"
+          }
+        },
+        "interaction": {
+          "label": "Interaction and states",
+          "help": "Loading, empty, error and success states; animations and gestures that matter.",
+          "example": "While the scan runs, a progress ring shows; after 20 seconds without a result, the error state offers to try again."
+        },
+        "responsive": {
+          "label": "Screen sizes",
+          "help": "The screen sizes the design covers."
+        },
+        "accessibility_target": {
+          "label": "Accessibility target",
+          "help": "The level the screens must meet."
+        },
+        "accessibility_notes": {
+          "label": "Accessibility notes",
+          "help": "How the design meets the target: contrast, focus order, text alternatives, touch target sizes.",
+          "example": "All text has a contrast of at least 4.5:1; the camera screen gives spoken guidance for people who can't see the frame."
+        },
+        "design_system": {
+          "label": "Design system",
+          "help": "The components and styles used, and any new component this design adds.",
+          "example": "Uses the bank's design system 3.2; adds one new component: the document scan frame."
+        },
+        "ux_feedback": {
+          "label": "Feedback from users",
+          "help": "What tests or interviews found and what was decided.",
+          "example": "Hallway test, 5 people | 3 of 5 missed the Retry button | Button moved above the photo",
+          "columns": {
+            "source": "Source",
+            "finding": "Finding",
+            "decision": "Decision"
+          }
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          }
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "feature_not_approved": "The Feature must be approved.",
+        "story_not_in_feature": "A story covered is not an approved story of this Feature.",
+        "story_without_screen": "A story covered has no screen. Give each story at least one screen.",
+        "screen_story_not_covered": "A screen shows a story that is not in the stories covered.",
+        "link_not_https": "A design link does not start with https://.",
+        "link_unreachable": "A design link did not answer when last checked. Check that it is shared with the reviewers.",
+        "screen_without_story": "A screen shows no story."
+      }
     }
   },
   "fr": {
@@ -1146,6 +1265,125 @@ export const KNOWLEDGE: KnowledgeSet = {
         "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
         "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
         "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
+      }
+    },
+    "ux_ui_design": {
+      "title": "Design UX/UI",
+      "guide": {
+        "purpose": "Un design UX/UI montre comment les personnes utiliseront une Feature : qui elles sont, leurs parcours, les écrans et la façon dont les écrans répondent aux besoins d’accessibilité.",
+        "writer": "Rédigé par un UX Designer pour une Feature approuvée, une fois ses user stories approuvées.",
+        "approver": "Approuvé par le Product Owner selon les règles par défaut.",
+        "tips": "Gardez le vrai design dans votre outil de design et collez ses liens ici. Indiquez pour chaque écran les stories qu’il montre, pour que les relecteurs voient que chaque story a un écran.",
+        "next": "La spécification technique et la stratégie de test s’appuient ensuite sur le design approuvé."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "La Feature approuvée dont ce design fait partie."
+        },
+        "covered_stories": {
+          "label": "User stories couvertes",
+          "help": "Les stories approuvées de cette Feature que le design montre. Chacune doit avoir au moins un écran."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Qui utilise ces écrans et ce dont ils ont besoin.",
+          "example": "Nouveau client | Ouvrir un compte en moins de 10 minutes sur son téléphone",
+          "columns": {
+            "persona": "Persona",
+            "need": "Ce dont il a besoin"
+          }
+        },
+        "user_journeys": {
+          "label": "Parcours utilisateur",
+          "help": "Les étapes qu’une personne suit, du début à la fin, y compris les principaux cas d’erreur.",
+          "example": "Accueil, scan de la pièce d’identité, selfie, vérification, confirmation. Si le scan échoue deux fois : proposer un rendez-vous en agence."
+        },
+        "navigation": {
+          "label": "Navigation",
+          "help": "Comment les écrans s’enchaînent : menus, boutons retour, point de départ de chaque parcours.",
+          "example": "Ouvert depuis l’écran d’accueil ; Retour revient à l’étape précédente sans perdre la saisie."
+        },
+        "screens": {
+          "label": "Écrans",
+          "help": "Une ligne par écran. Les numéros (SCR-01, SCR-02…) sont attribués à l’enregistrement et ne changent jamais.",
+          "example": "SCR-01 | Scan de la pièce | Guider la personne pour scanner le recto de la pièce d’identité | US-0004",
+          "columns": {
+            "id": "N°",
+            "screen": "Écran",
+            "purpose": "Objectif",
+            "stories": "Stories montrées"
+          }
+        },
+        "design_links": {
+          "label": "Liens vers le design",
+          "help": "Liens vers les fichiers de design (Figma, Adobe XD, Miro ou tout autre outil), en https uniquement. La plateforme peut vérifier que chaque lien répond ; elle n’ouvre jamais le fichier.",
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01",
+          "columns": {
+            "url": "Lien (https)",
+            "kind": "Type",
+            "screen": "Écran (SCR-…)"
+          }
+        },
+        "interaction": {
+          "label": "Interactions et états",
+          "help": "États de chargement, vide, erreur et succès ; animations et gestes importants.",
+          "example": "Pendant le scan, un anneau de progression s’affiche ; après 20 secondes sans résultat, l’état d’erreur propose de réessayer."
+        },
+        "responsive": {
+          "label": "Tailles d’écran",
+          "help": "Les tailles d’écran que couvre le design."
+        },
+        "accessibility_target": {
+          "label": "Objectif d’accessibilité",
+          "help": "Le niveau que les écrans doivent atteindre."
+        },
+        "accessibility_notes": {
+          "label": "Notes d’accessibilité",
+          "help": "Comment le design atteint l’objectif : contrastes, ordre du focus, alternatives textuelles, taille des zones tactiles.",
+          "example": "Tous les textes ont un contraste d’au moins 4,5:1 ; l’écran caméra donne un guidage vocal aux personnes qui ne voient pas le cadre."
+        },
+        "design_system": {
+          "label": "Design system",
+          "help": "Les composants et styles utilisés, et tout nouveau composant ajouté par ce design.",
+          "example": "Utilise le design system de la banque 3.2 ; ajoute un composant : le cadre de scan de document."
+        },
+        "ux_feedback": {
+          "label": "Retours des utilisateurs",
+          "help": "Ce que les tests ou entretiens ont montré et ce qui a été décidé.",
+          "example": "Test de couloir, 5 personnes | 3 sur 5 n’ont pas vu le bouton Réessayer | Bouton placé au-dessus de la photo",
+          "columns": {
+            "source": "Source",
+            "finding": "Constat",
+            "decision": "Décision"
+          }
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "example": "Accepte-t-on les cartes abîmées ? | Conformité | Non si la photo est illisible | Répondue | Non",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          }
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "feature_not_approved": "La Feature doit être approuvée.",
+        "story_not_in_feature": "Une story couverte n’est pas une story approuvée de cette Feature.",
+        "story_without_screen": "Une story couverte n’a aucun écran. Donnez au moins un écran à chaque story.",
+        "screen_story_not_covered": "Un écran montre une story qui n’est pas dans les stories couvertes.",
+        "link_not_https": "Un lien de design ne commence pas par https://.",
+        "link_unreachable": "Un lien de design n’a pas répondu lors de la dernière vérification. Vérifiez qu’il est partagé avec les relecteurs.",
+        "screen_without_story": "Un écran ne montre aucune story."
       }
     }
   }

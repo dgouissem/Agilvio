@@ -63,6 +63,12 @@ export class FormField {
   protected number = () => (typeof this.value() === 'number' ? (this.value() as number) : null);
 
   protected choices(source: ChoiceSource): { key: string; label?: string; labelKey?: string }[] {
+    if ('options' in source) {
+      // The choices made in another field of the form (the stories a design covers).
+      const chosen = this.context().data?.[source.options];
+      const picked = new Set(Array.isArray(chosen) ? (chosen as string[]) : []);
+      return (this.context().options?.[source.options] ?? []).filter((o) => picked.has(o.value)).map((o) => ({ key: o.value, label: o.label }));
+    }
     if ('list' in source) {
       return (this.context().choiceLists[source.list] ?? []).map((key) => ({ key, labelKey: `choices.${source.list}.${key}` }));
     }
@@ -229,6 +235,44 @@ export class FormField {
       await this.context().openFile?.(fileId);
     } catch (e) {
       this.fileProblem.set(errorKey(e));
+    }
+  }
+
+  /** A table with an outside-link column (design links) gets a link check per row (US-903). */
+  protected hasLinkColumn() {
+    return this.columns().some((c) => c.key === 'url');
+  }
+
+  protected readonly checking = signal<string | null>(null);
+  protected readonly checkProblem = signal<string | null>(null);
+
+  protected linkUrl(row: Row) {
+    return typeof row['url'] === 'string' ? (row['url'] as string).trim() : '';
+  }
+
+  protected linkCheck(row: Row) {
+    const url = this.linkUrl(row);
+    return url ? this.context().linkChecks?.[url] : undefined;
+  }
+
+  /** HTTP_404 and the like share one sentence that names the status. */
+  protected reasonKey(reason: string | null) {
+    const code = !reason ? 'NO_ANSWER' : reason.startsWith('HTTP_') ? 'HTTP' : reason;
+    return `items.linkCheck.reasons.${code}`;
+  }
+
+  protected async checkLink(row: Row) {
+    const url = this.linkUrl(row);
+    const check = this.context().checkLink;
+    if (!url || !check) return;
+    this.checking.set(url);
+    this.checkProblem.set(null);
+    try {
+      await check(url);
+    } catch (e) {
+      this.checkProblem.set(errorKey(e));
+    } finally {
+      this.checking.set(null);
     }
   }
 

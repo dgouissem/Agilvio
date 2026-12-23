@@ -82,8 +82,14 @@ function checkField(field: FieldDefinition, value: unknown, path: string, ctx: V
   switch (field.type) {
     case 'multi_choice': {
       if (!isStringArray(value)) return fail('WRONG_TYPE');
+      const unique = [...new Set(value.map((v) => v.trim()).filter(Boolean))];
+      if ('options' in field.choices) {
+        // Offered by linked items, which change: checked on Submit, like derived_choice.
+        if (unique.length > DEFAULT_MAX_ROWS) return fail('TOO_MANY');
+        if (unique.some((v) => v.length > DEFAULT_LIST_ITEM)) return fail('TOO_LONG');
+        return unique.length ? unique : EMPTY;
+      }
       const allowed = choicesOf(field.choices, ctx);
-      const unique = [...new Set(value)];
       if (unique.some((v) => !allowed.includes(v))) return fail('NOT_A_CHOICE');
       return unique.length ? unique : EMPTY;
     }
@@ -207,8 +213,12 @@ function checkSimple(field: ColumnField, value: unknown, path: string, ctx: Vali
     case 'choice': {
       if (value === '') return EMPTY;
       if (typeof value !== 'string') return fail('WRONG_TYPE');
+      if ('options' in field.choices) return value.length > DEFAULT_LIST_ITEM ? fail('TOO_LONG') : value;
       return choicesOf(field.choices, ctx).includes(value) ? value : fail('NOT_A_CHOICE');
     }
+    case 'multi_choice':
+      // Handled by checkField, which every cell goes through.
+      return EMPTY;
     case 'number': {
       if (value === '') return EMPTY;
       if (typeof value !== 'number' || !Number.isFinite(value)) return fail('WRONG_TYPE');
@@ -260,6 +270,7 @@ export function numberRows(rows: Record<string, unknown>[], column: string, pref
 }
 
 function choicesOf(source: ChoiceSource, ctx: ValidationContext): readonly string[] {
+  if ('options' in source) return [];
   return 'list' in source ? CHOICE_LISTS[source.list] : (ctx.tenantLists[source.tenantList] ?? []);
 }
 

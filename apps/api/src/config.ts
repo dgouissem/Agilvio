@@ -124,6 +124,12 @@ const schema = z.object({
   /** How often each project's code repositories are searched for item codes (US-707); 0 turns it off. */
   GITHUB_CODE_SCAN_SECONDS: z.coerce.number().int().min(0).max(86400).default(300),
   GITHUB_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
+  /**
+   * US-903: checking that a design link answers. live: one HEAD request to
+   * the public address; fake: a stand-in that calls nothing (tests and local
+   * development only).
+   */
+  LINK_CHECK: z.enum(['live', 'fake']).default('live'),
 });
 
 export type AppConfig = z.infer<typeof schema>;
@@ -137,6 +143,7 @@ export function productionProblems(config: AppConfig, nodeEnv: string | undefine
   const problems: string[] = [];
   if (config.ADO_API === 'fake') problems.push('ADO_API=fake');
   if (config.GITHUB_API === 'fake') problems.push('GITHUB_API=fake');
+  if (config.LINK_CHECK === 'fake') problems.push('LINK_CHECK=fake');
   if (config.AI_PROVIDER === 'fake') problems.push('AI_PROVIDER=fake');
   if (config.SECRET_STORE === 'local') problems.push('SECRET_STORE=local');
   if (config.FILE_SCAN === 'skip') problems.push('FILE_SCAN=skip');

@@ -15,7 +15,9 @@ export type RowCondition =
   | { equals: string; value: unknown }
   | { in: string; values: unknown[] }
   /** Some of these columns are filled and some are not (Given/When/Then). */
-  | { partly: string[] };
+  | { partly: string[] }
+  /** Filled, and not an https:// address. */
+  | { notHttps: string };
 
 /**
  * Field references are form field keys; `$owner` is the item's owner.
@@ -45,7 +47,13 @@ export type Condition =
   /** No row of the table meets every row condition. */
   | { noRow: string; where: RowCondition[] }
   /** A chosen value is not among the choices its linked items offer now. */
-  | { notInOptions: string };
+  | { notInOptions: string }
+  /** A value chosen in this field that no row of the table picks in its column (a story on no screen). */
+  | { choicesNotInColumn: string; table: { field: string; column: string } }
+  /** A value picked in a table column that this field does not hold (a screen's story not covered). */
+  | { columnChoicesNotIn: { field: string; column: string }; source: string }
+  /** A link of this table column that did not answer when last checked (US-903). */
+  | { linkUnreachable: { field: string; column: string } };
 
 export interface CheckDefinition {
   /** Message key: checks.<form>.<id>. */
@@ -67,6 +75,8 @@ export interface CheckContext {
   tenantLists: Record<string, readonly string[]>;
   /** Choices offered by linked items, per derived_choice field. */
   options?: Record<string, readonly string[]>;
+  /** Addresses that did not answer when last checked (US-903). */
+  unreachable?: ReadonlySet<string>;
   today: Date;
 }
 
@@ -168,6 +178,18 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     return chosen.some((x) => !offered.has(x));
   }
   if ('anyRow' in c) return rows(value(c.anyRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
+  if ('choicesNotInColumn' in c) {
+    const picked = new Set(rows(value(c.table.field, ctx)).flatMap((r) => stringList(r[c.table.column])));
+    return stringList(value(c.choicesNotInColumn, ctx)).some((v) => !picked.has(v));
+  }
+  if ('columnChoicesNotIn' in c) {
+    const held = new Set(stringList(value(c.source, ctx)));
+    return rows(value(c.columnChoicesNotIn.field, ctx)).some((r) => stringList(r[c.columnChoicesNotIn.column]).some((v) => !held.has(v)));
+  }
+  if ('linkUnreachable' in c) {
+    const unreachable = ctx.unreachable ?? new Set<string>();
+    return rows(value(c.linkUnreachable.field, ctx)).some((r) => unreachable.has(String(r[c.linkUnreachable.column] ?? '').trim()));
+  }
   if ('columnNotIn' in c) {
     const known = new Set(rows(value(c.source.field, ctx)).map((r) => normal(r[c.source.column])));
     return rows(value(c.columnNotIn.field, ctx)).some((r) => !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])));
@@ -183,10 +205,18 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
 
 function rowHolds(w: RowCondition, row: Record<string, unknown>) {
   if ('empty' in w) return isEmpty(row[w.empty]);
+  if ('notHttps' in w) {
+    const v = row[w.notHttps];
+    return typeof v === 'string' && v.trim() !== '' && !/^https:\/\/[^\s/]+/i.test(v.trim());
+  }
   if ('equals' in w) return row[w.equals] === w.value;
   if ('in' in w) return w.values.includes(row[w.in]);
   const filled = w.partly.filter((col) => !isEmpty(row[col])).length;
   return filled > 0 && filled < w.partly.length;
+}
+
+function stringList(v: unknown): string[] {
+  return Array.isArray(v) ? v.map(String) : typeof v === 'string' && v ? [v] : [];
 }
 
 function normal(v: unknown) {
