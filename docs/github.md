@@ -65,8 +65,11 @@ Each stage has its own subfolder:
 | Technical specification (release 3) | `07-technical-specs/` |
 | Development plan (release 3) | `08-development-plans/` |
 | Test strategy (release 3) | `09-test-strategy/`, with each Feature's approved test cases in `09-test-strategy/<feature code>/TEST_CASES.md` |
+| Implementation record (release 4) | `10-implementation/` |
+| QA validation (release 4) | `11-qa-validation/` |
+| Acceptance and release (release 4) | `12-releases/<release name>/ACCEPTANCE_AND_RELEASE.md` and `RELEASE_NOTES.md` (see below) |
 
-Folders are worked out from the project's folder when a file is written, so projects mapped before release 3 gain the four new folders on their own, with no change to their mapping.
+Folders are worked out from the project's folder when a file is written, so projects mapped before release 3 or 4 gain the new folders on their own, with no change to their mapping.
 
 A folder is a relative path inside the repository (letters, digits, `.`, `_`, `-`; no `..`). Two projects never share a folder, or one inside the other, in the same repository. Stored as `github_project_mappings`; audit `project.github_mapped` and `project.github_unmapped`.
 

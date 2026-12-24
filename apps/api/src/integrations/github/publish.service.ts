@@ -30,7 +30,7 @@ export type PublishMethod = (typeof PUBLISH_METHODS)[number];
 export const itemBranch = (code: string) => `delivery-platform/${code.toLowerCase()}`;
 const PROMPTS_BRANCH = 'delivery-platform/ai-files';
 /** US-1605: an approved release's documents go to <folder>/12-releases/<release name>/. */
-export const RELEASE_FOLDER = '12-releases';
+export const RELEASE_FOLDER = STAGE_FOLDERS.acceptance_release;
 const RELEASE_STAGE = 'acceptance_release';
 
 const methodInput = z.object({ method: z.enum(PUBLISH_METHODS) });

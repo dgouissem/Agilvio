@@ -10974,7 +10974,10 @@
     "ux_ui_design": "06-ux-ui-design",
     "technical_spec": "07-technical-specs",
     "development_preparation": "08-development-plans",
-    "test_strategy": "09-test-strategy"
+    "test_strategy": "09-test-strategy",
+    "implementation": "10-implementation",
+    "qa_validation": "11-qa-validation",
+    "acceptance_release": "12-releases"
    },
    "mapping": {
     "codeRepositories": [
@@ -10999,7 +11002,10 @@
      "ux_ui_design": "docs/projects/mob/06-ux-ui-design/",
      "technical_spec": "docs/projects/mob/07-technical-specs/",
      "development_preparation": "docs/projects/mob/08-development-plans/",
-     "test_strategy": "docs/projects/mob/09-test-strategy/"
+     "test_strategy": "docs/projects/mob/09-test-strategy/",
+     "implementation": "docs/projects/mob/10-implementation/",
+     "qa_validation": "docs/projects/mob/11-qa-validation/",
+     "acceptance_release": "docs/projects/mob/12-releases/"
     },
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
     "updatedAt": "2026-12-22T18:28:01.293Z"

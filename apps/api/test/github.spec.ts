@@ -198,6 +198,9 @@ describe('US-702 a project home on GitHub', () => {
       technical_spec: '07-technical-specs',
       development_preparation: '08-development-plans',
       test_strategy: '09-test-strategy',
+      implementation: '10-implementation',
+      qa_validation: '11-qa-validation',
+      acceptance_release: '12-releases',
     });
   });
 

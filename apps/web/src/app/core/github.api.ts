@@ -59,6 +59,9 @@ export const GITHUB_STAGES = [
   'technical_spec',
   'development_preparation',
   'test_strategy',
+  'implementation',
+  'qa_validation',
+  'acceptance_release',
 ] as const;
 export type GitHubStage = (typeof GITHUB_STAGES)[number];
 
