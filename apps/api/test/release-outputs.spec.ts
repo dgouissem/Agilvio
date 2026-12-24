@@ -275,4 +275,29 @@ describe('an approved release (US-1605 to US-1607)', () => {
       await client.end();
     }
   });
+
+  it('publishes approved implementation records and test runs to 10-implementation and 11-qa-validation (US-1706)', async () => {
+    await http().post(`/api/v1/projects/${mob}/github/publish`).set(as(adminToken)).expect(200);
+    await runAll();
+    const all = files();
+    expect(all.get(`${FOLDER}/10-implementation/${await codeOf(ids.record)}.md`)).toContain(await codeOf(ids.record));
+    expect(all.get(`${FOLDER}/11-qa-validation/${await codeOf(ids.run)}.md`)).toContain(await codeOf(ids.run));
+    const mapping = (await http().get(`/api/v1/projects/${mob}/github`).set(as(adminToken)).expect(200)).body.mapping;
+    expect(mapping.stagePaths).toMatchObject({ implementation: `${FOLDER}/10-implementation/`, qa_validation: `${FOLDER}/11-qa-validation/`, acceptance_release: `${FOLDER}/12-releases/` });
+  });
+
+  it('exports each new stage as Markdown in the chosen language, with the same header (US-1705)', async () => {
+    for (const [key, stage] of [['record', 'implementation'], ['run', 'qa_validation']] as const) {
+      const res = await http().post(`/api/v1/projects/${mob}/exports`).set(as(paula)).send({ itemId: ids[key], language: 'fr' }).expect(201);
+      expect(res.body).toMatchObject({ scope: 'item', stage, language: 'fr' });
+      expect(res.body.content).toContain('| Langue du document | Français |');
+    }
+    const res = await http().post(`/api/v1/projects/${mob}/exports`).set(as(paula)).send({ itemId: release, language: 'en' }).expect(201);
+    expect(res.body.content).toContain(`# ${releaseCode} Release 1`);
+    expect(res.body.content).toContain('| Document language | English |');
+    expect(res.body.content).toContain(NAME);
+    const stage = await http().post(`/api/v1/projects/${mob}/exports`).set(as(paula)).send({ stage: 'acceptance_release', language: 'en' }).expect(201);
+    expect(stage.body.sources.map((s: { code: string }) => s.code)).toEqual([releaseCode]);
+  });
 });
+
