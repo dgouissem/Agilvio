@@ -30,7 +30,7 @@ export type FieldDefinition =
   | (Base & { type: 'tags' })
   | (Base & { type: 'people' })
   | (Base & { type: 'link'; target: string; many: boolean })
-  | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number })
+  | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number; total?: string })
   | (Base & { type: 'list'; maxLength?: number; maxItems?: number })
   | (Base & { type: 'attachments' })
   | (Base & { type: 'checklist'; items: { tenantList: string } })

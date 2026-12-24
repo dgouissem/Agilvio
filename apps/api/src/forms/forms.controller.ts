@@ -33,6 +33,19 @@ export class FormsController {
     return this.lists.get(ctx);
   }
 
+  /** Any member: the development plan form checks branch names against it. */
+  @Get('tenant/branch-pattern')
+  @NoPermissionNeeded('the active company was checked by TenantGuard; the pattern is shown on the development plan form')
+  getBranchPattern(@Ctx() ctx: TenantContext) {
+    return this.lists.getBranchPattern(ctx);
+  }
+
+  @Put('tenant/branch-pattern')
+  @Requires({ on: 'tenant', action: 'administer' })
+  saveBranchPattern(@Ctx() ctx: TenantContext, @Body() body: unknown) {
+    return this.lists.saveBranchPattern(ctx, body);
+  }
+
   @Put('tenant/lists/:key')
   @Requires({ on: 'tenant', action: 'administer' })
   saveList(@Ctx() ctx: TenantContext, @Param('key') key: string, @Body() body: unknown) {

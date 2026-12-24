@@ -57,6 +57,23 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
     return stories.map((s) => ({ value: s.code, label: `${s.code} ${short(s.title)}` }));
   }
 
+  if (source === 'story_tech_components') {
+    // The components of the approved technical specifications of the story's
+    // Feature (US-1102), kept as "TS-0001/CMP-02" like requirements are.
+    const storyId = stringOf(data.story);
+    if (!storyId) return [];
+    const story = (await approvedData(tx, projectId, 'user_story', storyId))[0];
+    const featureId = stringOf(story?.data.parent_feature);
+    if (!featureId) return [];
+    const specs = (await approvedData(tx, projectId, 'technical_spec')).filter((s) => s.data.feature === featureId);
+    return specs.flatMap((spec) =>
+      rows(spec.data.components).flatMap((row) => {
+        const id = stringOf(row.id);
+        return id ? [{ value: `${spec.code}/${id}`, label: `${spec.code} ${id}: ${short(stringOf(row.component) ?? '')}` }] : [];
+      }),
+    );
+  }
+
   // A story names its Feature in parent_feature; a technical specification in feature.
   const featureId = stringOf(source === 'feature_spec_requirements' ? data.feature : data.parent_feature);
   if (!featureId) return [];

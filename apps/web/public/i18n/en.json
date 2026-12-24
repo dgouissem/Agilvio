@@ -372,7 +372,8 @@
       "item_code_linked": "Code linked to an item",
       "item_code_unlinked": "Code link removed from an item",
       "project_code_repositories_changed": "Code repositories changed",
-      "project_read_from_ado": "Board read back from Azure DevOps"
+      "project_read_from_ado": "Board read back from Azure DevOps",
+      "tenant_branch_pattern_changed": "Branch name pattern changed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -1207,6 +1208,108 @@
         "tips": "Start from the functional requirements: give each one at least one component. Write down why you chose a solution, not only what it is.",
         "next": "The development plan then breaks the work into tasks for each user story."
       }
+    },
+    "development_preparation": {
+      "title": "Development plan",
+      "fields": {
+        "story": {
+          "label": "User story",
+          "help": "The approved user story this plan builds. Its Feature needs an approved technical specification."
+        },
+        "approach": {
+          "label": "Implementation approach",
+          "help": "How the team will build the story, in a few sentences.",
+          "example": "Add an upload screen to the app and a new endpoint in the ID-check service; reuse the existing image compression."
+        },
+        "tasks": {
+          "label": "Technical tasks",
+          "help": "One row per task. Numbers (TSK-01, TSK-02…) are given on save and never change. Pick the component of the technical specification each task works on, and give an estimate in hours: split any task over 40 hours.",
+          "columns": {
+            "id": "No.",
+            "task": "Task",
+            "kind": "Kind",
+            "component": "Component",
+            "estimate": "Estimate (hours)"
+          },
+          "example": "TSK-01 | Build the upload screen | Development | TS-0001/CMP-01 | 12",
+          "total": "Total: {{hours}} hours"
+        },
+        "branch": {
+          "label": "Branch name",
+          "help": "The Git branch for this story. A name is suggested from the story code; the company pattern is shown in Settings.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Configuration and secrets needed",
+          "help": "Settings and secrets the work needs. Name them; never write a secret value here.",
+          "example": "A new key vault entry for the ID provider API key; a timeout setting of 10 seconds."
+        },
+        "environments": {
+          "label": "Environments",
+          "help": "Where the work is deployed before release."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Switches that turn the new behaviour on or off.",
+          "columns": {
+            "flag": "Flag",
+            "purpose": "Purpose",
+            "default": "On by default"
+          },
+          "example": "id-upload | Lets customers upload an ID photo | No"
+        },
+        "quality": {
+          "label": "Quality expectations",
+          "help": "Code quality, test coverage or performance the team agrees on for this story.",
+          "example": "Unit tests cover the new endpoint; the screen passes the accessibility checks."
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Tick each item the team agrees to meet. An item left unticked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not ticked",
+          "help": "For each unticked item, say why it does not apply to this story.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Documentation updated | No user-facing change"
+        },
+        "dod_additions": {
+          "label": "Extra Done items for this story",
+          "help": "Items the team adds for this story only.",
+          "example": "Security team has reviewed the upload limits"
+        },
+        "dependencies": {
+          "label": "Dependencies and order",
+          "help": "What must happen first, inside or outside the team.",
+          "example": "The provider sandbox account must be ready before TSK-02."
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A development plan splits one approved user story into technical tasks with estimates, and records the Definition of Done the team agrees on.",
+        "writer": "Written by a Tech Lead for one approved user story, once the technical specification of its Feature is approved.",
+        "approver": "Approved by the Solution Architect, or by another Tech Lead, under the default rules.",
+        "tips": "Give each component of the technical specification at least one task. Keep tasks small: split any task over 40 hours.",
+        "next": "When the plan is approved, its tasks appear on the Azure DevOps board under the story."
+      }
     }
   },
   "choices": {
@@ -1297,6 +1400,12 @@
       "low": "Low",
       "medium": "Medium",
       "high": "High"
+    },
+    "task_kind": {
+      "development": "Development",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Documentation"
     }
   },
   "lists": {
@@ -1321,7 +1430,30 @@
     "add": "Add an entry",
     "remove": "Remove",
     "moveUp": "Move up",
-    "saved": "List saved."
+    "saved": "List saved.",
+    "definition_of_done": {
+      "name": "Definition of Done",
+      "help": "What a story’s work must meet to be done. Development plans tick from this list.",
+      "code_reviewed": "Code reviewed by another developer",
+      "unit_tests_pass": "Unit tests written and passing",
+      "acceptance_met": "Acceptance criteria met",
+      "docs_updated": "Documentation updated",
+      "deployed_test": "Deployed to the test environment"
+    },
+    "environments": {
+      "name": "Environments",
+      "help": "Where work is deployed before release. Development plans pick from this list.",
+      "dev": "Development",
+      "test": "Test",
+      "staging": "Staging"
+    },
+    "branchPattern": {
+      "name": "Branch name pattern",
+      "help": "Development plans warn when a branch name breaks this pattern. Write {code} for the story code and * for lowercase words joined by dashes.",
+      "label": "Pattern",
+      "example": "Example: {{example}}",
+      "invalid": "Use letters, digits, / _ . - and the parts {code} and *, up to 100 characters."
+    }
   },
   "formErrors": {
     "UNKNOWN_FIELD": "This field isn't part of the form.",
@@ -1506,7 +1638,8 @@
       "functional_spec": "New functional specification",
       "user_story": "New user story",
       "ux_ui_design": "New UX/UI design",
-      "technical_spec": "New technical specification"
+      "technical_spec": "New technical specification",
+      "development_preparation": "New development plan"
     },
     "start": {
       "label": "Start from this item",
@@ -1515,7 +1648,8 @@
       "functional_spec": "New specification for this Feature",
       "user_story": "New user story for this Feature",
       "ux_ui_design": "New design for this Feature",
-      "technical_spec": "New technical specification for this Feature"
+      "technical_spec": "New technical specification for this Feature",
+      "development_preparation": "New development plan for this story"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -1599,6 +1733,16 @@
       "blocking_question_open": "A blocking question is still open. Answer or close it first.",
       "security_too_short": "The security section has fewer than 20 words. Reviewers may ask for more.",
       "interface_without_owner": "An interface has no owner."
+    },
+    "development_preparation": {
+      "story_not_approved": "The user story must be approved.",
+      "tech_spec_not_approved": "The story’s Feature has no approved technical specification yet, so there are no components to plan.",
+      "task_estimate": "A task has no estimate, or an estimate over 40 hours. Split large tasks.",
+      "component_not_in_spec": "A task works on a component that the approved technical specification no longer has.",
+      "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "component_without_task": "A component of the technical specification has no task.",
+      "branch_pattern": "The branch name does not follow the company pattern."
     }
   },
   "comments": {

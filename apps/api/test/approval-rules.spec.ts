@@ -200,8 +200,9 @@ describe('who approves an item (US-301, US-303)', () => {
     const res = await http().get(`/api/v1/projects/${project}/approval-check`).set(as(ba.token)).expect(200);
     expect(res.body.stages).toEqual([
       { stage: 'functional_spec', problems: [{ position: 2, role: 'solution_architect', userId: null, reason: 'NOBODY' }] },
-      // Stage 7 has its form since release 3 (F10.1), and nobody here is an architect.
+      // Stages 7 and 8 have their forms since release 3 (F10.1, F11.1), and nobody here is an architect.
       { stage: 'technical_spec', problems: [{ position: 1, role: 'solution_architect', userId: null, reason: 'NOBODY' }] },
+      { stage: 'development_preparation', problems: [{ position: 1, role: 'solution_architect', userId: null, reason: 'NOBODY' }] },
     ]);
     await http().get(`/api/v1/projects/${globex.projectIds[0]}/approval-check`).set(as(ba.token)).expect(404);
   });

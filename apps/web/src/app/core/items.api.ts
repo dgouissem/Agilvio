@@ -99,6 +99,15 @@ export class ItemsApi {
     return firstValueFrom(this.http.get<TenantLists>(`${this.api}/tenant/lists`));
   }
 
+  /** The company's branch name pattern for development plans (US-1103). */
+  branchPattern() {
+    return firstValueFrom(this.http.get<{ pattern: string }>(`${this.api}/tenant/branch-pattern`));
+  }
+
+  saveBranchPattern(pattern: string) {
+    return firstValueFrom(this.http.put<{ pattern: string }>(`${this.api}/tenant/branch-pattern`, { pattern }));
+  }
+
   saveList(key: string, entries: { key?: string; label: string }[]) {
     return firstValueFrom(this.http.put<TenantLists>(`${this.api}/tenant/lists/${key}`, { entries }));
   }

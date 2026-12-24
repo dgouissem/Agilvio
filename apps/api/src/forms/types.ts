@@ -24,10 +24,11 @@ export type ChoiceListKey =
   | 'screen_size'
   | 'accessibility_target'
   | 'interface_direction'
-  | 'risk_impact';
+  | 'risk_impact'
+  | 'task_kind';
 
 /** Lists each company edits itself (US-204). */
-export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
+export type TenantListKey = 'strategic_goals' | 'definition_of_ready' | 'definition_of_done' | 'environments';
 
 /**
  * Where a choice's entries come from: a platform list, a company list, or
@@ -86,7 +87,9 @@ export type DerivedSource =
   | 'spec_rules'
   | 'feature_stories'
   /** Requirements of the approved specifications of the item's Feature (field "feature"), for stage 7. */
-  | 'feature_spec_requirements';
+  | 'feature_spec_requirements'
+  /** Components of the approved technical specifications of the story's Feature (field "story"), for stage 8. */
+  | 'story_tech_components';
 
 export type FieldDefinition =
   | ColumnField
@@ -97,7 +100,8 @@ export type FieldDefinition =
   /** Other items of the same project, of one stage. */
   | (Base & { type: 'link'; target: Stage; many: boolean })
   /** A small table: one row per measure, risk, requirement... */
-  | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number })
+  /** total: a number column the screen adds up under the table (hours of the tasks). */
+  | (Base & { type: 'repeatable'; columns: ColumnField[]; maxRows?: number; total?: string })
   /** A list of one-line entries, such as "In scope". */
   | (Base & { type: 'list'; maxLength?: number; maxItems?: number })
   /** Links to outside documents. Uploaded files come with US-208. */

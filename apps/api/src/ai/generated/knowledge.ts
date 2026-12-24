@@ -818,6 +818,118 @@ export const KNOWLEDGE: KnowledgeSet = {
         "security_too_short": "The security section has fewer than 20 words. Reviewers may ask for more.",
         "interface_without_owner": "An interface has no owner."
       }
+    },
+    "development_preparation": {
+      "title": "Development plan",
+      "guide": {
+        "purpose": "A development plan splits one approved user story into technical tasks with estimates, and records the Definition of Done the team agrees on.",
+        "writer": "Written by a Tech Lead for one approved user story, once the technical specification of its Feature is approved.",
+        "approver": "Approved by the Solution Architect, or by another Tech Lead, under the default rules.",
+        "tips": "Give each component of the technical specification at least one task. Keep tasks small: split any task over 40 hours.",
+        "next": "When the plan is approved, its tasks appear on the Azure DevOps board under the story."
+      },
+      "fields": {
+        "story": {
+          "label": "User story",
+          "help": "The approved user story this plan builds. Its Feature needs an approved technical specification."
+        },
+        "approach": {
+          "label": "Implementation approach",
+          "help": "How the team will build the story, in a few sentences.",
+          "example": "Add an upload screen to the app and a new endpoint in the ID-check service; reuse the existing image compression."
+        },
+        "tasks": {
+          "label": "Technical tasks",
+          "help": "One row per task. Numbers (TSK-01, TSK-02…) are given on save and never change. Pick the component of the technical specification each task works on, and give an estimate in hours: split any task over 40 hours.",
+          "example": "TSK-01 | Build the upload screen | Development | TS-0001/CMP-01 | 12",
+          "columns": {
+            "id": "No.",
+            "task": "Task",
+            "kind": "Kind",
+            "component": "Component",
+            "estimate": "Estimate (hours)"
+          }
+        },
+        "branch": {
+          "label": "Branch name",
+          "help": "The Git branch for this story. A name is suggested from the story code; the company pattern is shown in Settings.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Configuration and secrets needed",
+          "help": "Settings and secrets the work needs. Name them; never write a secret value here.",
+          "example": "A new key vault entry for the ID provider API key; a timeout setting of 10 seconds."
+        },
+        "environments": {
+          "label": "Environments",
+          "help": "Where the work is deployed before release."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Switches that turn the new behaviour on or off.",
+          "example": "id-upload | Lets customers upload an ID photo | No",
+          "columns": {
+            "flag": "Flag",
+            "purpose": "Purpose",
+            "default": "On by default"
+          }
+        },
+        "quality": {
+          "label": "Quality expectations",
+          "help": "Code quality, test coverage or performance the team agrees on for this story.",
+          "example": "Unit tests cover the new endpoint; the screen passes the accessibility checks."
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Tick each item the team agrees to meet. An item left unticked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not ticked",
+          "help": "For each unticked item, say why it does not apply to this story.",
+          "example": "Documentation updated | No user-facing change",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          }
+        },
+        "dod_additions": {
+          "label": "Extra Done items for this story",
+          "help": "Items the team adds for this story only.",
+          "example": "Security team has reviewed the upload limits"
+        },
+        "dependencies": {
+          "label": "Dependencies and order",
+          "help": "What must happen first, inside or outside the team.",
+          "example": "The provider sandbox account must be ready before TSK-02."
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          }
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "story_not_approved": "The user story must be approved.",
+        "tech_spec_not_approved": "The story’s Feature has no approved technical specification yet, so there are no components to plan.",
+        "task_estimate": "A task has no estimate, or an estimate over 40 hours. Split large tasks.",
+        "component_not_in_spec": "A task works on a component that the approved technical specification no longer has.",
+        "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
+        "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+        "component_without_task": "A component of the technical specification has no task.",
+        "branch_pattern": "The branch name does not follow the company pattern."
+      }
     }
   },
   "fr": {
@@ -1634,6 +1746,118 @@ export const KNOWLEDGE: KnowledgeSet = {
         "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
         "security_too_short": "La section sécurité compte moins de 20 mots. Les relecteurs pourraient demander plus.",
         "interface_without_owner": "Une interface n’a pas de responsable."
+      }
+    },
+    "development_preparation": {
+      "title": "Plan de développement",
+      "guide": {
+        "purpose": "Un plan de développement découpe une user story approuvée en tâches techniques estimées et note la Definition of Done convenue par l’équipe.",
+        "writer": "Rédigé par un Tech Lead pour une user story approuvée, une fois la spécification technique de sa Feature approuvée.",
+        "approver": "Approuvé par l’Architecte solution, ou par un autre Tech Lead, selon les règles par défaut.",
+        "tips": "Donnez au moins une tâche à chaque composant de la spécification technique. Gardez des tâches courtes : découpez toute tâche de plus de 40 heures.",
+        "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau Azure DevOps sous la story."
+      },
+      "fields": {
+        "story": {
+          "label": "User story",
+          "help": "La user story approuvée que ce plan réalise. Sa Feature doit avoir une spécification technique approuvée."
+        },
+        "approach": {
+          "label": "Approche de réalisation",
+          "help": "Comment l’équipe va réaliser la story, en quelques phrases.",
+          "example": "Ajouter un écran d’envoi dans l’application et un nouveau point d’accès au service de contrôle d’identité ; réutiliser la compression d’image existante."
+        },
+        "tasks": {
+          "label": "Tâches techniques",
+          "help": "Une ligne par tâche. Les numéros (TSK-01, TSK-02…) sont attribués à l’enregistrement et ne changent plus. Choisissez le composant de la spécification technique concerné et donnez une estimation en heures : découpez toute tâche de plus de 40 heures.",
+          "example": "TSK-01 | Créer l’écran d’envoi | Développement | TS-0001/CMP-01 | 12",
+          "columns": {
+            "id": "N°",
+            "task": "Tâche",
+            "kind": "Type",
+            "component": "Composant",
+            "estimate": "Estimation (heures)"
+          }
+        },
+        "branch": {
+          "label": "Nom de branche",
+          "help": "La branche Git de cette story. Un nom est proposé à partir du code de la story ; le modèle de l’entreprise figure dans les Paramètres.",
+          "example": "feature/US-0042-envoi-piece"
+        },
+        "configuration": {
+          "label": "Configuration et secrets nécessaires",
+          "help": "Les paramètres et secrets dont le travail a besoin. Nommez-les ; n’écrivez jamais la valeur d’un secret ici.",
+          "example": "Une nouvelle entrée de coffre de clés pour la clé d’API du fournisseur ; un délai d’attente de 10 secondes."
+        },
+        "environments": {
+          "label": "Environnements",
+          "help": "Où le travail est déployé avant la mise en production."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Les interrupteurs qui activent ou désactivent le nouveau comportement.",
+          "example": "envoi-piece | Permet d’envoyer une photo de pièce d’identité | Non",
+          "columns": {
+            "flag": "Flag",
+            "purpose": "Rôle",
+            "default": "Activé par défaut"
+          }
+        },
+        "quality": {
+          "label": "Attentes de qualité",
+          "help": "La qualité de code, la couverture de tests ou les performances convenues pour cette story.",
+          "example": "Des tests unitaires couvrent le nouveau point d’accès ; l’écran passe les contrôles d’accessibilité."
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Cochez chaque élément que l’équipe s’engage à respecter. Un élément non coché demande une raison ci-dessous."
+        },
+        "dod_exceptions": {
+          "label": "Éléments de la Definition of Done non cochés",
+          "help": "Pour chaque élément non coché, dites pourquoi il ne s’applique pas à cette story.",
+          "example": "Documentation mise à jour | Aucun changement visible par l’utilisateur",
+          "columns": {
+            "item": "Élément",
+            "reason": "Raison"
+          }
+        },
+        "dod_additions": {
+          "label": "Éléments « Done » ajoutés pour cette story",
+          "help": "Les éléments que l’équipe ajoute pour cette story seulement.",
+          "example": "L’équipe sécurité a revu les limites d’envoi"
+        },
+        "dependencies": {
+          "label": "Dépendances et ordre",
+          "help": "Ce qui doit se faire d’abord, dans l’équipe ou en dehors.",
+          "example": "Le compte de test du fournisseur doit être prêt avant TSK-02."
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "example": "Accepte-t-on les cartes abîmées ? | Conformité | Non si la photo est illisible | Répondue | Non",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          }
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "story_not_approved": "La user story doit être approuvée.",
+        "tech_spec_not_approved": "La Feature de la story n’a pas encore de spécification technique approuvée : il n’y a aucun composant à planifier.",
+        "task_estimate": "Une tâche n’a pas d’estimation, ou une estimation de plus de 40 heures. Découpez les grosses tâches.",
+        "component_not_in_spec": "Une tâche porte sur un composant que la spécification technique approuvée n’a plus.",
+        "done_unexplained": "Un élément de la Definition of Done n’est pas coché et n’a pas de raison.",
+        "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+        "component_without_task": "Un composant de la spécification technique n’a aucune tâche.",
+        "branch_pattern": "Le nom de branche ne suit pas le modèle de l’entreprise."
       }
     }
   }

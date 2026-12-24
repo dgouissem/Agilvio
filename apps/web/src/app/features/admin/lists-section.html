@@ -31,6 +31,21 @@
         </div>
       </fieldset>
     }
+    <fieldset class="list">
+      <legend>{{ t('lists.branchPattern.name') }}</legend>
+      <p class="muted" id="branch-pattern-help">{{ t('lists.branchPattern.help') }}</p>
+      <mat-form-field>
+        <mat-label>{{ t('lists.branchPattern.label') }}</mat-label>
+        <input matInput maxlength="100" aria-describedby="branch-pattern-help" [value]="pattern()" (input)="editPattern($any($event.target).value)" />
+      </mat-form-field>
+      <p class="muted">{{ t('lists.branchPattern.example', { example: patternExample() }) }}</p>
+      @if (patternMessage(); as m) {
+        <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+      }
+      <div class="buttons">
+        <button mat-flat-button type="button" [disabled]="busy()" (click)="savePattern()">{{ t('common.save') }}</button>
+      </div>
+    </fieldset>
   } @else if (message(); as m) {
     <p role="alert" class="error">{{ t(m.key) }}</p>
   }

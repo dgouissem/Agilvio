@@ -7,13 +7,16 @@ import { ItemsApi } from '../../core/items.api';
 import type { TenantLists } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
 
+/** Same rule as the API: letters, digits, / _ . - and the parts {code} and *. */
+const VALID_PATTERN = /^(?:[A-Za-z0-9/_.-]|\*|\{code\}){1,100}$/;
+
 /** A list being edited: label typed or, for untouched defaults, translated. */
 interface Draft {
   key?: string;
   label: string;
 }
 
-/** Tenant admin: strategic goals and Definition of Ready (US-204). */
+/** Tenant admin: the company lists (US-204, US-1103) and the branch name pattern. */
 @Component({
   selector: 'app-lists-section',
   imports: [MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
@@ -22,7 +25,9 @@ interface Draft {
 })
 export class ListsSection implements OnInit {
   private readonly api = inject(ItemsApi);
-  protected readonly keys = ['strategic_goals', 'definition_of_ready'] as const;
+  protected readonly keys = ['strategic_goals', 'definition_of_ready', 'definition_of_done', 'environments'] as const;
+  protected readonly pattern = signal('');
+  protected readonly patternMessage = signal<{ kind: 'saved' | 'error'; key: string } | null>(null);
   protected readonly drafts = signal<Record<string, Draft[]> | null>(null);
   protected readonly message = signal<{ list: string; kind: 'saved' | 'error'; key: string } | null>(null);
   protected readonly busy = signal(false);
@@ -30,7 +35,9 @@ export class ListsSection implements OnInit {
 
   async ngOnInit() {
     try {
-      this.show(await this.api.lists());
+      const [lists, pattern] = await Promise.all([this.api.lists(), this.api.branchPattern()]);
+      this.show(lists);
+      this.pattern.set(pattern.pattern);
     } catch (e) {
       this.message.set({ list: '', kind: 'error', key: errorKey(e) });
     }
@@ -73,6 +80,33 @@ export class ListsSection implements OnInit {
       this.message.set({ list, kind: 'saved', key: 'lists.saved' });
     } catch (e) {
       this.message.set({ list, kind: 'error', key: errorKey(e) });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** What a branch name looks like under the pattern, for US-0042 "Upload ID". */
+  protected patternExample() {
+    return this.pattern().replaceAll('{code}', 'US-0042').replaceAll('*', 'upload-id');
+  }
+
+  protected editPattern(value: string) {
+    this.pattern.set(value);
+    this.patternMessage.set(null);
+  }
+
+  protected async savePattern() {
+    const pattern = this.pattern().trim();
+    if (!VALID_PATTERN.test(pattern)) {
+      this.patternMessage.set({ kind: 'error', key: 'lists.branchPattern.invalid' });
+      return;
+    }
+    this.busy.set(true);
+    try {
+      this.pattern.set((await this.api.saveBranchPattern(pattern)).pattern);
+      this.patternMessage.set({ kind: 'saved', key: 'lists.saved' });
+    } catch (e) {
+      this.patternMessage.set({ kind: 'error', key: errorKey(e) });
     } finally {
       this.busy.set(false);
     }

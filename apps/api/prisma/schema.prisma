@@ -99,6 +99,8 @@ model TenantSettings {
   /// The company's writing style for AI help (US-509): { tone, detail, glossary: [{ term, meaning }] }.
   aiStyle         Json     @default("{}") @map("ai_style")
   /// US-521: project roles allowed per hand-off mode: { export: [...], prepare: [...] }.
+  /// US-1103: branch names of development plans; "{code}" is the story code, "*" lowercase words or digits.
+  branchPattern   String   @default("feature/{code}-*") @map("branch_pattern")
   handoffRoles    Json     @default("{\"export\": [\"tech_lead\", \"solution_architect\", \"developer\", \"qa_engineer\", \"product_owner\", \"business_analyst\"], \"prepare\": [\"tech_lead\"]}") @map("handoff_roles")
   updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 

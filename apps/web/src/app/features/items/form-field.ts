@@ -283,6 +283,18 @@ export class FormField {
     }
   }
 
+  /** The sum of a number column shown under the table, such as task hours (US-1102). */
+  protected total(): number | null {
+    const f = this.field();
+    if (f.type !== 'repeatable' || !f.total) return null;
+    const key = f.total;
+    return this.rows().reduce((sum, row) => sum + (typeof row[key] === 'number' ? (row[key] as number) : 0), 0);
+  }
+
+  protected totalKey() {
+    return this.labelKey().replace(/\.label$/, '.total');
+  }
+
   protected columnLabelKey(column: string) {
     return this.labelKey().replace(/\.label$/, `.columns.${column}`);
   }
