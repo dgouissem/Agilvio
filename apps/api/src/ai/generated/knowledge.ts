@@ -930,6 +930,105 @@ export const KNOWLEDGE: KnowledgeSet = {
         "component_without_task": "A component of the technical specification has no task.",
         "branch_pattern": "The branch name does not follow the company pattern."
       }
+    },
+    "test_strategy": {
+      "title": "Test strategy",
+      "guide": {
+        "purpose": "A test strategy says how one approved Feature is tested, and lists the test cases that check the acceptance criteria of its stories.",
+        "writer": "Written by a QA Engineer for one approved Feature.",
+        "approver": "Approved by the Product Owner and a Tech Lead, under the default rules.",
+        "tips": "Give every acceptance criterion at least one case, and add negative cases (what must be refused) for at least half of the stories.",
+        "next": "When the strategy is approved, the team runs its cases in the test environments, starting with the highest priority."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature these tests cover. Test cases are written against the acceptance criteria of its approved user stories."
+        },
+        "objectives": {
+          "label": "Test objectives",
+          "help": "What the tests must prove, in a few sentences.",
+          "example": "Prove that customers can open an account with a valid ID card, and that expired or unreadable cards are refused."
+        },
+        "levels": {
+          "label": "Test levels",
+          "help": "The kinds of testing this Feature needs."
+        },
+        "environments": {
+          "label": "Test environments",
+          "help": "Where the tests run. The list is the company’s, in Settings."
+        },
+        "test_data": {
+          "label": "Test data",
+          "help": "The data the tests need and where it comes from. Describe it; never use real personal data.",
+          "example": "Made-up ID cards from the provider sandbox: 5 valid, 3 expired, 2 unreadable."
+        },
+        "test_cases": {
+          "label": "Test cases",
+          "help": "One row per case. Numbers (TC-01, TC-02…) are given on save and never change. Pick the story and the acceptance criterion each case checks: every criterion needs at least one case.",
+          "example": "TC-01 | Expired card | US-0001 | US-0001/AC-2 | Negative | Upload an expired card | The card is refused with a clear message | 2 High | Yes",
+          "columns": {
+            "id": "No.",
+            "title": "Title",
+            "story": "User story",
+            "criterion": "Acceptance criterion",
+            "kind": "Kind",
+            "steps": "Steps",
+            "expected": "Expected result",
+            "priority": "Priority",
+            "automate": "To automate"
+          }
+        },
+        "regression": {
+          "label": "Regression scope",
+          "help": "What already works and must be tested again.",
+          "example": "Sign-in and the existing account summary screen."
+        },
+        "non_functional": {
+          "label": "Non-functional tests",
+          "help": "How each performance target of the technical specification is tested.",
+          "example": "TS-0001: Upload time | 2 seconds | Load test with 200 users",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target",
+            "how": "How it is tested"
+          }
+        },
+        "entry_criteria": {
+          "label": "Entry criteria",
+          "help": "What must be true before testing starts.",
+          "example": "The build is deployed to the test environment and the test data is loaded."
+        },
+        "exit_criteria": {
+          "label": "Exit criteria",
+          "help": "What must be true before testing ends.",
+          "example": "All priority 1 and 2 cases pass; no open critical defect."
+        },
+        "risks": {
+          "label": "Test risks",
+          "help": "What could stop or weaken the testing, and how you handle it.",
+          "example": "The provider sandbox is down | Keep recorded answers to replay",
+          "columns": {
+            "risk": "Risk",
+            "mitigation": "Mitigation"
+          }
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "feature_not_approved": "The Feature must be approved.",
+        "no_approved_story": "The Feature has no approved user story with acceptance criteria yet, so there is nothing to test.",
+        "criterion_without_case": "An acceptance criterion of an approved story has no test case.",
+        "criterion_not_offered": "A test case points to a criterion that the approved stories no longer have.",
+        "criterion_other_story": "A test case points to a criterion of another story than its own.",
+        "case_incomplete": "A test case has no steps or no expected result.",
+        "few_negative_cases": "Negative cases cover fewer than half of the stories.",
+        "target_untested": "A performance target of the technical specification has no non-functional test."
+      }
     }
   },
   "fr": {
@@ -1858,6 +1957,105 @@ export const KNOWLEDGE: KnowledgeSet = {
         "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
         "component_without_task": "Un composant de la spécification technique n’a aucune tâche.",
         "branch_pattern": "Le nom de branche ne suit pas le modèle de l’entreprise."
+      }
+    },
+    "test_strategy": {
+      "title": "Stratégie de test",
+      "guide": {
+        "purpose": "Une stratégie de test dit comment une Feature approuvée est testée, et liste les cas de test qui vérifient les critères d’acceptation de ses stories.",
+        "writer": "Rédigée par un QA Engineer pour une Feature approuvée.",
+        "approver": "Approuvée par le Product Owner et un Tech Lead, selon les règles par défaut.",
+        "tips": "Donnez au moins un cas à chaque critère d’acceptation, et ajoutez des cas négatifs (ce qui doit être refusé) pour au moins la moitié des stories.",
+        "next": "Une fois la stratégie approuvée, l’équipe exécute ses cas dans les environnements de test, en commençant par la priorité la plus haute."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "La Feature approuvée que ces tests couvrent. Les cas de test portent sur les critères d’acceptation de ses user stories approuvées."
+        },
+        "objectives": {
+          "label": "Objectifs de test",
+          "help": "Ce que les tests doivent prouver, en quelques phrases.",
+          "example": "Prouver qu’un client peut ouvrir un compte avec une pièce d’identité valide, et que les pièces expirées ou illisibles sont refusées."
+        },
+        "levels": {
+          "label": "Niveaux de test",
+          "help": "Les types de tests dont cette Feature a besoin."
+        },
+        "environments": {
+          "label": "Environnements de test",
+          "help": "Où les tests s’exécutent. La liste est celle de l’entreprise, dans les Paramètres."
+        },
+        "test_data": {
+          "label": "Données de test",
+          "help": "Les données dont les tests ont besoin et leur origine. Décrivez-les ; n’utilisez jamais de vraies données personnelles.",
+          "example": "Des pièces d’identité fictives du bac à sable du fournisseur : 5 valides, 3 expirées, 2 illisibles."
+        },
+        "test_cases": {
+          "label": "Cas de test",
+          "help": "Une ligne par cas. Les numéros (TC-01, TC-02…) sont attribués à l’enregistrement et ne changent plus. Choisissez la story et le critère d’acceptation que chaque cas vérifie : chaque critère doit avoir au moins un cas.",
+          "example": "TC-01 | Pièce expirée | US-0001 | US-0001/AC-2 | Négatif | Envoyer une pièce expirée | La pièce est refusée avec un message clair | 2 Élevée | Oui",
+          "columns": {
+            "id": "N°",
+            "title": "Titre",
+            "story": "User story",
+            "criterion": "Critère d’acceptation",
+            "kind": "Type",
+            "steps": "Étapes",
+            "expected": "Résultat attendu",
+            "priority": "Priorité",
+            "automate": "À automatiser"
+          }
+        },
+        "regression": {
+          "label": "Périmètre de non-régression",
+          "help": "Ce qui fonctionne déjà et doit être retesté.",
+          "example": "La connexion et l’écran de synthèse du compte existant."
+        },
+        "non_functional": {
+          "label": "Tests non fonctionnels",
+          "help": "Comment chaque objectif de performance de la spécification technique est testé.",
+          "example": "TS-0001: Temps d’envoi | 2 secondes | Test de charge avec 200 utilisateurs",
+          "columns": {
+            "measure": "Mesure",
+            "target": "Objectif",
+            "how": "Comment il est testé"
+          }
+        },
+        "entry_criteria": {
+          "label": "Critères d’entrée",
+          "help": "Ce qui doit être vrai avant de commencer les tests.",
+          "example": "Le build est déployé sur l’environnement de test et les données de test sont chargées."
+        },
+        "exit_criteria": {
+          "label": "Critères de sortie",
+          "help": "Ce qui doit être vrai avant de terminer les tests.",
+          "example": "Tous les cas de priorité 1 et 2 passent ; aucun défaut critique ouvert."
+        },
+        "risks": {
+          "label": "Risques de test",
+          "help": "Ce qui pourrait arrêter ou affaiblir les tests, et comment vous y répondez.",
+          "example": "Le bac à sable du fournisseur est indisponible | Garder des réponses enregistrées à rejouer",
+          "columns": {
+            "risk": "Risque",
+            "mitigation": "Parade"
+          }
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Envoyez des fichiers ou liez des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "feature_not_approved": "La Feature doit être approuvée.",
+        "no_approved_story": "La Feature n’a pas encore de user story approuvée avec des critères d’acceptation : il n’y a rien à tester.",
+        "criterion_without_case": "Un critère d’acceptation d’une story approuvée n’a aucun cas de test.",
+        "criterion_not_offered": "Un cas de test renvoie à un critère que les stories approuvées n’ont plus.",
+        "criterion_other_story": "Un cas de test renvoie à un critère d’une autre story que la sienne.",
+        "case_incomplete": "Un cas de test n’a pas d’étapes ou pas de résultat attendu.",
+        "few_negative_cases": "Les cas négatifs couvrent moins de la moitié des stories.",
+        "target_untested": "Un objectif de performance de la spécification technique n’a aucun test non fonctionnel."
       }
     }
   }

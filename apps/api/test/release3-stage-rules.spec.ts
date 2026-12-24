@@ -7,6 +7,7 @@ import { decide, type PermissionFacts } from '../src/access/permissions.js';
 import { ApprovalsService } from '../src/approvals/approvals.service.js';
 import type { TenantContext } from '../src/common/request-context.js';
 import { TenantDb } from '../src/db/tenant-db.service.js';
+import { latestForm } from '../src/forms/registry.js';
 import { addToProjects, auditEvents, createCompany, createIssuer, createPerson, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
 const NEW_STAGES = ['ux_ui_design', 'technical_spec', 'development_preparation', 'test_strategy'] as const;
@@ -89,9 +90,10 @@ describe('who writes stages 6 to 9 (US-1301)', () => {
     expect(decide(member(['solution_architect']), 'approve', 'technical_spec')).toEqual({ allowed: false, reason: 'APPROVAL_RULES_DECIDE' });
   });
 
-  it('nothing can be created in a new stage until its form is built', async () => {
-    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.quinn.token)).send({ stage: 'test_strategy', title: 'ID check tests' }).expect(400);
-    expect(res.body).toMatchObject({ code: 'FORM_NOT_AVAILABLE', stage: 'test_strategy' });
+  it('every new stage has its form now, the last being the test strategy (US-1201)', async () => {
+    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.quinn.token)).send({ stage: 'test_strategy', title: 'ID check tests' }).expect(201);
+    expect(res.body.code).toMatch(/^TP-\d{4}$/);
+    for (const stage of NEW_STAGES) expect(latestForm(stage), stage).toBeDefined();
   });
 });
 

@@ -362,6 +362,38 @@ export class ItemsService {
   }
 
   /**
+   * Test cases another test strategy of this project holds (US-1204), to copy
+   * into this one. Copies keep their words but lose their number and their
+   * story and criterion, which belong to the other Feature: they come back as
+   * drafts to link and get new numbers on the next save.
+   */
+  async copyableTestCases(ctx: TenantContext, projectId: string, itemId: string) {
+    await this.assertReader(ctx, projectId);
+    return this.db.withTenant(ctx, async (tx) => {
+      const { item } = await this.load(tx, projectId, itemId);
+      if (item.stage !== 'test_strategy') throw new ConflictException({ code: 'NOT_A_TEST_STRATEGY' });
+      const others = await tx.item.findMany({
+        where: { projectId, stage: 'test_strategy', id: { not: itemId } },
+        orderBy: { code: 'asc' },
+        select: { id: true, code: true, title: true, versions: { orderBy: { number: 'desc' }, take: 1, select: { data: true } } },
+      });
+      return others
+        .map((o) => {
+          const rows = (o.versions[0]?.data as Record<string, unknown> | null)?.test_cases;
+          const cases = (Array.isArray(rows) ? rows : []).flatMap((r) => {
+            if (typeof r !== 'object' || r === null) return [];
+            const row = r as Record<string, unknown>;
+            const copy: Record<string, unknown> = {};
+            for (const key of ['title', 'kind', 'steps', 'expected', 'priority', 'automate']) if (row[key] !== undefined) copy[key] = row[key];
+            return [copy];
+          });
+          return { id: o.id, code: o.code, title: o.title, cases };
+        })
+        .filter((o) => o.cases.length > 0);
+    });
+  }
+
+  /**
    * The new item's first draft when it starts from a parent (US-406): the
    * link to the parent, which must be in the same project.
    */
@@ -371,8 +403,11 @@ export class ItemsService {
    * have an approved functional specification (US-1001).
    */
   private async startable(tx: Tx, projectId: string, item: { id: string; stage: string; status: string }, mayCreate: (stage: Stage) => boolean) {
-    const stages = childStages(item.stage as Stage).filter(mayCreate);
+    let stages = childStages(item.stage as Stage).filter(mayCreate);
     if (stages.includes('development_preparation')) return (await this.planStartable(tx, projectId, item)) ? stages : stages.filter((s) => s !== 'development_preparation');
+    const featureApproved = item.status === 'approved' || (await tx.itemVersion.count({ where: { itemId: item.id, status: 'approved' } })) > 0;
+    // US-1201: a test strategy is started from an approved Feature.
+    if (stages.includes('test_strategy') && !featureApproved) stages = stages.filter((s) => s !== 'test_strategy');
     if (!stages.includes('technical_spec')) return stages;
     const specs = await tx.item.findMany({
       where: { projectId, stage: 'functional_spec', versions: { some: { status: 'approved' } } },
@@ -382,7 +417,6 @@ export class ItemsService {
       const features = (s.versions[0]?.data as Record<string, unknown> | null)?.features;
       return Array.isArray(features) && features.includes(item.id);
     });
-    const featureApproved = item.status === 'approved' || (await tx.itemVersion.count({ where: { itemId: item.id, status: 'approved' } })) > 0;
     return covered && featureApproved ? stages : stages.filter((s) => s !== 'technical_spec');
   }
 

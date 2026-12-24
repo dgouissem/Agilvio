@@ -19,7 +19,11 @@ export type RowCondition =
   /** Filled, and not an https:// address. */
   | { notHttps: string }
   /** Empty, or a number above this (a task estimate over 40 hours). */
-  | { emptyOrAbove: string; max: number };
+  | { emptyOrAbove: string; max: number }
+  /** At least one of these columns is empty (a test case without steps or expected result). */
+  | { anyEmpty: string[] }
+  /** Both filled, and the first does not start with the second and "/" (a criterion of another story). */
+  | { notUnder: [string, string] };
 
 /**
  * Field references are form field keys; `$owner` is the item's owner.
@@ -55,6 +59,12 @@ export type Condition =
   | { checklistUnexplained: string; reasons: { field: string; column: string; reason: string } }
   /** Filled, and not matching the company's pattern for this field (branch names, US-1104). */
   | { breaksPattern: string }
+  /**
+   * Of the values a source holds (the Feature's stories), the share that has
+   * a row of the table naming it in a column and meeting every row condition
+   * is below this (negative cases for fewer than half the stories, US-1203).
+   */
+  | { shareBelow: number; source: string; table: { field: string; column: string }; where: RowCondition[] }
   /** No row of the table meets every row condition. */
   | { noRow: string; where: RowCondition[] }
   /** A chosen value is not among the choices its linked items offer now. */
@@ -229,6 +239,12 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     );
     return checklistList(c.checklistUnexplained, form, ctx).some((k) => !ticked.has(k) && !explained.has(k));
   }
+  if ('shareBelow' in c) {
+    const all = stringList(value(c.source, ctx));
+    if (!all.length) return false;
+    const hit = new Set(rows(value(c.table.field, ctx)).filter((r) => c.where.every((w) => rowHolds(w, r))).flatMap((r) => stringList(r[c.table.column])));
+    return all.filter((v) => hit.has(v)).length / all.length < c.shareBelow;
+  }
   if ('breaksPattern' in c) {
     const v = value(c.breaksPattern, ctx);
     const pattern = ctx.patterns?.[c.breaksPattern];
@@ -245,6 +261,11 @@ function rowHolds(w: RowCondition, row: Record<string, unknown>) {
   }
   if ('equals' in w) return row[w.equals] === w.value;
   if ('in' in w) return w.values.includes(row[w.in]);
+  if ('anyEmpty' in w) return w.anyEmpty.some((col) => isEmpty(typeof row[col] === 'string' ? (row[col] as string).trim() : row[col]));
+  if ('notUnder' in w) {
+    const [a, b] = w.notUnder.map((col) => row[col]);
+    return typeof a === 'string' && typeof b === 'string' && a !== '' && b !== '' && !a.startsWith(`${b}/`);
+  }
   if ('emptyOrAbove' in w) {
     const v = row[w.emptyOrAbove];
     return isEmpty(v) || (typeof v === 'number' && v > w.max);

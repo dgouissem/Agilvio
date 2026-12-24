@@ -35,6 +35,7 @@ import { FormField } from './form-field';
 import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
 import { HandoffDialog, type HandoffDialogData } from '../handoff/handoff-dialog';
 import { StageGuide } from '../help/stage-guide';
+import { CopyCasesDialog, type CopyCasesData } from './copy-cases-dialog';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 import { NewItemDialog, type NewItemData } from './new-item-dialog';
 
@@ -295,6 +296,19 @@ export class ItemPage {
   protected setField(key: string, value: unknown) {
     this.data.update((d) => ({ ...d, [key]: value }));
     this.autosave.changed();
+  }
+
+  /** How many test cases the last copy added, shown next to the button. */
+  protected readonly copied = signal<number | null>(null);
+
+  /** Adds the test cases of another Feature's strategy at the end (US-1204); saved like typing. */
+  protected async copyCases() {
+    const data: CopyCasesData = { projectId: this.id(), itemId: this.itemId() };
+    const cases = await firstValueFrom(this.dialog.open<CopyCasesDialog, CopyCasesData, Record<string, unknown>[]>(CopyCasesDialog, { data }).afterClosed());
+    if (!cases?.length) return;
+    const current = this.data()['test_cases'];
+    this.setField('test_cases', [...(Array.isArray(current) ? current : []), ...cases.map((c) => ({ ...c }))]);
+    this.copied.set(cases.length);
   }
 
   /** What the person accepted from an AI suggestion: saved like their own typing (US-508). */
