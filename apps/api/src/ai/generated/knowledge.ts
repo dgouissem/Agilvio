@@ -693,6 +693,131 @@ export const KNOWLEDGE: KnowledgeSet = {
         "link_unreachable": "A design link did not answer when last checked. Check that it is shared with the reviewers.",
         "screen_without_story": "A screen shows no story."
       }
+    },
+    "technical_spec": {
+      "title": "Technical specification",
+      "guide": {
+        "purpose": "A technical specification describes how a Feature is built: components, interfaces, data, security and quality targets, with decisions and risks written down.",
+        "writer": "Written by a Solution Architect or a Tech Lead for one approved Feature, once its functional specification is approved.",
+        "approver": "Approved by the Solution Architect, or by a Tech Lead when the architect wrote it, under the default rules.",
+        "tips": "Start from the functional requirements: give each one at least one component. Write down why you chose a solution, not only what it is.",
+        "next": "The development plan then breaks the work into tasks for each user story."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this specification builds. It needs an approved functional specification."
+        },
+        "context": {
+          "label": "Context and scope",
+          "help": "What this specification covers and what it leaves out.",
+          "example": "Covers the identity check of mobile account opening (FE-0001); card ordering is out of scope."
+        },
+        "architecture": {
+          "label": "Architecture overview",
+          "help": "How the parts fit together. Attach or link a diagram under Attachments.",
+          "example": "The app calls a new ID-check service, which calls the identity provider and stores the result in the customer file."
+        },
+        "components": {
+          "label": "Components",
+          "help": "One row per component. Numbers (CMP-01, CMP-02…) are given on save and never change. Pick the functional requirements each one covers: every requirement needs at least one component.",
+          "example": "CMP-01 | ID-check service | Sends the scan to the provider and keeps the result | FS-0001/FR-01",
+          "columns": {
+            "id": "No.",
+            "component": "Component",
+            "responsibility": "Responsibility",
+            "requirements": "Requirements covered"
+          }
+        },
+        "interfaces": {
+          "label": "APIs and integration contracts",
+          "help": "The interfaces the components offer (in) or call (out), and who owns each.",
+          "example": "Identity provider API | Out | REST over HTTPS | Partner team",
+          "columns": {
+            "name": "Name",
+            "direction": "Direction",
+            "protocol": "Protocol",
+            "owner": "Owner"
+          }
+        },
+        "data_model": {
+          "label": "Data model and flows",
+          "help": "The data stored or passed on, and where it goes.",
+          "example": "Stores the check result (passed, failed, reason) for 5 years; never stores the ID photo."
+        },
+        "security": {
+          "label": "Security",
+          "help": "Authentication, permissions, encryption, personal data and threats considered.",
+          "example": "Calls to the provider use mutual TLS; results are encrypted at rest; only the onboarding service can read them."
+        },
+        "performance": {
+          "label": "Performance targets",
+          "help": "Measurable targets the solution must meet.",
+          "example": "Time to check result | Under 10 seconds for 95% of checks",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target"
+          }
+        },
+        "observability": {
+          "label": "Logging and monitoring",
+          "help": "What is logged, measured and alerted on.",
+          "example": "Each check logs its duration and result code; an alert fires when more than 5% fail in 10 minutes."
+        },
+        "constraints": {
+          "label": "Technical constraints",
+          "help": "Limits the solution must respect: platforms, versions, hosting, budget.",
+          "example": "Must run in the bank's EU Azure region; the provider allows 20 calls per second."
+        },
+        "decisions": {
+          "label": "Technical decisions",
+          "help": "Numbers (DEC-01, DEC-02…) are given on save and never change.",
+          "example": "DEC-01 | Call the provider from the server, not the app | Keeps the API key off phones | Direct call from the app",
+          "columns": {
+            "id": "No.",
+            "decision": "Decision",
+            "reason": "Reason",
+            "alternatives": "Alternatives considered"
+          }
+        },
+        "risks": {
+          "label": "Technical risks",
+          "help": "A high-impact risk needs a mitigation.",
+          "example": "Provider outage | High | Queue checks and tell the customer we'll email the result",
+          "columns": {
+            "risk": "Risk",
+            "impact": "Impact",
+            "mitigation": "Mitigation"
+          }
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          }
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "feature_not_approved": "The Feature must be approved.",
+        "spec_not_approved": "The Feature has no approved functional specification yet, so there are no requirements to cover.",
+        "requirement_without_component": "A functional requirement is covered by no component. Give each requirement at least one component.",
+        "requirement_not_in_spec": "A component covers a requirement that the approved functional specification no longer has.",
+        "high_risk_no_mitigation": "A high-impact risk has no mitigation.",
+        "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+        "security_too_short": "The security section has fewer than 20 words. Reviewers may ask for more.",
+        "interface_without_owner": "An interface has no owner."
+      }
     }
   },
   "fr": {
@@ -1384,6 +1509,131 @@ export const KNOWLEDGE: KnowledgeSet = {
         "link_not_https": "Un lien de design ne commence pas par https://.",
         "link_unreachable": "Un lien de design n’a pas répondu lors de la dernière vérification. Vérifiez qu’il est partagé avec les relecteurs.",
         "screen_without_story": "Un écran ne montre aucune story."
+      }
+    },
+    "technical_spec": {
+      "title": "Spécification technique",
+      "guide": {
+        "purpose": "Une spécification technique décrit comment une Feature est construite : composants, interfaces, données, sécurité et objectifs de qualité, avec les décisions et les risques écrits.",
+        "writer": "Rédigée par un Architecte solution ou un Tech Lead pour une Feature approuvée, une fois sa spécification fonctionnelle approuvée.",
+        "approver": "Approuvée par l’Architecte solution, ou par un Tech Lead quand l’architecte l’a rédigée, selon les règles par défaut.",
+        "tips": "Partez des exigences fonctionnelles : donnez à chacune au moins un composant. Écrivez pourquoi vous avez choisi une solution, pas seulement ce qu’elle est.",
+        "next": "Le plan de développement découpe ensuite le travail en tâches pour chaque user story."
+      },
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "La Feature approuvée que cette spécification construit. Elle doit avoir une spécification fonctionnelle approuvée."
+        },
+        "context": {
+          "label": "Contexte et périmètre",
+          "help": "Ce que couvre cette spécification et ce qu’elle laisse de côté.",
+          "example": "Couvre la vérification d’identité de l’ouverture de compte mobile (FE-0001) ; la commande de carte est hors périmètre."
+        },
+        "architecture": {
+          "label": "Vue d’ensemble de l’architecture",
+          "help": "Comment les parties s’assemblent. Joignez ou liez un schéma dans Pièces jointes.",
+          "example": "L’application appelle un nouveau service de vérification, qui appelle le fournisseur d’identité et enregistre le résultat dans le dossier client."
+        },
+        "components": {
+          "label": "Composants",
+          "help": "Une ligne par composant. Les numéros (CMP-01, CMP-02…) sont attribués à l’enregistrement et ne changent jamais. Choisissez les exigences fonctionnelles que chacun couvre : chaque exigence doit avoir au moins un composant.",
+          "example": "CMP-01 | Service de vérification | Envoie le scan au fournisseur et conserve le résultat | FS-0001/FR-01",
+          "columns": {
+            "id": "N°",
+            "component": "Composant",
+            "responsibility": "Responsabilité",
+            "requirements": "Exigences couvertes"
+          }
+        },
+        "interfaces": {
+          "label": "API et contrats d’intégration",
+          "help": "Les interfaces que les composants offrent (entrée) ou appellent (sortie), et qui est responsable de chacune.",
+          "example": "API du fournisseur d’identité | Sortie | REST sur HTTPS | Équipe partenaire",
+          "columns": {
+            "name": "Nom",
+            "direction": "Sens",
+            "protocol": "Protocole",
+            "owner": "Responsable"
+          }
+        },
+        "data_model": {
+          "label": "Modèle de données et flux",
+          "help": "Les données stockées ou transmises, et où elles vont.",
+          "example": "Conserve le résultat (réussi, échoué, motif) pendant 5 ans ; ne conserve jamais la photo de la pièce."
+        },
+        "security": {
+          "label": "Sécurité",
+          "help": "Authentification, droits, chiffrement, données personnelles et menaces étudiées.",
+          "example": "Les appels au fournisseur utilisent le TLS mutuel ; les résultats sont chiffrés au repos ; seul le service d’ouverture de compte peut les lire."
+        },
+        "performance": {
+          "label": "Objectifs de performance",
+          "help": "Des objectifs mesurables que la solution doit atteindre.",
+          "example": "Délai du résultat | Moins de 10 secondes pour 95 % des vérifications",
+          "columns": {
+            "measure": "Mesure",
+            "target": "Objectif"
+          }
+        },
+        "observability": {
+          "label": "Journalisation et supervision",
+          "help": "Ce qui est journalisé, mesuré et déclenche une alerte.",
+          "example": "Chaque vérification journalise sa durée et son code résultat ; une alerte se déclenche si plus de 5 % échouent en 10 minutes."
+        },
+        "constraints": {
+          "label": "Contraintes techniques",
+          "help": "Les limites à respecter : plateformes, versions, hébergement, budget.",
+          "example": "Doit tourner dans la région Azure UE de la banque ; le fournisseur accepte 20 appels par seconde."
+        },
+        "decisions": {
+          "label": "Décisions techniques",
+          "help": "Les numéros (DEC-01, DEC-02…) sont attribués à l’enregistrement et ne changent jamais.",
+          "example": "DEC-01 | Appeler le fournisseur depuis le serveur, pas l’application | La clé d’API ne quitte pas le serveur | Appel direct depuis l’application",
+          "columns": {
+            "id": "N°",
+            "decision": "Décision",
+            "reason": "Raison",
+            "alternatives": "Alternatives étudiées"
+          }
+        },
+        "risks": {
+          "label": "Risques techniques",
+          "help": "Un risque à fort impact doit avoir une mesure d’atténuation.",
+          "example": "Panne du fournisseur | Élevé | Mettre les vérifications en file et prévenir le client par e-mail",
+          "columns": {
+            "risk": "Risque",
+            "impact": "Impact",
+            "mitigation": "Atténuation"
+          }
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "example": "Accepte-t-on les cartes abîmées ? | Conformité | Non si la photo est illisible | Répondue | Non",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          }
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "feature_not_approved": "La Feature doit être approuvée.",
+        "spec_not_approved": "La Feature n’a pas encore de spécification fonctionnelle approuvée : il n’y a aucune exigence à couvrir.",
+        "requirement_without_component": "Une exigence fonctionnelle n’est couverte par aucun composant. Donnez au moins un composant à chaque exigence.",
+        "requirement_not_in_spec": "Un composant couvre une exigence que la spécification fonctionnelle approuvée n’a plus.",
+        "high_risk_no_mitigation": "Un risque à fort impact n’a pas de mesure d’atténuation.",
+        "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
+        "security_too_short": "La section sécurité compte moins de 20 mots. Les relecteurs pourraient demander plus.",
+        "interface_without_owner": "Une interface n’a pas de responsable."
       }
     }
   }

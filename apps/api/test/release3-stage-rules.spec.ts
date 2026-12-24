@@ -90,8 +90,8 @@ describe('who writes stages 6 to 9 (US-1301)', () => {
   });
 
   it('nothing can be created in a new stage until its form is built', async () => {
-    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.tom.token)).send({ stage: 'technical_spec', title: 'ID check service' }).expect(400);
-    expect(res.body).toMatchObject({ code: 'FORM_NOT_AVAILABLE', stage: 'technical_spec' });
+    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.tom.token)).send({ stage: 'development_preparation', title: 'ID check tasks' }).expect(400);
+    expect(res.body).toMatchObject({ code: 'FORM_NOT_AVAILABLE', stage: 'development_preparation' });
   });
 });
 

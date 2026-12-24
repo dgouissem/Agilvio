@@ -226,6 +226,11 @@ describe('declared checks', () => {
   it('point to fields of their form, with unique ids', () => {
     for (const form of allForms()) {
       const keys = new Set(form.fields.map((f) => f.key));
+      // "@<source>": the choices a table column offers from other items.
+      for (const f of form.fields) {
+        if (f.type !== 'repeatable') continue;
+        for (const c of f.columns) if ((c.type === 'choice' || c.type === 'multi_choice') && 'derived' in c.choices) keys.add(`@${c.choices.derived}`);
+      }
       const ids = (form.checks ?? []).map((c: CheckDefinition) => c.id);
       expect(new Set(ids).size, form.key).toBe(ids.length);
       for (const check of form.checks ?? []) {

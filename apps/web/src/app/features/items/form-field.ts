@@ -63,6 +63,13 @@ export class FormField {
   protected number = () => (typeof this.value() === 'number' ? (this.value() as number) : null);
 
   protected choices(source: ChoiceSource): { key: string; label?: string; labelKey?: string }[] {
+    if ('derived' in source) {
+      // Choices from other items (a component's requirements), kept visible when no longer offered.
+      const offered = this.context().options?.[`@${source.derived}`] ?? [];
+      const known = new Set(offered.map((o) => o.value));
+      const gone = this.strings().filter((v) => !known.has(v)).map((v) => ({ key: v, label: v }));
+      return [...offered.map((o) => ({ key: o.value, label: o.label })), ...gone];
+    }
     if ('options' in source) {
       // The choices made in another field of the form (the stories a design covers).
       const chosen = this.context().data?.[source.options];

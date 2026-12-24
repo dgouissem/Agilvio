@@ -1093,6 +1093,120 @@
         "tips": "Keep the real design in your design tool and paste its links here. Give each screen the stories it shows, so reviewers see that every story has a screen.",
         "next": "The technical specification and the test strategy then build on the approved design."
       }
+    },
+    "technical_spec": {
+      "title": "Technical specification",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this specification builds. It needs an approved functional specification."
+        },
+        "context": {
+          "label": "Context and scope",
+          "help": "What this specification covers and what it leaves out.",
+          "example": "Covers the identity check of mobile account opening (FE-0001); card ordering is out of scope."
+        },
+        "architecture": {
+          "label": "Architecture overview",
+          "help": "How the parts fit together. Attach or link a diagram under Attachments.",
+          "example": "The app calls a new ID-check service, which calls the identity provider and stores the result in the customer file."
+        },
+        "components": {
+          "label": "Components",
+          "help": "One row per component. Numbers (CMP-01, CMP-02…) are given on save and never change. Pick the functional requirements each one covers: every requirement needs at least one component.",
+          "columns": {
+            "id": "No.",
+            "component": "Component",
+            "responsibility": "Responsibility",
+            "requirements": "Requirements covered"
+          },
+          "example": "CMP-01 | ID-check service | Sends the scan to the provider and keeps the result | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "APIs and integration contracts",
+          "help": "The interfaces the components offer (in) or call (out), and who owns each.",
+          "columns": {
+            "name": "Name",
+            "direction": "Direction",
+            "protocol": "Protocol",
+            "owner": "Owner"
+          },
+          "example": "Identity provider API | Out | REST over HTTPS | Partner team"
+        },
+        "data_model": {
+          "label": "Data model and flows",
+          "help": "The data stored or passed on, and where it goes.",
+          "example": "Stores the check result (passed, failed, reason) for 5 years; never stores the ID photo."
+        },
+        "security": {
+          "label": "Security",
+          "help": "Authentication, permissions, encryption, personal data and threats considered.",
+          "example": "Calls to the provider use mutual TLS; results are encrypted at rest; only the onboarding service can read them."
+        },
+        "performance": {
+          "label": "Performance targets",
+          "help": "Measurable targets the solution must meet.",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target"
+          },
+          "example": "Time to check result | Under 10 seconds for 95% of checks"
+        },
+        "observability": {
+          "label": "Logging and monitoring",
+          "help": "What is logged, measured and alerted on.",
+          "example": "Each check logs its duration and result code; an alert fires when more than 5% fail in 10 minutes."
+        },
+        "constraints": {
+          "label": "Technical constraints",
+          "help": "Limits the solution must respect: platforms, versions, hosting, budget.",
+          "example": "Must run in the bank's EU Azure region; the provider allows 20 calls per second."
+        },
+        "decisions": {
+          "label": "Technical decisions",
+          "help": "Numbers (DEC-01, DEC-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "decision": "Decision",
+            "reason": "Reason",
+            "alternatives": "Alternatives considered"
+          },
+          "example": "DEC-01 | Call the provider from the server, not the app | Keeps the API key off phones | Direct call from the app"
+        },
+        "risks": {
+          "label": "Technical risks",
+          "help": "A high-impact risk needs a mitigation.",
+          "columns": {
+            "risk": "Risk",
+            "impact": "Impact",
+            "mitigation": "Mitigation"
+          },
+          "example": "Provider outage | High | Queue checks and tell the customer we'll email the result"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A technical specification describes how a Feature is built: components, interfaces, data, security and quality targets, with decisions and risks written down.",
+        "writer": "Written by a Solution Architect or a Tech Lead for one approved Feature, once its functional specification is approved.",
+        "approver": "Approved by the Solution Architect, or by a Tech Lead when the architect wrote it, under the default rules.",
+        "tips": "Start from the functional requirements: give each one at least one component. Write down why you chose a solution, not only what it is.",
+        "next": "The development plan then breaks the work into tasks for each user story."
+      }
     }
   },
   "choices": {
@@ -1174,6 +1288,15 @@
       "wcag22_aa": "WCAG 2.2 level AA",
       "wcag22_aaa": "WCAG 2.2 level AAA",
       "other": "Other (say which in the notes)"
+    },
+    "interface_direction": {
+      "in": "In (offered)",
+      "out": "Out (called)"
+    },
+    "risk_impact": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
     }
   },
   "lists": {
@@ -1382,7 +1505,8 @@
       "feature": "New Feature",
       "functional_spec": "New functional specification",
       "user_story": "New user story",
-      "ux_ui_design": "New UX/UI design"
+      "ux_ui_design": "New UX/UI design",
+      "technical_spec": "New technical specification"
     },
     "start": {
       "label": "Start from this item",
@@ -1390,7 +1514,8 @@
       "feature": "New Feature from this Epic",
       "functional_spec": "New specification for this Feature",
       "user_story": "New user story for this Feature",
-      "ux_ui_design": "New design for this Feature"
+      "ux_ui_design": "New design for this Feature",
+      "technical_spec": "New technical specification for this Feature"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -1464,6 +1589,16 @@
       "link_not_https": "A design link does not start with https://.",
       "link_unreachable": "A design link did not answer when last checked. Check that it is shared with the reviewers.",
       "screen_without_story": "A screen shows no story."
+    },
+    "technical_spec": {
+      "feature_not_approved": "The Feature must be approved.",
+      "spec_not_approved": "The Feature has no approved functional specification yet, so there are no requirements to cover.",
+      "requirement_without_component": "A functional requirement is covered by no component. Give each requirement at least one component.",
+      "requirement_not_in_spec": "A component covers a requirement that the approved functional specification no longer has.",
+      "high_risk_no_mitigation": "A high-impact risk has no mitigation.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "security_too_short": "The security section has fewer than 20 words. Reviewers may ask for more.",
+      "interface_without_owner": "An interface has no owner."
     }
   },
   "comments": {

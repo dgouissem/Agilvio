@@ -22,7 +22,9 @@ export type ChoiceListKey =
   | 'currency'
   | 'design_link_kind'
   | 'screen_size'
-  | 'accessibility_target';
+  | 'accessibility_target'
+  | 'interface_direction'
+  | 'risk_impact';
 
 /** Lists each company edits itself (US-204). */
 export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
@@ -32,7 +34,12 @@ export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
  * the choices a derived_choice field of the same form offers (a screen picks
  * among the Feature's stories, US-902).
  */
-export type ChoiceSource = { list: ChoiceListKey } | { tenantList: TenantListKey } | { options: string };
+/**
+ * options: the choices made in a derived field of the same form (a screen's stories).
+ * derived: choices from other items, like a derived_choice field, offered in a
+ * table column (a component's requirements); the screen finds them under "@<source>".
+ */
+export type ChoiceSource = { list: ChoiceListKey } | { tenantList: TenantListKey } | { options: string } | { derived: DerivedSource };
 
 /** What "Required" means for Submit (enforced by the checks of F2.3). */
 export interface Requirement {
@@ -72,7 +79,14 @@ export type ColumnField =
  * capabilities, or the requirements, actors and rules of the approved
  * functional specifications covering the parent Feature.
  */
-export type DerivedSource = 'epic_capabilities' | 'spec_requirements' | 'spec_actors' | 'spec_rules' | 'feature_stories';
+export type DerivedSource =
+  | 'epic_capabilities'
+  | 'spec_requirements'
+  | 'spec_actors'
+  | 'spec_rules'
+  | 'feature_stories'
+  /** Requirements of the approved specifications of the item's Feature (field "feature"), for stage 7. */
+  | 'feature_spec_requirements';
 
 export type FieldDefinition =
   | ColumnField
