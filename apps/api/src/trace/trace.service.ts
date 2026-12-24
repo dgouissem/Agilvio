@@ -168,6 +168,7 @@ export class TraceService {
             return { id: l.id, type: l.type, direction: out ? ('out' as const) : ('in' as const), item: node(all.get(out ? l.toItemId : l.fromItemId)!) };
           }),
         uncovered: this.uncovered(self, all),
+        uncoveredUseCases: this.uncovered(self, all, 'use_cases', 'goal'),
         canEdit: decide(facts, 'edit', self.stage as Stage).allowed,
       };
     });
@@ -228,8 +229,9 @@ export class TraceService {
    * US-413: requirements of a specification that no story points to yet.
    * On a specification, its own; on a Feature, those of the specifications
    * covering it. Rejected and replaced stories don't count.
+   * US-2103: the same for use cases (table 'use_cases', named by their goal).
    */
-  private uncovered(self: ProjectItem, all: Map<string, ProjectItem>) {
+  private uncovered(self: ProjectItem, all: Map<string, ProjectItem>, table: 'requirements' | 'use_cases' = 'requirements', text = 'text') {
     if (self.stage !== 'functional_spec' && self.stage !== 'feature') return null;
     const specs =
       self.stage === 'functional_spec'
@@ -238,14 +240,14 @@ export class TraceService {
     const covered = new Set(
       [...all.values()]
         .filter((i) => i.stage === 'user_story' && i.status !== 'rejected' && i.status !== 'superseded')
-        .flatMap((i) => strings(i.data.requirements)),
+        .flatMap((i) => strings(i.data[table])),
     );
     return specs
       .sort((a, b) => a.code.localeCompare(b.code))
       .flatMap((spec) =>
-        rows(spec.data.requirements)
+        rows(spec.data[table])
           .filter((r) => typeof r.id === 'string' && !covered.has(`${spec.code}/${r.id}`))
-          .map((r) => ({ specId: spec.id, specCode: spec.code, id: r.id as string, text: typeof r.text === 'string' ? r.text : '' })),
+          .map((r) => ({ specId: spec.id, specCode: spec.code, id: r.id as string, text: typeof r[text] === 'string' ? (r[text] as string) : '' })),
       );
   }
 

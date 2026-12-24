@@ -12,7 +12,7 @@ type Data = Record<string, unknown>;
 /**
  * Choices that come from other items (US-403 to US-405), per derived_choice
  * field of the form: the capabilities of the parent Epic, or the actors,
- * requirements and rules of the approved functional specifications that
+ * requirements, use cases and rules of the approved functional specifications that
  * cover the story's parent Feature. Only approved versions count, so a
  * specification being reworked keeps offering what was agreed.
  */
@@ -120,7 +120,7 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
         if (actor) add(actor, actor);
       }
     } else {
-      const [table, text] = source === 'spec_rules' ? ['rules', 'rule'] : ['requirements', 'text'];
+      const [table, text] = source === 'spec_rules' ? ['rules', 'rule'] : source === 'spec_use_cases' ? ['use_cases', 'goal'] : ['requirements', 'text'];
       for (const row of rows(spec.data[table])) {
         const id = stringOf(row.id);
         if (!id) continue;

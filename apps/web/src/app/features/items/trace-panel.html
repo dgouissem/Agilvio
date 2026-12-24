@@ -35,6 +35,20 @@
         </div>
       }
 
+      @if (d.uncoveredUseCases?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.uncoveredUseCases.title', { count: d.uncoveredUseCases!.length }) }}</strong>
+          <ul>
+            @for (u of d.uncoveredUseCases; track u.specCode + u.id) {
+              <li>
+                <a [routerLink]="['/projects', d.item.projectId, 'items', u.specId]">{{ u.specCode }}</a> {{ u.id }}: {{ u.text }}
+              </li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.uncoveredUseCases.hint') }}</p>
+        </div>
+      }
+
       @if (d.uncoveredRequirements?.length) {
         <div class="uncovered" role="status">
           <strong>{{ t('trace.notCovered.title', { count: d.uncoveredRequirements!.length }) }}</strong>
