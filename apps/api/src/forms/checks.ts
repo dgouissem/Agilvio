@@ -26,6 +26,8 @@ export type RowCondition =
 export type Condition =
   | { empty: string }
   | { shorterThan: string; min: number }
+  /** Filled, with fewer words than this. */
+  | { fewerWords: string; min: number }
   /** Free text without any digit, for "measurable outcome" warnings. */
   | { noNumber: string }
   /** A date set, and less than this many days from today. */
@@ -125,6 +127,8 @@ function hasEnough(field: FieldDefinition, value: unknown) {
 }
 
 function value(ref: string, ctx: CheckContext): unknown {
+  // "@<source>": every choice other items offer (all requirements of the specification).
+  if (ref.startsWith('@')) return ctx.options?.[ref] ?? [];
   return ref === '$owner' ? ctx.ownerId : ctx.data[ref];
 }
 
@@ -141,6 +145,10 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   if ('shorterThan' in c) {
     const v = value(c.shorterThan, ctx);
     return typeof v === 'string' && v.trim().length > 0 && v.trim().length < c.min;
+  }
+  if ('fewerWords' in c) {
+    const v = value(c.fewerWords, ctx);
+    return typeof v === 'string' && v.trim().length > 0 && v.trim().split(/\s+/).length < c.min;
   }
   if ('noNumber' in c) {
     const v = value(c.noNumber, ctx);

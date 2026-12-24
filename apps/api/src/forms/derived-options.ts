@@ -18,14 +18,20 @@ type Data = Record<string, unknown>;
  */
 export async function derivedOptions(tx: Tx, projectId: string, form: FormDefinition, data: Data) {
   const fields = form.fields.flatMap((f) => (f.type === 'derived_choice' ? [f] : []));
+  // Table columns that offer choices from other items, found under "@<source>".
+  const columnSources = form.fields.flatMap((f) =>
+    f.type === 'repeatable' ? f.columns.flatMap((c) => ((c.type === 'choice' || c.type === 'multi_choice') && 'derived' in c.choices ? [c.choices.derived] : [])) : [],
+  );
   const result: Record<string, DerivedOption[]> = {};
-  if (!fields.length) return result;
+  if (!fields.length && !columnSources.length) return result;
 
   const cache = new Map<DerivedSource, DerivedOption[]>();
-  for (const field of fields) {
-    if (!cache.has(field.source)) cache.set(field.source, await load(tx, projectId, field.source, data));
-    result[field.key] = cache.get(field.source)!;
-  }
+  const get = async (source: DerivedSource) => {
+    if (!cache.has(source)) cache.set(source, await load(tx, projectId, source, data));
+    return cache.get(source)!;
+  };
+  for (const field of fields) result[field.key] = await get(field.source);
+  for (const source of columnSources) result[`@${source}`] = await get(source);
   return result;
 }
 
@@ -51,7 +57,8 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
     return stories.map((s) => ({ value: s.code, label: `${s.code} ${short(s.title)}` }));
   }
 
-  const featureId = stringOf(data.parent_feature);
+  // A story names its Feature in parent_feature; a technical specification in feature.
+  const featureId = stringOf(source === 'feature_spec_requirements' ? data.feature : data.parent_feature);
   if (!featureId) return [];
   const specs = (await approvedData(tx, projectId, 'functional_spec')).filter((s) =>
     strings(s.data.features).includes(featureId),
@@ -70,7 +77,7 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
         if (actor) add(actor, actor);
       }
     } else {
-      const [table, text] = source === 'spec_requirements' ? ['requirements', 'text'] : ['rules', 'rule'];
+      const [table, text] = source === 'spec_rules' ? ['rules', 'rule'] : ['requirements', 'text'];
       for (const row of rows(spec.data[table])) {
         const id = stringOf(row.id);
         if (!id) continue;

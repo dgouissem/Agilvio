@@ -159,6 +159,7 @@ export class ItemsService {
       ]);
       const isEditor = item.ownerId === ctx.userId || version.contributorIds.includes(ctx.userId);
       const may = (action: Action, stage = item.stage as Stage) => decide(facts, action, stage).allowed;
+      const startable = await this.startable(tx, projectId, item, (stage) => may('create', stage));
       return {
         item,
         version: {
@@ -193,7 +194,7 @@ export class ItemsService {
         history,
         permissions: allowedActions(facts).stages[item.stage as Stage],
         /** Stages this person may start from this item (US-406). */
-        startable: childStages(item.stage as Stage).filter((stage) => may('create', stage)),
+        startable,
       };
     });
   }
@@ -352,6 +353,26 @@ export class ItemsService {
    * The new item's first draft when it starts from a parent (US-406): the
    * link to the parent, which must be in the same project.
    */
+  /**
+   * Stages this person may start from this item (US-406). A technical
+   * specification needs something to cover: the Feature must be approved and
+   * have an approved functional specification (US-1001).
+   */
+  private async startable(tx: Tx, projectId: string, item: { id: string; stage: string; status: string }, mayCreate: (stage: Stage) => boolean) {
+    const stages = childStages(item.stage as Stage).filter(mayCreate);
+    if (!stages.includes('technical_spec')) return stages;
+    const specs = await tx.item.findMany({
+      where: { projectId, stage: 'functional_spec', versions: { some: { status: 'approved' } } },
+      select: { versions: { where: { status: 'approved' }, orderBy: { number: 'desc' }, take: 1, select: { data: true } } },
+    });
+    const covered = specs.some((s) => {
+      const features = (s.versions[0]?.data as Record<string, unknown> | null)?.features;
+      return Array.isArray(features) && features.includes(item.id);
+    });
+    const featureApproved = item.status === 'approved' || (await tx.itemVersion.count({ where: { itemId: item.id, status: 'approved' } })) > 0;
+    return covered && featureApproved ? stages : stages.filter((s) => s !== 'technical_spec');
+  }
+
   private async startingData(tx: Tx, projectId: string, stage: Stage, parentId: string | undefined) {
     if (!parentId) return undefined;
     const rule = FROM_PARENT[stage];

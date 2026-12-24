@@ -1,7 +1,8 @@
 /** Mirrors apps/api/src/forms/types.ts: the form definitions the API serves. */
 
 /** options: the choices offered by a derived_choice field of the same form, limited to those chosen there. */
-export type ChoiceSource = { list: string } | { tenantList: string } | { options: string };
+/** derived: choices from other items offered in a table column, found under "@<source>" in the options. */
+export type ChoiceSource = { list: string } | { tenantList: string } | { options: string } | { derived: string };
 
 interface Base {
   key: string;

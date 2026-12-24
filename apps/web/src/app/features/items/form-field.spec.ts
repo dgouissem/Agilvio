@@ -191,4 +191,24 @@ describe('FormField', () => {
     await fixture.whenStable();
     expect(asked).toEqual(['https://www.figma.com/file/abc']);
   });
+
+  it('offers a component the requirements of the approved specification, keeping one no longer offered (US-1002)', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [FormField, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+    });
+    fixture = TestBed.createComponent(FormField);
+    ref = fixture.componentRef;
+    ref.setInput('field', { key: 'requirements', type: 'multi_choice', choices: { derived: 'feature_spec_requirements' } });
+    ref.setInput('value', ['FS-0001/FR-09']);
+    ref.setInput('labelKey', 'forms.technical_spec.fields.components.columns.requirements');
+    ref.setInput('context', { ...context, options: { '@feature_spec_requirements': [{ value: 'FS-0001/FR-01', label: 'FS-0001 FR-01: Scan the ID card' }] } });
+    ref.setInput('compact', true);
+    fixture.detectChanges();
+    const offered = (fixture.componentInstance as unknown as { choices(s: unknown): { key: string; label: string }[] }).choices({ derived: 'feature_spec_requirements' });
+    expect(offered).toEqual([
+      { key: 'FS-0001/FR-01', label: 'FS-0001 FR-01: Scan the ID card' },
+      { key: 'FS-0001/FR-09', label: 'FS-0001/FR-09' },
+    ]);
+  });
 });

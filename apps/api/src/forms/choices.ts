@@ -20,6 +20,8 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   design_link_kind: ['wireframe', 'mockup', 'prototype', 'other'],
   screen_size: ['phone', 'tablet', 'desktop'],
   accessibility_target: ['wcag22_aa', 'wcag22_aaa', 'other'],
+  interface_direction: ['in', 'out'],
+  risk_impact: ['low', 'medium', 'high'],
 };
 
 export interface ListEntry {
