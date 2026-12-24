@@ -79,6 +79,7 @@ model Tenant {
   adoProjectMappings AdoProjectMapping[]
   githubProjectMappings GitHubProjectMapping[]
   codeLinks CodeLink[]
+  linkChecks LinkCheck[]
 
   @@map("tenants")
 }
@@ -319,6 +320,7 @@ model Item {
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
   codeLinks     CodeLink[]
+  linkChecks    LinkCheck[]
 
   @@unique([tenantId, id])
   @@unique([tenantId, code])
@@ -1133,4 +1135,24 @@ model CodeLink {
 
   @@index([tenantId, projectId])
   @@map("code_links")
+}
+
+/// US-903: whether an outside link of an item (a design file) answered when
+/// last checked. Only the address and the answer are kept, never the content.
+model LinkCheck {
+  tenantId    String   @map("tenant_id") @db.Uuid
+  itemId      String   @map("item_id") @db.Uuid
+  url         String
+  ok          Boolean
+  /// Why it did not answer: NOT_HTTPS, PRIVATE_ADDRESS, NOT_FOUND, TIMEOUT, NO_ANSWER, HTTP_<status>
+  reason      String?
+  status      Int?
+  checkedById String   @map("checked_by") @db.Uuid
+  checkedAt   DateTime @default(now()) @map("checked_at") @db.Timestamptz(3)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+  item   Item   @relation(fields: [tenantId, itemId], references: [tenantId, id])
+
+  @@id([tenantId, itemId, url])
+  @@map("link_checks")
 }

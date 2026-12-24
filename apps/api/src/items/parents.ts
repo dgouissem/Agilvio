@@ -10,6 +10,8 @@ export const FROM_PARENT: Partial<Record<Stage, { parent: Stage; field: string; 
   feature: { parent: 'epic', field: 'parent_epic', many: false },
   functional_spec: { parent: 'feature', field: 'features', many: true },
   user_story: { parent: 'feature', field: 'parent_feature', many: false },
+  // Release 3 (decision Q1).
+  ux_ui_design: { parent: 'feature', field: 'feature', many: false },
 };
 
 /** Stages that can start from an item of this stage, in lifecycle order. */

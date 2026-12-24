@@ -29,10 +29,13 @@ describe('export templates (US-417)', () => {
   });
 
   it.each(TEMPLATES.flatMap((t) => (['en', 'fr'] as const).map((lang) => [t.version, lang, t] as const)))(
-    'template %s in %s names every field of every form',
+    'template %s in %s names every field of every form it knows',
     (_v, lang, template) => {
       const labels = template.labels[lang];
-      const missing = allForms().flatMap((f) => f.fields.filter((field) => !labels.forms[f.key]?.fields[field.key]?.label).map((field) => `${f.key}.${field.key}`));
+      // A form added later is exported with a later template; the latest knows every form.
+      const forms = template === LATEST_TEMPLATE ? allForms() : allForms().filter((f) => labels.forms[f.key]);
+      expect(forms.length).toBeGreaterThan(0);
+      const missing = forms.flatMap((f) => f.fields.filter((field) => !labels.forms[f.key]?.fields[field.key]?.label).map((field) => `${f.key}.${field.key}`));
       expect(missing).toEqual([]);
     },
   );

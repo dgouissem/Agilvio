@@ -133,4 +133,62 @@ describe('FormField', () => {
     const el = render({ key: 'statement', type: 'statement', parts: ['persona', 'need', 'benefit'] });
     expect(el.textContent).toContain('As a new customer, I want to open an account on my phone so that I do not visit a branch.');
   });
+
+  it('offers a screen only the stories chosen in the design (US-902)', () => {
+    const stories = [
+      { value: 'US-0004', label: 'US-0004 Scan my ID card' },
+      { value: 'US-0005', label: 'US-0005 Take a selfie' },
+    ];
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [FormField, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+    });
+    fixture = TestBed.createComponent(FormField);
+    ref = fixture.componentRef;
+    ref.setInput('field', { key: 'stories', type: 'multi_choice', choices: { options: 'covered_stories' } });
+    ref.setInput('labelKey', 'forms.ux_ui_design.fields.screens.columns.stories');
+    ref.setInput('context', { ...context, options: { covered_stories: stories }, data: { covered_stories: ['US-0005'] } });
+    ref.setInput('compact', true);
+    fixture.detectChanges();
+    const offered = (fixture.componentInstance as unknown as { choices(s: unknown): { key: string; label: string }[] }).choices({ options: 'covered_stories' });
+    expect(offered).toEqual([{ key: 'US-0005', label: 'US-0005 Take a selfie' }]);
+  });
+
+  it('shows the last answer of each design link and checks one on request (US-903)', async () => {
+    const asked: string[] = [];
+    const field: FieldDefinition = {
+      key: 'design_links',
+      type: 'repeatable',
+      columns: [
+        { key: 'url', type: 'short_text' },
+        { key: 'kind', type: 'short_text' },
+      ],
+    };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [FormField, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+    });
+    fixture = TestBed.createComponent(FormField);
+    ref = fixture.componentRef;
+    ref.setInput('field', field);
+    ref.setInput('value', [{ url: 'https://www.figma.com/file/abc' }, { url: 'https://old.example/x' }]);
+    ref.setInput('labelKey', 'forms.ux_ui_design.fields.design_links.label');
+    ref.setInput('context', {
+      ...context,
+      linkChecks: { 'https://old.example/x': { url: 'https://old.example/x', ok: false, reason: 'HTTP_404', status: 404, checkedAt: '2027-01-10T10:00:00Z' } },
+      checkLink: async (url: string) => {
+        asked.push(url);
+        return { url, ok: true, reason: null, status: 200, checkedAt: '2027-01-10T10:01:00Z' };
+      },
+    });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Link check');
+    expect(el.textContent).toContain('Answered with error 404');
+    const buttons = [...el.querySelectorAll('button')].filter((b) => b.textContent?.includes('Check link'));
+    expect(buttons).toHaveLength(2);
+    buttons[0].click();
+    await fixture.whenStable();
+    expect(asked).toEqual(['https://www.figma.com/file/abc']);
+  });
 });

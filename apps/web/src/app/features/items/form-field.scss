@@ -114,3 +114,17 @@ table.rows td app-form-field mat-form-field {
   border-left: 3px solid rgba(0, 0, 0, 0.15);
   white-space: pre-line;
 }
+
+.link-check {
+  min-width: 140px;
+  vertical-align: top;
+  padding-top: 8px;
+
+  span {
+    display: block;
+  }
+
+  .bad {
+    color: var(--mat-sys-error);
+  }
+}

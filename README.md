@@ -68,6 +68,7 @@ Backlog: stages 6 to 9 of the lifecycle (UX/UI design, technical specification, 
 | Feature | Stories | State |
 | --- | --- | --- |
 | F13.1 Approvals and roles for the new stages | US-1301 stages 6 to 9 exist with their usual writers (UX/UI Designer; Solution Architect or Tech Lead; Tech Lead; QA Engineer) and default approvers (Product Owner; Solution Architect, or a Tech Lead when the architect wrote it; Solution Architect or another Tech Lead; Product Owner and Tech Lead); US-1302 a company whose rules were published before release 3 keeps them unchanged, sees the new stages marked New, and its next draft gets the default rules for them; Submit in a stage with no rules explains why. Nothing can be created in a new stage until its form is built | Done |
+| F9.1 UX/UI design form | US-901 a UX/UI Designer starts a design from an approved Feature (code UX-0001), with autosave; US-902 screens numbered SCR-01, SCR-02… each showing some of the Feature's approved stories; US-903 design links to any tool, https only, with a "Check link" that asks the public address once and keeps only whether it answered; US-904 Submit checks: every story covered has a screen, no screen shows a story not covered, links are https, a link that did not answer is a warning. Export template 2 adds the form's words | Done |
 
 ## Run it locally
 

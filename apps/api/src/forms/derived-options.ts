@@ -42,6 +42,15 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
     return strings(epic[0]?.data.capabilities).map((c) => ({ value: c, label: c }));
   }
 
+  if (source === 'feature_stories') {
+    // The approved stories of the design's Feature, kept by code (US-0004) so
+    // exports and the trace read the same as the screen (US-901).
+    const featureId = stringOf(data.feature);
+    if (!featureId) return [];
+    const stories = (await approvedData(tx, projectId, 'user_story')).filter((s) => s.data.parent_feature === featureId);
+    return stories.map((s) => ({ value: s.code, label: `${s.code} ${short(s.title)}` }));
+  }
+
   const featureId = stringOf(data.parent_feature);
   if (!featureId) return [];
   const specs = (await approvedData(tx, projectId, 'functional_spec')).filter((s) =>
@@ -80,12 +89,14 @@ async function approvedData(tx: Tx, projectId: string, stage: string, itemId?: s
   const items = await tx.item.findMany({
     where: { projectId, stage, ...(itemId ? { id: itemId } : {}) },
     select: {
+      id: true,
       code: true,
+      title: true,
       versions: { where: { status: 'approved' }, orderBy: { number: 'desc' }, take: 1, select: { data: true } },
     },
     orderBy: { code: 'asc' },
   });
-  return items.flatMap((i) => (i.versions[0] ? [{ code: i.code, data: (i.versions[0].data ?? {}) as Data }] : []));
+  return items.flatMap((i) => (i.versions[0] ? [{ id: i.id, code: i.code, title: i.title, data: (i.versions[0].data ?? {}) as Data }] : []));
 }
 
 function stringOf(v: unknown) {

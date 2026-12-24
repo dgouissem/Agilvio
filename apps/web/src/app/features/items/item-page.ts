@@ -21,7 +21,7 @@ import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
 import { AdoPanel } from './ado-panel';
 import { GitHubPanel } from './github-panel';
 import { CodePanel } from './code-panel';
-import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, ItemDetail, ItemFileInfo, ItemSummary } from '../../core/items.models';
+import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, LinkCheck } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { TITLE_KEY } from './ai-values';
 import { AiPanel } from './ai-panel';
@@ -93,6 +93,8 @@ export class ItemPage {
   protected readonly revision = signal(0);
 
   protected readonly files = signal<ItemFileInfo[]>([]);
+  /** Last answer of each design link (US-903). */
+  protected readonly linkChecks = signal<Record<string, LinkCheck>>({});
   /** Choices from linked items; asked again when a parent link is saved. */
   protected readonly options = signal<Record<string, DerivedOption[]>>({});
   private optionsFor = '';
@@ -163,6 +165,8 @@ export class ItemPage {
     files: this.files(),
     upload: (file) => this.upload(file),
     openFile: (fileId) => this.openFile(fileId),
+    linkChecks: this.linkChecks(),
+    checkLink: this.detail()?.canEdit ? (url) => this.checkLink(url) : undefined,
   }));
   protected readonly readonly = computed(() => !this.detail()?.canEdit);
   /** The saved parent links: records of parents show here too (US-407). */
@@ -199,6 +203,7 @@ export class ItemPage {
       this.choiceLists.set(choices);
       this.show(detail);
       void this.loadAdo(projectId, itemId, detail.form.key);
+      void this.loadLinkChecks(projectId, itemId, detail.form);
     } catch (e) {
       this.loadError.set(errorKey(e));
     }
@@ -561,6 +566,26 @@ export class ItemPage {
     const info = await this.items.upload(this.id(), this.itemId(), file);
     this.files.update((list) => [...list, info]);
     return info;
+  }
+
+  /** Forms with an outside-link table (the design form) show each link's last answer. */
+  private async loadLinkChecks(projectId: string, itemId: string, form: FormDefinition) {
+    this.linkChecks.set({});
+    if (!form.fields.some((f) => f.type === 'repeatable' && f.columns.some((c) => c.key === 'url'))) return;
+    try {
+      const { checks } = await this.items.linkChecks(projectId, itemId);
+      if (projectId === this.id() && itemId === this.itemId()) this.linkChecks.set(Object.fromEntries(checks.map((c) => [c.url, c])));
+    } catch {
+      // The answers are a help; the form works without them.
+    }
+  }
+
+  private async checkLink(url: string): Promise<LinkCheck> {
+    // The link must be saved before the platform may call it.
+    await this.autosave.flush();
+    const answer = await this.items.checkLink(this.id(), this.itemId(), url);
+    this.linkChecks.update((all) => ({ ...all, [answer.url]: answer }));
+    return answer;
   }
 
   private async openFile(fileId: string) {

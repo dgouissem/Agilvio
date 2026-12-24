@@ -4,6 +4,7 @@ import { EPIC_V1 } from './definitions/epic.js';
 import { FEATURE_V1 } from './definitions/feature.js';
 import { FUNCTIONAL_SPEC_V1 } from './definitions/functional-spec.js';
 import { USER_STORY_V1 } from './definitions/user-story.js';
+import { UX_UI_DESIGN_V1 } from './definitions/ux-ui-design.js';
 import type { FormDefinition } from './types.js';
 
 /**
@@ -11,7 +12,7 @@ import type { FormDefinition } from './types.js';
  * version names the definition version it used, so old items keep working
  * after a form changes.
  */
-const ALL: FormDefinition[] = [BUSINESS_REQUEST_V1, EPIC_V1, FEATURE_V1, FUNCTIONAL_SPEC_V1, USER_STORY_V1];
+const ALL: FormDefinition[] = [BUSINESS_REQUEST_V1, EPIC_V1, FEATURE_V1, FUNCTIONAL_SPEC_V1, USER_STORY_V1, UX_UI_DESIGN_V1];
 
 /** Item code prefixes are fixed even before a stage's form exists. */
 export const CODE_PREFIX: Record<Stage, string> = {

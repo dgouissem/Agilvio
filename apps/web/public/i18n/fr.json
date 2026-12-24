@@ -128,7 +128,8 @@
     "CODE_LINK_URL_INVALID": "Ce n’est pas l’adresse d’une pull request ou d’une branche GitHub.",
     "CODE_LINK_NOT_FOUND": "GitHub ne connaît pas cette pull request ou branche (ou l’application ne la voit pas).",
     "CODE_LINK_EXISTS": "C’est déjà lié à cet élément.",
-    "APPROVAL_RULES_MISSING_STAGE": "Cette étape n'a pas encore de règles d'approbation. Demandez à un administrateur de l'entreprise de publier les règles d'approbation."
+    "APPROVAL_RULES_MISSING_STAGE": "Cette étape n'a pas encore de règles d'approbation. Demandez à un administrateur de l'entreprise de publier les règles d'approbation.",
+    "LINK_NOT_SAVED": "Enregistrez le lien dans le formulaire avant de le vérifier."
   },
   "shell": {
     "company": "Entreprise",
@@ -983,6 +984,115 @@
         "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
         "next": "Une fois approuvée, la story part sur le tableau Azure DevOps de l’équipe quand le projet est connecté, prête pour un sprint."
       }
+    },
+    "ux_ui_design": {
+      "title": "Design UX/UI",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "La Feature approuvée dont ce design fait partie."
+        },
+        "covered_stories": {
+          "label": "User stories couvertes",
+          "help": "Les stories approuvées de cette Feature que le design montre. Chacune doit avoir au moins un écran."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Qui utilise ces écrans et ce dont ils ont besoin.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Ce dont il a besoin"
+          },
+          "example": "Nouveau client | Ouvrir un compte en moins de 10 minutes sur son téléphone"
+        },
+        "user_journeys": {
+          "label": "Parcours utilisateur",
+          "help": "Les étapes qu’une personne suit, du début à la fin, y compris les principaux cas d’erreur.",
+          "example": "Accueil, scan de la pièce d’identité, selfie, vérification, confirmation. Si le scan échoue deux fois : proposer un rendez-vous en agence."
+        },
+        "navigation": {
+          "label": "Navigation",
+          "help": "Comment les écrans s’enchaînent : menus, boutons retour, point de départ de chaque parcours.",
+          "example": "Ouvert depuis l’écran d’accueil ; Retour revient à l’étape précédente sans perdre la saisie."
+        },
+        "screens": {
+          "label": "Écrans",
+          "help": "Une ligne par écran. Les numéros (SCR-01, SCR-02…) sont attribués à l’enregistrement et ne changent jamais.",
+          "columns": {
+            "id": "N°",
+            "screen": "Écran",
+            "purpose": "Objectif",
+            "stories": "Stories montrées"
+          },
+          "example": "SCR-01 | Scan de la pièce | Guider la personne pour scanner le recto de la pièce d’identité | US-0004"
+        },
+        "design_links": {
+          "label": "Liens vers le design",
+          "help": "Liens vers les fichiers de design (Figma, Adobe XD, Miro ou tout autre outil), en https uniquement. La plateforme peut vérifier que chaque lien répond ; elle n’ouvre jamais le fichier.",
+          "columns": {
+            "url": "Lien (https)",
+            "kind": "Type",
+            "screen": "Écran (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01"
+        },
+        "interaction": {
+          "label": "Interactions et états",
+          "help": "États de chargement, vide, erreur et succès ; animations et gestes importants.",
+          "example": "Pendant le scan, un anneau de progression s’affiche ; après 20 secondes sans résultat, l’état d’erreur propose de réessayer."
+        },
+        "responsive": {
+          "label": "Tailles d’écran",
+          "help": "Les tailles d’écran que couvre le design."
+        },
+        "accessibility_target": {
+          "label": "Objectif d’accessibilité",
+          "help": "Le niveau que les écrans doivent atteindre."
+        },
+        "accessibility_notes": {
+          "label": "Notes d’accessibilité",
+          "help": "Comment le design atteint l’objectif : contrastes, ordre du focus, alternatives textuelles, taille des zones tactiles.",
+          "example": "Tous les textes ont un contraste d’au moins 4,5:1 ; l’écran caméra donne un guidage vocal aux personnes qui ne voient pas le cadre."
+        },
+        "design_system": {
+          "label": "Design system",
+          "help": "Les composants et styles utilisés, et tout nouveau composant ajouté par ce design.",
+          "example": "Utilise le design system de la banque 3.2 ; ajoute un composant : le cadre de scan de document."
+        },
+        "ux_feedback": {
+          "label": "Retours des utilisateurs",
+          "help": "Ce que les tests ou entretiens ont montré et ce qui a été décidé.",
+          "columns": {
+            "source": "Source",
+            "finding": "Constat",
+            "decision": "Décision"
+          },
+          "example": "Test de couloir, 5 personnes | 3 sur 5 n’ont pas vu le bouton Réessayer | Bouton placé au-dessus de la photo"
+        },
+        "open_questions": {
+          "label": "Questions ouvertes",
+          "help": "Une question bloquante doit être répondue ou fermée avant l’approbation.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Posée à",
+            "answer": "Réponse",
+            "state": "État",
+            "blocking": "Bloque l’approbation"
+          },
+          "example": "Accepte-t-on les cartes abîmées ? | Conformité | Non si la photo est illisible | Répondue | Non"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou ajoutez des liens vers des documents externes."
+        }
+      },
+      "guide": {
+        "purpose": "Un design UX/UI montre comment les personnes utiliseront une Feature : qui elles sont, leurs parcours, les écrans et la façon dont les écrans répondent aux besoins d’accessibilité.",
+        "writer": "Rédigé par un UX Designer pour une Feature approuvée, une fois ses user stories approuvées.",
+        "approver": "Approuvé par le Product Owner selon les règles par défaut.",
+        "tips": "Gardez le vrai design dans votre outil de design et collez ses liens ici. Indiquez pour chaque écran les stories qu’il montre, pour que les relecteurs voient que chaque story a un écran.",
+        "next": "La spécification technique et la stratégie de test s’appuient ensuite sur le design approuvé."
+      }
     }
   },
   "choices": {
@@ -1048,6 +1158,22 @@
       "USD": "USD",
       "GBP": "GBP",
       "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Maquette",
+      "prototype": "Prototype",
+      "other": "Autre"
+    },
+    "screen_size": {
+      "phone": "Téléphone",
+      "tablet": "Tablette",
+      "desktop": "Ordinateur"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 niveau AA",
+      "wcag22_aaa": "WCAG 2.2 niveau AAA",
+      "other": "Autre (précisez dans les notes)"
     }
   },
   "lists": {
@@ -1255,14 +1381,16 @@
       "epic": "Nouvel Epic",
       "feature": "Nouvelle Feature",
       "functional_spec": "Nouvelle spécification fonctionnelle",
-      "user_story": "Nouvelle user story"
+      "user_story": "Nouvelle user story",
+      "ux_ui_design": "Nouveau design UX/UI"
     },
     "start": {
       "label": "Démarrer depuis cet élément",
       "epic": "Nouvel Epic depuis cette demande",
       "feature": "Nouvelle Feature depuis cet Epic",
       "functional_spec": "Nouvelle spécification pour cette Feature",
-      "user_story": "Nouvelle user story pour cette Feature"
+      "user_story": "Nouvelle user story pour cette Feature",
+      "ux_ui_design": "Nouveau design pour cette Feature"
     },
     "derived": {
       "gone": "(plus proposé)",
@@ -1272,11 +1400,26 @@
         "epic_capabilities": "Choisissez d’abord un Epic parent approuvé pour voir ses capacités.",
         "spec_requirements": "Aucune spécification approuvée ne couvre encore la Feature parente.",
         "spec_actors": "Aucune spécification approuvée ne couvre encore la Feature parente.",
-        "spec_rules": "Aucune spécification approuvée ne couvre encore la Feature parente."
+        "spec_rules": "Aucune spécification approuvée ne couvre encore la Feature parente.",
+        "feature_stories": "Choisissez d’abord une Feature approuvée pour voir ses user stories approuvées."
       }
     },
     "statement": "En tant que {{persona}}, je veux {{need}} afin de {{benefit}}.",
-    "statementEmpty": "Remplissez « En tant que », « Je veux » et « Afin de » pour voir la story."
+    "statementEmpty": "Remplissez « En tant que », « Je veux » et « Afin de » pour voir la story.",
+    "linkCheck": {
+      "column": "Vérification du lien",
+      "check": "Vérifier le lien",
+      "checking": "Vérification…",
+      "ok": "A répondu",
+      "reasons": {
+        "NOT_HTTPS": "Pas un lien https",
+        "PRIVATE_ADDRESS": "Pas une adresse publique",
+        "NOT_FOUND": "Adresse introuvable",
+        "TIMEOUT": "Pas de réponse en 5 secondes",
+        "NO_ANSWER": "Pas de réponse",
+        "HTTP": "A répondu avec l’erreur {{status}}"
+      }
+    }
   },
   "checks": {
     "required": "Obligatoire : à remplir avant la soumission.",
@@ -1312,6 +1455,15 @@
       "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
       "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
       "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "La Feature doit être approuvée.",
+      "story_not_in_feature": "Une story couverte n’est pas une story approuvée de cette Feature.",
+      "story_without_screen": "Une story couverte n’a aucun écran. Donnez au moins un écran à chaque story.",
+      "screen_story_not_covered": "Un écran montre une story qui n’est pas dans les stories couvertes.",
+      "link_not_https": "Un lien de design ne commence pas par https://.",
+      "link_unreachable": "Un lien de design n’a pas répondu lors de la dernière vérification. Vérifiez qu’il est partagé avec les relecteurs.",
+      "screen_without_story": "Un écran ne montre aucune story."
     }
   },
   "comments": {

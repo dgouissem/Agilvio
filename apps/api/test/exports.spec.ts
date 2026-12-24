@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { LATEST_TEMPLATE } from '../src/exports/templates/index.js';
 import { addToProjects, apiRoleClient, auditEvents, createCompany, createIssuer, createPerson, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
 const owner = ownerPrisma();
@@ -96,7 +97,7 @@ describe('exporting an item (US-415)', () => {
   it('writes a Markdown file that states project, item, version, language, date and approval status', async () => {
     const res = await http().post(exportsUrl()).set(as(paula)).send({ itemId: approved.id, language: 'en' }).expect(201);
     const md: string = res.body.content;
-    expect(res.body).toMatchObject({ scope: 'item', stage: 'business_request', itemId: approved.id, language: 'en', templateVersion: 1 });
+    expect(res.body).toMatchObject({ scope: 'item', stage: 'business_request', itemId: approved.id, language: 'en', templateVersion: LATEST_TEMPLATE.version });
     expect(res.body.fileName).toBe(`${approved.code}-v1-en.md`);
     expect(md).toContain(`# ${approved.code} Mobile account opening`);
     expect(md).toContain(`| Project | MOB Acme MOB |`);
@@ -190,10 +191,10 @@ describe('kept exports (US-417)', () => {
     const made = (await http().post(exportsUrl()).set(as(paula)).send({ itemId: approved.id, language: 'en' }).expect(201)).body;
     const again = (await http().get(`${exportsUrl()}/${made.id}`).set(as(dev)).expect(200)).body;
     expect(again.content).toBe(made.content);
-    expect(again.templateVersion).toBe(1);
+    expect(again.templateVersion).toBe(LATEST_TEMPLATE.version);
     expect(again.sha256).toBe(createHash('sha256').update(made.content).digest('hex'));
     const list = (await http().get(`${exportsUrl()}?itemId=${approved.id}`).set(as(paula)).expect(200)).body;
-    expect(list[0]).toMatchObject({ id: made.id, templateVersion: 1, createdByName: 'Paula Owner' });
+    expect(list[0]).toMatchObject({ id: made.id, templateVersion: LATEST_TEMPLATE.version, createdByName: 'Paula Owner' });
     expect(list[0].content).toBeUndefined();
     await http().get(`${exportsUrl()}/${made.id}`).set(as(gus, globex.tenantId)).expect(404);
   });

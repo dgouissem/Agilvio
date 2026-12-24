@@ -19,12 +19,20 @@ export type ChoiceListKey =
   | 'actor_kind'
   | 'nfr_category'
   | 'question_state'
-  | 'currency';
+  | 'currency'
+  | 'design_link_kind'
+  | 'screen_size'
+  | 'accessibility_target';
 
 /** Lists each company edits itself (US-204). */
 export type TenantListKey = 'strategic_goals' | 'definition_of_ready';
 
-export type ChoiceSource = { list: ChoiceListKey } | { tenantList: TenantListKey };
+/**
+ * Where a choice's entries come from: a platform list, a company list, or
+ * the choices a derived_choice field of the same form offers (a screen picks
+ * among the Feature's stories, US-902).
+ */
+export type ChoiceSource = { list: ChoiceListKey } | { tenantList: TenantListKey } | { options: string };
 
 /** What "Required" means for Submit (enforced by the checks of F2.3). */
 export interface Requirement {
@@ -50,6 +58,8 @@ export type ColumnField =
   | (Base & { type: 'short_text'; maxLength?: number })
   | (Base & { type: 'long_text'; maxLength?: number })
   | (Base & { type: 'choice'; choices: ChoiceSource })
+  /** Several choices; in a table cell too, such as the stories a screen serves. */
+  | (Base & { type: 'multi_choice'; choices: ChoiceSource })
   | (Base & { type: 'number'; min?: number; max?: number; integer?: boolean })
   | (Base & { type: 'date' })
   | (Base & { type: 'person' })
@@ -62,11 +72,10 @@ export type ColumnField =
  * capabilities, or the requirements, actors and rules of the approved
  * functional specifications covering the parent Feature.
  */
-export type DerivedSource = 'epic_capabilities' | 'spec_requirements' | 'spec_actors' | 'spec_rules';
+export type DerivedSource = 'epic_capabilities' | 'spec_requirements' | 'spec_actors' | 'spec_rules' | 'feature_stories';
 
 export type FieldDefinition =
   | ColumnField
-  | (Base & { type: 'multi_choice'; choices: ChoiceSource })
   /** Free words for filtering, such as "regulatory". */
   | (Base & { type: 'tags' })
   /** Several project members. */

@@ -1,6 +1,7 @@
 /** Mirrors apps/api/src/forms/types.ts: the form definitions the API serves. */
 
-export type ChoiceSource = { list: string } | { tenantList: string };
+/** options: the choices offered by a derived_choice field of the same form, limited to those chosen there. */
+export type ChoiceSource = { list: string } | { tenantList: string } | { options: string };
 
 interface Base {
   key: string;
@@ -15,6 +16,7 @@ export type ColumnField =
   | (Base & { type: 'short_text'; maxLength?: number })
   | (Base & { type: 'long_text'; maxLength?: number })
   | (Base & { type: 'choice'; choices: ChoiceSource })
+  | (Base & { type: 'multi_choice'; choices: ChoiceSource })
   | (Base & { type: 'number'; min?: number; max?: number; integer?: boolean })
   | (Base & { type: 'date' })
   | (Base & { type: 'person' })
@@ -24,7 +26,6 @@ export type ColumnField =
 
 export type FieldDefinition =
   | ColumnField
-  | (Base & { type: 'multi_choice'; choices: ChoiceSource })
   | (Base & { type: 'tags' })
   | (Base & { type: 'people' })
   | (Base & { type: 'link'; target: string; many: boolean })
@@ -207,4 +208,17 @@ export interface FieldContext {
   files?: ItemFileInfo[];
   upload?: (file: File) => Promise<ItemFileInfo>;
   openFile?: (fileId: string) => Promise<void>;
+  /** Last answer of each outside link, by address (US-903). */
+  linkChecks?: Record<string, LinkCheck>;
+  /** Ask once whether a saved link answers; absent when the person can't edit. */
+  checkLink?: (url: string) => Promise<LinkCheck>;
+}
+
+/** Whether a design link answered when last checked (US-903). */
+export interface LinkCheck {
+  url: string;
+  ok: boolean;
+  reason: string | null;
+  status: number | null;
+  checkedAt: string;
 }

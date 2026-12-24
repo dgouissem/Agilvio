@@ -322,6 +322,8 @@ export class ItemsService {
       : [];
     const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
     const options = optionValues(await derivedOptions(tx, projectId, form, data));
+    // US-903: links that did not answer when last checked.
+    const failed = await tx.linkCheck.findMany({ where: { itemId: item.id, ok: false }, select: { url: true } });
     return runChecks(form, {
       data,
       ownerId: item.ownerId,
@@ -330,6 +332,7 @@ export class ItemsService {
       tenantLists: listKeys(lists),
       options,
       today: new Date(),
+      unreachable: new Set(failed.map((f) => f.url)),
     });
   }
 
@@ -452,7 +455,7 @@ function listKeys(lists: TenantLists): Record<TenantListKey, string[]> {
   >;
 }
 
-function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
+export function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {
   const result = schema.safeParse(raw);
   if (!result.success) {
     throw new BadRequestException({
