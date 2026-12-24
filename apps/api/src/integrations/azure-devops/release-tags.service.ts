@@ -8,6 +8,7 @@ import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import type { AdoClient } from './ado-client.js';
 import { AzureDevOpsService } from './azure-devops.service.js';
+import { mappingInUse } from '../project-tools/tools.js';
 
 const SYSTEM = 'azure_devops';
 const TAGS = 'System.Tags';
@@ -37,7 +38,7 @@ export class AdoReleaseTagsService {
 
   /** Called in the release's approval transaction, after its items are marked. */
   async onApproved(tx: Tx, ctx: TenantContext, release: { id: string; projectId: string }, version: number) {
-    const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: release.projectId }, select: { connection: { select: { status: true } } } });
+    const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(release.projectId, SYSTEM), select: { connection: { select: { status: true } } } });
     if (mapping?.connection.status !== 'active') return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: release.projectId,
@@ -56,7 +57,7 @@ export class AdoReleaseTagsService {
     const { release, refs, mapping } = await this.db.withTenant(ctx, async (tx) => {
       const release = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, code: true } });
       const rows = await tx.itemRelease.findMany({ where: { releaseId: job.itemId! }, select: { itemId: true, releaseName: true } });
-      const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: job.projectId }, select: { adoProjectId: true, adoProjectName: true } });
+      const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(job.projectId, SYSTEM), select: { adoProjectId: true, adoProjectName: true } });
       const refs = await tx.externalReference.findMany({ where: { itemId: { in: rows.map((r) => r.itemId) }, system: SYSTEM }, select: { externalId: true, externalProject: true } });
       return { release: release && { ...release, name: rows[0]?.releaseName ?? release.code }, refs, mapping };
     });

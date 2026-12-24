@@ -103,7 +103,7 @@
             </dl>
           }
           @if (j.status === 'resolved') {
-            <p class="meta">{{ t('sync.resolvedBy', { name: j.resolvedByName ?? '', note: j.resolutionNote ?? '' }) }}</p>
+            <p class="meta">{{ t('sync.resolvedBy', { name: j.resolvedByName ?? '', note: j.resolutionNote === 'TOOL_CHANGED' ? t('sync.toolChanged') : (j.resolutionNote ?? '') }) }}</p>
           }
           @if (j.status === 'failed') {
             @if (fixing() === j.id) {

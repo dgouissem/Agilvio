@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -20,6 +20,8 @@ import { errorKey } from '../../core/projects.api';
 })
 export class AzureDevOpsSection {
   private readonly api = inject(AzureDevOpsApi);
+  /** The connection was saved, tested or switched off. */
+  readonly changed = output<void>();
   protected readonly connection = signal<AdoConnection | null>(null);
   protected readonly loaded = signal(false);
   protected readonly organizationUrl = signal('');
@@ -76,6 +78,7 @@ export class AzureDevOpsSection {
     this.testResult.set(null);
     try {
       await fn();
+      this.changed.emit();
     } catch (e) {
       this.message.set({ kind: 'error', key: errorKey(e) });
     } finally {

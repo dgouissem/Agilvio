@@ -13,6 +13,8 @@ import { AdoSendService } from './azure-devops/send.service.js';
 import { AdoTasksService } from './azure-devops/tasks.service.js';
 import { AdoDefectsService } from './azure-devops/defects.service.js';
 import { AdoReleaseTagsService } from './azure-devops/release-tags.service.js';
+import { ProjectToolsController } from './project-tools/project-tools.controller.js';
+import { ProjectToolsService } from './project-tools/project-tools.service.js';
 import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
 import { FakeGitHubClient } from './github/fake-github-client.js';
@@ -27,8 +29,9 @@ import { ListsService } from '../forms/lists.service.js';
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
   imports: [TenancyModule],
-  controllers: [AzureDevOpsController, SyncJobsController, GitHubController],
+  controllers: [ProjectToolsController, AzureDevOpsController, SyncJobsController, GitHubController],
   providers: [
+    ProjectToolsService,
     AzureDevOpsService,
     AdoSendService,
     AdoTasksService,

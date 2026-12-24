@@ -248,7 +248,7 @@ describe('US-609 an edit in Azure DevOps to approved content', () => {
     await decide(epic.id, proposal.id, paula.token, 'keep_approved').expect(200);
     await jobs.runDue();
     expect(workItem(id).fields['System.Title']).toBe('Digital onboarding');
-    const kept = await asOwner((tx) => tx.adoProposal.findUniqueOrThrow({ where: { id: proposal.id } }));
+    const kept = await asOwner((tx) => tx.toolProposal.findUniqueOrThrow({ where: { id: proposal.id } }));
     expect(kept).toMatchObject({ status: 'kept_approved', fields: { title: { sent: 'Digital onboarding', now: 'Renamed on the board' } } });
     await pull();
     expect((await adoOf(mob, epic.id)).proposal).toBeNull();
@@ -263,7 +263,7 @@ describe('US-609 an edit in Azure DevOps to approved content', () => {
     await http().post(`${itemUrl(mob, epic.id)}/reopen`).set(as(paula.token)).send({}).expect(201);
     await approve(mob, epic.id, { objective: 'Open accounts online, phase 1.' });
     await jobs.runDue();
-    expect((await asOwner((tx) => tx.adoProposal.findUniqueOrThrow({ where: { id: open.id } }))).status).toBe('superseded');
+    expect((await asOwner((tx) => tx.toolProposal.findUniqueOrThrow({ where: { id: open.id } }))).status).toBe('superseded');
     expect(workItem(id).fields['Microsoft.VSTS.Common.Priority']).toBe(2);
   });
 });

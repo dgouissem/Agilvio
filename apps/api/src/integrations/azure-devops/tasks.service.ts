@@ -9,6 +9,7 @@ import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import { AdoError, PARENT_LINK, workItemApiUrl, workItemUrl, type AdoClient, type AdoTarget, type AdoWorkItem, type PatchOp } from './ado-client.js';
 import { AzureDevOpsService } from './azure-devops.service.js';
 import { escapeHtml, identityTag } from './content.js';
+import { mappingInUse } from '../project-tools/tools.js';
 
 const SYSTEM = 'azure_devops';
 const PLAN_STAGE = 'development_preparation';
@@ -104,7 +105,7 @@ export class AdoTasksService {
   /** Called in the approval's transaction: one job per plan version, when the project sends tasks. */
   async onApproved(tx: Tx, ctx: TenantContext, item: { id: string; projectId: string; stage: string }, version: number) {
     if (item.stage !== PLAN_STAGE) return null;
-    const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: item.projectId }, select: { taskType: true, connection: { select: { status: true } } } });
+    const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(item.projectId, SYSTEM), select: { taskType: true, connection: { select: { status: true } } } });
     if (mapping?.connection.status !== 'active' || !mapping.taskType) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: item.projectId,
@@ -121,7 +122,7 @@ export class AdoTasksService {
     const ctx = job.ctx;
     if (!job.itemId) throw new SyncError('NO_ITEM', 'The job names no item.', false);
     const loaded = await this.db.withTenant(ctx, async (tx) => {
-      const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: job.projectId } });
+      const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(job.projectId, SYSTEM) });
       const plan = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, code: true, stage: true, projectId: true } });
       const version = plan && (await tx.itemVersion.findFirst({ where: { itemId: plan.id, status: 'approved' }, orderBy: { number: 'desc' } }));
       return { mapping, plan, version };
@@ -143,7 +144,7 @@ export class AdoTasksService {
     const tasks = planTasks(version.data);
     const language = version.contentLanguage === 'fr' ? 'fr' : 'en';
     const link = `${this.config.WEB_ORIGIN}/projects/${plan.projectId}/items/${plan.id}`;
-    const rows = await this.db.withTenant(ctx, (tx) => tx.adoTask.findMany({ where: { planId: plan.id } }));
+    const rows = await this.db.withTenant(ctx, (tx) => tx.toolTask.findMany({ where: { system: SYSTEM, planId: plan.id } }));
     const byKey = new Map(rows.map((r) => [r.taskKey, r]));
     let states: string[] | null = null;
     const statesOf = async () => (states ??= await this.ado.workItemTypeStates(target, mapping.adoProjectId, type.name));
@@ -212,7 +213,7 @@ export class AdoTasksService {
         how = 'tag';
       }
       await this.db.withTenant(ctx, async (tx) => {
-        await tx.adoTask.update({ where: { id: row.id }, data: { removedAt: new Date(), removedHow: how } });
+        await tx.toolTask.update({ where: { id: row.id }, data: { removedAt: new Date(), removedHow: how } });
         await this.audit.record(tx, {
           tenantId: ctx.tenantId,
           actorUserId: null,
@@ -306,9 +307,9 @@ export class AdoTasksService {
       removedHow: null,
       ...this.board(wi),
     };
-    await tx.adoTask.upsert({
-      where: { tenantId_planId_taskKey: { tenantId: ctx.tenantId, planId: plan.id, taskKey: task.key } },
-      create: { tenantId: ctx.tenantId, projectId: plan.projectId, planId: plan.id, taskKey: task.key, ...data },
+    await tx.toolTask.upsert({
+      where: { tenantId_planId_taskKey_system: { system: SYSTEM, tenantId: ctx.tenantId, planId: plan.id, taskKey: task.key } },
+      create: { tenantId: ctx.tenantId, system: SYSTEM, projectId: plan.projectId, planId: plan.id, taskKey: task.key, ...data },
       update: data,
     });
   }
@@ -326,7 +327,7 @@ export class AdoTasksService {
 
   /** US-1106: reads the tasks of a project back; called by the project's read-back job. */
   async readBack(ctx: TenantContext, projectId: string, adoProjectId: string, target: AdoTarget) {
-    const rows = await this.db.withTenant(ctx, (tx) => tx.adoTask.findMany({ where: { projectId, externalProject: adoProjectId }, select: { id: true, workItemId: true, adoRev: true, missing: true } }));
+    const rows = await this.db.withTenant(ctx, (tx) => tx.toolTask.findMany({ where: { system: SYSTEM, projectId, externalProject: adoProjectId }, select: { id: true, workItemId: true, adoRev: true, missing: true } }));
     if (!rows.length) return { read: 0, changed: 0, missing: 0 };
     const found = new Map<number, AdoWorkItem>();
     for (let i = 0; i < rows.length; i += 200) {
@@ -339,11 +340,11 @@ export class AdoTasksService {
         const wi = found.get(row.workItemId);
         if (!wi) {
           missing++;
-          if (!row.missing) await tx.adoTask.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
+          if (!row.missing) await tx.toolTask.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
           continue;
         }
         if (row.adoRev !== wi.rev) changed++;
-        await tx.adoTask.update({ where: { id: row.id }, data: { ...this.board(wi), readAt: new Date(), missing: false } });
+        await tx.toolTask.update({ where: { id: row.id }, data: { ...this.board(wi), readAt: new Date(), missing: false } });
       }
     });
     return { read: found.size, changed, missing };
@@ -351,8 +352,8 @@ export class AdoTasksService {
 
   /** The tasks of a plan as the board shows them (US-1106), for the plan's page. */
   forPlan(tx: Tx, planId: string) {
-    return tx.adoTask.findMany({
-      where: { planId },
+    return tx.toolTask.findMany({
+      where: { system: SYSTEM, planId },
       orderBy: { taskKey: 'asc' },
       select: {
         taskKey: true,

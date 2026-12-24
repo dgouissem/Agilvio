@@ -195,10 +195,10 @@ describe('an implementation record through the API (US-1401, US-1402)', () => {
         data: [pull(story.id, 41, 'merged', 'Upload screen'), pull(plan.id, 42, 'open', 'Upload limits'), pull(story.id, 40, 'closed', 'First try')],
       });
       const sent = { tenantId: acme.tenantId, projectId: project, planId: plan.id, url: 'https://dev.azure.com/x', externalProject: 'Mobile', sentVersion: 1, sentAt: new Date() };
-      await tx.adoTask.createMany({
+      await tx.toolTask.createMany({
         data: [
-          { ...sent, taskKey: 'TSK-01', title: 'Upload screen', workItemId: 501, adoState: 'Closed' },
-          { ...sent, taskKey: 'TSK-02', title: 'Docs', workItemId: 502, adoState: 'Active', adoRemainingWork: 2 },
+          { ...sent, system: 'azure_devops', taskKey: 'TSK-01', title: 'Upload screen', workItemId: 501, adoState: 'Closed' },
+          { ...sent, system: 'azure_devops', taskKey: 'TSK-02', title: 'Docs', workItemId: 502, adoState: 'Active', adoRemainingWork: 2 },
         ],
       });
     });

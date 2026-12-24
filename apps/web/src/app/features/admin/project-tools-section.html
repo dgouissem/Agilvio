@@ -1,0 +1,22 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">{{ t('tools.title') }}</h2>
+    <p>{{ t('tools.intro') }}</p>
+    @if (tools(); as list) {
+      <ul class="tools">
+        @for (x of list; track x.tool) {
+          <li>
+            <strong>{{ t('tools.names.' + x.tool) }}</strong>
+            <span class="state" [class.error]="x.state === 'needs_attention'">{{ t(x.available ? 'tools.states.' + x.state : 'tools.notAvailable') }}</span>
+            @if (x.tool === 'azure_devops') {
+              <a href="/settings#ado-heading" (click)="$event.preventDefault(); show('ado-heading')">{{ t(x.state === 'not_connected' ? 'tools.connect' : 'tools.manage', { tool: t('tools.names.' + x.tool) }) }}</a>
+            }
+          </li>
+        }
+      </ul>
+    }
+    @if (error(); as e) {
+      <p role="alert" class="error">{{ t(e) }}</p>
+    }
+  </section>
+</ng-container>

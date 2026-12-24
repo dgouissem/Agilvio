@@ -36,7 +36,7 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
   if (!runs.length) return [];
   const byId = new Map(items.map((i) => [i.id, i]));
   const storyByCode = new Map(items.filter((i) => i.stage === 'user_story').map((i) => [i.code, i.id]));
-  const bugs = await tx.adoDefect.findMany({
+  const bugs = await tx.toolDefect.findMany({
     where: { runId: { in: runs.map((r) => r.id) }, removedAt: null },
     select: { runId: true, defectKey: true, workItemId: true, url: true, adoState: true },
   });

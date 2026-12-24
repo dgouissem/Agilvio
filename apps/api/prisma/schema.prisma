@@ -72,15 +72,15 @@ model Tenant {
   itemLinks          ItemLink[]
   exports            Export[]
   agentHandoffs AgentHandoff[]
-  adoProposals AdoProposal[]
+  toolProposals ToolProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
-  adoProjectMappings AdoProjectMapping[]
+  toolMappings ToolMapping[]
   githubProjectMappings GitHubProjectMapping[]
   codeLinks CodeLink[]
-  adoTasks AdoTask[]
-  adoDefects AdoDefect[]
+  toolTasks ToolTask[]
+  toolDefects ToolDefect[]
   itemReleases ItemRelease[]
   linkChecks LinkCheck[]
 
@@ -159,6 +159,8 @@ model Project {
   language  Language?
   /// AI may be used in this project when the company has it on (US-503).
   aiEnabled Boolean  @default(true) @map("ai_enabled")
+  /// US-1802: where approved items go: azure_devops | jira | github_issues; null: nowhere.
+  projectTool String? @map("project_tool")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   tenant     Tenant              @relation(fields: [tenantId], references: [id])
@@ -167,14 +169,14 @@ model Project {
   records    ProjectRecord[]
   exports    Export[]
   agentHandoffs AgentHandoff[]
-  adoProposals AdoProposal[]
+  toolProposals ToolProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
-  adoMapping AdoProjectMapping?
+  toolMappings ToolMapping[]
   githubMapping GitHubProjectMapping?
   codeLinks CodeLink[]
-  adoTasks AdoTask[]
-  adoDefects AdoDefect[]
+  toolTasks ToolTask[]
+  toolDefects ToolDefect[]
   itemReleases ItemRelease[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
@@ -321,15 +323,15 @@ model Item {
   linksIn  ItemLink[]   @relation("linkTo")
   exports  Export[]
   agentHandoffs AgentHandoff[]
-  adoProposals AdoProposal[]
+  toolProposals ToolProposal[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
   codeLinks     CodeLink[]
-  adoTasks      AdoTask[]
-  adoDefects    AdoDefect[]
+  toolTasks      ToolTask[]
+  toolDefects    ToolDefect[]
   releasedIn    ItemRelease[] @relation("releasedItem")
   releaseItems  ItemRelease[] @relation("releaseOf")
   linkChecks    LinkCheck[]
@@ -927,7 +929,7 @@ model IntegrationConnection {
   updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   tenant   Tenant              @relation(fields: [tenantId], references: [id])
-  mappings       AdoProjectMapping[]
+  mappings       ToolMapping[]
   githubMappings GitHubProjectMapping[]
 
   @@unique([tenantId, kind])
@@ -935,14 +937,18 @@ model IntegrationConnection {
   @@map("integration_connections")
 }
 
-/// US-602: where a platform project's items land in Azure DevOps.
-model AdoProjectMapping {
+/// US-602, US-1803: where a platform project's items land in a tool; one per tool,
+/// so changing tool keeps the old one. The ado* names here and below are the
+/// tool's in general; the code of each tool gives them its own words.
+model ToolMapping {
   id             String   @id @default(uuid()) @db.Uuid
   tenantId       String   @map("tenant_id") @db.Uuid
   projectId      String   @map("project_id") @db.Uuid
+  /// azure_devops | jira | github_issues
+  system           String
   connectionId   String   @map("connection_id") @db.Uuid
-  adoProjectId   String   @map("ado_project_id")
-  adoProjectName String   @map("ado_project_name")
+  adoProjectId   String   @map("external_project_id")
+  adoProjectName String   @map("external_project_name")
   areaPath       String   @map("area_path")
   /// agile | scrum | custom
   process        String
@@ -962,8 +968,8 @@ model AdoProjectMapping {
   project    Project               @relation(fields: [tenantId, projectId], references: [tenantId, id])
   connection IntegrationConnection @relation(fields: [tenantId, connectionId], references: [tenantId, id])
 
-  @@unique([tenantId, projectId])
-  @@map("ado_project_mappings")
+  @@unique([tenantId, projectId, system])
+  @@map("tool_project_mappings")
 }
 
 /// US-702: where a project's documents live on GitHub.
@@ -1056,13 +1062,13 @@ model ExternalReference {
   /// The platform-owned values as last sent, to spot an edit made in Azure DevOps.
   sentFields      Json?     @map("sent_fields")
   /// US-608: read back from Azure DevOps; shown apart from the platform status.
-  adoRev          Int?      @map("ado_rev")
-  adoState        String?   @map("ado_state")
-  adoSprint       String?   @map("ado_sprint")
-  adoAssignee     String?   @map("ado_assignee")
-  adoEffort       Float?    @map("ado_effort")
-  adoRemainingWork Float?   @map("ado_remaining_work")
-  adoChangedAt    DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  adoRev          Int?      @map("board_rev")
+  adoState        String?   @map("board_state")
+  adoSprint       String?   @map("board_sprint")
+  adoAssignee     String?   @map("board_assignee")
+  adoEffort       Float?    @map("board_effort")
+  adoRemainingWork Float?   @map("board_remaining_work")
+  adoChangedAt    DateTime? @map("board_changed_at") @db.Timestamptz(3)
   readAt          DateTime? @map("read_at") @db.Timestamptz(3)
   /// The work item is gone (deleted or moved out of reach).
   missing         Boolean   @default(false)
@@ -1092,13 +1098,15 @@ model ExternalReference {
 
 /// US-609: an edit made in Azure DevOps to a platform-owned field, waiting
 /// for the owner: a new version from it, or the approved text put back.
-model AdoProposal {
+model ToolProposal {
   id              String    @id @default(uuid()) @db.Uuid
   tenantId        String    @map("tenant_id") @db.Uuid
   projectId       String    @map("project_id") @db.Uuid
+  /// azure_devops | jira | github_issues
+  system           String
   itemId          String    @map("item_id") @db.Uuid
   workItemId      String    @map("work_item_id")
-  adoRev          Int       @map("ado_rev")
+  adoRev          Int       @map("board_rev")
   /// Display name in Azure DevOps of who changed it.
   changedBy       String?   @map("changed_by")
   changedAt       DateTime? @map("changed_at") @db.Timestamptz(3)
@@ -1118,7 +1126,7 @@ model AdoProposal {
   item    Item    @relation(fields: [tenantId, itemId], references: [tenantId, id])
 
   @@index([tenantId, itemId, status])
-  @@map("ado_proposals")
+  @@map("tool_proposals")
 }
 
 /// US-707/US-708: a branch or pull request linked to an item, found by the
@@ -1126,10 +1134,12 @@ model AdoProposal {
 /// A removed link stays dismissed so the next search does not add it again.
 /// US-1105 to US-1107: a task of an approved development plan (TSK-01) and its
 /// Azure DevOps work item. Never deleted: a dropped task is marked removed.
-model AdoTask {
+model ToolTask {
   id               String    @id @default(uuid()) @db.Uuid
   tenantId         String    @map("tenant_id") @db.Uuid
   projectId        String    @map("project_id") @db.Uuid
+  /// azure_devops | jira | github_issues
+  system           String
   planId           String    @map("plan_id") @db.Uuid
   taskKey          String    @map("task_key")
   title            String
@@ -1142,11 +1152,11 @@ model AdoTask {
   /// state: moved to Removed; tag: the process has no Removed state.
   removedHow       String?   @map("removed_how")
   /// US-1106: read back; Azure DevOps is in charge of these.
-  adoRev           Int?      @map("ado_rev")
-  adoState         String?   @map("ado_state")
-  adoAssignee      String?   @map("ado_assignee")
-  adoRemainingWork Float?    @map("ado_remaining_work")
-  adoChangedAt     DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  adoRev           Int?      @map("board_rev")
+  adoState         String?   @map("board_state")
+  adoAssignee      String?   @map("board_assignee")
+  adoRemainingWork Float?    @map("board_remaining_work")
+  adoChangedAt     DateTime? @map("board_changed_at") @db.Timestamptz(3)
   readAt           DateTime? @map("read_at") @db.Timestamptz(3)
   missing          Boolean   @default(false)
   createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -1156,16 +1166,18 @@ model AdoTask {
   project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
   plan    Item    @relation(fields: [tenantId, planId], references: [tenantId, id])
 
-  @@unique([tenantId, planId, taskKey])
+  @@unique([tenantId, planId, taskKey, system])
   @@index([tenantId, projectId])
-  @@map("ado_tasks")
+  @@map("tool_tasks")
 }
 
 /// Release 4, F15.2: a defect of a QA validation (DEF-01) and its Azure DevOps Bug.
-model AdoDefect {
+model ToolDefect {
   id              String    @id @default(uuid()) @db.Uuid
   tenantId        String    @map("tenant_id") @db.Uuid
   projectId       String    @map("project_id") @db.Uuid
+  /// azure_devops | jira | github_issues
+  system           String
   runId           String    @map("run_id") @db.Uuid
   defectKey       String    @map("defect_key")
   title           String
@@ -1182,10 +1194,10 @@ model AdoDefect {
   sentAt          DateTime  @map("sent_at") @db.Timestamptz(3)
   removedAt       DateTime? @map("removed_at") @db.Timestamptz(3)
   /// US-1506: read back; Azure DevOps is in charge of these.
-  adoRev          Int?      @map("ado_rev")
-  adoState        String?   @map("ado_state")
-  adoAssignee     String?   @map("ado_assignee")
-  adoChangedAt    DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  adoRev          Int?      @map("board_rev")
+  adoState        String?   @map("board_state")
+  adoAssignee     String?   @map("board_assignee")
+  adoChangedAt    DateTime? @map("board_changed_at") @db.Timestamptz(3)
   readAt          DateTime? @map("read_at") @db.Timestamptz(3)
   missing         Boolean   @default(false)
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
@@ -1195,9 +1207,9 @@ model AdoDefect {
   project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
   run     Item    @relation(fields: [tenantId, runId], references: [tenantId, id])
 
-  @@unique([tenantId, runId, defectKey])
+  @@unique([tenantId, runId, defectKey, system])
   @@index([tenantId, projectId])
-  @@map("ado_defects")
+  @@map("tool_defects")
 }
 
 /// Release 4, F16.2 (US-1607): an item that went out in an approved release.

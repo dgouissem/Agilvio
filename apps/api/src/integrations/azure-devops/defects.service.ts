@@ -11,6 +11,7 @@ import { PARENT_LINK, workItemApiUrl, workItemUrl, type AdoClient, type AdoTarge
 import { AzureDevOpsService } from './azure-devops.service.js';
 import { escapeHtml, identityTag } from './content.js';
 import { REMOVED_TAG } from './tasks.service.js';
+import { mappingInUse } from '../project-tools/tools.js';
 
 const SYSTEM = 'azure_devops';
 export const RUN_STAGE = 'qa_validation';
@@ -108,10 +109,10 @@ export class AdoDefectsService {
     const was = JSON.stringify(runDefects(before));
     const now = runDefects(after);
     if (was === JSON.stringify(now)) return null;
-    const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: item.projectId }, select: { bugType: true, connection: { select: { status: true } } } });
+    const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(item.projectId, SYSTEM), select: { bugType: true, connection: { select: { status: true } } } });
     if (mapping?.connection.status !== 'active' || !mapping.bugType) return null;
     // A defect taken out still needs its Bug marked, so an empty list is sent too, once something was sent.
-    if (!now.length && !(await tx.adoDefect.count({ where: { runId: item.id, removedAt: null } }))) return null;
+    if (!now.length && !(await tx.toolDefect.count({ where: { system: SYSTEM, runId: item.id, removedAt: null } }))) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: item.projectId,
       itemId: item.id,
@@ -129,7 +130,7 @@ export class AdoDefectsService {
     const ctx = job.ctx;
     if (!job.itemId) throw new SyncError('NO_ITEM', 'The job names no item.', false);
     const { mapping, run, version, strategy } = await this.db.withTenant(ctx, async (tx) => {
-      const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: job.projectId } });
+      const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(job.projectId, SYSTEM) });
       const run = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, code: true, stage: true, projectId: true } });
       const version = run && (await tx.itemVersion.findFirst({ where: { itemId: run.id }, orderBy: { number: 'desc' }, select: { data: true, contentLanguage: true } }));
       const strategyId = str((version?.data as Record<string, unknown> | null)?.strategy);
@@ -144,7 +145,7 @@ export class AdoDefectsService {
 
     const data = (version.data ?? {}) as Record<string, unknown>;
     const defects = runDefects(data);
-    const rows = await this.db.withTenant(ctx, (tx) => tx.adoDefect.findMany({ where: { runId: run.id } }));
+    const rows = await this.db.withTenant(ctx, (tx) => tx.toolDefect.findMany({ where: { system: SYSTEM, runId: run.id } }));
     const byKey = new Map(rows.map((r) => [r.defectKey, r]));
     const kept = new Set(defects.map((d) => d.key));
     const dropped = rows.filter((r) => !kept.has(r.defectKey) && !r.removedAt && r.externalProject === mapping.adoProjectId);
@@ -216,7 +217,7 @@ export class AdoDefectsService {
       const current = await this.ado.getWorkItems(target, [row.workItemId]);
       const tags = tagsOf(current[0]?.fields[F.tags]);
       if (current[0] && !tags.includes(REMOVED_TAG)) await this.ado.updateWorkItem(target, row.workItemId, [{ op: 'add', path: `/fields/${F.tags}`, value: [...tags, REMOVED_TAG].join('; ') }]);
-      await this.db.withTenant(ctx, (tx) => tx.adoDefect.update({ where: { id: row.id }, data: { removedAt: new Date() } }));
+      await this.db.withTenant(ctx, (tx) => tx.toolDefect.update({ where: { id: row.id }, data: { removedAt: new Date() } }));
       counts.removed++;
     }
 
@@ -314,9 +315,9 @@ export class AdoDefectsService {
       removedAt: null,
       ...this.board(wi),
     };
-    await tx.adoDefect.upsert({
-      where: { tenantId_runId_defectKey: { tenantId: ctx.tenantId, runId: run.id, defectKey: d.key } },
-      create: { tenantId: ctx.tenantId, projectId: run.projectId, runId: run.id, defectKey: d.key, ...data },
+    await tx.toolDefect.upsert({
+      where: { tenantId_runId_defectKey_system: { system: SYSTEM, tenantId: ctx.tenantId, runId: run.id, defectKey: d.key } },
+      create: { tenantId: ctx.tenantId, system: SYSTEM, projectId: run.projectId, runId: run.id, defectKey: d.key, ...data },
       update: data,
     });
   }
@@ -333,7 +334,7 @@ export class AdoDefectsService {
 
   /** US-1506: reads a project's Bugs back; called by the project's read-back job. */
   async readBack(ctx: TenantContext, projectId: string, adoProjectId: string, target: AdoTarget) {
-    const rows = await this.db.withTenant(ctx, (tx) => tx.adoDefect.findMany({ where: { projectId, externalProject: adoProjectId }, select: { id: true, workItemId: true, adoRev: true, missing: true } }));
+    const rows = await this.db.withTenant(ctx, (tx) => tx.toolDefect.findMany({ where: { system: SYSTEM, projectId, externalProject: adoProjectId }, select: { id: true, workItemId: true, adoRev: true, missing: true } }));
     if (!rows.length) return { read: 0, changed: 0, missing: 0 };
     const found = new Map<number, AdoWorkItem>();
     for (let i = 0; i < rows.length; i += 200) {
@@ -346,11 +347,11 @@ export class AdoDefectsService {
         const wi = found.get(row.workItemId);
         if (!wi) {
           missing++;
-          if (!row.missing) await tx.adoDefect.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
+          if (!row.missing) await tx.toolDefect.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
           continue;
         }
         if (row.adoRev !== wi.rev) changed++;
-        await tx.adoDefect.update({ where: { id: row.id }, data: { ...this.board(wi), readAt: new Date(), missing: false } });
+        await tx.toolDefect.update({ where: { id: row.id }, data: { ...this.board(wi), readAt: new Date(), missing: false } });
       }
     });
     return { read: found.size, changed, missing };
@@ -358,8 +359,8 @@ export class AdoDefectsService {
 
   /** A run's defects as the board shows them (US-1506), for the run's page. */
   async forRun(tx: Tx, runId: string) {
-    const rows = await tx.adoDefect.findMany({
-      where: { runId },
+    const rows = await tx.toolDefect.findMany({
+      where: { system: SYSTEM, runId },
       orderBy: { defectKey: 'asc' },
       select: { defectKey: true, title: true, severity: true, workItemId: true, url: true, removedAt: true, adoState: true, adoAssignee: true, readAt: true, missing: true },
     });

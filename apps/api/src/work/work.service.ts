@@ -13,6 +13,7 @@ import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
 import { bySeverity, defectsPerFeature, openDefects } from '../trace/defects.js';
 import { casesWithoutResult, featuresInNoRelease, storiesWithoutImplementation } from '../trace/delivery.js';
+import { mappingInUse } from '../integrations/project-tools/tools.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = STAGES;
@@ -369,7 +370,7 @@ export class WorkService {
    */
   private async connections(tx: Tx, projectId: string, inAzureDevOps: number, files: { ghPullUrl: string | null; ghPullState: string | null }[]) {
     const [adoMapping, ghMapping, codeLinks, jobs, lastOk, lastRead] = await Promise.all([
-      tx.adoProjectMapping.findFirst({ where: { projectId }, select: { adoProjectName: true, connection: { select: { status: true, settings: true } } } }),
+      tx.toolMapping.findFirst({ where: mappingInUse(projectId, 'azure_devops'), select: { adoProjectName: true, connection: { select: { status: true, settings: true } } } }),
       tx.gitHubProjectMapping.findFirst({ where: { projectId }, select: { repositoryFullName: true, branch: true, folder: true, codeScannedAt: true, connection: { select: { status: true } } } }),
       tx.codeLink.groupBy({ by: ['kind', 'state'], where: { projectId, dismissedAt: null }, _count: { _all: true } }),
       tx.syncJob.groupBy({ by: ['status'], where: { projectId, status: { in: ['queued', 'running', 'failed'] } }, _count: { _all: true } }),

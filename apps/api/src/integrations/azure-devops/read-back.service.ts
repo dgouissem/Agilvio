@@ -16,6 +16,7 @@ import { PLATFORM_FIELDS, plainText, sameValue } from './content.js';
 import { SYNCED_STAGES, type MappedField, type ProjectTypes, type SyncedStage } from './model.js';
 import { AdoTasksService } from './tasks.service.js';
 import { AdoDefectsService } from './defects.service.js';
+import { mappingInUse } from '../project-tools/tools.js';
 
 const SYSTEM = 'azure_devops';
 const BATCH = 200;
@@ -81,10 +82,10 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     let queued = 0;
     for (const { id: tenantId } of companies) {
       await this.db.withTenant({ tenantId }, async (tx) => {
-        const mappings = await tx.adoProjectMapping.findMany({ where: { connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
+        const mappings = await tx.toolMapping.findMany({ where: { system: SYSTEM, project: { projectTool: SYSTEM }, connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
         for (const m of mappings) {
           const hasRefs =
-            (await tx.externalReference.count({ where: { projectId: m.projectId, system: SYSTEM } })) + (await tx.adoTask.count({ where: { projectId: m.projectId } }));
+            (await tx.externalReference.count({ where: { projectId: m.projectId, system: SYSTEM } })) + (await tx.toolTask.count({ where: { projectId: m.projectId, system: SYSTEM } }));
           if (!hasRefs) continue;
           const r = await enqueueSyncJob(tx, tenantId, { projectId: m.projectId, kind: 'pull_changes', dedupeKey: `pull:${m.projectId}`, createdById: m.updatedById });
           if (r.created) queued++;
@@ -98,7 +99,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
   async pull(job: SyncJobRun) {
     const ctx = job.ctx;
     const { mapping, refs } = await this.db.withTenant(ctx, async (tx) => ({
-      mapping: await tx.adoProjectMapping.findFirst({ where: { projectId: job.projectId } }),
+      mapping: await tx.toolMapping.findFirst({ where: mappingInUse(job.projectId, SYSTEM) }),
       refs: await tx.externalReference.findMany({
         where: { projectId: job.projectId, system: SYSTEM },
         select: { id: true, itemId: true, externalId: true, externalProject: true, sentAt: true, adoRev: true, item: { select: { stage: true } } },
@@ -108,8 +109,8 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     const mine = refs.filter((r) => r.externalProject === mapping.adoProjectId && isSynced(r.item.stage));
     const [taskCount, defectCount] = await this.db.withTenant(ctx, (tx) =>
       Promise.all([
-        tx.adoTask.count({ where: { projectId: job.projectId, externalProject: mapping.adoProjectId } }),
-        tx.adoDefect.count({ where: { projectId: job.projectId, externalProject: mapping.adoProjectId } }),
+        tx.toolTask.count({ where: { projectId: job.projectId, system: SYSTEM, externalProject: mapping.adoProjectId } }),
+        tx.toolDefect.count({ where: { projectId: job.projectId, system: SYSTEM, externalProject: mapping.adoProjectId } }),
       ]),
     );
     if (!mine.length && !taskCount && !defectCount) return { read: 0 };
@@ -205,12 +206,12 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
       approvedVersion: ref.sentVersion,
       fields: changed as Prisma.InputJsonValue,
     };
-    const open = await tx.adoProposal.findFirst({ where: { itemId: ref.itemId, status: 'open' }, select: { id: true } });
+    const open = await tx.toolProposal.findFirst({ where: { itemId: ref.itemId, system: SYSTEM, status: 'open' }, select: { id: true } });
     if (open) {
-      await tx.adoProposal.update({ where: { id: open.id }, data });
+      await tx.toolProposal.update({ where: { id: open.id }, data });
       return { proposal: true, board };
     }
-    const created = await tx.adoProposal.create({ data: { tenantId: ctx.tenantId, projectId: ref.projectId, itemId: ref.itemId, ...data } });
+    const created = await tx.toolProposal.create({ data: { tenantId: ctx.tenantId, projectId: ref.projectId, itemId: ref.itemId, system: SYSTEM, ...data } });
     await tx.notification.create({ data: { tenantId: ctx.tenantId, userId: ref.item.ownerId, kind: 'ado_edit', actorId: ref.item.ownerId, itemId: ref.itemId } });
     await this.audit.record(tx, {
       tenantId: ctx.tenantId,
@@ -235,7 +236,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     const { decision } = parse(decideInput, raw);
     await this.permissions.assertProject(ctx, projectId, 'view');
     return this.db.withTenant(ctx, async (tx) => {
-      const proposal = await tx.adoProposal.findFirst({ where: { id: proposalId, itemId, projectId }, include: { item: { select: { ownerId: true, code: true, title: true, stage: true } } } });
+      const proposal = await tx.toolProposal.findFirst({ where: { id: proposalId, itemId, projectId, system: SYSTEM }, include: { item: { select: { ownerId: true, code: true, title: true, stage: true } } } });
       if (!proposal) throw new NotFoundException({ code: 'NOT_FOUND' });
       if (proposal.item.ownerId !== ctx.userId) throw new ForbiddenException({ code: 'OWNER_ONLY' });
       if (proposal.status !== 'open') throw new ConflictException({ code: 'PROPOSAL_CLOSED', status: proposal.status });
@@ -253,10 +254,11 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
         });
         if (fields.title && text(fields.title.now)) await tx.item.update({ where: { id: itemId }, data: { title: String(fields.title.now).slice(0, 200) } });
         newVersion = draft.number;
-      } else {
+      } else if (await tx.toolMapping.count({ where: mappingInUse(projectId, SYSTEM) })) {
+        // Not when the project has moved to another tool: the old work item is left as it is (US-1802).
         await enqueueSyncJob(tx, ctx.tenantId, { projectId, itemId, kind: 'push_item', dedupeKey: `push:${itemId}:restore:${proposal.id}`, payload: { restore: true, proposalId: proposal.id }, createdById: ctx.userId });
       }
-      const updated = await tx.adoProposal.update({
+      const updated = await tx.toolProposal.update({
         where: { id: proposal.id },
         data: { status: decision === 'apply' ? 'applied' : 'kept_approved', decidedById: ctx.userId, decidedAt: new Date(), newVersion },
       });
@@ -282,7 +284,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
       const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { id: true, code: true, stage: true } });
       if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
       if (!isSynced(item.stage)) throw new ConflictException({ code: 'STAGE_NOT_SYNCED' });
-      const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId } });
+      const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(projectId, SYSTEM) });
       if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
       if (await tx.externalReference.findFirst({ where: { itemId, system: SYSTEM }, select: { id: true } })) throw new ConflictException({ code: 'ALREADY_LINKED' });
       const taken = await tx.externalReference.findFirst({ where: { system: SYSTEM, externalProject: mapping.adoProjectId, externalId: String(workItemId) }, select: { item: { select: { code: true } } } });

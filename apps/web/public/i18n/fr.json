@@ -134,7 +134,11 @@
     "STORY_NOT_IN_FEATURE": "Cette story n'est pas une story approuvée de la Feature.",
     "NO_CRITERIA": "Les stories approuvées n'ont pas encore de critères d'acceptation pour écrire des cas.",
     "NOT_A_TEST_RUN": "Seule une validation QA peut être résumée ainsi.",
-    "NO_RESULTS": "La campagne n’a encore aucun résultat."
+    "NO_RESULTS": "La campagne n’a encore aucun résultat.",
+    "TOOL_NOT_AVAILABLE": "Cet outil ne peut pas encore être connecté.",
+    "TOOL_NOT_CONNECTED": "Votre entreprise n’a pas connecté cet outil.",
+    "OTHER_TOOL_CHOSEN": "Ce projet utilise un autre outil. Changez d’abord l’outil de projet.",
+    "CONFIRM_TOOL_CHANGE": "Ce projet a des tickets dans son outil actuel. Confirmez d’abord le changement."
   },
   "shell": {
     "company": "Entreprise",
@@ -384,7 +388,8 @@
       "qa_validation_defects_sent_to_ado": "Anomalies QA envoyées vers Azure DevOps",
       "release_items_marked": "Éléments marqués comme livrés",
       "release_github_draft_created": "Brouillon de release GitHub créé",
-      "release_tagged_in_ado": "Éléments livrés étiquetés dans Azure DevOps"
+      "release_tagged_in_ado": "Éléments livrés étiquetés dans Azure DevOps",
+      "project_tool_chosen": "Outil de projet modifié"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -3382,7 +3387,8 @@
         "up_to_date": "À jour",
         "waiting": "Déjà en attente"
       }
-    }
+    },
+    "toolChanged": "le projet a changé d’outil"
   },
   "github": {
     "connection": {
@@ -3522,6 +3528,46 @@
       "running": "CI en cours",
       "none": "Aucun contrôle CI",
       "unknown": "CI pas encore lue"
+    }
+  },
+  "tools": {
+    "title": "Outils de projet",
+    "intro": "Les éléments approuvés vont dans l’outil où travaillent vos équipes. Connectez-le ici ; chaque projet choisit ensuite un seul outil connecté.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues"
+    },
+    "states": {
+      "connected": "Connecté",
+      "needs_attention": "À vérifier",
+      "not_connected": "Non connecté"
+    },
+    "notAvailable": "Pas encore disponible",
+    "connect": "Connecter {{tool}}",
+    "manage": "Gérer {{tool}}",
+    "project": {
+      "link": "Outil de projet",
+      "back": "Retour au projet",
+      "backToTool": "Retour à l’outil de projet",
+      "title": "Outil de projet",
+      "intro": "Choisissez où vont les éléments approuvés de ce projet. Un projet envoie vers un seul outil.",
+      "choices": "Outil de ce projet",
+      "none": "Aucun : les éléments approuvés restent dans la plateforme",
+      "notConnected": "Votre entreprise n’a pas encore connecté cet outil. Un administrateur de l’entreprise le fait dans les paramètres de l’entreprise.",
+      "needsAttention": "Cette connexion a un problème. Un administrateur de l’entreprise peut la tester dans les paramètres de l’entreprise.",
+      "noTools": "Votre entreprise n’a pas encore connecté d’outil de projet. Un administrateur de l’entreprise le fait dans les paramètres de l’entreprise.",
+      "tickets": "Tickets dans cet outil : {{count}}",
+      "save": "Enregistrer",
+      "saved": "Outil de projet enregistré.",
+      "setup": "Configurer {{tool}}",
+      "needsSetup": "Rien n’est encore envoyé : indiquez où vont les éléments dans {{tool}}.",
+      "manage": "Modifier la destination dans {{tool}}",
+      "sync": "État de la synchronisation",
+      "confirmTitle": "Ne plus envoyer vers {{tool}} ?",
+      "confirm": "Ce projet a {{count}} ticket(s) dans {{tool}}. Ils y restent, et leurs liens restent visibles ici. La plateforme ne les mettra plus à jour et ne lira plus leur avancement, et les envois en attente sont arrêtés.",
+      "confirmYes": "Changer d’outil",
+      "confirmNo": "Garder {{tool}}"
     }
   }
 }

@@ -19,6 +19,7 @@ export const PAGES = [
   '/approval-rules',
   '/audit',
   '/settings',
+  `${PROJECT}/project-tool`, // The project tool (release 5)
   `${PROJECT}/azure-devops`, // Azure DevOps mapping (stand-in organisation)
   `${PROJECT}/azure-devops/sync`, // Azure DevOps sync status
   `${PROJECT}/github`, // GitHub repository and folder (stand-in GitHub)

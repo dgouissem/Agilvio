@@ -51,7 +51,7 @@ describe('US-804 security review of the new connections', () => {
   it("the API's role cannot delete what was sent, published, proposed, suggested or linked", async () => {
     const db = await apiRoleClient();
     try {
-      for (const table of ['sync_jobs', 'external_references', 'ado_proposals', 'code_links', 'ai_suggestions', 'agent_handoffs', 'ai_requests', 'integration_connections', 'audit_events']) {
+      for (const table of ['sync_jobs', 'external_references', 'tool_proposals', 'code_links', 'ai_suggestions', 'agent_handoffs', 'ai_requests', 'integration_connections', 'audit_events']) {
         const [{ allowed }] = (await db.query(`SELECT has_table_privilege(current_user, $1, 'DELETE') AS allowed`, [table])).rows;
         expect(allowed, table).toBe(false);
       }

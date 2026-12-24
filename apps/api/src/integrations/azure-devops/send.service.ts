@@ -16,6 +16,7 @@ import { SYNCED_STAGES, type ProjectTypes, type SyncedStage } from './model.js';
 import { AdoTasksService } from './tasks.service.js';
 import { AdoDefectsService } from './defects.service.js';
 import { AdoReleaseTagsService } from './release-tags.service.js';
+import { mappingInUse } from '../project-tools/tools.js';
 
 const SYSTEM = 'azure_devops';
 const isSynced = (stage: string): stage is SyncedStage => (SYNCED_STAGES as readonly string[]).includes(stage);
@@ -66,7 +67,7 @@ export class AdoSendService {
 
   /** The project is mapped to a connected organisation. */
   private async ready(tx: Tx, projectId: string) {
-    const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId }, select: { connection: { select: { status: true } } } });
+    const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(projectId, SYSTEM), select: { connection: { select: { status: true } } } });
     return mapping?.connection.status === 'active';
   }
 
@@ -75,7 +76,7 @@ export class AdoSendService {
     const ctx = job.ctx;
     if (!job.itemId) throw new SyncError('NO_ITEM', 'The job names no item.', false);
     const loaded = await this.db.withTenant(ctx, async (tx) => {
-      const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId: job.projectId } });
+      const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(job.projectId, SYSTEM) });
       const item = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, projectId: true, code: true, title: true, stage: true } });
       const version = item && (await tx.itemVersion.findFirst({ where: { itemId: item.id, status: 'approved' }, orderBy: { number: 'desc' } }));
       const ref = item && (await tx.externalReference.findFirst({ where: { itemId: item.id, system: SYSTEM } }));
@@ -162,7 +163,7 @@ export class AdoSendService {
         update: data,
       });
       // The approved content is in Azure DevOps again: an earlier edit there is replaced (it stays on record).
-      await tx.adoProposal.updateMany({ where: { itemId: item.id, status: 'open' }, data: { status: 'superseded' } });
+      await tx.toolProposal.updateMany({ where: { itemId: item.id, system: SYSTEM, status: 'open' }, data: { status: 'superseded' } });
       await this.audit.record(tx, {
         tenantId: ctx.tenantId,
         actorUserId: null,
@@ -246,8 +247,8 @@ export class AdoSendService {
         tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_item' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
         this.ready(tx, projectId),
         // US-609: an edit made in Azure DevOps, waiting for the owner.
-        tx.adoProposal.findFirst({
-          where: { itemId, projectId, status: 'open' },
+        tx.toolProposal.findFirst({
+          where: { itemId, projectId, system: SYSTEM, status: 'open' },
           select: { id: true, workItemId: true, changedBy: true, changedAt: true, approvedVersion: true, fields: true, createdAt: true },
         }),
       ]);
@@ -320,7 +321,7 @@ export class AdoSendService {
 
   /** What a backfill would do, item by item; already sent and waiting items are left alone. */
   private async plan(tx: Tx, projectId: string) {
-    const mapping = await tx.adoProjectMapping.findFirst({ where: { projectId }, select: { adoProjectId: true, adoProjectName: true, connection: { select: { status: true } } } });
+    const mapping = await tx.toolMapping.findFirst({ where: mappingInUse(projectId, SYSTEM), select: { adoProjectId: true, adoProjectName: true, connection: { select: { status: true } } } });
     if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
     if (mapping.connection.status !== 'active') throw new ConflictException({ code: 'NOT_CONNECTED' });
     const items = await tx.item.findMany({

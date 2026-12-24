@@ -77,7 +77,7 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
   }
   if (source === 'run_defects_fixed_on_board') {
     if (!itemId) return [];
-    const bugs = await tx.adoDefect.findMany({ where: { runId: itemId, removedAt: null }, select: { defectKey: true, adoState: true } });
+    const bugs = await tx.toolDefect.findMany({ where: { runId: itemId, removedAt: null }, select: { defectKey: true, adoState: true } });
     return bugs.filter((b) => closedOnBoard(b.adoState)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.adoState})` }));
   }
   if (source.startsWith('plan_')) {
@@ -184,7 +184,7 @@ async function fromPlan(tx: Tx, projectId: string, source: DerivedSource, data: 
 
   if (source === 'plan_open_tasks') {
     // Tasks sent to the board (F11.2) and not removed, whose state read back is not a done state.
-    const tasks = await tx.adoTask.findMany({ where: { planId, removedAt: null }, orderBy: { taskKey: 'asc' } });
+    const tasks = await tx.toolTask.findMany({ where: { planId, removedAt: null }, orderBy: { taskKey: 'asc' } });
     return tasks
       .filter((t) => !DONE_TASK_STATES.has((t.adoState ?? '').toLowerCase()))
       .map((t) => ({ value: t.taskKey, label: `${t.taskKey} ${short(t.title)} (${t.adoState ?? '?'})` }));

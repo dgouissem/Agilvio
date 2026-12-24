@@ -25,13 +25,13 @@ const SECTIONS: Record<ApprovedItem['stage'], string[]> = {
 
 const WORDS = {
   en: {
-    footer: 'From AGILIVIO: {{code}} version {{version}}, approved. Change it there: edits made here to this text come back as a proposal.',
+    footer: 'From the Delivery Platform: {{code}} version {{version}}, approved. Change it there: edits made here to this text come back as a proposal.',
     given: 'Given',
     when: 'when',
     then: 'then',
   },
   fr: {
-    footer: 'Depuis AGILIVIO : {{code}} version {{version}}, approuvée. Modifiez-la là-bas : les modifications de ce texte faites ici reviennent comme une proposition.',
+    footer: 'Depuis la Delivery Platform : {{code}} version {{version}}, approuvée. Modifiez-la là-bas : les modifications de ce texte faites ici reviennent comme une proposition.',
     given: 'Étant donné',
     when: 'quand',
     then: 'alors',

@@ -1,0 +1,61 @@
+<ng-container *transloco="let t">
+  <a mat-button [routerLink]="['/projects', id()]">{{ t('tools.project.back') }}</a>
+  <h1>{{ t('tools.project.title') }}</h1>
+  <p>{{ t('tools.project.intro') }}</p>
+
+  @if (state(); as s) {
+    @if (!anyConnected()) {
+      <p role="status">{{ t('tools.project.noTools') }}</p>
+    }
+    @if (anyConnected() || s.tool) {
+      <mat-radio-group class="choices" [value]="choice()" (change)="pick($event.value)" [disabled]="busy()" [attr.aria-label]="t('tools.project.choices')">
+        @for (x of choices(); track x.tool) {
+          <div>
+            <mat-radio-button [value]="x.tool" [disabled]="x.state === 'not_connected' && s.tool !== x.tool">{{ t('tools.names.' + x.tool) }}</mat-radio-button>
+            @if (x.state === 'not_connected') {
+              <p class="hint">{{ t('tools.project.notConnected') }}</p>
+            } @else if (x.state === 'needs_attention') {
+              <p class="hint error">{{ t('tools.project.needsAttention') }}</p>
+            }
+            @if (x.tickets) {
+              <p class="hint">{{ t('tools.project.tickets', { count: x.tickets }) }}</p>
+            }
+          </div>
+        }
+        <mat-radio-button [value]="null">{{ t('tools.project.none') }}</mat-radio-button>
+      </mat-radio-group>
+
+      @if (confirming(); as c) {
+        <div class="confirm" role="alert">
+          <h2>{{ t('tools.project.confirmTitle', { tool: t('tools.names.' + c.tool) }) }}</h2>
+          <p>{{ t('tools.project.confirm', { tool: t('tools.names.' + c.tool), count: c.tickets }) }}</p>
+          <div class="actions">
+            <button mat-flat-button type="button" [disabled]="busy()" (click)="save(true)">{{ t('tools.project.confirmYes') }}</button>
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="keep()">{{ t('tools.project.confirmNo', { tool: t('tools.names.' + c.tool) }) }}</button>
+          </div>
+        </div>
+      } @else {
+        <div class="actions">
+          <button mat-flat-button type="button" [disabled]="busy() || choice() === s.tool" (click)="save()">{{ t('tools.project.save') }}</button>
+        </div>
+      }
+    }
+    @if (saved()) {
+      <p role="status">{{ t('tools.project.saved') }}</p>
+    }
+    @if (current(); as c) {
+      @if (!c.mapped) {
+        <p>{{ t('tools.project.needsSetup', { tool: t('tools.names.' + c.tool) }) }}</p>
+      }
+      @if (c.tool === 'azure_devops') {
+        <div class="actions">
+          <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops']">{{ t(c.mapped ? 'tools.project.manage' : 'tools.project.setup', { tool: t('tools.names.' + c.tool) }) }}</a>
+          <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('tools.project.sync') }}</a>
+        </div>
+      }
+    }
+  }
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  }
+</ng-container>

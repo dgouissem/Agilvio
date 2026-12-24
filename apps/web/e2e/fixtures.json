@@ -15209,6 +15209,51 @@
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
     "updatedAt": "2026-12-22T18:28:01.293Z"
    }
+  },
+  "/api/v1/tenant/project-tools": {
+   "tools": [
+    {
+     "tool": "azure_devops",
+     "available": true,
+     "state": "connected"
+    },
+    {
+     "tool": "jira",
+     "available": false,
+     "state": "not_connected"
+    },
+    {
+     "tool": "github_issues",
+     "available": false,
+     "state": "not_connected"
+    }
+   ]
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/project-tool": {
+   "tool": "azure_devops",
+   "tools": [
+    {
+     "tool": "azure_devops",
+     "available": true,
+     "state": "connected",
+     "mapped": true,
+     "tickets": 2
+    },
+    {
+     "tool": "jira",
+     "available": false,
+     "state": "not_connected",
+     "mapped": false,
+     "tickets": 0
+    },
+    {
+     "tool": "github_issues",
+     "available": false,
+     "state": "not_connected",
+     "mapped": false,
+     "tickets": 0
+    }
+   ]
   }
  }
 }

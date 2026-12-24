@@ -115,7 +115,7 @@ async function approveAgain(id: string, data: Record<string, unknown>) {
 }
 
 const taskJobs = () => asOwner((tx) => tx.syncJob.findMany({ where: { itemId: plan.id, kind: 'push_tasks' }, orderBy: { createdAt: 'asc' } }));
-const rows = () => asOwner((tx) => tx.adoTask.findMany({ where: { planId: plan.id }, orderBy: { taskKey: 'asc' } }));
+const rows = () => asOwner((tx) => tx.toolTask.findMany({ where: { planId: plan.id }, orderBy: { taskKey: 'asc' } }));
 const tasksOnBoard = () => [...ado.workItems.values()].filter((w) => w.type === 'Task' && String(w.fields['System.Tags']).includes(`dp-${plan.id}`));
 const storyRef = () => asOwner((tx) => tx.externalReference.findFirstOrThrow({ where: { itemId: story.id } }));
 
@@ -207,7 +207,7 @@ describe('US-1105 tasks go to the board when the plan is approved', () => {
   it('never makes a second work item: not on a run again, nor after a stop before the platform recorded it', async () => {
     const two = (await rows()).find((r) => r.taskKey === 'TSK-02')!;
     // A stop after creating TSK-02's work item but before it was recorded (only the owner role can delete).
-    await asOwner((tx) => tx.$executeRaw`DELETE FROM ado_tasks WHERE id = ${two.id}::uuid`);
+    await asOwner((tx) => tx.$executeRaw`DELETE FROM tool_tasks WHERE id = ${two.id}::uuid`);
     await asOwner((tx) => tx.$executeRaw`UPDATE sync_jobs SET status = 'queued', next_run_at = now() WHERE item_id = ${plan.id}::uuid AND kind = 'push_tasks'`);
     await jobs.runDue();
     expect(tasksOnBoard()).toHaveLength(3);

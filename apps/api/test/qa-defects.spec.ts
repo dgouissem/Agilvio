@@ -83,7 +83,7 @@ async function save(data: Record<string, unknown>) {
 }
 
 const defectJobs = () => asOwner((tx) => tx.syncJob.findMany({ where: { itemId: run.id, kind: 'push_defects' }, orderBy: { createdAt: 'asc' } }));
-const rows = () => asOwner((tx) => tx.adoDefect.findMany({ where: { runId: run.id }, orderBy: { defectKey: 'asc' } }));
+const rows = () => asOwner((tx) => tx.toolDefect.findMany({ where: { runId: run.id }, orderBy: { defectKey: 'asc' } }));
 const bugs = () => [...ado.workItems.values()].filter((w) => w.type === 'Bug').sort((a, b) => a.id - b.id);
 const workItemOf = (itemId: string) => asOwner(async (tx) => Number((await tx.externalReference.findFirstOrThrow({ where: { itemId } })).externalId));
 async function runUntilDone() {
@@ -185,7 +185,7 @@ describe('US-1505 a saved defect becomes a Bug', () => {
   it('updates the same Bug when the defect changes, puts a defect without a case under the Feature, and never makes a second Bug after a stop', async () => {
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted', severity: 'critical' }, { title: 'Typo on the result page', severity: 'minor', status: 'open' }] });
     // A stop after creating DEF-01's Bug but before it was recorded (only the owner role can delete).
-    await asOwner((tx) => tx.$executeRaw`DELETE FROM ado_defects WHERE run_id = ${run.id}::uuid AND defect_key = 'DEF-01'`);
+    await asOwner((tx) => tx.$executeRaw`DELETE FROM tool_defects WHERE run_id = ${run.id}::uuid AND defect_key = 'DEF-01'`);
     await runUntilDone();
     expect(bugs()).toHaveLength(2);
     const [first, second] = bugs();
@@ -208,11 +208,11 @@ describe('US-1505 a saved defect becomes a Bug', () => {
   });
 
   it('sends nothing when the project sends no defects', async () => {
-    await asOwner((tx) => tx.adoProjectMapping.updateMany({ data: { bugType: null } }));
+    await asOwner((tx) => tx.toolMapping.updateMany({ data: { bugType: null } }));
     const before = (await defectJobs()).length;
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted again' }] });
     expect(await defectJobs()).toHaveLength(before);
-    await asOwner((tx) => tx.adoProjectMapping.updateMany({ data: { bugType: 'Bug' } }));
+    await asOwner((tx) => tx.toolMapping.updateMany({ data: { bugType: 'Bug' } }));
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted', severity: 'critical' }] });
     await runUntilDone();
   });

@@ -134,7 +134,11 @@
     "STORY_NOT_IN_FEATURE": "This story is not an approved story of the Feature.",
     "NO_CRITERIA": "The approved stories have no acceptance criteria to write cases for yet.",
     "NOT_A_TEST_RUN": "Only a QA validation can be summarised this way.",
-    "NO_RESULTS": "The test run has no results yet."
+    "NO_RESULTS": "The test run has no results yet.",
+    "TOOL_NOT_AVAILABLE": "This tool cannot be connected yet.",
+    "TOOL_NOT_CONNECTED": "Your company has not connected this tool.",
+    "OTHER_TOOL_CHOSEN": "This project uses another tool. Change the project tool first.",
+    "CONFIRM_TOOL_CHANGE": "This project has tickets in its current tool. Confirm the change first."
   },
   "shell": {
     "company": "Company",
@@ -384,7 +388,8 @@
       "qa_validation_defects_sent_to_ado": "QA defects sent to Azure DevOps",
       "release_items_marked": "Items marked as released",
       "release_github_draft_created": "Draft GitHub release created",
-      "release_tagged_in_ado": "Released items tagged in Azure DevOps"
+      "release_tagged_in_ado": "Released items tagged in Azure DevOps",
+      "project_tool_chosen": "Project tool changed"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -3382,7 +3387,8 @@
         "up_to_date": "Up to date",
         "waiting": "Already waiting"
       }
-    }
+    },
+    "toolChanged": "the project changed its tool"
   },
   "github": {
     "connection": {
@@ -3522,6 +3528,46 @@
       "running": "CI running",
       "none": "No CI checks",
       "unknown": "CI not read yet"
+    }
+  },
+  "tools": {
+    "title": "Project tools",
+    "intro": "Approved items go to the tool your teams work in. Connect it here; each project then chooses one connected tool.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues"
+    },
+    "states": {
+      "connected": "Connected",
+      "needs_attention": "Needs attention",
+      "not_connected": "Not connected"
+    },
+    "notAvailable": "Not available yet",
+    "connect": "Connect {{tool}}",
+    "manage": "Manage {{tool}}",
+    "project": {
+      "link": "Project tool",
+      "back": "Back to the project",
+      "backToTool": "Back to the project tool",
+      "title": "Project tool",
+      "intro": "Choose where this project’s approved items go. A project sends to one tool.",
+      "choices": "Tool of this project",
+      "none": "None: approved items stay in the platform",
+      "notConnected": "Your company has not connected this tool yet. A company admin does this in Company settings.",
+      "needsAttention": "This connection has a problem. A company admin can test it in Company settings.",
+      "noTools": "Your company has not connected a project tool yet. A company admin does this in Company settings.",
+      "tickets": "Tickets there: {{count}}",
+      "save": "Save",
+      "saved": "Project tool saved.",
+      "setup": "Set up {{tool}}",
+      "needsSetup": "Nothing is sent yet: say where the items go in {{tool}}.",
+      "manage": "Change where items go in {{tool}}",
+      "sync": "Sync status",
+      "confirmTitle": "Stop sending to {{tool}}?",
+      "confirm": "This project has {{count}} ticket(s) in {{tool}}. They stay there, and their links stay visible here. The platform will no longer update them or read their progress, and sends that are waiting are stopped.",
+      "confirmYes": "Change the tool",
+      "confirmNo": "Keep {{tool}}"
     }
   }
 }

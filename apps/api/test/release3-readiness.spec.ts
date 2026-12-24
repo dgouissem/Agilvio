@@ -1,6 +1,6 @@
 /**
  * Release 3, F13.5 readiness (US-1311): the items of stages 6 to 9 and the
- * tables release 3 added (link_checks, ado_tasks) stay inside their company,
+ * tables release 3 added (link_checks, tool_tasks) stay inside their company,
  * through the API and in the database itself; the records of what was sent
  * to Azure DevOps can't be deleted by the API; and every new setting is
  * audited. See docs/security-review-release3.md.
@@ -69,11 +69,12 @@ beforeAll(async () => {
   // Rows of the release 3 tables, as the platform writes them.
   await asOwner(acme.tenantId, async (tx) => {
     await tx.linkCheck.create({ data: { tenantId: acme.tenantId, itemId: items.ux_ui_design, url: 'https://design.example/acme', ok: true, checkedById: alice.userId } });
-    await tx.adoTask.create({
+    await tx.toolTask.create({
       data: {
         tenantId: acme.tenantId,
         projectId: mob,
         planId: items.development_preparation,
+        system: 'azure_devops',
         taskKey: 'TSK-01',
         title: 'Add the upload endpoint',
         workItemId: 501,
@@ -158,7 +159,7 @@ describe('US-1311 release 3 tables in the database', () => {
   };
 
   it('shows each company only its own link checks and Azure DevOps tasks', async () => {
-    for (const table of ['link_checks', 'ado_tasks']) {
+    for (const table of ['link_checks', 'tool_tasks']) {
       const mine = await inTenant(acme.tenantId, () => db.query(`SELECT count(*)::int AS n FROM ${table}`));
       expect(mine.rows[0].n, table).toBe(1);
       const theirs = await inTenant(globex.tenantId, () => db.query(`SELECT count(*)::int AS n FROM ${table}`));
@@ -176,21 +177,21 @@ describe('US-1311 release 3 tables in the database', () => {
         ]),
       ),
     ).rejects.toThrow(/row-level security/);
-    const changed = await inTenant(globex.tenantId, () => db.query(`UPDATE ado_tasks SET title = 'Hijacked' WHERE task_key = 'TSK-01'`));
+    const changed = await inTenant(globex.tenantId, () => db.query(`UPDATE tool_tasks SET title = 'Hijacked' WHERE task_key = 'TSK-01'`));
     expect(changed.rowCount).toBe(0);
   });
 
   it("refuses everything without a company chosen", async () => {
     await db.query('BEGIN');
     try {
-      await expect(db.query('SELECT count(*) FROM ado_tasks')).rejects.toThrow();
+      await expect(db.query('SELECT count(*) FROM tool_tasks')).rejects.toThrow();
     } finally {
       await db.query('ROLLBACK');
     }
   });
 
   it("the API's role cannot delete the record of the tasks it sent", async () => {
-    const [{ allowed }] = (await db.query(`SELECT has_table_privilege(current_user, 'ado_tasks', 'DELETE') AS allowed`)).rows;
+    const [{ allowed }] = (await db.query(`SELECT has_table_privilege(current_user, 'tool_tasks', 'DELETE') AS allowed`)).rows;
     expect(allowed).toBe(false);
   });
 });

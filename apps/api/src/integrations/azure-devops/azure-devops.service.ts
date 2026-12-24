@@ -226,7 +226,7 @@ export class AzureDevOpsService {
   async mapping(ctx: TenantContext, projectId: string) {
     await this.permissions.assertProject(ctx, projectId, 'administer');
     return this.db.withTenant(ctx, async (tx) => {
-      const [connection, mapping] = await Promise.all([this.row(tx), tx.adoProjectMapping.findUnique({ where: { tenantId_projectId: { tenantId: ctx.tenantId, projectId } } })]);
+      const [connection, mapping] = await Promise.all([this.row(tx), tx.toolMapping.findUnique({ where: { tenantId_projectId_system: { tenantId: ctx.tenantId, projectId, system: KIND } } })]);
       return {
         connected: connection?.status === 'active',
         organizationUrl: connection ? (connection.settings as unknown as AdoSettings).organizationUrl : null,
@@ -281,6 +281,13 @@ export class AzureDevOpsService {
     if (check.errors.length) throw new BadRequestException({ code: 'MAPPING_INVALID', ...check });
 
     await this.db.withTenant(ctx, async (tx) => {
+      // US-1802: one tool per project. The first mapping makes Azure DevOps the project's tool.
+      const [{ project_tool: tool }] = await tx.$queryRaw<[{ project_tool: string | null }]>`SELECT project_tool FROM projects WHERE id = ${projectId}::uuid FOR UPDATE`;
+      if (tool && tool !== KIND) throw new ConflictException({ code: 'OTHER_TOOL_CHOSEN', tool });
+      if (!tool) {
+        await tx.project.update({ where: { id: projectId }, data: { projectTool: KIND } });
+        await this.audit.record(tx, { tenantId: ctx.tenantId, actorUserId: ctx.userId, action: 'project.tool_chosen', recordType: 'Project', recordId: projectId, correlationId: ctx.correlationId, details: { from: null, to: KIND } });
+      }
       const data = {
         connectionId: connection.id,
         adoProjectId: details.project.id,
@@ -293,9 +300,9 @@ export class AzureDevOpsService {
         bugType: bugType ?? null,
         updatedById: ctx.userId,
       };
-      const saved = await tx.adoProjectMapping.upsert({
-        where: { tenantId_projectId: { tenantId: ctx.tenantId, projectId } },
-        create: { ...data, tenantId: ctx.tenantId, projectId, createdById: ctx.userId },
+      const saved = await tx.toolMapping.upsert({
+        where: { tenantId_projectId_system: { tenantId: ctx.tenantId, projectId, system: KIND } },
+        create: { ...data, tenantId: ctx.tenantId, projectId, system: KIND, createdById: ctx.userId },
         update: data,
       });
       await this.audit.record(tx, {
@@ -314,9 +321,9 @@ export class AzureDevOpsService {
   async removeMapping(ctx: TenantContext, projectId: string) {
     await this.permissions.assertProject(ctx, projectId, 'administer');
     await this.db.withTenant(ctx, async (tx) => {
-      const existing = await tx.adoProjectMapping.findUnique({ where: { tenantId_projectId: { tenantId: ctx.tenantId, projectId } } });
+      const existing = await tx.toolMapping.findUnique({ where: { tenantId_projectId_system: { tenantId: ctx.tenantId, projectId, system: KIND } } });
       if (!existing) throw new NotFoundException({ code: 'NOT_FOUND' });
-      await tx.adoProjectMapping.delete({ where: { id: existing.id } });
+      await tx.toolMapping.delete({ where: { id: existing.id } });
       await this.audit.record(tx, {
         tenantId: ctx.tenantId,
         actorUserId: ctx.userId,
