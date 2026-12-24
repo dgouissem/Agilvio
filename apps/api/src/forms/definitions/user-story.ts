@@ -52,3 +52,16 @@ export const USER_STORY_V1: FormDefinition = {
     { id: 'points_13', severity: 'warning', field: 'story_points', when: [{ valueIn: 'story_points', values: ['13'] }] },
   ],
 };
+
+/** Version 2 (release 5, US-2102): the use cases of the approved specification the story covers, optional. */
+export const USER_STORY_V2: FormDefinition = {
+  ...USER_STORY_V1,
+  version: 2,
+  fields: USER_STORY_V1.fields.flatMap((f): FormDefinition['fields'] =>
+    f.key === 'requirements' ? [f, { key: 'use_cases', type: 'derived_choice', source: 'spec_use_cases', many: true, allowOther: false }] : [f],
+  ),
+  checks: [
+    ...(USER_STORY_V1.checks ?? []),
+    { id: 'use_case_not_in_spec', severity: 'error', field: 'use_cases', when: [{ notInOptions: 'use_cases' }] },
+  ],
+};

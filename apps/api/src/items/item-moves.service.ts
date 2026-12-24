@@ -6,7 +6,7 @@ import { ApprovalsService } from '../approvals/approvals.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
-import { formVersion } from '../forms/registry.js';
+import { formForReopen, formVersion } from '../forms/registry.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { ListsService } from '../forms/lists.service.js';
 import { ReviewRounds } from '../reviews/review-rounds.js';
@@ -120,7 +120,8 @@ export class ItemMovesService {
           itemId: item.id,
           number: version.number + 1,
           formKey: version.formKey,
-          formVersion: version.formVersion,
+          // US-2101: a reopened item gets the fields added to its form since.
+          formVersion: formForReopen(version.formKey, version.formVersion)?.version ?? version.formVersion,
           contentLanguage: version.contentLanguage,
           contributorIds: version.contributorIds,
           tags: version.tags,

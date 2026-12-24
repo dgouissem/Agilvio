@@ -345,8 +345,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "purpose": "A functional specification describes exactly what the solution must do: actors, requirements, rules, data and error cases.",
         "writer": "Written by a Business Analyst for one or more approved Features.",
         "approver": "Approved by the Product Owner and the Solution Architect together under the default rules.",
-        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Think about what can go wrong.",
-        "next": "User stories then point to its requirements, and the platform shows any requirement no story covers yet."
+        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Describe who does what in the use cases (UC-01, UC-02…). Think about what can go wrong.",
+        "next": "User stories then point to its requirements and use cases, and the platform shows any that no story covers yet."
       },
       "fields": {
         "features": {
@@ -406,6 +406,18 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Process and screens",
           "help": "The steps people follow and the screens they see.",
           "example": "1. The customer scans the card. 2. The app shows the data read. 3. The customer takes a selfie. 4. The app shows the result."
+        },
+        "use_cases": {
+          "label": "Use cases",
+          "help": "How a person reaches a goal, step by step. Numbers (UC-01, UC-02…) are given on save and never change.",
+          "example": "UC-01 | Prove my identity | New customer | 1. Scan the ID card. 2. Check the data read. 3. Take a selfie. | The identity is confirmed",
+          "columns": {
+            "id": "No.",
+            "goal": "Goal",
+            "actor": "Actor",
+            "steps": "Steps",
+            "result": "Result"
+          }
         },
         "exceptions": {
           "label": "Exceptions and error cases",
@@ -473,7 +485,9 @@ export const KNOWLEDGE: KnowledgeSet = {
         "unknown_actor": "A permission names an actor that is not in the Actors table.",
         "blocking_question_open": "A blocking question is still open. Answer or close it first.",
         "personal_data_no_privacy": "Personal data is listed but no privacy requirement is. Reviewers may ask about it.",
-        "requirement_without_source": "A requirement has no source."
+        "requirement_without_source": "A requirement has no source.",
+        "use_case_unknown_actor": "A use case names an actor that is not in the Actors table.",
+        "use_case_incomplete": "A use case has no goal, actor, steps or result."
       }
     },
     "user_story": {
@@ -492,6 +506,10 @@ export const KNOWLEDGE: KnowledgeSet = {
         },
         "requirements": {
           "label": "Requirements covered",
+          "help": "From the approved specifications of the parent Feature."
+        },
+        "use_cases": {
+          "label": "Use cases covered",
           "help": "From the approved specifications of the parent Feature."
         },
         "persona": {
@@ -572,7 +590,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "criterion_incomplete": "An acceptance criterion has some of Given, When and Then but not all three.",
         "not_ready": "Not every Definition of Ready entry is ticked.",
         "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
-        "points_13": "13 points is large for one story. Consider splitting it."
+        "points_13": "13 points is large for one story. Consider splitting it.",
+        "use_case_not_in_spec": "A use case is not in an approved specification of the parent Feature any more. Choose again."
       }
     },
     "ux_ui_design": {
@@ -1373,8 +1392,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "purpose": "Une spécification fonctionnelle décrit précisément ce que la solution doit faire : acteurs, exigences, règles, données et cas d’erreur.",
         "writer": "Rédigée par un Business Analyst pour une ou plusieurs Features approuvées.",
         "approver": "Approuvée ensemble par le Product Owner et l’Architecte solution selon les règles par défaut.",
-        "tips": "Une exigence par ligne ; la plateforme les numérote FR-01, FR-02… Donnez un exemple pour chaque règle métier. Pensez à ce qui peut mal se passer.",
-        "next": "Les user stories pointent ensuite vers ses exigences, et la plateforme montre celles qu’aucune story ne couvre encore."
+        "tips": "Une exigence par ligne ; la plateforme les numérote FR-01, FR-02… Donnez un exemple pour chaque règle métier. Décrivez qui fait quoi dans les cas d’utilisation (UC-01, UC-02…). Pensez à ce qui peut mal se passer.",
+        "next": "Les user stories pointent ensuite vers ses exigences et ses cas d’utilisation, et la plateforme montre ceux qu’aucune story ne couvre encore."
       },
       "fields": {
         "features": {
@@ -1434,6 +1453,18 @@ export const KNOWLEDGE: KnowledgeSet = {
           "label": "Processus et écrans",
           "help": "Les étapes suivies et les écrans affichés.",
           "example": "1. Le client scanne sa carte. 2. L’application affiche les données lues. 3. Le client prend un selfie. 4. L’application affiche le résultat."
+        },
+        "use_cases": {
+          "label": "Cas d’utilisation",
+          "help": "Comment une personne atteint un but, étape par étape. Les numéros (UC-01, UC-02…) sont donnés à l’enregistrement et ne changent plus.",
+          "example": "UC-01 | Prouver mon identité | Nouveau client | 1. Scanner la carte d’identité. 2. Vérifier les données lues. 3. Prendre un selfie. | L’identité est confirmée",
+          "columns": {
+            "id": "N°",
+            "goal": "But",
+            "actor": "Acteur",
+            "steps": "Étapes",
+            "result": "Résultat"
+          }
         },
         "exceptions": {
           "label": "Exceptions et cas d’erreur",
@@ -1501,7 +1532,9 @@ export const KNOWLEDGE: KnowledgeSet = {
         "unknown_actor": "Un droit cite un acteur absent du tableau des acteurs.",
         "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
         "personal_data_no_privacy": "Des données personnelles sont listées mais aucune exigence de confidentialité. Les relecteurs pourraient poser la question.",
-        "requirement_without_source": "Une exigence n’a pas de source."
+        "requirement_without_source": "Une exigence n’a pas de source.",
+        "use_case_unknown_actor": "Un cas d’utilisation cite un acteur absent du tableau des acteurs.",
+        "use_case_incomplete": "Un cas d’utilisation n’a pas de but, d’acteur, d’étapes ou de résultat."
       }
     },
     "user_story": {
@@ -1521,6 +1554,10 @@ export const KNOWLEDGE: KnowledgeSet = {
         "requirements": {
           "label": "Exigences couvertes",
           "help": "Issues des spécifications approuvées de la Feature parente."
+        },
+        "use_cases": {
+          "label": "Cas d’utilisation couverts",
+          "help": "Issus des spécifications approuvées de la Feature parente."
         },
         "persona": {
           "label": "En tant que",
@@ -1600,7 +1637,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "criterion_incomplete": "Un critère d’acceptation a une partie de Étant donné, Quand et Alors, mais pas les trois.",
         "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
         "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
-        "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
+        "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper.",
+        "use_case_not_in_spec": "Un cas d’utilisation ne figure plus dans une spécification approuvée de la Feature parente. Choisissez à nouveau."
       }
     },
     "ux_ui_design": {

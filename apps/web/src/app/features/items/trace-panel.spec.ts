@@ -55,6 +55,13 @@ describe('TracePanel', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  it('lists the use cases no story covers yet (US-2103)', async () => {
+    const el = await show({ ...data, uncovered: [], uncoveredUseCases: [{ specId: 'FS-0001', specCode: 'FS-0001', id: 'UC-02', text: 'Prove my identity' }] });
+    expect(el.textContent).toContain('Use cases with no user story yet: 1');
+    expect(el.textContent).toContain('UC-02: Prove my identity');
+    expect(el.textContent).not.toContain('Requirements with no user story yet');
+  });
+
   it('shows a story its screens and design files (US-905)', async () => {
     const el = await show({
       ...data,

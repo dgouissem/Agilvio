@@ -89,6 +89,14 @@ Backlog: stages 10 to 12 of the lifecycle (implementation record, QA validation,
 | --- | --- | --- |
 | F17.1 Approvals and roles for stages 10 to 12 | US-1701 stages 10 to 12 exist (codes IM, QA, RL) with their writers (Developer or Tech Lead; QA Engineer; Release Owner or Product Owner), who may also comment on their own stage, and default approvers (Tech Lead, or the Solution Architect when a Tech Lead wrote it; Product Owner, or the Sponsor; Product Owner and Sponsor, both); US-1702 a company whose rules were published earlier keeps them unchanged and sees the three stages marked New; its next draft gets the default rules for them. Nothing can be created in these stages until their forms are built, and the project page no longer offers it | Done |
 
+## Release 5 progress
+
+Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and requirements and use cases. F21.1 does not depend on release 4, so it comes first.
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F21.1 Use cases in the functional specification | US-2101 use cases with a goal, an actor, steps and a result, numbered UC-01, UC-02 (form version 2; saved specifications keep version 1 until they are reopened); US-2102 a user story picks the use cases it covers from approved specifications only; US-2103 AI drafts them for a person to accept, exports print them (export template 7), and the trace lists the ones no story covers | Done |
+
 ## Run it locally
 
 Needs Node 22 and Docker.

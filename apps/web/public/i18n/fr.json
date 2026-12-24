@@ -833,6 +833,18 @@
           "help": "Les étapes suivies et les écrans affichés.",
           "example": "1. Le client scanne sa carte. 2. L’application affiche les données lues. 3. Le client prend un selfie. 4. L’application affiche le résultat."
         },
+        "use_cases": {
+          "label": "Cas d’utilisation",
+          "help": "Comment une personne atteint un but, étape par étape. Les numéros (UC-01, UC-02…) sont donnés à l’enregistrement et ne changent plus.",
+          "columns": {
+            "id": "N°",
+            "goal": "But",
+            "actor": "Acteur",
+            "steps": "Étapes",
+            "result": "Résultat"
+          },
+          "example": "UC-01 | Prouver mon identité | Nouveau client | 1. Scanner la carte d’identité. 2. Vérifier les données lues. 3. Prendre un selfie. | L’identité est confirmée"
+        },
         "exceptions": {
           "label": "Exceptions et cas d’erreur",
           "help": "Ce qui peut mal se passer, et ce qui doit alors se produire.",
@@ -897,8 +909,8 @@
         "purpose": "Une spécification fonctionnelle décrit précisément ce que la solution doit faire : acteurs, exigences, règles, données et cas d’erreur.",
         "writer": "Rédigée par un Business Analyst pour une ou plusieurs Features approuvées.",
         "approver": "Approuvée ensemble par le Product Owner et l’Architecte solution selon les règles par défaut.",
-        "tips": "Une exigence par ligne ; la plateforme les numérote FR-01, FR-02… Donnez un exemple pour chaque règle métier. Pensez à ce qui peut mal se passer.",
-        "next": "Les user stories pointent ensuite vers ses exigences, et la plateforme montre celles qu’aucune story ne couvre encore."
+        "tips": "Une exigence par ligne ; la plateforme les numérote FR-01, FR-02… Donnez un exemple pour chaque règle métier. Décrivez qui fait quoi dans les cas d’utilisation (UC-01, UC-02…). Pensez à ce qui peut mal se passer.",
+        "next": "Les user stories pointent ensuite vers ses exigences et ses cas d’utilisation, et la plateforme montre ceux qu’aucune story ne couvre encore."
       }
     },
     "user_story": {
@@ -911,6 +923,10 @@
         "requirements": {
           "label": "Exigences couvertes",
           "help": "Issues des spécifications approuvées de la Feature parente."
+        },
+        "use_cases": {
+          "label": "Cas d’utilisation couverts",
+          "help": "Issus des spécifications approuvées de la Feature parente."
         },
         "persona": {
           "label": "En tant que",
@@ -1780,6 +1796,7 @@
       "none": {
         "epic_capabilities": "Choisissez d’abord un Epic parent approuvé pour voir ses capacités.",
         "spec_requirements": "Aucune spécification approuvée ne couvre encore la Feature parente.",
+        "spec_use_cases": "Aucune spécification approuvée de la Feature parente ne contient encore de cas d’utilisation.",
         "spec_actors": "Aucune spécification approuvée ne couvre encore la Feature parente.",
         "spec_rules": "Aucune spécification approuvée ne couvre encore la Feature parente.",
         "feature_stories": "Choisissez d’abord une Feature approuvée pour voir ses user stories approuvées."
@@ -1827,7 +1844,9 @@
       "unknown_actor": "Un droit cite un acteur absent du tableau des acteurs.",
       "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
       "personal_data_no_privacy": "Des données personnelles sont listées mais aucune exigence de confidentialité. Les relecteurs pourraient poser la question.",
-      "requirement_without_source": "Une exigence n’a pas de source."
+      "requirement_without_source": "Une exigence n’a pas de source.",
+      "use_case_unknown_actor": "Un cas d’utilisation cite un acteur absent du tableau des acteurs.",
+      "use_case_incomplete": "Un cas d’utilisation n’a pas de but, d’acteur, d’étapes ou de résultat."
     },
     "user_story": {
       "parent_not_approved": "La Feature parente doit être approuvée.",
@@ -1835,7 +1854,8 @@
       "criterion_incomplete": "Un critère d’acceptation a une partie de Étant donné, Quand et Alors, mais pas les trois.",
       "not_ready": "Toutes les entrées de la Definition of Ready ne sont pas cochées.",
       "too_many_criteria": "Plus de 8 critères d’acceptation. Cela signifie souvent que la story devrait être découpée.",
-      "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper."
+      "points_13": "13 points, c’est beaucoup pour une story. Pensez à la découper.",
+      "use_case_not_in_spec": "Un cas d’utilisation ne figure plus dans une spécification approuvée de la Feature parente. Choisissez à nouveau."
     },
     "ux_ui_design": {
       "feature_not_approved": "La Feature doit être approuvée.",
@@ -2259,6 +2279,10 @@
     "uncovered": {
       "title": "Exigences sans user story pour l’instant : {{count}}",
       "hint": "Écrivez une story pour chacune, ou retirez l’exigence si elle n’est plus utile."
+    },
+    "uncoveredUseCases": {
+      "title": "Cas d’utilisation sans user story pour l’instant : {{count}}",
+      "hint": "Écrivez une story pour chacun, ou retirez le cas d’utilisation s’il n’est plus utile."
     },
     "links": {
       "title": "Autres liens",

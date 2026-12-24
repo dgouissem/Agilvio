@@ -87,6 +87,8 @@ export type DerivedSource =
   | 'spec_requirements'
   | 'spec_actors'
   | 'spec_rules'
+  /** Use cases of the approved specifications covering the parent Feature (US-2102). */
+  | 'spec_use_cases'
   | 'feature_stories'
   /** Requirements of the approved specifications of the item's Feature (field "feature"), for stage 7. */
   | 'feature_spec_requirements'
