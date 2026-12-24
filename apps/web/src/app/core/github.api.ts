@@ -47,7 +47,17 @@ export interface ItemGitHub {
   canRetry: boolean;
 }
 
-export const GITHUB_STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'] as const;
+export const GITHUB_STAGES = [
+  'business_request',
+  'epic',
+  'feature',
+  'functional_spec',
+  'user_story',
+  'ux_ui_design',
+  'technical_spec',
+  'development_preparation',
+  'test_strategy',
+] as const;
 export type GitHubStage = (typeof GITHUB_STAGES)[number];
 
 /** US-702: where a project's documents live on GitHub. */

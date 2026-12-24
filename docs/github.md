@@ -61,6 +61,12 @@ Each stage has its own subfolder:
 | Feature | `03-features/` |
 | Functional specification | `04-functional-specs/` |
 | User story | `05-user-stories/` |
+| UX/UI design (release 3) | `06-ux-ui-design/` |
+| Technical specification (release 3) | `07-technical-specs/` |
+| Development plan (release 3) | `08-development-plans/` |
+| Test strategy (release 3) | `09-test-strategy/`, with each Feature's approved test cases in `09-test-strategy/<feature code>/TEST_CASES.md` |
+
+Folders are worked out from the project's folder when a file is written, so projects mapped before release 3 gain the four new folders on their own, with no change to their mapping.
 
 A folder is a relative path inside the repository (letters, digits, `.`, `_`, `-`; no `..`). Two projects never share a folder, or one inside the other, in the same repository. Stored as `github_project_mappings`; audit `project.github_mapped` and `project.github_unmapped`.
 
