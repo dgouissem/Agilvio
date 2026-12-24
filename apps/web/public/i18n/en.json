@@ -2782,7 +2782,7 @@
     "nav": "Help",
     "intro": "How the platform works, what each stage asks for, and who does what. Each form also shows help next to every field, and an example for the fields you type into.",
     "lifecycleTitle": "The nine stages",
-    "lifecycle": "Work flows from a business request to an Epic, its Features, their functional specifications and the user stories. Then each Feature gets its UX/UI design, its technical specification and its test strategy, and each user story its development plan. Each item has its own form, versions, reviews and approval. An item can start only from an approved parent.",
+    "lifecycle": "Work flows from a business request to an Epic, its Features, their functional specifications and the user stories. Then each Feature gets its UX/UI design, its technical specification and its test strategy, and each user story its development plan. Each approved plan gets an implementation record, each approved test strategy its test runs (QA validation), and Features whose test runs are approved go out together in a release. Each item has its own form, versions, reviews and approval. An item can start only from an approved parent.",
     "guideTitle": "Guide: {{stage}}",
     "purpose": "What it is",
     "writer": "Who writes it",
