@@ -40,7 +40,8 @@ export type ProjectTypes = Record<SyncedStage, TypeMapping>;
 export type ProcessKind = 'agile' | 'scrum' | 'custom';
 
 export interface MappingCheck {
-  errors: { stage: SyncedStage; field: MappedField | null; code: string }[];
+  /** "task": the type development plan tasks become (US-1105). */
+  errors: { stage: SyncedStage | 'task'; field: MappedField | null; code: string }[];
   warnings: { stage: SyncedStage; field: MappedField; code: string }[];
 }
 
@@ -54,6 +55,8 @@ export interface AdoMappingState {
     process: ProcessKind;
     processName: string;
     types: ProjectTypes;
+    /** US-1105: the work item type plan tasks become; null: not sent. */
+    taskType: string | null;
     updatedAt: string;
   } | null;
   /** US-603: which system is in charge of each field. */
@@ -67,6 +70,7 @@ export interface AdoProjectDetails {
   areaPaths: string[];
   workItemTypes: { name: string; referenceName: string; fields: { referenceName: string; name: string }[] }[];
   suggested: ProjectTypes;
+  suggestedTaskType: string | null;
   check: MappingCheck;
 }
 
@@ -77,7 +81,7 @@ export interface SyncJob {
   id: string;
   itemId: string | null;
   item: { code: string; title: string } | null;
-  kind: 'push_item' | 'pull_changes' | 'link_item' | 'publish_github' | 'publish_prompts' | 'scan_code';
+  kind: 'push_item' | 'pull_changes' | 'link_item' | 'publish_github' | 'publish_prompts' | 'scan_code' | 'push_tasks';
   status: SyncStatus;
   attempts: number;
   maxAttempts: number;
@@ -114,6 +118,25 @@ export interface ItemAdo {
   lastSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
   /** US-609: an edit made in Azure DevOps to approved content. */
   proposal: AdoProposal | null;
+  /** US-1106: a development plan's tasks on the board; null for other items. */
+  tasks: AdoTask[] | null;
+  lastTasksSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
+}
+
+/** One task of an approved development plan and its work item (US-1105 to US-1107). */
+export interface AdoTask {
+  taskKey: string;
+  title: string;
+  workItemId: number;
+  url: string;
+  sentVersion: number;
+  removedAt: string | null;
+  removedHow: 'state' | 'tag' | null;
+  adoState: string | null;
+  adoAssignee: string | null;
+  adoRemainingWork: number | null;
+  readAt: string | null;
+  missing: boolean;
 }
 
 export interface AdoProposal {
@@ -168,7 +191,7 @@ export class AzureDevOpsApi {
     return firstValueFrom(this.http.get<AdoProjectDetails>(`${this.api}/projects/${projectId}/azure-devops/projects/${adoProjectId}`));
   }
 
-  saveMapping(projectId: string, body: { adoProjectId: string; areaPath: string; types?: ProjectTypes }) {
+  saveMapping(projectId: string, body: { adoProjectId: string; areaPath: string; types?: ProjectTypes; taskType?: string | null }) {
     return firstValueFrom(this.http.put<AdoMappingState & { warnings: MappingCheck['warnings'] }>(`${this.api}/projects/${projectId}/azure-devops`, body));
   }
 

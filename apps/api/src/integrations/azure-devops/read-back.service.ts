@@ -14,6 +14,7 @@ import { AdoError, workItemUrl, type AdoClient, type AdoWorkItem } from './ado-c
 import { AzureDevOpsService, adoFailure } from './azure-devops.service.js';
 import { PLATFORM_FIELDS, plainText, sameValue } from './content.js';
 import { SYNCED_STAGES, type MappedField, type ProjectTypes, type SyncedStage } from './model.js';
+import { AdoTasksService } from './tasks.service.js';
 
 const SYSTEM = 'azure_devops';
 const BATCH = 200;
@@ -56,6 +57,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     private readonly permissions: PermissionService,
     private readonly audit: AuditService,
     private readonly connection: AzureDevOpsService,
+    private readonly tasks: AdoTasksService,
     @Inject(ADO_CLIENT) private readonly ado: AdoClient,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -79,7 +81,8 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
       await this.db.withTenant({ tenantId }, async (tx) => {
         const mappings = await tx.adoProjectMapping.findMany({ where: { connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
         for (const m of mappings) {
-          const hasRefs = await tx.externalReference.count({ where: { projectId: m.projectId, system: SYSTEM } });
+          const hasRefs =
+            (await tx.externalReference.count({ where: { projectId: m.projectId, system: SYSTEM } })) + (await tx.adoTask.count({ where: { projectId: m.projectId } }));
           if (!hasRefs) continue;
           const r = await enqueueSyncJob(tx, tenantId, { projectId: m.projectId, kind: 'pull_changes', dedupeKey: `pull:${m.projectId}`, createdById: m.updatedById });
           if (r.created) queued++;
@@ -101,8 +104,11 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
     }));
     if (!mapping) throw new SyncError('NOT_MAPPED', 'The project is not mapped to an Azure DevOps project.', false);
     const mine = refs.filter((r) => r.externalProject === mapping.adoProjectId && isSynced(r.item.stage));
-    if (!mine.length) return { read: 0 };
+    const taskCount = await this.db.withTenant(ctx, (tx) => tx.adoTask.count({ where: { projectId: job.projectId, externalProject: mapping.adoProjectId } }));
+    if (!mine.length && !taskCount) return { read: 0 };
     const { target } = await this.connection.target(ctx);
+    // US-1106: the tasks of approved development plans (state, assignee name, remaining work).
+    const tasks = taskCount ? await this.tasks.readBack(ctx, job.projectId, mapping.adoProjectId, target) : { read: 0, changed: 0, missing: 0 };
     const types = mapping.types as unknown as ProjectTypes;
     const found = new Map<number, AdoWorkItem>();
     for (let i = 0; i < mine.length; i += BATCH) {
@@ -119,7 +125,7 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
       if (r.board) board++;
     }
     // US-802: a read-back that changed something is in the audit log (counts only, no content).
-    if (board || edits || missing) {
+    if (board || edits || missing || tasks.changed || tasks.missing) {
       await this.db.withTenant(ctx, (tx) =>
         this.audit.record(tx, {
           tenantId: ctx.tenantId,
@@ -128,11 +134,11 @@ export class AdoReadBackService implements OnApplicationBootstrap, OnApplication
           recordType: 'Project',
           recordId: job.projectId,
           correlationId: job.id,
-          details: { read: found.size, boardChanges: board, proposals: edits, missing },
+          details: { read: found.size, boardChanges: board, proposals: edits, missing, tasksRead: tasks.read, taskChanges: tasks.changed, tasksMissing: tasks.missing },
         }),
       );
     }
-    return { read: found.size, missing, edits, board };
+    return { read: found.size, missing, edits, board, tasks };
   }
 
   /**

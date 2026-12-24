@@ -41,7 +41,7 @@ export class FakeAdoClient implements AdoClient {
       parentTypeId: null,
       processName: 'Agile',
       areas: ['Mobile Banking', 'Mobile Banking\\Onboarding', 'Mobile Banking\\Payments'],
-      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('User Story', ['Microsoft.VSTS.Scheduling.StoryPoints', 'Microsoft.VSTS.Scheduling.RemainingWork']), type('Task', ['Microsoft.VSTS.Scheduling.RemainingWork'])],
+      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('User Story', ['Microsoft.VSTS.Scheduling.StoryPoints', 'Microsoft.VSTS.Scheduling.RemainingWork']), type('Task', ['Microsoft.VSTS.Scheduling.OriginalEstimate', 'Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Scheduling.CompletedWork', 'Microsoft.VSTS.Common.Activity'])],
     },
     {
       id: '22222222-2222-4222-8222-222222222222',
@@ -50,7 +50,7 @@ export class FakeAdoClient implements AdoClient {
       parentTypeId: null,
       processName: 'Scrum',
       areas: ['Core Platform'],
-      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('Product Backlog Item', ['Microsoft.VSTS.Scheduling.Effort']), type('Task', ['Microsoft.VSTS.Scheduling.RemainingWork'])],
+      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('Product Backlog Item', ['Microsoft.VSTS.Scheduling.Effort']), type('Task', ['Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Common.Activity'])],
     },
     {
       id: '33333333-3333-4333-8333-333333333333',
@@ -62,6 +62,19 @@ export class FakeAdoClient implements AdoClient {
       types: [type('Epic', []), type('Feature', []), type('Requirement', ['Custom.Size'])],
     },
   ];
+
+  /** States per work item type; a test may take Removed away (US-1107). */
+  states: Record<string, string[]> = {
+    Task: ['New', 'Active', 'Closed', 'Removed'],
+    'User Story': ['New', 'Active', 'Resolved', 'Closed', 'Removed'],
+  };
+
+  async workItemTypeStates(target: AdoTarget, projectId: string, type: string) {
+    this.check(target, 'workItemTypeStates');
+    const t = this.project(projectId).types.find((x) => x.name === type);
+    if (!t) throw new AdoError('ADO_NOT_FOUND', 'Not found in Azure DevOps.', 404);
+    return this.states[type] ?? ['New', 'Active', 'Closed'];
+  }
 
   private check(target: AdoTarget, method: string) {
     this.calls.push({ method, organizationUrl: target.organizationUrl, auth: target.auth.method });

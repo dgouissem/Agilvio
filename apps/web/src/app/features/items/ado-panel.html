@@ -1,7 +1,51 @@
 <ng-container *transloco="let t">
   <section class="ado-panel" aria-labelledby="ado-panel-heading">
     <h2 id="ado-panel-heading">{{ t('ado.panel.title') }}</h2>
-    @if (ado().reference; as r) {
+    @if (ado().tasks; as tasks) {
+      <!-- US-1106: a development plan's tasks, as the board shows them. -->
+      <p class="hint">{{ t('ado.tasks.intro') }}</p>
+      @if (ado().lastTasksSend; as j) {
+        @if (j.status === 'failed') {
+          <p role="alert" class="warn">{{ t('ado.tasks.failed') }} {{ t('sync.code.' + (j.errorCode ?? 'other')) }}</p>
+        } @else if (j.status === 'queued' || j.status === 'running') {
+          <p role="status" class="hint">{{ t('ado.tasks.sending') }}</p>
+        }
+      }
+      @if (tasks.length) {
+        <div class="table-wrap">
+          <table class="tasks">
+            <thead>
+              <tr>
+                <th scope="col">{{ t('ado.tasks.task') }}</th>
+                <th scope="col">{{ t('ado.tasks.workItem') }}</th>
+                <th scope="col">{{ t('ado.panel.state') }}</th>
+                <th scope="col">{{ t('ado.panel.assignee') }}</th>
+                <th scope="col">{{ t('ado.panel.remaining') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (task of tasks; track task.taskKey) {
+                <tr [class.removed]="task.removedAt">
+                  <th scope="row">{{ task.taskKey }} {{ task.title }}
+                    @if (task.removedAt) { <span class="badge">{{ t('ado.tasks.removed') }}</span> }
+                    @if (task.missing) { <span class="badge warn">{{ t('ado.tasks.missing') }}</span> }
+                  </th>
+                  <td><a [href]="task.url" target="_blank" rel="noopener noreferrer">#{{ task.workItemId }}</a></td>
+                  <td>{{ value(task.adoState) }}</td>
+                  <td>{{ value(task.adoAssignee) }}</td>
+                  <td>{{ value(task.adoRemainingWork) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (lastRead(tasks); as when) {
+          <p class="meta">{{ t('ado.panel.read', { when: (when | date: 'short') }) }}</p>
+        }
+      } @else {
+        <p class="hint">{{ t('ado.tasks.none') }}</p>
+      }
+    } @else if (ado().reference; as r) {
       @if (r.missing) {
         <p role="status" class="warn">{{ t('ado.panel.missing', { id: r.externalId }) }}</p>
       }

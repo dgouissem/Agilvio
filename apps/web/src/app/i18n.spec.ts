@@ -65,6 +65,8 @@ describe('audit log labels', () => {
     'agent_handoff.created',
     'tenant.handoff_roles_changed',
     'tenant.branch_pattern_changed',
+    'ado_task.removed',
+    'plan.tasks_sent_to_ado',
     'integration.connected',
     'integration.updated',
     'integration.tested',

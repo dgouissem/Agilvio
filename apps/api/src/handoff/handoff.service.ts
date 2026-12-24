@@ -147,16 +147,18 @@ export class HandoffService {
       const currentLists = await this.lists.read(tx);
       const described = await this.exports.describe(tx, item, item.stage, version, currentLists);
       const context = await this.context(tx, projectId, item, version.data, currentLists);
+      const plans = item.stage === 'user_story' ? await this.plans(tx, projectId, itemId, currentLists) : undefined;
       const language: Language = input.language ?? version.contentLanguage;
       const createdAt = new Date();
       const records: PackageRecord[] = [
         ...recordSets.direct.map((r) => ({ ...r, via: null })),
         ...recordSets.inherited.map((r) => ({ ...r, via: r.via.map((v) => v.code).join(', ') })),
       ].map((r) => ({ code: r.code, kind: r.kind, title: r.title, status: r.status, description: r.description, mitigation: r.mitigation, via: r.via }));
-      const content = renderPackage({ language, project, item: described, context: context.map((c) => c.described), records, createdAt, createdBy: me.displayName });
+      const content = renderPackage({ language, project, item: described, context: context.map((c) => c.described), records, plans: plans?.map((p) => p.described), createdAt, createdBy: me.displayName });
       const sources = [
         { itemId, code: item.code, versionNumber: version.number },
         ...context.map((c) => ({ itemId: c.id, code: c.described.code, versionNumber: c.described.version.number })),
+        ...(plans ?? []).map((p) => ({ itemId: p.id, code: p.described.code, versionNumber: p.described.version.number })),
       ];
       return { item, version, language, sources, content, createdAt, me };
     });
@@ -254,6 +256,17 @@ export class HandoffService {
         const approved = await this.approved(tx, projectId, s.id, currentLists);
         if (approved && parentIds('functional_spec', approved.described.version.data).some((f) => featureIds.has(f))) found.push(approved);
       }
+    }
+    return found;
+  }
+
+  /** US-1108: the story's approved development plans, oldest code first. */
+  private async plans(tx: Tx, projectId: string, storyId: string, currentLists: TenantLists) {
+    const items = await tx.item.findMany({ where: { projectId, stage: 'development_preparation' }, select: { id: true }, orderBy: { code: 'asc' } });
+    const found: { id: string; described: ExportItem }[] = [];
+    for (const i of items) {
+      const approved = await this.approved(tx, projectId, i.id, currentLists);
+      if (approved && approved.described.version.data.story === storyId) found.push(approved);
     }
     return found;
   }

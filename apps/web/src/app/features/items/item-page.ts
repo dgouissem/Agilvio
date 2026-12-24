@@ -216,7 +216,8 @@ export class ItemPage {
 
   private async loadAdo(projectId: string, itemId: string, stage: string) {
     this.ado.set(null);
-    if (!['epic', 'feature', 'user_story'].includes(stage)) return;
+    // Development plans show their tasks on the board (US-1106).
+    if (!['epic', 'feature', 'user_story', 'development_preparation'].includes(stage)) return;
     try {
       const ado = await this.adoApi.itemAdo(projectId, itemId);
       if (projectId === this.id() && itemId === this.itemId()) this.ado.set(ado);

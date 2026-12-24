@@ -12,9 +12,11 @@ import { fieldLines } from '../exports/templates/v1.js';
  * field of the approved version lands in one of them, so nothing approved
  * is left out. Only approved versions go in.
  *
- * Package version 1. A layout change is a new version, kept on each row.
+ * Package version 2 (release 3, US-1108): a user story's package also holds
+ * its approved development plans. A layout change is a new version, kept on
+ * each row; packages made before keep version 1.
  */
-export const PACKAGE_VERSION = 1;
+export const PACKAGE_VERSION = 2;
 
 export type Section = 'brief' | 'context' | 'requirements' | 'data' | 'acceptance' | 'questions' | 'details';
 
@@ -80,11 +82,13 @@ export interface PackageInput {
   /** Approved parents, nearest first, and approved functional specs of the same Feature. */
   context: ExportItem[];
   records: PackageRecord[];
+  /** For a user story: its approved development plans (package version 2). */
+  plans?: ExportItem[];
   createdAt: Date;
   createdBy: string;
 }
 
-const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'from' | 'records' | 'none' | 'approved' | 'by', string>> = {
+const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'from' | 'records' | 'none' | 'approved' | 'by' | 'plan', string>> = {
   en: {
     intro: 'Hand-off package',
     about:
@@ -102,6 +106,7 @@ const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'fr
     none: '_None._',
     approved: 'approved version',
     by: 'Made',
+    plan: 'Development plan',
   },
   fr: {
     intro: 'Dossier de passation',
@@ -120,6 +125,7 @@ const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'fr
     none: '_Aucun._',
     approved: 'version approuvée',
     by: 'Créé',
+    plan: 'Plan de développement',
   },
 };
 
@@ -215,9 +221,26 @@ export function renderPackage(input: PackageInput): string {
     if (section === 'details' && !body.length) continue;
     out.push('', `## ${w[section]}`);
     out.push(...(body.length ? body : ['', w.none]));
+    // US-1108: how the story is built, after what it must do.
+    if (section === 'acceptance' && input.plans) out.push('', `## ${w.plan}`, ...planLines(input.plans, w, labels, exportWords, stageName));
   }
   out.push('', `## ${w.rules}`, '', ...RULES[input.language].map((r) => `- ${r}`));
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
+}
+
+/** Each approved plan with all its fields, under the plan it comes from. */
+function planLines(plans: ExportItem[], w: (typeof WORDS)[Language], labels: Labels, exportWords: (typeof LATEST_TEMPLATE.words)[Language], stageName: (s: Stage) => string) {
+  if (!plans.length) return ['', w.none];
+  const out: string[] = [];
+  for (const p of plans) {
+    out.push('', `### ${w.from} ${p.code} ${line(p.title)} (${stageName(p.stage)}, ${w.approved} ${p.version.number})`);
+    for (const field of p.form.fields) {
+      if (!sectionOf(field)) continue;
+      const lines = fieldLines(field, p.version.data[field.key], p, labels, exportWords);
+      if (lines.length) out.push('', `**${fieldLabel(labels, p.form.key, field.key)}**`, '', ...lines);
+    }
+  }
+  return out;
 }
 
 function fieldLabel(labels: Labels, form: string, key: string) {

@@ -373,7 +373,9 @@
       "item_code_unlinked": "Lien vers du code retiré d’un élément",
       "project_code_repositories_changed": "Dépôts de code modifiés",
       "project_read_from_ado": "Tableau relu depuis Azure DevOps",
-      "tenant_branch_pattern_changed": "Modèle de nom de branche modifié"
+      "tenant_branch_pattern_changed": "Modèle de nom de branche modifié",
+      "ado_task_removed": "Tâche marquée retirée dans Azure DevOps",
+      "plan_tasks_sent_to_ado": "Tâches du plan de développement envoyées vers Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -2577,7 +2579,10 @@
         "FIELD_REQUIRED": "Nécessaire à la synchronisation.",
         "FIELD_TWICE": "Déjà utilisé pour une autre valeur.",
         "NOT_MAPPED": "Non synchronisé."
-      }
+      },
+      "taskType": "Les tâches des plans de développement deviennent",
+      "noTasks": "Non envoyées",
+      "taskTypeHint": "Quand un plan de développement est approuvé, chaque tâche arrive sur le tableau sous sa story."
     },
     "owners": {
       "platform": "Plateforme",
@@ -2625,6 +2630,16 @@
       "apply": "En faire une nouvelle version",
       "keep": "Garder le texte approuvé",
       "ownerDecides": "Le responsable de l’élément décide quoi en faire."
+    },
+    "tasks": {
+      "intro": "Les tâches du plan sur le tableau Azure DevOps. Azure DevOps gère leur état, leur responsable et le travail restant.",
+      "task": "Tâche",
+      "workItem": "Élément de travail",
+      "removed": "Retirée",
+      "missing": "Introuvable",
+      "none": "Les tâches arrivent sur le tableau une fois le plan approuvé.",
+      "sending": "Envoi des tâches vers Azure DevOps…",
+      "failed": "Les tâches n’ont pas pu être envoyées."
     }
   },
   "sync": {
@@ -2650,7 +2665,8 @@
       "link_item": "Lien vers un élément de travail",
       "publish_github": "Publier sur GitHub",
       "publish_prompts": "Publier les instructions IA sur GitHub",
-      "scan_code": "Chercher le code sur GitHub"
+      "scan_code": "Chercher le code sur GitHub",
+      "push_tasks": "Envoyer les tâches d’un plan de développement vers Azure DevOps"
     },
     "whole": "Tout le projet",
     "attempts": "Essai {{n}} sur {{max}}",
@@ -2693,7 +2709,8 @@
       "GITHUB_NOT_CONNECTED": "L'entreprise n'est pas connectée à GitHub.",
       "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas configurée sur cette plateforme.",
       "GITHUB_NOT_MAPPED": "Le projet n'a pas de dépôt GitHub.",
-      "GITHUB_REPOSITORY_NOT_ALLOWED": "Le dépôt du projet ne fait plus partie de ceux choisis par l'entreprise."
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Le dépôt du projet ne fait plus partie de ceux choisis par l'entreprise.",
+      "TASKS_NOT_MAPPED": "Le projet n’envoie pas les tâches des plans de développement"
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",
@@ -2721,7 +2738,8 @@
       "GITHUB_NOT_CONNECTED": "Demandez à un administrateur de l'entreprise de connecter GitHub dans Paramètres de l'entreprise, puis relancez.",
       "GITHUB_NOT_CONFIGURED": "Demandez à l'équipe de la plateforme de configurer l'application GitHub, puis relancez.",
       "GITHUB_NOT_MAPPED": "Choisissez un dépôt sur la page GitHub du projet, puis relancez.",
-      "GITHUB_REPOSITORY_NOT_ALLOWED": "Demandez à un administrateur de l'entreprise de choisir à nouveau le dépôt dans Paramètres de l'entreprise, ou choisissez-en un autre sur la page GitHub du projet, puis relancez."
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Demandez à un administrateur de l'entreprise de choisir à nouveau le dépôt dans Paramètres de l'entreprise, ou choisissez-en un autre sur la page GitHub du projet, puis relancez.",
+      "TASKS_NOT_MAPPED": "Sur la page Azure DevOps du projet, choisissez un type d’élément de travail pour les tâches des plans de développement, puis Réessayer."
     },
     "jobs": "Historique des synchronisations",
     "backfill": {
