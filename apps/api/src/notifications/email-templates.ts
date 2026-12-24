@@ -10,6 +10,7 @@ export const NOTIFICATION_KINDS = [
   'item_rejected',
   'ado_edit',
   'requirement_uncovered',
+  'criterion_changed',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -66,6 +67,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       subject: `${f.code} misses a new requirement`,
       lines: [`A newly approved functional specification adds a requirement that no component of ${f.code} "${f.title}" covers yet. Open it to see which.`],
     }),
+    criterion_changed: (f) => ({
+      subject: `${f.code} has test cases to review`,
+      lines: [`A newly approved user story changes an acceptance criterion that test cases of ${f.code} "${f.title}" check. Open it to see which cases to review.`],
+    }),
   },
   fr: {
     mention: (f) => ({
@@ -100,6 +105,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
     requirement_uncovered: (f) => ({
       subject: `${f.code} ne couvre pas une nouvelle exigence`,
       lines: [`Une spécification fonctionnelle nouvellement approuvée ajoute une exigence qu'aucun composant de ${f.code} « ${f.title} » ne couvre encore. Ouvrez-la pour voir laquelle.`],
+    }),
+    criterion_changed: (f) => ({
+      subject: `${f.code} a des cas de test à revoir`,
+      lines: [`Une user story nouvellement approuvée modifie un critère d'acceptation que des cas de test de ${f.code} « ${f.title} » vérifient. Ouvrez-la pour voir quels cas revoir.`],
     }),
   },
 };

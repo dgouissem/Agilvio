@@ -33,6 +33,10 @@ export interface Trace {
   coverage?: { id: string; text: string; components: { itemId: string; itemCode: string; status: ItemStatus; id: string; component: string }[] }[] | null;
   /** US-1006: on a technical specification, approved requirements its components leave out; null for other stages. */
   uncoveredRequirements?: { ref: string; specCode: string; id: string; text: string }[] | null;
+  /** US-1205: on a story, the test cases checking each acceptance criterion (text null: dropped from the approved story); null for other stages. */
+  testCoverage?: { id: string; text: string | null; cases: TraceTestCase[] }[] | null;
+  /** US-1206: on a test strategy, its cases whose criterion changed since it was approved; null for other stages. */
+  casesToReview?: { id: string; title: string; criterion: string }[] | null;
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
   canEdit: boolean;
@@ -47,6 +51,17 @@ export interface TraceDesign {
   status: ItemStatus;
   screens: { id: string; screen: string; purpose: string }[];
   links: { url: string; kind: string | null; screen: string | null }[];
+}
+
+export interface TraceTestCase {
+  itemId: string;
+  itemCode: string;
+  status: ItemStatus;
+  id: string;
+  title: string;
+  kind: string | null;
+  /** The criterion changed in an approved story version after the strategy was approved. */
+  toReview: boolean;
 }
 
 export interface TraceCode {

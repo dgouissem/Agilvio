@@ -113,4 +113,31 @@ describe('TracePanel', () => {
     expect(el.textContent).toContain('Approved requirements no component covers: 1');
     expect(el.textContent).toContain('FS-0001 FR-03: Check the address');
   });
+
+  it('shows which test cases check each acceptance criterion of a story, with gaps and cases to review (US-1205)', async () => {
+    const el = await show({
+      ...data,
+      item: n('US-0001', 'user_story'),
+      uncovered: null,
+      testCoverage: [
+        { id: 'AC-1', text: 'A valid card is read', cases: [{ itemId: 'TP-0001', itemCode: 'TP-0001', status: 'approved', id: 'TC-01', title: 'Valid card', kind: 'functional', toReview: false }] },
+        { id: 'AC-2', text: 'An expired card is refused', cases: [{ itemId: 'TP-0001', itemCode: 'TP-0001', status: 'approved', id: 'TC-02', title: 'Expired card', kind: 'negative', toReview: true }] },
+        { id: 'AC-3', text: 'Works offline', cases: [] },
+        { id: 'AC-4', text: null, cases: [{ itemId: 'TP-0001', itemCode: 'TP-0001', status: 'approved', id: 'TC-03', title: 'Old', kind: null, toReview: false }] },
+      ],
+    });
+    const rows = [...el.querySelectorAll('table.coverage tbody tr')].map((r) => [...r.querySelectorAll('td')].map((c) => c.textContent?.replace(/\s+/g, ' ').trim()));
+    expect(rows).toEqual([
+      ['AC-1: A valid card is read', 'TP-0001 TC-01 Valid card'],
+      ['AC-2: An expired card is refused', 'TP-0001 TC-02 Expired card (to review)'],
+      ['AC-3: Works offline', 'No test case yet'],
+      ['AC-4: no longer in the approved story', 'TP-0001 TC-03 Old'],
+    ]);
+  });
+
+  it('lists a test strategy’s cases to review (US-1206)', async () => {
+    const el = await show({ ...data, item: n('TP-0001', 'test_strategy'), uncovered: null, casesToReview: [{ id: 'TC-02', title: 'Expired card', criterion: 'US-0001/AC-2' }] });
+    expect(el.textContent).toContain('Test cases to review: 1');
+    expect(el.textContent).toContain('TC-02 Expired card (US-0001/AC-2)');
+  });
 });

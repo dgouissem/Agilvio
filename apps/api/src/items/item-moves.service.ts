@@ -14,6 +14,7 @@ import { AdoSendService } from '../integrations/azure-devops/send.service.js';
 import { GitHubPublishService } from '../integrations/github/publish.service.js';
 import { ItemsService, type LoadedItem } from './items.service.js';
 import { notifyNewUncovered } from '../trace/coverage.js';
+import { notifyChangedCriteria } from '../trace/test-coverage.js';
 import { canMove, MOVE_RULES, SUPERSEDED, type Move } from './moves.js';
 
 const comment = z.string().trim().max(2000).optional();
@@ -260,6 +261,10 @@ export class ItemMovesService {
     // US-1006: a new requirement no technical specification covers yet is told to its owners.
     if (move === 'approve' && loaded.item.stage === 'functional_spec') {
       await notifyNewUncovered(tx, ctx, loaded.item, loaded.version.number);
+    }
+    // US-1206: a reworded or dropped acceptance criterion is told to the owners of strategies testing it.
+    if (move === 'approve' && loaded.item.stage === 'user_story') {
+      await notifyChangedCriteria(tx, ctx, loaded.item, loaded.version.number);
     }
   }
 

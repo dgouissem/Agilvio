@@ -100,7 +100,8 @@ a.code {
     min-height: 24px;
   }
 
-  .none {
+  .none,
+  .review {
     color: var(--mat-sys-error);
   }
 }

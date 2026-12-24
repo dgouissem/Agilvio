@@ -1904,7 +1904,8 @@
     "settingsLink": "Email settings",
     "unread": "unread",
     "ado_edit": "{{code}} was changed in Azure DevOps",
-    "requirement_uncovered": "{{code}} misses a new requirement"
+    "requirement_uncovered": "{{code}} misses a new requirement",
+    "criterion_changed": "{{code}} has test cases to review"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -2065,7 +2066,8 @@
       "item_rejected": "An item you wrote is rejected",
       "mention": "Someone mentions you in a comment",
       "ado_edit": "An item you own is changed in Azure DevOps",
-      "requirement_uncovered": "A new approved requirement is not covered by a technical specification you own or by one built on your functional specification"
+      "requirement_uncovered": "A new approved requirement is not covered by a technical specification you own or by one built on your functional specification",
+      "criterion_changed": "A user story changes an acceptance criterion that test cases of a strategy you own check"
     }
   },
   "records": {
@@ -2298,6 +2300,18 @@
     "notCovered": {
       "title": "Approved requirements no component covers: {{count}}",
       "hint": "Add a component, or pick these requirements for an existing one, and submit a new version."
+    },
+    "testCoverage": {
+      "title": "Test coverage",
+      "criterion": "Acceptance criterion",
+      "cases": "Test cases that check it",
+      "none": "No test case yet",
+      "toReview": "to review",
+      "dropped": "no longer in the approved story"
+    },
+    "casesToReview": {
+      "title": "Test cases to review: {{count}}",
+      "hint": "An approved version of the story changed or dropped the criterion these cases check. Update them and submit a new version of this strategy."
     }
   },
   "exports": {
