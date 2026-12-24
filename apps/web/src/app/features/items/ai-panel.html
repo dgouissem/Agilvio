@@ -79,6 +79,15 @@
                 {{ busy() === 'improve' ? t('aiHelp.working') : t('aiHelp.improve.button') }}
               </button>
             </form>
+            @if (stage() === 'acceptance_release') {
+              <form class="tool" (submit)="$event.preventDefault(); draftReleaseNotes()">
+                <h3>{{ t('aiHelp.releaseNotes.title') }}</h3>
+                <p class="note">{{ t('aiHelp.releaseNotes.hint') }}</p>
+                <button mat-stroked-button type="submit" [disabled]="busy() !== null">
+                  {{ busy() === 'release-notes' ? t('aiHelp.working') : t('aiHelp.releaseNotes.button') }}
+                </button>
+              </form>
+            }
             @if (stage() === 'test_strategy') {
               <form class="tool" (submit)="$event.preventDefault(); proposeCases()">
                 <h3>{{ t('aiHelp.cases.title') }}</h3>
@@ -120,6 +129,11 @@
             <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="summarise()">
               {{ busy() === 'summary' ? t('aiHelp.working') : t('aiHelp.check.summary') }}
             </button>
+            @if (stage() === 'qa_validation') {
+              <button mat-stroked-button type="button" [disabled]="busy() !== null" (click)="summariseRun()">
+                {{ busy() === 'run-summary' ? t('aiHelp.working') : t('aiHelp.runSummary.button') }}
+              </button>
+            }
           </div>
         </div>
 
@@ -215,6 +229,42 @@
               }
             </ol>
             <p class="note">{{ t('aiHelp.summary.unchanged') }}</p>
+          </div>
+        }
+
+        @if (runSummary(); as rs) {
+          <div class="answer" role="status" aria-labelledby="ai-run-summary-heading">
+            <div class="answer-head">
+              <span class="badge">{{ t('aiHelp.badge') }}</span>
+              <strong id="ai-run-summary-heading">{{ t('aiHelp.runSummary.title') }}</strong>
+              <button mat-button type="button" (click)="runSummary.set(null)">{{ t('aiHelp.close') }}</button>
+            </div>
+            <p>{{ rs.summary }}</p>
+            @if (rs.failed.length) {
+              <h4>{{ t('aiHelp.runSummary.failed') }}</h4>
+              <ul>
+                @for (p of rs.failed; track $index) {
+                  <li><strong>{{ p.case }}</strong>@if (p.defect) { ({{ p.defect }}) }: {{ p.text }}</li>
+                }
+              </ul>
+            }
+            @if (rs.atRisk.length) {
+              <h4>{{ t('aiHelp.runSummary.atRisk') }}</h4>
+              <ul>
+                @for (p of rs.atRisk; track $index) {
+                  <li><strong>{{ p.story }}</strong>: {{ p.text }}</li>
+                }
+              </ul>
+            }
+            @if (rs.retest.length) {
+              <h4>{{ t('aiHelp.runSummary.retest') }}</h4>
+              <ul>
+                @for (p of rs.retest; track $index) {
+                  <li><strong>{{ p.case }}</strong>: {{ p.text }}</li>
+                }
+              </ul>
+            }
+            <p class="note">{{ t('aiHelp.runSummary.unchanged') }}</p>
           </div>
         }
 

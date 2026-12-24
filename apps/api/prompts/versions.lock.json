@@ -11,12 +11,16 @@
   "propose-test-cases@1": "9dd4fcb8a67bb47a4be368521ebe464c40d98e9fe9c375a4153f7d3a4f24fd7e",
   "quality-review@1": "82c8fc73b71c6d1fe2d94b5e4c6a3a01fbfdf6ebcff63d52e539b1e8eacbe772",
   "quality-review@2": "0153d1b70231cd3e8d94f3902a440d60c22bf182914e19cc64db31a998dd8042",
+  "stage-acceptance-release@1": "66ba2a0d7a72231196c460c82832684efb8ead067d4092056673291fe15f5757",
   "stage-development-preparation@1": "038c6b84d4f2bb49e28fb03560d53d09b0002e936afdc755c29e8f66c35d905e",
+  "stage-implementation@1": "1e16faff14a59cbb21a94a97fa9365697dd97f59d253c7aa0fc8b689081324b8",
+  "stage-qa-validation@1": "091ec5d3d5ce8563ab21df982c1a7dbef5e0aa100dfcee0bc2b1ac2a73c0f2c8",
   "stage-technical-spec@1": "ea015da4d9c325f1f8f8964c6085dc4021ebb19b16909304a1aea5d47f0d14e0",
   "stage-test-strategy@1": "73a3a6358b414c92c921fb26ddefe72a74d6c50d3388c471e72967d57bf40c7f",
   "stage-ux-ui-design@1": "df6b982b56758f5fbdc93ca2aa01adbbeabad5f3c365b8955a5cd220d221d789",
   "suggest-completion@1": "8f072df050f2f79a76e4327b4a227ca5a0dee8ff102c6bc01487e12044385d35",
   "suggest-completion@2": "d9fec4183beeda2228d8c4099f88a5612d0003fb8b457e3db2c9182822dcefa7",
   "summarise-comments@1": "19214f9debfb673e2d36f96016b002d874ffa5a260caa23b84db50b70e2040a9",
+  "summarise-test-run@1": "716d223e9b6a5915fed5b0bcc43a15088737a10f666980fb7d26ed9266f1bafc",
   "translate-item@1": "0ba2940854178f2d9f3f4b65020fab1ef763c419bbd68b9089b2b47fcc527fa9"
 }

@@ -8,6 +8,7 @@ import { AiService, parse, type AiResult, type AiSource } from '../ai.service.js
 import { valueText } from '../drafting/fields.js';
 import { AiDraftingService, LANGUAGE_NAME, lang, refusedOrEmpty, type Editable } from '../drafting/drafting.service.js';
 import { styleText } from '../drafting/style.js';
+import { approvedData } from '../../forms/derived-options.js';
 import { KNOWLEDGE } from '../generated/knowledge.js';
 
 export const FINDING_KINDS = ['missing', 'vague', 'contradictory', 'duplicate', 'glossary'] as const;
@@ -227,6 +228,77 @@ export class AiQualityService {
     return { requestId: result.requestId, usage: result.usage, commentCount: used.length, points };
   }
 
+  /**
+   * US-1709: one test run in short, for QA: how it went, what failed, the
+   * stories at risk and what to retest. Read-only: nothing is stored but the
+   * request log, and every case, defect and story it names is one of the
+   * run's own (others are dropped).
+   */
+  async summariseTestRun(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(languageInput, raw ?? {});
+    const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
+    if (e.item.stage !== 'qa_validation') throw new ConflictException({ code: 'NOT_A_TEST_RUN' });
+    const data = e.version.data;
+    const results = rowsOf(data.results);
+    if (!results.some((r) => str(r.result, 40))) throw new ConflictException({ code: 'NO_RESULTS' });
+    const defects = rowsOf(data.defects);
+    const strategyId = typeof data.strategy === 'string' ? data.strategy : '';
+    const strategy = strategyId ? (await this.db.withTenant(ctx, (tx) => approvedData(tx, projectId, 'test_strategy', strategyId)))[0] : undefined;
+    const cases = new Map(rowsOf(strategy?.data.test_cases).flatMap((c) => (str(c.id, 20) ? [[str(c.id, 20)!, c] as const] : [])));
+    const caseIds = new Set([...cases.keys(), ...results.map((r) => str(r.case, 20)).filter((c): c is string => !!c)]);
+    const defectIds = new Set(defects.map((d) => str(d.id, 20)).filter((d): d is string => !!d));
+    const storyOf = (caseId: string | null) => (caseId ? str(cases.get(caseId)?.story, 40) : null);
+    const stories = new Set([...cases.values()].map((c) => str(c.story, 40)).filter((s): s is string => !!s));
+    const resultOf = new Map(results.map((r) => [str(r.case, 20), str(r.result, 40)]));
+    const lines = [
+      `Test run ${e.item.code}: ${e.item.title}`,
+      `Strategy ${strategy?.code ?? '(not approved)'}${strategy ? `: ${strategy.title}` : ''}`,
+      'Test cases:',
+      ...[...caseIds].map((id) => {
+        const c = cases.get(id);
+        const r = results.find((x) => str(x.case, 20) === id);
+        return `- ${id}${storyOf(id) ? ` [${storyOf(id)}]` : ''} ${str(c?.title, 300) ?? ''}: ${resultOf.get(id) ?? 'not run'}${str(r?.notes, 500) ? ` (${str(r?.notes, 500)})` : ''}`;
+      }),
+      'Defects:',
+      ...(defects.length
+        ? defects.map((d) => `- ${str(d.id, 20)} ${str(d.severity, 20) ?? ''} ${str(d.status, 20) ?? ''}${str(d.case, 20) ? ` on ${str(d.case, 20)}` : ''}: ${str(d.title, 300) ?? ''}`)
+        : ['(none)']),
+    ];
+    const language = input.language ?? lang(e.version.contentLanguage);
+    const result = await this.ai.run(ctx, {
+      purpose: 'summarise_test_run',
+      promptId: 'summarise-test-run',
+      projectId,
+      itemId,
+      stage: e.item.stage,
+      sources: [itemSource(e), ...(strategy ? [{ kind: 'item_version' as const, id: strategy.id, code: strategy.code }] : [])] as AiSource[],
+      values: { language: LANGUAGE_NAME[language], run: lines.join('\n') },
+    });
+    const answer = readJson(result);
+    const list = (v: unknown, key: 'case' | 'story') =>
+      (Array.isArray(v) ? v : [])
+        .map(obj)
+        .flatMap((p) => {
+          const text = str(p.text, 600);
+          const ref = str(p[key], 40);
+          const ok = ref && (key === 'case' ? caseIds.has(ref) : stories.has(ref));
+          if (!text || !ok) return [];
+          const defect = str(p.defect, 20);
+          return [{ [key]: ref, ...(defect && defectIds.has(defect) ? { defect } : {}), text }];
+        })
+        .slice(0, MAX_POINTS);
+    const summary = str(answer.summary, 1500);
+    if (!summary) throw new BadGatewayException({ code: 'AI_UNREADABLE_ANSWER', requestId: result.requestId });
+    return {
+      requestId: result.requestId,
+      usage: result.usage,
+      summary,
+      failed: list(answer.failed, 'case'),
+      atRisk: list(answer.atRisk, 'story'),
+      retest: list(answer.retest, 'case'),
+    };
+  }
+
   /** US-514: each check result in plain words, with how to fix it. */
   async explainChecks(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
     const input = parse(explainChecksInput, raw);
@@ -258,6 +330,7 @@ export class AiQualityService {
 
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const rowsOf = (v: unknown): Record<string, unknown>[] => (Array.isArray(v) ? v.filter((r): r is Record<string, unknown> => !!r && typeof r === 'object') : []);
 
 /** The JSON object in an answer; a refusal or an answer with none is an error the person sees. */
 function readJson(result: AiResult): Record<string, unknown> {

@@ -132,7 +132,9 @@
     "LINK_NOT_SAVED": "Enregistrez le lien dans le formulaire avant de le vérifier.",
     "NOT_A_TEST_STRATEGY": "On ne peut proposer des cas de test que pour une stratégie de test.",
     "STORY_NOT_IN_FEATURE": "Cette story n'est pas une story approuvée de la Feature.",
-    "NO_CRITERIA": "Les stories approuvées n'ont pas encore de critères d'acceptation pour écrire des cas."
+    "NO_CRITERIA": "Les stories approuvées n'ont pas encore de critères d'acceptation pour écrire des cas.",
+    "NOT_A_TEST_RUN": "Seule une validation QA peut être résumée ainsi.",
+    "NO_RESULTS": "La campagne n’a encore aucun résultat."
   },
   "shell": {
     "company": "Entreprise",
@@ -3075,6 +3077,19 @@
       "priority": "priorité {{n}}",
       "expected": "Attendu : {{text}}",
       "add": "Ajouter les cas cochés ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Notes de version",
+      "hint": "L’IA rédige les notes à partir des stories, dossiers de réalisation et campagnes de test approuvés des Features choisies. Rien ne change tant que vous n’acceptez pas.",
+      "button": "Rédiger les notes de version"
+    },
+    "runSummary": {
+      "button": "Résumer cette campagne",
+      "title": "Résumé de la campagne",
+      "failed": "Ce qui a échoué",
+      "atRisk": "Stories à risque",
+      "retest": "À retester",
+      "unchanged": "Ce résumé ne change aucun résultat. Vérifiez-le par rapport à la campagne avant de vous y fier."
     }
   },
   "handoff": {

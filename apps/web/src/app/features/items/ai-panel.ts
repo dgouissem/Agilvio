@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, type AiFinding, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
+import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, type AiTestRunSummary, type AiFinding, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
 import type { DerivedOption, FieldDefinition } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
 import { TITLE_KEY, draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
@@ -74,6 +74,8 @@ export class AiPanel {
   protected readonly dismissing = signal<Record<string, string>>({});
   protected readonly comparison = signal<AiComparison | null>(null);
   protected readonly summary = signal<AiCommentSummary | null>(null);
+  /** US-1709 */
+  protected readonly runSummary = signal<AiTestRunSummary | null>(null);
   /** Stages that come from a parent item (US-512). */
   protected readonly hasParent = computed(() => this.stage() !== 'business_request');
   /** The language a translation goes into: the other one. */
@@ -285,6 +287,20 @@ export class AiPanel {
       this.summary.set(res);
       this.noteUsage(res.usage);
     });
+  }
+
+  /** US-1709: read-only; nothing on the run changes. */
+  protected async summariseRun() {
+    await this.run('run-summary', async () => {
+      const res = await this.api.testRunSummary(this.projectId(), this.itemId(), this.transloco.getActiveLang());
+      this.runSummary.set(res);
+      this.noteUsage(res.usage);
+    });
+  }
+
+  /** US-1708: the release notes, drafted from the release's approved stories, records and test runs. */
+  protected async draftReleaseNotes() {
+    await this.run('release-notes', async () => this.add(await this.api.draft(this.projectId(), this.itemId(), { fields: ['release_notes'] })));
   }
 
   /** US-508: accept the ticked fields (or all), with the person's edits. */

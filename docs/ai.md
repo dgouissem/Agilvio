@@ -259,3 +259,9 @@ All of these answer in JSON; an answer the platform can't read is
   with every case unticked; the decision `{ decision: 'accept', rows: [..] }`
   adds only those rows after the draft's own cases, and the audit event
   records which rows.
+
+## Stages 10 to 12 (F17.4, US-1707 to US-1709)
+
+- **Stage notes and material (US-1707).** The prompts `stage-implementation`, `stage-qa-validation` and `stage-acceptance-release` go into `{{stageNotes}}` like those of stages 6 to 9. An implementation record is drafted from its approved plan and story and the Feature's approved technical specifications; a test run from its approved strategy, the Feature and its approved stories. "Suggest more" adds known issues to an implementation record and communication rows to a release. Results, evidence, defect states, acceptance and the go-live checklist are never proposed.
+- **Release notes (US-1708).** On a release, "Draft the release notes" asks for a draft of the `release_notes` field. The material is the approved Features the release names, their approved stories and implementation records, and the approved test runs of their strategies, plus the release's own draft (its known issues). It arrives as an ordinary suggestion, with these items as its sources; nothing changes until the person accepts it.
+- **Test run summary (US-1709).** `POST .../items/:itemId/ai/test-run-summary` (anyone who can view the project; QA validations with at least one result) sends the prompt `summarise-test-run` the run's cases with their results and stories, and its defects. The answer is a short summary, what failed, the stories at risk and what to retest. Any case, defect or story label that is not the run's own is dropped. Only the request log is written; the run is never changed.
