@@ -40,6 +40,9 @@ export const STAGES = [
   'technical_spec',
   'development_preparation',
   'test_strategy',
+  'implementation',
+  'qa_validation',
+  'acceptance_release',
 ] as const;
 export type Stage = (typeof STAGES)[number];
 

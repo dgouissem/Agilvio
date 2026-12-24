@@ -1,11 +1,12 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { z } from 'zod';
-import { allowedActions } from '../access/permissions.js';
+import { STAGES, allowedActions } from '../access/permissions.js';
 import { PermissionService } from '../access/permission.service.js';
 import { PROJECT_ROLES } from '../access/roles.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb } from '../db/tenant-db.service.js';
+import { latestForm } from '../forms/registry.js';
 
 export const createProjectInput = z.object({
   key: z.string().regex(/^[A-Z][A-Z0-9]{1,9}$/, 'two to ten capital letters or digits, starting with a letter'),
@@ -85,7 +86,12 @@ export class ProjectsService {
       const project = await tx.project.findUnique({ where: { id: projectId }, select: PROJECT_FIELDS });
       if (!project) throw new NotFoundException({ code: 'NOT_FOUND' });
       const facts = await this.permissions.facts(tx, ctx, projectId);
-      return { ...project, permissions: allowedActions(facts!) };
+      const permissions = allowedActions(facts!);
+      // A stage whose form is not built yet can't be started (its rules and writers come first).
+      for (const stage of STAGES) {
+        if (!latestForm(stage)) permissions.stages[stage] = permissions.stages[stage].filter((a) => a !== 'create');
+      }
+      return { ...project, permissions };
     });
   }
 

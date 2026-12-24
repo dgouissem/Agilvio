@@ -28,6 +28,9 @@ export const CODE_PREFIX: Record<Stage, string> = {
   technical_spec: 'TS',
   development_preparation: 'DP',
   test_strategy: 'TP',
+  implementation: 'IM',
+  qa_validation: 'QA',
+  acceptance_release: 'RL',
 };
 
 export function latestForm(stage: Stage): FormDefinition | undefined {

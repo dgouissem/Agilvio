@@ -1654,7 +1654,10 @@
       "ux_ui_design": "Design UX/UI",
       "technical_spec": "Spécification technique",
       "development_preparation": "Préparation du développement",
-      "test_strategy": "Stratégie et cas de test"
+      "test_strategy": "Stratégie et cas de test",
+      "implementation": "Réalisation",
+      "qa_validation": "Validation QA",
+      "acceptance_release": "Recette et mise en production"
     },
     "autosave": {
       "saving": "Enregistrement…",

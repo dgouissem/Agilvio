@@ -95,6 +95,10 @@ describe('default template (US-301, US-302)', () => {
       ['technical_spec', 'solution_architect/tech_lead'],
       ['development_preparation', 'solution_architect/tech_lead'],
       ['test_strategy', 'product_owner/sponsor + tech_lead/solution_architect'],
+      // Release 4, decision Q5 A.
+      ['implementation', 'tech_lead/solution_architect'],
+      ['qa_validation', 'product_owner/sponsor'],
+      ['acceptance_release', 'product_owner + sponsor'],
     ]);
     expect(res.body.stages[0]).toMatchObject({ reasonToReject: true, reasonForChanges: true, reasonToApprove: false, reviewDays: 5 });
   });

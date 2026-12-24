@@ -81,6 +81,14 @@ Backlog: stages 6 to 9 of the lifecycle (UX/UI design, technical specification, 
 | F13.4 AI help on the new forms | US-1307 drafting, completion and quality review of stages 6 to 9 use new prompt versions (draft-item, suggest-completion and quality-review v2) with stage notes (prompts `stage-<stage>`) and read the Feature's other approved items: stories, functional specifications and technical specifications; explain and translate work as in stages 1 to 5; US-1308 quality review findings point to the new fields and dismissals stay; US-1309 on a test strategy, the AI proposes test cases for the acceptance criteria of the Feature's approved stories (or one story); cases arrive unticked as a suggestion, only for criteria the form offers, and only the ticked ones are added | Done |
 | F13.5 Help and readiness | US-1310 the help page lists the guides of all nine stages in English and French (field help, examples and guides were written with each form; the AI knowledge copy follows); US-1311 readiness review in `docs/security-review-release3.md`: cross-company tests on the new stages and on `link_checks` and `ado_tasks` (`test/release3-readiness.spec.ts`), two reads now answer "not found" for an item outside the project, the accessibility and speed check covers the four new item pages, two table cells got accessible names, and the French header wraps instead of overflowing | Done |
 
+## Release 4 progress
+
+Backlog: stages 10 to 12 of the lifecycle (implementation record, QA validation, acceptance and release).
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F17.1 Approvals and roles for stages 10 to 12 | US-1701 stages 10 to 12 exist (codes IM, QA, RL) with their writers (Developer or Tech Lead; QA Engineer; Release Owner or Product Owner), who may also comment on their own stage, and default approvers (Tech Lead, or the Solution Architect when a Tech Lead wrote it; Product Owner, or the Sponsor; Product Owner and Sponsor, both); US-1702 a company whose rules were published earlier keeps them unchanged and sees the three stages marked New; its next draft gets the default rules for them. Nothing can be created in these stages until their forms are built, and the project page no longer offers it | Done |
+
 ## Release 5 progress
 
 Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and requirements and use cases. F21.1 does not depend on release 4, so it comes first.

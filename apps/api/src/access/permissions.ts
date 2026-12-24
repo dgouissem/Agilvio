@@ -22,6 +22,10 @@ export const STAGES = [
   'technical_spec',
   'development_preparation',
   'test_strategy',
+  // Release 4 (stages 10 to 12), the same way: rules and writers first, forms with their Features.
+  'implementation',
+  'qa_validation',
+  'acceptance_release',
 ] as const;
 export type Stage = (typeof STAGES)[number];
 
@@ -51,9 +55,13 @@ const WRITERS: Record<Stage, readonly ProjectRole[]> = {
   technical_spec: ['solution_architect', 'tech_lead'],
   development_preparation: ['tech_lead'],
   test_strategy: ['qa_engineer'],
+  // Release 4 (decision Q5 A).
+  implementation: ['developer', 'tech_lead'],
+  qa_validation: ['qa_engineer'],
+  acceptance_release: ['release_owner', 'product_owner'],
 };
 
-/** Roles that only view stages 1 to 5. */
+/** Roles that only view the other stages; they write and comment on their own (stages 10 and 12). */
 const VIEW_ONLY: readonly ProjectRole[] = ['developer', 'devops_engineer', 'release_owner'];
 
 const WRITE_ACTIONS: readonly Action[] = ['create', 'edit', 'submit', 'reopen'];
@@ -107,7 +115,8 @@ export function decide(facts: PermissionFacts, action: Action, stage?: Stage): D
   if (action === 'comment') {
     const commenters = roles.filter((r) => !VIEW_ONLY.includes(r));
     // A Requester takes part in business requests only.
-    const allowed = commenters.some((r) => r !== 'requester' || stage === 'business_request');
+    const allowed =
+      roles.some((r) => WRITERS[stage].includes(r)) || commenters.some((r) => r !== 'requester' || stage === 'business_request');
     return allowed ? allow : deny('ROLE_NOT_ALLOWED');
   }
 

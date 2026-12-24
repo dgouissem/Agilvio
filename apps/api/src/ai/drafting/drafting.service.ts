@@ -810,6 +810,10 @@ export const COMPLETION_FIELDS: Record<Stage, string[]> = {
   technical_spec: ['risks', 'open_questions'],
   development_preparation: ['tasks', 'feature_flags'],
   test_strategy: ['risks'],
+  // Stages 10 to 12 get theirs with their forms (US-1707).
+  implementation: [],
+  qa_validation: [],
+  acceptance_release: [],
 };
 
 /** Existing entries first, then the new ones that are not already there. */
