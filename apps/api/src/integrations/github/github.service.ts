@@ -21,6 +21,11 @@ export const STAGE_FOLDERS = {
   feature: '03-features',
   functional_spec: '04-functional-specs',
   user_story: '05-user-stories',
+  // Release 3 (US-1306): existing project homes gain these on their own.
+  ux_ui_design: '06-ux-ui-design',
+  technical_spec: '07-technical-specs',
+  development_preparation: '08-development-plans',
+  test_strategy: '09-test-strategy',
 } as const;
 
 const FOLDER = /^[A-Za-z0-9._-]+(\/[A-Za-z0-9._-]+)*$/;

@@ -194,6 +194,10 @@ describe('US-702 a project home on GitHub', () => {
       feature: '03-features',
       functional_spec: '04-functional-specs',
       user_story: '05-user-stories',
+      ux_ui_design: '06-ux-ui-design',
+      technical_spec: '07-technical-specs',
+      development_preparation: '08-development-plans',
+      test_strategy: '09-test-strategy',
     });
   });
 

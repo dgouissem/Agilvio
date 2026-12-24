@@ -6702,7 +6702,11 @@
     "epic": "02-epics",
     "feature": "03-features",
     "functional_spec": "04-functional-specs",
-    "user_story": "05-user-stories"
+    "user_story": "05-user-stories",
+    "ux_ui_design": "06-ux-ui-design",
+    "technical_spec": "07-technical-specs",
+    "development_preparation": "08-development-plans",
+    "test_strategy": "09-test-strategy"
    },
    "mapping": {
     "codeRepositories": [
@@ -6723,7 +6727,11 @@
      "epic": "docs/projects/mob/02-epics/",
      "feature": "docs/projects/mob/03-features/",
      "functional_spec": "docs/projects/mob/04-functional-specs/",
-     "user_story": "docs/projects/mob/05-user-stories/"
+     "user_story": "docs/projects/mob/05-user-stories/",
+     "ux_ui_design": "docs/projects/mob/06-ux-ui-design/",
+     "technical_spec": "docs/projects/mob/07-technical-specs/",
+     "development_preparation": "docs/projects/mob/08-development-plans/",
+     "test_strategy": "docs/projects/mob/09-test-strategy/"
     },
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
     "updatedAt": "2026-12-22T18:28:01.293Z"

@@ -118,14 +118,12 @@ export class GitHubPublishService {
       const item = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, code: true, title: true, ownerId: true, stage: true } });
       if (!item) return null;
       const version = await tx.itemVersion.findFirst({ where: { itemId: item.id, status: 'approved' }, orderBy: { number: 'desc' } });
-      if (!version) return { item, version: null, content: '', file: null };
+      if (!version) return { item, version: null, content: '', extra: null };
       const [project, tenant] = await Promise.all([
         tx.project.findUniqueOrThrow({ where: { id: job.projectId }, select: { key: true, name: true, language: true } }),
         tx.tenantSettings.findUnique({ where: { tenantId: ctx.tenantId }, select: { productName: true, defaultLanguage: true } }),
       ]);
       const language: Language = project.language ?? tenant?.defaultLanguage ?? version.contentLanguage;
-      // US-1207: a test strategy publishes its Feature's TEST_CASES.md.
-      if (item.stage === 'test_strategy') return { item, version, ...(await testCasesFile(tx, job.projectId, item, version, language)) };
       const described = await this.exports.describe(tx, item, item.stage as Stage, version, await this.lists.read(tx));
       // Fixed inputs only (no "now"), so the same version always gives the same file (US-704).
       const input: ExportInput = {
@@ -138,20 +136,23 @@ export class GitHubPublishService {
         exportedBy: tenant?.productName ?? 'Delivery Platform (pilot)',
         items: [described],
       };
-      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE), file: null as string | null };
+      // US-1207: a test strategy also publishes its Feature's TEST_CASES.md, in the same commit.
+      const extra = item.stage === 'test_strategy' ? await testCasesFile(tx, job.projectId, item, version, language) : null;
+      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE), extra };
     });
     if (!doc) throw new SyncError('NO_ITEM', 'The item no longer exists.', false);
     // Reopened and not approved again: nothing is published, the last approved file stays.
     if (!doc.version) return { skipped: 'not_approved' };
 
-    // Stages 6 to 9 get their folders with F13.3; until then nothing is published for them but test cases.
     const stageFolder = STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS] as string | undefined;
-    if (!stageFolder && !doc.file) return { skipped: 'no_stage_folder' };
-    const path = doc.file ? `${mapping.folder}/${doc.file}` : `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
+    if (!stageFolder) return { skipped: 'no_stage_folder' };
+    const path = `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
+    const files: GitHubFile[] = [{ path, content: doc.content }];
+    if (doc.extra) files.push({ path: `${mapping.folder}/${doc.extra.file}`, content: doc.extra.content });
     const method = methodOf(settings);
     const write = await this.write(settings.installationId, mapping.repositoryFullName, mapping.branch, method, {
       branch: itemBranch(doc.item.code),
-      files: [{ path, content: doc.content }],
+      files,
       message: `${doc.item.code} v${doc.version.number}: ${oneLine(doc.item.title)} (approved)`,
       pullTitle: `${doc.item.code} v${doc.version.number}: ${oneLine(doc.item.title)}`,
       pullBody: [
@@ -412,9 +413,6 @@ export function methodOf(settings: GitHubSettings): PublishMethod {
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim().slice(0, 120);
 
-/** Where a Feature's approved test cases go (US-1207), under the project's folder. */
-export const TEST_CASES_FOLDER = '09-test-strategy';
-
 /** US-1207: the Feature's TEST_CASES.md from an approved test strategy version, with the criteria's approved words. */
 async function testCasesFile(
   tx: Tx,
@@ -439,5 +437,5 @@ async function testCasesFile(
     strategy: { code: item.code, title: item.title, version: version.number, approvedAt: version.decidedAt ?? version.createdAt, data },
     criteria,
   });
-  return { content, file: `${TEST_CASES_FOLDER}/${feature.code}/TEST_CASES.md` };
+  return { content, file: `${STAGE_FOLDERS.test_strategy}/${feature.code}/TEST_CASES.md` };
 }

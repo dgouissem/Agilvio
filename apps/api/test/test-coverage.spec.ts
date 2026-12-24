@@ -254,7 +254,10 @@ describe('test coverage through the API (US-1205 to US-1207)', () => {
     const file = github.files(REPO, `delivery-platform/${tp.code.toLowerCase()}`).get(path)!;
     expect(file.startsWith(`# Test cases: ${feature.code} Identity check\n`)).toBe(true);
     expect(file).toContain(`- **Acceptance criterion:** ${us.code}/AC-2: An expired card is refused`);
-    expect((await http().get(url(`/${tp.id}/github`)).set(as(quinn.token)).expect(200)).body.published).toMatchObject({ path, version: 1 });
+    // F13.3 (US-1306): the strategy document itself goes to the same folder, in the same commit.
+    const doc = `docs/projects/mob/09-test-strategy/${tp.code}.md`;
+    expect(github.files(REPO, `delivery-platform/${tp.code.toLowerCase()}`).get(doc)).toMatch(new RegExp(`^# ${tp.code} Identity check tests`));
+    expect((await http().get(url(`/${tp.id}/github`)).set(as(quinn.token)).expect(200)).body.published).toMatchObject({ path: doc, version: 1 });
   });
 
   it('tells the strategy’s owner when an approved story version changes a criterion, and marks its cases to review until the strategy is approved again', async () => {
