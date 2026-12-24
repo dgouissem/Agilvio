@@ -8,7 +8,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config.js';
-import { appJwt, GitHubError, HttpGitHubClient } from '../src/integrations/github/github-client.js';
+import { appJwt, ciStateOf, GitHubError, HttpGitHubClient } from '../src/integrations/github/github-client.js';
 
 type Seen = { method: string; url: string; auth?: string; version?: string; body: unknown };
 const seen: Seen[] = [];
@@ -131,5 +131,27 @@ describe('installation calls', () => {
       reply = () => ({ status, body: { message: 'nope' } });
       await expect(client.installation(1)).rejects.toMatchObject({ code });
     }
+  });
+});
+
+describe('CI results from check runs (US-1405)', () => {
+  it('sums the runs of a commit up as one result', () => {
+    expect(ciStateOf([])).toBe('none');
+    expect(ciStateOf([{ status: 'completed', conclusion: 'success' }, { status: 'completed', conclusion: 'skipped' }])).toBe('passed');
+    expect(ciStateOf([{ status: 'completed', conclusion: 'success' }, { status: 'in_progress', conclusion: null }])).toBe('running');
+    expect(ciStateOf([{ status: 'completed', conclusion: 'success' }, { status: 'completed', conclusion: 'timed_out' }])).toBe('failed');
+  });
+
+  it('reads the check runs of the head commit; runs beyond the first page count as still running', async () => {
+    reply = (s) => {
+      if (s.url.endsWith('/access_tokens')) return { status: 201, body: { token: 'ghs_installation', expires_at: new Date(Date.now() + 3600_000).toISOString() } };
+      if (s.url.includes('/pulls/')) return { status: 200, body: { number: 5, html_url: 'https://github.com/acme-bank/app/pull/5', state: 'open', title: 'x', head: { ref: 'feature/x', sha: 'abc123' } } };
+      return { status: 200, body: { total_count: 1, check_runs: [{ status: 'completed', conclusion: 'failure' }] } };
+    };
+    expect((await client.pull(78, 'acme-bank/app', 5))?.headSha).toBe('abc123');
+    expect(await client.checks(78, 'acme-bank/app', 'abc123')).toBe('failed');
+    expect(seen.at(-1)!.url).toBe('/api/repos/acme-bank/app/commits/abc123/check-runs?per_page=100');
+    reply = () => ({ status: 200, body: { total_count: 150, check_runs: [{ status: 'completed', conclusion: 'success' }] } });
+    expect(await client.checks(78, 'acme-bank/app', 'abc123')).toBe('running');
   });
 });

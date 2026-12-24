@@ -107,6 +107,8 @@ export type DerivedSource =
    */
   | 'plan_pull_requests'
   | 'plan_merged_pull_requests'
+  /** Merged ones whose CI result is not "passed" (failed, running, none or not read), US-1405. */
+  | 'plan_merged_pull_requests_ci_not_passed'
   | 'plan_open_tasks'
   | 'plan_tech_components';
 

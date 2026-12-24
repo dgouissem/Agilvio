@@ -95,6 +95,8 @@ export interface CodeLink {
   /** open | merged | closed (pull request); active | deleted (branch) */
   state: string;
   source: 'auto' | 'manual';
+  /** US-1405: the CI result of a pull request's head commit; null when not read yet (and for branches). */
+  ci: 'passed' | 'failed' | 'running' | 'none' | null;
   stateChangedAt: string;
   lastSeenAt: string;
 }

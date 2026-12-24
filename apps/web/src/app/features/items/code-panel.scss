@@ -35,3 +35,11 @@
   min-height: 24px;
   line-height: 24px;
 }
+
+.ci {
+  font-size: 0.85em;
+}
+.ci-failed {
+  color: var(--mat-sys-error);
+  font-weight: 500;
+}

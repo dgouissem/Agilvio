@@ -266,3 +266,44 @@ describe('projects without GitHub, and other companies', () => {
     expect(rows).toBe(0);
   });
 });
+
+describe('US-1405 CI results of linked pull requests', () => {
+  const branch = () => `feature/${lower(br2.code)}-ci`;
+  let n: number;
+  const ci = async () => (await links(br2.id)).links.find((l: { number: number | null }) => l.number === n)?.ci;
+  const reads = () => github.calls.filter((c) => c.method === 'checks').length;
+
+  it('reads the head commit’s checks, again while they run or after a new commit, and not otherwise', async () => {
+    n = github.addPull(CODE, { title: `${br2.code}: limits API`, branch: branch() });
+    github.push(CODE, branch());
+    github.setCi(CODE, branch(), 'running');
+    await scan();
+    expect(await ci()).toBe('running');
+
+    github.setCi(CODE, branch(), 'failed');
+    await scan();
+    expect(await ci()).toBe('failed');
+    const before = reads();
+    await scan();
+    expect(reads()).toBe(before);
+
+    github.push(CODE, branch());
+    github.setCi(CODE, branch(), 'passed');
+    await scan();
+    expect(await ci()).toBe('passed');
+    expect(reads()).toBe(before + 1);
+    const trace = (await http().get(`${itemUrl(mob, br2.id)}/trace`).set(as(bea.token)).expect(200)).body;
+    expect(trace.code[br2.id]).toContainEqual(expect.objectContaining({ number: n, ci: 'passed' }));
+  });
+
+  it('goes on without the App’s "Checks: read" permission, leaving the result as it was', async () => {
+    github.checksDenied = true;
+    github.push(CODE, branch());
+    try {
+      expect(await scan()).toMatchObject({ ci: 0 });
+      expect(await ci()).toBe('passed');
+    } finally {
+      github.checksDenied = false;
+    }
+  });
+});

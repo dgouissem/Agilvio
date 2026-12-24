@@ -8,7 +8,7 @@ The platform talks to GitHub as one **GitHub App**. Each company installs it on 
 
 Register the App (GitHub, Settings, Developer settings, GitHub Apps, New GitHub App):
 
-- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2, and reading pull requests for code links in F7.3). No organisation or account permissions.
+- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2, and reading pull requests for code links in F7.3), and Checks read-only (CI results of linked pull requests, F14.2, release 4 decision Q1 A). No organisation or account permissions.
 - **Setup URL:** `<WEB_ORIGIN>/settings/github/installed`, with *Redirect on update* on.
 - **Callback URL:** `<API_PUBLIC_URL>/api/v1/github/callback`. Leave *Request user authorization (OAuth) during installation* off: the platform asks for it itself, with its own state.
 - **Where it can be installed:** any account.
@@ -130,3 +130,9 @@ The platform keeps only the repository, branch, number, title, address and state
 ## Local development
 
 `GITHUB_API=fake` replaces GitHub with a stand-in: *Install on GitHub* comes straight back as installation `acme-bank` with three repositories (`delivery-docs`, `mobile-app`, `website`).
+
+## CI results of linked pull requests (F14.2)
+
+Each code search also reads the check runs of the head commit of every open or merged pull request it sees (at most 30 commits per search), and keeps one result per link: passed, failed, running, or none (the commit has no checks). A commit is read again while its checks run, or once the pull request gets a new commit. The result shows in the Code panel, on the implementation record's pull requests and on the story's trace; Submit of an implementation record warns when a listed merged pull request did not pass.
+
+An App installed before release 4 lacks **Checks: read**. GitHub then asks the company's owner to accept the new permission; until they do, the results stay unknown and the search carries on.

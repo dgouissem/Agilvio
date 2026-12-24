@@ -54,6 +54,7 @@ describe('checks of the implementation record (US-1404)', () => {
     options: {
       '@plan_pull_requests': [PR1, PR2],
       '@plan_merged_pull_requests': [PR1],
+      '@plan_merged_pull_requests_ci_not_passed': [],
       '@plan_open_tasks': ['TSK-03'],
       '@plan_tech_components': ['TS-0001/CMP-01', 'TS-0001/CMP-02'],
     },
@@ -82,6 +83,12 @@ describe('checks of the implementation record (US-1404)', () => {
   it('stops Submit for an unticked Done item with no reason, or an unapproved plan', () => {
     expect(ids(base({ ...good, dod_exceptions: [] }))).toEqual(['error:done_unexplained']);
     expect(ids(base(good, { linkedStatus: new Map([['plan-1', 'draft']]) }))).toEqual(['error:plan_not_approved']);
+  });
+
+  it('warns when a listed merged pull request’s CI failed or is unknown (US-1405)', () => {
+    expect(ids(base(good, { options: { ...base(good).options, '@plan_merged_pull_requests_ci_not_passed': [PR1] } }))).toEqual(['warning:ci_not_passed']);
+    // A merged pull request that is not listed doesn't count.
+    expect(ids(base(good, { options: { ...base(good).options, '@plan_merged_pull_requests_ci_not_passed': ['https://github.com/acme-bank/mobile-app/pull/9'] } }))).toEqual([]);
   });
 
   it('warns on a change that names no component, and stops one on a component the specification lost', () => {
@@ -229,8 +236,8 @@ describe('an implementation record through the API (US-1401, US-1402)', () => {
     expect(detail.canEdit).toBe(true);
     expect(detail.options['@plan_pull_requests']).toEqual([
       { value: 'https://github.com/acme-bank/mobile-app/pull/40', label: 'acme-bank/mobile-app#40 First try (closed)' },
-      { value: PR1, label: 'acme-bank/mobile-app#41 Upload screen (merged)' },
-      { value: PR2, label: 'acme-bank/mobile-app#42 Upload limits (open)' },
+      { value: PR1, label: 'acme-bank/mobile-app#41 Upload screen (merged, CI unknown)' },
+      { value: PR2, label: 'acme-bank/mobile-app#42 Upload limits (open, CI unknown)' },
     ]);
     expect(detail.options['@plan_open_tasks']).toEqual([{ value: 'TSK-02', label: 'TSK-02 Docs (Active)' }]);
     expect(detail.options['@plan_tech_components']).toEqual([{ value: `${techSpec.code}/CMP-01`, label: `${techSpec.code} CMP-01: Upload screen` }]);
@@ -254,7 +261,40 @@ describe('an implementation record through the API (US-1401, US-1402)', () => {
     await save(dev, record, { pull_requests: [{ pull_request: PR1 }, { pull_request: PR2 }], open_tasks: [{ task: 'TSK-02', reason: 'Docs follow in US-0051' }] }).then((r) =>
       expect(r.status).toBe(200),
     );
+    // US-1405: the merged pull request's CI is not read yet.
+    expect((await http().post(url(`/${record}/check`)).set(as(dev)).expect(201)).body).toMatchObject({ errors: [], warnings: [{ check: 'ci_not_passed', field: 'pull_requests' }] });
+    await asOwner((tx) => tx.codeLink.updateMany({ where: { url: PR1 }, data: { ciState: 'passed', ciSha: 'abc', ciCheckedAt: new Date() } }));
     expect((await http().post(url(`/${record}/check`)).set(as(dev)).expect(201)).body).toMatchObject({ errors: [], warnings: [] });
+  });
+
+  it('shows the plan’s tasks as the board has them (US-1406)', async () => {
+    const ado = (await http().get(url(`/${record}/azure-devops`)).set(as(tom)).expect(200)).body;
+    expect(ado.tasksPlan).toEqual({ id: plan.id, code: plan.code });
+    expect(ado.tasks.map((t: { taskKey: string; adoState: string; adoRemainingWork: number | null }) => [t.taskKey, t.adoState, t.adoRemainingWork])).toEqual([
+      ['TSK-01', 'Closed', null],
+      ['TSK-02', 'Active', 2],
+    ]);
+  });
+
+  it('shows on the story whether it is implemented, with the pull requests and their CI (US-1407)', async () => {
+    const trace = (await http().get(url(`/${story.id}/trace`)).set(as(paula)).expect(200)).body;
+    expect(trace.implementations).toEqual([
+      {
+        id: record,
+        code: expect.stringMatching(/^IM-/),
+        title: 'ID upload built',
+        status: 'draft',
+        plan: { id: plan.id, code: plan.code },
+        pullRequests: [
+          { url: PR1, repository: 'acme-bank/mobile-app', number: 41, title: 'Upload screen', state: 'merged', ci: 'passed' },
+          { url: PR2, repository: 'acme-bank/mobile-app', number: 42, title: 'Upload limits', state: 'open', ci: null },
+        ],
+      },
+    ]);
+    await approve(record);
+    expect((await http().get(url(`/${story.id}/trace`)).set(as(paula)).expect(200)).body.implementations[0].status).toBe('approved');
+    // Other stages have none.
+    expect((await http().get(url(`/${plan.id}/trace`)).set(as(paula)).expect(200)).body.implementations).toBeNull();
   });
 
   it('lets a QA Engineer read it but not change it', async () => {

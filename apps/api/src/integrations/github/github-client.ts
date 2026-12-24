@@ -50,6 +50,23 @@ export interface GitHubPull {
 export interface GitHubPullInfo extends GitHubPull {
   title: string;
   branch: string;
+  /** The commit at the head of the pull request, whose CI result counts (US-1405). */
+  headSha?: string;
+}
+
+/**
+ * The CI result of a commit, from its GitHub check runs (US-1405): running
+ * while one is queued or in progress, failed when one failed, passed when
+ * all succeeded (or were skipped), none when the commit has no checks.
+ */
+export type CiState = 'passed' | 'failed' | 'running' | 'none';
+
+/** Sums up a commit's check runs as one CI result. */
+export function ciStateOf(runs: { status: string; conclusion: string | null }[]): CiState {
+  if (!runs.length) return 'none';
+  if (runs.some((r) => r.status !== 'completed')) return 'running';
+  const ok = new Set(['success', 'neutral', 'skipped']);
+  return runs.every((r) => ok.has(r.conclusion ?? '')) ? 'passed' : 'failed';
 }
 
 /** The GitHub calls the connection (F7.1) and publishing (F7.2) need; code links (F7.3) add theirs. */
@@ -87,14 +104,21 @@ export interface GitHubClient {
   pull(installationId: number, repo: string, number: number): Promise<GitHubPullInfo | null>;
   /** Branch names (at most `limit`). */
   branches(installationId: number, repo: string, limit: number): Promise<string[]>;
+  /** The CI result of a commit (F14.2); needs the App's "Checks: read" permission (decision Q1 A). */
+  checks(installationId: number, repo: string, sha: string): Promise<CiState>;
 
   // ----- US-805: company erasure -----
   /** Uninstalls the App from the company's account (as the App). */
   deleteInstallation(installationId: number): Promise<void>;
 }
 
-type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null; title?: string; head?: { ref?: string } };
-const toPullInfo = (p: PullBody): GitHubPullInfo => ({ ...toPull(p), title: String(p.title ?? '').slice(0, 500), branch: String(p.head?.ref ?? '') });
+type PullBody = { number: number; html_url: string; state: string; merged_at?: string | null; title?: string; head?: { ref?: string; sha?: string } };
+const toPullInfo = (p: PullBody): GitHubPullInfo => ({
+  ...toPull(p),
+  title: String(p.title ?? '').slice(0, 500),
+  branch: String(p.head?.ref ?? ''),
+  ...(p.head?.sha ? { headSha: p.head.sha } : {}),
+});
 const toPull = (p: PullBody): GitHubPull => ({ number: p.number, url: p.html_url, state: p.state, merged: Boolean(p.merged_at) });
 /** owner/name, each part escaped. */
 const repoPath = (repo: string) => repo.split('/').map(encodeURIComponent).join('/');
@@ -244,6 +268,16 @@ export class HttpGitHubClient implements GitHubClient {
       if (e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND') return null;
       throw e;
     }
+  }
+
+  async checks(installationId: number, repo: string, sha: string) {
+    // One page of 100 runs is plenty for one commit; more are read as running so nothing passes unseen.
+    const { body } = await this.call<{ total_count: number; check_runs: { status: string; conclusion: string | null }[] }>(
+      `/repos/${repoPath(repo)}/commits/${encodeURIComponent(sha)}/check-runs?per_page=100`,
+      await this.auth(installationId),
+    );
+    if (body.total_count > body.check_runs.length) return ciStateOf([...body.check_runs, { status: 'queued', conclusion: null }]);
+    return ciStateOf(body.check_runs);
   }
 
   async branches(installationId: number, repo: string, limit: number) {

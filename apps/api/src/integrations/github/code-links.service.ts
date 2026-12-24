@@ -11,7 +11,7 @@ import { CODE_PREFIX } from '../../forms/registry.js';
 import { APP_CONFIG, GITHUB_CLIENT } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
-import type { GitHubClient, GitHubPullInfo } from './github-client.js';
+import { GitHubError, type CiState, type GitHubClient, type GitHubPullInfo } from './github-client.js';
 import { gitHubFailure, type GitHubSettings } from './github.service.js';
 
 /** The platform's own branches (published documents, US-703): never code. */
@@ -21,6 +21,8 @@ const PULL_LIMIT = 200;
 const BRANCH_LIMIT = 1000;
 /** Pull requests no longer in the recent list whose state is checked one by one. */
 const REFRESH_LIMIT = 50;
+/** Commits whose CI result one search reads (US-1405), the most recently changed pull requests first. */
+const CI_LIMIT = 30;
 
 const PREFIXES = Object.values(CODE_PREFIX).join('|');
 // BR-12, fe-0012, us_0012: a prefix, "-" or "_", then the number, not inside a longer word or number.
@@ -141,6 +143,8 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
     const found: Found[] = [];
     const seenBranches = new Set<string>();
     const seenPulls = new Set<string>();
+    // The head commit of each pull request seen, for its CI result (US-1405).
+    const heads = new Map<string, string>();
     for (const repo of repos) {
       const [pulls, branches] = await Promise.all([
         this.github.pulls(settings.installationId, repo.fullName, PULL_LIMIT),
@@ -148,6 +152,7 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
       ]);
       for (const p of pulls) {
         seenPulls.add(`${repo.id}|${p.number}`);
+        if (p.headSha) heads.set(`${repo.id}|${p.number}`, p.headSha);
         if (PLATFORM_BRANCH.test(p.branch)) continue;
         for (const code of itemCodes(`${p.title} ${p.branch}`)) {
           const itemId = byCode.get(code);
@@ -172,6 +177,7 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
     for (const l of stale.slice(0, REFRESH_LIMIT)) {
       const p = await this.github.pull(settings.installationId, l.repositoryFullName, l.number!);
       if (p) refreshed.set(l.id, p);
+      if (p?.headSha) heads.set(`${l.repositoryId}|${l.number}`, p.headSha);
     }
 
     const now = new Date();
@@ -227,7 +233,55 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
       }
       await tx.gitHubProjectMapping.update({ where: { id: mapping.id }, data: { codeScannedAt: now } });
     });
-    return { repositories: repos.map((r) => r.fullName), ...counts, scannedAt: now };
+    const ci = await this.readCi(ctx, projectId, settings.installationId, heads, now);
+    return { repositories: repos.map((r) => r.fullName), ...counts, ci, scannedAt: now };
+  }
+
+  /**
+   * US-1405: the CI result of open and merged pull requests, from GitHub
+   * checks (read only, decision Q1 A). A commit is read again while its
+   * checks run, or once the pull request has a new head commit. Without the
+   * App's "Checks: read" permission the results stay unknown and the search
+   * goes on.
+   */
+  private async readCi(ctx: TenantContext, projectId: string, installationId: number, heads: Map<string, string>, now: Date) {
+    const links = await this.db.withTenant(ctx, (tx) =>
+      tx.codeLink.findMany({
+        where: { projectId, kind: 'pull', dismissedAt: null, state: { in: ['open', 'merged'] } },
+        orderBy: { stateChangedAt: 'desc' },
+        select: { id: true, repositoryId: true, repositoryFullName: true, number: true, ciState: true, ciSha: true },
+      }),
+    );
+    // One read per commit, even when the pull request links several items.
+    const due = new Map<string, { repo: string; sha: string; ids: string[] }>();
+    for (const l of links) {
+      const sha = heads.get(`${l.repositoryId}|${l.number}`);
+      if (!sha || (l.ciSha === sha && l.ciState !== null && l.ciState !== 'running')) continue;
+      const key = `${l.repositoryFullName}|${sha}`;
+      const entry = due.get(key) ?? (due.size < CI_LIMIT ? { repo: l.repositoryFullName, sha, ids: [] } : undefined);
+      if (!entry) continue;
+      entry.ids.push(l.id);
+      due.set(key, entry);
+    }
+    const results: { ids: string[]; sha: string; state: CiState }[] = [];
+    for (const { repo, sha, ids } of due.values()) {
+      try {
+        results.push({ ids, sha, state: await this.github.checks(installationId, repo, sha) });
+      } catch (e) {
+        if (e instanceof GitHubError && e.code === 'GITHUB_NO_ACCESS') {
+          this.logger.warn('GitHub refused the check runs: the App needs the "Checks: read" permission.');
+          break;
+        }
+        if (e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND') continue;
+        throw e;
+      }
+    }
+    if (results.length) {
+      await this.db.withTenant(ctx, async (tx) => {
+        for (const r of results) await tx.codeLink.updateMany({ where: { id: { in: r.ids } }, data: { ciState: r.state, ciSha: r.sha, ciCheckedAt: now } });
+      });
+    }
+    return results.length;
   }
 
   /** Writes what changed; the state's time moves only when the state does. */
@@ -418,7 +472,20 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
 }
 
 /** What the screens show of a link. */
-export function present(l: { id: string; kind: string; repositoryFullName: string; branch: string; number: number | null; title: string | null; url: string; state: string; source: string; stateChangedAt: Date; lastSeenAt: Date }) {
+export function present(l: {
+  id: string;
+  kind: string;
+  repositoryFullName: string;
+  branch: string;
+  number: number | null;
+  title: string | null;
+  url: string;
+  state: string;
+  source: string;
+  ciState?: string | null;
+  stateChangedAt: Date;
+  lastSeenAt: Date;
+}) {
   return {
     id: l.id,
     kind: l.kind as 'pull' | 'branch',
@@ -429,6 +496,8 @@ export function present(l: { id: string; kind: string; repositoryFullName: strin
     url: l.url,
     state: l.state,
     source: l.source as 'auto' | 'manual',
+    /** US-1405: passed, failed, running, none (no checks), or null when not read yet. */
+    ci: l.kind === 'pull' ? ((l.ciState ?? null) as CiState | null) : null,
     stateChangedAt: l.stateChangedAt,
     lastSeenAt: l.lastSeenAt,
   };

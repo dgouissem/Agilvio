@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GitHubError, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRepository } from './github-client.js';
+import { GitHubError, type CiState, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRepository } from './github-client.js';
 
 /** A stand-in repository: branches point to commits, commits to trees (path to text). */
 export interface FakeRepo {
@@ -123,6 +123,10 @@ export class FakeGitHubClient implements GitHubClient {
     const merged = this.addPull('acme-bank/mobile-app', { title: 'Card limits API client', branch: 'feature/fe-0001-api-client' });
     this.merge('acme-bank/mobile-app', merged);
     this.addBranch('acme-bank/mobile-app', 'spike/us-0001-identity-check');
+    this.push('acme-bank/mobile-app', 'feature/fe-0001-card-limits');
+    this.push('acme-bank/mobile-app', 'feature/fe-0001-api-client');
+    this.setCi('acme-bank/mobile-app', 'feature/fe-0001-card-limits', 'failed');
+    this.setCi('acme-bank/mobile-app', 'feature/fe-0001-api-client', 'passed');
     return this;
   }
 
@@ -131,6 +135,15 @@ export class FakeGitHubClient implements GitHubClient {
     const r = this.repo(fullName);
     const base = [...r.branches.values()][0]!;
     r.branches.set(branch, base);
+  }
+
+  /** A developer's new commit on a branch: only its head moves (for tests of CI results). */
+  push(fullName: string, branch: string) {
+    const r = this.repo(fullName);
+    const parent = r.branches.get(branch)!;
+    const sha = this.saveCommit(r, { tree: r.commits.get(parent)!.tree, parent, message: `Work on ${branch} ${r.commits.size}` });
+    r.branches.set(branch, sha);
+    return sha;
   }
 
   /** A developer's pull request, from a new branch (for tests). */
@@ -220,7 +233,25 @@ export class FakeGitHubClient implements GitHubClient {
   // ----- F7.3 -----
 
   private info(repo: string, p: FakeRepo['pulls'][number]): GitHubPullInfo {
-    return { number: p.number, url: `https://github.com/${repo}/pull/${p.number}`, state: p.state, merged: p.merged, title: p.title, branch: p.branch };
+    const headSha = this.repo(repo).branches.get(p.branch);
+    return { number: p.number, url: `https://github.com/${repo}/pull/${p.number}`, state: p.state, merged: p.merged, title: p.title, branch: p.branch, ...(headSha ? { headSha } : {}) };
+  }
+
+  /** CI results by commit (US-1405); a commit with none set has no checks. */
+  readonly ci = new Map<string, CiState>();
+  /** Off: the App lacks the "Checks: read" permission, so GitHub answers 403. */
+  checksDenied = false;
+
+  /** Sets the CI result of a branch's current commit (for tests). */
+  setCi(fullName: string, branch: string, state: CiState) {
+    const sha = this.repo(fullName).branches.get(branch);
+    if (sha) this.ci.set(sha, state);
+  }
+
+  async checks(installationId: number, repo: string, sha: string) {
+    this.gitCall('checks', repo, installationId);
+    if (this.checksDenied) throw new GitHubError('GITHUB_NO_ACCESS', 'Resource not accessible by integration', 403);
+    return this.ci.get(sha) ?? 'none';
   }
 
   async pulls(installationId: number, repo: string, limit: number) {

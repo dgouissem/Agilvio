@@ -193,6 +193,33 @@
         }
       }
 
+      @if (d.implementations) {
+        <!-- US-1407: is the story built, and by which pull requests. -->
+        <h3>{{ t('trace.implementations.title') }}</h3>
+        @for (r of d.implementations; track r.id) {
+          <div class="design implementation">
+            <p>
+              <a [routerLink]="['/projects', d.item.projectId, 'items', r.id]">{{ r.code }} {{ r.title }}</a>
+              <span class="muted"> · {{ t('items.statuses.' + r.status) }} · {{ t('trace.implementations.plan', { code: r.plan.code }) }}</span>
+            </p>
+            <ul>
+              @for (p of r.pullRequests; track p.url) {
+                <li>
+                  <a [href]="p.url" target="_blank" rel="noopener noreferrer">{{ p.repository ? p.repository + ' #' + p.number : p.url }}</a>
+                  @if (p.title) { {{ p.title }} }
+                  @if (p.state) { <span class="muted"> · {{ t('code.state.' + p.state) }}</span> }
+                  @if (p.state && p.state !== 'closed') { <span class="muted"> · {{ t('code.ci.' + (p.ci ?? 'unknown')) }}</span> }
+                </li>
+              } @empty {
+                <li class="muted">{{ t('trace.implementations.noPull') }}</li>
+              }
+            </ul>
+          </div>
+        } @empty {
+          <p class="muted">{{ t('trace.implementations.none') }}</p>
+        }
+      }
+
       <div class="columns">
         <div>
           <h3>{{ t('trace.up') }}</h3>
