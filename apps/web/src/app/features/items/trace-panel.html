@@ -141,6 +141,15 @@
         </div>
       }
 
+      @if (d.releasedIn?.length) {
+        <p class="hint">
+          {{ t('items.releasedIn') }}
+          @for (r of d.releasedIn!; track r.id; let last = $last) {
+            <a [routerLink]="['/projects', d.item.projectId, 'items', r.id]">{{ r.name }}</a> ({{ r.code }}){{ last ? '' : ',' }}
+          }
+        </p>
+      }
+
       @if (d.openDefects?.counts?.total) {
         <div class="uncovered" role="status">
           <strong>{{ t('trace.openDefects.title', { count: d.openDefects!.counts.total }) }}</strong>

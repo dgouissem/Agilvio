@@ -8,6 +8,12 @@
             {{ t('github.item.published', { version: p.version, path: p.path }) }}
             <a [href]="p.url" target="_blank" rel="noopener">{{ t('github.item.openFile') }}</a>
           </p>
+          @if (p.release; as rel) {
+            <p>
+              {{ t('github.item.release', { tag: rel.tag }) }}
+              <a [href]="rel.url" target="_blank" rel="noopener">{{ t('github.item.openRelease') }}</a>
+            </p>
+          }
           @if (p.pull; as pr) {
             <p>
               {{ t('github.item.pull.' + (pr.state ?? 'open'), { number: pr.number }) }}

@@ -136,3 +136,9 @@ The platform keeps only the repository, branch, number, title, address and state
 Each code search also reads the check runs of the head commit of every open or merged pull request it sees (at most 30 commits per search), and keeps one result per link: passed, failed, running, or none (the commit has no checks). A commit is read again while its checks run, or once the pull request gets a new commit. The result shows in the Code panel, on the implementation record's pull requests and on the story's trace; Submit of an implementation record warns when a listed merged pull request did not pass.
 
 An App installed before release 4 lacks **Checks: read**. GitHub then asks the company's owner to accept the new permission; until they do, the results stay unknown and the search carries on.
+
+## Approved releases (F16.2, US-1605 and US-1606)
+
+When a release (stage 12, RL-0001) is approved, its publishing job writes two files in one commit, the same way as any other item (pull request or direct commit): `<folder>/12-releases/<release name>/ACCEPTANCE_AND_RELEASE.md` and `RELEASE_NOTES.md` beside it. The folder name comes from the release's Version or name field: "Mobile onboarding 1.0" becomes `mobile-onboarding-1.0`.
+
+The same job then makes a **draft** GitHub release with the notes as its text and the folder name as its tag, aimed at the mapping's branch. A person publishes it on GitHub; the platform never publishes, edits or deletes it. Before making one it lists the repository's releases: if one already has the tag (a retry, or a stop before the platform recorded it), that one is kept, so there is never a second draft. The item's GitHub panel links to it. This uses the **Contents** permission the App already has.

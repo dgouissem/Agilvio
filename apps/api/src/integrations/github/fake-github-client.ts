@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GitHubError, type CiState, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRepository } from './github-client.js';
+import { GitHubError, type CiState, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRelease, type GitHubRepository } from './github-client.js';
 
 /** A stand-in repository: branches point to commits, commits to trees (path to text). */
 export interface FakeRepo {
@@ -7,6 +7,7 @@ export interface FakeRepo {
   commits: Map<string, { tree: string; parent: string | null; message: string }>;
   trees: Map<string, Map<string, string>>;
   pulls: { number: number; branch: string; base: string; title: string; body: string; state: 'open' | 'closed'; merged: boolean }[];
+  releases: (GitHubRelease & { body: string; target: string })[];
 }
 
 /**
@@ -87,7 +88,7 @@ export class FakeGitHubClient implements GitHubClient {
     let r = this.repos.get(fullName);
     if (!r) {
       const defaultBranch = [...this.installations.values()].flatMap((i) => i.repos).find((x) => x.fullName === fullName)?.defaultBranch ?? 'main';
-      r = { branches: new Map(), commits: new Map(), trees: new Map(), pulls: [] };
+      r = { branches: new Map(), commits: new Map(), trees: new Map(), pulls: [], releases: [] };
       const tree = this.saveTree(r, new Map([['README.md', `# ${fullName}\n`]]));
       const commit = this.saveCommit(r, { tree, parent: null, message: 'Initial commit' });
       r.branches.set(defaultBranch, commit);
@@ -266,6 +267,21 @@ export class FakeGitHubClient implements GitHubClient {
 
   async branches(installationId: number, repo: string, limit: number) {
     return [...this.gitCall('branches', repo, installationId).branches.keys()].slice(0, limit);
+  }
+
+  // ----- F16.2 -----
+
+  async releases(installationId: number, repo: string) {
+    return this.gitCall('releases', repo, installationId).releases.map(({ id, tagName, name, draft, url }) => ({ id, tagName, name, draft, url }));
+  }
+
+  async createDraftRelease(installationId: number, repo: string, input: { tag: string; name: string; body: string; target: string }) {
+    const r = this.gitCall('createDraftRelease', repo, installationId);
+    if (r.releases.some((x) => x.tagName === input.tag && !x.draft)) throw new GitHubError('GITHUB_ERROR', 'GitHub answered 422. Validation Failed: tag_name already_exists', 422);
+    const id = 7000 + r.releases.length + 1;
+    const release = { id, tagName: input.tag, name: input.name, draft: true, url: `https://github.com/${repo}/releases/tag/untagged-${id}`, body: input.body, target: input.target };
+    r.releases.push(release);
+    return { id, tagName: release.tagName, name: release.name, draft: true, url: release.url };
   }
 
   async deleteInstallation(installationId: number) {

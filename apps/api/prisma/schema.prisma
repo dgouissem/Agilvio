@@ -81,6 +81,7 @@ model Tenant {
   codeLinks CodeLink[]
   adoTasks AdoTask[]
   adoDefects AdoDefect[]
+  itemReleases ItemRelease[]
   linkChecks LinkCheck[]
 
   @@map("tenants")
@@ -174,6 +175,7 @@ model Project {
   codeLinks CodeLink[]
   adoTasks AdoTask[]
   adoDefects AdoDefect[]
+  itemReleases ItemRelease[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -328,6 +330,8 @@ model Item {
   codeLinks     CodeLink[]
   adoTasks      AdoTask[]
   adoDefects    AdoDefect[]
+  releasedIn    ItemRelease[] @relation("releasedItem")
+  releaseItems  ItemRelease[] @relation("releaseOf")
   linkChecks    LinkCheck[]
 
   @@unique([tenantId, id])
@@ -1069,6 +1073,10 @@ model ExternalReference {
   ghPullNumber    Int?      @map("gh_pull_number")
   ghPullUrl       String?   @map("gh_pull_url")
   ghPullState     String?   @map("gh_pull_state")
+  /// US-1606: the draft GitHub release of an approved release.
+  ghReleaseId     BigInt?   @map("gh_release_id")
+  ghReleaseUrl    String?   @map("gh_release_url")
+  ghReleaseTag    String?   @map("gh_release_tag")
   createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -1190,6 +1198,31 @@ model AdoDefect {
   @@unique([tenantId, runId, defectKey])
   @@index([tenantId, projectId])
   @@map("ado_defects")
+}
+
+/// Release 4, F16.2 (US-1607): an item that went out in an approved release.
+model ItemRelease {
+  id             String   @id @default(uuid()) @db.Uuid
+  tenantId       String   @map("tenant_id") @db.Uuid
+  projectId      String   @map("project_id") @db.Uuid
+  itemId         String   @map("item_id") @db.Uuid
+  releaseId      String   @map("release_id") @db.Uuid
+  /// The approved version of the release.
+  releaseVersion Int      @map("release_version")
+  /// The release's name or version, such as "Mobile onboarding 1.0".
+  releaseName    String   @map("release_name")
+  releasedAt     DateTime @map("released_at") @db.Timestamptz(3)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  item    Item    @relation("releasedItem", fields: [tenantId, itemId], references: [tenantId, id])
+  release Item    @relation("releaseOf", fields: [tenantId, releaseId], references: [tenantId, id])
+
+  @@unique([tenantId, itemId, releaseId])
+  @@index([tenantId, projectId])
+  @@index([tenantId, releaseId])
+  @@map("item_releases")
 }
 
 model CodeLink {

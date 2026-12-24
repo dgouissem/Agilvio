@@ -169,6 +169,12 @@ export class WorkService {
         .slice(0, 50)
         .map(({ featureId, ...counts }) => ({ feature: row(byId.get(featureId)!), ...counts }));
 
+      // US-1607: the latest approved releases and how many items each covers.
+      const releaseRows = await tx.itemRelease.groupBy({ by: ['releaseId', 'releaseName', 'releasedAt'], where: { projectId }, _count: { itemId: true }, orderBy: { releasedAt: 'desc' }, take: 10 });
+      const releases = releaseRows
+        .filter((r) => byId.has(r.releaseId))
+        .map((r) => ({ release: row(byId.get(r.releaseId)!), name: r.releaseName, releasedAt: r.releasedAt, items: r._count.itemId }));
+
       return {
         totals: {
           items: items.length,
@@ -192,6 +198,7 @@ export class WorkService {
         criteriaWithoutCase: criteriaWithoutCaseRows,
         requirementsWithoutComponent: requirementsWithoutComponentRows,
         openDefects: defectFeatures,
+        releases,
         recent,
       };
     });

@@ -13,6 +13,7 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { ExportsService } from '../../exports/exports.service.js';
 import type { ExportInput, Language } from '../../exports/model.js';
 import { LATEST_TEMPLATE } from '../../exports/templates/index.js';
+import { releaseName, releaseSlug, renderReleaseNotes } from '../../exports/release-notes.js';
 import { renderTestCases } from '../../exports/test-cases.js';
 import { approvedData, criteriaOf } from '../../forms/derived-options.js';
 import { ListsService } from '../../forms/lists.service.js';
@@ -28,6 +29,9 @@ export type PublishMethod = (typeof PUBLISH_METHODS)[number];
 /** The branch name the platform owns for one item (pull request method). */
 export const itemBranch = (code: string) => `delivery-platform/${code.toLowerCase()}`;
 const PROMPTS_BRANCH = 'delivery-platform/ai-files';
+/** US-1605: an approved release's documents go to <folder>/12-releases/<release name>/. */
+export const RELEASE_FOLDER = '12-releases';
+const RELEASE_STAGE = 'acceptance_release';
 
 const methodInput = z.object({ method: z.enum(PUBLISH_METHODS) });
 
@@ -138,17 +142,21 @@ export class GitHubPublishService {
       };
       // US-1207: a test strategy also publishes its Feature's TEST_CASES.md, in the same commit.
       const extra = item.stage === 'test_strategy' ? await testCasesFile(tx, job.projectId, item, version, language) : null;
-      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE), extra };
+      // US-1605: a release also publishes its RELEASE_NOTES.md.
+      const notes = item.stage === RELEASE_STAGE ? await releaseNotesFile(tx, job.projectId, item, version, language) : null;
+      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE), extra, notes };
     });
     if (!doc) throw new SyncError('NO_ITEM', 'The item no longer exists.', false);
     // Reopened and not approved again: nothing is published, the last approved file stays.
     if (!doc.version) return { skipped: 'not_approved' };
 
     const stageFolder = STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS] as string | undefined;
-    if (!stageFolder) return { skipped: 'no_stage_folder' };
-    const path = `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
+    const releaseFolder = doc.notes ? `${mapping.folder}/${RELEASE_FOLDER}/${doc.notes.slug}` : null;
+    if (!stageFolder && !releaseFolder) return { skipped: 'no_stage_folder' };
+    const path = releaseFolder ? `${releaseFolder}/ACCEPTANCE_AND_RELEASE.md` : `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
     const files: GitHubFile[] = [{ path, content: doc.content }];
     if (doc.extra) files.push({ path: `${mapping.folder}/${doc.extra.file}`, content: doc.extra.content });
+    if (doc.notes) files.push({ path: `${releaseFolder}/RELEASE_NOTES.md`, content: doc.notes.content });
     const method = methodOf(settings);
     const write = await this.write(settings.installationId, mapping.repositoryFullName, mapping.branch, method, {
       branch: itemBranch(doc.item.code),
@@ -163,6 +171,8 @@ export class GitHubPublishService {
         'Merge to keep the approved text in the repository. The text is changed on the platform, not here.',
       ].join('\n'),
     });
+    // US-1606: a draft GitHub release with the notes; a person publishes it on GitHub.
+    const release = doc.notes ? await this.draftRelease(settings.installationId, mapping.repositoryFullName, mapping.branch, doc.notes) : null;
     const url = `${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/${mapping.repositoryFullName}/blob/${mapping.branch.split('/').map(encodeURIComponent).join('/')}/${path.split('/').map(encodeURIComponent).join('/')}`;
 
     await this.db.withTenant(ctx, async (tx) => {
@@ -179,6 +189,7 @@ export class GitHubPublishService {
         ghPullNumber: write.pull?.number ?? null,
         ghPullUrl: write.pull?.url ?? null,
         ghPullState: write.pull ? (write.pull.merged ? 'merged' : write.pull.state) : null,
+        ...(release ? { ghReleaseId: BigInt(release.id), ghReleaseUrl: release.url, ghReleaseTag: release.tagName } : {}),
       };
       if (existing) await tx.externalReference.update({ where: { id: existing.id }, data });
       else await tx.externalReference.create({ data: { ...data, tenantId: ctx.tenantId, projectId: job.projectId, itemId: doc.item.id, system: SYSTEM } });
@@ -193,8 +204,32 @@ export class GitHubPublishService {
           details: { version: doc.version!.number, repository: mapping.repositoryFullName, path, method, branch: write.branch, commit: write.commit, pull: write.pull?.number ?? null },
         });
       }
+      if (release?.created) {
+        await this.audit.record(tx, {
+          tenantId: ctx.tenantId,
+          actorUserId: ctx.userId,
+          action: 'release.github_draft_created',
+          recordType: 'Item',
+          recordId: doc.item.id,
+          correlationId: ctx.correlationId,
+          details: { version: doc.version!.number, repository: mapping.repositoryFullName, tag: release.tagName, releaseId: release.id },
+        });
+      }
     });
-    return { path, version: doc.version.number, method, changed: write.changed, commit: write.commit, pull: write.pull?.url ?? null };
+    return { path, version: doc.version.number, method, changed: write.changed, commit: write.commit, pull: write.pull?.url ?? null, ...(release ? { release: release.url } : {}) };
+  }
+
+  /**
+   * US-1606: the release's draft on GitHub, made once. The one recorded, or
+   * one GitHub already has with the tag (a stop before it was recorded), is
+   * kept; the platform never edits or publishes it.
+   */
+  private async draftRelease(installationId: number, repo: string, target: string, notes: { slug: string; name: string; content: string }) {
+    const tag = notes.slug;
+    const existing = (await this.github.releases(installationId, repo)).find((r) => r.tagName === tag);
+    if (existing) return { ...existing, created: false };
+    const made = await this.github.createDraftRelease(installationId, repo, { tag, name: notes.name, body: notes.content, target });
+    return { ...made, created: true };
   }
 
   /**
@@ -340,6 +375,8 @@ export class GitHubPublishService {
           method: ref.ghMethod,
           publishedAt: ref.sentAt,
           pull: ref.ghPullNumber ? { number: ref.ghPullNumber, url: ref.ghPullUrl, state: ref.ghPullState } : null,
+          // US-1606: a release's draft on GitHub.
+          release: ref.ghReleaseUrl ? { url: ref.ghReleaseUrl, tag: ref.ghReleaseTag } : null,
         },
         job,
         canRetry: decide(facts, 'administer').allowed,
@@ -438,4 +475,26 @@ async function testCasesFile(
     criteria,
   });
   return { content, file: `${STAGE_FOLDERS.test_strategy}/${feature.code}/TEST_CASES.md` };
+}
+
+/** US-1605: RELEASE_NOTES.md of an approved release, with its Features' titles. */
+async function releaseNotesFile(
+  tx: Tx,
+  projectId: string,
+  item: { code: string },
+  version: { number: number; data: unknown; decidedAt: Date | null; createdAt: Date },
+  language: Language,
+) {
+  const data = (version.data ?? {}) as Record<string, unknown>;
+  const codes = Array.isArray(data.features) ? data.features.filter((c): c is string => typeof c === 'string') : [];
+  const found = await tx.item.findMany({ where: { projectId, stage: 'feature', code: { in: codes } }, select: { code: true, title: true } });
+  const features = codes.flatMap((c) => found.filter((f) => f.code === c));
+  const name = releaseName(data, item.code);
+  const content = renderReleaseNotes({
+    language,
+    labels: LATEST_TEMPLATE.labels[language],
+    release: { code: item.code, version: version.number, approvedAt: version.decidedAt ?? version.createdAt, data },
+    features,
+  });
+  return { slug: releaseSlug(name, item.code), name: name.slice(0, 100), content };
 }

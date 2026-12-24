@@ -55,6 +55,12 @@ describe('TracePanel', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  it('shows the releases an item went out in (US-1607)', async () => {
+    const el = await show({ ...data, uncovered: [], releasedIn: [{ id: 'r1', code: 'RL-0001', name: 'Mobile onboarding 1.0', version: 1, releasedAt: '2027-01-12T10:00:00Z' }] });
+    expect(el.textContent).toContain('Released in');
+    expect(el.textContent).toContain('Mobile onboarding 1.0 (RL-0001)');
+  });
+
   it('lists the use cases no story covers yet (US-2103)', async () => {
     const el = await show({ ...data, uncovered: [], uncoveredUseCases: [{ specId: 'FS-0001', specCode: 'FS-0001', id: 'UC-02', text: 'Prove my identity' }] });
     expect(el.textContent).toContain('Use cases with no user story yet: 1');

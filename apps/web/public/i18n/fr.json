@@ -379,7 +379,10 @@
       "tenant_branch_pattern_changed": "Modèle de nom de branche modifié",
       "ado_task_removed": "Tâche marquée retirée dans Azure DevOps",
       "plan_tasks_sent_to_ado": "Tâches du plan de développement envoyées vers Azure DevOps",
-      "qa_validation_defects_sent_to_ado": "Anomalies QA envoyées vers Azure DevOps"
+      "qa_validation_defects_sent_to_ado": "Anomalies QA envoyées vers Azure DevOps",
+      "release_items_marked": "Éléments marqués comme livrés",
+      "release_github_draft_created": "Brouillon de release GitHub créé",
+      "release_tagged_in_ado": "Éléments livrés étiquetés dans Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -2135,7 +2138,8 @@
         "NO_ANSWER": "Pas de réponse",
         "HTTP": "A répondu avec l’erreur {{status}}"
       }
-    }
+    },
+    "releasedIn": "Livré dans"
   },
   "checks": {
     "required": "Obligatoire : à remplir avant la soumission.",
@@ -2585,6 +2589,10 @@
     "openDefects": {
       "title": "Anomalies ouvertes ({{count}})",
       "counts": "{{critical}} critiques, {{major}} majeures, {{minor}} mineures"
+    },
+    "releases": {
+      "title": "Mises en production",
+      "items": "{{count}} éléments, approuvée le {{date}}"
     }
   },
   "work": {
@@ -3244,7 +3252,9 @@
       "publish_github": "Publier sur GitHub",
       "publish_prompts": "Publier les instructions IA sur GitHub",
       "scan_code": "Chercher le code sur GitHub",
-      "push_tasks": "Envoyer les tâches d’un plan de développement vers Azure DevOps"
+      "push_tasks": "Envoyer les tâches d’un plan de développement vers Azure DevOps",
+      "push_defects": "Envoyer les anomalies QA vers Azure DevOps",
+      "tag_release": "Étiqueter les éléments livrés dans Azure DevOps"
     },
     "whole": "Tout le projet",
     "attempts": "Essai {{n}} sur {{max}}",
@@ -3431,7 +3441,9 @@
       "failed": "La publication a échoué.",
       "askAdmin": "Un administrateur du projet peut relancer.",
       "retrying": "La publication sera retentée automatiquement.",
-      "queued": "Publication en cours…"
+      "queued": "Publication en cours…",
+      "release": "Le brouillon de release {{tag}} attend sur GitHub qu’une personne le publie.",
+      "openRelease": "Ouvrir le brouillon de release"
     },
     "code": {
       "title": "Dépôts de code",

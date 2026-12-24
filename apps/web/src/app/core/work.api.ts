@@ -74,6 +74,8 @@ export interface Dashboard {
   requirementsWithoutComponent?: { spec: ItemRef; ref: string; text: string }[];
   /** US-1507: Features with open defects, the most critical first (first 50). */
   openDefects?: ({ feature: ItemRef } & DefectCounts)[];
+  /** US-1607: the latest approved releases and how many items each covers. */
+  releases?: { release: ItemRef; name: string; releasedAt: string; items: number }[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];
 }
 

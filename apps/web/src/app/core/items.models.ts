@@ -131,6 +131,8 @@ export interface ItemDetail {
   permissions: string[];
   /** Stages this person may start from this item (US-406). */
   startable: string[];
+  /** US-1607: the approved releases this item went out in. */
+  releasedIn?: ReleasedIn[];
   /** Moves this person may make now (US-211 to US-213). */
   moves: { submit: boolean; withdraw: boolean; reopen: boolean; block: boolean };
   versions: VersionSummary[];
@@ -222,4 +224,13 @@ export interface LinkCheck {
   reason: string | null;
   status: number | null;
   checkedAt: string;
+}
+
+/** An approved release an item went out in (US-1607). */
+export interface ReleasedIn {
+  id: string;
+  code: string;
+  name: string;
+  version: number;
+  releasedAt: string;
 }

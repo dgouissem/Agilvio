@@ -62,4 +62,22 @@ describe('ProjectDashboard', () => {
     expect(el.textContent).toContain('Why: Waiting on legal');
     expect(el.textContent).toContain('Paula Owner marked the item as blocked');
   });
+
+  it('lists the approved releases with how many items each covers (US-1607)', async () => {
+    TestBed.resetTestingModule();
+    const release = { ...ref, id: 'r1', code: 'RL-0001', title: 'Release 1', stage: 'acceptance_release', status: 'approved' as const };
+    TestBed.configureTestingModule({
+      imports: [ProjectDashboard, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+      providers: [provideRouter([]), { provide: WorkApi, useValue: { dashboard: async () => ({ ...data, releases: [{ release, name: 'Mobile onboarding 1.0', releasedAt: '2027-01-12T10:00:00Z', items: 6 }] }) } }],
+    });
+    const fixture = TestBed.createComponent(ProjectDashboard);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const section = (fixture.nativeElement as HTMLElement).querySelector('[aria-labelledby="releases-heading"]')!;
+    expect(section.textContent).toContain('RL-0001');
+    expect(section.textContent).toContain('Mobile onboarding 1.0');
+    expect(section.textContent).toContain('6 items, approved Jan 12, 2027');
+  });
 });
