@@ -125,6 +125,16 @@ const schema = z.object({
   GITHUB_CODE_SCAN_SECONDS: z.coerce.number().int().min(0).max(86400).default(300),
   GITHUB_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
   /**
+   * Epic 19: the platform's Jira app (OAuth 2.0; one for the platform, each
+   * company approves it for its own Jira Cloud site). Nothing uses Jira
+   * until these are set.
+   */
+  JIRA_CLIENT_ID: z.string().optional(),
+  JIRA_CLIENT_SECRET: z.string().optional(),
+  JIRA_AUTH_URL: z.string().url().default('https://auth.atlassian.com'),
+  JIRA_API_URL: z.string().url().default('https://api.atlassian.com'),
+  JIRA_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
+  /**
    * US-903: checking that a design link answers. live: one HEAD request to
    * the public address; fake: a stand-in that calls nothing (tests and local
    * development only).

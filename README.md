@@ -91,11 +91,12 @@ Backlog: stages 10 to 12 of the lifecycle (implementation record, QA validation,
 
 ## Release 5 progress
 
-Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and requirements and use cases. F21.1 does not depend on release 4, so it comes first.
+Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and requirements and use cases. F21.1 and the Jira building blocks do not depend on release 4, so they come first.
 
 | Feature | Stories | State |
 | --- | --- | --- |
 | F21.1 Use cases in the functional specification | US-2101 use cases with a goal, an actor, steps and a result, numbered UC-01, UC-02 (form version 2; saved specifications keep version 1 until they are reopened); US-2102 a user story picks the use cases it covers from approved specifications only; US-2103 AI drafts them for a person to accept, exports print them (export template 7), and the trace lists the ones no story covers | Done |
+| Jira building blocks (for Epic 19) | The Jira Cloud calls, key renewal and text format, tested against a stand-in. Not switched on: no screen or address uses them yet (`docs/jira.md`) | Built, waits for Epic 18 |
 
 ## Run it locally
 
