@@ -7,6 +7,7 @@ import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ItemsService } from '../items/items.service.js';
 import { parentIds } from '../items/parents.js';
+import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
 
@@ -85,11 +86,25 @@ export class TraceService {
       const code: Record<string, { kind: string; repository: string; number: number | null; branch: string; title: string | null; state: string; url: string }[]> = {};
       for (const { itemId: id, repositoryFullName: repository, ...rest } of codeLinks) (code[id] ??= []).push({ repository, ...rest });
 
+      // F9.2: the screens and design files of a story (US-905); on a Feature,
+      // its approved stories that no approved design covers yet (US-906).
+      const designs = [...all.values()].filter((i) => i.stage === 'ux_ui_design');
+      const storyDesigns = self.stage === 'user_story' ? designsOfStory(self.code, designs) : null;
+      const withoutDesign =
+        self.stage === 'feature'
+          ? storiesWithoutDesign(
+              [...all.values()].filter((i) => i.stage === 'user_story' && i.data.parent_feature === self.id),
+              await approvedDesignData(tx, projectId),
+            )
+          : null;
+
       return {
         item: node(self),
         up,
         down,
         code,
+        designs: storyDesigns,
+        storiesWithoutDesign: withoutDesign,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))
           .map((l) => {

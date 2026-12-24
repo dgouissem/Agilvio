@@ -1784,6 +1784,10 @@
       "waiting": "{{count}} waiting",
       "lastOk": "Last success {{when}}",
       "file": "GitHub file"
+    },
+    "withoutDesign": {
+      "title": "Approved stories without an approved design ({{count}})",
+      "feature": "Feature {{code}}"
     }
   },
   "work": {
@@ -1867,6 +1871,16 @@
       "none": "No code linked to this item.",
       "pull": "PR #{{number}}",
       "branch": "Branch"
+    },
+    "designs": {
+      "title": "Screens and design files",
+      "none": "No design covers this story yet.",
+      "noScreen": "No screen shows this story yet.",
+      "file": "Design file"
+    },
+    "withoutDesign": {
+      "title": "Approved stories with no approved design yet: {{count}}",
+      "hint": "A UX/UI Designer can start a design from this Feature and cover them."
     }
   },
   "exports": {

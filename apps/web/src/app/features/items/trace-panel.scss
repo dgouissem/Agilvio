@@ -61,3 +61,23 @@ a.code {
   margin-left: 8px;
   white-space: nowrap;
 }
+
+.design {
+  margin-bottom: 12px;
+
+  ul {
+    margin: 4px 0;
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+    }
+  }
+}

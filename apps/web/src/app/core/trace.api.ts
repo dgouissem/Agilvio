@@ -27,9 +27,22 @@ export interface Trace {
   links: { id: string; type: LinkType; direction: 'out' | 'in'; item: TraceNode }[];
   /** Specification requirements no story covers yet; null for other stages. */
   uncovered: { specId: string; specCode: string; id: string; text: string }[] | null;
+  /** US-905: on a story, the designs covering it, with the screens that show it and their files; null for other stages. */
+  designs?: TraceDesign[] | null;
+  /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
+  storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
   canEdit: boolean;
   /** US-708: branches and pull requests linked to the item and to each item shown, by item id. */
   code?: Record<string, TraceCode[]>;
+}
+
+export interface TraceDesign {
+  id: string;
+  code: string;
+  title: string;
+  status: ItemStatus;
+  screens: { id: string; screen: string; purpose: string }[];
+  links: { url: string; kind: string | null; screen: string | null }[];
 }
 
 export interface TraceCode {

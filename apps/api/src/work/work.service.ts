@@ -9,6 +9,7 @@ import { missingRequired } from '../forms/checks.js';
 import { formVersion, latestForm } from '../forms/registry.js';
 import { ItemsService } from '../items/items.service.js';
 import { EDITABLE } from '../items/moves.js';
+import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = [...STAGES, 'implementation', 'qa_validation', 'acceptance_release'] as const;
@@ -142,6 +143,16 @@ export class WorkService {
         at: h.createdAt,
       }));
 
+      // US-906: approved stories that no approved design covers yet.
+      const withoutDesign = storiesWithoutDesign(
+        items.filter((i) => i.stage === 'user_story').map((i) => ({ ...i, data: (i.versions[0]?.data ?? {}) as Record<string, unknown> })),
+        await approvedDesignData(tx, projectId),
+      );
+      const storiesWithoutDesignRows = withoutDesign.slice(0, 50).map((s) => ({
+        ...row(byId.get(s.id)!),
+        feature: s.featureId && byId.get(s.featureId) ? { id: s.featureId, code: byId.get(s.featureId)!.code } : null,
+      }));
+
       return {
         totals: {
           items: items.length,
@@ -151,12 +162,14 @@ export class WorkService {
           overdueReviews: overdueReviews.length,
           inAzureDevOps: refs.length,
           syncFailures: failedSends,
+          storiesWithoutDesign: withoutDesign.length,
         },
         navigator,
         boardStates,
         connections,
         blocked,
         overdueReviews,
+        storiesWithoutDesign: storiesWithoutDesignRows,
         recent,
       };
     });
