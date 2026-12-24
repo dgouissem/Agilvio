@@ -3,7 +3,12 @@
     <h2 id="ado-panel-heading">{{ t('ado.panel.title') }}</h2>
     @if (ado().tasks; as tasks) {
       <!-- US-1106: a development plan's tasks, as the board shows them. -->
-      <p class="hint">{{ t('ado.tasks.intro') }}</p>
+      @if (ado().tasksPlan; as plan) {
+        <!-- US-1406: an implementation record shows its plan's tasks. -->
+        <p class="hint">{{ t('ado.tasks.planIntro', { code: plan.code }) }}</p>
+      } @else {
+        <p class="hint">{{ t('ado.tasks.intro') }}</p>
+      }
       @if (ado().lastTasksSend; as j) {
         @if (j.status === 'failed') {
           <p role="alert" class="warn">{{ t('ado.tasks.failed') }} {{ t('sync.code.' + (j.errorCode ?? 'other')) }}</p>

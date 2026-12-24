@@ -100,6 +100,12 @@ export const IMPLEMENTATION_V1: FormDefinition = {
       field: 'deviations',
       when: [{ columnChoicesNotIn: { field: 'deviations', column: 'component' }, source: '@plan_tech_components' }],
     },
+    {
+      id: 'ci_not_passed',
+      severity: 'warning',
+      field: 'pull_requests',
+      when: [{ columnChoiceIn: { field: 'pull_requests', column: 'pull_request' }, source: '@plan_merged_pull_requests_ci_not_passed' }],
+    },
     { id: 'deviation_without_component', severity: 'warning', field: 'deviations', when: [{ anyRow: 'deviations', where: [{ empty: 'component' }] }] },
   ],
 };

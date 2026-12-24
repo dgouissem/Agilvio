@@ -121,6 +121,8 @@ export interface ItemAdo {
   /** US-1106: a development plan's tasks on the board; null for other items. */
   tasks: AdoTask[] | null;
   lastTasksSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
+  /** US-1406: on an implementation record, the plan whose tasks are shown. */
+  tasksPlan: { id: string; code: string } | null;
 }
 
 /** One task of an approved development plan and its work item (US-1105 to US-1107). */

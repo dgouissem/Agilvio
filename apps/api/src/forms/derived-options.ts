@@ -54,7 +54,7 @@ function checkSources(form: FormDefinition): DerivedSource[] {
 const DONE_TASK_STATES = new Set(['closed', 'done', 'completed']);
 
 async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data, itemId?: string): Promise<DerivedOption[]> {
-  if (source === 'plan_pull_requests' || source === 'plan_merged_pull_requests' || source === 'plan_open_tasks' || source === 'plan_tech_components') {
+  if (source.startsWith('plan_')) {
     return fromPlan(tx, projectId, source, data, itemId);
   }
 
@@ -173,14 +173,23 @@ async function fromPlan(tx: Tx, projectId: string, source: DerivedSource, data: 
   // the plan or this record; the address is the value.
   const itemIds = [storyId, planId, itemId].filter((id): id is string => !!id);
   const links = await tx.codeLink.findMany({
-    where: { projectId, itemId: { in: itemIds }, kind: 'pull', dismissedAt: null, ...(source === 'plan_merged_pull_requests' ? { state: 'merged' } : {}) },
+    where: {
+      projectId,
+      itemId: { in: itemIds },
+      kind: 'pull',
+      dismissedAt: null,
+      ...(source === 'plan_merged_pull_requests' ? { state: 'merged' } : {}),
+      ...(source === 'plan_merged_pull_requests_ci_not_passed' ? { state: 'merged', OR: [{ ciState: null }, { ciState: { not: 'passed' } }] } : {}),
+    },
     orderBy: [{ repositoryFullName: 'asc' }, { number: 'asc' }],
-    select: { url: true, repositoryFullName: true, number: true, title: true, state: true },
+    select: { url: true, repositoryFullName: true, number: true, title: true, state: true, ciState: true },
   });
   const out: DerivedOption[] = [];
   for (const l of links) {
     if (out.some((o) => o.value === l.url)) continue;
-    out.push({ value: l.url, label: `${l.repositoryFullName}#${l.number ?? ''} ${short(l.title ?? '')} (${l.state})`.replace(/\s+\(/, ' (') });
+    // GitHub's own words for the state and the CI result (US-1405).
+    const ci = l.state === 'closed' ? '' : `, CI ${l.ciState === 'none' || !l.ciState ? 'unknown' : l.ciState}`;
+    out.push({ value: l.url, label: `${l.repositoryFullName}#${l.number ?? ''} ${short(l.title ?? '')} (${l.state}${ci})`.replace(/\s+\(/, ' (') });
   }
   return out;
 }

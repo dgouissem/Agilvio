@@ -10,6 +10,7 @@ import { parentIds } from '../items/parents.js';
 import { approvedSpecsOf, requirementCoverage, uncoveredBy } from './coverage.js';
 import { criteriaWithoutCase, partsOf, requirementsWithoutComponent } from './gaps.js';
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
+import { implementationsOfStory } from './implementation.js';
 import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
@@ -84,10 +85,10 @@ export class TraceService {
       const codeLinks = await tx.codeLink.findMany({
         where: { itemId: { in: [...shown] }, dismissedAt: null },
         orderBy: [{ kind: 'desc' }, { stateChangedAt: 'desc' }],
-        select: { itemId: true, kind: true, repositoryFullName: true, number: true, branch: true, title: true, state: true, url: true },
+        select: { itemId: true, kind: true, repositoryFullName: true, number: true, branch: true, title: true, state: true, url: true, ciState: true },
       });
-      const code: Record<string, { kind: string; repository: string; number: number | null; branch: string; title: string | null; state: string; url: string }[]> = {};
-      for (const { itemId: id, repositoryFullName: repository, ...rest } of codeLinks) (code[id] ??= []).push({ repository, ...rest });
+      const code: Record<string, { kind: string; repository: string; number: number | null; branch: string; title: string | null; state: string; url: string; ci: string | null }[]> = {};
+      for (const { itemId: id, repositoryFullName: repository, ciState, ...rest } of codeLinks) (code[id] ??= []).push({ repository, ...rest, ci: ciState });
 
       // F9.2: the screens and design files of a story (US-905); on a Feature,
       // its approved stories that no approved design covers yet (US-906).
@@ -139,6 +140,9 @@ export class TraceService {
         }
       }
 
+      // US-1407: on a story, its implementation records and their pull requests.
+      const implementations = self.stage === 'user_story' ? await implementationsOfStory(tx, projectId, self.id, [...all.values()]) : null;
+
       // US-1304: on a Feature, the criteria no test case checks and the requirements no component covers.
       const featureGaps =
         self.stage === 'feature'
@@ -160,6 +164,7 @@ export class TraceService {
         down,
         code,
         designs: storyDesigns,
+        implementations,
         storiesWithoutDesign: withoutDesign,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))

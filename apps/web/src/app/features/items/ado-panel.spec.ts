@@ -39,7 +39,7 @@ function show(ado: ItemAdo) {
   return fixture.nativeElement as HTMLElement;
 }
 
-const base: ItemAdo = { mapped: true, reference: null, lastSend: null, proposal: null, tasks: [], lastTasksSend: null };
+const base: ItemAdo = { mapped: true, reference: null, lastSend: null, proposal: null, tasks: [], lastTasksSend: null, tasksPlan: null };
 
 describe('AdoPanel for a development plan', () => {
   it('lists the tasks with state, assignee and remaining work, and marks removed ones', () => {
@@ -64,5 +64,13 @@ describe('AdoPanel for a development plan', () => {
     TestBed.resetTestingModule();
     const failed = show({ ...base, lastTasksSend: { status: 'failed', errorCode: 'TASKS_NOT_MAPPED', createdAt: '2026-12-24T09:00:00Z' } });
     expect(failed.querySelector('[role="alert"]')?.textContent).toContain('The project sends no development plan tasks');
+  });
+});
+
+describe('AdoPanel for an implementation record (US-1406)', () => {
+  it('shows the plan’s tasks as the board has them, naming the plan', () => {
+    const el = show({ ...base, tasks: [task('TSK-01', { adoState: 'Active', adoRemainingWork: 3 })], tasksPlan: { id: 'p', code: 'DP-0001' } });
+    expect(el.querySelector('p.hint')?.textContent).toContain('The tasks of development plan DP-0001 on the Azure DevOps board');
+    expect(el.querySelector('table.tasks tbody tr')?.textContent).toContain('Active');
   });
 });

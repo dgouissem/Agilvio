@@ -232,7 +232,7 @@ describe('declared checks', () => {
         for (const c of f.columns) if ((c.type === 'choice' || c.type === 'multi_choice') && 'derived' in c.choices) keys.add(`@${c.choices.derived}`);
       }
       // Sources only checks read, all loaded with the form's options (the merged pull requests).
-      if (form.key === 'implementation') keys.add('@plan_merged_pull_requests');
+      if (form.key === 'implementation') ['@plan_merged_pull_requests', '@plan_merged_pull_requests_ci_not_passed'].forEach((k) => keys.add(k));
       const ids = (form.checks ?? []).map((c: CheckDefinition) => c.id);
       expect(new Set(ids).size, form.key).toBe(ids.length);
       for (const check of form.checks ?? []) {

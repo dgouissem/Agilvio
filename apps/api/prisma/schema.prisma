@@ -1166,6 +1166,11 @@ model CodeLink {
   state              String
   /// auto | manual
   source             String
+  /// US-1405: CI result of the pull request's head commit, from GitHub checks: passed | failed | running | none; null: not read yet.
+  ciState            String?   @map("ci_state")
+  /// The head commit the CI result is for; a new commit is read again.
+  ciSha              String?   @map("ci_sha")
+  ciCheckedAt        DateTime? @map("ci_checked_at") @db.Timestamptz(3)
   stateChangedAt     DateTime  @default(now()) @map("state_changed_at") @db.Timestamptz(3)
   lastSeenAt         DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
   dismissedAt        DateTime? @map("dismissed_at") @db.Timestamptz(3)

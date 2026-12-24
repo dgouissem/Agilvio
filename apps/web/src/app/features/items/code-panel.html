@@ -14,6 +14,10 @@
                   <span class="state" [class]="'state state-' + l.state">{{ t('code.state.' + l.state) }}</span>
                   <a [href]="l.url" target="_blank" rel="noopener">{{ l.repository }} #{{ l.number }}</a>
                   <span>{{ l.title }}</span>
+                  @if (l.state !== 'closed') {
+                    <!-- US-1405: the CI result, read from GitHub checks. -->
+                    <span class="ci" [class]="'ci ci-' + (l.ci ?? 'unknown')">{{ t('code.ci.' + (l.ci ?? 'unknown')) }}</span>
+                  }
                   <span class="meta">{{ t('code.source.' + l.source) }} · {{ t('code.since', { when: (l.stateChangedAt | date: 'short') }) }}</span>
                   @if (s.canLink) {
                     <button mat-button type="button" [disabled]="busy()" (click)="remove(l)" [attr.aria-label]="t('code.removeLabel', { name: l.repository + ' #' + l.number })">{{ t('code.remove') }}</button>

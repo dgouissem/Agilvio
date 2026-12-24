@@ -1153,7 +1153,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "task_reason_missing": "A task not done needs a reason.",
         "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
         "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
-        "deviation_without_component": "A change from the technical specification names no component."
+        "deviation_without_component": "A change from the technical specification names no component.",
+        "ci_not_passed": "The CI of a merged pull request in the list failed, is still running or is not known."
       }
     }
   },
@@ -2307,7 +2308,8 @@ export const KNOWLEDGE: KnowledgeSet = {
         "task_reason_missing": "Une tâche non terminée demande une raison.",
         "done_unexplained": "Un élément de la Definition of Done n’est pas coché et n’a pas de raison.",
         "component_not_in_spec": "Un écart nomme un composant que la spécification technique approuvée n’a plus.",
-        "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant."
+        "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant.",
+        "ci_not_passed": "La CI d’une pull request fusionnée de la liste a échoué, est en cours ou n’est pas connue."
       }
     }
   }

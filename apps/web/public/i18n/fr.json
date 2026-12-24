@@ -2002,7 +2002,8 @@
       "task_reason_missing": "Une tâche non terminée demande une raison.",
       "done_unexplained": "Un élément de la Definition of Done n’est pas coché et n’a pas de raison.",
       "component_not_in_spec": "Un écart nomme un composant que la spécification technique approuvée n’a plus.",
-      "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant."
+      "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant.",
+      "ci_not_passed": "La CI d’une pull request fusionnée de la liste a échoué, est en cours ou n’est pas connue."
     }
   },
   "comments": {
@@ -2470,6 +2471,12 @@
     "requirementsWithoutComponent": {
       "title": "Exigences approuvées couvertes par aucun composant : {{count}}",
       "hint": "Couvrez-les par un composant dans une spécification technique de cette Feature."
+    },
+    "implementations": {
+      "title": "Réalisation",
+      "plan": "depuis {{code}}",
+      "noPull": "Aucune pull request listée pour l’instant.",
+      "none": "Aucun dossier de réalisation pour cette histoire pour l’instant."
     }
   },
   "exports": {
@@ -2948,7 +2955,8 @@
       "missing": "Introuvable",
       "none": "Les tâches arrivent sur le tableau une fois le plan approuvé.",
       "sending": "Envoi des tâches vers Azure DevOps…",
-      "failed": "Les tâches n’ont pas pu être envoyées."
+      "failed": "Les tâches n’ont pas pu être envoyées.",
+      "planIntro": "Les tâches du plan de développement {{code}} sur le tableau Azure DevOps. Azure DevOps gère leur état, leur responsable et le travail restant."
     }
   },
   "sync": {
@@ -3198,6 +3206,13 @@
     "url": "Adresse de la pull request ou de la branche",
     "link": "Lier",
     "remove": "Retirer",
-    "removeLabel": "Retirer le lien vers {{name}}"
+    "removeLabel": "Retirer le lien vers {{name}}",
+    "ci": {
+      "passed": "CI réussie",
+      "failed": "CI en échec",
+      "running": "CI en cours",
+      "none": "Aucun contrôle CI",
+      "unknown": "CI pas encore lue"
+    }
   }
 }

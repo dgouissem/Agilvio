@@ -251,9 +251,16 @@ export class AdoSendService {
           this.tasks.forPlan(tx, itemId),
           tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_tasks' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
         ]);
-        return { mapped, reference: ref, lastSend: job, proposal, tasks, lastTasksSend };
+        return { mapped, reference: ref, lastSend: job, proposal, tasks, lastTasksSend, tasksPlan: null };
       }
-      return { mapped, reference: ref, lastSend: job, proposal, tasks: null, lastTasksSend: null };
+      // US-1406: an implementation record shows its plan's tasks as the board has them; Azure DevOps stays in charge of them.
+      if (item.stage === 'implementation') {
+        const version = await tx.itemVersion.findFirst({ where: { itemId }, orderBy: { number: 'desc' }, select: { data: true } });
+        const planId = (version?.data as Record<string, unknown> | null)?.plan;
+        const plan = typeof planId === 'string' ? await tx.item.findFirst({ where: { id: planId, projectId, stage: 'development_preparation' }, select: { id: true, code: true } }) : null;
+        if (plan) return { mapped, reference: ref, lastSend: job, proposal, tasks: await this.tasks.forPlan(tx, plan.id), lastTasksSend: null, tasksPlan: plan };
+      }
+      return { mapped, reference: ref, lastSend: job, proposal, tasks: null, lastTasksSend: null, tasksPlan: null };
     });
   }
 

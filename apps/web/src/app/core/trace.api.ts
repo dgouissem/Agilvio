@@ -33,6 +33,8 @@ export interface Trace {
   uncoveredUseCases?: { specId: string; specCode: string; id: string; text: string }[] | null;
   /** US-905: on a story, the designs covering it, with the screens that show it and their files; null for other stages. */
   designs?: TraceDesign[] | null;
+  /** US-1407: on a story, its implementation records, whether approved, and their pull requests; null for other stages. */
+  implementations?: TraceImplementation[] | null;
   /** US-1005: on a functional specification, the components covering each requirement; null for other stages. */
   coverage?: { id: string; text: string; components: { itemId: string; itemCode: string; status: ItemStatus; id: string; component: string }[] }[] | null;
   /** US-1006: on a technical specification, approved requirements its components leave out; null for other stages. */
@@ -50,6 +52,16 @@ export interface Trace {
   canEdit: boolean;
   /** US-708: branches and pull requests linked to the item and to each item shown, by item id. */
   code?: Record<string, TraceCode[]>;
+}
+
+export interface TraceImplementation {
+  id: string;
+  code: string;
+  title: string;
+  status: ItemStatus;
+  plan: { id: string; code: string };
+  /** State and CI as the code search last saw them; null when the address is no longer linked. */
+  pullRequests: { url: string; repository: string | null; number: number | null; title: string | null; state: string | null; ci: string | null }[];
 }
 
 export interface TraceDesign {

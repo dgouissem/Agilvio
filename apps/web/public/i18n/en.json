@@ -2002,7 +2002,8 @@
       "task_reason_missing": "A task not done needs a reason.",
       "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
       "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
-      "deviation_without_component": "A change from the technical specification names no component."
+      "deviation_without_component": "A change from the technical specification names no component.",
+      "ci_not_passed": "The CI of a merged pull request in the list failed, is still running or is not known."
     }
   },
   "comments": {
@@ -2470,6 +2471,12 @@
     "requirementsWithoutComponent": {
       "title": "Approved requirements no component covers: {{count}}",
       "hint": "Cover them with a component in a technical specification of this Feature."
+    },
+    "implementations": {
+      "title": "Implementation",
+      "plan": "from {{code}}",
+      "noPull": "No pull request listed yet.",
+      "none": "No implementation record for this story yet."
     }
   },
   "exports": {
@@ -2948,7 +2955,8 @@
       "missing": "Not found",
       "none": "The tasks go to the board when the plan is approved.",
       "sending": "Sending the tasks to Azure DevOps…",
-      "failed": "The tasks could not be sent."
+      "failed": "The tasks could not be sent.",
+      "planIntro": "The tasks of development plan {{code}} on the Azure DevOps board. Azure DevOps is in charge of their state, assignee and remaining work."
     }
   },
   "sync": {
@@ -3198,6 +3206,13 @@
     "url": "Pull request or branch address",
     "link": "Link",
     "remove": "Remove",
-    "removeLabel": "Remove the link to {{name}}"
+    "removeLabel": "Remove the link to {{name}}",
+    "ci": {
+      "passed": "CI passed",
+      "failed": "CI failed",
+      "running": "CI running",
+      "none": "No CI checks",
+      "unknown": "CI not read yet"
+    }
   }
 }

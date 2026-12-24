@@ -87,6 +87,31 @@ describe('TracePanel', () => {
     expect(link.rel).toContain('noopener');
   });
 
+  it('shows a story whether its implementation is approved, and its pull requests with CI (US-1407)', async () => {
+    const el = await show({
+      ...data,
+      item: n('US-0004', 'user_story'),
+      uncovered: null,
+      implementations: [
+        {
+          id: 'im1',
+          code: 'IM-0001',
+          title: 'ID upload built',
+          status: 'approved',
+          plan: { id: 'dp1', code: 'DP-0001' },
+          pullRequests: [{ url: 'https://github.com/acme/app/pull/41', repository: 'acme/app', number: 41, title: 'Upload screen', state: 'merged', ci: 'passed' }],
+        },
+      ],
+    });
+    const text = el.textContent ?? '';
+    expect(text).toContain('IM-0001 ID upload built');
+    expect(text).toContain('Approved');
+    expect(text).toContain('from DP-0001');
+    expect(text).toContain('Merged');
+    expect(text).toContain('CI passed');
+    expect(el.querySelector('a[href="https://github.com/acme/app/pull/41"]')?.textContent).toContain('acme/app #41');
+  });
+
   it('flags the approved stories of a Feature that no approved design covers (US-906)', async () => {
     const el = await show({ ...data, storiesWithoutDesign: [{ id: 's6', code: 'US-0006', title: 'Check my address' }] });
     expect(el.textContent).toContain('Approved stories with no approved design yet: 1');
