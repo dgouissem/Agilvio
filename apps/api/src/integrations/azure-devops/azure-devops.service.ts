@@ -50,6 +50,8 @@ const mappingInput = z.object({
   areaPath: z.string().trim().min(1).max(4000),
   /** Required for a customised process; otherwise the Agile or Scrum mapping is used unless given. */
   types: typesInput.optional(),
+  /** US-1105: the work item type development plan tasks become; null: not sent. Left out: Task when the project has it. */
+  taskType: z.string().trim().min(1).max(128).nullable().optional(),
 });
 
 const parse = <T>(schema: z.ZodType<T>, raw: unknown): T => {
@@ -234,6 +236,7 @@ export class AzureDevOpsService {
           process: mapping.process as ProcessKind,
           processName: mapping.processName,
           types: mapping.types as unknown as ProjectTypes,
+          taskType: mapping.taskType,
           updatedAt: mapping.updatedAt,
         },
         ownership: FIELD_OWNERSHIP,
@@ -268,6 +271,8 @@ export class AzureDevOpsService {
     if (details.process === 'custom' && !input.types) throw new BadRequestException({ code: 'MAPPING_REQUIRED' });
     const types = (input.types as ProjectTypes | undefined) ?? details.suggested;
     const check = checkMapping(types, details.workItemTypes, false);
+    const taskType = input.taskType === undefined ? details.suggestedTaskType : input.taskType && details.workItemTypes.find((t) => t.name.toLowerCase() === input.taskType!.toLowerCase())?.name;
+    if (input.taskType && !taskType) check.errors.push({ stage: 'task', field: null, code: 'TYPE_NOT_FOUND' });
     if (check.errors.length) throw new BadRequestException({ code: 'MAPPING_INVALID', ...check });
 
     await this.db.withTenant(ctx, async (tx) => {
@@ -279,6 +284,7 @@ export class AzureDevOpsService {
         process: details.process,
         processName: details.processName,
         types: types as object,
+        taskType: taskType ?? null,
         updatedById: ctx.userId,
       };
       const saved = await tx.adoProjectMapping.upsert({
@@ -293,7 +299,7 @@ export class AzureDevOpsService {
         recordType: 'Project',
         recordId: projectId,
         correlationId: ctx.correlationId,
-        details: { mappingId: saved.id, adoProject: details.project.name, areaPath, process: details.process, types: Object.fromEntries(SYNCED_STAGES.map((s) => [s, types[s].type])), warnings: check.warnings.length },
+        details: { mappingId: saved.id, adoProject: details.project.name, areaPath, process: details.process, types: Object.fromEntries(SYNCED_STAGES.map((s) => [s, types[s].type])), taskType: taskType ?? null, warnings: check.warnings.length },
       });
     });
     return { ...(await this.mapping(ctx, projectId)), warnings: check.warnings };
@@ -337,6 +343,8 @@ export class AzureDevOpsService {
       areaPaths,
       workItemTypes,
       suggested,
+      // US-1105: tasks become Tasks when the process has them.
+      suggestedTaskType: workItemTypes.find((t) => t.name === 'Task')?.name ?? null,
       check: checkMapping(suggested, workItemTypes, false),
     };
   }

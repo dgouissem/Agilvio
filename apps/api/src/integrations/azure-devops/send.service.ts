@@ -13,6 +13,7 @@ import { PARENT_LINK, workItemApiUrl, workItemUrl, type AdoClient, type AdoWorkI
 import { AzureDevOpsService } from './azure-devops.service.js';
 import { fieldOps, identityTag, platformValues, type ApprovedItem } from './content.js';
 import { SYNCED_STAGES, type ProjectTypes, type SyncedStage } from './model.js';
+import { AdoTasksService } from './tasks.service.js';
 
 const SYSTEM = 'azure_devops';
 const isSynced = (stage: string): stage is SyncedStage => (SYNCED_STAGES as readonly string[]).includes(stage);
@@ -32,6 +33,7 @@ export class AdoSendService {
     private readonly permissions: PermissionService,
     private readonly audit: AuditService,
     private readonly connection: AzureDevOpsService,
+    private readonly tasks: AdoTasksService,
     @Inject(ADO_CLIENT) private readonly ado: AdoClient,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -42,6 +44,8 @@ export class AdoSendService {
    * queued, and the approval goes ahead, otherwise.
    */
   async onApproved(tx: Tx, ctx: TenantContext, item: { id: string; projectId: string; stage: string }, version: number) {
+    // US-1105: an approved development plan sends its tasks.
+    if (item.stage === 'development_preparation') return this.tasks.onApproved(tx, ctx, item, version);
     if (!isSynced(item.stage)) return null;
     if (!(await this.ready(tx, item.projectId))) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
@@ -238,7 +242,16 @@ export class AdoSendService {
           select: { id: true, workItemId: true, changedBy: true, changedAt: true, approvedVersion: true, fields: true, createdAt: true },
         }),
       ]);
-      return { mapped, reference: ref, lastSend: job, proposal };
+      // US-1106: a development plan's tasks on the board.
+      const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true } });
+      if (item?.stage === 'development_preparation') {
+        const [tasks, lastTasksSend] = await Promise.all([
+          this.tasks.forPlan(tx, itemId),
+          tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_tasks' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
+        ]);
+        return { mapped, reference: ref, lastSend: job, proposal, tasks, lastTasksSend };
+      }
+      return { mapped, reference: ref, lastSend: job, proposal, tasks: null, lastTasksSend: null };
     });
   }
 

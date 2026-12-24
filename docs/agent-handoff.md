@@ -19,7 +19,7 @@ Its sections are fixed, in this order:
 | Other details | Every other filled-in field, so nothing approved is left out |
 | Rules | Fixed rules for whoever starts from the package: build only the approved scope, ask instead of guessing open questions, test each criterion, no publishing, merging or deploying |
 
-Field words come from export template 1, so a field reads the same in an export and in a package. The layout has its own version (`package_version`, now 1); a layout change is a new version.
+Field words come from export template 1, so a field reads the same in an export and in a package. The layout has its own version (`package_version`, now 2); a layout change is a new version. Version 2 (release 3, US-1108) adds, for a user story, a "Development plan" section after the acceptance criteria with every field of its approved development plans; packages made before keep version 1 and their file.
 
 Each package is stored as an `agent_handoffs` row (spec v0.8 AgentHandoff) with the file, its SHA-256 and the approved versions it was made from. Rows are never changed or removed (UPDATE and DELETE revoked). The audit log records `agent_handoff.created`. `GET .../handoff` lists the person's modes and the last 20 packages; `GET .../handoff/:id` gives a package's file again, byte for byte.
 

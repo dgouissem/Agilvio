@@ -117,10 +117,10 @@ const handoff = (id: string, token: string, body: object) => http().post(`${item
 describe('US-520 hand-off package', () => {
   it('holds the brief, context, requirements, data items, acceptance criteria and open questions of approved versions only', async () => {
     const res = await handoff(story.id, tina.token, { mode: 'export' }).expect(201);
-    expect(res.body).toMatchObject({ mode: 'export', versionNumber: 1, language: 'en', packageVersion: 1, fileName: `${story.code}-v1-handoff-en.md`, createdByName: 'Tina Lead' });
+    expect(res.body).toMatchObject({ mode: 'export', versionNumber: 1, language: 'en', packageVersion: 2, fileName: `${story.code}-v1-handoff-en.md`, createdByName: 'Tina Lead' });
     const md: string = res.body.content;
     const headings = md.split('\n').filter((l) => l.startsWith('## '));
-    expect(headings).toEqual(['## Brief', '## Context', '## Requirements', '## Data items', '## Acceptance criteria', '## Open questions', '## Other details', '## Rules for whoever starts from this package']);
+    expect(headings).toEqual(['## Brief', '## Context', '## Requirements', '## Data items', '## Acceptance criteria', '## Development plan', '## Open questions', '## Other details', '## Rules for whoever starts from this package']);
     expect(md).toContain(`# ${story.code} Scan my ID card`);
     expect(md).toContain('As a New customer, I want to scan my ID card with my phone so that I do not have to visit a branch.');
     expect(md).toContain('Approved text.');
@@ -143,6 +143,30 @@ describe('US-520 hand-off package', () => {
     expect(listed.body).toMatchObject({ modes: { export: true, prepare: true }, approvedVersion: 1, prepareReady: false });
     expect(listed.body.packages[0]).toMatchObject({ id: res.body.id, createdByName: 'Tina Lead' });
     expect(listed.body.packages[0].content).toBeUndefined();
+  });
+
+  it('package version 2 adds the story’s approved development plan; a draft plan stays out (US-1108)', async () => {
+    const techSpec = await createItem(tina.token, 'technical_spec', 'ID check service', feature.id);
+    await approveWith(techSpec.id, { components: [{ id: 'CMP-01', component: 'Card reader' }] });
+    const plan = await createItem(tina.token, 'development_preparation', 'Plan for the card scan', story.id);
+    await approveWith(plan.id, {
+      approach: 'Read the card on the phone, then send the number.',
+      tasks: [{ id: 'TSK-01', task: 'Card reader screen', kind: 'development', component: `${techSpec.code}/CMP-01`, estimate: 12 }],
+      definition_of_done: ['code_reviewed'],
+    });
+    const draft = await createItem(tina.token, 'development_preparation', 'Draft plan', story.id);
+    await asOwner((tx) => tx.$executeRaw`UPDATE item_versions SET data = data || '{"approach": "DRAFT PLAN"}'::jsonb WHERE item_id = ${draft.id}::uuid`);
+
+    const res = await handoff(story.id, tina.token, { mode: 'export' }).expect(201);
+    const md: string = res.body.content;
+    const section = md.slice(md.indexOf('## Development plan'), md.indexOf('## Open questions'));
+    expect(section).toContain(`### From ${plan.code} Plan for the card scan (Development plan, approved version 1)`);
+    expect(section).toContain('Read the card on the phone, then send the number.');
+    expect(section).toContain('Card reader screen');
+    expect(md).not.toContain('DRAFT PLAN');
+    expect(res.body.sources.map((x: { code: string }) => x.code)).toContain(plan.code);
+    // Packages of other stages have no plan section.
+    expect((await handoff(feature.id, paula.token, { mode: 'export' }).expect(201)).body.content).not.toContain('## Development plan');
   });
 
   it('shows open questions from the Feature itself, and writes French when asked', async () => {

@@ -72,6 +72,8 @@ export interface AdoClient {
   getWorkItem(target: AdoTarget, id: number): Promise<AdoWorkItem>;
   /** F6.3: up to 200 work items at once; a deleted one is left out. */
   getWorkItems(target: AdoTarget, ids: number[]): Promise<AdoWorkItem[]>;
+  /** US-1107: the states a work item type has, such as New, Active, Closed, Removed. */
+  workItemTypeStates(target: AdoTarget, projectId: string, type: string): Promise<string[]>;
   /** Work items in the project carrying the tag (finds one created before a crash). */
   findByTag(target: AdoTarget, projectId: string, tag: string): Promise<number[]>;
 }
@@ -179,6 +181,14 @@ export class HttpAdoClient implements AdoClient {
       contentType: 'application/json',
     });
     return body.value.filter((w): w is RawWorkItem => !!w).map(toWorkItem);
+  }
+
+  async workItemTypeStates(target: AdoTarget, projectId: string, type: string) {
+    const { body } = await this.call<{ value: { name: string }[] }>(
+      target,
+      `/${encodeURIComponent(projectId)}/_apis/wit/workitemtypes/${encodeURIComponent(type)}/states`,
+    );
+    return body.value.map((s) => s.name);
   }
 
   async findByTag(target: AdoTarget, projectId: string, tag: string) {

@@ -373,7 +373,9 @@
       "item_code_unlinked": "Code link removed from an item",
       "project_code_repositories_changed": "Code repositories changed",
       "project_read_from_ado": "Board read back from Azure DevOps",
-      "tenant_branch_pattern_changed": "Branch name pattern changed"
+      "tenant_branch_pattern_changed": "Branch name pattern changed",
+      "ado_task_removed": "Task marked removed in Azure DevOps",
+      "plan_tasks_sent_to_ado": "Development plan tasks sent to Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -2577,7 +2579,10 @@
         "FIELD_REQUIRED": "Needed for the sync.",
         "FIELD_TWICE": "Already used for another value.",
         "NOT_MAPPED": "Not synced."
-      }
+      },
+      "taskType": "Development plan tasks become",
+      "noTasks": "Not sent",
+      "taskTypeHint": "When a development plan is approved, each task goes to the board under its story."
     },
     "owners": {
       "platform": "Platform",
@@ -2625,6 +2630,16 @@
       "apply": "Start a new version from it",
       "keep": "Keep the approved text",
       "ownerDecides": "The item’s owner decides what to do with it."
+    },
+    "tasks": {
+      "intro": "The plan’s tasks on the Azure DevOps board. Azure DevOps is in charge of their state, assignee and remaining work.",
+      "task": "Task",
+      "workItem": "Work item",
+      "removed": "Removed",
+      "missing": "Not found",
+      "none": "The tasks go to the board when the plan is approved.",
+      "sending": "Sending the tasks to Azure DevOps…",
+      "failed": "The tasks could not be sent."
     }
   },
   "sync": {
@@ -2650,7 +2665,8 @@
       "link_item": "Link to a work item",
       "publish_github": "Publish to GitHub",
       "publish_prompts": "Publish AI instructions to GitHub",
-      "scan_code": "Look for code on GitHub"
+      "scan_code": "Look for code on GitHub",
+      "push_tasks": "Send development plan tasks to Azure DevOps"
     },
     "whole": "Whole project",
     "attempts": "Try {{n}} of {{max}}",
@@ -2693,7 +2709,8 @@
       "GITHUB_NOT_CONNECTED": "The company is not connected to GitHub.",
       "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform.",
       "GITHUB_NOT_MAPPED": "The project has no GitHub repository.",
-      "GITHUB_REPOSITORY_NOT_ALLOWED": "The project's repository is no longer one the company chose."
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "The project's repository is no longer one the company chose.",
+      "TASKS_NOT_MAPPED": "The project sends no development plan tasks"
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Ask a company admin to renew the secret in Company settings, Azure DevOps, then press Test and Retry.",
@@ -2721,7 +2738,8 @@
       "GITHUB_NOT_CONNECTED": "Ask a company admin to connect GitHub in Company settings, then Retry.",
       "GITHUB_NOT_CONFIGURED": "Ask your platform team to set up the GitHub app, then Retry.",
       "GITHUB_NOT_MAPPED": "Choose a repository on the project's GitHub page, then Retry.",
-      "GITHUB_REPOSITORY_NOT_ALLOWED": "Ask a company admin to choose the repository again in Company settings, or pick another one on the project's GitHub page, then Retry."
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Ask a company admin to choose the repository again in Company settings, or pick another one on the project's GitHub page, then Retry.",
+      "TASKS_NOT_MAPPED": "On the project’s Azure DevOps page, pick a work item type for development plan tasks, then Retry."
     },
     "jobs": "Sync history",
     "backfill": {

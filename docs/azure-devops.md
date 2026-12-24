@@ -64,6 +64,15 @@ Decision Q3: an Epic, Feature or User Story goes to Azure DevOps **as soon as it
   A newer approved version sent meanwhile replaces an open proposal (status superseded, still on record).
 - **Link an existing work item (US-610).** On an Epic, Feature or story that has no work item yet, a project admin enters a work item ID. It must be in the mapped Azure DevOps project, of the mapped type, and not linked to another item. If the item is approved, its approved content is then sent to that work item (Azure DevOps keeps the old text in its history); no new work item is created. Audit `item.linked_to_ado`.
 
+## Development plan tasks (release 3, F11.2, US-1105 to US-1107)
+
+When a development plan (stage 8) is approved, one sync job per plan version (`push_tasks`, dedupe key `tasks:<plan>:v<n>`) sends each task (TSK-01, TSK-02…) as a work item of the mapping's task type (`ado_project_mappings.task_type`, `Task` by default when the process has it; none: tasks are not sent). Each task sits under the story's work item; a story not sent yet is sent first (`PARENT_NOT_SENT`, retried).
+
+- The platform writes the title (`TSK-01 <task>`), the description (component, estimate, link to the plan), Original Estimate and Activity (from the task kind) when the type has those fields. Remaining Work starts at the estimate; after that Azure DevOps is in charge of it, of the state and of the assignee.
+- A task is recorded in `ado_tasks` as soon as its work item exists, and carries the tag `dp-<plan id>-TSK-01`, so a retry never makes a second one.
+- A task that a newer approved plan drops is moved to the `Removed` state when the task type has it, otherwise tagged `dp-removed`. It is never deleted; its row stays, marked removed, and the audit log records `ado_task.removed`. A task that comes back in a later plan is put back on the board.
+- The read-back job (F6.3) also reads each task's state, assignee name (never the email) and remaining work; the plan's page shows them.
+
 ## Background sync jobs (F6.4, US-611 to US-613)
 
 Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.

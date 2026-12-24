@@ -79,6 +79,7 @@ model Tenant {
   adoProjectMappings AdoProjectMapping[]
   githubProjectMappings GitHubProjectMapping[]
   codeLinks CodeLink[]
+  adoTasks AdoTask[]
   linkChecks LinkCheck[]
 
   @@map("tenants")
@@ -170,6 +171,7 @@ model Project {
   adoMapping AdoProjectMapping?
   githubMapping GitHubProjectMapping?
   codeLinks CodeLink[]
+  adoTasks AdoTask[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -322,6 +324,7 @@ model Item {
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
   codeLinks     CodeLink[]
+  adoTasks      AdoTask[]
   linkChecks    LinkCheck[]
 
   @@unique([tenantId, id])
@@ -939,6 +942,8 @@ model AdoProjectMapping {
   processName    String   @map("process_name")
   /// Per stage: { type, fields: { title: "System.Title", ... } }
   types          Json
+  /// US-1105: the work item type development plan tasks become; null: not sent.
+  taskType       String?  @map("task_type")
   createdById    String   @map("created_by") @db.Uuid
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedById    String   @map("updated_by") @db.Uuid
@@ -1106,6 +1111,43 @@ model AdoProposal {
 /// US-707/US-708: a branch or pull request linked to an item, found by the
 /// item's code in its name or title ("auto") or added by a person ("manual").
 /// A removed link stays dismissed so the next search does not add it again.
+/// US-1105 to US-1107: a task of an approved development plan (TSK-01) and its
+/// Azure DevOps work item. Never deleted: a dropped task is marked removed.
+model AdoTask {
+  id               String    @id @default(uuid()) @db.Uuid
+  tenantId         String    @map("tenant_id") @db.Uuid
+  projectId        String    @map("project_id") @db.Uuid
+  planId           String    @map("plan_id") @db.Uuid
+  taskKey          String    @map("task_key")
+  title            String
+  workItemId       Int       @map("work_item_id")
+  url              String
+  externalProject  String    @map("external_project")
+  sentVersion      Int       @map("sent_version")
+  sentAt           DateTime  @map("sent_at") @db.Timestamptz(3)
+  removedAt        DateTime? @map("removed_at") @db.Timestamptz(3)
+  /// state: moved to Removed; tag: the process has no Removed state.
+  removedHow       String?   @map("removed_how")
+  /// US-1106: read back; Azure DevOps is in charge of these.
+  adoRev           Int?      @map("ado_rev")
+  adoState         String?   @map("ado_state")
+  adoAssignee      String?   @map("ado_assignee")
+  adoRemainingWork Float?    @map("ado_remaining_work")
+  adoChangedAt     DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  readAt           DateTime? @map("read_at") @db.Timestamptz(3)
+  missing          Boolean   @default(false)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  plan    Item    @relation(fields: [tenantId, planId], references: [tenantId, id])
+
+  @@unique([tenantId, planId, taskKey])
+  @@index([tenantId, projectId])
+  @@map("ado_tasks")
+}
+
 model CodeLink {
   id                 String    @id @default(uuid()) @db.Uuid
   tenantId           String    @map("tenant_id") @db.Uuid

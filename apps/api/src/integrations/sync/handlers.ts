@@ -1,6 +1,6 @@
 import type { TenantContext } from '../../common/request-context.js';
 
-export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts', 'scan_code'] as const;
+export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts', 'scan_code', 'push_tasks'] as const;
 export type SyncKind = (typeof SYNC_KINDS)[number];
 
 /** What a handler is given: the job, and a context in the job's own company. */
@@ -50,6 +50,7 @@ export const NEEDS_A_PERSON = new Set([
   'SECRET_STORE_NOT_CONFIGURED',
   'NOT_MAPPED',
   'MAPPING_INVALID',
+  'TASKS_NOT_MAPPED',
   'NO_HANDLER',
   'ADO_REJECTED',
   'NO_ITEM',
