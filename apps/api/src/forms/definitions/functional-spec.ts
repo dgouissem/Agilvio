@@ -1,4 +1,4 @@
-import type { FormDefinition } from '../types.js';
+import type { FieldDefinition, FormDefinition } from '../types.js';
 import { OPEN_QUESTIONS } from './feature.js';
 import { SHARED_TAIL } from './shared.js';
 
@@ -118,5 +118,40 @@ export const FUNCTIONAL_SPEC_V1: FormDefinition = {
       ],
     },
     { id: 'requirement_without_source', severity: 'warning', field: 'requirements', when: [{ anyRow: 'requirements', where: [{ empty: 'source' }] }] },
+  ],
+};
+
+/** US-2101: how a person reaches a goal, step by step. User stories point to UC-01 as they do to FR-01. */
+const USE_CASES: FieldDefinition = {
+  key: 'use_cases',
+  type: 'repeatable',
+  columns: [
+    { key: 'id', type: 'auto_id', prefix: 'UC' },
+    { key: 'goal', type: 'short_text', maxLength: 300 },
+    { key: 'actor', type: 'short_text' },
+    { key: 'steps', type: 'long_text', maxLength: 2000 },
+    { key: 'result', type: 'short_text', maxLength: 300 },
+  ],
+};
+
+/** Version 2 (release 5, US-2101): use cases after the process, optional. */
+export const FUNCTIONAL_SPEC_V2: FormDefinition = {
+  ...FUNCTIONAL_SPEC_V1,
+  version: 2,
+  fields: FUNCTIONAL_SPEC_V1.fields.flatMap((f) => (f.key === 'process' ? [f, USE_CASES] : [f])),
+  checks: [
+    ...(FUNCTIONAL_SPEC_V1.checks ?? []),
+    {
+      id: 'use_case_unknown_actor',
+      severity: 'error',
+      field: 'use_cases',
+      when: [{ columnNotIn: { field: 'use_cases', column: 'actor' }, source: { field: 'actors', column: 'actor' } }],
+    },
+    {
+      id: 'use_case_incomplete',
+      severity: 'warning',
+      field: 'use_cases',
+      when: [{ anyRow: 'use_cases', where: [{ anyEmpty: ['goal', 'actor', 'steps', 'result'] }] }],
+    },
   ],
 };

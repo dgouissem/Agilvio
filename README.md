@@ -81,6 +81,14 @@ Backlog: stages 6 to 9 of the lifecycle (UX/UI design, technical specification, 
 | F13.4 AI help on the new forms | US-1307 drafting, completion and quality review of stages 6 to 9 use new prompt versions (draft-item, suggest-completion and quality-review v2) with stage notes (prompts `stage-<stage>`) and read the Feature's other approved items: stories, functional specifications and technical specifications; explain and translate work as in stages 1 to 5; US-1308 quality review findings point to the new fields and dismissals stay; US-1309 on a test strategy, the AI proposes test cases for the acceptance criteria of the Feature's approved stories (or one story); cases arrive unticked as a suggestion, only for criteria the form offers, and only the ticked ones are added | Done |
 | F13.5 Help and readiness | US-1310 the help page lists the guides of all nine stages in English and French (field help, examples and guides were written with each form; the AI knowledge copy follows); US-1311 readiness review in `docs/security-review-release3.md`: cross-company tests on the new stages and on `link_checks` and `ado_tasks` (`test/release3-readiness.spec.ts`), two reads now answer "not found" for an item outside the project, the accessibility and speed check covers the four new item pages, two table cells got accessible names, and the French header wraps instead of overflowing | Done |
 
+## Release 5 progress
+
+Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and requirements and use cases. F21.1 does not depend on release 4, so it comes first.
+
+| Feature | Stories | State |
+| --- | --- | --- |
+| F21.1 Use cases in the functional specification | US-2101 use cases with a goal, an actor, steps and a result, numbered UC-01, UC-02 (form version 2; saved specifications keep version 1 until they are reopened); US-2102 a user story picks the use cases it covers from approved specifications only; US-2103 AI drafts them for a person to accept, exports print them (export template 7), and the trace lists the ones no story covers | Done |
+
 ## Run it locally
 
 Needs Node 22 and Docker.

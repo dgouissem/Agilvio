@@ -49,6 +49,7 @@ const SECTION_OF: Record<string, Section> = {
   design_links: 'context',
   // What must be built
   requirements: 'requirements',
+  use_cases: 'requirements',
   rules: 'requirements',
   business_rules: 'requirements',
   exceptions: 'requirements',

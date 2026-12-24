@@ -833,6 +833,18 @@
           "help": "The steps people follow and the screens they see.",
           "example": "1. The customer scans the card. 2. The app shows the data read. 3. The customer takes a selfie. 4. The app shows the result."
         },
+        "use_cases": {
+          "label": "Use cases",
+          "help": "How a person reaches a goal, step by step. Numbers (UC-01, UC-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "goal": "Goal",
+            "actor": "Actor",
+            "steps": "Steps",
+            "result": "Result"
+          },
+          "example": "UC-01 | Prove my identity | New customer | 1. Scan the ID card. 2. Check the data read. 3. Take a selfie. | The identity is confirmed"
+        },
         "exceptions": {
           "label": "Exceptions and error cases",
           "help": "What can go wrong, and what should happen then.",
@@ -897,8 +909,8 @@
         "purpose": "A functional specification describes exactly what the solution must do: actors, requirements, rules, data and error cases.",
         "writer": "Written by a Business Analyst for one or more approved Features.",
         "approver": "Approved by the Product Owner and the Solution Architect together under the default rules.",
-        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Think about what can go wrong.",
-        "next": "User stories then point to its requirements, and the platform shows any requirement no story covers yet."
+        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Describe who does what in the use cases (UC-01, UC-02…). Think about what can go wrong.",
+        "next": "User stories then point to its requirements and use cases, and the platform shows any that no story covers yet."
       }
     },
     "user_story": {
@@ -910,6 +922,10 @@
         },
         "requirements": {
           "label": "Requirements covered",
+          "help": "From the approved specifications of the parent Feature."
+        },
+        "use_cases": {
+          "label": "Use cases covered",
           "help": "From the approved specifications of the parent Feature."
         },
         "persona": {
@@ -1777,6 +1793,7 @@
       "none": {
         "epic_capabilities": "Choose an approved parent Epic first to see its capabilities.",
         "spec_requirements": "No approved specification covers the parent Feature yet.",
+        "spec_use_cases": "No approved specification of the parent Feature has use cases yet.",
         "spec_actors": "No approved specification covers the parent Feature yet.",
         "spec_rules": "No approved specification covers the parent Feature yet.",
         "feature_stories": "Choose an approved Feature first to see its approved user stories."
@@ -1824,7 +1841,9 @@
       "unknown_actor": "A permission names an actor that is not in the Actors table.",
       "blocking_question_open": "A blocking question is still open. Answer or close it first.",
       "personal_data_no_privacy": "Personal data is listed but no privacy requirement is. Reviewers may ask about it.",
-      "requirement_without_source": "A requirement has no source."
+      "requirement_without_source": "A requirement has no source.",
+      "use_case_unknown_actor": "A use case names an actor that is not in the Actors table.",
+      "use_case_incomplete": "A use case has no goal, actor, steps or result."
     },
     "user_story": {
       "parent_not_approved": "The parent Feature must be approved.",
@@ -1832,7 +1851,8 @@
       "criterion_incomplete": "An acceptance criterion has some of Given, When and Then but not all three.",
       "not_ready": "Not every Definition of Ready entry is ticked.",
       "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
-      "points_13": "13 points is large for one story. Consider splitting it."
+      "points_13": "13 points is large for one story. Consider splitting it.",
+      "use_case_not_in_spec": "A use case is not in an approved specification of the parent Feature any more. Choose again."
     },
     "ux_ui_design": {
       "feature_not_approved": "The Feature must be approved.",
@@ -2256,6 +2276,10 @@
     "uncovered": {
       "title": "Requirements with no user story yet: {{count}}",
       "hint": "Write a story for each, or remove the requirement if it is no longer needed."
+    },
+    "uncoveredUseCases": {
+      "title": "Use cases with no user story yet: {{count}}",
+      "hint": "Write a story for each, or remove the use case if it is no longer needed."
     },
     "links": {
       "title": "Other links",

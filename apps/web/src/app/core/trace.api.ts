@@ -29,6 +29,8 @@ export interface Trace {
   links: { id: string; type: LinkType; direction: 'out' | 'in'; item: TraceNode }[];
   /** Specification requirements no story covers yet; null for other stages. */
   uncovered: { specId: string; specCode: string; id: string; text: string }[] | null;
+  /** US-2103: use cases no story covers yet, on a specification and its Feature; null for other stages. */
+  uncoveredUseCases?: { specId: string; specCode: string; id: string; text: string }[] | null;
   /** US-905: on a story, the designs covering it, with the screens that show it and their files; null for other stages. */
   designs?: TraceDesign[] | null;
   /** US-1005: on a functional specification, the components covering each requirement; null for other stages. */

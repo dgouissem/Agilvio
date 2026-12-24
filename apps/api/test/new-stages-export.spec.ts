@@ -77,8 +77,8 @@ afterAll(async () => {
 });
 
 describe('exporting stages 6 to 9 (US-1305)', () => {
-  it('uses template 6, which knows the Definition of Done and environment names', () => {
-    expect(LATEST_TEMPLATE.version).toBe(6);
+  it('uses a template from version 6 on, which knows the Definition of Done and environment names', () => {
+    expect(LATEST_TEMPLATE.version).toBeGreaterThanOrEqual(6);
     expect(templateVersion(6)!.labels.en.lists.definition_of_done.code_reviewed).toBe('Code reviewed by another developer');
     // Template 5 never printed them, and still doesn't.
     expect(templateVersion(5)!.labels.en.lists.definition_of_done).toBeUndefined();
@@ -92,7 +92,7 @@ describe('exporting stages 6 to 9 (US-1305)', () => {
       [strategy, quinn, 'Identity check tests', '## Test cases'],
     ] as const) {
       const body = await exportItem(who, item.id, 'en');
-      expect(body).toMatchObject({ scope: 'item', templateVersion: 6 });
+      expect(body).toMatchObject({ scope: 'item', templateVersion: LATEST_TEMPLATE.version });
       expect(body.content).toContain(`# ${item.code} ${title}`);
       expect(body.content).toContain('| Version | 1 |');
       expect(body.content).toContain('| Document language | English |');
