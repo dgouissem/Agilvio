@@ -14,6 +14,7 @@ import { STAGES, type Stage } from '../../access/permissions.js';
 import { AuditService } from '../../audit/audit.service.js';
 import type { TenantContext } from '../../common/request-context.js';
 import { TenantDb } from '../../db/tenant-db.service.js';
+import { approvedData, criteriaOf } from '../../forms/derived-options.js';
 import { formVersion } from '../../forms/registry.js';
 import type { FormDefinition } from '../../forms/types.js';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -32,6 +33,14 @@ export const lang = (l: string): Lang => (l === 'fr' ? 'fr' : 'en');
 const EDITABLE = new Set(['draft', 'changes_requested']);
 /** Approved parents and grandparents an AI draft may read. */
 const MAX_SOURCES = 12;
+
+/** US-1307: the stages whose approved items of the same Feature a new-stage draft also reads. */
+const RELATED: Partial<Record<Stage, Stage[]>> = {
+  ux_ui_design: ['user_story'],
+  technical_spec: ['functional_spec', 'user_story'],
+  development_preparation: ['technical_spec'],
+  test_strategy: ['user_story', 'technical_spec'],
+};
 
 export const IMPROVE_MODES = ['clearer', 'shorter', 'more_precise'] as const;
 const GOAL: Record<(typeof IMPROVE_MODES)[number], string> = {
@@ -65,7 +74,17 @@ const decisionInput = z.object({
   fields: z.array(z.string().max(60)).max(50).optional(),
   /** For accept: values the person changed before accepting. */
   values: z.record(z.string(), z.unknown()).optional(),
+  /** For accepting proposed test cases: the rows taken, by position (US-1309). */
+  rows: z.array(z.number().int().min(0).max(99)).max(100).optional(),
 });
+const testCasesInput = z.object({
+  /** One story's criteria, by code; left out: every story of the Feature. */
+  story: z.string().trim().max(40).optional(),
+  replaces: z.uuid().optional(),
+});
+const MAX_CASES = 20;
+const CASE_KINDS = ['functional', 'negative', 'edge'];
+const PRIORITIES = ['1', '2', '3', '4'];
 
 const SUGGESTION_SELECT = {
   id: true,
@@ -207,6 +226,78 @@ export class AiDraftingService {
     return this.runDraft(ctx, projectId, editable, fields, { kind: 'complete', promptId: 'suggest-completion', replaces: input.replaces });
   }
 
+  /**
+   * US-1309: test cases for the acceptance criteria of the Feature's
+   * approved stories (or one of them), as a suggestion. Each case names its
+   * criterion by the code the form offers ("US-0001/AC-2"); a case for a
+   * criterion that isn't offered is dropped. Nothing is added until the
+   * person accepts, row by row.
+   */
+  async proposeTestCases(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
+    const input = parse(testCasesInput, raw ?? {});
+    const editable = await this.loadEditable(ctx, projectId, itemId);
+    const { item, version, knowledge } = editable;
+    if (item.stage !== 'test_strategy') throw new ConflictException({ code: 'NOT_A_TEST_STRATEGY' });
+    const parents = await this.approvedParents(ctx, projectId, item.stage, version.data);
+    if (!parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
+    const related = await this.relatedMaterial(ctx, projectId, item.stage, version.data, parents);
+    const stories = related.filter((m) => m.stage === 'user_story' && (!input.story || m.code === input.story));
+    if (input.story && !stories.length) throw new ConflictException({ code: 'STORY_NOT_IN_FEATURE' });
+    const criteria = new Map<string, string>(stories.flatMap((s) => criteriaOf(s.data).map((text, i): [string, string] => [`${s.code}/AC-${i + 1}`, text])));
+    if (!criteria.size) throw new ConflictException({ code: 'NO_CRITERIA' });
+    const material = [...parents, ...related.filter((m) => m.stage !== 'user_story' || stories.includes(m))];
+    const language = lang(version.contentLanguage);
+    const sources: AiSource[] = [...material.map((p) => p.source), { kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number }];
+    const current = rowsOf(version.data.test_cases);
+    const result = await this.ai.run(ctx, {
+      purpose: 'propose_test_cases',
+      promptId: 'propose-test-cases',
+      projectId,
+      itemId: item.id,
+      stage: item.stage,
+      sources,
+      values: {
+        style: styleText(await this.style(ctx)),
+        language: LANGUAGE_NAME[language],
+        stageTitle: knowledge.title,
+        stageNotes: this.ai.stageNotes(item.stage),
+        sources: material.map((p) => this.materialText(p, language)).join('\n\n'),
+        criteria: [...criteria].map(([code, text]) => `- ${code}: ${text}`).join('\n'),
+        current: current.length
+          ? current.map((r) => `- ${[r.id, r.criterion ? `[${String(r.criterion)}]` : '', r.title].filter(Boolean).join(' ')}`).join('\n')
+          : '(none yet)',
+      },
+    });
+    const answer = jsonOf(result.text);
+    const cases = (Array.isArray(answer.cases) ? answer.cases : [])
+      .flatMap((c): Record<string, unknown>[] => {
+        const x = c && typeof c === 'object' ? (c as Record<string, unknown>) : {};
+        const criterion = typeof x.criterion === 'string' ? x.criterion.trim() : '';
+        const title = clip(x.title, 300);
+        const steps = clip(x.steps, 4000);
+        const expected = clip(x.expected, 2000);
+        if (!criteria.has(criterion) || !title || !steps || !expected) return [];
+        const kind = typeof x.kind === 'string' && CASE_KINDS.includes(x.kind) ? x.kind : 'functional';
+        const priority = PRIORITIES.includes(String(x.priority ?? '')) ? String(x.priority) : undefined;
+        return [{ title, story: criterion.split('/')[0], criterion, kind, steps, expected, ...(priority ? { priority } : {}) }];
+      })
+      .slice(0, MAX_CASES);
+    refusedOrEmpty(result, result.finish === 'refused' ? '' : cases.length ? 'ok' : '');
+    const openQuestions = (Array.isArray(answer.openQuestions) ? answer.openQuestions : [])
+      .filter((q): q is string => typeof q === 'string' && !!q.trim())
+      .map((q) => q.trim().slice(0, 500))
+      .slice(0, 10);
+    return this.saveSuggestion(ctx, editable, projectId, result, {
+      kind: 'test_cases',
+      fieldKeys: ['test_cases'],
+      original: { test_cases: current },
+      proposed: { test_cases: cases },
+      openQuestions,
+      sources,
+      replaces: input.replaces,
+    });
+  }
+
   private async runDraft(
     ctx: TenantContext,
     projectId: string,
@@ -217,6 +308,7 @@ export class AiDraftingService {
     const { item, version, form, knowledge } = editable;
     const parents = await this.approvedParents(ctx, projectId, item.stage, version.data);
     if (FROM_PARENT[item.stage] && !parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
+    parents.push(...(await this.relatedMaterial(ctx, projectId, item.stage, version.data, parents)));
     const language = lang(version.contentLanguage);
     const sources: AiSource[] = [
       ...parents.map((p) => p.source),
@@ -233,6 +325,7 @@ export class AiDraftingService {
         style: styleText(await this.style(ctx)),
         language: LANGUAGE_NAME[language],
         stageTitle: knowledge.title,
+        stageNotes: this.ai.stageNotes(item.stage),
         shape: shapeFor(fields),
         sources: parents.length
           ? parents.map((p) => this.materialText(p, language)).join('\n\n')
@@ -408,6 +501,7 @@ export class AiDraftingService {
     let edited = false;
     let code: string;
     let newVersion = false;
+    let rowsTaken: number[] | undefined;
     if (input.decision === 'accept' && suggestion.kind === 'translate') {
       // A translation is taken whole (never half in one language), into the
       // open draft, or as a new draft version of an approved item (US-515).
@@ -435,6 +529,19 @@ export class AiDraftingService {
       if (typeof title === 'string' && title.trim()) applied[TITLE_KEY] = title.trim().slice(0, 120);
       edited = Object.keys(applied).some((k) => JSON.stringify(applied![k]) !== JSON.stringify(proposed[k]));
       status = 'accepted';
+    } else if (input.decision === 'accept' && suggestion.kind === 'test_cases') {
+      // Proposed cases are taken one by one: only the rows the person ticked
+      // are added after the draft's own cases (US-1309).
+      const editable = await this.loadEditable(ctx, projectId, itemId);
+      code = editable.item.code;
+      if (editable.version.number !== suggestion.versionNumber) throw new ConflictException({ code: 'SUGGESTION_OUTDATED' });
+      const offered = rowsOf(proposed.test_cases);
+      const chosen = [...new Set(input.rows ?? [])].sort((a, b) => a - b);
+      if (!chosen.length || chosen.some((i) => i >= offered.length)) throw new BadRequestException({ code: 'NOT_IN_SUGGESTION' });
+      accepted = ['test_cases'];
+      rowsTaken = chosen;
+      applied = { test_cases: [...rowsOf(editable.version.data.test_cases), ...chosen.map((i) => offered[i])] };
+      status = chosen.length === offered.length ? 'accepted' : 'partly_accepted';
     } else if (input.decision === 'accept') {
       const editable = await this.loadEditable(ctx, projectId, itemId);
       code = editable.item.code;
@@ -468,7 +575,17 @@ export class AiDraftingService {
         recordType: 'AiSuggestion',
         recordId: suggestion.id,
         correlationId: ctx.correlationId,
-        details: { code, itemId, kind: suggestion.kind, status, fields: accepted, edited, aiRequestId: suggestion.aiRequestId, ...(newVersion ? { newVersion } : {}) },
+        details: {
+          code,
+          itemId,
+          kind: suggestion.kind,
+          status,
+          fields: accepted,
+          edited,
+          aiRequestId: suggestion.aiRequestId,
+          ...(newVersion ? { newVersion } : {}),
+          ...(rowsTaken ? { rows: rowsTaken } : {}),
+        },
       });
     });
     const result = { id: suggestion.id, status, acceptedFields: accepted, edited, applied };
@@ -552,6 +669,43 @@ export class AiDraftingService {
     return out;
   }
 
+  /**
+   * US-1307: the other approved items a stage 6 to 9 draft is written
+   * against, besides its parents: the Feature's approved stories (design,
+   * technical and test specifications), its approved functional
+   * specifications (technical specification) and its approved technical
+   * specifications (development plan, test strategy). Approved versions
+   * only, like the parents.
+   */
+  async relatedMaterial(ctx: TenantContext, projectId: string, stage: Stage, data: Record<string, unknown>, have: AiItemMaterial[] = []) {
+    // A development plan reaches its Feature through its approved story (one of the parents).
+    const holder = stage === 'development_preparation' ? have.find((p) => p.source.id === data.story)?.data.parent_feature : data.feature;
+    const featureId = typeof holder === 'string' ? holder : null;
+    const wanted = RELATED[stage];
+    if (!featureId || !wanted) return [];
+    const ids = await this.db.withTenant(ctx, async (tx) => {
+      const out: string[] = [];
+      for (const s of wanted) {
+        const items = await approvedData(tx, projectId, s);
+        const field = s === 'user_story' ? 'parent_feature' : 'feature';
+        for (const i of items) {
+          const v = s === 'functional_spec' ? i.data.features : i.data[field];
+          if ([v].flat().includes(featureId)) out.push(i.id);
+        }
+      }
+      return out;
+    });
+    const seen = new Set(have.map((p) => p.source.id));
+    const out: (AiItemMaterial & { code: string })[] = [];
+    for (const id of ids) {
+      if (seen.has(id) || have.length + out.length >= MAX_SOURCES) continue;
+      seen.add(id);
+      const m = await this.ai.itemMaterial(ctx, projectId, id, { approvedOnly: true });
+      out.push({ ...m, code: m.source.code ?? '' });
+    }
+    return out;
+  }
+
   materialText(m: AiItemMaterial, language: Lang) {
     const k = KNOWLEDGE[language][m.stage];
     const form = formVersionFor(m);
@@ -565,7 +719,7 @@ export class AiDraftingService {
     projectId: string,
     result: AiResult,
     s: {
-      kind: 'draft' | 'improve' | 'complete' | 'translate';
+      kind: 'draft' | 'improve' | 'complete' | 'translate' | 'test_cases';
       mode?: string;
       fieldKeys: string[];
       original: Record<string, unknown>;
@@ -623,6 +777,11 @@ function jsonOf(text: string): Record<string, unknown> {
   }
 }
 
+const rowsOf = (v: unknown): Record<string, unknown>[] =>
+  Array.isArray(v) ? v.filter((r): r is Record<string, unknown> => !!r && typeof r === 'object' && !Array.isArray(r)) : [];
+
+const clip = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
 const readTitle = (text: string) => {
   const t = jsonOf(text).title;
   return typeof t === 'string' ? t.trim() : '';
@@ -644,11 +803,11 @@ export const COMPLETION_FIELDS: Record<Stage, string[]> = {
   feature: ['acceptance_conditions', 'business_rules', 'open_questions'],
   functional_spec: ['exceptions', 'nfrs', 'open_questions'],
   user_story: ['acceptance_criteria'],
-  // Stages 6 to 9 get theirs with their forms (US-1307).
-  ux_ui_design: [],
-  technical_spec: [],
-  development_preparation: [],
-  test_strategy: [],
+  // Stages 6 to 9 (US-1307). Test cases have their own proposal (US-1309).
+  ux_ui_design: ['screens', 'open_questions'],
+  technical_spec: ['risks', 'open_questions'],
+  development_preparation: ['tasks', 'feature_flags'],
+  test_strategy: ['risks'],
 };
 
 /** Existing entries first, then the new ones that are not already there. */

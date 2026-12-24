@@ -129,7 +129,10 @@
     "CODE_LINK_NOT_FOUND": "GitHub ne connaît pas cette pull request ou branche (ou l’application ne la voit pas).",
     "CODE_LINK_EXISTS": "C’est déjà lié à cet élément.",
     "APPROVAL_RULES_MISSING_STAGE": "Cette étape n'a pas encore de règles d'approbation. Demandez à un administrateur de l'entreprise de publier les règles d'approbation.",
-    "LINK_NOT_SAVED": "Enregistrez le lien dans le formulaire avant de le vérifier."
+    "LINK_NOT_SAVED": "Enregistrez le lien dans le formulaire avant de le vérifier.",
+    "NOT_A_TEST_STRATEGY": "On ne peut proposer des cas de test que pour une stratégie de test.",
+    "STORY_NOT_IN_FEATURE": "Cette story n'est pas une story approuvée de la Feature.",
+    "NO_CRITERIA": "Les stories approuvées n'ont pas encore de critères d'acceptation pour écrire des cas."
   },
   "shell": {
     "company": "Entreprise",
@@ -2494,7 +2497,8 @@
       "compare_parent": "Comparaison avec le parent",
       "summarise_comments": "Résumé des commentaires",
       "explain_checks": "Résultats des contrôles expliqués",
-      "translate": "Traduction"
+      "translate": "Traduction",
+      "propose_test_cases": "Cas de test proposés"
     },
     "outcomes": {
       "ok": "Réponse reçue",
@@ -2584,7 +2588,8 @@
       "acceptAll": "Tout accepter",
       "accept": "Accepter",
       "complete": "Ajouts proposés",
-      "translate": "Traduction proposée en {{to}}"
+      "translate": "Traduction proposée en {{to}}",
+      "test_cases": "Cas de test proposés"
     },
     "check": {
       "title": "Vérifier avec l’IA",
@@ -2639,6 +2644,17 @@
       "newVersion": "Enregistrer comme nouvelle version brouillon",
       "reopenComment": "Rouvert pour enregistrer une traduction de l’IA.",
       "notTranslated": "Ces champs sont revenus inutilisables et restent en {{from}} ; traduisez-les vous-même ou redemandez :"
+    },
+    "cases": {
+      "title": "Proposer des cas de test",
+      "story": "À partir des critères de",
+      "allStories": "Toutes les stories approuvées de la Feature",
+      "hint": "L'IA écrit des cas pour les critères d'acceptation des stories approuvées. Rien n'est ajouté tant que vous ne cochez pas un cas pour l'ajouter.",
+      "button": "Proposer des cas",
+      "pick": "Cochez les cas à ajouter",
+      "priority": "priorité {{n}}",
+      "expected": "Attendu : {{text}}",
+      "add": "Ajouter les cas cochés ({{count}})"
     }
   },
   "handoff": {

@@ -79,6 +79,24 @@
                 {{ busy() === 'improve' ? t('aiHelp.working') : t('aiHelp.improve.button') }}
               </button>
             </form>
+            @if (stage() === 'test_strategy') {
+              <form class="tool" (submit)="$event.preventDefault(); proposeCases()">
+                <h3>{{ t('aiHelp.cases.title') }}</h3>
+                <mat-form-field>
+                  <mat-label>{{ t('aiHelp.cases.story') }}</mat-label>
+                  <mat-select [value]="caseStory()" (selectionChange)="caseStory.set($event.value)">
+                    <mat-option value="">{{ t('aiHelp.cases.allStories') }}</mat-option>
+                    @for (o of stories(); track o.value) {
+                      <mat-option [value]="o.value">{{ o.label }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <p class="note">{{ t('aiHelp.cases.hint') }}</p>
+                <button mat-stroked-button type="submit" [disabled]="busy() !== null">
+                  {{ busy() === 'cases' ? t('aiHelp.working') : t('aiHelp.cases.button') }}
+                </button>
+              </form>
+            }
           }
         </div>
 
@@ -233,6 +251,24 @@
             </header>
             <p class="note">{{ t(s.kind === 'translate' ? 'aiHelp.translate.check' : 'aiHelp.suggestion.check') }}</p>
 
+            @if (s.kind === 'test_cases') {
+              <fieldset class="cases">
+                <legend>{{ t('aiHelp.cases.pick') }}</legend>
+                @for (c of cases(s); track $index; let i = $index) {
+                  <div class="case">
+                    <mat-checkbox [checked]="choice(s).selected.includes('' + i)" (change)="toggle(s, '' + i, $event.checked)">
+                      <strong>{{ c['title'] }}</strong>
+                    </mat-checkbox>
+                    <p class="note">
+                      <span class="source">{{ c['criterion'] }}</span>
+                      {{ t('choices.test_case_kind.' + c['kind']) }}@if (c['priority']) { · {{ t('aiHelp.cases.priority', { n: c['priority'] }) }} }
+                    </p>
+                    <p class="value steps">{{ c['steps'] }}</p>
+                    <p class="value">{{ t('aiHelp.cases.expected', { text: c['expected'] }) }}</p>
+                  </div>
+                }
+              </fieldset>
+            } @else {
             @for (key of offered(s); track key) {
               <div class="field">
                 @if (s.kind === 'translate') {
@@ -286,6 +322,7 @@
             } @empty {
               <p class="note">{{ t('aiHelp.suggestion.nothing') }}</p>
             }
+            }
 
             @if (notTranslated(s); as left) {
               @if (left.length) {
@@ -310,7 +347,11 @@
               <button mat-button type="button" [disabled]="busy() !== null" (click)="askAgain(s)">
                 {{ busy() === 'again-' + s.id ? t('aiHelp.working') : t('aiHelp.suggestion.again') }}
               </button>
-              @if (s.kind === 'translate') {
+              @if (s.kind === 'test_cases') {
+                <button mat-flat-button type="button" [disabled]="busy() !== null || !choice(s).selected.length" (click)="acceptCases(s)">
+                  {{ t('aiHelp.cases.add', { count: choice(s).selected.length }) }}
+                </button>
+              } @else if (s.kind === 'translate') {
                 @if (canSaveTranslation()) {
                   <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, true)">
                     {{ t(canEdit() ? 'aiHelp.translate.use' : 'aiHelp.translate.newVersion') }}
@@ -321,7 +362,7 @@
                   {{ t('aiHelp.suggestion.acceptSelected', { count: choice(s).selected.length }) }}
                 </button>
               }
-              @if (s.kind !== 'translate') {
+              @if (s.kind !== 'translate' && s.kind !== 'test_cases') {
                 <button mat-flat-button type="button" [disabled]="busy() !== null || !offered(s).length" (click)="accept(s, offered(s).length === 1 ? false : true)">
                   {{ t(offered(s).length > 1 ? 'aiHelp.suggestion.acceptAll' : 'aiHelp.suggestion.accept') }}
                 </button>

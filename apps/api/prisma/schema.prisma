@@ -800,7 +800,7 @@ model AiSuggestion {
   projectId       String    @map("project_id") @db.Uuid
   itemId          String    @map("item_id") @db.Uuid
   aiRequestId     String    @map("ai_request_id") @db.Uuid
-  /// draft (US-506), improve (US-507) or complete (US-511)
+  /// draft (US-506), improve (US-507), complete (US-511), translate (US-515) or test_cases (US-1309)
   kind            String
   /// For improve: clearer, shorter or more_precise.
   mode            String?

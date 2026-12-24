@@ -67,6 +67,7 @@ export class AiQualityService {
         style: styleText(await this.drafting.style(ctx)),
         language: LANGUAGE_NAME[language],
         stageTitle: e.knowledge.title,
+        stageNotes: this.ai.stageNotes(e.item.stage),
         fields: fieldList(e),
         item: keyedText(e),
       },

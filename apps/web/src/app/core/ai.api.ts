@@ -66,7 +66,7 @@ export interface AiSource {
 /** What the AI proposed for an item (US-508); open until the person decides. */
 export interface AiSuggestion {
   id: string;
-  kind: 'draft' | 'improve' | 'complete' | 'translate';
+  kind: 'draft' | 'improve' | 'complete' | 'translate' | 'test_cases';
   /** improve: how to rewrite; translate: the language it goes into. */
   mode: 'clearer' | 'shorter' | 'more_precise' | 'en' | 'fr' | null;
   aiRequestId: string;
@@ -223,7 +223,7 @@ export class AiApi {
     return firstValueFrom(this.http.post<AiSuggestion & { untranslated: string[] }>(this.itemUrl(projectId, itemId, 'translate'), body));
   }
 
-  decide(projectId: string, itemId: string, suggestionId: string, body: { decision: 'accept' | 'reject'; fields?: string[]; values?: Record<string, unknown> }) {
+  decide(projectId: string, itemId: string, suggestionId: string, body: { decision: 'accept' | 'reject'; fields?: string[]; values?: Record<string, unknown>; rows?: number[] }) {
     return firstValueFrom(
       this.http.post<AiDecision>(`${this.api}/projects/${projectId}/items/${itemId}/ai/suggestions/${suggestionId}/decision`, body),
     );
@@ -249,6 +249,11 @@ export class AiApi {
   /** US-511 */
   complete(projectId: string, itemId: string, body: { replaces?: string } = {}) {
     return firstValueFrom(this.http.post<AiSuggestion>(this.itemUrl(projectId, itemId, 'complete'), body));
+  }
+
+  /** US-1309: test cases proposed from the acceptance criteria of the Feature's stories (or one story, by code). */
+  testCases(projectId: string, itemId: string, body: { story?: string; replaces?: string } = {}) {
+    return firstValueFrom(this.http.post<AiSuggestion>(this.itemUrl(projectId, itemId, 'test-cases'), body));
   }
 
   /** US-512 */
