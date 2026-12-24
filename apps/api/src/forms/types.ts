@@ -97,7 +97,18 @@ export type DerivedSource =
   /** Acceptance criteria of the Feature's approved stories ("US-0001/AC-2", by position), for stage 9. */
   | 'feature_story_criteria'
   /** Performance targets of the Feature's approved technical specifications, for stage 9. */
-  | 'feature_performance_targets';
+  | 'feature_performance_targets'
+  /**
+   * Stage 10 (US-1402, US-1403), all from the approved development plan in
+   * field "plan": the pull requests linked to its story, the plan or the
+   * record itself (release 2 code links, by address); the merged ones only;
+   * the plan's tasks not done on the board; the components of its story's
+   * technical specifications.
+   */
+  | 'plan_pull_requests'
+  | 'plan_merged_pull_requests'
+  | 'plan_open_tasks'
+  | 'plan_tech_components';
 
 export type FieldDefinition =
   | ColumnField

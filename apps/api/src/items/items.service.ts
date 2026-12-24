@@ -8,7 +8,9 @@ import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
 import { branchRegex, suggestBranch } from '../forms/branch-pattern.js';
 import { runChecks } from '../forms/checks.js';
-import { derivedOptions, optionValues } from '../forms/derived-options.js';
+import type { Prisma } from '../generated/prisma/client.js';
+import { approvedData, derivedOptions, optionValues } from '../forms/derived-options.js';
+import { IMPLEMENTATION_V1 } from '../forms/definitions/implementation.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
@@ -118,7 +120,7 @@ export class ItemsService {
           formVersion: form.version,
           contentLanguage: language,
           editorIds: [ctx.userId],
-          ...(data ? { data: data.values } : {}),
+          ...(data ? { data: data.values as Prisma.InputJsonObject } : {}),
         },
       });
       await this.audit.record(tx, {
@@ -140,7 +142,7 @@ export class ItemsService {
       const { item, version, form } = await this.load(tx, projectId, itemId);
       const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
       const linkable = await this.linkableItems(tx, projectId, form, itemId);
-      const options = await derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>);
+      const options = await derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>, itemId);
       const files = await tx.itemFile.findMany({
         where: { itemId },
         select: { id: true, name: true, contentType: true, size: true, scanStatus: true, createdAt: true },
@@ -323,7 +325,7 @@ export class ItemsService {
         })
       : [];
     const lists = (version.lists as TenantLists | null) ?? (await this.lists.read(tx));
-    const options = optionValues(await derivedOptions(tx, projectId, form, data));
+    const options = optionValues(await derivedOptions(tx, projectId, form, data, item.id));
     // US-903: links that did not answer when last checked.
     const failed = await tx.linkCheck.findMany({ where: { itemId: item.id, ok: false }, select: { url: true } });
     const patterns = await this.patterns(tx, projectId, form, data);
@@ -357,7 +359,7 @@ export class ItemsService {
     await this.assertReader(ctx, projectId);
     return this.db.withTenant(ctx, async (tx) => {
       const { version, form } = await this.load(tx, projectId, itemId);
-      return derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>);
+      return derivedOptions(tx, projectId, form, (version.data ?? {}) as Record<string, unknown>, itemId);
     });
   }
 
@@ -408,6 +410,8 @@ export class ItemsService {
     const featureApproved = item.status === 'approved' || (await tx.itemVersion.count({ where: { itemId: item.id, status: 'approved' } })) > 0;
     // US-1201: a test strategy is started from an approved Feature.
     if (stages.includes('test_strategy') && !featureApproved) stages = stages.filter((s) => s !== 'test_strategy');
+    // US-1401: an implementation record is started from an approved development plan.
+    if (stages.includes('implementation') && !featureApproved) stages = stages.filter((s) => s !== 'implementation');
     if (!stages.includes('technical_spec')) return stages;
     const specs = await tx.item.findMany({
       where: { projectId, stage: 'functional_spec', versions: { some: { status: 'approved' } } },
@@ -446,10 +450,27 @@ export class ItemsService {
     const parent = await tx.item.findFirst({ where: { id: parentId, projectId }, select: { stage: true, code: true, title: true } });
     if (!parent) throw new NotFoundException({ code: 'NOT_FOUND' });
     if (parent.stage !== rule.parent) throw new BadRequestException({ code: 'WRONG_PARENT_STAGE', expected: rule.parent });
-    const values: Record<string, string | string[]> = { [rule.field]: rule.many ? [parentId] : parentId };
+    const values: Record<string, unknown> = { [rule.field]: rule.many ? [parentId] : parentId };
     // A first branch name from the story code (US-1101), in the company's pattern.
     if (stage === 'development_preparation') values.branch = suggestBranch(await this.lists.branchPattern(tx), parent.code, parent.title);
+    if (stage === 'implementation') Object.assign(values, await this.fromPlan(tx, projectId, parentId));
     return { parentCode: parent.code, values };
+  }
+
+  /**
+   * An implementation record's first draft from its plan (US-1401, US-1402):
+   * the plan's branch and Definition of Done as approved, and a row for each
+   * pull request linked to the story or the plan that is not closed.
+   */
+  private async fromPlan(tx: Tx, projectId: string, planId: string) {
+    const plan = (await approvedData(tx, projectId, 'development_preparation', planId))[0];
+    if (!plan) return {};
+    const values: Record<string, unknown> = {};
+    for (const key of ['branch', 'definition_of_done', 'dod_exceptions']) if (plan.data[key] !== undefined) values[key] = plan.data[key];
+    const pulls = await derivedOptions(tx, projectId, IMPLEMENTATION_V1, { plan: planId });
+    const open = pulls['@plan_pull_requests'].filter((o) => !o.label.endsWith('(closed)'));
+    if (open.length) values.pull_requests = open.map((o) => ({ pull_request: o.value }));
+    return values;
   }
 
   /** Status moves and Blocked changes, newest first, with who made them. */

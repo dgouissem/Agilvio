@@ -74,18 +74,20 @@ describe('the twelve stages (US-1701)', () => {
   });
 
   it('nothing can be started in a stage whose form is not built yet, and the project page does not offer it', async () => {
-    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.dev.token)).send({ stage: 'implementation', title: 'Upload API' });
+    // Stage 10 has its form since F14.1; stage 11 is next.
+    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.quinn.token)).send({ stage: 'qa_validation', title: 'Test run 1' });
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('FORM_NOT_AVAILABLE');
-    const page = await http().get(`/api/v1/projects/${project}`).set(as(people.dev.token)).expect(200);
-    expect(page.body.permissions.stages.implementation).toEqual(expect.arrayContaining(['view', 'comment']));
-    expect(page.body.permissions.stages.implementation).not.toContain('create');
+    const page = await http().get(`/api/v1/projects/${project}`).set(as(people.quinn.token)).expect(200);
+    expect(page.body.permissions.stages.qa_validation).toEqual(expect.arrayContaining(['view', 'comment']));
+    expect(page.body.permissions.stages.qa_validation).not.toContain('create');
   });
 
-  it('the dashboard shows stages 10 to 12 as coming later', async () => {
+  it('the dashboard shows the stages whose form is not built yet as coming later', async () => {
     const res = await http().get(`/api/v1/projects/${project}/dashboard`).set(as(people.paula.token)).expect(200);
-    const last = res.body.navigator.slice(-3);
-    expect(last).toEqual(LAST_STAGES.map((stage, i) => ({ stage, number: 10 + i, later: true })));
+    const last = res.body.navigator.slice(-2);
+    expect(last).toEqual(LAST_STAGES.slice(1).map((stage, i) => ({ stage, number: 11 + i, later: true })));
+    expect(res.body.navigator[9]).toMatchObject({ stage: 'implementation', number: 10, later: false });
   });
 });
 

@@ -15,6 +15,8 @@ export const FROM_PARENT: Partial<Record<Stage, { parent: Stage; field: string; 
   technical_spec: { parent: 'feature', field: 'feature', many: false },
   development_preparation: { parent: 'user_story', field: 'story', many: false },
   test_strategy: { parent: 'feature', field: 'feature', many: false },
+  // Release 4: an implementation record follows one approved development plan.
+  implementation: { parent: 'development_preparation', field: 'plan', many: false },
 };
 
 /** Stages that can start from an item of this stage, in lifecycle order. */

@@ -16,18 +16,22 @@ type Data = Record<string, unknown>;
  * cover the story's parent Feature. Only approved versions count, so a
  * specification being reworked keeps offering what was agreed.
  */
-export async function derivedOptions(tx: Tx, projectId: string, form: FormDefinition, data: Data) {
+export async function derivedOptions(tx: Tx, projectId: string, form: FormDefinition, data: Data, itemId?: string) {
   const fields = form.fields.flatMap((f) => (f.type === 'derived_choice' ? [f] : []));
-  // Table columns that offer choices from other items, found under "@<source>".
-  const columnSources = form.fields.flatMap((f) =>
-    f.type === 'repeatable' ? f.columns.flatMap((c) => ((c.type === 'choice' || c.type === 'multi_choice') && 'derived' in c.choices ? [c.choices.derived] : [])) : [],
-  );
+  // Table columns that offer choices from other items, found under "@<source>",
+  // and sources only the checks read (the merged pull requests).
+  const columnSources = [
+    ...form.fields.flatMap((f) =>
+      f.type === 'repeatable' ? f.columns.flatMap((c) => ((c.type === 'choice' || c.type === 'multi_choice') && 'derived' in c.choices ? [c.choices.derived] : [])) : [],
+    ),
+    ...checkSources(form),
+  ].filter((s, i, all) => all.indexOf(s) === i);
   const result: Record<string, DerivedOption[]> = {};
   if (!fields.length && !columnSources.length) return result;
 
   const cache = new Map<DerivedSource, DerivedOption[]>();
   const get = async (source: DerivedSource) => {
-    if (!cache.has(source)) cache.set(source, await load(tx, projectId, source, data));
+    if (!cache.has(source)) cache.set(source, await load(tx, projectId, source, data, itemId));
     return cache.get(source)!;
   };
   for (const field of fields) result[field.key] = await get(field.source);
@@ -40,7 +44,20 @@ export function optionValues(options: Record<string, DerivedOption[]>) {
   return Object.fromEntries(Object.entries(options).map(([k, list]) => [k, list.map((o) => o.value)]));
 }
 
-async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data): Promise<DerivedOption[]> {
+/** "@<source>" references in the form's checks. */
+function checkSources(form: FormDefinition): DerivedSource[] {
+  const found = JSON.stringify(form.checks ?? []).match(/"@[a-z_]+"/g) ?? [];
+  return found.map((s) => s.slice(2, -1) as DerivedSource);
+}
+
+/** Task states that mean done on the board, in the Agile, Scrum, Basic and CMMI processes. */
+const DONE_TASK_STATES = new Set(['closed', 'done', 'completed']);
+
+async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data, itemId?: string): Promise<DerivedOption[]> {
+  if (source === 'plan_pull_requests' || source === 'plan_merged_pull_requests' || source === 'plan_open_tasks' || source === 'plan_tech_components') {
+    return fromPlan(tx, projectId, source, data, itemId);
+  }
+
   if (source === 'epic_capabilities') {
     const epicId = stringOf(data.parent_epic);
     if (!epicId) return [];
@@ -127,6 +144,43 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
         add(`${spec.code}/${id}`, `${spec.code} ${id}: ${short(stringOf(row[text]) ?? '')}`);
       }
     }
+  }
+  return out;
+}
+
+/** Stage 10 sources, read through the record's approved development plan. */
+async function fromPlan(tx: Tx, projectId: string, source: DerivedSource, data: Data, itemId?: string): Promise<DerivedOption[]> {
+  const planId = stringOf(data.plan);
+  if (!planId) return [];
+  const plan = (await approvedData(tx, projectId, 'development_preparation', planId))[0];
+  if (!plan) return [];
+  const storyId = stringOf(plan.data.story);
+
+  if (source === 'plan_open_tasks') {
+    // Tasks sent to the board (F11.2) and not removed, whose state read back is not a done state.
+    const tasks = await tx.adoTask.findMany({ where: { planId, removedAt: null }, orderBy: { taskKey: 'asc' } });
+    return tasks
+      .filter((t) => !DONE_TASK_STATES.has((t.adoState ?? '').toLowerCase()))
+      .map((t) => ({ value: t.taskKey, label: `${t.taskKey} ${short(t.title)} (${t.adoState ?? '?'})` }));
+  }
+
+  if (source === 'plan_tech_components') {
+    if (!storyId) return [];
+    return load(tx, projectId, 'story_tech_components', { story: storyId });
+  }
+
+  // Pull requests linked by the release 2 code scan or by hand to the story,
+  // the plan or this record; the address is the value.
+  const itemIds = [storyId, planId, itemId].filter((id): id is string => !!id);
+  const links = await tx.codeLink.findMany({
+    where: { projectId, itemId: { in: itemIds }, kind: 'pull', dismissedAt: null, ...(source === 'plan_merged_pull_requests' ? { state: 'merged' } : {}) },
+    orderBy: [{ repositoryFullName: 'asc' }, { number: 'asc' }],
+    select: { url: true, repositoryFullName: true, number: true, title: true, state: true },
+  });
+  const out: DerivedOption[] = [];
+  for (const l of links) {
+    if (out.some((o) => o.value === l.url)) continue;
+    out.push({ value: l.url, label: `${l.repositoryFullName}#${l.number ?? ''} ${short(l.title ?? '')} (${l.state})`.replace(/\s+\(/, ' (') });
   }
   return out;
 }

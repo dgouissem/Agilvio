@@ -208,6 +208,8 @@ describe('who approves an item (US-301, US-303)', () => {
       { stage: 'technical_spec', problems: [{ position: 1, role: 'solution_architect', userId: null, reason: 'NOBODY' }] },
       { stage: 'development_preparation', problems: [{ position: 1, role: 'solution_architect', userId: null, reason: 'NOBODY' }] },
       { stage: 'test_strategy', problems: [{ position: 2, role: 'tech_lead', userId: null, reason: 'NOBODY' }] },
+      // Stage 10 has its form since release 4 (F14.1).
+      { stage: 'implementation', problems: [{ position: 1, role: 'tech_lead', userId: null, reason: 'NOBODY' }] },
     ]);
     await http().get(`/api/v1/projects/${globex.projectIds[0]}/approval-check`).set(as(ba.token)).expect(404);
   });

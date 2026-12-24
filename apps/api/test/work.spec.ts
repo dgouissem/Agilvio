@@ -103,7 +103,9 @@ describe('project dashboard and navigator (US-408, US-409)', () => {
     expect(d.navigator[6]).toMatchObject({ stage: 'technical_spec', later: false });
     expect(d.navigator[7]).toMatchObject({ stage: 'development_preparation', later: false });
     expect(d.navigator[8]).toMatchObject({ stage: 'test_strategy', later: false });
-    expect(d.navigator.slice(9).every((s: { later: boolean }) => s.later)).toBe(true);
+    // Stage 10 has its form since release 4 (F14.1).
+    expect(d.navigator[9]).toMatchObject({ stage: 'implementation', later: false });
+    expect(d.navigator.slice(10).every((s: { later: boolean }) => s.later)).toBe(true);
     expect(d.navigator[11].stage).toBe('acceptance_release');
   });
 

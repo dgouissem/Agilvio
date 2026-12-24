@@ -73,6 +73,8 @@ export type Condition =
   | { choicesNotInColumn: string; table: { field: string; column: string } }
   /** A value picked in a table column that this field does not hold (a screen's story not covered). */
   | { columnChoicesNotIn: { field: string; column: string }; source: string }
+  /** No row of the table picks, in its column, any value the source holds (no merged pull request, US-1404). */
+  | { noColumnChoiceIn: { field: string; column: string }; source: string }
   /** A link of this table column that did not answer when last checked (US-903). */
   | { linkUnreachable: { field: string; column: string } };
 
@@ -214,6 +216,10 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   if ('columnChoicesNotIn' in c) {
     const held = new Set(stringList(value(c.source, ctx)));
     return rows(value(c.columnChoicesNotIn.field, ctx)).some((r) => stringList(r[c.columnChoicesNotIn.column]).some((v) => !held.has(v)));
+  }
+  if ('noColumnChoiceIn' in c) {
+    const held = new Set(stringList(value(c.source, ctx)));
+    return !rows(value(c.noColumnChoiceIn.field, ctx)).some((r) => stringList(r[c.noColumnChoiceIn.column]).some((v) => held.has(v)));
   }
   if ('linkUnreachable' in c) {
     const unreachable = ctx.unreachable ?? new Set<string>();
