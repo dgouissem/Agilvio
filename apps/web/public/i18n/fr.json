@@ -1525,6 +1525,96 @@
         "tips": "Mettez le code de l’histoire dans le titre ou la branche des pull requests GitHub, pour qu’elles soient proposées ici. Expliquez chaque tâche non terminée et chaque élément de la Definition of Done non coché.",
         "next": "Quand le dossier est approuvé, l’histoire est prête pour la validation QA."
       }
+    },
+    "qa_validation": {
+      "title": "Validation QA",
+      "fields": {
+        "strategy": {
+          "label": "Stratégie de test",
+          "help": "La stratégie de test approuvée que suit cette campagne. Ses cas sont listés ci-dessous au démarrage."
+        },
+        "environment": {
+          "label": "Environnement",
+          "help": "Où les cas ont été exécutés."
+        },
+        "build": {
+          "label": "Build ou version testée",
+          "help": "Un tag, un numéro de version ou un commit, pour retrouver exactement ce qui a été testé.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Résultats des tests",
+          "help": "Une ligne par cas de la stratégie : réussi, en échec, bloqué ou non exécuté, avec un lien vers la preuve. Les résultats des cas automatisés peuvent être importés d’un rapport JUnit XML. Un cas en échec demande une anomalie.",
+          "columns": {
+            "case": "Cas",
+            "result": "Résultat",
+            "evidence": "Preuve",
+            "notes": "Notes"
+          },
+          "example": "TC-03 Carte expirée | En échec | https://ci.example.com/run/88 | La carte a été acceptée"
+        },
+        "defects": {
+          "label": "Anomalies",
+          "help": "Ce qui ne marche pas comme le dit le critère d’acceptation. Les numéros (DEF-01, DEF-02…) sont donnés à l’enregistrement et ne changent plus.",
+          "columns": {
+            "id": "N°",
+            "title": "Anomalie",
+            "severity": "Gravité",
+            "case": "Cas",
+            "status": "Statut",
+            "board_link": "Sur le tableau"
+          },
+          "example": "DEF-01 | Une carte d’identité expirée est acceptée | Majeure | TC-03 | Ouverte"
+        },
+        "non_functional": {
+          "label": "Résultats non fonctionnels",
+          "help": "Les mesures de la stratégie, avec la valeur mesurée et si la cible est atteinte.",
+          "columns": {
+            "measure": "Mesure",
+            "measured": "Mesuré",
+            "met": "Cible atteinte"
+          },
+          "example": "TS-0001 : temps de réponse de la vérification (moins de 10 s) | 6,2 s | Oui"
+        },
+        "exit_criteria_met": {
+          "label": "Critères de sortie atteints",
+          "help": "Cochez quand les critères de sortie de la stratégie de test sont atteints."
+        },
+        "exit_criteria": {
+          "label": "Notes sur les critères de sortie",
+          "help": "Où en est la campagne pour chaque critère de sortie de la stratégie.",
+          "example": "Tous les cas indispensables sont réussis ; une anomalie mineure est acceptée par le Product Owner."
+        },
+        "recommendation": {
+          "label": "Recommandation",
+          "help": "Si la Feature peut partir en mise en production. « Prête » n’est pas possible tant qu’une anomalie critique ou majeure est ouverte."
+        },
+        "summary": {
+          "label": "Synthèse",
+          "help": "Ce qui a été testé, ce qui a été trouvé et ce qui reste, pour le Product Owner.",
+          "example": "36 cas sur 38 réussis. DEF-01 corrigée en rc.2 et retestée ; DEF-02 est mineure et acceptée."
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou liez des documents externes."
+        }
+      },
+      "guide": {
+        "purpose": "Une validation QA enregistre une campagne de test de la stratégie approuvée d’une Feature : le résultat de chaque cas, les anomalies trouvées, et si la Feature est prête.",
+        "writer": "Rédigée par un Ingénieur QA dès qu’une histoire de la Feature a un dossier de réalisation approuvé.",
+        "approver": "Approuvée par le Product Owner, ou par le Sponsor, selon les règles par défaut.",
+        "tips": "Importez les résultats des cas automatisés depuis le rapport JUnit XML de votre CI. Créez une anomalie depuis chaque cas en échec. Lancez une autre campagne pour un autre environnement ou un autre build.",
+        "next": "Quand la campagne est approuvée avec « prête », la Feature peut entrer dans une mise en production."
+      },
+      "tools": {
+        "import": "Importer un JUnit XML",
+        "imported": "{{cases}} cas remplis à partir de {{tests}} tests.",
+        "importFailed": "Le fichier n’a pas pu être lu comme un rapport JUnit XML.",
+        "unmatched": "Tests qui ne nomment aucun cas de la stratégie : {{count}}",
+        "raiseIntro": "Cas en échec sans anomalie :",
+        "raiseLabel": "Créer une anomalie",
+        "raise": "Créer une anomalie pour {{case}}"
+      }
     }
   },
   "choices": {
@@ -1635,6 +1725,27 @@
       "functional": "Fonctionnel",
       "negative": "Négatif",
       "edge": "Cas limite"
+    },
+    "test_result": {
+      "passed": "Réussi",
+      "failed": "En échec",
+      "blocked": "Bloqué",
+      "not_run": "Non exécuté"
+    },
+    "defect_severity": {
+      "critical": "Critique",
+      "major": "Majeure",
+      "minor": "Mineure"
+    },
+    "defect_status": {
+      "open": "Ouverte",
+      "fixed": "Corrigée",
+      "accepted": "Acceptée"
+    },
+    "qa_recommendation": {
+      "ready": "Prête",
+      "ready_with_known_issues": "Prête avec problèmes connus",
+      "not_ready": "Pas prête"
     }
   },
   "lists": {
@@ -1873,7 +1984,8 @@
       "technical_spec": "Nouvelle spécification technique",
       "development_preparation": "Nouveau plan de développement",
       "test_strategy": "Nouvelle stratégie de test",
-      "implementation": "Nouveau dossier de réalisation"
+      "implementation": "Nouveau dossier de réalisation",
+      "qa_validation": "Nouvelle validation QA"
     },
     "start": {
       "label": "Démarrer depuis cet élément",
@@ -1885,7 +1997,8 @@
       "technical_spec": "Nouvelle spécification technique pour cette Feature",
       "development_preparation": "Nouveau plan de développement pour cette story",
       "test_strategy": "Nouvelle stratégie de test pour cette Feature",
-      "implementation": "Nouveau dossier de réalisation pour ce plan"
+      "implementation": "Nouveau dossier de réalisation pour ce plan",
+      "qa_validation": "Nouvelle campagne de test pour cette stratégie"
     },
     "derived": {
       "gone": "(plus proposé)",
@@ -2004,6 +2117,18 @@
       "component_not_in_spec": "Un écart nomme un composant que la spécification technique approuvée n’a plus.",
       "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant.",
       "ci_not_passed": "La CI d’une pull request fusionnée de la liste a échoué, est en cours ou n’est pas connue."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "La stratégie de test doit être approuvée.",
+      "case_missing": "Un cas de la stratégie n’a pas de ligne dans les résultats.",
+      "result_missing": "Un cas n’a pas de résultat.",
+      "case_not_in_strategy": "Un résultat nomme un cas que la stratégie approuvée n’a plus.",
+      "failed_without_defect": "Un cas en échec n’a pas d’anomalie.",
+      "defect_incomplete": "Une anomalie demande un titre, une gravité et un statut.",
+      "ready_with_open_defect": "La recommandation est « prête » alors qu’une anomalie critique ou majeure est ouverte.",
+      "measure_missing": "Une mesure non fonctionnelle de la stratégie n’a pas de résultat.",
+      "many_not_run": "Plus de 10 % des cas n’ont pas été exécutés.",
+      "target_missed": "Une cible non fonctionnelle n’est pas atteinte."
     }
   },
   "comments": {

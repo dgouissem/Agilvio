@@ -35,6 +35,13 @@ export class ItemsApi {
     return firstValueFrom(this.http.get<Record<string, DerivedOption[]>>(`${this.api}/projects/${projectId}/items/${itemId}/options`));
   }
 
+  /** US-1503: what a JUnit XML report gives for a test run's cases; nothing is saved. */
+  junit(projectId: string, itemId: string, xml: string) {
+    return firstValueFrom(
+      this.http.post<JUnitMatch>(`${this.api}/projects/${projectId}/items/${itemId}/junit`, xml, { headers: { 'Content-Type': 'application/xml' } }),
+    );
+  }
+
   copyableTestCases(projectId: string, itemId: string) {
     return firstValueFrom(this.http.get<CopyableTestCases[]>(`${this.api}/projects/${projectId}/items/${itemId}/copyable-test-cases`));
   }
@@ -123,4 +130,11 @@ export class ItemsApi {
   saveList(key: string, entries: { key?: string; label: string }[]) {
     return firstValueFrom(this.http.put<TenantLists>(`${this.api}/tenant/lists/${key}`, { entries }));
   }
+}
+
+/** US-1503: tests of a JUnit report matched to a test run's cases by TC number. */
+export interface JUnitMatch {
+  tests: number;
+  matched: { case: string; result: 'passed' | 'failed' | 'not_run'; tests: string[] }[];
+  unmatched: string[];
 }

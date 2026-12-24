@@ -27,7 +27,11 @@ export type ChoiceListKey =
   | 'risk_impact'
   | 'task_kind'
   | 'test_level'
-  | 'test_case_kind';
+  | 'test_case_kind'
+  | 'test_result'
+  | 'defect_severity'
+  | 'defect_status'
+  | 'qa_recommendation';
 
 /** Lists each company edits itself (US-204). */
 export type TenantListKey = 'strategic_goals' | 'definition_of_ready' | 'definition_of_done' | 'environments';
@@ -110,7 +114,10 @@ export type DerivedSource =
   /** Merged ones whose CI result is not "passed" (failed, running, none or not read), US-1405. */
   | 'plan_merged_pull_requests_ci_not_passed'
   | 'plan_open_tasks'
-  | 'plan_tech_components';
+  | 'plan_tech_components'
+  /** Stage 11 (US-1501), from the approved test strategy in field "strategy": its test cases (TC-01) and its non-functional measures. */
+  | 'strategy_test_cases'
+  | 'strategy_measures';
 
 export type FieldDefinition =
   | ColumnField

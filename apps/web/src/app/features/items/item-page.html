@@ -178,6 +178,17 @@
           [errors]="errorsFor(field.key)"
           (valueChange)="setField(field.key, $event)"
         />
+        @if (field.key === 'results' && d.item.stage === 'qa_validation' && !readonly()) {
+          <app-qa-tools
+            [projectId]="id()"
+            [itemId]="itemId()"
+            [results]="data()['results']"
+            [defects]="data()['defects']"
+            [cases]="options()['@strategy_test_cases'] ?? []"
+            (resultsChange)="setField('results', $event)"
+            (defectsChange)="setField('defects', $event)"
+          />
+        }
         @if (field.key === 'test_cases' && !readonly()) {
           <p class="copy-cases">
             <button mat-stroked-button type="button" (click)="copyCases()">
