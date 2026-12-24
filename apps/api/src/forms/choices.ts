@@ -25,6 +25,11 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   task_kind: ['development', 'test', 'devops', 'documentation'],
   test_level: ['unit', 'integration', 'end_to_end', 'performance', 'security', 'accessibility', 'user_acceptance'],
   test_case_kind: ['functional', 'negative', 'edge'],
+  // Release 4, stage 11 (QA validation).
+  test_result: ['passed', 'failed', 'blocked', 'not_run'],
+  defect_severity: ['critical', 'major', 'minor'],
+  defect_status: ['open', 'fixed', 'accepted'],
+  qa_recommendation: ['ready', 'ready_with_known_issues', 'not_ready'],
 };
 
 export interface ListEntry {

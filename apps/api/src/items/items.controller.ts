@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, ParseUUIDPipe, Post, Put, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, ParseUUIDPipe, Post, Put, UseGuards } from '@nestjs/common';
 import { PermissionGuard } from '../access/permission.guard.js';
 import { Requires } from '../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../common/request-context.js';
@@ -53,6 +53,17 @@ export class ItemsController {
     @Param('itemId', ParseUUIDPipe) itemId: string,
   ) {
     return this.items.options(ctx, projectId, itemId);
+  }
+
+  /**
+   * US-1503: the results a JUnit XML report gives for the test run's cases,
+   * for the screen to fill in; nothing is saved here.
+   */
+  @Post(':itemId/junit')
+  @HttpCode(200)
+  @Requires({ on: 'project', action: 'view' })
+  junit(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string, @Body() xml: unknown) {
+    return this.items.junitResults(ctx, projectId, itemId, xml);
   }
 
   /** Test cases of the project's other test strategies, to copy (US-1204). */

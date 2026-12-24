@@ -11,6 +11,8 @@ import { runChecks } from '../forms/checks.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { approvedData, derivedOptions, optionValues } from '../forms/derived-options.js';
 import { IMPLEMENTATION_V1 } from '../forms/definitions/implementation.js';
+import { QA_VALIDATION_V1 } from '../forms/definitions/qa-validation.js';
+import { JUNIT_MAX_LENGTH, matchJUnit, parseJUnit } from '../forms/junit.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
 import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
@@ -369,6 +371,23 @@ export class ItemsService {
    * story and criterion, which belong to the other Feature: they come back as
    * drafts to link and get new numbers on the next save.
    */
+  /**
+   * US-1503: matches a JUnit XML report to the test run's cases by TC
+   * number. Only an editor of the run may import; nothing is saved, the
+   * screen fills the results in and autosaves.
+   */
+  async junitResults(ctx: TenantContext, projectId: string, itemId: string, xml: unknown) {
+    const loaded = await this.assertEditor(ctx, projectId, itemId);
+    if (loaded.item.stage !== 'qa_validation') throw new ConflictException({ code: 'NOT_A_TEST_RUN' });
+    if (typeof xml !== 'string' || !/<testcase\b/.test(xml) || xml.length > JUNIT_MAX_LENGTH) throw new BadRequestException({ code: 'JUNIT_INVALID' });
+    const tests = parseJUnit(xml);
+    const cases = await this.db.withTenant(ctx, async (tx) => {
+      const options = await derivedOptions(tx, projectId, loaded.form, (loaded.version.data ?? {}) as Record<string, unknown>, itemId);
+      return (options['@strategy_test_cases'] ?? []).map((o) => o.value);
+    });
+    return { tests: tests.length, ...matchJUnit(cases, tests) };
+  }
+
   async copyableTestCases(ctx: TenantContext, projectId: string, itemId: string) {
     await this.assertReader(ctx, projectId);
     return this.db.withTenant(ctx, async (tx) => {
@@ -412,6 +431,8 @@ export class ItemsService {
     if (stages.includes('test_strategy') && !featureApproved) stages = stages.filter((s) => s !== 'test_strategy');
     // US-1401: an implementation record is started from an approved development plan.
     if (stages.includes('implementation') && !featureApproved) stages = stages.filter((s) => s !== 'implementation');
+    // US-1501: a test run starts from an approved test strategy once a story of its Feature has an approved implementation.
+    if (stages.includes('qa_validation') && !(featureApproved && (await this.qaStartable(tx, projectId, item.id)))) stages = stages.filter((s) => s !== 'qa_validation');
     if (!stages.includes('technical_spec')) return stages;
     const specs = await tx.item.findMany({
       where: { projectId, stage: 'functional_spec', versions: { some: { status: 'approved' } } },
@@ -422,6 +443,16 @@ export class ItemsService {
       return Array.isArray(features) && features.includes(item.id);
     });
     return covered && featureApproved ? stages : stages.filter((s) => s !== 'technical_spec');
+  }
+
+  /** US-1501: a story of the strategy's Feature has an approved implementation record. */
+  private async qaStartable(tx: Tx, projectId: string, strategyId: string) {
+    const strategy = (await approvedData(tx, projectId, 'test_strategy', strategyId))[0];
+    const featureId = strategy?.data.feature;
+    if (typeof featureId !== 'string') return false;
+    const stories = new Set((await approvedData(tx, projectId, 'user_story')).filter((s) => s.data.parent_feature === featureId).map((s) => s.id));
+    const plans = new Set((await approvedData(tx, projectId, 'development_preparation')).filter((p) => stories.has(p.data.story as string)).map((p) => p.id));
+    return (await approvedData(tx, projectId, 'implementation')).some((r) => plans.has(r.data.plan as string));
   }
 
   /**
@@ -454,7 +485,22 @@ export class ItemsService {
     // A first branch name from the story code (US-1101), in the company's pattern.
     if (stage === 'development_preparation') values.branch = suggestBranch(await this.lists.branchPattern(tx), parent.code, parent.title);
     if (stage === 'implementation') Object.assign(values, await this.fromPlan(tx, projectId, parentId));
+    if (stage === 'qa_validation') Object.assign(values, await this.fromStrategy(tx, projectId, parentId));
     return { parentCode: parent.code, values };
+  }
+
+  /**
+   * A test run's first draft (US-1501): a row for every case of the
+   * strategy's approved version, and one for each non-functional measure.
+   */
+  private async fromStrategy(tx: Tx, projectId: string, strategyId: string) {
+    const options = await derivedOptions(tx, projectId, QA_VALIDATION_V1, { strategy: strategyId });
+    const values: Record<string, unknown> = {};
+    const cases = options['@strategy_test_cases'] ?? [];
+    const measures = options['@strategy_measures'] ?? [];
+    if (cases.length) values.results = cases.map((o) => ({ case: o.value }));
+    if (measures.length) values.non_functional = measures.map((o) => ({ measure: o.value }));
+    return values;
   }
 
   /**

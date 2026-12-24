@@ -1525,6 +1525,96 @@
         "tips": "Link the pull requests in GitHub with the story code in their title or branch, so they are offered here. Explain every task not done and every Done item not ticked.",
         "next": "When the record is approved, the story is ready for QA validation."
       }
+    },
+    "qa_validation": {
+      "title": "QA validation",
+      "fields": {
+        "strategy": {
+          "label": "Test strategy",
+          "help": "The approved test strategy this run follows. Its cases are listed below when the run starts."
+        },
+        "environment": {
+          "label": "Environment",
+          "help": "Where the cases were run."
+        },
+        "build": {
+          "label": "Build or version tested",
+          "help": "A tag, a version number or a commit, so anyone can find exactly what was tested.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Test results",
+          "help": "One row per case of the strategy: passed, failed, blocked or not run, with a link to the evidence. Results of automated cases can be imported from a JUnit XML report. A failed case needs a defect.",
+          "columns": {
+            "case": "Case",
+            "result": "Result",
+            "evidence": "Evidence",
+            "notes": "Notes"
+          },
+          "example": "TC-03 Expired card | Failed | https://ci.example.com/run/88 | Accepted the card"
+        },
+        "defects": {
+          "label": "Defects",
+          "help": "What does not work as the acceptance criterion says. Numbers (DEF-01, DEF-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "title": "Defect",
+            "severity": "Severity",
+            "case": "Case",
+            "status": "Status",
+            "board_link": "On the board"
+          },
+          "example": "DEF-01 | Expired ID card is accepted | Major | TC-03 | Open"
+        },
+        "non_functional": {
+          "label": "Non-functional results",
+          "help": "The strategy's measures, with the value measured and whether the target was met.",
+          "columns": {
+            "measure": "Measure",
+            "measured": "Measured",
+            "met": "Target met"
+          },
+          "example": "TS-0001: ID check response time (under 10 s) | 6.2 s | Yes"
+        },
+        "exit_criteria_met": {
+          "label": "Exit criteria met",
+          "help": "Tick when the exit criteria of the test strategy are met."
+        },
+        "exit_criteria": {
+          "label": "Exit criteria notes",
+          "help": "How the run measures up to each exit criterion of the strategy.",
+          "example": "All must-have cases passed; one minor defect is accepted by the Product Owner."
+        },
+        "recommendation": {
+          "label": "Recommendation",
+          "help": "Whether the Feature can go to release. \"Ready\" is not possible while a critical or major defect is open."
+        },
+        "summary": {
+          "label": "Summary",
+          "help": "What was tested, what was found and what is left, for the Product Owner.",
+          "example": "36 of 38 cases passed. DEF-01 was fixed in rc.2 and retested; DEF-02 is minor and accepted."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A QA validation records one test run of a Feature's approved test strategy: the result of every case, the defects found, and whether the Feature is ready to go.",
+        "writer": "Written by a QA Engineer once a story of the Feature has an approved implementation record.",
+        "approver": "Approved by the Product Owner, or by the Sponsor, under the default rules.",
+        "tips": "Import the results of automated cases from the JUnit XML report of your CI. Raise a defect from each failed case. Start another run for another environment or build.",
+        "next": "When the run is approved with \"ready\", the Feature can go into a release."
+      },
+      "tools": {
+        "import": "Import JUnit XML",
+        "imported": "{{cases}} cases filled in from {{tests}} tests.",
+        "importFailed": "The file could not be read as a JUnit XML report.",
+        "unmatched": "Tests that name no case of the strategy: {{count}}",
+        "raiseIntro": "Failed cases without a defect:",
+        "raiseLabel": "Raise a defect",
+        "raise": "Raise a defect for {{case}}"
+      }
     }
   },
   "choices": {
@@ -1635,6 +1725,27 @@
       "functional": "Functional",
       "negative": "Negative",
       "edge": "Edge case"
+    },
+    "test_result": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "blocked": "Blocked",
+      "not_run": "Not run"
+    },
+    "defect_severity": {
+      "critical": "Critical",
+      "major": "Major",
+      "minor": "Minor"
+    },
+    "defect_status": {
+      "open": "Open",
+      "fixed": "Fixed",
+      "accepted": "Accepted"
+    },
+    "qa_recommendation": {
+      "ready": "Ready",
+      "ready_with_known_issues": "Ready with known issues",
+      "not_ready": "Not ready"
     }
   },
   "lists": {
@@ -1873,7 +1984,8 @@
       "technical_spec": "New technical specification",
       "development_preparation": "New development plan",
       "test_strategy": "New test strategy",
-      "implementation": "New implementation record"
+      "implementation": "New implementation record",
+      "qa_validation": "New QA validation"
     },
     "start": {
       "label": "Start from this item",
@@ -1885,7 +1997,8 @@
       "technical_spec": "New technical specification for this Feature",
       "development_preparation": "New development plan for this story",
       "test_strategy": "New test strategy for this Feature",
-      "implementation": "New implementation record for this plan"
+      "implementation": "New implementation record for this plan",
+      "qa_validation": "New test run for this strategy"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -2004,6 +2117,18 @@
       "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
       "deviation_without_component": "A change from the technical specification names no component.",
       "ci_not_passed": "The CI of a merged pull request in the list failed, is still running or is not known."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "The test strategy must be approved.",
+      "case_missing": "A case of the strategy has no row in the results.",
+      "result_missing": "A case has no result.",
+      "case_not_in_strategy": "A result names a case that the approved strategy no longer has.",
+      "failed_without_defect": "A failed case has no defect.",
+      "defect_incomplete": "A defect needs a title, a severity and a status.",
+      "ready_with_open_defect": "The recommendation is \"ready\" while a critical or major defect is open.",
+      "measure_missing": "A non-functional measure of the strategy has no result.",
+      "many_not_run": "More than 10% of the cases were not run.",
+      "target_missed": "A non-functional target was missed."
     }
   },
   "comments": {

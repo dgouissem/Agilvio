@@ -36,6 +36,7 @@ import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
 import { HandoffDialog, type HandoffDialogData } from '../handoff/handoff-dialog';
 import { StageGuide } from '../help/stage-guide';
 import { CopyCasesDialog, type CopyCasesData } from './copy-cases-dialog';
+import { QaTools } from './qa-tools';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 import { NewItemDialog, type NewItemData } from './new-item-dialog';
 
@@ -51,7 +52,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [AdoPanel, CodePanel, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [AdoPanel, CodePanel, QaTools, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })

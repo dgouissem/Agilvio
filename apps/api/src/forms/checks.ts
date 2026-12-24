@@ -48,8 +48,13 @@ export type Condition =
   | { valueIn: string; values: string[] }
   /** At least one row of the table meets every row condition. */
   | { anyRow: string; where: RowCondition[] }
-  /** A value in one table column that is missing from another table's column. */
-  | { columnNotIn: { field: string; column: string }; source: { field: string; column: string } }
+  /**
+   * A value in one table column that is missing from another table's column;
+   * with where, only rows meeting every row condition count (a failed case with no defect, US-1504).
+   */
+  | { columnNotIn: { field: string; column: string }; source: { field: string; column: string }; where?: RowCondition[] }
+  /** More than this share of the table's rows meet every row condition (over 10% of cases not run). */
+  | { rowShareAbove: string; where: RowCondition[]; share: number }
   /** Not every entry of the checklist's company list is ticked. */
   | { checklistIncomplete: string }
   /**
@@ -233,7 +238,13 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   }
   if ('columnNotIn' in c) {
     const known = new Set(rows(value(c.source.field, ctx)).map((r) => normal(r[c.source.column])));
-    return rows(value(c.columnNotIn.field, ctx)).some((r) => !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])));
+    return rows(value(c.columnNotIn.field, ctx)).some(
+      (r) => (c.where ?? []).every((w) => rowHolds(w, r)) && !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])),
+    );
+  }
+  if ('rowShareAbove' in c) {
+    const all = rows(value(c.rowShareAbove, ctx));
+    return all.length > 0 && all.filter((r) => c.where.every((w) => rowHolds(w, r))).length / all.length > c.share;
   }
   if ('checklistIncomplete' in c) {
     const v = value(c.checklistIncomplete, ctx);

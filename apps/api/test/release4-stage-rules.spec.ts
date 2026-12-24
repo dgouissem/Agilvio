@@ -74,20 +74,20 @@ describe('the twelve stages (US-1701)', () => {
   });
 
   it('nothing can be started in a stage whose form is not built yet, and the project page does not offer it', async () => {
-    // Stage 10 has its form since F14.1; stage 11 is next.
-    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.quinn.token)).send({ stage: 'qa_validation', title: 'Test run 1' });
+    // Stages 10 and 11 have their forms since F14.1 and F15.1; stage 12 is next.
+    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.rita.token)).send({ stage: 'acceptance_release', title: 'Release 1' });
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('FORM_NOT_AVAILABLE');
-    const page = await http().get(`/api/v1/projects/${project}`).set(as(people.quinn.token)).expect(200);
-    expect(page.body.permissions.stages.qa_validation).toEqual(expect.arrayContaining(['view', 'comment']));
-    expect(page.body.permissions.stages.qa_validation).not.toContain('create');
+    const page = await http().get(`/api/v1/projects/${project}`).set(as(people.rita.token)).expect(200);
+    expect(page.body.permissions.stages.acceptance_release).toEqual(expect.arrayContaining(['view', 'comment']));
+    expect(page.body.permissions.stages.acceptance_release).not.toContain('create');
   });
 
   it('the dashboard shows the stages whose form is not built yet as coming later', async () => {
     const res = await http().get(`/api/v1/projects/${project}/dashboard`).set(as(people.paula.token)).expect(200);
-    const last = res.body.navigator.slice(-2);
-    expect(last).toEqual(LAST_STAGES.slice(1).map((stage, i) => ({ stage, number: 11 + i, later: true })));
+    expect(res.body.navigator.slice(-1)).toEqual([{ stage: 'acceptance_release', number: 12, later: true }]);
     expect(res.body.navigator[9]).toMatchObject({ stage: 'implementation', number: 10, later: false });
+    expect(res.body.navigator[10]).toMatchObject({ stage: 'qa_validation', number: 11, later: false });
   });
 });
 

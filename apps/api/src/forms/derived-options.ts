@@ -54,6 +54,24 @@ function checkSources(form: FormDefinition): DerivedSource[] {
 const DONE_TASK_STATES = new Set(['closed', 'done', 'completed']);
 
 async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data, itemId?: string): Promise<DerivedOption[]> {
+  if (source === 'strategy_test_cases' || source === 'strategy_measures') {
+    const strategyId = stringOf(data.strategy);
+    if (!strategyId) return [];
+    const strategy = (await approvedData(tx, projectId, 'test_strategy', strategyId))[0];
+    if (!strategy) return [];
+    if (source === 'strategy_test_cases') {
+      return rows(strategy.data.test_cases).flatMap((r) => {
+        const id = stringOf(r.id);
+        return id ? [{ value: id, label: `${id} ${short(stringOf(r.title) ?? '')}`.trim() }] : [];
+      });
+    }
+    const out: DerivedOption[] = [];
+    for (const r of rows(strategy.data.non_functional)) {
+      const measure = stringOf(r.measure);
+      if (measure && !out.some((o) => o.value === measure)) out.push({ value: measure, label: short(`${measure}${stringOf(r.target) ? ` (${r.target})` : ''}`) });
+    }
+    return out;
+  }
   if (source.startsWith('plan_')) {
     return fromPlan(tx, projectId, source, data, itemId);
   }
