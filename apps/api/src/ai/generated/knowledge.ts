@@ -1048,6 +1048,113 @@ export const KNOWLEDGE: KnowledgeSet = {
         "few_negative_cases": "Negative cases cover fewer than half of the stories.",
         "target_untested": "A performance target of the technical specification has no non-functional test."
       }
+    },
+    "implementation": {
+      "title": "Implementation record",
+      "guide": {
+        "purpose": "An implementation record says how one approved development plan was built: its pull requests, changes from the technical specification, the tests added and the Definition of Done.",
+        "writer": "Written by a Developer or a Tech Lead once the development plan is approved.",
+        "approver": "Approved by the Tech Lead, or by the Solution Architect when a Tech Lead wrote it, under the default rules.",
+        "tips": "Link the pull requests in GitHub with the story code in their title or branch, so they are offered here. Explain every task not done and every Done item not ticked.",
+        "next": "When the record is approved, the story is ready for QA validation."
+      },
+      "fields": {
+        "plan": {
+          "label": "Development plan",
+          "help": "The approved development plan this record follows. Its story is the one that was built."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "The pull requests that implement the story. They come from GitHub: those linked to the story, the plan or this record are offered, and the open or merged ones are filled in when the record starts. To add another, link it in the Code panel first. At least one must be merged.",
+          "example": "acme-bank/mobile-app#42 Upload ID document (merged) | Main change",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Note"
+          }
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "The Git branch the work was done on, from the plan.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "What was built",
+          "help": "What the code now does, in a few sentences, for the QA engineer and the Product Owner.",
+          "example": "Customers can take or choose a photo of their ID card; the app compresses it and sends it to the ID-check service, which answers within 10 seconds."
+        },
+        "open_tasks": {
+          "label": "Tasks not done on the board",
+          "help": "Tasks of the plan that are not Closed or Done on the Azure DevOps board are listed by the checks. Explain each one here.",
+          "example": "TSK-04 | Moved to the next story with the Product Owner's agreement",
+          "columns": {
+            "task": "Task",
+            "reason": "Why it is not done"
+          }
+        },
+        "deviations": {
+          "label": "Changes from the technical specification",
+          "help": "Anything built differently from the approved technical specification: the component, what changed and why.",
+          "example": "TS-0001/CMP-02 | Images are compressed on the phone, not on the server | Faster upload on slow networks",
+          "columns": {
+            "component": "Component",
+            "change": "What changed",
+            "reason": "Why"
+          }
+        },
+        "tests_added": {
+          "label": "Automated tests added",
+          "help": "The unit, integration or end-to-end tests added or changed for this story.",
+          "example": "Unit tests for the compression and the upload endpoint; one end-to-end test for the happy path."
+        },
+        "coverage_report": {
+          "label": "Coverage report",
+          "help": "An optional link to the test coverage report.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Starts from the plan. Tick each item met; an item left unticked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not ticked",
+          "help": "For each unticked item, say why.",
+          "example": "Documentation updated | No user-facing change",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          }
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "Problems the team knows about and will fix later, with their impact.",
+          "example": "Very large photos take 15 seconds | Low | Story US-0051",
+          "columns": {
+            "issue": "Issue",
+            "impact": "Impact",
+            "follow_up": "Follow-up"
+          }
+        },
+        "release_notes_hint": {
+          "label": "For the release notes",
+          "help": "One sentence on what a user will notice.",
+          "example": "You can now upload a photo of your ID card in the app."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "plan_not_approved": "The development plan must be approved.",
+        "no_merged_pull_request": "No pull request in the list is merged yet.",
+        "pull_request_unlinked": "A pull request is no longer linked to the story, the plan or this record.",
+        "task_not_done": "A task of the plan is not done on the board and is not explained.",
+        "task_reason_missing": "A task not done needs a reason.",
+        "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
+        "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
+        "deviation_without_component": "A change from the technical specification names no component."
+      }
     }
   },
   "fr": {
@@ -2094,6 +2201,113 @@ export const KNOWLEDGE: KnowledgeSet = {
         "case_incomplete": "Un cas de test n’a pas d’étapes ou pas de résultat attendu.",
         "few_negative_cases": "Les cas négatifs couvrent moins de la moitié des stories.",
         "target_untested": "Un objectif de performance de la spécification technique n’a aucun test non fonctionnel."
+      }
+    },
+    "implementation": {
+      "title": "Dossier de réalisation",
+      "guide": {
+        "purpose": "Un dossier de réalisation dit comment un plan de développement approuvé a été réalisé : ses pull requests, les écarts par rapport à la spécification technique, les tests ajoutés et la Definition of Done.",
+        "writer": "Rédigé par un Développeur ou un Tech Lead une fois le plan de développement approuvé.",
+        "approver": "Approuvé par le Tech Lead, ou par l’Architecte solution quand un Tech Lead l’a rédigé, selon les règles par défaut.",
+        "tips": "Mettez le code de l’histoire dans le titre ou la branche des pull requests GitHub, pour qu’elles soient proposées ici. Expliquez chaque tâche non terminée et chaque élément de la Definition of Done non coché.",
+        "next": "Quand le dossier est approuvé, l’histoire est prête pour la validation QA."
+      },
+      "fields": {
+        "plan": {
+          "label": "Plan de développement",
+          "help": "Le plan de développement approuvé que ce dossier suit. Son histoire est celle qui a été réalisée."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "Les pull requests qui réalisent l’histoire. Elles viennent de GitHub : celles liées à l’histoire, au plan ou à ce dossier sont proposées, et celles ouvertes ou fusionnées sont remplies au démarrage du dossier. Pour en ajouter une autre, liez-la d’abord dans le panneau Code. Au moins une doit être fusionnée.",
+          "example": "acme-bank/mobile-app#42 Envoi de la pièce d’identité (merged) | Changement principal",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Note"
+          }
+        },
+        "branch": {
+          "label": "Branche",
+          "help": "La branche Git du travail, reprise du plan.",
+          "example": "feature/US-0042-envoi-piece"
+        },
+        "summary": {
+          "label": "Ce qui a été réalisé",
+          "help": "Ce que fait maintenant le code, en quelques phrases, pour l’ingénieur QA et le Product Owner.",
+          "example": "Le client prend ou choisit une photo de sa carte d’identité ; l’application la compresse et l’envoie au service de vérification, qui répond en moins de 10 secondes."
+        },
+        "open_tasks": {
+          "label": "Tâches non terminées sur le tableau",
+          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau Azure DevOps. Expliquez chacune ici.",
+          "example": "TSK-04 | Reportée à l’histoire suivante avec l’accord du Product Owner",
+          "columns": {
+            "task": "Tâche",
+            "reason": "Pourquoi elle n’est pas terminée"
+          }
+        },
+        "deviations": {
+          "label": "Écarts par rapport à la spécification technique",
+          "help": "Tout ce qui a été réalisé autrement que dans la spécification technique approuvée : le composant, ce qui a changé et pourquoi.",
+          "example": "TS-0001/CMP-02 | Les images sont compressées sur le téléphone, pas sur le serveur | Envoi plus rapide sur les réseaux lents",
+          "columns": {
+            "component": "Composant",
+            "change": "Ce qui a changé",
+            "reason": "Pourquoi"
+          }
+        },
+        "tests_added": {
+          "label": "Tests automatisés ajoutés",
+          "help": "Les tests unitaires, d’intégration ou de bout en bout ajoutés ou modifiés pour cette histoire.",
+          "example": "Tests unitaires de la compression et du point d’envoi ; un test de bout en bout du parcours nominal."
+        },
+        "coverage_report": {
+          "label": "Rapport de couverture",
+          "help": "Un lien facultatif vers le rapport de couverture des tests.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Reprise du plan. Cochez chaque élément atteint ; un élément non coché demande une raison ci-dessous."
+        },
+        "dod_exceptions": {
+          "label": "Éléments de la Definition of Done non cochés",
+          "help": "Pour chaque élément non coché, dites pourquoi.",
+          "example": "Documentation à jour | Aucun changement visible pour l’utilisateur",
+          "columns": {
+            "item": "Élément",
+            "reason": "Raison"
+          }
+        },
+        "known_issues": {
+          "label": "Problèmes connus",
+          "help": "Les problèmes connus de l’équipe, à corriger plus tard, avec leur impact.",
+          "example": "Les très grandes photos prennent 15 secondes | Faible | Histoire US-0051",
+          "columns": {
+            "issue": "Problème",
+            "impact": "Impact",
+            "follow_up": "Suite"
+          }
+        },
+        "release_notes_hint": {
+          "label": "Pour les notes de version",
+          "help": "Une phrase sur ce que l’utilisateur verra.",
+          "example": "Vous pouvez maintenant envoyer une photo de votre carte d’identité dans l’application."
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou liez des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "plan_not_approved": "Le plan de développement doit être approuvé.",
+        "no_merged_pull_request": "Aucune pull request de la liste n’est encore fusionnée.",
+        "pull_request_unlinked": "Une pull request n’est plus liée à l’histoire, au plan ou à ce dossier.",
+        "task_not_done": "Une tâche du plan n’est pas terminée sur le tableau et n’est pas expliquée.",
+        "task_reason_missing": "Une tâche non terminée demande une raison.",
+        "done_unexplained": "Un élément de la Definition of Done n’est pas coché et n’a pas de raison.",
+        "component_not_in_spec": "Un écart nomme un composant que la spécification technique approuvée n’a plus.",
+        "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant."
       }
     }
   }

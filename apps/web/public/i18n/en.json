@@ -1429,6 +1429,102 @@
         "tips": "Give every acceptance criterion at least one case, and add negative cases (what must be refused) for at least half of the stories.",
         "next": "When the strategy is approved, the team runs its cases in the test environments, starting with the highest priority."
       }
+    },
+    "implementation": {
+      "title": "Implementation record",
+      "fields": {
+        "plan": {
+          "label": "Development plan",
+          "help": "The approved development plan this record follows. Its story is the one that was built."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "The pull requests that implement the story. They come from GitHub: those linked to the story, the plan or this record are offered, and the open or merged ones are filled in when the record starts. To add another, link it in the Code panel first. At least one must be merged.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Note"
+          },
+          "example": "acme-bank/mobile-app#42 Upload ID document (merged) | Main change"
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "The Git branch the work was done on, from the plan.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "What was built",
+          "help": "What the code now does, in a few sentences, for the QA engineer and the Product Owner.",
+          "example": "Customers can take or choose a photo of their ID card; the app compresses it and sends it to the ID-check service, which answers within 10 seconds."
+        },
+        "open_tasks": {
+          "label": "Tasks not done on the board",
+          "help": "Tasks of the plan that are not Closed or Done on the Azure DevOps board are listed by the checks. Explain each one here.",
+          "columns": {
+            "task": "Task",
+            "reason": "Why it is not done"
+          },
+          "example": "TSK-04 | Moved to the next story with the Product Owner's agreement"
+        },
+        "deviations": {
+          "label": "Changes from the technical specification",
+          "help": "Anything built differently from the approved technical specification: the component, what changed and why.",
+          "columns": {
+            "component": "Component",
+            "change": "What changed",
+            "reason": "Why"
+          },
+          "example": "TS-0001/CMP-02 | Images are compressed on the phone, not on the server | Faster upload on slow networks"
+        },
+        "tests_added": {
+          "label": "Automated tests added",
+          "help": "The unit, integration or end-to-end tests added or changed for this story.",
+          "example": "Unit tests for the compression and the upload endpoint; one end-to-end test for the happy path."
+        },
+        "coverage_report": {
+          "label": "Coverage report",
+          "help": "An optional link to the test coverage report.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Starts from the plan. Tick each item met; an item left unticked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not ticked",
+          "help": "For each unticked item, say why.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Documentation updated | No user-facing change"
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "Problems the team knows about and will fix later, with their impact.",
+          "columns": {
+            "issue": "Issue",
+            "impact": "Impact",
+            "follow_up": "Follow-up"
+          },
+          "example": "Very large photos take 15 seconds | Low | Story US-0051"
+        },
+        "release_notes_hint": {
+          "label": "For the release notes",
+          "help": "One sentence on what a user will notice.",
+          "example": "You can now upload a photo of your ID card in the app."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "An implementation record says how one approved development plan was built: its pull requests, changes from the technical specification, the tests added and the Definition of Done.",
+        "writer": "Written by a Developer or a Tech Lead once the development plan is approved.",
+        "approver": "Approved by the Tech Lead, or by the Solution Architect when a Tech Lead wrote it, under the default rules.",
+        "tips": "Link the pull requests in GitHub with the story code in their title or branch, so they are offered here. Explain every task not done and every Done item not ticked.",
+        "next": "When the record is approved, the story is ready for QA validation."
+      }
     }
   },
   "choices": {
@@ -1776,7 +1872,8 @@
       "ux_ui_design": "New UX/UI design",
       "technical_spec": "New technical specification",
       "development_preparation": "New development plan",
-      "test_strategy": "New test strategy"
+      "test_strategy": "New test strategy",
+      "implementation": "New implementation record"
     },
     "start": {
       "label": "Start from this item",
@@ -1787,7 +1884,8 @@
       "ux_ui_design": "New design for this Feature",
       "technical_spec": "New technical specification for this Feature",
       "development_preparation": "New development plan for this story",
-      "test_strategy": "New test strategy for this Feature"
+      "test_strategy": "New test strategy for this Feature",
+      "implementation": "New implementation record for this plan"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -1895,6 +1993,16 @@
       "case_incomplete": "A test case has no steps or no expected result.",
       "few_negative_cases": "Negative cases cover fewer than half of the stories.",
       "target_untested": "A performance target of the technical specification has no non-functional test."
+    },
+    "implementation": {
+      "plan_not_approved": "The development plan must be approved.",
+      "no_merged_pull_request": "No pull request in the list is merged yet.",
+      "pull_request_unlinked": "A pull request is no longer linked to the story, the plan or this record.",
+      "task_not_done": "A task of the plan is not done on the board and is not explained.",
+      "task_reason_missing": "A task not done needs a reason.",
+      "done_unexplained": "A Definition of Done item is not ticked and has no reason.",
+      "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
+      "deviation_without_component": "A change from the technical specification names no component."
     }
   },
   "comments": {

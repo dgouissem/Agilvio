@@ -1429,6 +1429,102 @@
         "tips": "Donnez au moins un cas à chaque critère d’acceptation, et ajoutez des cas négatifs (ce qui doit être refusé) pour au moins la moitié des stories.",
         "next": "Une fois la stratégie approuvée, l’équipe exécute ses cas dans les environnements de test, en commençant par la priorité la plus haute."
       }
+    },
+    "implementation": {
+      "title": "Dossier de réalisation",
+      "fields": {
+        "plan": {
+          "label": "Plan de développement",
+          "help": "Le plan de développement approuvé que ce dossier suit. Son histoire est celle qui a été réalisée."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "Les pull requests qui réalisent l’histoire. Elles viennent de GitHub : celles liées à l’histoire, au plan ou à ce dossier sont proposées, et celles ouvertes ou fusionnées sont remplies au démarrage du dossier. Pour en ajouter une autre, liez-la d’abord dans le panneau Code. Au moins une doit être fusionnée.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Note"
+          },
+          "example": "acme-bank/mobile-app#42 Envoi de la pièce d’identité (merged) | Changement principal"
+        },
+        "branch": {
+          "label": "Branche",
+          "help": "La branche Git du travail, reprise du plan.",
+          "example": "feature/US-0042-envoi-piece"
+        },
+        "summary": {
+          "label": "Ce qui a été réalisé",
+          "help": "Ce que fait maintenant le code, en quelques phrases, pour l’ingénieur QA et le Product Owner.",
+          "example": "Le client prend ou choisit une photo de sa carte d’identité ; l’application la compresse et l’envoie au service de vérification, qui répond en moins de 10 secondes."
+        },
+        "open_tasks": {
+          "label": "Tâches non terminées sur le tableau",
+          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau Azure DevOps. Expliquez chacune ici.",
+          "columns": {
+            "task": "Tâche",
+            "reason": "Pourquoi elle n’est pas terminée"
+          },
+          "example": "TSK-04 | Reportée à l’histoire suivante avec l’accord du Product Owner"
+        },
+        "deviations": {
+          "label": "Écarts par rapport à la spécification technique",
+          "help": "Tout ce qui a été réalisé autrement que dans la spécification technique approuvée : le composant, ce qui a changé et pourquoi.",
+          "columns": {
+            "component": "Composant",
+            "change": "Ce qui a changé",
+            "reason": "Pourquoi"
+          },
+          "example": "TS-0001/CMP-02 | Les images sont compressées sur le téléphone, pas sur le serveur | Envoi plus rapide sur les réseaux lents"
+        },
+        "tests_added": {
+          "label": "Tests automatisés ajoutés",
+          "help": "Les tests unitaires, d’intégration ou de bout en bout ajoutés ou modifiés pour cette histoire.",
+          "example": "Tests unitaires de la compression et du point d’envoi ; un test de bout en bout du parcours nominal."
+        },
+        "coverage_report": {
+          "label": "Rapport de couverture",
+          "help": "Un lien facultatif vers le rapport de couverture des tests.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Reprise du plan. Cochez chaque élément atteint ; un élément non coché demande une raison ci-dessous."
+        },
+        "dod_exceptions": {
+          "label": "Éléments de la Definition of Done non cochés",
+          "help": "Pour chaque élément non coché, dites pourquoi.",
+          "columns": {
+            "item": "Élément",
+            "reason": "Raison"
+          },
+          "example": "Documentation à jour | Aucun changement visible pour l’utilisateur"
+        },
+        "known_issues": {
+          "label": "Problèmes connus",
+          "help": "Les problèmes connus de l’équipe, à corriger plus tard, avec leur impact.",
+          "columns": {
+            "issue": "Problème",
+            "impact": "Impact",
+            "follow_up": "Suite"
+          },
+          "example": "Les très grandes photos prennent 15 secondes | Faible | Histoire US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Pour les notes de version",
+          "help": "Une phrase sur ce que l’utilisateur verra.",
+          "example": "Vous pouvez maintenant envoyer une photo de votre carte d’identité dans l’application."
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou liez des documents externes."
+        }
+      },
+      "guide": {
+        "purpose": "Un dossier de réalisation dit comment un plan de développement approuvé a été réalisé : ses pull requests, les écarts par rapport à la spécification technique, les tests ajoutés et la Definition of Done.",
+        "writer": "Rédigé par un Développeur ou un Tech Lead une fois le plan de développement approuvé.",
+        "approver": "Approuvé par le Tech Lead, ou par l’Architecte solution quand un Tech Lead l’a rédigé, selon les règles par défaut.",
+        "tips": "Mettez le code de l’histoire dans le titre ou la branche des pull requests GitHub, pour qu’elles soient proposées ici. Expliquez chaque tâche non terminée et chaque élément de la Definition of Done non coché.",
+        "next": "Quand le dossier est approuvé, l’histoire est prête pour la validation QA."
+      }
     }
   },
   "choices": {
@@ -1776,7 +1872,8 @@
       "ux_ui_design": "Nouveau design UX/UI",
       "technical_spec": "Nouvelle spécification technique",
       "development_preparation": "Nouveau plan de développement",
-      "test_strategy": "Nouvelle stratégie de test"
+      "test_strategy": "Nouvelle stratégie de test",
+      "implementation": "Nouveau dossier de réalisation"
     },
     "start": {
       "label": "Démarrer depuis cet élément",
@@ -1787,7 +1884,8 @@
       "ux_ui_design": "Nouveau design pour cette Feature",
       "technical_spec": "Nouvelle spécification technique pour cette Feature",
       "development_preparation": "Nouveau plan de développement pour cette story",
-      "test_strategy": "Nouvelle stratégie de test pour cette Feature"
+      "test_strategy": "Nouvelle stratégie de test pour cette Feature",
+      "implementation": "Nouveau dossier de réalisation pour ce plan"
     },
     "derived": {
       "gone": "(plus proposé)",
@@ -1895,6 +1993,16 @@
       "case_incomplete": "Un cas de test n’a pas d’étapes ou pas de résultat attendu.",
       "few_negative_cases": "Les cas négatifs couvrent moins de la moitié des stories.",
       "target_untested": "Un objectif de performance de la spécification technique n’a aucun test non fonctionnel."
+    },
+    "implementation": {
+      "plan_not_approved": "Le plan de développement doit être approuvé.",
+      "no_merged_pull_request": "Aucune pull request de la liste n’est encore fusionnée.",
+      "pull_request_unlinked": "Une pull request n’est plus liée à l’histoire, au plan ou à ce dossier.",
+      "task_not_done": "Une tâche du plan n’est pas terminée sur le tableau et n’est pas expliquée.",
+      "task_reason_missing": "Une tâche non terminée demande une raison.",
+      "done_unexplained": "Un élément de la Definition of Done n’est pas coché et n’a pas de raison.",
+      "component_not_in_spec": "Un écart nomme un composant que la spécification technique approuvée n’a plus.",
+      "deviation_without_component": "Un écart par rapport à la spécification technique ne nomme aucun composant."
     }
   },
   "comments": {
