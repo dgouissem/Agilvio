@@ -73,6 +73,48 @@
         </table>
       }
 
+      @if (d.casesToReview?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.casesToReview.title', { count: d.casesToReview!.length }) }}</strong>
+          <ul>
+            @for (c of d.casesToReview; track c.id) {
+              <li>{{ c.id }} {{ c.title }} ({{ c.criterion }})</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.casesToReview.hint') }}</p>
+        </div>
+      }
+
+      @if (d.testCoverage?.length) {
+        <h3>{{ t('trace.testCoverage.title') }}</h3>
+        <table class="coverage">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('trace.testCoverage.criterion') }}</th>
+              <th scope="col">{{ t('trace.testCoverage.cases') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of d.testCoverage; track r.id) {
+              <tr>
+                <td>{{ r.id }}: {{ r.text ?? t('trace.testCoverage.dropped') }}</td>
+                <td>
+                  @for (c of r.cases; track c.itemId + c.id) {
+                    <a class="cmp" [routerLink]="['/projects', d.item.projectId, 'items', c.itemId]"
+                      >{{ c.itemCode }} {{ c.id }} {{ c.title }}@if (c.toReview) {
+                        <span class="review"> ({{ t('trace.testCoverage.toReview') }})</span>
+                      }</a
+                    >
+                  } @empty {
+                    <span class="none">{{ t('trace.testCoverage.none') }}</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
       @if (d.storiesWithoutDesign?.length) {
         <div class="uncovered" role="status">
           <strong>{{ t('trace.withoutDesign.title', { count: d.storiesWithoutDesign!.length }) }}</strong>

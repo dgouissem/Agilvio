@@ -491,8 +491,8 @@ model Notification {
   tenantId   String    @map("tenant_id") @db.Uuid
   userId     String    @map("user_id") @db.Uuid
   /// mention, review_requested, review_invited, review_reminder,
-  /// item_approved, item_changes_requested, item_rejected, ado_edit or
-  /// requirement_uncovered
+  /// item_approved, item_changes_requested, item_rejected, ado_edit,
+  /// requirement_uncovered or criterion_changed
   kind       String
   actorId    String    @map("actor_id") @db.Uuid
   itemId     String?   @map("item_id") @db.Uuid

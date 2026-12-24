@@ -16,6 +16,7 @@ export const NOTIFICATION_KINDS = [
   'mention',
   'ado_edit',
   'requirement_uncovered',
+  'criterion_changed',
 ];
 
 /** US-316: which notifications also come by email, for the active company. In-app ones are always on. */

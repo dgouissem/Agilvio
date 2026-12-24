@@ -135,7 +135,7 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
  * The latest approved version of each item of a stage (or of one item),
  * oldest code first.
  */
-async function approvedData(tx: Tx, projectId: string, stage: string, itemId?: string) {
+export async function approvedData(tx: Tx, projectId: string, stage: string, itemId?: string) {
   const items = await tx.item.findMany({
     where: { projectId, stage, ...(itemId ? { id: itemId } : {}) },
     select: {

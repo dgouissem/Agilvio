@@ -1904,7 +1904,8 @@
     "settingsLink": "Paramètres des e-mails",
     "unread": "non lue(s)",
     "ado_edit": "{{code}} a été modifié dans Azure DevOps",
-    "requirement_uncovered": "{{code}} ne couvre pas une nouvelle exigence"
+    "requirement_uncovered": "{{code}} ne couvre pas une nouvelle exigence",
+    "criterion_changed": "{{code}} a des cas de test à revoir"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -2065,7 +2066,8 @@
       "item_rejected": "Un élément que vous avez rédigé est rejeté",
       "mention": "Quelqu'un vous mentionne dans un commentaire",
       "ado_edit": "Un élément dont vous êtes responsable est modifié dans Azure DevOps",
-      "requirement_uncovered": "Une nouvelle exigence approuvée n’est pas couverte par une spécification technique dont vous êtes responsable, ou construite sur votre spécification fonctionnelle"
+      "requirement_uncovered": "Une nouvelle exigence approuvée n’est pas couverte par une spécification technique dont vous êtes responsable, ou construite sur votre spécification fonctionnelle",
+      "criterion_changed": "Une user story modifie un critère d’acceptation que des cas de test d’une stratégie dont vous êtes responsable vérifient"
     }
   },
   "records": {
@@ -2298,6 +2300,18 @@
     "notCovered": {
       "title": "Exigences approuvées couvertes par aucun composant : {{count}}",
       "hint": "Ajoutez un composant, ou choisissez ces exigences pour un composant existant, et soumettez une nouvelle version."
+    },
+    "testCoverage": {
+      "title": "Couverture de test",
+      "criterion": "Critère d’acceptation",
+      "cases": "Cas de test qui le vérifient",
+      "none": "Aucun cas de test",
+      "toReview": "à revoir",
+      "dropped": "n’est plus dans la story approuvée"
+    },
+    "casesToReview": {
+      "title": "Cas de test à revoir : {{count}}",
+      "hint": "Une version approuvée de la story a modifié ou retiré le critère que ces cas vérifient. Mettez-les à jour et soumettez une nouvelle version de cette stratégie."
     }
   },
   "exports": {

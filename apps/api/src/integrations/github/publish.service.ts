@@ -13,6 +13,8 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { ExportsService } from '../../exports/exports.service.js';
 import type { ExportInput, Language } from '../../exports/model.js';
 import { LATEST_TEMPLATE } from '../../exports/templates/index.js';
+import { renderTestCases } from '../../exports/test-cases.js';
+import { approvedData, criteriaOf } from '../../forms/derived-options.js';
 import { ListsService } from '../../forms/lists.service.js';
 import { APP_CONFIG, GITHUB_CLIENT, PROMPT_LIBRARY } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
@@ -116,13 +118,15 @@ export class GitHubPublishService {
       const item = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, code: true, title: true, ownerId: true, stage: true } });
       if (!item) return null;
       const version = await tx.itemVersion.findFirst({ where: { itemId: item.id, status: 'approved' }, orderBy: { number: 'desc' } });
-      if (!version) return { item, version: null, content: '' };
+      if (!version) return { item, version: null, content: '', file: null };
       const [project, tenant] = await Promise.all([
         tx.project.findUniqueOrThrow({ where: { id: job.projectId }, select: { key: true, name: true, language: true } }),
         tx.tenantSettings.findUnique({ where: { tenantId: ctx.tenantId }, select: { productName: true, defaultLanguage: true } }),
       ]);
-      const described = await this.exports.describe(tx, item, item.stage as Stage, version, await this.lists.read(tx));
       const language: Language = project.language ?? tenant?.defaultLanguage ?? version.contentLanguage;
+      // US-1207: a test strategy publishes its Feature's TEST_CASES.md.
+      if (item.stage === 'test_strategy') return { item, version, ...(await testCasesFile(tx, job.projectId, item, version, language)) };
+      const described = await this.exports.describe(tx, item, item.stage as Stage, version, await this.lists.read(tx));
       // Fixed inputs only (no "now"), so the same version always gives the same file (US-704).
       const input: ExportInput = {
         scope: 'item',
@@ -134,16 +138,16 @@ export class GitHubPublishService {
         exportedBy: tenant?.productName ?? 'Delivery Platform (pilot)',
         items: [described],
       };
-      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE) };
+      return { item, version, content: LATEST_TEMPLATE.render(input, LATEST_TEMPLATE), file: null as string | null };
     });
     if (!doc) throw new SyncError('NO_ITEM', 'The item no longer exists.', false);
     // Reopened and not approved again: nothing is published, the last approved file stays.
     if (!doc.version) return { skipped: 'not_approved' };
 
-    // Stages 6 to 9 get their folders with F13.3; until then nothing is published for them.
+    // Stages 6 to 9 get their folders with F13.3; until then nothing is published for them but test cases.
     const stageFolder = STAGE_FOLDERS[doc.item.stage as keyof typeof STAGE_FOLDERS] as string | undefined;
-    if (!stageFolder) return { skipped: 'no_stage_folder' };
-    const path = `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
+    if (!stageFolder && !doc.file) return { skipped: 'no_stage_folder' };
+    const path = doc.file ? `${mapping.folder}/${doc.file}` : `${mapping.folder}/${stageFolder}/${doc.item.code}.md`;
     const method = methodOf(settings);
     const write = await this.write(settings.installationId, mapping.repositoryFullName, mapping.branch, method, {
       branch: itemBranch(doc.item.code),
@@ -407,3 +411,33 @@ export function methodOf(settings: GitHubSettings): PublishMethod {
 }
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim().slice(0, 120);
+
+/** Where a Feature's approved test cases go (US-1207), under the project's folder. */
+export const TEST_CASES_FOLDER = '09-test-strategy';
+
+/** US-1207: the Feature's TEST_CASES.md from an approved test strategy version, with the criteria's approved words. */
+async function testCasesFile(
+  tx: Tx,
+  projectId: string,
+  item: { code: string; title: string },
+  version: { number: number; data: unknown; decidedAt: Date | null; createdAt: Date },
+  language: Language,
+) {
+  const data = (version.data ?? {}) as Record<string, unknown>;
+  const featureId = typeof data.feature === 'string' ? data.feature : null;
+  const feature = featureId ? await tx.item.findFirst({ where: { id: featureId, projectId }, select: { code: true, title: true } }) : null;
+  if (!feature) throw new SyncError('NO_FEATURE', 'The test strategy names no Feature of this project.', false);
+  const criteria: Record<string, string> = {};
+  for (const story of await approvedData(tx, projectId, 'user_story')) {
+    if (story.data.parent_feature !== featureId) continue;
+    criteriaOf(story.data).forEach((t, i) => (criteria[`${story.code}/AC-${i + 1}`] = t));
+  }
+  const content = renderTestCases({
+    language,
+    labels: LATEST_TEMPLATE.labels[language],
+    feature,
+    strategy: { code: item.code, title: item.title, version: version.number, approvedAt: version.decidedAt ?? version.createdAt, data },
+    criteria,
+  });
+  return { content, file: `${TEST_CASES_FOLDER}/${feature.code}/TEST_CASES.md` };
+}

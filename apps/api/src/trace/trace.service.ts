@@ -9,6 +9,7 @@ import { ItemsService } from '../items/items.service.js';
 import { parentIds } from '../items/parents.js';
 import { approvedSpecsOf, requirementCoverage, uncoveredBy } from './coverage.js';
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
+import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
 
@@ -111,9 +112,37 @@ export class TraceService {
             ? []
             : null;
 
+      // F12.2: on a story, the test cases checking each of its acceptance
+      // criteria (US-1205); on a test strategy, its cases whose criterion an
+      // approved story version changed since the strategy was approved (US-1206).
+      let testCoverageOf: ReturnType<typeof testCoverage> | null = null;
+      let toReview: ReturnType<typeof casesToReview> | null = null;
+      if (self.stage === 'user_story' || self.stage === 'test_strategy') {
+        const strategyItems = [...all.values()].filter((i) => i.stage === 'test_strategy' && (self.stage === 'user_story' || i.id === self.id));
+        const baselines = await strategyBaselines(tx, strategyItems.map((i) => i.id));
+        const strategies: StrategyItem[] = strategyItems.map((i) => ({ ...i, baseline: baselines.get(i.id)! }));
+        if (self.stage === 'user_story') {
+          const versions = (await storyVersions(tx, [self.id])).get(self.id) ?? [];
+          const approved = versions.filter((v) => v.decidedAt).sort((a, b) => b.number - a.number)[0];
+          testCoverageOf = testCoverage({ code: self.code, data: approved?.data ?? self.data }, strategies, criterionChanges(versions));
+        } else {
+          const storyCodes = new Set(
+            (Array.isArray(self.data.test_cases) ? (self.data.test_cases as Data[]) : [])
+              .map((r) => (typeof r?.criterion === 'string' ? r.criterion.split('/AC-')[0] : ''))
+              .filter(Boolean),
+          );
+          const stories = [...all.values()].filter((i) => i.stage === 'user_story' && storyCodes.has(i.code));
+          const versions = await storyVersions(tx, stories.map((i) => i.id));
+          const changes = new Map(stories.map((i) => [i.code, criterionChanges(versions.get(i.id) ?? [])]));
+          toReview = casesToReview(strategies[0]!, changes);
+        }
+      }
+
       return {
         item: node(self),
         coverage,
+        testCoverage: testCoverageOf,
+        casesToReview: toReview,
         uncoveredRequirements,
         up,
         down,
