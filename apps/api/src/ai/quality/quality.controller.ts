@@ -65,6 +65,13 @@ export class AiQualityController {
     return this.quality.summariseComments(ctx, projectId, itemId, body);
   }
 
+  @Post('test-run-summary')
+  @HttpCode(200)
+  @Requires({ on: 'project', action: 'view' })
+  runSummary(@Ctx() ctx: TenantContext, @Param('id', ParseUUIDPipe) projectId: string, @Param('itemId', ParseUUIDPipe) itemId: string, @Body() body: unknown) {
+    return this.quality.summariseTestRun(ctx, projectId, itemId, body);
+  }
+
   @Post('explain-checks')
   @HttpCode(200)
   @Requires({ on: 'project', action: 'view' })

@@ -119,6 +119,15 @@ export interface AiCommentSummary {
   usage: AiUsage;
 }
 
+/** US-1709: a test run in short; read-only. */
+export interface AiTestRunSummary {
+  summary: string;
+  failed: { case: string; defect?: string; text: string }[];
+  atRisk: { story: string; text: string }[];
+  retest: { case: string; text: string }[];
+  usage: AiUsage;
+}
+
 export type ImproveMode = 'clearer' | 'shorter' | 'more_precise';
 
 export interface AiReportLine {
@@ -264,6 +273,11 @@ export class AiApi {
   /** US-513 */
   summariseComments(projectId: string, itemId: string, language: string) {
     return firstValueFrom(this.http.post<AiCommentSummary>(this.itemUrl(projectId, itemId, 'comments-summary'), { language }));
+  }
+
+  /** US-1709 */
+  testRunSummary(projectId: string, itemId: string, language: string) {
+    return firstValueFrom(this.http.post<AiTestRunSummary>(this.itemUrl(projectId, itemId, 'test-run-summary'), { language }));
   }
 
   /** US-514 */

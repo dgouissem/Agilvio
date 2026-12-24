@@ -132,7 +132,9 @@
     "LINK_NOT_SAVED": "Save the link in the form before checking it.",
     "NOT_A_TEST_STRATEGY": "Test cases can only be proposed for a test strategy.",
     "STORY_NOT_IN_FEATURE": "This story is not an approved story of the Feature.",
-    "NO_CRITERIA": "The approved stories have no acceptance criteria to write cases for yet."
+    "NO_CRITERIA": "The approved stories have no acceptance criteria to write cases for yet.",
+    "NOT_A_TEST_RUN": "Only a QA validation can be summarised this way.",
+    "NO_RESULTS": "The test run has no results yet."
   },
   "shell": {
     "company": "Company",
@@ -3075,6 +3077,19 @@
       "priority": "priority {{n}}",
       "expected": "Expected: {{text}}",
       "add": "Add ticked cases ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Release notes",
+      "hint": "AI drafts the notes from the approved stories, implementation records and test runs of the chosen Features. Nothing changes until you accept it.",
+      "button": "Draft the release notes"
+    },
+    "runSummary": {
+      "button": "Summarise this test run",
+      "title": "Test run summary",
+      "failed": "What failed",
+      "atRisk": "Stories at risk",
+      "retest": "What to retest",
+      "unchanged": "This summary changes no result. Check it against the run before you rely on it."
     }
   },
   "handoff": {

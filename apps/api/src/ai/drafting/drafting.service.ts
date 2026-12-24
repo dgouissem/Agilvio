@@ -40,6 +40,9 @@ const RELATED: Partial<Record<Stage, Stage[]>> = {
   technical_spec: ['functional_spec', 'user_story'],
   development_preparation: ['technical_spec'],
   test_strategy: ['user_story', 'technical_spec'],
+  // Release 4 (US-1707): what was specified for the record, what is tested for the run.
+  implementation: ['technical_spec'],
+  qa_validation: ['user_story'],
 };
 
 export const IMPROVE_MODES = ['clearer', 'shorter', 'more_precise'] as const;
@@ -680,8 +683,15 @@ export class AiDraftingService {
    * only, like the parents.
    */
   async relatedMaterial(ctx: TenantContext, projectId: string, stage: Stage, data: Record<string, unknown>, have: AiItemMaterial[] = []) {
-    // A development plan reaches its Feature through its approved story (one of the parents).
-    const holder = stage === 'development_preparation' ? have.find((p) => p.source.id === data.story)?.data.parent_feature : data.feature;
+    if (stage === 'acceptance_release') return this.releaseMaterial(ctx, projectId, data, have);
+    // A development plan or implementation record reaches its Feature through
+    // its approved story; a test run through its approved strategy (parents).
+    const holder =
+      stage === 'development_preparation' || stage === 'implementation'
+        ? have.find((p) => p.stage === 'user_story')?.data.parent_feature
+        : stage === 'qa_validation'
+          ? have.find((p) => p.stage === 'test_strategy')?.data.feature
+          : data.feature;
     const featureId = typeof holder === 'string' ? holder : null;
     const wanted = RELATED[stage];
     if (!featureId || !wanted) return [];
@@ -696,6 +706,36 @@ export class AiDraftingService {
         }
       }
       return out;
+    });
+    const seen = new Set(have.map((p) => p.source.id));
+    const out: (AiItemMaterial & { code: string })[] = [];
+    for (const id of ids) {
+      if (seen.has(id) || have.length + out.length >= MAX_SOURCES) continue;
+      seen.add(id);
+      const m = await this.ai.itemMaterial(ctx, projectId, id, { approvedOnly: true });
+      out.push({ ...m, code: m.source.code ?? '' });
+    }
+    return out;
+  }
+
+  /**
+   * US-1708: what a release's notes are written from: its approved Features
+   * (picked by code), their approved stories and implementation records, and
+   * the approved test runs of their strategies (defects and known issues).
+   */
+  private async releaseMaterial(ctx: TenantContext, projectId: string, data: Record<string, unknown>, have: AiItemMaterial[]) {
+    const codes = Array.isArray(data.features) ? data.features.filter((c): c is string => typeof c === 'string') : [];
+    if (!codes.length) return [];
+    const ids = await this.db.withTenant(ctx, async (tx) => {
+      const features = (await approvedData(tx, projectId, 'feature')).filter((f) => codes.includes(f.code));
+      const featureIds = new Set(features.map((f) => f.id));
+      const stories = (await approvedData(tx, projectId, 'user_story')).filter((s) => featureIds.has(s.data.parent_feature as string));
+      const storyIds = new Set(stories.map((s) => s.id));
+      const plans = new Set((await approvedData(tx, projectId, 'development_preparation')).filter((p) => storyIds.has(p.data.story as string)).map((p) => p.id));
+      const records = (await approvedData(tx, projectId, 'implementation')).filter((r) => plans.has(r.data.plan as string));
+      const strategies = new Set((await approvedData(tx, projectId, 'test_strategy')).filter((s) => featureIds.has(s.data.feature as string)).map((s) => s.id));
+      const runs = (await approvedData(tx, projectId, 'qa_validation')).filter((r) => strategies.has(r.data.strategy as string));
+      return [...features, ...stories, ...records, ...runs].map((i) => i.id);
     });
     const seen = new Set(have.map((p) => p.source.id));
     const out: (AiItemMaterial & { code: string })[] = [];
@@ -810,10 +850,11 @@ export const COMPLETION_FIELDS: Record<Stage, string[]> = {
   technical_spec: ['risks', 'open_questions'],
   development_preparation: ['tasks', 'feature_flags'],
   test_strategy: ['risks'],
-  // Stages 10 to 12 get theirs with their forms (US-1707).
-  implementation: [],
+  // Stages 10 to 12 (US-1707). A test run's results and defects are typed by
+  // QA, never proposed; its summary has its own request (US-1709).
+  implementation: ['known_issues'],
   qa_validation: [],
-  acceptance_release: [],
+  acceptance_release: ['communication'],
 };
 
 /** Existing entries first, then the new ones that are not already there. */
