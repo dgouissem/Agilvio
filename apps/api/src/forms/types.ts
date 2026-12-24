@@ -25,7 +25,9 @@ export type ChoiceListKey =
   | 'accessibility_target'
   | 'interface_direction'
   | 'risk_impact'
-  | 'task_kind';
+  | 'task_kind'
+  | 'test_level'
+  | 'test_case_kind';
 
 /** Lists each company edits itself (US-204). */
 export type TenantListKey = 'strategic_goals' | 'definition_of_ready' | 'definition_of_done' | 'environments';
@@ -89,7 +91,11 @@ export type DerivedSource =
   /** Requirements of the approved specifications of the item's Feature (field "feature"), for stage 7. */
   | 'feature_spec_requirements'
   /** Components of the approved technical specifications of the story's Feature (field "story"), for stage 8. */
-  | 'story_tech_components';
+  | 'story_tech_components'
+  /** Acceptance criteria of the Feature's approved stories ("US-0001/AC-2", by position), for stage 9. */
+  | 'feature_story_criteria'
+  /** Performance targets of the Feature's approved technical specifications, for stage 9. */
+  | 'feature_performance_targets';
 
 export type FieldDefinition =
   | ColumnField

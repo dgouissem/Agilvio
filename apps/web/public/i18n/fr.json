@@ -1312,6 +1312,104 @@
         "tips": "Donnez au moins une tâche à chaque composant de la spécification technique. Gardez des tâches courtes : découpez toute tâche de plus de 40 heures.",
         "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau Azure DevOps sous la story."
       }
+    },
+    "test_strategy": {
+      "title": "Stratégie de test",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "La Feature approuvée que ces tests couvrent. Les cas de test portent sur les critères d’acceptation de ses user stories approuvées."
+        },
+        "objectives": {
+          "label": "Objectifs de test",
+          "help": "Ce que les tests doivent prouver, en quelques phrases.",
+          "example": "Prouver qu’un client peut ouvrir un compte avec une pièce d’identité valide, et que les pièces expirées ou illisibles sont refusées."
+        },
+        "levels": {
+          "label": "Niveaux de test",
+          "help": "Les types de tests dont cette Feature a besoin."
+        },
+        "environments": {
+          "label": "Environnements de test",
+          "help": "Où les tests s’exécutent. La liste est celle de l’entreprise, dans les Paramètres."
+        },
+        "test_data": {
+          "label": "Données de test",
+          "help": "Les données dont les tests ont besoin et leur origine. Décrivez-les ; n’utilisez jamais de vraies données personnelles.",
+          "example": "Des pièces d’identité fictives du bac à sable du fournisseur : 5 valides, 3 expirées, 2 illisibles."
+        },
+        "test_cases": {
+          "label": "Cas de test",
+          "help": "Une ligne par cas. Les numéros (TC-01, TC-02…) sont attribués à l’enregistrement et ne changent plus. Choisissez la story et le critère d’acceptation que chaque cas vérifie : chaque critère doit avoir au moins un cas.",
+          "columns": {
+            "id": "N°",
+            "title": "Titre",
+            "story": "User story",
+            "criterion": "Critère d’acceptation",
+            "kind": "Type",
+            "steps": "Étapes",
+            "expected": "Résultat attendu",
+            "priority": "Priorité",
+            "automate": "À automatiser"
+          },
+          "example": "TC-01 | Pièce expirée | US-0001 | US-0001/AC-2 | Négatif | Envoyer une pièce expirée | La pièce est refusée avec un message clair | 2 Élevée | Oui"
+        },
+        "regression": {
+          "label": "Périmètre de non-régression",
+          "help": "Ce qui fonctionne déjà et doit être retesté.",
+          "example": "La connexion et l’écran de synthèse du compte existant."
+        },
+        "non_functional": {
+          "label": "Tests non fonctionnels",
+          "help": "Comment chaque objectif de performance de la spécification technique est testé.",
+          "columns": {
+            "measure": "Mesure",
+            "target": "Objectif",
+            "how": "Comment il est testé"
+          },
+          "example": "TS-0001: Temps d’envoi | 2 secondes | Test de charge avec 200 utilisateurs"
+        },
+        "entry_criteria": {
+          "label": "Critères d’entrée",
+          "help": "Ce qui doit être vrai avant de commencer les tests.",
+          "example": "Le build est déployé sur l’environnement de test et les données de test sont chargées."
+        },
+        "exit_criteria": {
+          "label": "Critères de sortie",
+          "help": "Ce qui doit être vrai avant de terminer les tests.",
+          "example": "Tous les cas de priorité 1 et 2 passent ; aucun défaut critique ouvert."
+        },
+        "risks": {
+          "label": "Risques de test",
+          "help": "Ce qui pourrait arrêter ou affaiblir les tests, et comment vous y répondez.",
+          "columns": {
+            "risk": "Risque",
+            "mitigation": "Parade"
+          },
+          "example": "Le bac à sable du fournisseur est indisponible | Garder des réponses enregistrées à rejouer"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Envoyez des fichiers ou liez des documents externes."
+        }
+      },
+      "copy": {
+        "button": "Copier les cas d’une autre Feature",
+        "title": "Copier des cas de test",
+        "intro": "Choisissez une stratégie de test de ce projet. Ses cas sont ajoutés à la fin des vôtres comme nouvelles lignes : ils reçoivent de nouveaux numéros à l’enregistrement, et vous choisissez de nouveau leur story et leur critère.",
+        "none": "Aucune autre stratégie de test de ce projet n’a encore de cas.",
+        "cases": "Cas de test : {{count}}",
+        "copy": "Copier",
+        "cancel": "Annuler",
+        "done": "Cas de test copiés : {{count}}. Liez chacun à une story et à un critère."
+      },
+      "guide": {
+        "purpose": "Une stratégie de test dit comment une Feature approuvée est testée, et liste les cas de test qui vérifient les critères d’acceptation de ses stories.",
+        "writer": "Rédigée par un QA Engineer pour une Feature approuvée.",
+        "approver": "Approuvée par le Product Owner et un Tech Lead, selon les règles par défaut.",
+        "tips": "Donnez au moins un cas à chaque critère d’acceptation, et ajoutez des cas négatifs (ce qui doit être refusé) pour au moins la moitié des stories.",
+        "next": "Une fois la stratégie approuvée, l’équipe exécute ses cas dans les environnements de test, en commençant par la priorité la plus haute."
+      }
     }
   },
   "choices": {
@@ -1408,6 +1506,20 @@
       "test": "Test",
       "devops": "DevOps",
       "documentation": "Documentation"
+    },
+    "test_level": {
+      "unit": "Unitaire",
+      "integration": "Intégration",
+      "end_to_end": "De bout en bout",
+      "performance": "Performance",
+      "security": "Sécurité",
+      "accessibility": "Accessibilité",
+      "user_acceptance": "Recette utilisateur"
+    },
+    "test_case_kind": {
+      "functional": "Fonctionnel",
+      "negative": "Négatif",
+      "edge": "Cas limite"
     }
   },
   "lists": {
@@ -1641,7 +1753,8 @@
       "user_story": "Nouvelle user story",
       "ux_ui_design": "Nouveau design UX/UI",
       "technical_spec": "Nouvelle spécification technique",
-      "development_preparation": "Nouveau plan de développement"
+      "development_preparation": "Nouveau plan de développement",
+      "test_strategy": "Nouvelle stratégie de test"
     },
     "start": {
       "label": "Démarrer depuis cet élément",
@@ -1651,7 +1764,8 @@
       "user_story": "Nouvelle user story pour cette Feature",
       "ux_ui_design": "Nouveau design pour cette Feature",
       "technical_spec": "Nouvelle spécification technique pour cette Feature",
-      "development_preparation": "Nouveau plan de développement pour cette story"
+      "development_preparation": "Nouveau plan de développement pour cette story",
+      "test_strategy": "Nouvelle stratégie de test pour cette Feature"
     },
     "derived": {
       "gone": "(plus proposé)",
@@ -1745,6 +1859,16 @@
       "blocking_question_open": "Une question bloquante est encore ouverte. Répondez-y ou fermez-la d’abord.",
       "component_without_task": "Un composant de la spécification technique n’a aucune tâche.",
       "branch_pattern": "Le nom de branche ne suit pas le modèle de l’entreprise."
+    },
+    "test_strategy": {
+      "feature_not_approved": "La Feature doit être approuvée.",
+      "no_approved_story": "La Feature n’a pas encore de user story approuvée avec des critères d’acceptation : il n’y a rien à tester.",
+      "criterion_without_case": "Un critère d’acceptation d’une story approuvée n’a aucun cas de test.",
+      "criterion_not_offered": "Un cas de test renvoie à un critère que les stories approuvées n’ont plus.",
+      "criterion_other_story": "Un cas de test renvoie à un critère d’une autre story que la sienne.",
+      "case_incomplete": "Un cas de test n’a pas d’étapes ou pas de résultat attendu.",
+      "few_negative_cases": "Les cas négatifs couvrent moins de la moitié des stories.",
+      "target_untested": "Un objectif de performance de la spécification technique n’a aucun test non fonctionnel."
     }
   },
   "comments": {

@@ -55,6 +55,17 @@ export class ItemsController {
     return this.items.options(ctx, projectId, itemId);
   }
 
+  /** Test cases of the project's other test strategies, to copy (US-1204). */
+  @Get(':itemId/copyable-test-cases')
+  @Requires({ on: 'project', action: 'view' })
+  copyableTestCases(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+  ) {
+    return this.items.copyableTestCases(ctx, projectId, itemId);
+  }
+
   @Put(':itemId/draft')
   @Requires({ on: 'project', action: 'view' })
   save(

@@ -4,6 +4,14 @@ import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { CheckResult, DerivedOption, DraftInput, VersionDetail, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, LinkCheck, TenantLists } from './items.models';
 
+/** Another test strategy of the project and its cases, ready to copy (US-1204). */
+export interface CopyableTestCases {
+  id: string;
+  code: string;
+  title: string;
+  cases: Record<string, unknown>[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class ItemsApi {
   private readonly http = inject(HttpClient);
@@ -25,6 +33,10 @@ export class ItemsApi {
   /** Choices from linked items for the saved draft (US-403 to US-405). */
   options(projectId: string, itemId: string) {
     return firstValueFrom(this.http.get<Record<string, DerivedOption[]>>(`${this.api}/projects/${projectId}/items/${itemId}/options`));
+  }
+
+  copyableTestCases(projectId: string, itemId: string) {
+    return firstValueFrom(this.http.get<CopyableTestCases[]>(`${this.api}/projects/${projectId}/items/${itemId}/copyable-test-cases`));
   }
 
   saveDraft(projectId: string, itemId: string, body: DraftInput) {

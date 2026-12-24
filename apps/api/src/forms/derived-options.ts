@@ -57,6 +57,32 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
     return stories.map((s) => ({ value: s.code, label: `${s.code} ${short(s.title)}` }));
   }
 
+  if (source === 'feature_story_criteria') {
+    // Each acceptance criterion of the Feature's approved stories, by its
+    // position in the approved version: "US-0001/AC-2" (US-1202).
+    const featureId = stringOf(data.feature);
+    if (!featureId) return [];
+    const stories = (await approvedData(tx, projectId, 'user_story')).filter((s) => s.data.parent_feature === featureId);
+    return stories.flatMap((story) => criteriaOf(story.data).map((text, i) => ({ value: `${story.code}/AC-${i + 1}`, label: `${story.code} AC-${i + 1}: ${short(text)}` })));
+  }
+
+  if (source === 'feature_performance_targets') {
+    // The measured targets of the Feature's approved technical specifications.
+    const featureId = stringOf(data.feature);
+    if (!featureId) return [];
+    const specs = (await approvedData(tx, projectId, 'technical_spec')).filter((s) => s.data.feature === featureId);
+    const out: DerivedOption[] = [];
+    for (const spec of specs) {
+      for (const row of rows(spec.data.performance)) {
+        const measure = stringOf(row.measure)?.trim();
+        if (!measure) continue;
+        const value = `${spec.code}: ${measure}`.slice(0, 200);
+        if (!out.some((o) => o.value === value)) out.push({ value, label: short(`${value}${stringOf(row.target) ? ` (${row.target})` : ''}`) });
+      }
+    }
+    return out;
+  }
+
   if (source === 'story_tech_components') {
     // The components of the approved technical specifications of the story's
     // Feature (US-1102), kept as "TS-0001/CMP-02" like requirements are.
@@ -133,6 +159,14 @@ function strings(v: unknown): string[] {
 
 function rows(v: unknown): Data[] {
   return Array.isArray(v) ? v.filter((r): r is Data => !!r && typeof r === 'object') : [];
+}
+
+/** A story's acceptance criteria as one line each: Given/When/Then, or the free text. */
+export function criteriaOf(data: Data): string[] {
+  return rows(data.acceptance_criteria).map((r) => {
+    const gwt = ['given', 'when', 'then'].map((k) => stringOf(r[k]) ?? '').filter(Boolean);
+    return gwt.length ? gwt.join(' / ') : (stringOf(r.text) ?? '');
+  });
 }
 
 function short(text: string) {

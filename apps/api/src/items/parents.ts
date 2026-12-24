@@ -14,6 +14,7 @@ export const FROM_PARENT: Partial<Record<Stage, { parent: Stage; field: string; 
   ux_ui_design: { parent: 'feature', field: 'feature', many: false },
   technical_spec: { parent: 'feature', field: 'feature', many: false },
   development_preparation: { parent: 'user_story', field: 'story', many: false },
+  test_strategy: { parent: 'feature', field: 'feature', many: false },
 };
 
 /** Stages that can start from an item of this stage, in lifecycle order. */

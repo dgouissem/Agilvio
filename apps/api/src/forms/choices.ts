@@ -23,6 +23,8 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   interface_direction: ['in', 'out'],
   risk_impact: ['low', 'medium', 'high'],
   task_kind: ['development', 'test', 'devops', 'documentation'],
+  test_level: ['unit', 'integration', 'end_to_end', 'performance', 'security', 'accessibility', 'user_acceptance'],
+  test_case_kind: ['functional', 'negative', 'edge'],
 };
 
 export interface ListEntry {

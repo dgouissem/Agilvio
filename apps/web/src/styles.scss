@@ -17,3 +17,6 @@ body {
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }
+
+/* Choices in a table cell: as wide as their words, up to a readable width. */
+.mat-mdc-select-panel.cell-panel { min-width: 160px; max-width: min(480px, 90vw); }

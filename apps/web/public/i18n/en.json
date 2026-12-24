@@ -1312,6 +1312,104 @@
         "tips": "Give each component of the technical specification at least one task. Keep tasks small: split any task over 40 hours.",
         "next": "When the plan is approved, its tasks appear on the Azure DevOps board under the story."
       }
+    },
+    "test_strategy": {
+      "title": "Test strategy",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature these tests cover. Test cases are written against the acceptance criteria of its approved user stories."
+        },
+        "objectives": {
+          "label": "Test objectives",
+          "help": "What the tests must prove, in a few sentences.",
+          "example": "Prove that customers can open an account with a valid ID card, and that expired or unreadable cards are refused."
+        },
+        "levels": {
+          "label": "Test levels",
+          "help": "The kinds of testing this Feature needs."
+        },
+        "environments": {
+          "label": "Test environments",
+          "help": "Where the tests run. The list is the company’s, in Settings."
+        },
+        "test_data": {
+          "label": "Test data",
+          "help": "The data the tests need and where it comes from. Describe it; never use real personal data.",
+          "example": "Made-up ID cards from the provider sandbox: 5 valid, 3 expired, 2 unreadable."
+        },
+        "test_cases": {
+          "label": "Test cases",
+          "help": "One row per case. Numbers (TC-01, TC-02…) are given on save and never change. Pick the story and the acceptance criterion each case checks: every criterion needs at least one case.",
+          "columns": {
+            "id": "No.",
+            "title": "Title",
+            "story": "User story",
+            "criterion": "Acceptance criterion",
+            "kind": "Kind",
+            "steps": "Steps",
+            "expected": "Expected result",
+            "priority": "Priority",
+            "automate": "To automate"
+          },
+          "example": "TC-01 | Expired card | US-0001 | US-0001/AC-2 | Negative | Upload an expired card | The card is refused with a clear message | 2 High | Yes"
+        },
+        "regression": {
+          "label": "Regression scope",
+          "help": "What already works and must be tested again.",
+          "example": "Sign-in and the existing account summary screen."
+        },
+        "non_functional": {
+          "label": "Non-functional tests",
+          "help": "How each performance target of the technical specification is tested.",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target",
+            "how": "How it is tested"
+          },
+          "example": "TS-0001: Upload time | 2 seconds | Load test with 200 users"
+        },
+        "entry_criteria": {
+          "label": "Entry criteria",
+          "help": "What must be true before testing starts.",
+          "example": "The build is deployed to the test environment and the test data is loaded."
+        },
+        "exit_criteria": {
+          "label": "Exit criteria",
+          "help": "What must be true before testing ends.",
+          "example": "All priority 1 and 2 cases pass; no open critical defect."
+        },
+        "risks": {
+          "label": "Test risks",
+          "help": "What could stop or weaken the testing, and how you handle it.",
+          "columns": {
+            "risk": "Risk",
+            "mitigation": "Mitigation"
+          },
+          "example": "The provider sandbox is down | Keep recorded answers to replay"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "copy": {
+        "button": "Copy cases from another Feature",
+        "title": "Copy test cases",
+        "intro": "Pick a test strategy of this project. Its cases are added at the end of yours as new rows: they get new numbers on save, and you pick their story and criterion again.",
+        "none": "No other test strategy of this project has test cases yet.",
+        "cases": "Test cases: {{count}}",
+        "copy": "Copy",
+        "cancel": "Cancel",
+        "done": "Test cases copied: {{count}}. Link each one to a story and a criterion."
+      },
+      "guide": {
+        "purpose": "A test strategy says how one approved Feature is tested, and lists the test cases that check the acceptance criteria of its stories.",
+        "writer": "Written by a QA Engineer for one approved Feature.",
+        "approver": "Approved by the Product Owner and a Tech Lead, under the default rules.",
+        "tips": "Give every acceptance criterion at least one case, and add negative cases (what must be refused) for at least half of the stories.",
+        "next": "When the strategy is approved, the team runs its cases in the test environments, starting with the highest priority."
+      }
     }
   },
   "choices": {
@@ -1408,6 +1506,20 @@
       "test": "Test",
       "devops": "DevOps",
       "documentation": "Documentation"
+    },
+    "test_level": {
+      "unit": "Unit",
+      "integration": "Integration",
+      "end_to_end": "End-to-end",
+      "performance": "Performance",
+      "security": "Security",
+      "accessibility": "Accessibility",
+      "user_acceptance": "User acceptance"
+    },
+    "test_case_kind": {
+      "functional": "Functional",
+      "negative": "Negative",
+      "edge": "Edge case"
     }
   },
   "lists": {
@@ -1641,7 +1753,8 @@
       "user_story": "New user story",
       "ux_ui_design": "New UX/UI design",
       "technical_spec": "New technical specification",
-      "development_preparation": "New development plan"
+      "development_preparation": "New development plan",
+      "test_strategy": "New test strategy"
     },
     "start": {
       "label": "Start from this item",
@@ -1651,7 +1764,8 @@
       "user_story": "New user story for this Feature",
       "ux_ui_design": "New design for this Feature",
       "technical_spec": "New technical specification for this Feature",
-      "development_preparation": "New development plan for this story"
+      "development_preparation": "New development plan for this story",
+      "test_strategy": "New test strategy for this Feature"
     },
     "derived": {
       "gone": "(no longer offered)",
@@ -1745,6 +1859,16 @@
       "blocking_question_open": "A blocking question is still open. Answer or close it first.",
       "component_without_task": "A component of the technical specification has no task.",
       "branch_pattern": "The branch name does not follow the company pattern."
+    },
+    "test_strategy": {
+      "feature_not_approved": "The Feature must be approved.",
+      "no_approved_story": "The Feature has no approved user story with acceptance criteria yet, so there is nothing to test.",
+      "criterion_without_case": "An acceptance criterion of an approved story has no test case.",
+      "criterion_not_offered": "A test case points to a criterion that the approved stories no longer have.",
+      "criterion_other_story": "A test case points to a criterion of another story than its own.",
+      "case_incomplete": "A test case has no steps or no expected result.",
+      "few_negative_cases": "Negative cases cover fewer than half of the stories.",
+      "target_untested": "A performance target of the technical specification has no non-functional test."
     }
   },
   "comments": {

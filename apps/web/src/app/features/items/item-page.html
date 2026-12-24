@@ -177,6 +177,16 @@
           [errors]="errorsFor(field.key)"
           (valueChange)="setField(field.key, $event)"
         />
+        @if (field.key === 'test_cases' && !readonly()) {
+          <p class="copy-cases">
+            <button mat-stroked-button type="button" (click)="copyCases()">
+              {{ t('forms.test_strategy.copy.button') }}
+            </button>
+            @if (copied() !== null) {
+              <span role="status">{{ t('forms.test_strategy.copy.done', { count: copied() }) }}</span>
+            }
+          </p>
+        }
         <app-comments
           [comments]="commentsFor(field.key)"
           [field]="field.key"

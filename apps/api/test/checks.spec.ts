@@ -247,6 +247,7 @@ function references(when: Condition[]): string[] {
     if ('columnNotIn' in c) return [c.columnNotIn.field, c.source.field];
     if ('anyRow' in c) return [c.anyRow];
     if ('checklistUnexplained' in c) return [c.checklistUnexplained, c.reasons.field];
+    if ('shareBelow' in c) return [c.source, c.table.field];
     if ('valueIn' in c) return [c.valueIn];
     if ('moreThan' in c) return [c.moreThan];
     if ('shorterThan' in c) return [c.shorterThan];
