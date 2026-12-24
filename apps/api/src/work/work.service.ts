@@ -12,6 +12,7 @@ import { EDITABLE } from '../items/moves.js';
 import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
 import { bySeverity, defectsPerFeature, openDefects } from '../trace/defects.js';
+import { casesWithoutResult, featuresInNoRelease, storiesWithoutImplementation } from '../trace/delivery.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = STAGES;
@@ -175,6 +176,13 @@ export class WorkService {
         .filter((r) => byId.has(r.releaseId))
         .map((r) => ({ release: row(byId.get(r.releaseId)!), name: r.releaseName, releasedAt: r.releasedAt, items: r._count.itemId }));
 
+      // US-1703 / US-1704: Features released or not, stories not built, cases without a result.
+      const releasedIds = new Set((await tx.itemRelease.findMany({ where: { projectId }, select: { itemId: true }, distinct: ['itemId'] })).map((r) => r.itemId));
+      const notReleased = featuresInNoRelease(live, releasedIds);
+      const notBuilt = storiesWithoutImplementation(live);
+      const noResult = casesWithoutResult(live);
+      const approvedFeatures = items.filter((i) => i.stage === 'feature' && i.status === 'approved').length;
+
       return {
         totals: {
           items: items.length,
@@ -188,6 +196,10 @@ export class WorkService {
           criteriaWithoutCase: uncheckedCriteria.length,
           requirementsWithoutComponent: uncoveredRequirements.length,
           openDefects: bySeverity(defects),
+          featuresReleased: approvedFeatures - notReleased.length,
+          featuresInNoRelease: notReleased.length,
+          storiesWithoutImplementation: notBuilt.length,
+          casesWithoutResult: noResult.length,
         },
         navigator,
         boardStates,
@@ -199,6 +211,9 @@ export class WorkService {
         requirementsWithoutComponent: requirementsWithoutComponentRows,
         openDefects: defectFeatures,
         releases,
+        featuresInNoRelease: notReleased.slice(0, 50).map((f) => row(byId.get(f.id)!)),
+        storiesWithoutImplementation: notBuilt.slice(0, 50).map((s) => ({ ...row(byId.get(s.id)!), feature: s.featureId && byId.get(s.featureId) ? { id: s.featureId, code: byId.get(s.featureId)!.code } : null })),
+        casesWithoutResult: noResult.slice(0, 50).map((c) => ({ run: row(byId.get(c.runId)!), caseId: c.caseId, title: c.title })),
         recent,
       };
     });

@@ -14,6 +14,11 @@
         @if (d.totals.syncFailures) {
           <div class="alert"><dt>{{ t('dashboard.totals.syncFailures') }}</dt><dd>{{ d.totals.syncFailures }}</dd></div>
         }
+        @if (d.totals.featuresReleased || d.totals.featuresInNoRelease) {
+          <!-- US-1703: approved Features released, and those still in no release. -->
+          <div><dt>{{ t('dashboard.totals.featuresReleased') }}</dt><dd>{{ d.totals.featuresReleased ?? 0 }}</dd></div>
+          <div><dt>{{ t('dashboard.totals.featuresInNoRelease') }}</dt><dd>{{ d.totals.featuresInNoRelease ?? 0 }}</dd></div>
+        }
       </dl>
 
       @if (d.boardStates && boardEntries(d.boardStates).length) {
@@ -136,6 +141,38 @@
                 <a [routerLink]="['/projects', c.story.projectId, 'items', c.story.id]">{{ c.ref }}</a>
                 <span class="muted">{{ c.text }}</span>
               </p>
+            }
+          </section>
+        }
+        @if (d.storiesWithoutImplementation?.length) {
+          <section aria-labelledby="build-gap-heading">
+            <h3 id="build-gap-heading">{{ t('dashboard.storiesWithoutImplementation.title', { count: d.totals.storiesWithoutImplementation ?? d.storiesWithoutImplementation!.length }) }}</h3>
+            @for (s of d.storiesWithoutImplementation; track s.id) {
+              <p class="entry">
+                <a [routerLink]="['/projects', s.projectId, 'items', s.id]">{{ s.code }} {{ s.title }}</a>
+                @if (s.feature; as f) {
+                  <span class="muted">{{ t('dashboard.withoutDesign.feature', { code: f.code }) }}</span>
+                }
+              </p>
+            }
+          </section>
+        }
+        @if (d.casesWithoutResult?.length) {
+          <section aria-labelledby="result-gap-heading">
+            <h3 id="result-gap-heading">{{ t('dashboard.casesWithoutResult.title', { count: d.totals.casesWithoutResult ?? d.casesWithoutResult!.length }) }}</h3>
+            @for (c of d.casesWithoutResult; track c.run.id + c.caseId) {
+              <p class="entry">
+                <a [routerLink]="['/projects', c.run.projectId, 'items', c.run.id]">{{ c.run.code }}</a>
+                {{ c.caseId }} <span class="muted">{{ c.title }}</span>
+              </p>
+            }
+          </section>
+        }
+        @if (d.featuresInNoRelease?.length) {
+          <section aria-labelledby="release-gap-heading">
+            <h3 id="release-gap-heading">{{ t('dashboard.featuresInNoRelease.title', { count: d.totals.featuresInNoRelease ?? d.featuresInNoRelease!.length }) }}</h3>
+            @for (f of d.featuresInNoRelease; track f.id) {
+              <p class="entry"><a [routerLink]="['/projects', f.projectId, 'items', f.id]">{{ f.code }} {{ f.title }}</a></p>
             }
           </section>
         }

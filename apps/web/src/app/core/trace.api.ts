@@ -49,6 +49,12 @@ export interface Trace {
   requirementsWithoutComponent?: { specId: string; specCode: string; ref: string; text: string }[] | null;
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
+  /** US-1704: on a Feature, approved stories with no approved implementation record. */
+  storiesWithoutImplementation?: { id: string; code: string; title: string }[] | null;
+  /** US-1704: on a Feature or a test run, test cases with no result in the latest run. */
+  casesWithoutResult?: { strategyId: string; strategyCode: string; runId: string; runCode: string; caseId: string; title: string }[] | null;
+  /** US-1704: an approved Feature no release covers yet. */
+  inNoRelease?: boolean;
   /** US-1507: on a Feature or a story, its open defects, critical first; null for other stages. */
   /** US-1607: the approved releases this item went out in. */
   releasedIn?: { id: string; code: string; name: string; version: number; releasedAt: string }[];

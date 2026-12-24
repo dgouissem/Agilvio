@@ -55,6 +55,21 @@ describe('TracePanel', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  it('flags a Feature’s stories not built, cases without result and that no release covers it (US-1704)', async () => {
+    const el = await show({
+      ...data,
+      uncovered: [],
+      storiesWithoutImplementation: [{ id: 'US-0002', code: 'US-0002', title: 'Take a selfie' }],
+      casesWithoutResult: [{ strategyId: 't1', strategyCode: 'TP-0001', runId: 'q1', runCode: 'QA-0001', caseId: 'TC-02', title: 'Expired card' }],
+      inNoRelease: true,
+    });
+    expect(el.textContent).toContain('Approved stories with no approved implementation record: 1');
+    expect(el.textContent).toContain('US-0002 Take a selfie');
+    expect(el.textContent).toContain('Test cases with no result in the latest test run: 1');
+    expect(el.textContent).toContain('QA-0001 TC-02: Expired card');
+    expect(el.textContent).toContain('No approved release covers this Feature yet.');
+  });
+
   it('shows the releases an item went out in (US-1607)', async () => {
     const el = await show({ ...data, uncovered: [], releasedIn: [{ id: 'r1', code: 'RL-0001', name: 'Mobile onboarding 1.0', version: 1, releasedAt: '2027-01-12T10:00:00Z' }] });
     expect(el.textContent).toContain('Released in');

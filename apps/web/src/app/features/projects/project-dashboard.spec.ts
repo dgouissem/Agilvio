@@ -80,4 +80,32 @@ describe('ProjectDashboard', () => {
     expect(section.textContent).toContain('Mobile onboarding 1.0');
     expect(section.textContent).toContain('6 items, approved Jan 12, 2027');
   });
+
+  it('counts released Features and lists stories not built, cases without result and Features in no release (US-1703)', async () => {
+    TestBed.resetTestingModule();
+    const story = { ...ref, id: 's1', code: 'US-0002', title: 'Take a selfie', stage: 'user_story', status: 'approved' as const };
+    const run = { ...ref, id: 'q1', code: 'QA-0001', title: 'Run 1', stage: 'qa_validation', status: 'approved' as const };
+    const feature = { ...ref, id: 'f2', code: 'FE-0002', title: 'Address check', stage: 'feature', status: 'approved' as const };
+    const more = {
+      ...data,
+      totals: { ...data.totals, featuresReleased: 1, featuresInNoRelease: 1, storiesWithoutImplementation: 1, casesWithoutResult: 1 },
+      storiesWithoutImplementation: [{ ...story, feature: { id: 'f1', code: 'FE-0001' } }],
+      casesWithoutResult: [{ run, caseId: 'TC-02', title: 'Expired card' }],
+      featuresInNoRelease: [feature],
+    };
+    TestBed.configureTestingModule({
+      imports: [ProjectDashboard, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+      providers: [provideRouter([]), { provide: WorkApi, useValue: { dashboard: async () => more } }],
+    });
+    const fixture = TestBed.createComponent(ProjectDashboard);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.totals')!.textContent).toContain('Features released');
+    expect(el.querySelector('[aria-labelledby="build-gap-heading"]')!.textContent).toContain('US-0002 Take a selfie');
+    expect(el.querySelector('[aria-labelledby="result-gap-heading"]')!.textContent).toContain('QA-0001 TC-02');
+    expect(el.querySelector('[aria-labelledby="release-gap-heading"]')!.textContent).toContain('FE-0002 Address check');
+  });
 });

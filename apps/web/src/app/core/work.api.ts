@@ -60,7 +60,7 @@ export interface DefectCounts {
 
 /** The project dashboard (US-408) and its 12-stage navigator (US-409). */
 export interface Dashboard {
-  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number; openDefects?: DefectCounts };
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number; openDefects?: DefectCounts; featuresReleased?: number; featuresInNoRelease?: number; storiesWithoutImplementation?: number; casesWithoutResult?: number };
   navigator: NavigatorStage[];
   /** US-608: items on the Azure DevOps board, by its state. */
   boardStates?: Record<string, number>;
@@ -74,6 +74,10 @@ export interface Dashboard {
   requirementsWithoutComponent?: { spec: ItemRef; ref: string; text: string }[];
   /** US-1507: Features with open defects, the most critical first (first 50). */
   openDefects?: ({ feature: ItemRef } & DefectCounts)[];
+  /** US-1703 / US-1704: approved Features no release covers, stories not built, cases without a result. */
+  featuresInNoRelease?: ItemRef[];
+  storiesWithoutImplementation?: (ItemRef & { feature: { id: string; code: string } | null })[];
+  casesWithoutResult?: { run: ItemRef; caseId: string; title: string }[];
   /** US-1607: the latest approved releases and how many items each covers. */
   releases?: { release: ItemRef; name: string; releasedAt: string; items: number }[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];

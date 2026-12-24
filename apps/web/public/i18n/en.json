@@ -2532,7 +2532,9 @@
       "blocked": "Blocked",
       "overdueReviews": "Overdue reviews",
       "inAzureDevOps": "In Azure DevOps",
-      "syncFailures": "Sync failures"
+      "syncFailures": "Sync failures",
+      "featuresReleased": "Features released",
+      "featuresInNoRelease": "Features in no release"
     },
     "navigator": {
       "title": "The 12 stages",
@@ -2593,6 +2595,15 @@
     "releases": {
       "title": "Releases",
       "items": "{{count}} items, approved {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Approved stories with no approved implementation record ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Test cases with no result in the latest test run ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Approved Features in no release yet ({{count}})"
     }
   },
   "work": {
@@ -2735,7 +2746,16 @@
     },
     "openDefects": {
       "title": "Open defects ({{count}})"
-    }
+    },
+    "storiesWithoutImplementation": {
+      "title": "Approved stories with no approved implementation record: {{count}}",
+      "hint": "A developer records the work from the story's approved development plan."
+    },
+    "casesWithoutResult": {
+      "title": "Test cases with no result in the latest test run: {{count}}",
+      "hint": "QA fills in their results in the test run."
+    },
+    "inNoRelease": "No approved release covers this Feature yet."
   },
   "exports": {
     "button": "Export",
