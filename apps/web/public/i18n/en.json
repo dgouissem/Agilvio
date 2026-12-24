@@ -2197,6 +2197,12 @@
     "withoutDesign": {
       "title": "Approved stories without an approved design ({{count}})",
       "feature": "Feature {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptance criteria no test case checks ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Approved requirements no component covers ({{count}})"
     }
   },
   "work": {
@@ -2312,6 +2318,20 @@
     "casesToReview": {
       "title": "Test cases to review: {{count}}",
       "hint": "An approved version of the story changed or dropped the criterion these cases check. Update them and submit a new version of this strategy."
+    },
+    "parts": {
+      "screens": "screens: {{count}}",
+      "components": "components: {{count}}",
+      "tasks": "tasks: {{count}}",
+      "test_cases": "test cases: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptance criteria no test case checks: {{count}}",
+      "hint": "Add test cases for them to a test strategy of this Feature."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Approved requirements no component covers: {{count}}",
+      "hint": "Cover them with a component in a technical specification of this Feature."
     }
   },
   "exports": {

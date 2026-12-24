@@ -1,5 +1,5 @@
 import { AiApi } from '../../core/ai.api';
-import { ApprovalsApi, type ApprovalProblem } from '../../core/approvals.api';
+import { ApprovalsApi, STAGES, type ApprovalProblem } from '../../core/approvals.api';
 import { ApprovalProblems } from '../items/approval-problems';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -25,7 +25,9 @@ import { MemberDialog, type MemberDialogData } from './member-dialog';
 import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
 
 /** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
-const STAGE_ORDER = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
+const STAGE_ORDER: readonly string[] = STAGES;
+/** Stages 6 to 9 export with F13.3; until then the project export keeps stages 1 to 5. */
+const EXPORT_STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
 
 @Component({
   selector: 'app-project-page',
@@ -82,7 +84,7 @@ export class ProjectPage {
   protected exportStage() {
     const p = this.project();
     if (!p) return;
-    const data: ExportDialogData = { projectId: p.id, stages: STAGE_ORDER, projectLanguage: p.language ?? null };
+    const data: ExportDialogData = { projectId: p.id, stages: EXPORT_STAGES, projectLanguage: p.language ?? null };
     this.dialog.open(ExportDialog, { data });
   }
 

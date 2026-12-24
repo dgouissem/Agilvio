@@ -10,6 +10,7 @@ import { formVersion, latestForm } from '../forms/registry.js';
 import { ItemsService } from '../items/items.service.js';
 import { EDITABLE } from '../items/moves.js';
 import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
+import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = [...STAGES, 'implementation', 'qa_validation', 'acceptance_release'] as const;
@@ -153,6 +154,13 @@ export class WorkService {
         feature: s.featureId && byId.get(s.featureId) ? { id: s.featureId, code: byId.get(s.featureId)!.code } : null,
       }));
 
+      // US-1304: acceptance criteria no test case checks, requirements no component covers.
+      const live = items.map((i) => ({ ...i, data: (i.versions[0]?.data ?? {}) as Record<string, unknown> }));
+      const uncheckedCriteria = await criteriaWithoutCase(tx, projectId, live);
+      const uncoveredRequirements = await requirementsWithoutComponent(tx, projectId, live);
+      const criteriaWithoutCaseRows = uncheckedCriteria.slice(0, 50).map((c) => ({ story: row(byId.get(c.storyId)!), ref: c.ref, text: c.text }));
+      const requirementsWithoutComponentRows = uncoveredRequirements.slice(0, 50).map((r) => ({ spec: row(byId.get(r.specId)!), ref: r.ref, text: r.text }));
+
       return {
         totals: {
           items: items.length,
@@ -163,6 +171,8 @@ export class WorkService {
           inAzureDevOps: refs.length,
           syncFailures: failedSends,
           storiesWithoutDesign: withoutDesign.length,
+          criteriaWithoutCase: uncheckedCriteria.length,
+          requirementsWithoutComponent: uncoveredRequirements.length,
         },
         navigator,
         boardStates,
@@ -170,6 +180,8 @@ export class WorkService {
         blocked,
         overdueReviews,
         storiesWithoutDesign: storiesWithoutDesignRows,
+        criteriaWithoutCase: criteriaWithoutCaseRows,
+        requirementsWithoutComponent: requirementsWithoutComponentRows,
         recent,
       };
     });

@@ -128,6 +128,28 @@
             }
           </section>
         }
+        @if (d.criteriaWithoutCase?.length) {
+          <section aria-labelledby="criteria-gap-heading">
+            <h3 id="criteria-gap-heading">{{ t('dashboard.criteriaWithoutCase.title', { count: d.totals.criteriaWithoutCase ?? d.criteriaWithoutCase!.length }) }}</h3>
+            @for (c of d.criteriaWithoutCase; track c.ref) {
+              <p class="entry">
+                <a [routerLink]="['/projects', c.story.projectId, 'items', c.story.id]">{{ c.ref }}</a>
+                <span class="muted">{{ c.text }}</span>
+              </p>
+            }
+          </section>
+        }
+        @if (d.requirementsWithoutComponent?.length) {
+          <section aria-labelledby="requirements-gap-heading">
+            <h3 id="requirements-gap-heading">{{ t('dashboard.requirementsWithoutComponent.title', { count: d.totals.requirementsWithoutComponent ?? d.requirementsWithoutComponent!.length }) }}</h3>
+            @for (r of d.requirementsWithoutComponent; track r.ref) {
+              <p class="entry">
+                <a [routerLink]="['/projects', r.spec.projectId, 'items', r.spec.id]">{{ r.ref }}</a>
+                <span class="muted">{{ r.text }}</span>
+              </p>
+            }
+          </section>
+        }
         <section aria-labelledby="recent-heading">
           <h3 id="recent-heading">{{ t('dashboard.recent.title') }}</h3>
           @for (r of d.recent; track $index) {
