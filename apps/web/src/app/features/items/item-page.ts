@@ -17,8 +17,9 @@ import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
 import { CommentsApi, type ItemComment, type NewComment } from '../../core/comments.api';
 import { CompanyStore } from '../../core/company.store';
 import { ItemsApi } from '../../core/items.api';
-import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
-import { AdoPanel } from './ado-panel';
+import { TicketNumberPipe } from '../../core/ticket-number.pipe';
+import { TicketsApi, type ItemTicket } from '../../core/tickets.api';
+import { TicketPanel } from './ticket-panel';
 import { GitHubPanel } from './github-panel';
 import { CodePanel } from './code-panel';
 import type { CheckFinding, CheckResult, DerivedOption, FieldContext, FieldDefinition, FormDefinition, ItemDetail, ItemFileInfo, ItemSummary, LinkCheck } from '../../core/items.models';
@@ -52,7 +53,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [AdoPanel, CodePanel, QaTools, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [TicketPanel, TicketNumberPipe, CodePanel, QaTools, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -71,7 +72,7 @@ export class ItemPage {
   private readonly commentsApi = inject(CommentsApi);
   private readonly approvalsApi = inject(ApprovalsApi);
   private readonly aiApi = inject(AiApi);
-  private readonly adoApi = inject(AzureDevOpsApi);
+  private readonly ticketsApi = inject(TicketsApi);
   private readonly transloco = inject(TranslocoService);
 
   protected readonly tagsField = TAGS;
@@ -79,8 +80,8 @@ export class ItemPage {
   protected readonly languages = APP_SETTINGS.languages;
 
   protected readonly detail = signal<ItemDetail | null>(null);
-  /** US-605: the item's Azure DevOps work item, for Epics, Features and stories. */
-  protected readonly ado = signal<ItemAdo | null>(null);
+  /** US-605: the item's ticket in the project's tool. */
+  protected readonly ticket = signal<ItemTicket | null>(null);
   protected readonly me = computed(() => this.store.me()?.user.id ?? null);
   protected readonly members = signal<ProjectMember[]>([]);
   protected readonly choiceLists = signal<Record<string, readonly string[]>>({});
@@ -204,25 +205,25 @@ export class ItemPage {
       this.members.set(members);
       this.choiceLists.set(choices);
       this.show(detail);
-      void this.loadAdo(projectId, itemId, detail.form.key);
+      void this.loadTicket(projectId, itemId, detail.form.key);
       void this.loadLinkChecks(projectId, itemId, detail.form);
     } catch (e) {
       this.loadError.set(errorKey(e));
     }
   }
 
-  /** A link or a decision on an Azure DevOps edit: the item may have a new draft. */
-  protected async adoChanged() {
+  /** A link or a decision on an edit made in the tool: the item may have a new draft. */
+  protected async ticketChanged() {
     await this.load();
   }
 
-  private async loadAdo(projectId: string, itemId: string, stage: string) {
-    this.ado.set(null);
-    // Development plans show their tasks on the board (US-1106).
-    if (!['epic', 'feature', 'user_story', 'development_preparation'].includes(stage)) return;
+  private async loadTicket(projectId: string, itemId: string, stage: string) {
+    this.ticket.set(null);
+    // Plans and implementation records show the plan's tasks (US-1106, US-1406), QA validations their defects (US-1505).
+    if (!['epic', 'feature', 'user_story', 'development_preparation', 'implementation', 'qa_validation'].includes(stage)) return;
     try {
-      const ado = await this.adoApi.itemAdo(projectId, itemId);
-      if (projectId === this.id() && itemId === this.itemId()) this.ado.set(ado);
+      const ticket = await this.ticketsApi.forItem(projectId, itemId);
+      if (projectId === this.id() && itemId === this.itemId()) this.ticket.set(ticket);
     } catch {
       // The link is extra: the item page works without it.
     }

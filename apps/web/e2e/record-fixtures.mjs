@@ -18,10 +18,13 @@ const answers = {};
 let tenant = null;
 page.on('response', async (res) => {
   const req = res.request();
-  if (!req.url().startsWith(API) || req.method() !== 'GET' || !res.ok()) return;
+  if (!req.url().startsWith(API) || !res.ok()) return;
   const url = new URL(req.url());
+  // Reads, and the check of a mapping before it is saved, which changes nothing.
+  const check = req.method() === 'POST' && url.pathname.endsWith('/mapping/check');
+  if (req.method() !== 'GET' && !check) return;
   try {
-    answers[`${url.pathname}${url.search}`] = await res.json();
+    answers[`${check ? 'POST ' : ''}${url.pathname}${url.search}`] = await res.json();
   } catch {
     // not JSON
   }

@@ -1,0 +1,167 @@
+<ng-container *transloco="let t">
+  @let tool = t(toolName());
+  <section class="ticket-panel" aria-labelledby="ticket-panel-heading">
+    <h2 id="ticket-panel-heading">{{ t('tickets.panel.title', { tool }) }}</h2>
+    @if (ticket().defects; as defects) {
+      <!-- US-1505 and US-1506: a test run's defects as bugs on the board. -->
+      <p class="hint">{{ t('tickets.defects.intro', { tool }) }}</p>
+      @if (ticket().lastDefectsSend; as j) {
+        @if (j.status === 'failed') {
+          <p role="alert" class="warn">{{ t('tickets.defects.failed') }} {{ t('sync.code.' + codeKey(j.errorCode), { tool }) }}</p>
+        } @else if (j.status === 'queued' || j.status === 'running') {
+          <p role="status" class="hint">{{ t('tickets.defects.sending', { tool }) }}</p>
+        }
+      }
+      @if (defects.length) {
+        <div class="table-wrap">
+          <table class="tasks">
+            <thead>
+              <tr>
+                <th scope="col">{{ t('tickets.defects.defect') }}</th>
+                <th scope="col">{{ t('tickets.tasks.ticket') }}</th>
+                <th scope="col">{{ t('tickets.panel.state') }}</th>
+                <th scope="col">{{ t('tickets.panel.assignee') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (bug of defects; track bug.defectKey) {
+                <tr [class.removed]="bug.removedAt">
+                  <th scope="row">{{ bug.defectKey }} {{ bug.title }}
+                    @if (bug.removedAt) { <span class="badge">{{ t('tickets.tasks.removed') }}</span> }
+                    @if (bug.missing) { <span class="badge warn">{{ t('tickets.tasks.missing') }}</span> }
+                    @if (bug.fixedOnBoard && !bug.removedAt) { <span class="badge">{{ t('tickets.defects.fixed') }}</span> }
+                  </th>
+                  <td><a [href]="bug.url" target="_blank" rel="noopener noreferrer">{{ bug.ticketId | ticketNumber }}</a></td>
+                  <td>{{ value(bug.boardState) }}</td>
+                  <td>{{ value(bug.boardAssignee) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (lastRead(defects); as when) {
+          <p class="meta">{{ t('tickets.panel.read', { when: (when | date: 'short') }) }}</p>
+        }
+      } @else {
+        <p class="hint">{{ t('tickets.defects.none') }}</p>
+      }
+    } @else if (ticket().tasks; as tasks) {
+      <!-- US-1106: a development plan's tasks, as the board shows them. -->
+      @if (ticket().tasksPlan; as plan) {
+        <!-- US-1406: an implementation record shows its plan's tasks. -->
+        <p class="hint">{{ t('tickets.tasks.planIntro', { tool, code: plan.code }) }}</p>
+      } @else {
+        <p class="hint">{{ t('tickets.tasks.intro', { tool }) }}</p>
+      }
+      @if (ticket().lastTasksSend; as j) {
+        @if (j.status === 'failed') {
+          <p role="alert" class="warn">{{ t('tickets.tasks.failed') }} {{ t('sync.code.' + codeKey(j.errorCode), { tool }) }}</p>
+        } @else if (j.status === 'queued' || j.status === 'running') {
+          <p role="status" class="hint">{{ t('tickets.tasks.sending', { tool }) }}</p>
+        }
+      }
+      @if (tasks.length) {
+        <div class="table-wrap">
+          <table class="tasks">
+            <thead>
+              <tr>
+                <th scope="col">{{ t('tickets.tasks.task') }}</th>
+                <th scope="col">{{ t('tickets.tasks.ticket') }}</th>
+                <th scope="col">{{ t('tickets.panel.state') }}</th>
+                <th scope="col">{{ t('tickets.panel.assignee') }}</th>
+                <th scope="col">{{ t('tickets.panel.remaining') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (task of tasks; track task.taskKey) {
+                <tr [class.removed]="task.removedAt">
+                  <th scope="row">{{ task.taskKey }} {{ task.title }}
+                    @if (task.removedAt) { <span class="badge">{{ t('tickets.tasks.removed') }}</span> }
+                    @if (task.missing) { <span class="badge warn">{{ t('tickets.tasks.missing') }}</span> }
+                  </th>
+                  <td><a [href]="task.url" target="_blank" rel="noopener noreferrer">{{ task.ticketId | ticketNumber }}</a></td>
+                  <td>{{ value(task.boardState) }}</td>
+                  <td>{{ value(task.boardAssignee) }}</td>
+                  <td>{{ value(task.boardRemainingWork) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (lastRead(tasks); as when) {
+          <p class="meta">{{ t('tickets.panel.read', { when: (when | date: 'short') }) }}</p>
+        }
+      } @else {
+        <p class="hint">{{ t('tickets.tasks.none') }}</p>
+      }
+    } @else if (ticket().reference; as r) {
+      @if (r.missing) {
+        <p role="status" class="warn">{{ t('tickets.panel.missing', { tool, id: r.externalId }) }}</p>
+      }
+      <p class="hint">{{ t('tickets.panel.boardIntro', { tool }) }}</p>
+      <dl class="board">
+        <div><dt>{{ t('tickets.panel.state') }}</dt><dd>{{ value(r.boardState) }}</dd></div>
+        <div><dt>{{ t('tickets.panel.sprint') }}</dt><dd>{{ value(r.boardSprint) }}</dd></div>
+        <div><dt>{{ t('tickets.panel.assignee') }}</dt><dd>{{ value(r.boardAssignee) }}</dd></div>
+        <div><dt>{{ t('tickets.panel.effort') }}</dt><dd>{{ value(r.boardEffort) }}</dd></div>
+        @if (r.boardRemainingWork !== null) {
+          <div><dt>{{ t('tickets.panel.remaining') }}</dt><dd>{{ r.boardRemainingWork }}</dd></div>
+        }
+      </dl>
+      <p class="meta">
+        @if (r.sentVersion) { {{ t('tickets.panel.sent', { version: r.sentVersion }) }} }
+        @if (r.readAt) { · {{ t('tickets.panel.read', { when: (r.readAt | date: 'short') }) }} }
+      </p>
+    } @else if (canAdminister()) {
+      <form class="link" (submit)="$event.preventDefault(); link()">
+        <p>{{ t('tickets.panel.linkIntro', { tool }) }}</p>
+        <mat-form-field>
+          <mat-label>{{ t('tickets.panel.ticketId') }}</mat-label>
+          <input matInput maxlength="100" autocomplete="off" [value]="ticketId()" (input)="ticketId.set($any($event.target).value)" />
+        </mat-form-field>
+        <button mat-stroked-button type="submit" [disabled]="busy() || !ticketId().trim()">{{ t('tickets.panel.link') }}</button>
+      </form>
+    } @else {
+      <p class="hint">{{ t('tickets.panel.notSent', { tool }) }}</p>
+    }
+
+    @if (ticket().proposal; as p) {
+      <div class="proposal" role="region" [attr.aria-label]="t('tickets.panel.proposalTitle', { tool })">
+        <h3>{{ t('tickets.panel.proposalTitle', { tool }) }}</h3>
+        <p>{{ t('tickets.panel.proposalIntro', { tool, name: p.changedBy ?? t('items.history.someone'), version: p.approvedVersion }) }}</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ t('tickets.panel.field') }}</th>
+                <th scope="col">{{ t('tickets.panel.approvedValue') }}</th>
+                <th scope="col">{{ t('tickets.panel.toolValue', { tool }) }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (k of fieldKeys(); track k) {
+                <tr>
+                  <th scope="row">{{ t('tickets.fields.' + k) }}</th>
+                  <td class="text">{{ value(p.fields[k]?.sent) }}</td>
+                  <td class="text">{{ value(p.fields[k]?.now) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (isOwner()) {
+          <p class="hint">{{ t('tickets.panel.applyNote', { tool }) }}</p>
+          <div class="actions">
+            <button mat-flat-button type="button" [disabled]="busy()" (click)="apply()">{{ t('tickets.panel.apply') }}</button>
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="keep()">{{ t('tickets.panel.keep') }}</button>
+          </div>
+        } @else {
+          <p class="hint">{{ t('tickets.panel.ownerDecides') }}</p>
+        }
+      </div>
+    }
+    @if (error(); as e) {
+      <p role="alert" class="error">{{ t(e) }}</p>
+    }
+  </section>
+</ng-container>

@@ -1,6 +1,6 @@
 /** US-1905: an approved item in Jira's own text format, in English and French, and read back as plain text. */
 import { describe, expect, it } from 'vitest';
-import type { ApprovedItem } from '../src/integrations/azure-devops/content.js';
+import type { ApprovedItem } from '../src/integrations/project-tools/connector.js';
 import { adfText, sameText, type AdfNode } from '../src/integrations/jira/adf.js';
 import { jiraContent } from '../src/integrations/jira/content.js';
 

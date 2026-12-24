@@ -8,8 +8,8 @@
         <div><dt>{{ t('dashboard.totals.approved') }}</dt><dd>{{ d.totals.approved }}</dd></div>
         <div [class.alert]="d.totals.blocked"><dt>{{ t('dashboard.totals.blocked') }}</dt><dd>{{ d.totals.blocked }}</dd></div>
         <div [class.alert]="d.totals.overdueReviews"><dt>{{ t('dashboard.totals.overdueReviews') }}</dt><dd>{{ d.totals.overdueReviews }}</dd></div>
-        @if (d.totals.inAzureDevOps || d.totals.syncFailures) {
-          <div><dt>{{ t('dashboard.totals.inAzureDevOps') }}</dt><dd>{{ d.totals.inAzureDevOps }}</dd></div>
+        @if (d.totals.inTool || d.totals.syncFailures) {
+          <div><dt>{{ t('dashboard.totals.inTool', { tool: t(toolName()) }) }}</dt><dd>{{ d.totals.inTool }}</dd></div>
         }
         @if (d.totals.syncFailures) {
           <div class="alert"><dt>{{ t('dashboard.totals.syncFailures') }}</dt><dd>{{ d.totals.syncFailures }}</dd></div>
@@ -22,7 +22,7 @@
       </dl>
 
       @if (d.boardStates && boardEntries(d.boardStates).length) {
-        <h3 id="board-heading">{{ t('dashboard.board') }}</h3>
+        <h3 id="board-heading">{{ t('dashboard.board', { tool: t(toolName()) }) }}</h3>
         <dl class="totals" aria-labelledby="board-heading">
           @for (b of boardEntries(d.boardStates); track b[0]) {
             <div><dt>{{ b[0] }}</dt><dd>{{ b[1] }}</dd></div>
@@ -31,18 +31,18 @@
       }
 
       @if (d.connections; as c) {
-        @if (c.azureDevOps || c.gitHub) {
+        @if (c.projectTool || c.gitHub) {
           <section class="connections" aria-labelledby="connections-heading">
             <h3 id="connections-heading">{{ t('dashboard.connections.title') }}</h3>
             <div class="tools">
-              @if (c.azureDevOps; as a) {
+              @if (c.projectTool; as a) {
                 <div class="tool">
-                  <h4>{{ t('dashboard.connections.ado') }}</h4>
+                  <h4>{{ t('tools.names.' + a.tool) }}</h4>
                   <p>
                     @if (a.url) { <a [href]="a.url" target="_blank" rel="noopener">{{ a.project }}</a> } @else { {{ a.project }} }
                     @if (!a.connected) { <span class="alert"> · {{ t('dashboard.connections.disconnected') }}</span> }
                   </p>
-                  <p class="muted">{{ t('dashboard.connections.adoItems', { count: a.items }) }}</p>
+                  <p class="muted">{{ t('dashboard.connections.toolItems', { count: a.items, tool: t('tools.names.' + a.tool) }) }}</p>
                   @if (a.lastReadAt) { <p class="muted">{{ t('dashboard.connections.lastRead', { when: (a.lastReadAt | date: 'short') }) }}</p> }
                 </div>
               }
@@ -60,7 +60,7 @@
               <div class="tool" [class.alert]="c.sync.failed">
                 <h4>{{ t('dashboard.connections.sync') }}</h4>
                 @if (c.sync.failed) {
-                  <p><a [routerLink]="['/projects', projectId(), 'azure-devops', 'sync']">{{ t('dashboard.connections.failed', { count: c.sync.failed }) }}</a></p>
+                  <p><a [routerLink]="['/projects', projectId(), 'project-tool', 'sync']">{{ t('dashboard.connections.failed', { count: c.sync.failed }) }}</a></p>
                 } @else {
                   <p>{{ t('dashboard.connections.healthy') }}</p>
                 }
@@ -99,8 +99,8 @@
           @for (b of d.blocked; track b.id) {
             <p class="entry">
               <a [routerLink]="['/projects', b.projectId, 'items', b.id]">{{ b.code }} {{ b.title }}</a>
-              @if (b.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
-              @if (b.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
+              @if (b.ticket; as w) { <a class="ticket" [href]="w.url" target="_blank" rel="noopener">{{ t('tickets.item.link', { tool: t('tools.names.' + w.tool), id: (w.id | ticketNumber) }) }}</a> }
+              @if (b.gitHub; as f) { <a class="ticket" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               <span class="muted">{{ t('dashboard.blocked.reason', { reason: b.reason }) }}@if (b.since) { · {{ b.since | date: 'mediumDate' }} }</span>
             </p>
           } @empty {
@@ -112,8 +112,8 @@
           @for (r of d.overdueReviews; track r.item.id + r.reviewerName) {
             <p class="entry">
               <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }} {{ r.item.title }}</a>
-              @if (r.item.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
-              @if (r.item.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
+              @if (r.item.ticket; as w) { <a class="ticket" [href]="w.url" target="_blank" rel="noopener">{{ t('tickets.item.link', { tool: t('tools.names.' + w.tool), id: (w.id | ticketNumber) }) }}</a> }
+              @if (r.item.gitHub; as f) { <a class="ticket" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               <span class="muted">{{ t('dashboard.overdue.line', { name: r.reviewerName ?? '?', date: (r.dueAt | date: 'mediumDate') }) }}</span>
             </p>
           } @empty {
@@ -216,8 +216,8 @@
           @for (r of d.recent; track $index) {
             <p class="entry">
               <a [routerLink]="['/projects', r.item.projectId, 'items', r.item.id]">{{ r.item.code }}</a>
-              @if (r.item.azureDevOps; as w) { <a class="ado" [href]="w.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: w.id }) }}</a> }
-              @if (r.item.gitHub; as f) { <a class="ado" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
+              @if (r.item.ticket; as w) { <a class="ticket" [href]="w.url" target="_blank" rel="noopener">{{ t('tickets.item.link', { tool: t('tools.names.' + w.tool), id: (w.id | ticketNumber) }) }}</a> }
+              @if (r.item.gitHub; as f) { <a class="ticket" [href]="f.url" target="_blank" rel="noopener">{{ t('dashboard.connections.file') }}</a> }
               {{ t('items.history.' + r.action, { name: r.actorName ?? t('items.history.someone'), number: r.versionNumber }) }}
               <span class="muted">· {{ r.at | date: 'short' }}</span>
             </p>

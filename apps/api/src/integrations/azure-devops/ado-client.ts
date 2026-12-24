@@ -2,7 +2,7 @@ import { ClientSecretCredential } from '@azure/identity';
 import { Inject, Injectable } from '@nestjs/common';
 import type { AppConfig } from '../../config.js';
 import { APP_CONFIG } from '../../tokens.js';
-import type { AdoWorkItemType } from './model.js';
+import type { TicketType } from '../project-tools/mapping.js';
 
 /** Azure DevOps Services resource (scope) for Microsoft Entra tokens. */
 export const ADO_SCOPE = '499b84ac-1321-427f-aa17-267ca6975798/.default';
@@ -65,7 +65,7 @@ export interface AdoClient {
   listProjects(target: AdoTarget): Promise<AdoProject[]>;
   projectProcess(target: AdoTarget, projectId: string): Promise<AdoProcess>;
   areaPaths(target: AdoTarget, projectId: string): Promise<string[]>;
-  workItemTypes(target: AdoTarget, projectId: string): Promise<AdoWorkItemType[]>;
+  workItemTypes(target: AdoTarget, projectId: string): Promise<TicketType[]>;
   /** F6.2: creates a work item of the type in the project. */
   createWorkItem(target: AdoTarget, projectId: string, type: string, ops: PatchOp[]): Promise<AdoWorkItem>;
   updateWorkItem(target: AdoTarget, id: number, ops: PatchOp[]): Promise<AdoWorkItem>;

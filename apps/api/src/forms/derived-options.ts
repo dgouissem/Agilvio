@@ -1,5 +1,6 @@
 import type { Tx } from '../db/tenant-db.service.js';
-import { closedOnBoard } from '../integrations/azure-devops/defects.service.js';
+import { closedOnBoard } from '../integrations/project-tools/defects.js';
+import { ofTool, projectTool } from '../integrations/project-tools/tools.js';
 import { releaseSource, RELEASE_SOURCES } from './release-sources.js';
 import type { DerivedSource, FormDefinition } from './types.js';
 
@@ -77,8 +78,8 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
   }
   if (source === 'run_defects_fixed_on_board') {
     if (!itemId) return [];
-    const bugs = await tx.toolDefect.findMany({ where: { runId: itemId, removedAt: null }, select: { defectKey: true, adoState: true } });
-    return bugs.filter((b) => closedOnBoard(b.adoState)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.adoState})` }));
+    const bugs = await tx.toolDefect.findMany({ where: { runId: itemId, removedAt: null }, orderBy: { sentAt: 'asc' }, select: { system: true, defectKey: true, boardState: true } });
+    return ofTool(bugs, await projectTool(tx, projectId)).filter((b) => closedOnBoard(b.boardState)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.boardState})` }));
   }
   if (source.startsWith('plan_')) {
     return fromPlan(tx, projectId, source, data, itemId);
@@ -184,10 +185,11 @@ async function fromPlan(tx: Tx, projectId: string, source: DerivedSource, data: 
 
   if (source === 'plan_open_tasks') {
     // Tasks sent to the board (F11.2) and not removed, whose state read back is not a done state.
-    const tasks = await tx.toolTask.findMany({ where: { planId, removedAt: null }, orderBy: { taskKey: 'asc' } });
-    return tasks
-      .filter((t) => !DONE_TASK_STATES.has((t.adoState ?? '').toLowerCase()))
-      .map((t) => ({ value: t.taskKey, label: `${t.taskKey} ${short(t.title)} (${t.adoState ?? '?'})` }));
+    const tasks = await tx.toolTask.findMany({ where: { planId, removedAt: null }, orderBy: { sentAt: 'asc' } });
+    return ofTool(tasks, await projectTool(tx, projectId))
+      .sort((a, b) => a.taskKey.localeCompare(b.taskKey))
+      .filter((t) => !DONE_TASK_STATES.has((t.boardState ?? '').toLowerCase()))
+      .map((t) => ({ value: t.taskKey, label: `${t.taskKey} ${short(t.title)} (${t.boardState ?? '?'})` }));
   }
 
   if (source === 'plan_tech_components') {

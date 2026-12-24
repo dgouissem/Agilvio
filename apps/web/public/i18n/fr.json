@@ -57,7 +57,7 @@
     "ALREADY_INVITED": "Cette personne est déjà invitée.",
     "NO_PARENT_STAGE": "Ce type d’élément ne se crée pas depuis un autre.",
     "WRONG_PARENT_STAGE": "Cet élément ne peut pas être créé depuis celui-ci.",
-    "ALREADY_LINKED": "Cet élément est déjà relié à un élément de travail.",
+    "ALREADY_LINKED": "Cet élément est déjà relié à un ticket.",
     "RISK_ONLY": "Probabilité, impact et atténuation concernent seulement les risques.",
     "SAME_ITEM": "Un élément ne peut pas être lié à lui-même.",
     "NO_APPROVED_VERSION": "Cet élément n’a pas encore de version approuvée. Décochez « Versions approuvées uniquement » pour exporter la dernière version.",
@@ -92,8 +92,7 @@
     "ADO_NOT_FOUND": "Introuvable dans Azure DevOps.",
     "ADO_UNREACHABLE": "Azure DevOps est injoignable. Réessayez dans un instant.",
     "ADO_ERROR": "Azure DevOps a répondu par une erreur. Réessayez dans un instant.",
-    "ADO_PROJECT_NOT_FOUND": "Ce projet Azure DevOps n’est pas visible par la connexion.",
-    "NOT_CONNECTED": "Azure DevOps n’est pas connecté.",
+    "NOT_CONNECTED": "L’outil de projet n’est pas connecté.",
     "SECRET_MISSING": "Le secret enregistré est introuvable. Saisissez-le à nouveau dans les paramètres de l’entreprise.",
     "SECRET_STORE_NOT_CONFIGURED": "Le coffre de clés n’est pas configuré pour cette installation.",
     "MAPPING_REQUIRED": "Ce processus est personnalisé : associez d’abord chaque type et chaque champ.",
@@ -102,11 +101,7 @@
     "SYNC_ALREADY_WAITING": "La même synchronisation attend déjà son tour.",
     "PROPOSAL_CLOSED": "Ce changement a déjà été traité.",
     "NOT_A_DRAFT": "Rouvrez d’abord l’élément : le changement va dans un nouveau brouillon.",
-    "WORK_ITEM_LINKED": "Cet élément de travail est déjà relié à un autre élément.",
-    "WORK_ITEM_NOT_FOUND": "Aucun élément de travail avec cet ID.",
-    "WORK_ITEM_WRONG_TYPE": "Cet élément de travail n’est pas du type prévu pour cette étape.",
-    "WORK_ITEM_OTHER_PROJECT": "Cet élément de travail est dans un autre projet Azure DevOps.",
-    "STAGE_NOT_SYNCED": "Les éléments de cette étape ne vont pas dans Azure DevOps.",
+    "STAGE_NOT_SYNCED": "Les éléments de cette étape ne vont pas dans l’outil de projet.",
     "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas encore configurée sur cette plateforme.",
     "GITHUB_SIGN_IN_FAILED": "GitHub n'a pas accepté la connexion. Réessayez l'installation.",
     "GITHUB_NO_ACCESS": "L'application GitHub n'a pas accès à cet élément.",
@@ -138,7 +133,12 @@
     "TOOL_NOT_AVAILABLE": "Cet outil ne peut pas encore être connecté.",
     "TOOL_NOT_CONNECTED": "Votre entreprise n’a pas connecté cet outil.",
     "OTHER_TOOL_CHOSEN": "Ce projet utilise un autre outil. Changez d’abord l’outil de projet.",
-    "CONFIRM_TOOL_CHANGE": "Ce projet a des tickets dans son outil actuel. Confirmez d’abord le changement."
+    "CONFIRM_TOOL_CHANGE": "Ce projet a des tickets dans son outil actuel. Confirmez d’abord le changement.",
+    "TICKET_LINKED": "Ce ticket est déjà relié à un autre élément.",
+    "TICKET_NOT_FOUND": "Aucun ticket avec ce numéro n’a été trouvé.",
+    "TICKET_WRONG_TYPE": "Ce ticket n’est pas du type associé à cette étape.",
+    "TICKET_OTHER_PROJECT": "Ce ticket est dans un autre projet de l’outil.",
+    "TOOL_PROJECT_NOT_FOUND": "Ce projet n’est pas visible pour la connexion."
   },
   "shell": {
     "company": "Entreprise",
@@ -361,7 +361,7 @@
       "integration_disconnected": "Azure DevOps déconnecté",
       "project_ado_mapped": "Projet associé à Azure DevOps",
       "project_ado_unmapped": "Association Azure DevOps supprimée",
-      "sync_job_failed": "Échec de la synchronisation Azure DevOps",
+      "sync_job_failed": "Échec de la synchronisation",
       "sync_job_retried": "Synchronisation relancée",
       "sync_job_resolved": "Échec de synchronisation corrigé à la main",
       "item_sent_to_ado": "Envoyé à Azure DevOps",
@@ -389,7 +389,21 @@
       "release_items_marked": "Éléments marqués comme livrés",
       "release_github_draft_created": "Brouillon de release GitHub créé",
       "release_tagged_in_ado": "Éléments livrés étiquetés dans Azure DevOps",
-      "project_tool_chosen": "Outil de projet modifié"
+      "project_tool_chosen": "Outil de projet modifié",
+      "item_sent_to_tool": "Envoyé vers {{tool}}",
+      "item_updated_in_tool": "Mis à jour dans {{tool}}",
+      "item_linked_to_ticket": "Relié à un ticket dans {{tool}}",
+      "project_tool_mapped": "Projet associé à {{tool}}",
+      "project_tool_unmapped": "Association à {{tool}} supprimée",
+      "project_tool_backfill": "Éléments approuvés envoyés vers {{tool}}",
+      "project_read_from_tool": "Tableau relu depuis {{tool}}",
+      "ticket_proposal_opened": "Modification de contenu approuvé dans {{tool}}",
+      "ticket_proposal_applied": "Nouvelle version commencée depuis une modification dans {{tool}}",
+      "ticket_proposal_kept_approved": "Texte approuvé gardé malgré une modification dans {{tool}}",
+      "task_ticket_removed": "Tâche marquée comme retirée dans {{tool}}",
+      "plan_tasks_sent_to_tool": "Tâches du plan de développement envoyées vers {{tool}}",
+      "qa_validation_defects_sent_to_tool": "Anomalies QA envoyées vers {{tool}}",
+      "release_tagged_in_tool": "Éléments livrés étiquetés dans {{tool}}"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -1015,7 +1029,7 @@
         "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’une Feature approuvée.",
         "approver": "Approuvée par le Product Owner selon les règles par défaut.",
         "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
-        "next": "Une fois approuvée, la story part sur le tableau Azure DevOps de l’équipe quand le projet est connecté, prête pour un sprint."
+        "next": "Une fois approuvée, la story part sur le tableau de l’équipe dans l’outil du projet, quand il en a un, prête pour un sprint."
       }
     },
     "ux_ui_design": {
@@ -1340,7 +1354,7 @@
         "writer": "Rédigé par un Tech Lead pour une user story approuvée, une fois la spécification technique de sa Feature approuvée.",
         "approver": "Approuvé par l’Architecte solution, ou par un autre Tech Lead, selon les règles par défaut.",
         "tips": "Donnez au moins une tâche à chaque composant de la spécification technique. Gardez des tâches courtes : découpez toute tâche de plus de 40 heures.",
-        "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau Azure DevOps sous la story."
+        "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau de l’outil du projet, sous la story."
       }
     },
     "test_strategy": {
@@ -1469,7 +1483,7 @@
         },
         "open_tasks": {
           "label": "Tâches non terminées sur le tableau",
-          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau Azure DevOps. Expliquez chacune ici.",
+          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau. Expliquez chacune ici.",
           "columns": {
             "task": "Tâche",
             "reason": "Pourquoi elle n’est pas terminée"
@@ -2292,7 +2306,7 @@
     "item_rejected": "{{name}} a rejeté {{code}}",
     "settingsLink": "Paramètres des e-mails",
     "unread": "non lue(s)",
-    "ado_edit": "{{code}} a été modifié dans Azure DevOps",
+    "ado_edit": "{{code}} a été modifié dans {{tool}}",
     "requirement_uncovered": "{{code}} ne couvre pas une nouvelle exigence",
     "criterion_changed": "{{code}} a des cas de test à revoir"
   },
@@ -2454,7 +2468,7 @@
       "item_changes_requested": "Des modifications sont demandées sur un élément que vous avez rédigé",
       "item_rejected": "Un élément que vous avez rédigé est rejeté",
       "mention": "Quelqu'un vous mentionne dans un commentaire",
-      "ado_edit": "Un élément dont vous êtes responsable est modifié dans Azure DevOps",
+      "ado_edit": "Un élément dont vous êtes responsable est modifié dans l’outil de projet",
       "requirement_uncovered": "Une nouvelle exigence approuvée n’est pas couverte par une spécification technique dont vous êtes responsable, ou construite sur votre spécification fonctionnelle",
       "criterion_changed": "Une user story modifie un critère d’acceptation que des cas de test d’une stratégie dont vous êtes responsable vérifient"
     }
@@ -2538,10 +2552,10 @@
       "approved": "Approuvés",
       "blocked": "Bloqués",
       "overdueReviews": "Revues en retard",
-      "inAzureDevOps": "Dans Azure DevOps",
       "syncFailures": "Échecs de synchronisation",
       "featuresReleased": "Features livrées",
-      "featuresInNoRelease": "Features dans aucune mise en production"
+      "featuresInNoRelease": "Features dans aucune mise en production",
+      "inTool": "Dans {{tool}}"
     },
     "navigator": {
       "title": "Les 12 étapes",
@@ -2567,13 +2581,11 @@
       "title": "Derniers changements",
       "none": "Aucun changement pour l’instant."
     },
-    "board": "Sur le tableau Azure DevOps",
+    "board": "Sur le tableau {{tool}}",
     "connections": {
       "title": "Outils connectés",
-      "ado": "Azure DevOps",
       "github": "GitHub",
       "disconnected": "déconnecté",
-      "adoItems": "{{count}} éléments dans Azure DevOps",
       "lastRead": "Tableau lu {{when}}",
       "published": "{{count}} documents publiés",
       "toMerge": "{{count}} pull requests à fusionner",
@@ -2583,7 +2595,8 @@
       "healthy": "Toutes les synchronisations fonctionnent.",
       "waiting": "{{count}} en attente",
       "lastOk": "Dernier succès {{when}}",
-      "file": "Fichier GitHub"
+      "file": "Fichier GitHub",
+      "toolItems": "{{count}} éléments dans {{tool}}"
     },
     "withoutDesign": {
       "title": "Stories approuvées sans design approuvé ({{count}})",
@@ -3161,16 +3174,15 @@
       "disconnect": "Déconnecter",
       "saved": "Connexion enregistrée. Testez-la pour vérifier l’accès.",
       "disconnected": "Déconnecté. Le secret a été supprimé ; les associations de projets sont conservées."
-    },
+    }
+  },
+  "tickets": {
     "mapping": {
-      "link": "Azure DevOps",
-      "back": "Retour au projet",
-      "title": "Association Azure DevOps",
-      "intro": "Choisissez où les Epics, Features et User Stories approuvées de ce projet arrivent dans Azure DevOps, et quel champ Azure DevOps reçoit chaque valeur.",
-      "notConnected": "Votre entreprise n’a pas encore connecté Azure DevOps. Un administrateur de l’entreprise le fait dans les paramètres de l’entreprise.",
-      "organization": "Organisation : {{url}}",
-      "current": "Associé à {{project}}, zone {{area}} (processus {{process}}).",
-      "adoProject": "Projet Azure DevOps",
+      "title": "Destination des éléments dans {{tool}}",
+      "intro": "Choisissez où les Epics, Features et User Stories approuvées de ce projet arrivent dans {{tool}}, et quels champs et priorités de cet outil reçoivent chaque valeur.",
+      "notConnected": "Votre entreprise n’a pas encore connecté {{tool}}. Un administrateur de l’entreprise le fait dans les paramètres de l’entreprise.",
+      "organization": "Adresse : {{url}}",
+      "current": "Associé à {{project}}.",
       "area": "Zone",
       "process": "Processus : {{name}}.",
       "processHints": {
@@ -3178,32 +3190,42 @@
         "scrum": "L’association Scrum prête à l’emploi est remplie : les stories deviennent des Product Backlog Items.",
         "custom": "C’est un processus personnalisé : vérifiez chaque type et chaque champ ci-dessous avant d’enregistrer."
       },
-      "caption": "Type d’élément de travail de chaque étape, et champ Azure DevOps de chaque valeur",
+      "caption": "Type de ticket de chaque étape, et champ de chaque valeur dans {{tool}}",
       "field": "Valeur",
       "owner": "Responsable",
-      "adoField": "Champ Azure DevOps",
       "notSynced": "Non synchronisé",
-      "ownershipNote": "Chaque valeur a un seul système responsable. La plateforme ne modifie jamais les valeurs d’Azure DevOps ; une modification faite dans Azure DevOps sur une valeur de la plateforme revient comme une nouvelle version proposée, à approuver.",
+      "ownershipNote": "Chaque valeur a un seul responsable. La plateforme ne modifie jamais les valeurs dont {{tool}} est responsable ; une modification faite dans {{tool}} sur une valeur de la plateforme revient comme une nouvelle version proposée, à approuver.",
       "save": "Enregistrer l’association",
       "remove": "Supprimer l’association",
       "saved": "Association enregistrée.",
       "problems": {
-        "TYPE_NOT_FOUND": "Ce type d’élément de travail n’existe pas dans le projet.",
-        "FIELD_NOT_FOUND": "Absent de ce type d’élément de travail : il ne sera pas synchronisé.",
+        "TYPE_NOT_FOUND": "Ce type de ticket n’existe pas dans le projet.",
+        "FIELD_NOT_FOUND": "Absent de ce type de ticket : il ne sera pas synchronisé.",
         "FIELD_REQUIRED": "Nécessaire à la synchronisation.",
         "FIELD_TWICE": "Déjà utilisé pour une autre valeur.",
-        "NOT_MAPPED": "Non synchronisé."
+        "NOT_MAPPED": "Non synchronisé.",
+        "PRIORITY_NOT_FOUND": "Choisissez une priorité du projet.",
+        "AREA_NOT_FOUND": "Cette zone n’existe pas dans le projet."
       },
       "taskType": "Les tâches des plans de développement deviennent",
       "noTasks": "Non envoyées",
       "taskTypeHint": "Quand un plan de développement est approuvé, chaque tâche arrive sur le tableau sous sa story.",
       "bugType": "Les anomalies QA deviennent",
       "noBugs": "Non envoyées",
-      "bugTypeHint": "Quand une validation QA est enregistrée, chaque anomalie part sur le tableau sous l’histoire de son cas."
+      "bugTypeHint": "Quand une validation QA est enregistrée, chaque anomalie part sur le tableau sous l’histoire de son cas.",
+      "noTool": "Ce projet n’a pas encore d’outil, et votre entreprise n’en a connecté aucun.",
+      "currentProcess": "Associé à {{project}}, zone {{area}} (processus {{process}}).",
+      "toolProject": "Projet dans {{tool}}",
+      "toolField": "Champ dans {{tool}}",
+      "gone": "{{name}} (absent du projet)",
+      "priorities": "Priorités",
+      "prioritiesHint": "La priorité que prend dans {{tool}} chacune des quatre priorités de la plateforme.",
+      "checking": "Vérification de l’association…",
+      "problemCount": "{{count}} problème(s) à corriger avant d’enregistrer. Ils sont signalés ci-dessous.",
+      "noProblems": "Aucun problème : vous pouvez enregistrer."
     },
     "owners": {
-      "platform": "Plateforme",
-      "azure_devops": "Azure DevOps"
+      "platform": "Plateforme"
     },
     "fields": {
       "title": "Titre",
@@ -3218,14 +3240,13 @@
       "remaining_work": "Travail restant"
     },
     "item": {
-      "link": "Azure DevOps n° {{id}}",
-      "short": "n° {{id}}",
-      "sending": "Envoi vers Azure DevOps…",
-      "failed": "Non envoyé à Azure DevOps : voir l’état de la synchronisation"
+      "link": "{{tool}} {{id}}",
+      "sending": "Envoi vers {{tool}}…",
+      "failed": "Non envoyé à {{tool}} : voir l’état de la synchronisation"
     },
     "panel": {
-      "title": "Azure DevOps",
-      "boardIntro": "Ce que dit le tableau de l’équipe. Azure DevOps est responsable de ces valeurs ; le statut ci-dessus concerne l’approbation.",
+      "title": "{{tool}}",
+      "boardIntro": "Ce que dit le tableau de l’équipe. {{tool}} est responsable de ces valeurs ; le statut ci-dessus concerne l’approbation.",
       "state": "État sur le tableau",
       "sprint": "Sprint",
       "assignee": "Attribué à",
@@ -3233,46 +3254,46 @@
       "remaining": "Travail restant",
       "sent": "Version {{version}} envoyée",
       "read": "lu {{when}}",
-      "missing": "L’élément de travail {{id}} est introuvable dans Azure DevOps (supprimé ou déplacé).",
-      "notSent": "Pas encore dans Azure DevOps : il y sera envoyé une fois approuvé.",
-      "linkIntro": "Travail déjà commencé dans Azure DevOps ? Reliez son élément de travail au lieu d’en créer un nouveau. Le contenu approuvé remplace alors son titre et sa description ; Azure DevOps garde l’ancien texte dans son historique.",
-      "workItemId": "ID de l’élément de travail",
+      "missing": "Le ticket {{id}} est introuvable dans {{tool}} (supprimé ou déplacé).",
+      "notSent": "Pas encore dans {{tool}} : il y sera envoyé une fois approuvé.",
+      "linkIntro": "Travail déjà commencé dans {{tool}} ? Reliez son ticket au lieu d’en créer un nouveau. Le contenu approuvé remplace alors son titre et sa description ; {{tool}} garde l’ancien texte dans son historique.",
       "link": "Relier",
-      "proposalTitle": "Modifié dans Azure DevOps",
-      "proposalIntro": "{{name}} a modifié le texte approuvé de la version {{version}} dans Azure DevOps. La version approuvée n’a pas changé.",
+      "proposalTitle": "Modifié dans {{tool}}",
+      "proposalIntro": "{{name}} a modifié le texte approuvé de la version {{version}} dans {{tool}}. La version approuvée n’a pas changé.",
       "field": "Champ",
       "approvedValue": "Approuvé",
-      "adoValue": "Actuellement dans Azure DevOps",
-      "applyNote": "Commencer une nouvelle version : le titre, la priorité et la valeur métier sont copiés dans un nouveau brouillon, qui doit être approuvé ; recopiez vous-même les changements de texte dans les bons champs. Ou garder le texte approuvé : il est remis dans Azure DevOps.",
+      "applyNote": "Commencer une nouvelle version : le titre, la priorité et la valeur métier sont copiés dans un nouveau brouillon, qui doit être approuvé ; recopiez vous-même les changements de texte dans les bons champs. Ou garder le texte approuvé : il est remis dans {{tool}}.",
       "apply": "En faire une nouvelle version",
       "keep": "Garder le texte approuvé",
-      "ownerDecides": "Le responsable de l’élément décide quoi en faire."
+      "ownerDecides": "Le responsable de l’élément décide quoi en faire.",
+      "ticketId": "Numéro ou clé du ticket",
+      "toolValue": "Actuellement dans {{tool}}"
     },
     "tasks": {
-      "intro": "Les tâches du plan sur le tableau Azure DevOps. Azure DevOps gère leur état, leur responsable et le travail restant.",
+      "intro": "Les tâches du plan sur le tableau {{tool}}. {{tool}} gère leur état, leur responsable et le travail restant.",
       "task": "Tâche",
-      "workItem": "Élément de travail",
       "removed": "Retirée",
       "missing": "Introuvable",
       "none": "Les tâches arrivent sur le tableau une fois le plan approuvé.",
-      "sending": "Envoi des tâches vers Azure DevOps…",
+      "sending": "Envoi des tâches vers {{tool}}…",
       "failed": "Les tâches n’ont pas pu être envoyées.",
-      "planIntro": "Les tâches du plan de développement {{code}} sur le tableau Azure DevOps. Azure DevOps gère leur état, leur responsable et le travail restant."
+      "planIntro": "Les tâches du plan de développement {{code}} sur le tableau {{tool}}. {{tool}} gère leur état, leur responsable et le travail restant.",
+      "ticket": "Ticket"
     },
     "defects": {
-      "intro": "Les anomalies de la campagne, en Bugs sur le tableau Azure DevOps, sous l’histoire de chaque cas. Azure DevOps gère leur état et leur responsable ; un Bug fermé là-bas compte comme corrigé.",
+      "intro": "Les anomalies de la campagne, en bugs sur le tableau {{tool}}, sous l’histoire de chaque cas. {{tool}} gère leur état et leur responsable ; un bug fermé là-bas compte comme corrigé.",
       "defect": "Anomalie",
       "fixed": "Corrigée sur le tableau",
-      "none": "Chaque anomalie part sur le tableau en Bug dès qu’elle a un titre et est enregistrée.",
-      "sending": "Envoi des anomalies vers Azure DevOps…",
+      "none": "Chaque anomalie part sur le tableau en bug dès qu’elle a un titre et est enregistrée.",
+      "sending": "Envoi des anomalies vers {{tool}}…",
       "failed": "Les anomalies n’ont pas pu être envoyées."
     }
   },
   "sync": {
     "link": "État de la synchronisation",
-    "title": "Synchronisation avec Azure DevOps et GitHub",
-    "back": "Retour à la correspondance Azure DevOps",
-    "intro": "Chaque envoi vers Azure DevOps ou GitHub, et chaque lecture depuis Azure DevOps, se fait en arrière-plan et est retenté automatiquement quand le service est occupé ou injoignable. Ce qui demande votre action est listé ici.",
+    "title": "Synchronisation avec l’outil de projet et GitHub",
+    "back": "Retour à l’outil de projet",
+    "intro": "Chaque envoi vers l’outil de projet ou GitHub, et chaque lecture depuis l’outil de projet, se fait en arrière-plan et est retenté automatiquement quand le service est occupé ou injoignable. Ce qui demande votre action est listé ici.",
     "filter": "Afficher",
     "all": "Tout",
     "none": "Rien à afficher.",
@@ -3286,15 +3307,15 @@
       "resolved": "Corrigée à la main"
     },
     "kind": {
-      "push_item": "Envoi vers Azure DevOps",
-      "pull_changes": "Lecture depuis Azure DevOps",
-      "link_item": "Lien vers un élément de travail",
+      "push_item": "Envoi vers {{tool}}",
+      "pull_changes": "Lecture depuis {{tool}}",
+      "link_item": "Lien vers un ticket",
       "publish_github": "Publier sur GitHub",
       "publish_prompts": "Publier les instructions IA sur GitHub",
       "scan_code": "Chercher le code sur GitHub",
-      "push_tasks": "Envoyer les tâches d’un plan de développement vers Azure DevOps",
-      "push_defects": "Envoyer les anomalies QA vers Azure DevOps",
-      "tag_release": "Étiqueter les éléments livrés dans Azure DevOps"
+      "push_tasks": "Envoyer les tâches d’un plan de développement vers {{tool}}",
+      "push_defects": "Envoyer les anomalies QA vers {{tool}}",
+      "tag_release": "Étiqueter les éléments livrés dans {{tool}}"
     },
     "whole": "Tout le projet",
     "attempts": "Essai {{n}} sur {{max}}",
@@ -3305,29 +3326,23 @@
     "retry": "Relancer",
     "markFixed": "Marquer comme corrigée",
     "note": "Ce que vous avez fait",
-    "notePlaceholder": "Par exemple : élément de travail 1234 créé à la main",
+    "notePlaceholder": "Par exemple : ticket 1234 créé à la main",
     "save": "Enregistrer",
     "cancel": "Annuler",
     "resolvedBy": "Corrigée par {{name}} : {{note}}",
     "retried": "Remise en attente.",
     "resolved": "Marquée comme corrigée.",
     "code": {
-      "ADO_SIGN_IN_FAILED": "Azure DevOps a refusé la connexion de la plateforme.",
-      "ADO_NO_ACCESS": "Le compte de la plateforme n’a pas le droit de faire cela dans Azure DevOps.",
-      "ADO_NOT_FOUND": "Azure DevOps ne trouve pas le projet ou l’élément de travail.",
-      "ADO_UNREACHABLE": "Azure DevOps est injoignable.",
-      "ADO_ERROR": "Azure DevOps était occupé ou a eu un problème.",
-      "ADO_REJECTED": "Azure DevOps a refusé la modification.",
-      "NOT_CONNECTED": "L’entreprise n’est pas connectée à Azure DevOps.",
-      "SECRET_MISSING": "Le secret Azure DevOps est manquant.",
+      "NOT_CONNECTED": "L’entreprise n’est pas connectée à {{tool}}.",
+      "SECRET_MISSING": "Le secret pour {{tool}} est manquant.",
       "SECRET_STORE_NOT_CONFIGURED": "Le coffre de secrets n’est pas configuré.",
-      "NOT_MAPPED": "Ce projet n’est relié à aucun projet Azure DevOps.",
-      "MAPPING_INVALID": "La correspondance ne correspond plus à Azure DevOps.",
+      "NOT_MAPPED": "Ce projet n’est relié à aucun projet de son outil.",
+      "MAPPING_INVALID": "La correspondance ne correspond plus à {{tool}}.",
       "NO_HANDLER": "Ce type de synchronisation n’est pas encore disponible.",
       "INTERNAL": "Un problème est survenu sur la plateforme.",
       "other": "La synchronisation a échoué.",
-      "PARENT_NOT_SENT": "Son parent n’est pas encore dans Azure DevOps.",
-      "NO_ITEM": "L’élément ne va plus dans Azure DevOps.",
+      "PARENT_NOT_SENT": "Son parent n’est pas encore dans {{tool}}.",
+      "NO_ITEM": "L’élément ne va plus dans {{tool}}.",
       "GITHUB_SIGN_IN_FAILED": "GitHub n'a pas accepté l'application de la plateforme.",
       "GITHUB_NO_ACCESS": "L'application GitHub ne peut pas écrire dans ce dépôt ou cette branche.",
       "GITHUB_NOT_FOUND": "GitHub ne trouve pas le dépôt ou la branche.",
@@ -3336,44 +3351,52 @@
       "GITHUB_REJECTED": "GitHub a refusé la modification.",
       "GITHUB_NOT_CONNECTED": "L'entreprise n'est pas connectée à GitHub.",
       "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas configurée sur cette plateforme.",
-      "GITHUB_NOT_MAPPED": "Le projet n'a pas de dépôt GitHub.",
+      "GITHUB_NOT_MAPPED": "Ce projet n’a pas de dépôt GitHub.",
       "GITHUB_REPOSITORY_NOT_ALLOWED": "Le dépôt du projet ne fait plus partie de ceux choisis par l'entreprise.",
-      "TASKS_NOT_MAPPED": "Le projet n’envoie pas les tâches des plans de développement",
-      "BUGS_NOT_MAPPED": "Le mapping du projet n’envoie pas les anomalies : choisissez un type d’élément pour les anomalies QA."
+      "TASKS_NOT_MAPPED": "Le projet n’envoie pas les tâches des plans de développement.",
+      "BUGS_NOT_MAPPED": "Le projet n’envoie pas les anomalies QA.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} a refusé la connexion de la plateforme.",
+      "TOOL_NO_ACCESS": "Le compte de la plateforme n’a pas le droit de faire cela dans {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} ne trouve pas le projet ou le ticket.",
+      "TOOL_UNREACHABLE": "{{tool}} est injoignable.",
+      "TOOL_ERROR": "{{tool}} était occupé ou a eu un problème.",
+      "TOOL_REJECTED": "{{tool}} a refusé la modification."
     },
     "steps": {
-      "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",
       "ADO_NO_ACCESS": "Dans Azure DevOps, donnez au compte de la plateforme le rôle Contributor sur le projet (ou le droit de modifier les éléments de cette zone), puis Relancer.",
-      "ADO_NOT_FOUND": "Vérifiez la correspondance : le projet ou la zone a peut-être été renommé, ou l’élément supprimé. Corrigez, puis Relancer.",
-      "ADO_UNREACHABLE": "Elle est réessayée d’elle-même. Si l’échec persiste, consultez la page d’état d’Azure DevOps, puis Relancer.",
-      "ADO_ERROR": "Elle est réessayée d’elle-même. Si l’échec persiste, relancez plus tard.",
-      "ADO_REJECTED": "Lisez le message : souvent un champ obligatoire ou une valeur refusée par Azure DevOps. Corrigez la correspondance ou l’élément, puis Relancer, ou faites la modification à la main dans Azure DevOps et marquez-la comme corrigée.",
-      "NOT_CONNECTED": "Demandez à un administrateur de l’entreprise de connecter Azure DevOps dans Paramètres de l’entreprise, puis Relancer.",
-      "SECRET_MISSING": "Demandez à un administrateur de l’entreprise de saisir à nouveau le secret, puis Relancer.",
+      "NOT_CONNECTED": "Demandez à un administrateur de l’entreprise de connecter {{tool}} dans Paramètres de l’entreprise, puis Relancer.",
+      "SECRET_MISSING": "Demandez à un administrateur de l’entreprise de saisir à nouveau le secret dans Paramètres de l’entreprise, {{tool}}, puis Relancer.",
       "SECRET_STORE_NOT_CONFIGURED": "Demandez à l’équipe plateforme de configurer le Key Vault, puis Relancer.",
-      "NOT_MAPPED": "Reliez ce projet sur la page de correspondance Azure DevOps, puis Relancer.",
-      "MAPPING_INVALID": "Ouvrez la page de correspondance Azure DevOps, corrigez les champs signalés, enregistrez, puis Relancer.",
+      "NOT_MAPPED": "Indiquez la destination des éléments sur la page Outil de projet, puis Relancer.",
+      "MAPPING_INVALID": "Sur la page Outil de projet, ouvrez la destination des éléments, corrigez ce qui est signalé, enregistrez, puis Relancer.",
       "NO_HANDLER": "Rien à faire pour l’instant : marquez-la comme corrigée.",
       "INTERNAL": "Relancez. Si l’échec persiste, donnez l’heure à l’équipe plateforme.",
-      "other": "Relancez. Si l’échec persiste, faites la modification à la main dans Azure DevOps et marquez-la comme corrigée.",
+      "other": "Relancez. Si l’échec persiste, faites la modification à la main dans {{tool}} et marquez-la comme corrigée.",
       "PARENT_NOT_SENT": "Regardez la synchronisation du parent ci-dessous et corrigez-la d’abord, puis relancez celle-ci.",
       "NO_ITEM": "Rien à faire : marquez-la comme corrigée.",
       "GITHUB_SIGN_IN_FAILED": "Demandez à l'équipe de la plateforme de vérifier les paramètres de l'application GitHub, puis relancez.",
-      "GITHUB_NO_ACCESS": "Sur GitHub, vérifiez que l'application accède au dépôt et que les règles de branche l'autorisent à pousser (ou utilisez les pull requests), puis relancez.",
-      "GITHUB_NOT_FOUND": "Vérifiez le dépôt et la branche sur la page GitHub du projet : ils ont peut-être été renommés. Corrigez, puis relancez.",
+      "GITHUB_NO_ACCESS": "Demandez à votre administrateur GitHub d’accepter les droits que l’application de la plateforme demande sur le dépôt, puis Relancer.",
+      "GITHUB_NOT_FOUND": "Vérifiez le dépôt et la branche sur la page GitHub du projet : l’un d’eux a peut-être été renommé ou supprimé. Corrigez, puis Relancer.",
       "GITHUB_UNREACHABLE": "C'est retenté automatiquement. Si l'échec persiste, consultez la page d'état de GitHub, puis relancez.",
       "GITHUB_ERROR": "C'est retenté automatiquement. Si l'échec persiste, relancez plus tard.",
-      "GITHUB_REJECTED": "Lisez le message : en général une règle de branche. Ajustez-la ou passez aux pull requests dans Paramètres de l'entreprise, puis relancez.",
+      "GITHUB_REJECTED": "Lisez le message : souvent une branche protégée. Sur GitHub, autorisez l’application de la plateforme à écrire sur la branche, ou publiez par pull requests, puis Relancer.",
       "GITHUB_NOT_CONNECTED": "Demandez à un administrateur de l'entreprise de connecter GitHub dans Paramètres de l'entreprise, puis relancez.",
       "GITHUB_NOT_CONFIGURED": "Demandez à l'équipe de la plateforme de configurer l'application GitHub, puis relancez.",
-      "GITHUB_NOT_MAPPED": "Choisissez un dépôt sur la page GitHub du projet, puis relancez.",
+      "GITHUB_NOT_MAPPED": "Choisissez le dépôt sur la page GitHub du projet, puis Relancer.",
       "GITHUB_REPOSITORY_NOT_ALLOWED": "Demandez à un administrateur de l'entreprise de choisir à nouveau le dépôt dans Paramètres de l'entreprise, ou choisissez-en un autre sur la page GitHub du projet, puis relancez.",
-      "TASKS_NOT_MAPPED": "Sur la page Azure DevOps du projet, choisissez un type d’élément de travail pour les tâches des plans de développement, puis Réessayer."
+      "TASKS_NOT_MAPPED": "Sur la page Outil de projet, ouvrez la destination des éléments et choisissez un type de ticket pour les tâches des plans de développement, puis Relancer.",
+      "TOOL_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler la connexion dans Paramètres de l’entreprise, {{tool}}, puis Tester et Relancer.",
+      "TOOL_NOT_FOUND": "Vérifiez la destination dans {{tool}} : le projet a peut-être été renommé, ou le ticket supprimé. Corrigez, puis Relancer.",
+      "TOOL_UNREACHABLE": "Elle est réessayée d’elle-même. Si l’échec persiste, vérifiez que {{tool}} fonctionne, puis Relancer.",
+      "TOOL_ERROR": "Elle est réessayée d’elle-même. Si l’échec persiste, relancez plus tard.",
+      "TOOL_REJECTED": "Lisez le message : souvent un champ obligatoire ou une valeur refusée par {{tool}}. Corrigez la correspondance ou l’élément, puis Relancer, ou faites la modification à la main dans {{tool}} et marquez-la comme corrigée.",
+      "TOOL_NO_ACCESS": "Dans {{tool}}, autorisez le compte de la plateforme à créer et modifier des tickets dans le projet, puis Relancer.",
+      "BUGS_NOT_MAPPED": "Sur la page Outil de projet, ouvrez la destination des éléments et choisissez un type de ticket pour les anomalies QA, puis Relancer."
     },
     "jobs": "Historique des synchronisations",
     "backfill": {
       "title": "Envoyer les éléments approuvés avant la correspondance",
-      "intro": "Les Epics, Features et stories approuvés avant que ce projet soit relié n’ont pas été envoyés à Azure DevOps. Prévisualisez ce qui serait envoyé : les éléments déjà présents et à jour ne bougent pas, donc lancer l’envoi deux fois ne crée rien en double.",
+      "intro": "Les Epics, Features et stories approuvés avant que ce projet soit relié n’ont pas été envoyés à son outil. Prévisualisez ce qui serait envoyé : les éléments déjà présents et à jour ne bougent pas, donc lancer l’envoi deux fois ne crée rien en double.",
       "preview": "Prévisualiser",
       "summary": "Dans {{project}} : {{create}} à créer, {{update}} à mettre à jour, {{upToDate}} à jour, {{waiting}} déjà en attente.",
       "item": "Élément",
@@ -3536,7 +3559,8 @@
     "names": {
       "azure_devops": "Azure DevOps",
       "jira": "Jira Cloud",
-      "github_issues": "GitHub Issues"
+      "github_issues": "GitHub Issues",
+      "none": "l’outil de projet"
     },
     "states": {
       "connected": "Connecté",

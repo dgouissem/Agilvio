@@ -10,7 +10,7 @@ import { FakeAiProvider } from '../src/ai/providers/fake.js';
 import type { TenantContext } from '../src/common/request-context.js';
 import { TenantDb } from '../src/db/tenant-db.service.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
-import { AdoReadBackService } from '../src/integrations/azure-devops/read-back.service.js';
+import { ToolReadBackService } from '../src/integrations/project-tools/read-back.service.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
 import { ItemMovesService } from '../src/items/item-moves.service.js';
 import { ItemsService } from '../src/items/items.service.js';
@@ -122,7 +122,7 @@ afterAll(async () => {
 const toolUrl = () => `/api/v1/projects/${mob}/project-tool`;
 const choose = (body: object, token = adminToken) => http().put(toolUrl()).set(as(token)).send(body);
 const companyTools = async () => (await http().get('/api/v1/tenant/project-tools').set(as(adminToken)).expect(200)).body.tools;
-const mapping = () => http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking' });
+const mapping = () => http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ tool: 'azure_devops', externalProjectId: AGILE_PROJECT, area: 'Mobile Banking' });
 const inTool = (tool: string | null) => asOwner((tx) => tx.project.update({ where: { id: mob }, data: { projectTool: tool } }));
 
 describe('US-1801 the company sees its tools', () => {
@@ -194,42 +194,41 @@ describe('US-1802 a project sends to one tool', () => {
     const story = await createItem(mob, 'user_story', 'Scan my ID', feature.id);
     await approve(mob, story.id, { persona: 'Customer', need: 'to scan', benefit: 'it is quick' });
     expect(await jobsOf(story.id)).toEqual([]);
-    await app.get(AdoReadBackService).schedule();
+    await app.get(ToolReadBackService).schedule();
     expect(await asOwner((tx) => tx.syncJob.count({ where: { projectId: mob, kind: 'pull_changes', status: 'queued' } }))).toBe(0);
     await jobs.runDue(later(5));
     expect(ado.workItems.size).toBe(before);
 
-    const panel = await http().get(`${itemUrl(mob, epic.id)}/azure-devops`).set(as(adminToken)).expect(200);
+    const panel = await http().get(`${itemUrl(mob, epic.id)}/ticket`).set(as(adminToken)).expect(200);
     expect(panel.body.mapped).toBe(false);
     expect(panel.body.reference.url).toContain('_workitems/edit/');
   });
 
   it('keeping the approved text does not write to the tool the project left', async () => {
     const proposal = await asOwner((tx) =>
-      tx.toolProposal.create({ data: { tenantId: acme.tenantId, projectId: mob, itemId: epic.id, system: 'azure_devops', workItemId: '1', adoRev: 2, approvedVersion: 1, fields: { title: { sent: 'a', now: 'b' } } } }),
+      tx.toolProposal.create({ data: { tenantId: acme.tenantId, projectId: mob, itemId: epic.id, system: 'azure_devops', ticketId: '1', boardRev: 2, approvedVersion: 1, fields: { title: { sent: 'a', now: 'b' } } } }),
     );
     const jobsBefore = (await jobsOf(epic.id)).length;
-    await http().post(`${itemUrl(mob, epic.id)}/azure-devops/proposals/${proposal.id}`).set(as(paula.token)).send({ decision: 'keep_approved' }).expect(200);
+    await http().post(`${itemUrl(mob, epic.id)}/ticket/proposals/${proposal.id}`).set(as(paula.token)).send({ decision: 'keep_approved' }).expect(200);
     expect(await jobsOf(epic.id)).toHaveLength(jobsBefore);
   });
 
   it('coming back finds the mapping and the links again', async () => {
     const res = await choose({ tool: 'azure_devops' });
     expect(res.body).toMatchObject({ tool: 'azure_devops', tools: [{ tool: 'azure_devops', mapped: true, tickets: 1 }, {}, {}] });
-    const plan = await http().get(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200);
+    const plan = await http().get(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200);
     expect(plan.body.counts).toMatchObject({ up_to_date: 1, create: 2 });
   });
 
   it('a mapping cannot be saved, or a send start, while the project uses another tool', async () => {
     await inTool('jira');
     expect((await mapping()).body).toMatchObject({ code: 'OTHER_TOOL_CHOSEN', tool: 'jira' });
-    expect((await http().post(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken))).body.code).toBe('MAPPING_REQUIRED');
+    expect((await http().post(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken))).body.code).toBe('MAPPING_REQUIRED');
     await inTool('azure_devops');
   });
 
   it('keeps one link per tool for the same item', async () => {
-    // Jira is not a known system of external_references until Epic 19; tasks already allow it.
-    const row = (system: string) => ({ tenantId: acme.tenantId, projectId: mob, planId: epic.id, taskKey: 'TSK-01', system, title: 'T', workItemId: 7, url: 'https://x.example/7', externalProject: 'p', sentVersion: 1, sentAt: new Date() });
+    const row = (system: string) => ({ tenantId: acme.tenantId, projectId: mob, planId: epic.id, taskKey: 'TSK-01', system, title: 'T', ticketId: '7', url: 'https://x.example/7', externalProject: 'p', sentVersion: 1, sentAt: new Date() });
     await asOwner((tx) => tx.toolTask.createMany({ data: [row('azure_devops'), row('jira')] }));
     await expect(asOwner((tx) => tx.toolTask.create({ data: row('jira') }))).rejects.toThrow();
   });

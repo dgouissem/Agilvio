@@ -47,10 +47,10 @@
       @if (!c.mapped) {
         <p>{{ t('tools.project.needsSetup', { tool: t('tools.names.' + c.tool) }) }}</p>
       }
-      @if (c.tool === 'azure_devops') {
+      @if (c.available) {
         <div class="actions">
-          <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops']">{{ t(c.mapped ? 'tools.project.manage' : 'tools.project.setup', { tool: t('tools.names.' + c.tool) }) }}</a>
-          <a mat-stroked-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('tools.project.sync') }}</a>
+          <a mat-stroked-button [routerLink]="['/projects', id(), 'project-tool', 'mapping']">{{ t(c.mapped ? 'tools.project.manage' : 'tools.project.setup', { tool: t('tools.names.' + c.tool) }) }}</a>
+          <a mat-stroked-button [routerLink]="['/projects', id(), 'project-tool', 'sync']">{{ t('tools.project.sync') }}</a>
         </div>
       }
     }

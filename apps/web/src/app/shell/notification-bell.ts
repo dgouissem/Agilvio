@@ -38,7 +38,7 @@ const REFRESH_MS = 60_000;
         </div>
         @for (n of list(); track n.id) {
           <button mat-menu-item type="button" class="entry" [class.unread]="!n.readAt" (click)="open(n)">
-            <span class="line">{{ t('notifications.' + n.kind, { name: n.actorName ?? t('items.history.someone'), code: n.item?.code ?? '' }) }}</span>
+            <span class="line">{{ t('notifications.' + n.kind, { name: n.actorName ?? t('items.history.someone'), code: n.item?.code ?? '', tool: t('tools.names.' + (n.tool ?? 'none')) }) }}</span>
             @if (n.excerpt) {
               <span class="excerpt">{{ n.excerpt }}</span>
             }

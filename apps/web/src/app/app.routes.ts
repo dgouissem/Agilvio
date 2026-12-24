@@ -19,13 +19,16 @@ export const routes: Routes = [
     loadComponent: () => import('./features/projects/project-tool-page').then((m) => m.ProjectToolPage),
   },
   {
-    path: 'projects/:id/azure-devops',
-    loadComponent: () => import('./features/projects/azure-devops-page').then((m) => m.AzureDevOpsPage),
+    path: 'projects/:id/project-tool/mapping',
+    loadComponent: () => import('./features/projects/tool-mapping-page').then((m) => m.ToolMappingPage),
   },
   {
-    path: 'projects/:id/azure-devops/sync',
+    path: 'projects/:id/project-tool/sync',
     loadComponent: () => import('./features/projects/sync-page').then((m) => m.SyncPage),
   },
+  // Addresses from before other tools could be connected: bookmarks keep working.
+  { path: 'projects/:id/azure-devops/sync', redirectTo: 'projects/:id/project-tool/sync' },
+  { path: 'projects/:id/azure-devops', redirectTo: 'projects/:id/project-tool/mapping' },
   { path: 'my-work', loadComponent: () => import('./features/work/my-work-page').then((m) => m.MyWorkPage) },
   { path: 'search', loadComponent: () => import('./features/work/search-page').then((m) => m.SearchPage) },
   { path: 'help', loadComponent: () => import('./features/help/help-page').then((m) => m.HelpPage) },

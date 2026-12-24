@@ -15,7 +15,7 @@ import { TenantDb } from '../src/db/tenant-db.service.js';
 import { releaseSlug, renderReleaseNotes } from '../src/exports/release-notes.js';
 import { LATEST_TEMPLATE } from '../src/exports/templates/index.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
-import { releaseTag } from '../src/integrations/azure-devops/release-tags.service.js';
+import { releaseTag } from '../src/integrations/project-tools/release-tags.service.js';
 import { FakeGitHubClient } from '../src/integrations/github/fake-github-client.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
 import { ItemMovesService } from '../src/items/item-moves.service.js';
@@ -166,7 +166,7 @@ describe('an approved release (US-1605 to US-1607)', () => {
     await http().put(`/api/v1/projects/${mob}/github`).set(as(adminToken)).send({ repositoryId: INSTALLATION + 1 }).expect(200);
     // Azure DevOps.
     await http().put('/api/v1/tenant/azure-devops').set(as(adminToken)).send({ organizationUrl: ORG, authMethod: 'pat', secret: 'acme-token-value' }).expect(200);
-    await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking\\Onboarding' }).expect(200);
+    await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking\\Onboarding' }).expect(200);
 
     const br = await create(paula, 'business_request', 'Open accounts online');
     await approvedQuietly(br);
@@ -261,7 +261,7 @@ describe('an approved release (US-1605 to US-1607)', () => {
     expect(tagsOf(await workItemOf(ids.epic))).not.toContain(tag);
     const state = [...ado.workItems.values()].find((w) => w.id === feature)!.fields['System.State'];
     expect(state).toBe('New');
-    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'release.tagged_in_ado');
+    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'release.tagged_in_tool');
     expect(audit?.details).toMatchObject({ code: releaseCode, tag, tagged: 2, upToDate: 0 });
   });
 

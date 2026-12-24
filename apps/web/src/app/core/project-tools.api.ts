@@ -3,7 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 
-export type ProjectTool = 'azure_devops' | 'jira' | 'github_issues';
+export const PROJECT_TOOLS = ['azure_devops', 'jira', 'github_issues'] as const;
+export type ProjectTool = (typeof PROJECT_TOOLS)[number];
 
 /** US-1801: one project tool and how its connection is doing. */
 export interface ToolStatus {

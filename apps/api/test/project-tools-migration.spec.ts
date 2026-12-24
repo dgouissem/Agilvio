@@ -10,6 +10,8 @@ import pg from 'pg';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 
 const MIGRATION = '20261225100000_project_tools';
+/** F18.2: ticket keys, areas only where the tool has them, and the tool of each sync. */
+const CONNECTORS = '20261225120000_tool_connectors';
 const dir = join(import.meta.dirname, '../prisma/migrations');
 const url = new URL(process.env.MIGRATION_DATABASE_URL!);
 const name = `${url.pathname.slice(1)}_tools`;
@@ -56,6 +58,7 @@ beforeAll(async () => {
   await insert('ado_tasks', { ...ticket, id: randomUUID(), plan_id: item, task_key: 'TSK-01', work_item_id: 501, sent_version: 1, ado_remaining_work: 2 });
   await insert('ado_defects', { ...ticket, id: randomUUID(), run_id: item, defect_key: 'DEF-01', work_item_id: 601, sent_hash: 'h' });
   await insert('ado_proposals', { id: randomUUID(), tenant_id, project_id, item_id: item, work_item_id: '101', ado_rev: 5, approved_version: 1, fields: '{}' });
+  for (const kind of ['push_item', 'publish_github']) await insert('sync_jobs', { id: randomUUID(), tenant_id, project_id, item_id: item, kind, dedupe_key: kind, payload: '{}', status: 'succeeded', created_by: user });
   await db.query(`SELECT set_config('app.tenant_id', '', false)`);
 
   await db.query(read(MIGRATION));
@@ -95,4 +98,20 @@ it('the companies stay apart, and the API still cannot delete what was sent', as
   }
   const left = await db.query(`SELECT conname AS n FROM pg_constraint WHERE conname LIKE 'ado\\_%' UNION SELECT indexname FROM pg_indexes WHERE indexname LIKE 'ado\\_%' UNION SELECT polname FROM pg_policy WHERE polname LIKE 'ado\\_%'`);
   expect(left.rows).toEqual([]);
+});
+
+it('then takes tickets of any tool, and still keeps everything', async () => {
+  await db.query(read(CONNECTORS));
+  await asCompany();
+  expect(await one('SELECT * FROM tool_project_mappings')).toMatchObject({ area: 'Mobile', process: 'agile', process_name: 'Agile', priorities: null, types: { epic: 1 } });
+  expect(await one('SELECT * FROM tool_tasks')).toMatchObject({ ticket_id: '501', board_state: 'Closed' });
+  expect(await one('SELECT * FROM tool_defects')).toMatchObject({ ticket_id: '601' });
+  expect(await one('SELECT * FROM tool_proposals')).toMatchObject({ ticket_id: '101', board_rev: 5 });
+  expect(await one('SELECT * FROM external_references')).toMatchObject({ external_id: '101', board_rev: 4 });
+  // Earlier syncs say which tool they were for; GitHub publishing is not a project tool.
+  expect((await db.query('SELECT kind, tool FROM sync_jobs ORDER BY kind')).rows).toEqual([
+    { kind: 'publish_github', tool: null },
+    { kind: 'push_item', tool: 'azure_devops' },
+  ]);
+  expect((await one(`SELECT relforcerowsecurity AS forced FROM pg_class WHERE oid = 'sync_jobs'::regclass`)).forced).toBe(true);
 });

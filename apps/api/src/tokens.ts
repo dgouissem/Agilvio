@@ -8,6 +8,8 @@ export const AI_PROVIDER = Symbol('AI_PROVIDER');
 export const PROMPT_LIBRARY = Symbol('PROMPT_LIBRARY');
 /** Where integration secrets are kept (US-601). */
 export const SECRET_STORE = Symbol('SECRET_STORE');
+/** What each project tool adds: a ToolConnector per tool that can be connected (F18.2). */
+export const TOOL_CONNECTORS = Symbol('TOOL_CONNECTORS');
 /** Calls to Azure DevOps (Epic 6). */
 export const ADO_CLIENT = Symbol('ADO_CLIENT');
 /** The sync job handlers, by kind (F6.4); sending and reading back add theirs. */

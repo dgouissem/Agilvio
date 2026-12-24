@@ -1,11 +1,12 @@
 /**
  * F15.2 (US-1507): the open defects of the QA validations, per Feature and
  * per story, for the dashboard and the trace. A defect is open while its
- * run says so and its Bug is not closed on the board; critical ones come
+ * run says so and its bug is not closed on the board; critical ones come
  * first.
  */
 import type { Tx } from '../db/tenant-db.service.js';
-import { closedOnBoard } from '../integrations/azure-devops/defects.service.js';
+import { closedOnBoard } from '../integrations/project-tools/defects.js';
+import type { ProjectTool } from '../integrations/project-tools/tools.js';
 import type { LiveItem } from './gaps.js';
 
 type Data = Record<string, unknown>;
@@ -23,7 +24,7 @@ export interface OpenDefect {
   caseKey: string | null;
   storyId: string | null;
   featureId: string | null;
-  workItem: { id: number; url: string; state: string | null } | null;
+  ticket: { tool: ProjectTool; id: string; url: string; state: string | null } | null;
 }
 
 const rows = (v: unknown): Data[] => (Array.isArray(v) ? v.filter((r): r is Data => !!r && typeof r === 'object') : []);
@@ -38,7 +39,9 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
   const storyByCode = new Map(items.filter((i) => i.stage === 'user_story').map((i) => [i.code, i.id]));
   const bugs = await tx.toolDefect.findMany({
     where: { runId: { in: runs.map((r) => r.id) }, removedAt: null },
-    select: { runId: true, defectKey: true, workItemId: true, url: true, adoState: true },
+    // A defect sent to two tools counts by the later one (US-1802).
+    orderBy: { sentAt: 'asc' },
+    select: { system: true, runId: true, defectKey: true, ticketId: true, url: true, boardState: true },
   });
   const bugOf = new Map(bugs.map((b) => [`${b.runId}/${b.defectKey}`, b]));
   const out: OpenDefect[] = [];
@@ -50,7 +53,7 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
       const key = text(d.id);
       if (!key || d.status !== 'open') continue;
       const bug = bugOf.get(`${run.id}/${key}`);
-      if (bug && closedOnBoard(bug.adoState)) continue;
+      if (bug && closedOnBoard(bug.boardState)) continue;
       const caseKey = text(d.case);
       const storyCode = caseKey ? caseStory.get(caseKey) : undefined;
       out.push({
@@ -61,7 +64,7 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
         caseKey,
         storyId: (storyCode && storyByCode.get(storyCode)) || null,
         featureId,
-        workItem: bug ? { id: bug.workItemId, url: bug.url, state: bug.adoState } : null,
+        ticket: bug ? { tool: bug.system as ProjectTool, id: bug.ticketId, url: bug.url, state: bug.boardState } : null,
       });
     }
   }

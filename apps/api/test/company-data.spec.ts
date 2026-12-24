@@ -82,12 +82,12 @@ async function populateRelease2(company: Company, person: Person, installationId
     const gh = await tx.integrationConnection.create({
       data: { tenantId: company.tenantId, kind: 'github', status: 'active', settings: { installationId, account: 'acme-bank', accountType: 'Organization', repositorySelection: 'selected', repositories: [{ id: 901, fullName: 'acme-bank/delivery-docs' }] }, ...by },
     });
-    await tx.toolMapping.create({ data: { tenantId: company.tenantId, projectId, system: 'azure_devops', connectionId: ado.id, adoProjectId: 'p-1', adoProjectName: 'Mobile', areaPath: 'Mobile', process: 'agile', processName: 'Agile', types: {}, ...by } });
+    await tx.toolMapping.create({ data: { tenantId: company.tenantId, projectId, system: 'azure_devops', connectionId: ado.id, externalProjectId: 'p-1', externalProjectName: 'Mobile', area: 'Mobile', process: 'agile', processName: 'Agile', types: {}, ...by } });
     await tx.gitHubProjectMapping.create({ data: { tenantId: company.tenantId, projectId, connectionId: gh.id, repositoryId: 901n, repositoryFullName: 'acme-bank/delivery-docs', branch: 'main', folder: 'docs/projects/mob', ...by } });
     await tx.externalReference.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'azure_devops', externalProject: 'p-1', externalId: '101', url: 'https://dev.azure.com/acme/Mobile/_workitems/edit/101' } });
     await tx.externalReference.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'github', externalProject: 'acme-bank/delivery-docs', externalId: `docs/projects/mob/01-business-request/${item.code}.md`, url: 'https://github.com/acme-bank/delivery-docs/blob/main/x.md' } });
     await tx.syncJob.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, kind: 'push_item', dedupeKey: `push:${item.id}`, status: 'succeeded', createdById: person.userId } });
-    await tx.toolProposal.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'azure_devops', workItemId: '101', adoRev: 3, approvedVersion: 1, fields: { title: { sent: 'a', now: 'b' } } } });
+    await tx.toolProposal.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'azure_devops', ticketId: '101', boardRev: 3, approvedVersion: 1, fields: { title: { sent: 'a', now: 'b' } } } });
     await tx.codeLink.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, repositoryId: 902n, repositoryFullName: 'acme-bank/mobile-app', kind: 'pull', branch: 'feature/x', number: 7, url: 'https://github.com/acme-bank/mobile-app/pull/7', state: 'open', source: 'auto' } });
     await tx.aiRequest.create({ data: { tenantId: company.tenantId, userId: person.userId, projectId, itemId: item.id, purpose: 'draft', promptId: 'draft-field', promptVersion: 1, provider: 'fake', model: 'fake', outcome: 'ok' } });
   });
@@ -214,7 +214,7 @@ describe('company erasure (US-419)', () => {
     expect(receipt).toMatchObject({
       secretsRemoved: secrets,
       gitHubInstallationsRemoved: [4242],
-      leftInCompanyTools: { azureDevOpsWorkItems: 1, gitHubFiles: 1, gitHubRepositories: ['acme-bank/delivery-docs'] },
+      leftInCompanyTools: { toolTickets: 1, gitHubFiles: 1, gitHubRepositories: ['acme-bank/delivery-docs'] },
     });
     for (const t of ['integration_connections', 'external_references', 'sync_jobs', 'tool_proposals', 'code_links', 'ai_requests']) expect(receipt.tables[t], t).toBeGreaterThan(0);
 

@@ -8,10 +8,10 @@ import type { TenantContext } from '../../common/request-context.js';
 import type { AppConfig } from '../../config.js';
 import { PrismaService } from '../../db/prisma.service.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
-import { AdoError } from '../azure-devops/ado-client.js';
 import { GitHubError } from '../github/github-client.js';
-import { APP_CONFIG, SYNC_HANDLERS } from '../../tokens.js';
-import { NEEDS_A_PERSON, SYNC_KINDS, SyncError, backoffSeconds, type SyncHandlers, type SyncKind } from './handlers.js';
+import type { ToolConnector, ToolFailure } from '../project-tools/connector.js';
+import { APP_CONFIG, SYNC_HANDLERS, TOOL_CONNECTORS } from '../../tokens.js';
+import { NEEDS_A_PERSON, SYNC_KINDS, SyncError, TOOL_JOBS, backoffSeconds, type SyncHandlers, type SyncKind } from './handlers.js';
 
 /** How long a claimed job may run before another worker may take it over. */
 const LOCK_MINUTES = 10;
@@ -21,6 +21,7 @@ const JOB_FIELDS = {
   id: true,
   itemId: true,
   kind: true,
+  tool: true,
   status: true,
   attempts: true,
   maxAttempts: true,
@@ -59,8 +60,9 @@ export async function enqueueSyncJob(tx: Tx, tenantId: string, input: EnqueueInp
   const id = randomUUID();
   const runAt = input.runAt ?? new Date();
   const inserted = await tx.$queryRaw<{ id: string }[]>`
-    INSERT INTO sync_jobs (id, tenant_id, project_id, item_id, kind, dedupe_key, payload, next_run_at, created_by)
-    VALUES (${id}::uuid, ${tenantId}::uuid, ${input.projectId}::uuid, ${input.itemId ?? null}::uuid, ${input.kind}, ${input.dedupeKey},
+    INSERT INTO sync_jobs (id, tenant_id, project_id, item_id, kind, tool, dedupe_key, payload, next_run_at, created_by)
+    VALUES (${id}::uuid, ${tenantId}::uuid, ${input.projectId}::uuid, ${input.itemId ?? null}::uuid, ${input.kind},
+            (SELECT project_tool FROM projects WHERE ${TOOL_JOBS.includes(input.kind)} AND tenant_id = ${tenantId}::uuid AND id = ${input.projectId}::uuid), ${input.dedupeKey},
             ${JSON.stringify(input.payload ?? {})}::jsonb, ${runAt}, ${input.createdById}::uuid)
     ON CONFLICT (tenant_id, dedupe_key) WHERE status IN ('queued', 'running') DO NOTHING
     RETURNING id`;
@@ -70,7 +72,7 @@ export async function enqueueSyncJob(tx: Tx, tenantId: string, input: EnqueueInp
 }
 
 /**
- * Sync jobs (Epic 6, F6.4): every Azure DevOps sync runs as a background
+ * Sync jobs (Epic 6, F6.4): every sync runs as a background
  * job that is safe to retry (US-611), shown on a status page with plain
  * failures, a retry button and a manual fix (US-612). Each company's jobs
  * run in that company's own context (US-613).
@@ -88,6 +90,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
     private readonly audit: AuditService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     @Inject(SYNC_HANDLERS) private readonly handlers: SyncHandlers,
+    @Inject(TOOL_CONNECTORS) private readonly connectors: ToolConnector[],
   ) {}
 
   onApplicationBootstrap() {
@@ -159,14 +162,15 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
   private async runOne(tenantId: string, job: Awaited<ReturnType<SyncJobsService['claim']>>[number]) {
     const ctx: TenantContext = { tenantId, tenantAdmin: false, userId: job.created_by, email: '', platformOperator: false, correlationId: `sync-${job.id}` };
     let result: Record<string, unknown> | null = null;
-    let failure: { code: string; message: string; retryable: boolean } | null = null;
+    let failure: ToolFailure | null = null;
     const handler = this.handlers[job.kind];
     try {
       if (!handler) throw new SyncError('NO_HANDLER', `No sync is set up for ${job.kind} yet.`, false);
       result = (await handler({ id: job.id, tenantId, projectId: job.project_id, itemId: job.item_id, kind: job.kind, payload: job.payload, attempt: job.attempts, ctx })) ?? {};
     } catch (e) {
-      failure = describe(e);
-      if (!(e instanceof SyncError) && !(e instanceof AdoError) && !(e instanceof GitHubError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
+      const ofTool = this.connectors.map((c) => c.failure(e)).find((f) => f) ?? null;
+      failure = ofTool ?? describe(e);
+      if (!ofTool && !(e instanceof SyncError) && !(e instanceof GitHubError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
     }
     const finishedAt = new Date();
     await this.db.withTenant({ tenantId }, async (tx) => {
@@ -279,13 +283,8 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
   }
 }
 
-function describe(e: unknown): { code: string; message: string; retryable: boolean } {
+function describe(e: unknown): ToolFailure {
   if (e instanceof SyncError) return { code: e.code, message: e.message, retryable: e.retryable && !NEEDS_A_PERSON.has(e.code) };
-  if (e instanceof AdoError) {
-    // Busy (429) or a server error: try again; refusals need a person.
-    const retryable = e.code === 'ADO_UNREACHABLE' || (e.code === 'ADO_ERROR' && (e.status === undefined || e.status === 429 || e.status >= 500));
-    return { code: e.code === 'ADO_ERROR' && !retryable ? 'ADO_REJECTED' : e.code, message: e.message, retryable };
-  }
   if (e instanceof GitHubError) {
     const retryable = e.code === 'GITHUB_UNREACHABLE' || (e.code === 'GITHUB_ERROR' && (e.status === undefined || e.status === 429 || e.status >= 500));
     return { code: e.code === 'GITHUB_ERROR' && !retryable ? 'GITHUB_REJECTED' : e.code, message: e.message, retryable };

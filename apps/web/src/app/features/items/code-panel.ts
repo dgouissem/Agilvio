@@ -17,7 +17,7 @@ import { errorKey } from '../../core/projects.api';
   selector: 'app-code-panel',
   imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
   templateUrl: './code-panel.html',
-  styleUrls: ['./ado-panel.scss', './code-panel.scss'],
+  styleUrls: ['./ticket-panel.scss', './code-panel.scss'],
 })
 export class CodePanel {
   readonly projectId = input.required<string>();

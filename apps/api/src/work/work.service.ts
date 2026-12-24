@@ -13,7 +13,8 @@ import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
 import { bySeverity, defectsPerFeature, openDefects } from '../trace/defects.js';
 import { casesWithoutResult, featuresInNoRelease, storiesWithoutImplementation } from '../trace/delivery.js';
-import { mappingInUse } from '../integrations/project-tools/tools.js';
+import { ToolConnectors } from '../integrations/project-tools/connectors.js';
+import { currentMapping, ofTool, PROJECT_TOOLS, projectTool, type ProjectTool } from '../integrations/project-tools/tools.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = STAGES;
@@ -54,6 +55,7 @@ export class WorkService {
   constructor(
     private readonly db: TenantDb,
     private readonly items: ItemsService,
+    private readonly connectors: ToolConnectors,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -69,20 +71,22 @@ export class WorkService {
         },
       });
       const names = await this.names(tx, [...items.map((i) => i.ownerId)]);
-      // US-605: the Azure DevOps work item of each item, to jump across.
-      const refs = await tx.externalReference.findMany({ where: { projectId, system: 'azure_devops' }, select: { itemId: true, externalId: true, url: true, adoState: true, adoSprint: true, adoAssignee: true } });
+      // US-605: each item's ticket in the project's tool, to jump across; an earlier tool's while it has none there (US-1807).
+      const tool = await projectTool(tx, projectId);
+      const allRefs = await tx.externalReference.findMany({ where: { projectId, system: { in: [...PROJECT_TOOLS] } }, orderBy: { createdAt: 'asc' }, select: { system: true, itemId: true, externalId: true, url: true, boardState: true, boardSprint: true, boardAssignee: true } });
+      const refs = ofTool(allRefs, tool);
       const failedSends = await tx.syncJob.count({ where: { projectId, status: 'failed' } });
-      const ado = new Map(refs.map((r) => [r.itemId, { id: Number(r.externalId), url: r.url, state: r.adoState, sprint: r.adoSprint, assignee: r.adoAssignee }]));
+      const tickets = new Map([...allRefs, ...refs].map((r) => [r.itemId, { tool: r.system as ProjectTool, id: r.externalId, url: r.url, state: r.boardState, sprint: r.boardSprint, assignee: r.boardAssignee }]));
       // US-801: the GitHub file of each item, its code, and the health of both connections.
       const files = await tx.externalReference.findMany({ where: { projectId, system: 'github' }, select: { itemId: true, url: true, ghPullUrl: true, ghPullState: true } });
       const gitHub = new Map(files.map((f) => [f.itemId, { url: f.url }]));
       const connections = await this.connections(tx, projectId, refs.length, files);
-      // US-608: real progress on the board, by Azure DevOps state.
+      // US-608: real progress on the board, by the tool's state.
       const boardStates: Record<string, number> = {};
-      for (const r of refs) if (r.adoState) boardStates[r.adoState] = (boardStates[r.adoState] ?? 0) + 1;
+      for (const r of refs) if (r.boardState) boardStates[r.boardState] = (boardStates[r.boardState] ?? 0) + 1;
       const row = (i: { id: string; projectId: string; code: string; title: string; stage: string; status: string; ownerId: string }) => ({
         ...this.summary(i, names),
-        azureDevOps: ado.get(i.id) ?? null,
+        ticket: tickets.get(i.id) ?? null,
         gitHub: gitHub.get(i.id) ?? null,
       });
 
@@ -191,7 +195,7 @@ export class WorkService {
           inReview: items.filter((i) => i.status === 'in_review').length,
           blocked: blocked.length,
           overdueReviews: overdueReviews.length,
-          inAzureDevOps: refs.length,
+          inTool: refs.length,
           syncFailures: failedSends,
           storiesWithoutDesign: withoutDesign.length,
           criteriaWithoutCase: uncheckedCriteria.length,
@@ -365,29 +369,29 @@ export class WorkService {
 
   /**
    * US-801: where the project's work lives outside the platform and whether
-   * the syncs are healthy: the Azure DevOps project, the GitHub repository,
+   * the syncs are healthy: the tool's project, the GitHub repository,
    * linked code, and the sync jobs (failed ones, waiting ones, last success).
    */
-  private async connections(tx: Tx, projectId: string, inAzureDevOps: number, files: { ghPullUrl: string | null; ghPullState: string | null }[]) {
-    const [adoMapping, ghMapping, codeLinks, jobs, lastOk, lastRead] = await Promise.all([
-      tx.toolMapping.findFirst({ where: mappingInUse(projectId, 'azure_devops'), select: { adoProjectName: true, connection: { select: { status: true, settings: true } } } }),
+  private async connections(tx: Tx, projectId: string, inTool: number, files: { ghPullUrl: string | null; ghPullState: string | null }[]) {
+    const [mapping, ghMapping, codeLinks, jobs, lastOk, lastRead] = await Promise.all([
+      currentMapping(tx, projectId),
       tx.gitHubProjectMapping.findFirst({ where: { projectId }, select: { repositoryFullName: true, branch: true, folder: true, codeScannedAt: true, connection: { select: { status: true } } } }),
       tx.codeLink.groupBy({ by: ['kind', 'state'], where: { projectId, dismissedAt: null }, _count: { _all: true } }),
       tx.syncJob.groupBy({ by: ['status'], where: { projectId, status: { in: ['queued', 'running', 'failed'] } }, _count: { _all: true } }),
       tx.syncJob.findFirst({ where: { projectId, status: 'succeeded' }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true } }),
-      tx.externalReference.findFirst({ where: { projectId, system: 'azure_devops', readAt: { not: null } }, orderBy: { readAt: 'desc' }, select: { readAt: true } }),
+      tx.externalReference.findFirst({ where: { projectId, system: { in: [...PROJECT_TOOLS] }, readAt: { not: null } }, orderBy: { readAt: 'desc' }, select: { readAt: true } }),
     ]);
     const count = (kind: string, state: string) => codeLinks.find((c) => c.kind === kind && c.state === state)?._count._all ?? 0;
     const jobsIn = (status: string) => jobs.find((j) => j.status === status)?._count._all ?? 0;
-    const organization = (adoMapping?.connection.settings as { organizationUrl?: string } | null)?.organizationUrl ?? null;
     const web = this.config.GITHUB_WEB_URL.replace(/\/$/, '');
     return {
-      azureDevOps: adoMapping
+      projectTool: mapping
         ? {
-            connected: adoMapping.connection.status === 'active',
-            project: adoMapping.adoProjectName,
-            url: organization ? `${organization.replace(/\/$/, '')}/${encodeURIComponent(adoMapping.adoProjectName)}` : null,
-            items: inAzureDevOps,
+            tool: mapping.tool,
+            connected: mapping.connection.status === 'active',
+            project: mapping.externalProjectName,
+            url: this.connectors.has(mapping.tool) ? this.connectors.get(mapping.tool).projectUrl(mapping.connection.settings, { id: mapping.externalProjectId, name: mapping.externalProjectName }) : null,
+            items: inTool,
             lastReadAt: lastRead?.readAt ?? null,
           }
         : null,

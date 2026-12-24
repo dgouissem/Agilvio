@@ -1,6 +1,7 @@
 import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import type { PatchOp } from './ado-client.js';
-import type { MappedField, SyncedStage, TypeMapping } from './model.js';
+import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
+import { PLATFORM_FIELDS, toolPriority, type MappedField, type PriorityMapping, type SyncedStage, type TypeMapping } from '../project-tools/mapping.js';
 
 /**
  * F6.2 (US-604, US-606): what an approved item looks like in Azure DevOps.
@@ -9,19 +10,7 @@ import type { MappedField, SyncedStage, TypeMapping } from './model.js';
  */
 
 type Data = Record<string, unknown>;
-type Lang = 'en' | 'fr';
-
-export interface ApprovedItem {
-  id: string;
-  projectId: string;
-  code: string;
-  title: string;
-  stage: SyncedStage;
-  version: number;
-  language: Lang;
-  tags: string[];
-  data: Data;
-}
+type Lang = ApprovedItem['language'];
 
 /** Values in platform terms, before the mapping picks the Azure DevOps fields. */
 export interface PlatformValues {
@@ -56,9 +45,6 @@ const WORDS: Record<Lang, { footer: string; given: string; when: string; then: s
     then: 'alors',
   },
 };
-
-/** The tag that finds the work item again, even if the platform lost track (US-611). */
-export const identityTag = (itemId: string) => `dp-${itemId}`;
 
 export function escapeHtml(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -118,13 +104,12 @@ export function platformValues(item: ApprovedItem, itemLink: string): PlatformVa
 }
 
 const DATE_FIELDS = { startDate: 'Microsoft.VSTS.Scheduling.StartDate', targetDate: 'Microsoft.VSTS.Scheduling.TargetDate' } as const;
-export const PLATFORM_FIELDS: MappedField[] = ['title', 'description', 'acceptance_criteria', 'priority', 'business_value'];
 
 /**
  * The field changes to send. Fields the work item type does not have are
  * left out (and listed); existing tags are kept, the platform's are added.
  */
-export function fieldOps(values: PlatformValues, mapping: TypeMapping, available: string[], existingTags: string | null) {
+export function fieldOps(values: PlatformValues, mapping: TypeMapping, priorities: PriorityMapping | null, available: string[], existingTags: string | null) {
   const has = new Set(available.map((f) => f.toLowerCase()));
   const ops: PatchOp[] = [];
   const skipped: string[] = [];
@@ -140,8 +125,9 @@ export function fieldOps(values: PlatformValues, mapping: TypeMapping, available
   };
   for (const key of PLATFORM_FIELDS) {
     const ref = mapping.fields[key];
-    const value = values[key as keyof PlatformValues];
+    let value = values[key as keyof PlatformValues];
     if (!ref || value === null) continue;
+    if (key === 'priority') value = Number(toolPriority(priorities, value as number));
     if (set(ref, value)) sent[key] = value;
   }
   for (const [key, ref] of Object.entries(DATE_FIELDS) as [keyof typeof DATE_FIELDS, string][]) {
@@ -170,10 +156,4 @@ export function plainText(html: string) {
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
     .join('\n');
-}
-
-/** The same value, whatever Azure DevOps did to its spacing or markup. */
-export function sameValue(sent: unknown, now: unknown) {
-  if (typeof sent === 'number' || typeof now === 'number') return Number(sent) === Number(now);
-  return plainText(String(sent ?? '')) === plainText(String(now ?? ''));
 }

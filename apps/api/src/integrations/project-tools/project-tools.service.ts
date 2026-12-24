@@ -4,8 +4,9 @@ import { PermissionService } from '../../access/permission.service.js';
 import { AuditService } from '../../audit/audit.service.js';
 import type { TenantContext } from '../../common/request-context.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
-import type { SyncKind } from '../sync/handlers.js';
-import { AVAILABLE_TOOLS, PROJECT_TOOLS, type ProjectTool } from './tools.js';
+import { TOOL_JOBS } from '../sync/handlers.js';
+import { ToolConnectors } from './connectors.js';
+import { PROJECT_TOOLS, type ProjectTool } from './tools.js';
 
 const chooseInput = z.object({
   /** null: approved items are not sent anywhere. */
@@ -16,11 +17,8 @@ const chooseInput = z.object({
 
 export type ToolState = 'connected' | 'needs_attention' | 'not_connected';
 
-/** Sync jobs that go to a project tool; the GitHub ones publish documents and code links. */
-const TOOL_JOBS: SyncKind[] = ['push_item', 'push_tasks', 'push_defects', 'tag_release', 'pull_changes'];
-
 /** Failures that mean the connection itself has a problem, not one item. */
-const CONNECTION_PROBLEMS = ['SECRET_MISSING', 'ADO_SIGN_IN_FAILED', 'ADO_NO_ACCESS'];
+const CONNECTION_PROBLEM = [{ errorCode: 'SECRET_MISSING' }, { errorCode: { endsWith: '_SIGN_IN_FAILED' } }, { errorCode: { endsWith: '_NO_ACCESS' } }];
 
 /** Shown on the sync page in the person's language. */
 export const TOOL_CHANGED_NOTE = 'TOOL_CHANGED';
@@ -32,6 +30,7 @@ export class ProjectToolsService {
     private readonly db: TenantDb,
     private readonly permissions: PermissionService,
     private readonly audit: AuditService,
+    private readonly connectors: ToolConnectors,
   ) {}
 
   /** US-1801: every tool with its state, for Company settings. */
@@ -77,7 +76,7 @@ export class ProjectToolsService {
       // What still waited for the old tool will not go there any more. The history stays.
       const stopped = before
         ? await tx.syncJob.updateMany({
-            where: { projectId, kind: { in: TOOL_JOBS }, status: { in: ['queued', 'failed'] } },
+            where: { projectId, kind: { in: [...TOOL_JOBS] }, status: { in: ['queued', 'failed'] } },
             data: { status: 'resolved', resolvedById: ctx.userId, resolutionNote: TOOL_CHANGED_NOTE, finishedAt: new Date() },
           })
         : { count: 0 };
@@ -97,13 +96,14 @@ export class ProjectToolsService {
   private async states(tx: Tx) {
     const [connections, problems] = await Promise.all([
       tx.integrationConnection.findMany({ select: { kind: true, status: true, secretRef: true, lastTestOk: true, lastTestedAt: true } }),
-      tx.syncJob.findFirst({ where: { status: 'failed', kind: { in: TOOL_JOBS }, errorCode: { in: CONNECTION_PROBLEMS } }, orderBy: { finishedAt: 'desc' }, select: { finishedAt: true } }),
+      tx.syncJob.groupBy({ by: ['tool'], where: { status: 'failed', tool: { not: null }, OR: CONNECTION_PROBLEM }, _max: { finishedAt: true } }),
     ]);
     return PROJECT_TOOLS.map((tool) => {
-      const available = AVAILABLE_TOOLS.includes(tool);
+      const available = this.connectors.has(tool);
+      const lastProblem = problems.find((p) => p.tool === tool)?._max.finishedAt;
       const c = available ? connections.find((x) => x.kind === tool && x.status === 'active') : undefined;
       // A failed send counts until a later test succeeds.
-      const failedSince = Boolean(c && problems && !(c.lastTestOk && c.lastTestedAt && problems.finishedAt && c.lastTestedAt > problems.finishedAt));
+      const failedSince = Boolean(c && lastProblem && !(c.lastTestOk && c.lastTestedAt && c.lastTestedAt > lastProblem));
       const state: ToolState = !c ? 'not_connected' : !c.secretRef || c.lastTestOk === false || failedSince ? 'needs_attention' : 'connected';
       return { tool, available, state };
     });

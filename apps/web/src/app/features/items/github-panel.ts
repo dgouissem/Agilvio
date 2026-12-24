@@ -14,7 +14,7 @@ import { errorKey } from '../../core/projects.api';
   selector: 'app-github-panel',
   imports: [DatePipe, MatButtonModule, TranslocoDirective],
   templateUrl: './github-panel.html',
-  styleUrl: './ado-panel.scss',
+  styleUrl: './ticket-panel.scss',
 })
 export class GitHubPanel {
   readonly projectId = input.required<string>();

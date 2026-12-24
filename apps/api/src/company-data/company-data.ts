@@ -37,11 +37,11 @@ export interface CompanyIntegrations {
 
 /**
  * What the company's own tools still hold after erasure: the platform does
- * not delete work items in the company's Azure DevOps or files, branches
+ * not delete tickets in the company's project tool or files, branches
  * and pull requests in its GitHub repositories, which the company owns.
  */
 export interface LeftInCompanyTools {
-  azureDevOpsWorkItems: number;
+  toolTickets: number;
   gitHubFiles: number;
   gitHubRepositories: string[];
 }
@@ -199,7 +199,7 @@ export async function eraseCompany(
       const connections = await tx.$queryRaw<{ kind: string; secret_ref: string | null; installation_id: string | null }[]>`
         SELECT kind, secret_ref, settings->>'installationId' AS installation_id FROM integration_connections WHERE tenant_id = ${company.id}::uuid`;
       const [left] = await tx.$queryRaw<{ work_items: number; files: number; repos: string[] }[]>`
-        SELECT count(*) FILTER (WHERE system = 'azure_devops')::int AS work_items,
+        SELECT count(*) FILTER (WHERE system <> 'github')::int AS work_items,
                count(*) FILTER (WHERE system = 'github')::int AS files,
                coalesce(array_agg(DISTINCT external_project) FILTER (WHERE system = 'github'), '{}') AS repos
         FROM external_references WHERE tenant_id = ${company.id}::uuid`;
@@ -238,7 +238,7 @@ export async function eraseCompany(
         // The stored name, and the name the platform would use, in case a disconnect left one behind.
         secrets: [...new Set([...connections.map((c) => c.secret_ref).filter((r): r is string => Boolean(r)), ...connections.filter((c) => c.kind === 'azure_devops').map(() => secretName(company.id, 'azure-devops'))])].sort(),
         installations: connections.filter((c) => c.kind === 'github' && c.installation_id).map((c) => Number(c.installation_id)),
-        left: { azureDevOpsWorkItems: left?.work_items ?? 0, gitHubFiles: left?.files ?? 0, gitHubRepositories: [...(left?.repos ?? [])].sort() },
+        left: { toolTickets: left?.work_items ?? 0, gitHubFiles: left?.files ?? 0, gitHubRepositories: [...(left?.repos ?? [])].sort() },
       };
     },
     { timeout: 300_000 },

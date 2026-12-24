@@ -29,6 +29,8 @@ export interface EmailFacts {
   settingsLink: string;
   /** The comment, for mentions. */
   excerpt?: string | null;
+  /** The project tool's name, for edits made there. */
+  tool?: string | null;
   /** When the review is due, for requests and reminders. */
   dueAt?: Date | null;
 }
@@ -60,8 +62,8 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
     }),
     item_rejected: (f) => ({ subject: `${f.actor} rejected ${f.code}`, lines: [`${f.actor} rejected ${f.code} "${f.title}". The reason is on the item.`] }),
     ado_edit: (f) => ({
-      subject: `${f.code} was changed in Azure DevOps`,
-      lines: [`Someone changed approved text of ${f.code} "${f.title}" in Azure DevOps. Open the item to start a new version from it or keep the approved text.`],
+      subject: `${f.code} was changed in ${f.tool ?? 'the project tool'}`,
+      lines: [`Someone changed approved text of ${f.code} "${f.title}" in ${f.tool ?? 'the project tool'}. Open the item to start a new version from it or keep the approved text.`],
     }),
     requirement_uncovered: (f) => ({
       subject: `${f.code} misses a new requirement`,
@@ -99,8 +101,8 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       lines: [`${f.actor} a rejeté ${f.code} « ${f.title} ». Le motif figure sur l'élément.`],
     }),
     ado_edit: (f) => ({
-      subject: `${f.code} a été modifié dans Azure DevOps`,
-      lines: [`Quelqu'un a modifié le texte approuvé de ${f.code} « ${f.title} » dans Azure DevOps. Ouvrez l'élément pour en faire une nouvelle version ou garder le texte approuvé.`],
+      subject: `${f.code} a été modifié dans ${f.tool ?? "l'outil du projet"}`,
+      lines: [`Quelqu'un a modifié le texte approuvé de ${f.code} « ${f.title} » dans ${f.tool ?? "l'outil du projet"}. Ouvrez l'élément pour en faire une nouvelle version ou garder le texte approuvé.`],
     }),
     requirement_uncovered: (f) => ({
       subject: `${f.code} ne couvre pas une nouvelle exigence`,

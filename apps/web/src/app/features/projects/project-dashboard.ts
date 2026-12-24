@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { errorKey } from '../../core/projects.api';
+import { TicketNumberPipe } from '../../core/ticket-number.pipe';
 import { WorkApi, type Dashboard } from '../../core/work.api';
 
 /**
@@ -12,7 +13,7 @@ import { WorkApi, type Dashboard } from '../../core/work.api';
  */
 @Component({
   selector: 'app-project-dashboard',
-  imports: [DatePipe, RouterLink, TranslocoDirective],
+  imports: [DatePipe, RouterLink, TicketNumberPipe, TranslocoDirective],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })
@@ -29,6 +30,8 @@ export class ProjectDashboard {
   private readonly api = inject(WorkApi);
   protected readonly data = signal<Dashboard | null>(null);
   protected readonly error = signal<string | null>(null);
+  /** US-1807: the project's tool, as people know it. */
+  protected readonly toolName = computed(() => `tools.names.${this.data()?.connections?.projectTool?.tool ?? 'none'}`);
 
   constructor() {
     effect(() => {

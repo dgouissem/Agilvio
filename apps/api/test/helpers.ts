@@ -10,11 +10,12 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, GITHUB_CLIENT, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE, SYNC_HANDLERS } from '../src/tokens.js';
+import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, GITHUB_CLIENT, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../src/tokens.js';
 import type { GitHubClient } from '../src/integrations/github/github-client.js';
 import { FakeGitHubClient } from '../src/integrations/github/fake-github-client.js';
 import type { SyncHandlers } from '../src/integrations/sync/handlers.js';
 import type { AdoClient } from '../src/integrations/azure-devops/ado-client.js';
+import type { ToolConnector } from '../src/integrations/project-tools/connector.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
 import type { SecretStore } from '../src/integrations/secrets/secret-store.js';
 import type { AiProvider } from '../src/ai/provider.js';
@@ -156,11 +157,12 @@ export async function createTestApp(
   files = new FakeFileStore(),
   mailer = new FakeMailer(),
   ai: AiProvider | null = new FakeAiProvider(),
-  integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers; github?: GitHubClient } = {},
+  integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers; github?: GitHubClient; connectors?: ToolConnector[] } = {},
 ) {
   let builder = Test.createTestingModule({ imports: [AppModule] });
   // Only replaced when a test brings its own: otherwise the real handlers run (against the fake Azure DevOps).
   if (integrations.syncHandlers) builder = builder.overrideProvider(SYNC_HANDLERS).useValue(integrations.syncHandlers);
+  if (integrations.connectors) builder = builder.overrideProvider(TOOL_CONNECTORS).useValue(integrations.connectors);
   const moduleRef = await builder
     .overrideProvider(FILE_STORE)
     .useValue(files)

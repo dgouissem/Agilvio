@@ -95,8 +95,9 @@ async function standIns(context) {
     const req = route.request();
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204 });
     const url = new URL(req.url());
-    const answer = fixtures[`${url.pathname}${url.search}`];
-    return answer !== undefined && req.method() === 'GET' ? route.fulfill({ json: answer }) : route.fulfill({ status: 404, json: { code: 'NOT_FOUND' } });
+    // Reads, and the few questions asked with POST (checking a mapping before it is saved).
+    const answer = fixtures[`${req.method() === 'GET' ? '' : `${req.method()} `}${url.pathname}${url.search}`];
+    return answer !== undefined ? route.fulfill({ json: answer }) : route.fulfill({ status: 404, json: { code: 'NOT_FOUND' } });
   });
 }
 

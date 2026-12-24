@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { ItemStatus } from './items.models';
+import type { ProjectTool } from './project-tools.api';
 
 export interface ItemRef {
   id: string;
@@ -13,15 +14,15 @@ export interface ItemRef {
   status: ItemStatus;
   ownerName?: string | null;
   projectName?: string;
-  /** US-605: its Azure DevOps work item, on the dashboard. */
-  azureDevOps?: { id: number; url: string; state?: string | null; sprint?: string | null; assignee?: string | null } | null;
+  /** US-605 and US-1807: its ticket in the project's tool, on the dashboard. */
+  ticket?: { tool: ProjectTool; id: string; url: string; state?: string | null; sprint?: string | null; assignee?: string | null } | null;
   /** US-801: its published file on GitHub. */
   gitHub?: { url: string } | null;
 }
 
 /** US-801: the project's connected tools and the health of their syncs. */
 export interface DashboardConnections {
-  azureDevOps: { connected: boolean; project: string; url: string | null; items: number; lastReadAt: string | null } | null;
+  projectTool: { tool: ProjectTool; connected: boolean; project: string; url: string | null; items: number; lastReadAt: string | null } | null;
   gitHub: {
     connected: boolean;
     repository: string;
@@ -60,9 +61,9 @@ export interface DefectCounts {
 
 /** The project dashboard (US-408) and its 12-stage navigator (US-409). */
 export interface Dashboard {
-  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number; openDefects?: DefectCounts; featuresReleased?: number; featuresInNoRelease?: number; storiesWithoutImplementation?: number; casesWithoutResult?: number };
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inTool: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number; openDefects?: DefectCounts; featuresReleased?: number; featuresInNoRelease?: number; storiesWithoutImplementation?: number; casesWithoutResult?: number };
   navigator: NavigatorStage[];
-  /** US-608: items on the Azure DevOps board, by its state. */
+  /** US-608: items on the tool's board, by its state. */
   boardStates?: Record<string, number>;
   connections?: DashboardConnections;
   blocked: (ItemRef & { reason: string; since: string | null })[];

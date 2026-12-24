@@ -228,10 +228,10 @@ app-form-field.flag-warning {
   font-weight: 600;
 }
 
-.head .ado-state {
+.head .ticket-state {
   color: var(--mat-sys-on-surface-variant);
 }
-.head .ado-state.failed {
+.head .ticket-state.failed {
   color: var(--mat-sys-error);
 }
 .copy-cases { margin: -4px 0 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

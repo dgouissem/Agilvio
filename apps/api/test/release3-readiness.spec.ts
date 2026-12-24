@@ -77,7 +77,7 @@ beforeAll(async () => {
         system: 'azure_devops',
         taskKey: 'TSK-01',
         title: 'Add the upload endpoint',
-        workItemId: 501,
+        ticketId: '501',
         url: 'https://dev.azure.com/acme/_workitems/edit/501',
         externalProject: 'Mobile Banking',
         sentVersion: 1,
@@ -94,7 +94,7 @@ afterAll(async () => {
 
 describe('US-1311 the new stages stay inside their company', () => {
   const NEW = ['ux_ui_design', 'technical_spec', 'development_preparation', 'test_strategy'];
-  const READS = ['', '/options', '/trace', '/link-checks', '/copyable-test-cases', '/azure-devops', '/github', '/ai/suggestions'];
+  const READS = ['', '/options', '/trace', '/link-checks', '/copyable-test-cases', '/ticket', '/github', '/ai/suggestions'];
 
   it("another company's person gets \"not found\" for every read of a new-stage item, even through their own project", async () => {
     const [mob] = acme.projectIds;
@@ -203,7 +203,7 @@ describe('US-1311 new settings are audited', () => {
   const source = files(src).map((f) => readFileSync(f, 'utf8')).join('\n');
 
   it('records changes to the branch pattern, rule sets with new stages, tasks sent or removed, and AI decisions', () => {
-    for (const action of ['tenant.branch_pattern_changed', 'approval_rules.stages_added', 'plan.tasks_sent_to_ado', 'ado_task.removed', 'ai_suggestion.decided']) {
+    for (const action of ['tenant.branch_pattern_changed', 'approval_rules.stages_added', 'plan.tasks_sent_to_tool', 'task_ticket.removed', 'ai_suggestion.decided']) {
       expect(source.includes(`'${action}'`), action).toBe(true);
     }
   });

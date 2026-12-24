@@ -10,7 +10,7 @@ const LATER = ['ux_ui_design', 'technical_spec', 'development_preparation', 'tes
 const ref = { id: 'i1', projectId: 'p1', code: 'BR-0001', title: 'Mobile account opening', stage: 'business_request', status: 'draft' as const };
 
 const data: Dashboard = {
-  totals: { items: 2, approved: 1, inReview: 0, blocked: 1, overdueReviews: 0, inAzureDevOps: 0, syncFailures: 0 },
+  totals: { items: 2, approved: 1, inReview: 0, blocked: 1, overdueReviews: 0, inTool: 0, syncFailures: 0 },
   navigator: [
     {
       stage: 'business_request',

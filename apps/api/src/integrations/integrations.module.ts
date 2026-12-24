@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TenancyModule } from '../tenancy/tenancy.module.js';
-import { ADO_CLIENT, APP_CONFIG, GITHUB_CLIENT, SECRET_STORE, SYNC_HANDLERS } from '../tokens.js';
+import { ADO_CLIENT, APP_CONFIG, GITHUB_CLIENT, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../tokens.js';
 import { SyncJobsController } from './sync/sync-jobs.controller.js';
 import { SyncJobsService } from './sync/sync-jobs.service.js';
 import type { AppConfig } from '../config.js';
@@ -8,13 +8,18 @@ import { HttpAdoClient } from './azure-devops/ado-client.js';
 import { FakeAdoClient } from './azure-devops/fake-ado-client.js';
 import { AzureDevOpsController } from './azure-devops/azure-devops.controller.js';
 import { AzureDevOpsService } from './azure-devops/azure-devops.service.js';
-import { AdoReadBackService } from './azure-devops/read-back.service.js';
-import { AdoSendService } from './azure-devops/send.service.js';
-import { AdoTasksService } from './azure-devops/tasks.service.js';
-import { AdoDefectsService } from './azure-devops/defects.service.js';
-import { AdoReleaseTagsService } from './azure-devops/release-tags.service.js';
+import { AzureDevOpsConnector } from './azure-devops/connector.js';
+import { ToolConnectors } from './project-tools/connectors.js';
+import { ToolDefectsService } from './project-tools/defects.service.js';
+import { ToolMappingService } from './project-tools/mapping.service.js';
+import { ToolReadBackService } from './project-tools/read-back.service.js';
+import { ToolReleaseTagsService } from './project-tools/release-tags.service.js';
+import { ToolSendService } from './project-tools/send.service.js';
+import { ToolTasksService } from './project-tools/tasks.service.js';
+import { TicketsController } from './project-tools/tickets.controller.js';
 import { ProjectToolsController } from './project-tools/project-tools.controller.js';
 import { ProjectToolsService } from './project-tools/project-tools.service.js';
+import type { ToolConnector } from './project-tools/connector.js';
 import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
 import { FakeGitHubClient } from './github/fake-github-client.js';
@@ -29,15 +34,20 @@ import { ListsService } from '../forms/lists.service.js';
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
   imports: [TenancyModule],
-  controllers: [ProjectToolsController, AzureDevOpsController, SyncJobsController, GitHubController],
+  controllers: [ProjectToolsController, TicketsController, AzureDevOpsController, SyncJobsController, GitHubController],
   providers: [
     ProjectToolsService,
     AzureDevOpsService,
-    AdoSendService,
-    AdoTasksService,
-    AdoDefectsService,
-    AdoReleaseTagsService,
-    AdoReadBackService,
+    AzureDevOpsConnector,
+    // A new project tool is one more connector here (F18.2).
+    { provide: TOOL_CONNECTORS, inject: [AzureDevOpsConnector], useFactory: (azureDevOps: AzureDevOpsConnector): ToolConnector[] => [azureDevOps] },
+    ToolConnectors,
+    ToolMappingService,
+    ToolSendService,
+    ToolTasksService,
+    ToolDefectsService,
+    ToolReleaseTagsService,
+    ToolReadBackService,
     SyncJobsService,
     GitHubService,
     GitHubPublishService,
@@ -48,8 +58,8 @@ import { ListsService } from '../forms/lists.service.js';
     // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
-      inject: [AdoSendService, AdoReadBackService, GitHubPublishService, CodeLinksService, AdoTasksService, AdoDefectsService, AdoReleaseTagsService],
-      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService, code: CodeLinksService, tasks: AdoTasksService, defects: AdoDefectsService, releases: AdoReleaseTagsService): SyncHandlers => ({
+      inject: [ToolSendService, ToolReadBackService, GitHubPublishService, CodeLinksService, ToolTasksService, ToolDefectsService, ToolReleaseTagsService],
+      useFactory: (send: ToolSendService, readBack: ToolReadBackService, github: GitHubPublishService, code: CodeLinksService, tasks: ToolTasksService, defects: ToolDefectsService, releases: ToolReleaseTagsService): SyncHandlers => ({
         push_item: (job) => send.push(job),
         push_tasks: (job) => tasks.push(job),
         push_defects: (job) => defects.push(job),
@@ -72,6 +82,6 @@ import { ListsService } from '../forms/lists.service.js';
       useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN).seedDemo() : new HttpGitHubClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, AdoSendService, AdoTasksService, AdoDefectsService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService, CodeLinksService],
+  exports: [AzureDevOpsService, ToolConnectors, ToolMappingService, ToolSendService, ToolTasksService, ToolDefectsService, ToolReadBackService, SyncJobsService, GitHubService, GitHubPublishService, CodeLinksService],
 })
 export class IntegrationsModule {}

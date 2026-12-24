@@ -188,7 +188,7 @@
                 <a [routerLink]="['/projects', d.item.projectId, 'items', x.run.id]">{{ x.run.code }}</a> {{ x.key }}
                 @if (x.severity) { ({{ t('choices.defect_severity.' + x.severity) }}) }
                 {{ x.title }}
-                @if (x.workItem; as w) { <a [href]="w.url" target="_blank" rel="noopener noreferrer">#{{ w.id }}</a> }
+                @if (x.ticket; as w) { <a [href]="w.url" target="_blank" rel="noopener noreferrer">{{ t('tickets.item.link', { tool: t('tools.names.' + w.tool), id: (w.id | ticketNumber) }) }}</a> }
               </li>
             }
           </ul>

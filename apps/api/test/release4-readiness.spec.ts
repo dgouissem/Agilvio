@@ -76,7 +76,7 @@ beforeAll(async () => {
         defectKey: 'DEF-01',
         title: 'Expired card is accepted',
         severity: 'major',
-        workItemId: 601,
+        ticketId: '601',
         url: 'https://dev.azure.com/acme/_workitems/edit/601',
         externalProject: 'Mobile Banking',
         sentHash: 'h1',
@@ -96,7 +96,7 @@ afterAll(async () => {
 
 describe('US-1711 the last stages stay inside their company', () => {
   const NEW = ['implementation', 'qa_validation', 'acceptance_release'];
-  const READS = ['', '/options', '/trace', '/azure-devops', '/github', '/ai/suggestions'];
+  const READS = ['', '/options', '/trace', '/ticket', '/github', '/ai/suggestions'];
 
   it("another company's person gets \"not found\" for every read of a stage 10 to 12 item, even through their own project", async () => {
     const [mob] = acme.projectIds;
@@ -213,7 +213,7 @@ describe('US-1711 new actions are audited', () => {
   const source = files(src).map((f) => readFileSync(f, 'utf8')).join('\n');
 
   it('records defects sent as Bugs, releases marking and tagging items, and draft GitHub releases', () => {
-    for (const action of ['qa_validation.defects_sent_to_ado', 'release.items_marked', 'release.tagged_in_ado', 'release.github_draft_created']) {
+    for (const action of ['qa_validation.defects_sent_to_tool', 'release.items_marked', 'release.tagged_in_tool', 'release.github_draft_created']) {
       expect(source.includes(`'${action}'`), action).toBe(true);
     }
   });

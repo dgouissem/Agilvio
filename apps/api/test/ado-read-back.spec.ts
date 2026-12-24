@@ -13,7 +13,7 @@ import type { TenantContext } from '../src/common/request-context.js';
 import { TenantDb } from '../src/db/tenant-db.service.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
-import { AdoReadBackService } from '../src/integrations/azure-devops/read-back.service.js';
+import { ToolReadBackService } from '../src/integrations/project-tools/read-back.service.js';
 import { ItemMovesService } from '../src/items/item-moves.service.js';
 import { ItemsService } from '../src/items/items.service.js';
 import {
@@ -48,7 +48,7 @@ let mob: string;
 let crm: string;
 let epic: { id: string; code: string };
 let feature: { id: string; code: string };
-let readBack: AdoReadBackService;
+let readBack: ToolReadBackService;
 let sam: Person;
 
 const http = () => request(app.getHttpServer());
@@ -104,7 +104,7 @@ beforeAll(async () => {
   const issuer = await createIssuer();
   app = await createTestApp(issuer.keys, new FakeProvisioner(), new FakeFileStore(), new FakeMailer(), new FakeAiProvider(), { secrets: new FakeSecretStore(), ado });
   jobs = app.get(SyncJobsService);
-  readBack = app.get(AdoReadBackService);
+  readBack = app.get(ToolReadBackService);
   acme = await createCompany(owner, 'Acme', ['MOB', 'CRM']);
   globex = await createCompany(owner, 'Globex', ['GLX']);
   [mob, crm] = acme.projectIds;
@@ -118,7 +118,7 @@ beforeAll(async () => {
   await addToProjects(owner, acme.tenantId, sam.userId, [mob], ['product_owner'], true);
 
   await http().put('/api/v1/tenant/azure-devops').set(as(adminToken)).send({ organizationUrl: ORG, authMethod: 'pat', secret: 'acme-token-value' }).expect(200);
-  await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking\\Onboarding' }).expect(200);
+  await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking\\Onboarding' }).expect(200);
 
   const br = await createItem(mob, 'business_request', 'Open accounts online');
   await approvedEarlier(br.id, {});
@@ -140,9 +140,9 @@ const pull = async () => {
   await readBack.schedule();
   await jobs.runDue();
 };
-const adoOf = (projectId: string, itemId: string, token = paula.token) => http().get(`${itemUrl(projectId, itemId)}/azure-devops`).set(as(token)).expect(200).then((r) => r.body);
+const adoOf = (projectId: string, itemId: string, token = paula.token) => http().get(`${itemUrl(projectId, itemId)}/ticket`).set(as(token)).expect(200).then((r) => r.body);
 const decide = (itemId: string, proposalId: string, token: string, decision: string) =>
-  http().post(`${itemUrl(mob, itemId)}/azure-devops/proposals/${proposalId}`).set(as(token)).send({ decision });
+  http().post(`${itemUrl(mob, itemId)}/ticket/proposals/${proposalId}`).set(as(token)).send({ decision });
 const notificationsOf = (userId: string) => asOwner((tx) => tx.notification.findMany({ where: { userId, kind: 'ado_edit' } }));
 
 describe('US-608 board state, sprint and assignee read back', () => {
@@ -166,7 +166,7 @@ describe('US-608 board state, sprint and assignee read back', () => {
     });
     await pull();
     const res = await adoOf(mob, feature.id, bea.token);
-    expect(res.reference).toMatchObject({ adoState: 'Active', adoSprint: 'Mobile Banking\\Sprint 3', adoAssignee: 'Dana Developer', adoEffort: 8, missing: false });
+    expect(res.reference).toMatchObject({ boardState: 'Active', boardSprint: 'Mobile Banking\\Sprint 3', boardAssignee: 'Dana Developer', boardEffort: 8, missing: false });
     expect(res.reference.readAt).toBeTruthy();
     expect(res.proposal).toBeNull();
     expect(JSON.stringify(await refOf(feature.id))).not.toContain('dana@example.com');
@@ -174,11 +174,11 @@ describe('US-608 board state, sprint and assignee read back', () => {
     const dash = (await http().get(`/api/v1/projects/${mob}/dashboard`).set(as(paula.token)).expect(200)).body;
     expect(dash.boardStates).toMatchObject({ Active: 1, New: 1 });
     // US-801: the dashboard shows where the work is and that the sync is healthy.
-    expect(dash.connections.azureDevOps).toMatchObject({ connected: true, items: 2 });
-    expect(dash.connections.azureDevOps.lastReadAt).toBeTruthy();
+    expect(dash.connections.projectTool).toMatchObject({ connected: true, items: 2 });
+    expect(dash.connections.projectTool.lastReadAt).toBeTruthy();
     expect(dash.connections.sync).toMatchObject({ failed: 0 });
     // US-802: a read-back that changed the board is in the audit log, with counts only.
-    const read = await asOwner((tx) => tx.auditEvent.findFirstOrThrow({ where: { action: 'project.read_from_ado', recordId: mob }, orderBy: { createdAt: 'desc' } }));
+    const read = await asOwner((tx) => tx.auditEvent.findFirstOrThrow({ where: { action: 'project.read_from_tool', recordId: mob }, orderBy: { createdAt: 'desc' } }));
     expect(read).toMatchObject({ actorUserId: null, details: { boardChanges: 1, proposals: 0, missing: 0 } });
     expect(JSON.stringify(read.details)).not.toContain('Dana');
   });
@@ -207,12 +207,12 @@ describe('US-609 an edit in Azure DevOps to approved content', () => {
     ado.edit(ORG, id, { 'System.Title': 'Identity check (v2)', 'Microsoft.VSTS.Common.Priority': 3 });
     await pull();
     const res = await adoOf(mob, feature.id);
-    expect(res.proposal).toMatchObject({ workItemId: String(id), changedBy: 'Dana Developer', approvedVersion: 1, fields: { title: { sent: 'Identity check', now: 'Identity check (v2)' }, priority: { sent: 1, now: 3 } } });
+    expect(res.proposal).toMatchObject({ ticketId: String(id), changedBy: 'Dana Developer', approvedVersion: 1, fields: { title: { sent: 'Identity check', now: 'Identity check (v2)' }, priority: { sent: 1, now: 3 } } });
     proposalId = res.proposal.id;
     expect(await notificationsOf(paula.userId)).toHaveLength(1);
     const item = await asOwner((tx) => tx.item.findUniqueOrThrow({ where: { id: feature.id } }));
     expect(item).toMatchObject({ title: 'Identity check', status: 'approved' });
-    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'ado_proposal.opened')).toMatchObject({ recordId: feature.id, details: { fields: ['title', 'priority'] } });
+    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'ticket_proposal.opened')).toMatchObject({ recordId: feature.id, details: { fields: ['title', 'priority'] } });
   });
 
   it('a further edit refreshes the same proposal without telling the owner again', async () => {
@@ -237,7 +237,7 @@ describe('US-609 an edit in Azure DevOps to approved content', () => {
     // Version 1 stays approved and in Azure DevOps until version 2 is approved.
     expect(await asOwner((tx) => tx.itemVersion.findFirstOrThrow({ where: { itemId: feature.id, number: 1 } }))).toMatchObject({ status: 'approved' });
     expect((await decide(feature.id, proposalId, paula.token, 'apply')).body.code).toBe('PROPOSAL_CLOSED');
-    expect((await auditEvents(owner, acme.tenantId))[0]).toMatchObject({ action: 'ado_proposal.applied', details: { version: 2 } });
+    expect((await auditEvents(owner, acme.tenantId))[0]).toMatchObject({ action: 'ticket_proposal.applied', details: { version: 2 } });
   });
 
   it('keeping the approved text puts it back in Azure DevOps; both texts stay on record', async () => {
@@ -273,27 +273,27 @@ describe('US-610 link an existing work item', () => {
     const id = ado.seed(ORG, AGILE_PROJECT, 'Feature', { 'System.Title': 'Address check (made by the team)', 'System.State': 'Active' });
     const f = await createItem(mob, 'feature', 'Address check', epic.id);
     await approvedEarlier(f.id, { description: 'Check the address.', priority: '2' });
-    const url = `${itemUrl(mob, f.id)}/azure-devops/link`;
-    expect((await http().post(url).set(as(bea.token)).send({ workItemId: id })).status).toBe(403);
-    const res = await http().post(url).set(as(sam.token)).send({ workItemId: id }).expect(200);
-    expect(res.body.reference).toMatchObject({ externalId: String(id), adoState: 'Active', sentVersion: null });
+    const url = `${itemUrl(mob, f.id)}/ticket/link`;
+    expect((await http().post(url).set(as(bea.token)).send({ ticketId: id })).status).toBe(403);
+    const res = await http().post(url).set(as(sam.token)).send({ ticketId: id }).expect(200);
+    expect(res.body.reference).toMatchObject({ externalId: String(id), boardState: 'Active', sentVersion: null });
     await jobs.runDue();
     expect(workItem(id).fields['System.Title']).toBe('Address check');
     expect(tagged(f.id).map((w) => w.id)).toEqual([id]);
     expect((await refOf(f.id))!.sentVersion).toBe(1);
-    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.linked_to_ado')).toMatchObject({ recordId: f.id, details: { workItemId: id, willSend: 1 } });
-    expect((await http().post(url).set(as(sam.token)).send({ workItemId: id })).body.code).toBe('ALREADY_LINKED');
+    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.linked_to_ticket')).toMatchObject({ recordId: f.id, details: { ticketId: String(id), willSend: 1 } });
+    expect((await http().post(url).set(as(sam.token)).send({ ticketId: id })).body.code).toBe('ALREADY_LINKED');
   });
 
   it('refuses a work item that is taken, missing, of the wrong type or in another project', async () => {
     const f = await createItem(mob, 'feature', 'Another feature', epic.id);
-    const url = `${itemUrl(mob, f.id)}/azure-devops/link`;
-    const link = (workItemId: number) => http().post(url).set(as(sam.token)).send({ workItemId });
-    expect((await link(await wiOf(feature.id))).body.code).toBe('WORK_ITEM_LINKED');
-    expect((await link(999999)).body.code).toBe('WORK_ITEM_NOT_FOUND');
-    expect((await link(ado.seed(ORG, AGILE_PROJECT, 'User Story', { 'System.Title': 'A story' }))).body.code).toBe('WORK_ITEM_WRONG_TYPE');
-    expect((await link(ado.seed(ORG, '22222222-2222-4222-8222-222222222222', 'Feature', { 'System.Title': 'Elsewhere' }))).body.code).toBe('WORK_ITEM_OTHER_PROJECT');
-    expect((await http().post(url).set(as(sam.token)).send({ workItemId: 'abc' })).status).toBe(400);
+    const url = `${itemUrl(mob, f.id)}/ticket/link`;
+    const link = (ticketId: number) => http().post(url).set(as(sam.token)).send({ ticketId });
+    expect((await link(await wiOf(feature.id))).body.code).toBe('TICKET_LINKED');
+    expect((await link(999999)).body.code).toBe('TICKET_NOT_FOUND');
+    expect((await link(ado.seed(ORG, AGILE_PROJECT, 'User Story', { 'System.Title': 'A story' }))).body.code).toBe('TICKET_WRONG_TYPE');
+    expect((await link(ado.seed(ORG, '22222222-2222-4222-8222-222222222222', 'Feature', { 'System.Title': 'Elsewhere' }))).body.code).toBe('TICKET_OTHER_PROJECT');
+    expect((await http().post(url).set(as(sam.token)).send({ ticketId: 'abc' })).status).toBe(400);
     expect(await refOf(f.id)).toBeNull();
   });
 });

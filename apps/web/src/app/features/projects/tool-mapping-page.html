@@ -1,0 +1,212 @@
+<ng-container *transloco="let t">
+  @let tool = t(toolName());
+  <a mat-button [routerLink]="['/projects', id(), 'project-tool']">{{ t('tools.project.backToTool') }}</a>
+  <h1>{{ t('tickets.mapping.title', { tool }) }}</h1>
+  <p>
+    {{ t('tickets.mapping.intro', { tool }) }}
+    @if (state()?.tool === 'azure_devops') {
+      <a [routerLink]="['/help']" fragment="ado" [attr.aria-label]="t('help.linkLabel', { topic: tool })">{{ t('help.link') }}</a>
+    }
+  </p>
+  <a mat-stroked-button [routerLink]="['/projects', id(), 'project-tool', 'sync']">{{ t('sync.link') }}</a>
+
+  @if (state(); as s) {
+    @if (!s.tool) {
+      <p role="status">{{ t('tickets.mapping.noTool') }}</p>
+    } @else if (!s.connected) {
+      <p role="status">{{ t('tickets.mapping.notConnected', { tool }) }}</p>
+    } @else {
+      @if (s.site) {
+        <p class="hint">{{ t('tickets.mapping.organization', { url: s.site }) }}</p>
+      }
+      @if (s.mapping; as m) {
+        <p role="status" class="current">
+          @if (m.area && m.processName) {
+            {{ t('tickets.mapping.currentProcess', { project: m.externalProjectName, area: m.area, process: m.processName }) }}
+          } @else {
+            {{ t('tickets.mapping.current', { project: m.externalProjectName }) }}
+          }
+        </p>
+      }
+
+      <div class="pickers">
+        <mat-form-field>
+          <mat-label>{{ t('tickets.mapping.toolProject', { tool }) }}</mat-label>
+          <mat-select [value]="externalProjectId()" (selectionChange)="pick($event.value)">
+            @for (p of toolProjects() ?? []; track p.id) {
+              <mat-option [value]="p.id">{{ p.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        @if (details(); as d) {
+          @if (draft(); as m) {
+            @if (d.areas.length) {
+              <div class="area">
+                <mat-form-field subscriptSizing="dynamic">
+                  <mat-label>{{ t('tickets.mapping.area') }}</mat-label>
+                  <mat-select [value]="m.area" (selectionChange)="set({ area: $event.value })">
+                    @if (areaGone(m.area)) {
+                      <mat-option [value]="m.area" disabled>{{ t('tickets.mapping.gone', { name: m.area }) }}</mat-option>
+                    }
+                    @for (a of d.areas; track a) {
+                      <mat-option [value]="a">{{ a }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                @for (p of problems('area'); track p.code) {
+                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                }
+              </div>
+            }
+          }
+        }
+      </div>
+
+      @if (details(); as d) {
+        @if (d.process) {
+          <p role="status">
+            <strong>{{ t('tickets.mapping.process', { name: d.processName }) }}</strong>
+            {{ t('tickets.mapping.processHints.' + d.process) }}
+          </p>
+        }
+        @if (draft(); as m) {
+          <div class="table-wrap">
+            <table class="mapping">
+              <caption>{{ t('tickets.mapping.caption', { tool }) }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ t('tickets.mapping.field') }}</th>
+                  <th scope="col">{{ t('tickets.mapping.owner') }}</th>
+                  @for (st of stages; track st) {
+                    <th scope="col">
+                      <mat-form-field subscriptSizing="dynamic">
+                        <mat-label>{{ t('items.stages.' + st) }}</mat-label>
+                        <mat-select [value]="m.types[st].type" (selectionChange)="setType(st, $event.value)">
+                          @if (typeGone(m.types[st].type)) {
+                            <mat-option [value]="m.types[st].type" disabled>{{ t('tickets.mapping.gone', { name: m.types[st].type }) }}</mat-option>
+                          }
+                          @for (w of d.ticketTypes; track w.name) {
+                            <mat-option [value]="w.name">{{ w.name }}</mat-option>
+                          }
+                        </mat-select>
+                      </mat-form-field>
+                      @for (p of problems(st); track p.code) {
+                        <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                      }
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (f of s.ownership; track f.key) {
+                  <tr>
+                    <th scope="row">{{ t('tickets.fields.' + f.key) }}</th>
+                    <td><span class="owner" [class.tool]="f.owner === 'tool'">{{ f.owner === 'tool' ? tool : t('tickets.owners.platform') }}</span></td>
+                    @for (st of stages; track st) {
+                      <td>
+                        <mat-form-field subscriptSizing="dynamic">
+                          <mat-label>{{ t('tickets.mapping.toolField', { tool }) }}</mat-label>
+                          <mat-select [value]="m.types[st].fields[f.key] ?? ''" (selectionChange)="setField(st, f.key, $event.value)">
+                            @if (!f.required) {
+                              <mat-option value="">{{ t('tickets.mapping.notSynced') }}</mat-option>
+                            }
+                            @if (fieldGone(st, m.types[st].fields[f.key])) {
+                              <mat-option [value]="m.types[st].fields[f.key]" disabled>{{ t('tickets.mapping.gone', { name: m.types[st].fields[f.key] }) }}</mat-option>
+                            }
+                            @for (x of fieldsOf()[st]; track x.referenceName) {
+                              <mat-option [value]="x.referenceName">{{ x.name }} ({{ x.referenceName }})</mat-option>
+                            }
+                          </mat-select>
+                        </mat-form-field>
+                        @for (p of problems(st, f.key); track p.code) {
+                          <span class="problem" [class.error]="p.error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">{{ t('tickets.mapping.ownershipNote', { tool }) }}</p>
+
+          <h2>{{ t('tickets.mapping.priorities') }}</h2>
+          <p class="hint">{{ t('tickets.mapping.prioritiesHint', { tool }) }}</p>
+          <div class="pickers">
+            @for (n of priorities; track n) {
+              <div class="priority">
+                <mat-form-field subscriptSizing="dynamic">
+                  <mat-label>{{ t('choices.priority.' + n) }}</mat-label>
+                  <mat-select [value]="m.priorities[n]" (selectionChange)="setPriority(n, $event.value)">
+                    @if (priorityGone(m.priorities[n])) {
+                      <mat-option [value]="m.priorities[n]" disabled>{{ t('tickets.mapping.gone', { name: m.priorities[n] }) }}</mat-option>
+                    }
+                    @for (x of d.priorities; track x.id) {
+                      <mat-option [value]="x.id">{{ x.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                @for (p of problems('priority', n); track p.code) {
+                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                }
+              </div>
+            }
+          </div>
+
+          <mat-form-field class="task-type">
+            <mat-label>{{ t('tickets.mapping.taskType') }}</mat-label>
+            <mat-select [value]="m.taskType ?? ''" (selectionChange)="set({ taskType: $event.value || null })">
+              <mat-option value="">{{ t('tickets.mapping.noTasks') }}</mat-option>
+              @if (typeGone(m.taskType)) {
+                <mat-option [value]="m.taskType" disabled>{{ t('tickets.mapping.gone', { name: m.taskType }) }}</mat-option>
+              }
+              @for (w of d.ticketTypes; track w.name) {
+                <mat-option [value]="w.name">{{ w.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <p class="hint">{{ t('tickets.mapping.taskTypeHint') }}</p>
+          @for (p of problems('task'); track p.code) {
+            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</p>
+          }
+          <mat-form-field class="task-type">
+            <mat-label>{{ t('tickets.mapping.bugType') }}</mat-label>
+            <mat-select [value]="m.bugType ?? ''" (selectionChange)="set({ bugType: $event.value || null })">
+              <mat-option value="">{{ t('tickets.mapping.noBugs') }}</mat-option>
+              @if (typeGone(m.bugType)) {
+                <mat-option [value]="m.bugType" disabled>{{ t('tickets.mapping.gone', { name: m.bugType }) }}</mat-option>
+              }
+              @for (w of d.ticketTypes; track w.name) {
+                <mat-option [value]="w.name">{{ w.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <p class="hint">{{ t('tickets.mapping.bugTypeHint') }}</p>
+          @for (p of problems('bug'); track p.code) {
+            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</p>
+          }
+
+          <p role="status" class="summary" [class.error]="!checking() && check()?.errors?.length">
+            @if (checking()) {
+              {{ t('tickets.mapping.checking') }}
+            } @else if (check(); as c) {
+              {{ c.errors.length ? t('tickets.mapping.problemCount', { count: c.errors.length }) : t('tickets.mapping.noProblems') }}
+            }
+          </p>
+          <div class="actions">
+            <button mat-flat-button type="button" [disabled]="!canSave()" (click)="save()">{{ t('tickets.mapping.save') }}</button>
+            @if (s.mapping) {
+              <button mat-button type="button" [disabled]="busy()" (click)="remove()">{{ t('tickets.mapping.remove') }}</button>
+            }
+          </div>
+        }
+      }
+      @if (saved()) {
+        <p role="status">{{ t('tickets.mapping.saved') }}</p>
+      }
+    }
+  }
+  @if (error(); as key) {
+    <p role="alert" class="error">{{ t(key) }}</p>
+  }
+</ng-container>

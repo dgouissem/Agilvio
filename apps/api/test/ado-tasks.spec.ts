@@ -14,8 +14,9 @@ import type { TenantContext } from '../src/common/request-context.js';
 import { TenantDb } from '../src/db/tenant-db.service.js';
 import { AdoError } from '../src/integrations/azure-devops/ado-client.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
-import { AdoReadBackService } from '../src/integrations/azure-devops/read-back.service.js';
-import { planTasks, REMOVED_TAG, taskTag } from '../src/integrations/azure-devops/tasks.service.js';
+import { ToolReadBackService } from '../src/integrations/project-tools/read-back.service.js';
+import { REMOVED_TAG } from '../src/integrations/project-tools/connector.js';
+import { planTasks, taskTag } from '../src/integrations/project-tools/tasks.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
 import { ItemMovesService } from '../src/items/item-moves.service.js';
 import { ItemsService } from '../src/items/items.service.js';
@@ -138,7 +139,7 @@ beforeAll(async () => {
   await addToProjects(owner, acme.tenantId, tom.userId, [mob], ['tech_lead']);
 
   await http().put('/api/v1/tenant/azure-devops').set(as(adminToken)).send({ organizationUrl: ORG, authMethod: 'pat', secret: 'acme-token-value' }).expect(200);
-  const mapped = await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking\\Onboarding' }).expect(200);
+  const mapped = await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking\\Onboarding' }).expect(200);
   expect(mapped.body.mapping.taskType).toBe('Task');
 
   // Approved before: nothing of the chain is on the board yet.
@@ -200,7 +201,7 @@ describe('US-1105 tasks go to the board when the plan is approved', () => {
       ['TSK-02', 1, null],
       ['TSK-03', 1, null],
     ]);
-    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'plan.tasks_sent_to_ado');
+    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'plan.tasks_sent_to_tool');
     expect(audit?.details).toMatchObject({ code: plan.code, version: 1, created: 3, updated: 0, removed: 0 });
   });
 
@@ -212,7 +213,7 @@ describe('US-1105 tasks go to the board when the plan is approved', () => {
     await jobs.runDue();
     expect(tasksOnBoard()).toHaveLength(3);
     // The tag found the work item again.
-    expect((await rows()).find((r) => r.taskKey === 'TSK-02')!.workItemId).toBe(two.workItemId);
+    expect((await rows()).find((r) => r.taskKey === 'TSK-02')!.ticketId).toBe(two.ticketId);
   });
 
   it('retries when Azure DevOps is busy, without duplicates', async () => {
@@ -234,16 +235,16 @@ describe('US-1105 tasks go to the board when the plan is approved', () => {
 describe('US-1106 the board read back', () => {
   it('shows each task’s state, assignee name and remaining work on the plan', async () => {
     const [t1] = await rows();
-    ado.edit(ORG, t1!.workItemId, { 'System.State': 'Active', 'System.AssignedTo': { displayName: 'Dana Developer', uniqueName: 'dana@example.com' }, 'Microsoft.VSTS.Scheduling.RemainingWork': 5 });
-    await app.get(AdoReadBackService).schedule();
+    ado.edit(ORG, Number(t1!.ticketId), { 'System.State': 'Active', 'System.AssignedTo': { displayName: 'Dana Developer', uniqueName: 'dana@example.com' }, 'Microsoft.VSTS.Scheduling.RemainingWork': 5 });
+    await app.get(ToolReadBackService).schedule();
     await jobs.runDue(later(30));
-    const res = await http().get(`/api/v1/projects/${mob}/items/${plan.id}/azure-devops`).set(as(tom.token)).expect(200);
-    expect(res.body.tasks[0]).toMatchObject({ taskKey: 'TSK-01', title: 'Upload screen (camera)', adoState: 'Active', adoAssignee: 'Dana Developer', adoRemainingWork: 5, removedAt: null });
+    const res = await http().get(`/api/v1/projects/${mob}/items/${plan.id}/ticket`).set(as(tom.token)).expect(200);
+    expect(res.body.tasks[0]).toMatchObject({ taskKey: 'TSK-01', title: 'Upload screen (camera)', boardState: 'Active', boardAssignee: 'Dana Developer', boardRemainingWork: 5, removedAt: null });
     expect(res.body.lastTasksSend).toMatchObject({ status: 'succeeded' });
     // Display names only: the email is never kept.
     expect(JSON.stringify(await rows())).not.toContain('dana@example.com');
     // Other items carry no task list.
-    expect((await http().get(`/api/v1/projects/${mob}/items/${story.id}/azure-devops`).set(as(tom.token)).expect(200)).body.tasks).toBeNull();
+    expect((await http().get(`/api/v1/projects/${mob}/items/${story.id}/ticket`).set(as(tom.token)).expect(200)).body.tasks).toBeNull();
   });
 });
 
@@ -254,10 +255,10 @@ describe('US-1107 a dropped task is marked removed, never deleted', () => {
     const two = (await rows()).find((r) => r.taskKey === 'TSK-02')!;
     expect(two).toMatchObject({ removedHow: 'state' });
     expect(two.removedAt).not.toBeNull();
-    expect(ado.workItems.get(`${ORG}#${two.workItemId}`)!.fields['System.State']).toBe('Removed');
+    expect(ado.workItems.get(`${ORG}#${two.ticketId}`)!.fields['System.State']).toBe('Removed');
     expect(tasksOnBoard()).toHaveLength(3);
-    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'ado_task.removed');
-    expect(audit?.details).toMatchObject({ code: plan.code, task: 'TSK-02', workItemId: two.workItemId, how: 'state' });
+    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'task_ticket.removed');
+    expect(audit?.details).toMatchObject({ code: plan.code, task: 'TSK-02', ticketId: two.ticketId, how: 'state' });
   });
 
   it('puts a task back on the board when a later plan has it again', async () => {
@@ -265,7 +266,7 @@ describe('US-1107 a dropped task is marked removed, never deleted', () => {
     await jobs.runDue(later(90));
     const two = (await rows()).find((r) => r.taskKey === 'TSK-02')!;
     expect(two).toMatchObject({ removedAt: null, removedHow: null, sentVersion: 4 });
-    expect(ado.workItems.get(`${ORG}#${two.workItemId}`)!.fields['System.State']).toBe('New');
+    expect(ado.workItems.get(`${ORG}#${two.ticketId}`)!.fields['System.State']).toBe('New');
     expect(tasksOnBoard()).toHaveLength(3);
   });
 
@@ -277,7 +278,7 @@ describe('US-1107 a dropped task is marked removed, never deleted', () => {
       await jobs.runDue(later(120));
       const three = (await rows()).find((r) => r.taskKey === 'TSK-03')!;
       expect(three).toMatchObject({ removedHow: 'tag' });
-      const wi = ado.workItems.get(`${ORG}#${three.workItemId}`)!;
+      const wi = ado.workItems.get(`${ORG}#${three.ticketId}`)!;
       expect(String(wi.fields['System.Tags']).split('; ')).toContain(REMOVED_TAG);
       expect(wi.fields['System.State']).not.toBe('Removed');
     } finally {
@@ -288,9 +289,9 @@ describe('US-1107 a dropped task is marked removed, never deleted', () => {
 
 describe('the mapping names the task type (US-1105)', () => {
   it('refuses a type the project does not have and can switch tasks off', async () => {
-    const bad = await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking', taskType: 'Chore' }).expect(400);
+    const bad = await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking', taskType: 'Chore' }).expect(400);
     expect(bad.body).toMatchObject({ code: 'MAPPING_INVALID', errors: [{ stage: 'task', field: null, code: 'TYPE_NOT_FOUND' }] });
-    const off = await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking', taskType: null }).expect(200);
+    const off = await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking', taskType: null }).expect(200);
     expect(off.body.mapping.taskType).toBeNull();
     // No task type: an approved plan queues nothing.
     const before = (await taskJobs()).length;

@@ -103,7 +103,7 @@ const schema = z.object({
   ADO_API: z.enum(['live', 'fake']).default('live'),
   /** How often the API runs due sync jobs (US-611); 0 turns it off. */
   SYNC_JOB_SECONDS: z.coerce.number().int().min(0).max(3600).default(30),
-  /** How often each mapped project is read back from Azure DevOps (US-608: within 5 minutes); 0 turns it off. */
+  /** How often each mapped project is read back from its project tool, whichever it is (US-608: within 5 minutes); 0 turns it off. */
   ADO_READ_BACK_SECONDS: z.coerce.number().int().min(0).max(3600).default(120),
   /** Longest wait for one Azure DevOps call. */
   ADO_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),

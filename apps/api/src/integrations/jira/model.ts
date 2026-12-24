@@ -1,4 +1,4 @@
-import type { SyncedStage } from '../azure-devops/model.js';
+import type { SyncedStage } from '../project-tools/mapping.js';
 
 /** An issue type a Jira project offers. Level -1: sub-task, 0: story, task or bug, 1: Epic, above 1: a level the company added. */
 export interface JiraIssueType {

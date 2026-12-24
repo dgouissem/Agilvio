@@ -1,5 +1,5 @@
 import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
-import { identityTag, type ApprovedItem } from '../azure-devops/content.js';
+import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
 import { bulletList, doc, EM, heading, inline, linkTo, paragraph, STRONG, type AdfDoc, type AdfNode } from './adf.js';
 
 /**
