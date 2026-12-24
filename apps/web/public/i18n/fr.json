@@ -2782,7 +2782,7 @@
     "nav": "Aide",
     "intro": "Comment fonctionne la plateforme, ce que chaque étape demande et qui fait quoi. Chaque formulaire montre aussi une aide à côté de chaque champ, et un exemple pour les champs à saisir.",
     "lifecycleTitle": "Les neuf étapes",
-    "lifecycle": "Le travail va d’une demande métier à un Epic, ses Features, leurs spécifications fonctionnelles et les user stories. Ensuite, chaque Feature reçoit son design UX/UI, sa spécification technique et sa stratégie de test, et chaque user story son plan de développement. Chaque élément a son formulaire, ses versions, ses revues et son approbation. Un élément ne peut partir que d’un parent approuvé.",
+    "lifecycle": "Le travail va d’une demande métier à un Epic, ses Features, leurs spécifications fonctionnelles et les user stories. Ensuite, chaque Feature reçoit son design UX/UI, sa spécification technique et sa stratégie de test, et chaque user story son plan de développement. Chaque plan approuvé reçoit son dossier de réalisation, chaque stratégie de test approuvée ses campagnes (validation QA), et les Features dont les campagnes sont approuvées partent ensemble dans une mise en production. Chaque élément a son formulaire, ses versions, ses revues et son approbation. Un élément ne peut partir que d’un parent approuvé.",
     "guideTitle": "Guide : {{stage}}",
     "purpose": "De quoi il s’agit",
     "writer": "Qui le rédige",
