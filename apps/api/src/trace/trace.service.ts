@@ -13,6 +13,7 @@ import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './desi
 import { implementationsOfStory } from './implementation.js';
 import { bySeverity, openDefects } from './defects.js';
 import { releasedIn } from '../items/releases.js';
+import { casesWithoutResult, storiesWithoutImplementation } from './delivery.js';
 import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
@@ -30,8 +31,11 @@ interface Node {
 type Tree = Node & { children: Tree[] };
 type Data = Record<string, unknown>;
 
-/** Request → Epic → Feature → specification and story: four steps at most. */
-const MAX_DEPTH = 4;
+/**
+ * Request → Epic → Feature → story → plan → implementation record, and
+ * Feature → test strategy → test run, or Feature → release: six steps at most.
+ */
+const MAX_DEPTH = 6;
 
 /**
  * Traceability (Epic 4, F4.3): from any item, where it came from and what
@@ -55,13 +59,14 @@ export class TraceService {
       const self = all.get(itemId);
       if (!self) throw new NotFoundException({ code: 'NOT_FOUND' });
 
-      const parentsOf = (id: string) => {
-        const i = all.get(id)!;
-        return parentIds(i.stage, i.data).filter((p) => all.has(p));
-      };
+      // US-1704: a release names its Features by code; it hangs under each of them.
+      const idOfCode = new Map([...all.values()].map((i) => [i.code, i.id]));
+      const parentsOfItem = (i: ProjectItem) =>
+        i.stage === 'acceptance_release' ? strings(i.data.features).flatMap((c) => idOfCode.get(c) ?? []) : parentIds(i.stage, i.data);
+      const parentsOf = (id: string) => parentsOfItem(all.get(id)!).filter((p) => all.has(p));
       const children = new Map<string, string[]>();
       for (const i of all.values()) {
-        for (const p of parentIds(i.stage, i.data)) children.set(p, [...(children.get(p) ?? []), i.id]);
+        for (const p of parentsOfItem(i)) children.set(p, [...(children.get(p) ?? []), i.id]);
       }
       const grow = (id: string, next: (id: string) => string[], depth: number, seen: Set<string>): Tree[] =>
         depth >= MAX_DEPTH
@@ -161,8 +166,25 @@ export class TraceService {
             }
           : null;
 
+      // US-1704: on a Feature, its approved stories not built yet, its test
+      // cases with no result in the latest run, and whether a release covers
+      // it; on a test run, its cases with no result.
+      const everything = [...all.values()];
+      const released = await releasedIn(tx, itemId);
+      const delivery =
+        self.stage === 'feature'
+          ? {
+              storiesWithoutImplementation: storiesWithoutImplementation(everything, self.id),
+              casesWithoutResult: casesWithoutResult(everything, { featureId: self.id }),
+              inNoRelease: self.status === 'approved' && released.length === 0,
+            }
+          : self.stage === 'qa_validation'
+            ? { storiesWithoutImplementation: null, casesWithoutResult: casesWithoutResult(everything, { runId: self.id }), inNoRelease: false }
+            : { storiesWithoutImplementation: null, casesWithoutResult: null, inNoRelease: false };
+
       return {
         item: node(self),
+        ...delivery,
         criteriaWithoutCase: featureGaps?.criteria ?? null,
         requirementsWithoutComponent: featureGaps?.requirements ?? null,
         coverage,
@@ -176,7 +198,7 @@ export class TraceService {
         implementations,
         openDefects: defects,
         /** US-1607: the approved releases this item went out in. */
-        releasedIn: await releasedIn(tx, itemId),
+        releasedIn: released,
         storiesWithoutDesign: withoutDesign,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))

@@ -2532,7 +2532,9 @@
       "blocked": "Bloqués",
       "overdueReviews": "Revues en retard",
       "inAzureDevOps": "Dans Azure DevOps",
-      "syncFailures": "Échecs de synchronisation"
+      "syncFailures": "Échecs de synchronisation",
+      "featuresReleased": "Features livrées",
+      "featuresInNoRelease": "Features dans aucune mise en production"
     },
     "navigator": {
       "title": "Les 12 étapes",
@@ -2593,6 +2595,15 @@
     "releases": {
       "title": "Mises en production",
       "items": "{{count}} éléments, approuvée le {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Stories approuvées sans dossier de réalisation approuvé ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Cas de test sans résultat dans la dernière campagne ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Features approuvées dans aucune mise en production ({{count}})"
     }
   },
   "work": {
@@ -2735,7 +2746,16 @@
     },
     "openDefects": {
       "title": "Anomalies ouvertes ({{count}})"
-    }
+    },
+    "storiesWithoutImplementation": {
+      "title": "Stories approuvées sans dossier de réalisation approuvé : {{count}}",
+      "hint": "Un développeur rédige le dossier de réalisation à partir du plan de développement approuvé de la story."
+    },
+    "casesWithoutResult": {
+      "title": "Cas de test sans résultat dans la dernière campagne : {{count}}",
+      "hint": "La QA saisit leurs résultats dans la campagne de test."
+    },
+    "inNoRelease": "Aucune mise en production approuvée ne couvre encore cette Feature."
   },
   "exports": {
     "button": "Exporter",

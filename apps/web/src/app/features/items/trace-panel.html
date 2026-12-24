@@ -141,6 +141,34 @@
         </div>
       }
 
+      @if (d.storiesWithoutImplementation?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.storiesWithoutImplementation.title', { count: d.storiesWithoutImplementation!.length }) }}</strong>
+          <ul>
+            @for (s of d.storiesWithoutImplementation; track s.id) {
+              <li><a [routerLink]="['/projects', d.item.projectId, 'items', s.id]">{{ s.code }}</a> {{ s.title }}</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.storiesWithoutImplementation.hint') }}</p>
+        </div>
+      }
+
+      @if (d.casesWithoutResult?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.casesWithoutResult.title', { count: d.casesWithoutResult!.length }) }}</strong>
+          <ul>
+            @for (c of d.casesWithoutResult; track c.runId + c.caseId) {
+              <li><a [routerLink]="['/projects', d.item.projectId, 'items', c.runId]">{{ c.runCode }}</a> {{ c.caseId }}: {{ c.title }}</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.casesWithoutResult.hint') }}</p>
+        </div>
+      }
+
+      @if (d.inNoRelease) {
+        <p class="uncovered" role="status">{{ t('trace.inNoRelease') }}</p>
+      }
+
       @if (d.releasedIn?.length) {
         <p class="hint">
           {{ t('items.releasedIn') }}
