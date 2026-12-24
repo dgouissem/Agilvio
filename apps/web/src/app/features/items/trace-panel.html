@@ -8,7 +8,7 @@
           <li>
             <a [routerLink]="['/projects', n.projectId, 'items', n.id]">{{ n.code }}</a>
             {{ n.title }}
-            <span class="muted">{{ t('items.stages.' + n.stage) }} · {{ t('items.statuses.' + n.status) }}</span>
+            <span class="muted">{{ t('items.stages.' + n.stage) }} · {{ t('items.statuses.' + n.status) }}@if (n.parts; as p) { · {{ t('trace.parts.' + p.kind, { count: p.count }) }} }</span>
             @for (c of data()?.code?.[n.id] ?? []; track c.url) {
               <a class="code" [href]="c.url" target="_blank" rel="noopener">{{ c.kind === 'pull' ? t('trace.code.pull', { number: c.number }) : t('trace.code.branch') }} · {{ t('code.state.' + c.state) }}</a>
             }
@@ -113,6 +113,30 @@
             }
           </tbody>
         </table>
+      }
+
+      @if (d.criteriaWithoutCase?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.criteriaWithoutCase.title', { count: d.criteriaWithoutCase!.length }) }}</strong>
+          <ul>
+            @for (c of d.criteriaWithoutCase; track c.ref) {
+              <li><a [routerLink]="['/projects', d.item.projectId, 'items', c.storyId]">{{ c.storyCode }}</a> {{ c.ref.slice(c.storyCode.length + 1) }}: {{ c.text }}</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.criteriaWithoutCase.hint') }}</p>
+        </div>
+      }
+
+      @if (d.requirementsWithoutComponent?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.requirementsWithoutComponent.title', { count: d.requirementsWithoutComponent!.length }) }}</strong>
+          <ul>
+            @for (r of d.requirementsWithoutComponent; track r.ref) {
+              <li><a [routerLink]="['/projects', d.item.projectId, 'items', r.specId]">{{ r.specCode }}</a> {{ r.ref.slice(r.specCode.length + 1) }}: {{ r.text }}</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.requirementsWithoutComponent.hint') }}</p>
+        </div>
       }
 
       @if (d.storiesWithoutDesign?.length) {

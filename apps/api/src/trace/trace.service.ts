@@ -8,6 +8,7 @@ import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ItemsService } from '../items/items.service.js';
 import { parentIds } from '../items/parents.js';
 import { approvedSpecsOf, requirementCoverage, uncoveredBy } from './coverage.js';
+import { criteriaWithoutCase, partsOf, requirementsWithoutComponent } from './gaps.js';
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
 import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
@@ -138,8 +139,19 @@ export class TraceService {
         }
       }
 
+      // US-1304: on a Feature, the criteria no test case checks and the requirements no component covers.
+      const featureGaps =
+        self.stage === 'feature'
+          ? {
+              criteria: await criteriaWithoutCase(tx, projectId, [...all.values()], self.id),
+              requirements: await requirementsWithoutComponent(tx, projectId, [...all.values()], self.id),
+            }
+          : null;
+
       return {
         item: node(self),
+        criteriaWithoutCase: featureGaps?.criteria ?? null,
+        requirementsWithoutComponent: featureGaps?.requirements ?? null,
         coverage,
         testCoverage: testCoverageOf,
         casesToReview: toReview,
@@ -264,8 +276,9 @@ export class TraceService {
 
 type ProjectItem = Node & { data: Data };
 
-function node(i: Node): Node {
-  return { id: i.id, projectId: i.projectId, code: i.code, title: i.title, stage: i.stage, status: i.status };
+function node(i: Node & { data?: Data }): Node & { parts?: ReturnType<typeof partsOf> } {
+  const parts = i.data ? partsOf(i.stage, i.data) : null;
+  return { id: i.id, projectId: i.projectId, code: i.code, title: i.title, stage: i.stage, status: i.status, ...(parts ? { parts } : {}) };
 }
 
 function strings(v: unknown): string[] {

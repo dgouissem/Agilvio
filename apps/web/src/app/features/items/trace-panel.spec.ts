@@ -140,4 +140,20 @@ describe('TracePanel', () => {
     expect(el.textContent).toContain('Test cases to review: 1');
     expect(el.textContent).toContain('TC-02 Expired card (US-0001/AC-2)');
   });
+
+  it('shows the parts of new-stage items and the criteria and requirements a Feature leaves open (US-1304)', async () => {
+    const el = await show({
+      ...data,
+      item: n('FE-0001', 'feature'),
+      uncovered: null,
+      down: [{ ...n('TP-0001', 'test_strategy'), parts: { kind: 'test_cases', count: 3 }, children: [] }],
+      criteriaWithoutCase: [{ storyId: 'US-0001', storyCode: 'US-0001', featureId: 'FE-0001', ref: 'US-0001/AC-2', text: 'An expired card is refused' }],
+      requirementsWithoutComponent: [{ specId: 'FS-0001', specCode: 'FS-0001', ref: 'FS-0001/FR-02', text: 'Keep the result' }],
+    });
+    expect(el.textContent).toContain('Test strategy and cases · Approved · test cases: 3');
+    expect(el.textContent).toContain('Acceptance criteria no test case checks: 1');
+    expect(el.textContent).toContain('US-0001 AC-2: An expired card is refused');
+    expect(el.textContent).toContain('Approved requirements no component covers: 1');
+    expect(el.textContent).toContain('FS-0001 FR-02: Keep the result');
+  });
 });

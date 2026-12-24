@@ -52,7 +52,7 @@ export type NavigatorStage =
 
 /** The project dashboard (US-408) and its 12-stage navigator (US-409). */
 export interface Dashboard {
-  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number };
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number };
   navigator: NavigatorStage[];
   /** US-608: items on the Azure DevOps board, by its state. */
   boardStates?: Record<string, number>;
@@ -61,6 +61,9 @@ export interface Dashboard {
   overdueReviews: { item: ItemRef; reviewerName: string | null; kind: 'approver' | 'reviewer'; dueAt: string }[];
   /** US-906: approved stories no approved design covers yet (first 50). */
   storiesWithoutDesign?: (ItemRef & { feature: { id: string; code: string } | null })[];
+  /** US-1304: acceptance criteria of approved stories no test case checks, and approved requirements no component covers. */
+  criteriaWithoutCase?: { story: ItemRef; ref: string; text: string }[];
+  requirementsWithoutComponent?: { spec: ItemRef; ref: string; text: string }[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];
 }
 

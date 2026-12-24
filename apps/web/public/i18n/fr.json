@@ -2197,6 +2197,12 @@
     "withoutDesign": {
       "title": "Stories approuvées sans design approuvé ({{count}})",
       "feature": "Feature {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Critères d’acceptation sans cas de test ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Exigences approuvées sans composant ({{count}})"
     }
   },
   "work": {
@@ -2312,6 +2318,20 @@
     "casesToReview": {
       "title": "Cas de test à revoir : {{count}}",
       "hint": "Une version approuvée de la story a modifié ou retiré le critère que ces cas vérifient. Mettez-les à jour et soumettez une nouvelle version de cette stratégie."
+    },
+    "parts": {
+      "screens": "écrans : {{count}}",
+      "components": "composants : {{count}}",
+      "tasks": "tâches : {{count}}",
+      "test_cases": "cas de test : {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Critères d’acceptation sans cas de test : {{count}}",
+      "hint": "Ajoutez-leur des cas de test dans une stratégie de test de cette Feature."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Exigences approuvées couvertes par aucun composant : {{count}}",
+      "hint": "Couvrez-les par un composant dans une spécification technique de cette Feature."
     }
   },
   "exports": {

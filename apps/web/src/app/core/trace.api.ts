@@ -13,6 +13,8 @@ export interface TraceNode {
   title: string;
   stage: string;
   status: ItemStatus;
+  /** US-1304: on stages 6 to 9, how many screens, components, tasks or test cases the item holds. */
+  parts?: { kind: 'screens' | 'components' | 'tasks' | 'test_cases'; count: number };
 }
 
 export type TraceTree = TraceNode & { children: TraceTree[] };
@@ -37,6 +39,10 @@ export interface Trace {
   testCoverage?: { id: string; text: string | null; cases: TraceTestCase[] }[] | null;
   /** US-1206: on a test strategy, its cases whose criterion changed since it was approved; null for other stages. */
   casesToReview?: { id: string; title: string; criterion: string }[] | null;
+  /** US-1304: on a Feature, acceptance criteria of its approved stories no test case checks; null for other stages. */
+  criteriaWithoutCase?: { storyId: string; storyCode: string; featureId: string | null; ref: string; text: string }[] | null;
+  /** US-1304: on a Feature, approved requirements no component of its technical specifications covers; null for other stages. */
+  requirementsWithoutComponent?: { specId: string; specCode: string; ref: string; text: string }[] | null;
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
   canEdit: boolean;

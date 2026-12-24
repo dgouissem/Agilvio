@@ -1,3 +1,4 @@
+import { STAGES } from '../../core/approvals.api';
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,6 @@ import { CompanyStore } from '../../core/company.store';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { WorkApi, type SearchQuery, type SearchResult } from '../../core/work.api';
 
-const STAGES = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
 const STATUSES = ['draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'];
 
 /**
