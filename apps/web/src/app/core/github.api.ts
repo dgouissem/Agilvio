@@ -42,6 +42,8 @@ export interface ItemGitHub {
     method: PublishMethod | null;
     publishedAt: string | null;
     pull: { number: number; url: string; state: string | null } | null;
+    /** US-1606: a release's draft on GitHub. */
+    release?: { url: string; tag: string | null } | null;
   } | null;
   job: { id: string; status: 'queued' | 'running' | 'succeeded' | 'failed' | 'resolved' | string; errorCode: string | null; errorMessage: string | null; attempts: number; nextRunAt: string | null } | null;
   canRetry: boolean;

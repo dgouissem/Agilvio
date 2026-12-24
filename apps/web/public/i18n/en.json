@@ -379,7 +379,10 @@
       "tenant_branch_pattern_changed": "Branch name pattern changed",
       "ado_task_removed": "Task marked removed in Azure DevOps",
       "plan_tasks_sent_to_ado": "Development plan tasks sent to Azure DevOps",
-      "qa_validation_defects_sent_to_ado": "QA defects sent to Azure DevOps"
+      "qa_validation_defects_sent_to_ado": "QA defects sent to Azure DevOps",
+      "release_items_marked": "Items marked as released",
+      "release_github_draft_created": "Draft GitHub release created",
+      "release_tagged_in_ado": "Released items tagged in Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -2135,7 +2138,8 @@
         "NO_ANSWER": "No answer",
         "HTTP": "Answered with error {{status}}"
       }
-    }
+    },
+    "releasedIn": "Released in"
   },
   "checks": {
     "required": "Required: fill this in before you submit.",
@@ -2585,6 +2589,10 @@
     "openDefects": {
       "title": "Open defects ({{count}})",
       "counts": "{{critical}} critical, {{major}} major, {{minor}} minor"
+    },
+    "releases": {
+      "title": "Releases",
+      "items": "{{count}} items, approved {{date}}"
     }
   },
   "work": {
@@ -3244,7 +3252,9 @@
       "publish_github": "Publish to GitHub",
       "publish_prompts": "Publish AI instructions to GitHub",
       "scan_code": "Look for code on GitHub",
-      "push_tasks": "Send development plan tasks to Azure DevOps"
+      "push_tasks": "Send development plan tasks to Azure DevOps",
+      "push_defects": "Send QA defects to Azure DevOps",
+      "tag_release": "Tag released items in Azure DevOps"
     },
     "whole": "Whole project",
     "attempts": "Try {{n}} of {{max}}",
@@ -3431,7 +3441,9 @@
       "failed": "Publishing failed.",
       "askAdmin": "A project admin can retry it.",
       "retrying": "Publishing will be tried again on its own.",
-      "queued": "Publishing…"
+      "queued": "Publishing…",
+      "release": "Draft release {{tag}} is waiting on GitHub for a person to publish it.",
+      "openRelease": "Open the draft release"
     },
     "code": {
       "title": "Code repositories",

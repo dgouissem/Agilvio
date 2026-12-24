@@ -15,6 +15,7 @@ import { fieldOps, identityTag, platformValues, type ApprovedItem } from './cont
 import { SYNCED_STAGES, type ProjectTypes, type SyncedStage } from './model.js';
 import { AdoTasksService } from './tasks.service.js';
 import { AdoDefectsService } from './defects.service.js';
+import { AdoReleaseTagsService } from './release-tags.service.js';
 
 const SYSTEM = 'azure_devops';
 const isSynced = (stage: string): stage is SyncedStage => (SYNCED_STAGES as readonly string[]).includes(stage);
@@ -36,6 +37,7 @@ export class AdoSendService {
     private readonly connection: AzureDevOpsService,
     private readonly tasks: AdoTasksService,
     private readonly defects: AdoDefectsService,
+    private readonly releaseTags: AdoReleaseTagsService,
     @Inject(ADO_CLIENT) private readonly ado: AdoClient,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -48,6 +50,8 @@ export class AdoSendService {
   async onApproved(tx: Tx, ctx: TenantContext, item: { id: string; projectId: string; stage: string }, version: number) {
     // US-1105: an approved development plan sends its tasks.
     if (item.stage === 'development_preparation') return this.tasks.onApproved(tx, ctx, item, version);
+    // US-1607: an approved release tags its items' work items.
+    if (item.stage === 'acceptance_release') return this.releaseTags.onApproved(tx, ctx, item, version);
     if (!isSynced(item.stage)) return null;
     if (!(await this.ready(tx, item.projectId))) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {

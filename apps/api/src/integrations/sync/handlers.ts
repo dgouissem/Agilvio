@@ -1,6 +1,6 @@
 import type { TenantContext } from '../../common/request-context.js';
 
-export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts', 'scan_code', 'push_tasks', 'push_defects'] as const;
+export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts', 'scan_code', 'push_tasks', 'push_defects', 'tag_release'] as const;
 export type SyncKind = (typeof SYNC_KINDS)[number];
 
 /** What a handler is given: the job, and a context in the job's own company. */

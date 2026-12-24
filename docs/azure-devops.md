@@ -82,6 +82,10 @@ When a QA validation (stage 11) is saved with new or changed defects, one sync j
 - A defect is recorded in `ado_defects` as soon as its Bug exists, and carries the tag `dp-<run id>-DEF-01`, so a retry never makes a second one. A defect taken out of the run gets the `dp-removed` tag; its Bug is never deleted.
 - The read-back job also reads each Bug's state and assignee name (never the email). A Bug in Resolved, Closed, Done or Completed counts as fixed: the run's page says so, the "ready with an open critical or major defect" check lets it pass, and the dashboard and the trace leave it out of the open defects.
 
+## Released items (release 4, F16.2, US-1607)
+
+When a release is approved, each item it covers is marked "released in" it: its Features, their approved stories, and the approved designs, technical specifications, test strategies, development plans, implementation records and test runs under them. The mark shows on the item, its trace and the dashboard, and can't be changed afterwards. If the project is mapped, a `tag_release` job then adds the tag `released-<release name>` (for example `released-mobile-onboarding-1.0`) to the work items of those items that are on the board. It only adds the tag; the state of each work item stays with the team (decision Q6). Running it twice changes nothing.
+
 ## Background sync jobs (F6.4, US-611 to US-613)
 
 Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.

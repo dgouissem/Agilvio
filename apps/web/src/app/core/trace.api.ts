@@ -50,6 +50,8 @@ export interface Trace {
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
   /** US-1507: on a Feature or a story, its open defects, critical first; null for other stages. */
+  /** US-1607: the approved releases this item went out in. */
+  releasedIn?: { id: string; code: string; name: string; version: number; releasedAt: string }[];
   openDefects?: { counts: { total: number; critical: number; major: number; minor: number }; list: TraceDefect[] } | null;
   canEdit: boolean;
   /** US-708: branches and pull requests linked to the item and to each item shown, by item id. */

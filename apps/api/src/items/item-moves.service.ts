@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { markReleased, RELEASE_STAGE } from './releases.js';
 import { z } from 'zod';
 import { PermissionService } from '../access/permission.service.js';
 import type { Stage } from '../access/permissions.js';
@@ -255,6 +256,10 @@ export class ItemMovesService {
       }
     }
     await this.record(tx, ctx, loaded, move, note);
+    // US-1607: an approved release marks the items it covers, before Azure DevOps tags them.
+    if (move === 'approve' && loaded.item.stage === RELEASE_STAGE) {
+      await markReleased(tx, ctx, this.audit, loaded.item, { number: loaded.version.number, data: loaded.version.data });
+    }
     // Decision Q3: an approved Epic, Feature or story goes to Azure DevOps (US-604).
     if (move === 'approve') await this.azureDevOps.onApproved(tx, ctx, loaded.item, loaded.version.number);
     // US-703: every approved version is published to the project's GitHub folder.

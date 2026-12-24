@@ -40,6 +40,15 @@
     @if (readonly()) {
       <p class="note">{{ t('items.readOnly') }}</p>
     }
+    @if (d.releasedIn?.length) {
+      <!-- US-1607: the approved releases this item went out in. -->
+      <p class="note released" role="status">
+        {{ t('items.releasedIn') }}
+        @for (r of d.releasedIn; track r.id; let last = $last) {
+          <a [routerLink]="['/projects', id(), 'items', r.id]">{{ r.name }}</a> ({{ r.code }}, {{ r.releasedAt | date: 'mediumDate' }}){{ last ? '' : ',' }}
+        }
+      </p>
+    }
     @if (d.startable.length) {
       <div class="start" role="group" [attr.aria-label]="t('items.start.label')">
         @for (stage of d.startable; track stage) {

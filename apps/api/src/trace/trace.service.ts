@@ -12,6 +12,7 @@ import { criteriaWithoutCase, partsOf, requirementsWithoutComponent } from './ga
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
 import { implementationsOfStory } from './implementation.js';
 import { bySeverity, openDefects } from './defects.js';
+import { releasedIn } from '../items/releases.js';
 import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
@@ -174,6 +175,8 @@ export class TraceService {
         designs: storyDesigns,
         implementations,
         openDefects: defects,
+        /** US-1607: the approved releases this item went out in. */
+        releasedIn: await releasedIn(tx, itemId),
         storiesWithoutDesign: withoutDesign,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))

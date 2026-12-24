@@ -139,6 +139,18 @@
             }
           </section>
         }
+        @if (d.releases?.length) {
+          <section aria-labelledby="releases-heading">
+            <h3 id="releases-heading">{{ t('dashboard.releases.title') }}</h3>
+            @for (r of d.releases; track r.release.id) {
+              <p class="entry">
+                <a [routerLink]="['/projects', r.release.projectId, 'items', r.release.id]">{{ r.release.code }}</a>
+                {{ r.name }}
+                <span class="muted">{{ t('dashboard.releases.items', { count: r.items, date: (r.releasedAt | date: 'mediumDate') }) }}</span>
+              </p>
+            }
+          </section>
+        }
         @if (d.openDefects?.length) {
           <section aria-labelledby="defects-heading">
             <h3 id="defects-heading">{{ t('dashboard.openDefects.title', { count: d.totals.openDefects?.total ?? 0 }) }}</h3>

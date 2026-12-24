@@ -39,6 +39,15 @@ export interface GitHubFile {
   content: string;
 }
 
+/** A GitHub release (US-1606); the platform only makes drafts. */
+export interface GitHubRelease {
+  id: number;
+  tagName: string;
+  name: string;
+  draft: boolean;
+  url: string;
+}
+
 export interface GitHubPull {
   number: number;
   url: string;
@@ -106,6 +115,12 @@ export interface GitHubClient {
   branches(installationId: number, repo: string, limit: number): Promise<string[]>;
   /** The CI result of a commit (F14.2); needs the App's "Checks: read" permission (decision Q1 A). */
   checks(installationId: number, repo: string, sha: string): Promise<CiState>;
+
+  // ----- F16.2: releases (Contents permission, already asked for publishing) -----
+  /** The latest releases, drafts included (at most 100). */
+  releases(installationId: number, repo: string): Promise<GitHubRelease[]>;
+  /** A draft release: nobody is told and no tag is made until a person publishes it on GitHub. */
+  createDraftRelease(installationId: number, repo: string, input: { tag: string; name: string; body: string; target: string }): Promise<GitHubRelease>;
 
   // ----- US-805: company erasure -----
   /** Uninstalls the App from the company's account (as the App). */
@@ -280,6 +295,19 @@ export class HttpGitHubClient implements GitHubClient {
     return ciStateOf(body.check_runs);
   }
 
+  async releases(installationId: number, repo: string) {
+    const { body } = await this.call<ReleaseBody[]>(`/repos/${repoPath(repo)}/releases?per_page=100`, await this.auth(installationId));
+    return body.map(toRelease);
+  }
+
+  async createDraftRelease(installationId: number, repo: string, input: { tag: string; name: string; body: string; target: string }) {
+    const { body } = await this.call<ReleaseBody>(`/repos/${repoPath(repo)}/releases`, await this.auth(installationId), {
+      method: 'POST',
+      body: { tag_name: input.tag, target_commitish: input.target, name: input.name, body: input.body, draft: true, prerelease: false },
+    });
+    return toRelease(body);
+  }
+
   async branches(installationId: number, repo: string, limit: number) {
     const auth = await this.auth(installationId);
     const out: string[] = [];
@@ -356,3 +384,13 @@ export class HttpGitHubClient implements GitHubClient {
     return { body: (res.status === 204 ? null : await res.json()) as T, status: res.status };
   }
 }
+
+interface ReleaseBody {
+  id: number;
+  tag_name: string;
+  name: string | null;
+  draft: boolean;
+  html_url: string;
+}
+
+const toRelease = (r: ReleaseBody): GitHubRelease => ({ id: r.id, tagName: r.tag_name, name: r.name ?? '', draft: r.draft, url: r.html_url });

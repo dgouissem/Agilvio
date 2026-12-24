@@ -19,6 +19,7 @@ import type { FormDefinition, TenantListKey } from '../forms/types.js';
 import { validateFormData } from '../forms/validate.js';
 import { canMove, EDITABLE } from './moves.js';
 import { childStages, FROM_PARENT } from './parents.js';
+import { releasedIn } from './releases.js';
 
 const createInput = z.object({
   stage: z.enum(STAGES),
@@ -202,6 +203,8 @@ export class ItemsService {
         permissions: allowedActions(facts).stages[item.stage as Stage],
         /** Stages this person may start from this item (US-406). */
         startable,
+        /** US-1607: the approved releases this item went out in. */
+        releasedIn: await releasedIn(tx, itemId),
       };
     });
   }
