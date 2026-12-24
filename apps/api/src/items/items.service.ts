@@ -6,6 +6,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
+import { AdoDefectsService } from '../integrations/azure-devops/defects.service.js';
 import { branchRegex, suggestBranch } from '../forms/branch-pattern.js';
 import { runChecks } from '../forms/checks.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -68,6 +69,7 @@ export class ItemsService {
     private readonly permissions: PermissionService,
     private readonly audit: AuditService,
     private readonly lists: ListsService,
+    private readonly defects: AdoDefectsService,
   ) {}
 
   /**
@@ -276,6 +278,8 @@ export class ItemsService {
       });
       if (updated.count !== 1) throw await this.changed(tx, version);
       await tx.item.update({ where: { id: item.id }, data: { title: input.title, ownerId: input.ownerId } });
+      // US-1505: a QA validation's saved defects go to the board as Bugs.
+      await this.defects.onSaved(tx, ctx, { id: item.id, projectId, stage: item.stage }, version.data, result.data);
       // Autosave saves every few seconds; the audit log records a stretch of
       // work once: a new editor, or the first save after a quiet period.
       const quiet = Date.now() - version.updatedAt.getTime() > AUDIT_QUIET_MS;

@@ -49,9 +49,20 @@ export interface Trace {
   requirementsWithoutComponent?: { specId: string; specCode: string; ref: string; text: string }[] | null;
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
+  /** US-1507: on a Feature or a story, its open defects, critical first; null for other stages. */
+  openDefects?: { counts: { total: number; critical: number; major: number; minor: number }; list: TraceDefect[] } | null;
   canEdit: boolean;
   /** US-708: branches and pull requests linked to the item and to each item shown, by item id. */
   code?: Record<string, TraceCode[]>;
+}
+
+export interface TraceDefect {
+  run: { id: string; code: string };
+  key: string;
+  title: string;
+  severity: 'critical' | 'major' | 'minor' | null;
+  caseKey: string | null;
+  workItem: { id: number; url: string; state: string | null } | null;
 }
 
 export interface TraceImplementation {

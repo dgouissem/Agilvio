@@ -141,6 +141,23 @@
         </div>
       }
 
+      @if (d.openDefects?.counts?.total) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.openDefects.title', { count: d.openDefects!.counts.total }) }}</strong>
+          {{ t('dashboard.openDefects.counts', { critical: d.openDefects!.counts.critical, major: d.openDefects!.counts.major, minor: d.openDefects!.counts.minor }) }}
+          <ul>
+            @for (x of d.openDefects!.list; track x.run.id + x.key) {
+              <li>
+                <a [routerLink]="['/projects', d.item.projectId, 'items', x.run.id]">{{ x.run.code }}</a> {{ x.key }}
+                @if (x.severity) { ({{ t('choices.defect_severity.' + x.severity) }}) }
+                {{ x.title }}
+                @if (x.workItem; as w) { <a [href]="w.url" target="_blank" rel="noopener noreferrer">#{{ w.id }}</a> }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
       @if (d.requirementsWithoutComponent?.length) {
         <div class="uncovered" role="status">
           <strong>{{ t('trace.requirementsWithoutComponent.title', { count: d.requirementsWithoutComponent!.length }) }}</strong>

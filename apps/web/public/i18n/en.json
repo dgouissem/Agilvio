@@ -378,7 +378,8 @@
       "project_read_from_ado": "Board read back from Azure DevOps",
       "tenant_branch_pattern_changed": "Branch name pattern changed",
       "ado_task_removed": "Task marked removed in Azure DevOps",
-      "plan_tasks_sent_to_ado": "Development plan tasks sent to Azure DevOps"
+      "plan_tasks_sent_to_ado": "Development plan tasks sent to Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "QA defects sent to Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -2463,6 +2464,10 @@
     },
     "requirementsWithoutComponent": {
       "title": "Approved requirements no component covers ({{count}})"
+    },
+    "openDefects": {
+      "title": "Open defects ({{count}})",
+      "counts": "{{critical}} critical, {{major}} major, {{minor}} minor"
     }
   },
   "work": {
@@ -2602,6 +2607,9 @@
       "plan": "from {{code}}",
       "noPull": "No pull request listed yet.",
       "none": "No implementation record for this story yet."
+    },
+    "openDefects": {
+      "title": "Open defects ({{count}})"
     }
   },
   "exports": {
@@ -3023,7 +3031,10 @@
       },
       "taskType": "Development plan tasks become",
       "noTasks": "Not sent",
-      "taskTypeHint": "When a development plan is approved, each task goes to the board under its story."
+      "taskTypeHint": "When a development plan is approved, each task goes to the board under its story.",
+      "bugType": "QA defects become",
+      "noBugs": "Not sent",
+      "bugTypeHint": "When a QA validation is saved, each defect goes to the board under the story of its case."
     },
     "owners": {
       "platform": "Platform",
@@ -3082,6 +3093,14 @@
       "sending": "Sending the tasks to Azure DevOps…",
       "failed": "The tasks could not be sent.",
       "planIntro": "The tasks of development plan {{code}} on the Azure DevOps board. Azure DevOps is in charge of their state, assignee and remaining work."
+    },
+    "defects": {
+      "intro": "The run’s defects as Bugs on the Azure DevOps board, under the story of each case. Azure DevOps is in charge of their state and assignee; a Bug closed there counts as fixed.",
+      "defect": "Defect",
+      "fixed": "Fixed on the board",
+      "none": "Each defect goes to the board as a Bug once it has a title and is saved.",
+      "sending": "Sending the defects to Azure DevOps…",
+      "failed": "The defects could not be sent."
     }
   },
   "sync": {
@@ -3152,7 +3171,8 @@
       "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform.",
       "GITHUB_NOT_MAPPED": "The project has no GitHub repository.",
       "GITHUB_REPOSITORY_NOT_ALLOWED": "The project's repository is no longer one the company chose.",
-      "TASKS_NOT_MAPPED": "The project sends no development plan tasks"
+      "TASKS_NOT_MAPPED": "The project sends no development plan tasks",
+      "BUGS_NOT_MAPPED": "The project mapping sends no defects: pick a work item type for QA defects."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Ask a company admin to renew the secret in Company settings, Azure DevOps, then press Test and Retry.",

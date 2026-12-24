@@ -14,6 +14,7 @@ import { AzureDevOpsService } from './azure-devops.service.js';
 import { fieldOps, identityTag, platformValues, type ApprovedItem } from './content.js';
 import { SYNCED_STAGES, type ProjectTypes, type SyncedStage } from './model.js';
 import { AdoTasksService } from './tasks.service.js';
+import { AdoDefectsService } from './defects.service.js';
 
 const SYSTEM = 'azure_devops';
 const isSynced = (stage: string): stage is SyncedStage => (SYNCED_STAGES as readonly string[]).includes(stage);
@@ -34,6 +35,7 @@ export class AdoSendService {
     private readonly audit: AuditService,
     private readonly connection: AzureDevOpsService,
     private readonly tasks: AdoTasksService,
+    private readonly defects: AdoDefectsService,
     @Inject(ADO_CLIENT) private readonly ado: AdoClient,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -259,6 +261,14 @@ export class AdoSendService {
         const planId = (version?.data as Record<string, unknown> | null)?.plan;
         const plan = typeof planId === 'string' ? await tx.item.findFirst({ where: { id: planId, projectId, stage: 'development_preparation' }, select: { id: true, code: true } }) : null;
         if (plan) return { mapped, reference: ref, lastSend: job, proposal, tasks: await this.tasks.forPlan(tx, plan.id), lastTasksSend: null, tasksPlan: plan };
+      }
+      // US-1505 and US-1506: a test run's defects as Bugs on the board.
+      if (item.stage === 'qa_validation') {
+        const [defects, lastDefectsSend] = await Promise.all([
+          this.defects.forRun(tx, itemId),
+          tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_defects' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
+        ]);
+        return { mapped, reference: ref, lastSend: job, proposal, tasks: null, lastTasksSend: null, tasksPlan: null, defects, lastDefectsSend };
       }
       return { mapped, reference: ref, lastSend: job, proposal, tasks: null, lastTasksSend: null, tasksPlan: null };
     });

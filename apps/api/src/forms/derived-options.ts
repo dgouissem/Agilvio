@@ -1,4 +1,5 @@
 import type { Tx } from '../db/tenant-db.service.js';
+import { closedOnBoard } from '../integrations/azure-devops/defects.service.js';
 import type { DerivedSource, FormDefinition } from './types.js';
 
 /** One choice offered by a linked item; the label is what the screen shows. */
@@ -71,6 +72,11 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
       if (measure && !out.some((o) => o.value === measure)) out.push({ value: measure, label: short(`${measure}${stringOf(r.target) ? ` (${r.target})` : ''}`) });
     }
     return out;
+  }
+  if (source === 'run_defects_fixed_on_board') {
+    if (!itemId) return [];
+    const bugs = await tx.adoDefect.findMany({ where: { runId: itemId, removedAt: null }, select: { defectKey: true, adoState: true } });
+    return bugs.filter((b) => closedOnBoard(b.adoState)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.adoState})` }));
   }
   if (source.startsWith('plan_')) {
     return fromPlan(tx, projectId, source, data, itemId);

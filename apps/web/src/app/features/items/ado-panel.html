@@ -1,7 +1,50 @@
 <ng-container *transloco="let t">
   <section class="ado-panel" aria-labelledby="ado-panel-heading">
     <h2 id="ado-panel-heading">{{ t('ado.panel.title') }}</h2>
-    @if (ado().tasks; as tasks) {
+    @if (ado().defects; as defects) {
+      <!-- US-1505 and US-1506: a test run's defects as Bugs on the board. -->
+      <p class="hint">{{ t('ado.defects.intro') }}</p>
+      @if (ado().lastDefectsSend; as j) {
+        @if (j.status === 'failed') {
+          <p role="alert" class="warn">{{ t('ado.defects.failed') }} {{ t('sync.code.' + (j.errorCode ?? 'other')) }}</p>
+        } @else if (j.status === 'queued' || j.status === 'running') {
+          <p role="status" class="hint">{{ t('ado.defects.sending') }}</p>
+        }
+      }
+      @if (defects.length) {
+        <div class="table-wrap">
+          <table class="tasks">
+            <thead>
+              <tr>
+                <th scope="col">{{ t('ado.defects.defect') }}</th>
+                <th scope="col">{{ t('ado.tasks.workItem') }}</th>
+                <th scope="col">{{ t('ado.panel.state') }}</th>
+                <th scope="col">{{ t('ado.panel.assignee') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (bug of defects; track bug.defectKey) {
+                <tr [class.removed]="bug.removedAt">
+                  <th scope="row">{{ bug.defectKey }} {{ bug.title }}
+                    @if (bug.removedAt) { <span class="badge">{{ t('ado.tasks.removed') }}</span> }
+                    @if (bug.missing) { <span class="badge warn">{{ t('ado.tasks.missing') }}</span> }
+                    @if (bug.fixedOnBoard && !bug.removedAt) { <span class="badge">{{ t('ado.defects.fixed') }}</span> }
+                  </th>
+                  <td><a [href]="bug.url" target="_blank" rel="noopener noreferrer">#{{ bug.workItemId }}</a></td>
+                  <td>{{ value(bug.adoState) }}</td>
+                  <td>{{ value(bug.adoAssignee) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (lastRead(defects); as when) {
+          <p class="meta">{{ t('ado.panel.read', { when: (when | date: 'short') }) }}</p>
+        }
+      } @else {
+        <p class="hint">{{ t('ado.defects.none') }}</p>
+      }
+    } @else if (ado().tasks; as tasks) {
       <!-- US-1106: a development plan's tasks, as the board shows them. -->
       @if (ado().tasksPlan; as plan) {
         <!-- US-1406: an implementation record shows its plan's tasks. -->

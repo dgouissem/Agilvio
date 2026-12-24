@@ -80,6 +80,7 @@ model Tenant {
   githubProjectMappings GitHubProjectMapping[]
   codeLinks CodeLink[]
   adoTasks AdoTask[]
+  adoDefects AdoDefect[]
   linkChecks LinkCheck[]
 
   @@map("tenants")
@@ -172,6 +173,7 @@ model Project {
   githubMapping GitHubProjectMapping?
   codeLinks CodeLink[]
   adoTasks AdoTask[]
+  adoDefects AdoDefect[]
   aiRequests AiRequest[]
   aiSuggestions AiSuggestion[]
   aiFindings    AiFinding[]
@@ -325,6 +327,7 @@ model Item {
   aiFindings    AiFinding[]
   codeLinks     CodeLink[]
   adoTasks      AdoTask[]
+  adoDefects    AdoDefect[]
   linkChecks    LinkCheck[]
 
   @@unique([tenantId, id])
@@ -944,6 +947,8 @@ model AdoProjectMapping {
   types          Json
   /// US-1105: the work item type development plan tasks become; null: not sent.
   taskType       String?  @map("task_type")
+  /// US-1505: the work item type QA defects become; null: not sent.
+  bugType        String?  @map("bug_type")
   createdById    String   @map("created_by") @db.Uuid
   createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedById    String   @map("updated_by") @db.Uuid
@@ -1146,6 +1151,45 @@ model AdoTask {
   @@unique([tenantId, planId, taskKey])
   @@index([tenantId, projectId])
   @@map("ado_tasks")
+}
+
+/// Release 4, F15.2: a defect of a QA validation (DEF-01) and its Azure DevOps Bug.
+model AdoDefect {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @map("tenant_id") @db.Uuid
+  projectId       String    @map("project_id") @db.Uuid
+  runId           String    @map("run_id") @db.Uuid
+  defectKey       String    @map("defect_key")
+  title           String
+  /// critical | major | minor
+  severity        String?
+  caseKey         String?   @map("case_key")
+  /// The story of the defect's case, for the dashboard and the trace (US-1507).
+  storyId         String?   @map("story_id") @db.Uuid
+  workItemId      Int       @map("work_item_id")
+  url             String
+  externalProject String    @map("external_project")
+  /// What was last written to the Bug, so an unchanged defect is not sent again.
+  sentHash        String    @map("sent_hash")
+  sentAt          DateTime  @map("sent_at") @db.Timestamptz(3)
+  removedAt       DateTime? @map("removed_at") @db.Timestamptz(3)
+  /// US-1506: read back; Azure DevOps is in charge of these.
+  adoRev          Int?      @map("ado_rev")
+  adoState        String?   @map("ado_state")
+  adoAssignee     String?   @map("ado_assignee")
+  adoChangedAt    DateTime? @map("ado_changed_at") @db.Timestamptz(3)
+  readAt          DateTime? @map("read_at") @db.Timestamptz(3)
+  missing         Boolean   @default(false)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id])
+  project Project @relation(fields: [tenantId, projectId], references: [tenantId, id])
+  run     Item    @relation(fields: [tenantId, runId], references: [tenantId, id])
+
+  @@unique([tenantId, runId, defectKey])
+  @@index([tenantId, projectId])
+  @@map("ado_defects")
 }
 
 model CodeLink {

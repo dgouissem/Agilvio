@@ -111,6 +111,19 @@
           @for (p of problems('task', null); track p.code) {
             <p class="problem error">{{ t('ado.mapping.problems.' + p.code) }}</p>
           }
+          <mat-form-field class="task-type">
+            <mat-label>{{ t('ado.mapping.bugType') }}</mat-label>
+            <mat-select [value]="bugType()" (selectionChange)="setBugType($event.value)">
+              <mat-option value="">{{ t('ado.mapping.noBugs') }}</mat-option>
+              @for (w of d.workItemTypes; track w.name) {
+                <mat-option [value]="w.name">{{ w.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <p class="hint">{{ t('ado.mapping.bugTypeHint') }}</p>
+          @for (p of problems('bug', null); track p.code) {
+            <p class="problem error">{{ t('ado.mapping.problems.' + p.code) }}</p>
+          }
           <div class="actions">
             <button mat-flat-button type="button" [disabled]="busy() || !areaPath()" (click)="save()">{{ t('ado.mapping.save') }}</button>
             @if (s.mapping) {

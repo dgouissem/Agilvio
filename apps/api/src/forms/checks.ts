@@ -23,7 +23,9 @@ export type RowCondition =
   /** At least one of these columns is empty (a test case without steps or expected result). */
   | { anyEmpty: string[] }
   /** Both filled, and the first does not start with the second and "/" (a criterion of another story). */
-  | { notUnder: [string, string] };
+  | { notUnder: [string, string] }
+  /** Filled, and not one of the values of a derived source (a defect whose Bug is not closed on the board). */
+  | { notInSource: string; source: string };
 
 /**
  * Field references are form field keys; `$owner` is the item's owner.
@@ -208,14 +210,14 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     return Array.isArray(v) && v.length > c.max;
   }
   if ('valueIn' in c) return c.values.includes(String(value(c.valueIn, ctx) ?? ''));
-  if ('noRow' in c) return !rows(value(c.noRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
+  if ('noRow' in c) return !rows(value(c.noRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row, ctx)));
   if ('notInOptions' in c) {
     const v = value(c.notInOptions, ctx);
     const chosen = Array.isArray(v) ? v.map(String) : typeof v === 'string' ? [v] : [];
     const offered = new Set(ctx.options?.[c.notInOptions] ?? []);
     return chosen.some((x) => !offered.has(x));
   }
-  if ('anyRow' in c) return rows(value(c.anyRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row)));
+  if ('anyRow' in c) return rows(value(c.anyRow, ctx)).some((row) => c.where.every((w) => rowHolds(w, row, ctx)));
   if ('choicesNotInColumn' in c) {
     const picked = new Set(rows(value(c.table.field, ctx)).flatMap((r) => stringList(r[c.table.column])));
     return stringList(value(c.choicesNotInColumn, ctx)).some((v) => !picked.has(v));
@@ -239,12 +241,12 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   if ('columnNotIn' in c) {
     const known = new Set(rows(value(c.source.field, ctx)).map((r) => normal(r[c.source.column])));
     return rows(value(c.columnNotIn.field, ctx)).some(
-      (r) => (c.where ?? []).every((w) => rowHolds(w, r)) && !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])),
+      (r) => (c.where ?? []).every((w) => rowHolds(w, r, ctx)) && !isEmpty(r[c.columnNotIn.column]) && !known.has(normal(r[c.columnNotIn.column])),
     );
   }
   if ('rowShareAbove' in c) {
     const all = rows(value(c.rowShareAbove, ctx));
-    return all.length > 0 && all.filter((r) => c.where.every((w) => rowHolds(w, r))).length / all.length > c.share;
+    return all.length > 0 && all.filter((r) => c.where.every((w) => rowHolds(w, r, ctx))).length / all.length > c.share;
   }
   if ('checklistIncomplete' in c) {
     const v = value(c.checklistIncomplete, ctx);
@@ -265,7 +267,7 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   if ('shareBelow' in c) {
     const all = stringList(value(c.source, ctx));
     if (!all.length) return false;
-    const hit = new Set(rows(value(c.table.field, ctx)).filter((r) => c.where.every((w) => rowHolds(w, r))).flatMap((r) => stringList(r[c.table.column])));
+    const hit = new Set(rows(value(c.table.field, ctx)).filter((r) => c.where.every((w) => rowHolds(w, r, ctx))).flatMap((r) => stringList(r[c.table.column])));
     return all.filter((v) => hit.has(v)).length / all.length < c.shareBelow;
   }
   if ('breaksPattern' in c) {
@@ -276,7 +278,11 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
   return false;
 }
 
-function rowHolds(w: RowCondition, row: Record<string, unknown>) {
+function rowHolds(w: RowCondition, row: Record<string, unknown>, ctx: CheckContext) {
+  if ('notInSource' in w) {
+    const v = row[w.notInSource];
+    return !isEmpty(v) && !stringList(value(w.source, ctx)).includes(String(v));
+  }
   if ('empty' in w) return isEmpty(row[w.empty]);
   if ('notHttps' in w) {
     const v = row[w.notHttps];

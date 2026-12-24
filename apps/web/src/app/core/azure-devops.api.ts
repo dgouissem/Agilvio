@@ -57,6 +57,8 @@ export interface AdoMappingState {
     types: ProjectTypes;
     /** US-1105: the work item type plan tasks become; null: not sent. */
     taskType: string | null;
+    /** US-1505: the work item type QA defects become; null: not sent. */
+    bugType: string | null;
     updatedAt: string;
   } | null;
   /** US-603: which system is in charge of each field. */
@@ -71,6 +73,7 @@ export interface AdoProjectDetails {
   workItemTypes: { name: string; referenceName: string; fields: { referenceName: string; name: string }[] }[];
   suggested: ProjectTypes;
   suggestedTaskType: string | null;
+  suggestedBugType: string | null;
   check: MappingCheck;
 }
 
@@ -123,6 +126,25 @@ export interface ItemAdo {
   lastTasksSend: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
   /** US-1406: on an implementation record, the plan whose tasks are shown. */
   tasksPlan: { id: string; code: string } | null;
+  /** US-1505 and US-1506: on a QA validation, its defects as Bugs on the board. */
+  defects?: AdoDefect[];
+  lastDefectsSend?: { status: SyncStatus; errorCode: string | null; createdAt: string } | null;
+}
+
+/** One defect of a QA validation and its Bug (US-1505, US-1506). */
+export interface AdoDefect {
+  defectKey: string;
+  title: string;
+  severity: 'critical' | 'major' | 'minor' | null;
+  workItemId: number;
+  url: string;
+  removedAt: string | null;
+  adoState: string | null;
+  adoAssignee: string | null;
+  readAt: string | null;
+  missing: boolean;
+  /** Closed on the board: the defect counts as fixed. */
+  fixedOnBoard: boolean;
 }
 
 /** One task of an approved development plan and its work item (US-1105 to US-1107). */
@@ -193,7 +215,7 @@ export class AzureDevOpsApi {
     return firstValueFrom(this.http.get<AdoProjectDetails>(`${this.api}/projects/${projectId}/azure-devops/projects/${adoProjectId}`));
   }
 
-  saveMapping(projectId: string, body: { adoProjectId: string; areaPath: string; types?: ProjectTypes; taskType?: string | null }) {
+  saveMapping(projectId: string, body: { adoProjectId: string; areaPath: string; types?: ProjectTypes; taskType?: string | null; bugType?: string | null }) {
     return firstValueFrom(this.http.put<AdoMappingState & { warnings: MappingCheck['warnings'] }>(`${this.api}/projects/${projectId}/azure-devops`, body));
   }
 

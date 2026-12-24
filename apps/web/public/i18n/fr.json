@@ -378,7 +378,8 @@
       "project_read_from_ado": "Tableau relu depuis Azure DevOps",
       "tenant_branch_pattern_changed": "Modèle de nom de branche modifié",
       "ado_task_removed": "Tâche marquée retirée dans Azure DevOps",
-      "plan_tasks_sent_to_ado": "Tâches du plan de développement envoyées vers Azure DevOps"
+      "plan_tasks_sent_to_ado": "Tâches du plan de développement envoyées vers Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "Anomalies QA envoyées vers Azure DevOps"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -2463,6 +2464,10 @@
     },
     "requirementsWithoutComponent": {
       "title": "Exigences approuvées sans composant ({{count}})"
+    },
+    "openDefects": {
+      "title": "Anomalies ouvertes ({{count}})",
+      "counts": "{{critical}} critiques, {{major}} majeures, {{minor}} mineures"
     }
   },
   "work": {
@@ -2602,6 +2607,9 @@
       "plan": "depuis {{code}}",
       "noPull": "Aucune pull request listée pour l’instant.",
       "none": "Aucun dossier de réalisation pour cette histoire pour l’instant."
+    },
+    "openDefects": {
+      "title": "Anomalies ouvertes ({{count}})"
     }
   },
   "exports": {
@@ -3023,7 +3031,10 @@
       },
       "taskType": "Les tâches des plans de développement deviennent",
       "noTasks": "Non envoyées",
-      "taskTypeHint": "Quand un plan de développement est approuvé, chaque tâche arrive sur le tableau sous sa story."
+      "taskTypeHint": "Quand un plan de développement est approuvé, chaque tâche arrive sur le tableau sous sa story.",
+      "bugType": "Les anomalies QA deviennent",
+      "noBugs": "Non envoyées",
+      "bugTypeHint": "Quand une validation QA est enregistrée, chaque anomalie part sur le tableau sous l’histoire de son cas."
     },
     "owners": {
       "platform": "Plateforme",
@@ -3082,6 +3093,14 @@
       "sending": "Envoi des tâches vers Azure DevOps…",
       "failed": "Les tâches n’ont pas pu être envoyées.",
       "planIntro": "Les tâches du plan de développement {{code}} sur le tableau Azure DevOps. Azure DevOps gère leur état, leur responsable et le travail restant."
+    },
+    "defects": {
+      "intro": "Les anomalies de la campagne, en Bugs sur le tableau Azure DevOps, sous l’histoire de chaque cas. Azure DevOps gère leur état et leur responsable ; un Bug fermé là-bas compte comme corrigé.",
+      "defect": "Anomalie",
+      "fixed": "Corrigée sur le tableau",
+      "none": "Chaque anomalie part sur le tableau en Bug dès qu’elle a un titre et est enregistrée.",
+      "sending": "Envoi des anomalies vers Azure DevOps…",
+      "failed": "Les anomalies n’ont pas pu être envoyées."
     }
   },
   "sync": {
@@ -3152,7 +3171,8 @@
       "GITHUB_NOT_CONFIGURED": "L'application GitHub n'est pas configurée sur cette plateforme.",
       "GITHUB_NOT_MAPPED": "Le projet n'a pas de dépôt GitHub.",
       "GITHUB_REPOSITORY_NOT_ALLOWED": "Le dépôt du projet ne fait plus partie de ceux choisis par l'entreprise.",
-      "TASKS_NOT_MAPPED": "Le projet n’envoie pas les tâches des plans de développement"
+      "TASKS_NOT_MAPPED": "Le projet n’envoie pas les tâches des plans de développement",
+      "BUGS_NOT_MAPPED": "Le mapping du projet n’envoie pas les anomalies : choisissez un type d’élément pour les anomalies QA."
     },
     "steps": {
       "ADO_SIGN_IN_FAILED": "Demandez à un administrateur de l’entreprise de renouveler le secret dans Paramètres de l’entreprise, Azure DevOps, puis Tester et Relancer.",

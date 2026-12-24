@@ -117,7 +117,9 @@ export type DerivedSource =
   | 'plan_tech_components'
   /** Stage 11 (US-1501), from the approved test strategy in field "strategy": its test cases (TC-01) and its non-functional measures. */
   | 'strategy_test_cases'
-  | 'strategy_measures';
+  | 'strategy_measures'
+  /** Checks only: the defects of this run whose Bug is closed on the board (F15.2). */
+  | 'run_defects_fixed_on_board';
 
 export type FieldDefinition =
   | ColumnField

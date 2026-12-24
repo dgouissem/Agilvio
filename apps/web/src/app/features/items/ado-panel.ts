@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { AzureDevOpsApi, type AdoTask, type ItemAdo } from '../../core/azure-devops.api';
+import { AzureDevOpsApi, type ItemAdo } from '../../core/azure-devops.api';
 import { ItemsApi } from '../../core/items.api';
 import { errorKey } from '../../core/projects.api';
 
@@ -39,7 +39,7 @@ export class AdoPanel {
   protected readonly fieldKeys = computed(() => Object.keys(this.ado().proposal?.fields ?? {}) as (keyof NonNullable<ItemAdo['proposal']>['fields'])[]);
 
   /** When the board was last read for these tasks. */
-  protected lastRead(tasks: AdoTask[]) {
+  protected lastRead(tasks: { readAt: string | null }[]) {
     return tasks.map((t) => t.readAt).filter((r): r is string => !!r).sort().at(-1) ?? null;
   }
 

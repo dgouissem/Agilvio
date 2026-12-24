@@ -11,6 +11,7 @@ import { ItemsService } from '../items/items.service.js';
 import { EDITABLE } from '../items/moves.js';
 import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
+import { bySeverity, defectsPerFeature, openDefects } from '../trace/defects.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
 export const LIFECYCLE = STAGES;
@@ -161,6 +162,13 @@ export class WorkService {
       const criteriaWithoutCaseRows = uncheckedCriteria.slice(0, 50).map((c) => ({ story: row(byId.get(c.storyId)!), ref: c.ref, text: c.text }));
       const requirementsWithoutComponentRows = uncoveredRequirements.slice(0, 50).map((r) => ({ spec: row(byId.get(r.specId)!), ref: r.ref, text: r.text }));
 
+      // US-1507: open defects of the test runs, per Feature, critical first.
+      const defects = await openDefects(tx, live);
+      const defectFeatures = defectsPerFeature(defects)
+        .filter((f) => byId.has(f.featureId))
+        .slice(0, 50)
+        .map(({ featureId, ...counts }) => ({ feature: row(byId.get(featureId)!), ...counts }));
+
       return {
         totals: {
           items: items.length,
@@ -173,6 +181,7 @@ export class WorkService {
           storiesWithoutDesign: withoutDesign.length,
           criteriaWithoutCase: uncheckedCriteria.length,
           requirementsWithoutComponent: uncoveredRequirements.length,
+          openDefects: bySeverity(defects),
         },
         navigator,
         boardStates,
@@ -182,6 +191,7 @@ export class WorkService {
         storiesWithoutDesign: storiesWithoutDesignRows,
         criteriaWithoutCase: criteriaWithoutCaseRows,
         requirementsWithoutComponent: requirementsWithoutComponentRows,
+        openDefects: defectFeatures,
         recent,
       };
     });
