@@ -1,5 +1,14 @@
 .header {
-  gap: 16px;
+  gap: 4px 16px;
+  /* Long French labels wrap onto a second row instead of running off the screen (US-1311). */
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 64px;
+  padding-block: 8px;
+}
+.sections {
+  display: flex;
+  flex-wrap: wrap;
 }
 .product {
   font-weight: 600;

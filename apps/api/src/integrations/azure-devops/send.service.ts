@@ -1,4 +1,4 @@
-import { ConflictException, Inject, Injectable } from '@nestjs/common';
+import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../../generated/prisma/client.js';
 import { PermissionService } from '../../access/permission.service.js';
 import { AuditService } from '../../audit/audit.service.js';
@@ -214,6 +214,9 @@ export class AdoSendService {
   async forItem(ctx: TenantContext, projectId: string, itemId: string) {
     await this.permissions.assertProject(ctx, projectId, 'view');
     return this.db.withTenant(ctx, async (tx) => {
+      // An item of another project (or company) is "not found", not "not sent" (US-1311).
+      const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true } });
+      if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
       const [ref, job, mapped, proposal] = await Promise.all([
         tx.externalReference.findFirst({
           where: { itemId, projectId, system: SYSTEM },
@@ -243,8 +246,7 @@ export class AdoSendService {
         }),
       ]);
       // US-1106: a development plan's tasks on the board.
-      const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { stage: true } });
-      if (item?.stage === 'development_preparation') {
+      if (item.stage === 'development_preparation') {
         const [tasks, lastTasksSend] = await Promise.all([
           this.tasks.forPlan(tx, itemId),
           tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_tasks' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),

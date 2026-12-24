@@ -88,12 +88,12 @@
       </p>
     }
     @case ('boolean') {
-      <mat-checkbox [checked]="value() === true" [disabled]="readonly()" (change)="set($event.checked)">{{ compact() ? '' : label }}</mat-checkbox>
+      <mat-checkbox [checked]="value() === true" [aria-label]="compact() ? label : ''" [disabled]="readonly()" (change)="set($event.checked)">{{ compact() ? '' : label }}</mat-checkbox>
     }
     @case ('choice') {
       <mat-form-field [class.cell]="compact()">
         @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
-        <mat-select [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [attr.aria-label]="compact() ? label : null" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+        <mat-select [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [aria-label]="compact() ? label : ''" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
           <mat-option value="">{{ t('items.choose') }}</mat-option>
           @for (c of choices(f.choices); track c.key) {
             <mat-option [value]="c.key">{{ c.label ?? t(c.labelKey!) }}</mat-option>
@@ -105,7 +105,7 @@
     @case ('multi_choice') {
       <mat-form-field [class.cell]="compact()">
         @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
-        <mat-select multiple [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [attr.aria-label]="compact() ? label : null" [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
+        <mat-select multiple [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [aria-label]="compact() ? label : ''" [value]="strings()" [disabled]="readonly()" (selectionChange)="set($event.value)">
           @for (c of choices(f.choices); track c.key) {
             <mat-option [value]="c.key">{{ c.label ?? t(c.labelKey!) }}</mat-option>
           }
@@ -116,7 +116,7 @@
     @case ('person') {
       <mat-form-field [class.cell]="compact()">
         @if (!compact()) { <mat-label>{{ label }}{{ needed() ? ' *' : '' }}</mat-label> }
-        <mat-select [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [attr.aria-label]="compact() ? label : null" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
+        <mat-select [panelWidth]="compact() ? null : 'auto'" panelClass="cell-panel" [aria-label]="compact() ? label : ''" [value]="value() ?? ''" [disabled]="readonly()" (selectionChange)="set($event.value || null)">
           <mat-option value="">{{ t('items.choose') }}</mat-option>
           @for (m of context().members; track m.id) {
             <mat-option [value]="m.id">{{ m.displayName }}</mat-option>
