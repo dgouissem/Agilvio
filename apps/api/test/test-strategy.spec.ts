@@ -69,6 +69,7 @@ describe('checks of the test strategy (US-1203)', () => {
     ownerId: 'owner',
     activeMembers: new Set(['owner']),
     linkedStatus: new Map([['feature-1', 'approved']]),
+    tenantLists: { environments: ['dev', 'test'] },
     options: {
       '@feature_stories': ['US-0001', 'US-0002'],
       '@feature_story_criteria': criteria,
