@@ -35,6 +35,46 @@
         </div>
       }
 
+      @if (d.storiesWithoutDesign?.length) {
+        <div class="uncovered" role="status">
+          <strong>{{ t('trace.withoutDesign.title', { count: d.storiesWithoutDesign!.length }) }}</strong>
+          <ul>
+            @for (s of d.storiesWithoutDesign; track s.id) {
+              <li><a [routerLink]="['/projects', d.item.projectId, 'items', s.id]">{{ s.code }}</a> {{ s.title }}</li>
+            }
+          </ul>
+          <p class="hint">{{ t('trace.withoutDesign.hint') }}</p>
+        </div>
+      }
+
+      @if (d.designs) {
+        <h3>{{ t('trace.designs.title') }}</h3>
+        @for (g of d.designs; track g.id) {
+          <div class="design">
+            <p>
+              <a [routerLink]="['/projects', d.item.projectId, 'items', g.id]">{{ g.code }} {{ g.title }}</a>
+              <span class="muted"> · {{ t('items.statuses.' + g.status) }}</span>
+            </p>
+            <ul>
+              @for (s of g.screens; track s.id) {
+                <li>{{ s.id }} {{ s.screen }}@if (s.purpose) { <span class="muted">: {{ s.purpose }}</span> }</li>
+              } @empty {
+                <li class="muted">{{ t('trace.designs.noScreen') }}</li>
+              }
+            </ul>
+            @if (g.links.length) {
+              <p class="files">
+                @for (l of g.links; track l.url) {
+                  <a [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.kind ? t('choices.design_link_kind.' + l.kind) : t('trace.designs.file') }}@if (l.screen) { ({{ l.screen }})}</a>
+                }
+              </p>
+            }
+          </div>
+        } @empty {
+          <p class="muted">{{ t('trace.designs.none') }}</p>
+        }
+      }
+
       <div class="columns">
         <div>
           <h3>{{ t('trace.up') }}</h3>

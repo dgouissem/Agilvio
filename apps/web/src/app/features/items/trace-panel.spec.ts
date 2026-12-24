@@ -39,4 +39,50 @@ describe('TracePanel', () => {
     expect(text).toContain('Is needed by');
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('button').length).toBe(0);
   });
+
+  async function show(trace: Trace) {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [TracePanel, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+      providers: [provideRouter([]), { provide: TraceApi, useValue: { get: async () => trace } }, { provide: ItemsApi, useValue: {} }],
+    });
+    const fixture = TestBed.createComponent(TracePanel);
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.componentRef.setInput('itemId', trace.item.id);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('shows a story its screens and design files (US-905)', async () => {
+    const el = await show({
+      ...data,
+      item: n('US-0004', 'user_story'),
+      uncovered: null,
+      designs: [
+        {
+          id: 'UX-0001',
+          code: 'UX-0001',
+          title: 'ID check screens',
+          status: 'approved',
+          screens: [{ id: 'SCR-01', screen: 'ID scan', purpose: 'Scan the card' }],
+          links: [{ url: 'https://www.figma.com/file/scan', kind: 'prototype', screen: 'SCR-01' }],
+        },
+      ],
+    });
+    const text = el.textContent ?? '';
+    expect(text).toContain('Screens and design files');
+    expect(text).toContain('UX-0001 ID check screens');
+    expect(text).toContain('SCR-01 ID scan');
+    const link = el.querySelector('a[href="https://www.figma.com/file/scan"]') as HTMLAnchorElement;
+    expect(link.textContent).toContain('Prototype (SCR-01)');
+    expect(link.rel).toContain('noopener');
+  });
+
+  it('flags the approved stories of a Feature that no approved design covers (US-906)', async () => {
+    const el = await show({ ...data, storiesWithoutDesign: [{ id: 's6', code: 'US-0006', title: 'Check my address' }] });
+    expect(el.textContent).toContain('Approved stories with no approved design yet: 1');
+    expect(el.textContent).toContain('US-0006 Check my address');
+  });
 });

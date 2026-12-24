@@ -1784,6 +1784,10 @@
       "waiting": "{{count}} en attente",
       "lastOk": "Dernier succès {{when}}",
       "file": "Fichier GitHub"
+    },
+    "withoutDesign": {
+      "title": "Stories approuvées sans design approuvé ({{count}})",
+      "feature": "Feature {{code}}"
     }
   },
   "work": {
@@ -1867,6 +1871,16 @@
       "none": "Aucun code lié à cet élément.",
       "pull": "PR n°{{number}}",
       "branch": "Branche"
+    },
+    "designs": {
+      "title": "Écrans et fichiers de design",
+      "none": "Aucun design ne couvre encore cette story.",
+      "noScreen": "Aucun écran ne montre encore cette story.",
+      "file": "Fichier de design"
+    },
+    "withoutDesign": {
+      "title": "Stories approuvées sans design approuvé : {{count}}",
+      "hint": "Un UX Designer peut démarrer un design depuis cette Feature pour les couvrir."
     }
   },
   "exports": {

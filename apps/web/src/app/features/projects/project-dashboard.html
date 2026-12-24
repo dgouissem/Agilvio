@@ -115,6 +115,19 @@
             <p class="muted">{{ t('dashboard.overdue.none') }}</p>
           }
         </section>
+        @if (d.storiesWithoutDesign?.length) {
+          <section aria-labelledby="design-gap-heading">
+            <h3 id="design-gap-heading">{{ t('dashboard.withoutDesign.title', { count: d.totals.storiesWithoutDesign ?? d.storiesWithoutDesign!.length }) }}</h3>
+            @for (s of d.storiesWithoutDesign; track s.id) {
+              <p class="entry">
+                <a [routerLink]="['/projects', s.projectId, 'items', s.id]">{{ s.code }} {{ s.title }}</a>
+                @if (s.feature; as f) {
+                  <span class="muted">{{ t('dashboard.withoutDesign.feature', { code: f.code }) }}</span>
+                }
+              </p>
+            }
+          </section>
+        }
         <section aria-labelledby="recent-heading">
           <h3 id="recent-heading">{{ t('dashboard.recent.title') }}</h3>
           @for (r of d.recent; track $index) {
