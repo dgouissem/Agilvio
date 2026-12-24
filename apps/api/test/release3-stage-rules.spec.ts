@@ -129,8 +129,8 @@ describe('default approvers of stages 6 to 9 (decision Q5 A)', () => {
   it('the project page only flags stages people can create items in', async () => {
     const res = await http().get(`/api/v1/projects/${project}/approval-check`).set(as(admin)).expect(200);
     expect(res.body.missingStages).toEqual([]);
-    // Nobody is Sponsor here, so stage 2 is flagged; stages 6 to 9 wait for their forms.
-    expect(res.body.stages.map((s: { stage: string }) => s.stage)).toEqual(['epic']);
+    // Nobody is Sponsor here, so stage 2 and stage 12 (Product Owner and Sponsor, release 4) are flagged.
+    expect(res.body.stages.map((s: { stage: string }) => s.stage)).toEqual(['epic', 'acceptance_release']);
   });
 });
 

@@ -1616,6 +1616,101 @@
         "raiseLabel": "Raise a defect",
         "raise": "Raise a defect for {{case}}"
       }
+    },
+    "acceptance_release": {
+      "title": "Acceptance and release",
+      "fields": {
+        "version": {
+          "label": "Release name or version",
+          "help": "How the team and users will name this release.",
+          "example": "Mobile onboarding 1.0"
+        },
+        "features": {
+          "label": "Features in this release",
+          "help": "Only Features whose latest QA validation is approved are offered."
+        },
+        "acceptance": {
+          "label": "Acceptance",
+          "help": "One row per Feature: accepted or not, with notes. A Feature not accepted must leave the release. The Product Owner’s approval of the release records who accepted.",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Accepted",
+            "notes": "Notes"
+          },
+          "example": "FE-0001 Identity check | Yes | Accepted at the demo of 12 January"
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "The defects accepted in the QA validations of these Features, each with a workaround for users and support.",
+          "columns": {
+            "defect": "Defect",
+            "workaround": "Workaround"
+          },
+          "example": "QA-0001/DEF-02 Typo on the result page | None needed; fixed in 1.0.1"
+        },
+        "release_notes": {
+          "label": "Release notes",
+          "help": "What changes for users, in their words.",
+          "example": "You can now open an account from your phone by uploading your ID card."
+        },
+        "planned_at": {
+          "label": "Planned date",
+          "help": "The day the release goes live."
+        },
+        "planned_window": {
+          "label": "Time window",
+          "help": "When on that day, with the time zone.",
+          "example": "22:00 to 23:00 CET"
+        },
+        "environment": {
+          "label": "Target environment",
+          "help": "Where the release goes."
+        },
+        "deployment_steps": {
+          "label": "Deployment plan",
+          "help": "The steps, in order, and who does each.",
+          "example": "1. Freeze merges (Tom). 2. Deploy tag 1.0.0 with the pipeline (Dana). 3. Smoke test (Quinn)."
+        },
+        "rollback": {
+          "label": "Rollback plan",
+          "help": "How to go back if the release goes wrong, and who decides.",
+          "example": "Redeploy tag 0.9.4 with the pipeline; the Release Owner decides within 30 minutes."
+        },
+        "communication": {
+          "label": "Who is told",
+          "help": "The people to inform, how and when.",
+          "columns": {
+            "audience": "Audience",
+            "channel": "Channel",
+            "when": "When"
+          },
+          "example": "Branch staff | Email | The day before"
+        },
+        "checklist": {
+          "label": "Go-live checklist",
+          "help": "Tick each item of the company’s go-live checklist, or explain below why it is not done."
+        },
+        "checklist_exceptions": {
+          "label": "Checklist items not done",
+          "help": "An item left unticked needs a reason.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Data backed up | No data change in this release"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A release gathers the Features that are ready, records their acceptance and plans how they go live, with a way back.",
+        "writer": "Written by the Release Owner or the Product Owner.",
+        "approver": "Approved by the Product Owner and the Sponsor, under the default rules.",
+        "tips": "Pick only Features whose test runs are approved. List every accepted defect with a workaround. Write the rollback plan before the deployment plan.",
+        "next": "When the release is approved, its documents go to GitHub and the items it covers are marked as released in it."
+      }
     }
   },
   "choices": {
@@ -1783,10 +1878,11 @@
     },
     "environments": {
       "name": "Environments",
-      "help": "Where work is deployed before release. Development plans pick from this list.",
+      "help": "Where work is deployed, up to production. Development plans, test runs and releases pick from this list.",
       "dev": "Development",
       "test": "Test",
-      "staging": "Staging"
+      "staging": "Staging",
+      "production": "Production"
     },
     "branchPattern": {
       "name": "Branch name pattern",
@@ -1794,6 +1890,15 @@
       "label": "Pattern",
       "example": "Example: {{example}}",
       "invalid": "Use letters, digits, / _ . - and the parts {code} and *, up to 100 characters."
+    },
+    "go_live_checklist": {
+      "name": "Go-live checklist",
+      "help": "What must be done before a release goes live. Release forms tick from this list.",
+      "notes_ready": "Release notes written and checked",
+      "rollback_tested": "Rollback plan tested",
+      "backup_done": "Data backed up",
+      "monitoring_ready": "Monitoring and alerts ready",
+      "support_informed": "Support team informed"
     }
   },
   "formErrors": {
@@ -1986,7 +2091,8 @@
       "development_preparation": "New development plan",
       "test_strategy": "New test strategy",
       "implementation": "New implementation record",
-      "qa_validation": "New QA validation"
+      "qa_validation": "New QA validation",
+      "acceptance_release": "New release"
     },
     "start": {
       "label": "Start from this item",
@@ -2130,6 +2236,17 @@
       "measure_missing": "A non-functional measure of the strategy has no result.",
       "many_not_run": "More than 10% of the cases were not run.",
       "target_missed": "A non-functional target was missed."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "A chosen Feature no longer has an approved latest QA validation.",
+      "acceptance_missing": "A Feature of the release has no acceptance row.",
+      "feature_not_accepted": "A Feature is marked not accepted but is still in the release.",
+      "feature_open_defect": "A Feature of the release has an open critical or major defect.",
+      "workaround_missing": "A known issue needs a defect and a workaround.",
+      "checklist_unexplained": "An item of the go-live checklist is neither ticked nor explained.",
+      "accepted_defect_not_listed": "An accepted defect of these Features is not listed in the known issues.",
+      "story_without_implementation": "An approved story of a Feature in the release has no approved implementation record.",
+      "planned_soon": "The planned date is today or in the past."
     }
   },
   "comments": {

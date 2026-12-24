@@ -20,7 +20,7 @@ describe('platform numbers for requirements and rules (FR-01)', () => {
 
   it('gives numbers on save, ignores made-up ones and drops rows with only a number', () => {
     const form = latestForm('functional_spec')!;
-    const ctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [] }, linkable: { feature: new Set<string>() } };
+    const ctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [], go_live_checklist: [] }, linkable: { feature: new Set<string>() } };
     const result = validateFormData(
       form,
       { requirements: [{ text: 'Scan the ID card' }, { id: 'FR-7', text: 'Take a selfie' }, { id: 'FR-09' }], rules: [{ rule: 'Over 18 only' }] },
@@ -36,7 +36,7 @@ describe('platform numbers for requirements and rules (FR-01)', () => {
 
   it('never stores the story statement, which is built from three fields', () => {
     const form = latestForm('user_story')!;
-    const ctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [] }, linkable: { feature: new Set<string>() } };
+    const ctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [], go_live_checklist: [] }, linkable: { feature: new Set<string>() } };
     const result = validateFormData(form, { persona: 'new customer', statement: 'As a hacker…', requirements: ['FS-0001/FR-01', ' '] }, ctx);
     expect(result.data).toEqual({ persona: 'new customer', requirements: ['FS-0001/FR-01'] });
   });

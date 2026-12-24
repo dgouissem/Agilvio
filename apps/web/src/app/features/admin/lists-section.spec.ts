@@ -1,4 +1,4 @@
-/** US-1103: tenant admins keep the Definition of Done, environments and the branch name pattern. */
+/** US-1103 and US-1603: tenant admins keep the Definition of Done, environments, the go-live checklist and the branch name pattern. */
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import en from '../../../../public/i18n/en.json';
@@ -18,6 +18,7 @@ describe('ListsSection', () => {
               definition_of_ready: [],
               definition_of_done: [{ key: 'code_reviewed' }],
               environments: [{ key: 'dev' }, { key: 'test' }],
+              go_live_checklist: [{ key: 'rollback_tested' }],
             }),
             branchPattern: async () => ({ pattern: 'feature/{code}-*' }),
             saveBranchPattern: async (pattern: string) => {
@@ -39,9 +40,11 @@ describe('ListsSection', () => {
     const fixture = await show([]);
     const el = fixture.nativeElement as HTMLElement;
     const legends = [...el.querySelectorAll('legend')].map((l) => l.textContent?.trim());
-    expect(legends).toEqual(['Strategic goals', 'Definition of Ready', 'Definition of Done', 'Environments', 'Branch name pattern']);
+    expect(legends).toEqual(['Strategic goals', 'Definition of Ready', 'Definition of Done', 'Environments', 'Go-live checklist', 'Branch name pattern']);
     const inputs = [...el.querySelectorAll('input')].map((i) => i.value);
     expect(inputs).toContain('Code reviewed by another developer');
+    // US-1603: the go-live checklist, kept like the Definition of Done.
+    expect(inputs).toContain('Rollback plan tested');
     expect(inputs).toContain('feature/{code}-*');
     expect(el.textContent).toContain('Example: feature/US-0042-upload-id');
   });

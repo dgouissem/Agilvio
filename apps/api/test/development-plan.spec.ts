@@ -19,7 +19,7 @@ const DONE = ['code_reviewed', 'unit_tests_pass', 'acceptance_met'];
 const vctx = {
   members: new Set<string>(),
   files: new Set<string>(),
-  tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: DONE, environments: ['dev', 'test'] },
+  tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: DONE, environments: ['dev', 'test'], go_live_checklist: [] },
   linkable: { user_story: new Set<string>() },
 };
 

@@ -1616,6 +1616,101 @@
         "raiseLabel": "Créer une anomalie",
         "raise": "Créer une anomalie pour {{case}}"
       }
+    },
+    "acceptance_release": {
+      "title": "Recette et mise en production",
+      "fields": {
+        "version": {
+          "label": "Nom ou version de la mise en production",
+          "help": "Comment l’équipe et les utilisateurs nommeront cette mise en production.",
+          "example": "Ouverture de compte mobile 1.0"
+        },
+        "features": {
+          "label": "Features de cette mise en production",
+          "help": "Seules les Features dont la dernière validation QA est approuvée sont proposées."
+        },
+        "acceptance": {
+          "label": "Recette",
+          "help": "Une ligne par Feature : acceptée ou non, avec des notes. Une Feature non acceptée doit sortir de la mise en production. L’approbation du Product Owner enregistre qui a accepté.",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Acceptée",
+            "notes": "Notes"
+          },
+          "example": "FE-0001 Vérification d’identité | Oui | Acceptée à la démo du 12 janvier"
+        },
+        "known_issues": {
+          "label": "Problèmes connus",
+          "help": "Les anomalies acceptées dans les validations QA de ces Features, chacune avec un contournement pour les utilisateurs et le support.",
+          "columns": {
+            "defect": "Anomalie",
+            "workaround": "Contournement"
+          },
+          "example": "QA-0001/DEF-02 Faute de frappe sur la page de résultat | Aucun ; corrigée en 1.0.1"
+        },
+        "release_notes": {
+          "label": "Notes de version",
+          "help": "Ce qui change pour les utilisateurs, avec leurs mots.",
+          "example": "Vous pouvez maintenant ouvrir un compte depuis votre téléphone en envoyant votre carte d’identité."
+        },
+        "planned_at": {
+          "label": "Date prévue",
+          "help": "Le jour de la mise en production."
+        },
+        "planned_window": {
+          "label": "Créneau",
+          "help": "À quelle heure ce jour-là, avec le fuseau horaire.",
+          "example": "22 h à 23 h CET"
+        },
+        "environment": {
+          "label": "Environnement cible",
+          "help": "Où part la mise en production."
+        },
+        "deployment_steps": {
+          "label": "Plan de déploiement",
+          "help": "Les étapes, dans l’ordre, et qui fait quoi.",
+          "example": "1. Geler les merges (Tom). 2. Déployer le tag 1.0.0 par la pipeline (Dana). 3. Test de fumée (Quinn)."
+        },
+        "rollback": {
+          "label": "Plan de retour arrière",
+          "help": "Comment revenir en arrière si la mise en production se passe mal, et qui décide.",
+          "example": "Redéployer le tag 0.9.4 par la pipeline ; le Release Owner décide sous 30 minutes."
+        },
+        "communication": {
+          "label": "Qui est informé",
+          "help": "Les personnes à informer, comment et quand.",
+          "columns": {
+            "audience": "Public",
+            "channel": "Canal",
+            "when": "Quand"
+          },
+          "example": "Personnel des agences | E-mail | La veille"
+        },
+        "checklist": {
+          "label": "Checklist de mise en production",
+          "help": "Cochez chaque point de la checklist de l’entreprise, ou expliquez ci-dessous pourquoi il n’est pas fait."
+        },
+        "checklist_exceptions": {
+          "label": "Points non faits",
+          "help": "Un point non coché demande une raison.",
+          "columns": {
+            "item": "Point",
+            "reason": "Raison"
+          },
+          "example": "Données sauvegardées | Aucun changement de données dans cette version"
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou liez des documents externes."
+        }
+      },
+      "guide": {
+        "purpose": "Une mise en production rassemble les Features prêtes, enregistre leur recette et prévoit leur passage en production, avec un retour arrière.",
+        "writer": "Rédigée par le Release Owner ou le Product Owner.",
+        "approver": "Approuvée par le Product Owner et le Sponsor, selon les règles par défaut.",
+        "tips": "Ne choisissez que des Features dont les campagnes de test sont approuvées. Listez chaque anomalie acceptée avec un contournement. Écrivez le retour arrière avant le plan de déploiement.",
+        "next": "Quand la mise en production est approuvée, ses documents partent vers GitHub et les éléments qu’elle couvre sont marqués comme livrés dans celle-ci."
+      }
     }
   },
   "choices": {
@@ -1783,10 +1878,11 @@
     },
     "environments": {
       "name": "Environnements",
-      "help": "Où le travail est déployé avant la mise en production. Les plans de développement choisissent dans cette liste.",
+      "help": "Où le travail est déployé, jusqu’à la production. Les plans de développement, campagnes de test et mises en production choisissent dans cette liste.",
       "dev": "Développement",
       "test": "Test",
-      "staging": "Préproduction"
+      "staging": "Préproduction",
+      "production": "Production"
     },
     "branchPattern": {
       "name": "Modèle de nom de branche",
@@ -1794,6 +1890,15 @@
       "label": "Modèle",
       "example": "Exemple : {{example}}",
       "invalid": "Utilisez des lettres, des chiffres, / _ . - et les parties {code} et *, jusqu’à 100 caractères."
+    },
+    "go_live_checklist": {
+      "name": "Checklist de mise en production",
+      "help": "Ce qui doit être fait avant qu’une mise en production parte. Les formulaires de mise en production cochent cette liste.",
+      "notes_ready": "Notes de version écrites et relues",
+      "rollback_tested": "Plan de retour arrière testé",
+      "backup_done": "Données sauvegardées",
+      "monitoring_ready": "Supervision et alertes prêtes",
+      "support_informed": "Équipe support informée"
     }
   },
   "formErrors": {
@@ -1986,7 +2091,8 @@
       "development_preparation": "Nouveau plan de développement",
       "test_strategy": "Nouvelle stratégie de test",
       "implementation": "Nouveau dossier de réalisation",
-      "qa_validation": "Nouvelle validation QA"
+      "qa_validation": "Nouvelle validation QA",
+      "acceptance_release": "Nouvelle mise en production"
     },
     "start": {
       "label": "Démarrer depuis cet élément",
@@ -2130,6 +2236,17 @@
       "measure_missing": "Une mesure non fonctionnelle de la stratégie n’a pas de résultat.",
       "many_not_run": "Plus de 10 % des cas n’ont pas été exécutés.",
       "target_missed": "Une cible non fonctionnelle n’est pas atteinte."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Une Feature choisie n’a plus de dernière validation QA approuvée.",
+      "acceptance_missing": "Une Feature de la mise en production n’a pas de ligne de recette.",
+      "feature_not_accepted": "Une Feature est marquée non acceptée mais reste dans la mise en production.",
+      "feature_open_defect": "Une Feature de la mise en production a une anomalie critique ou majeure ouverte.",
+      "workaround_missing": "Un problème connu demande une anomalie et un contournement.",
+      "checklist_unexplained": "Un point de la checklist de mise en production n’est ni coché ni expliqué.",
+      "accepted_defect_not_listed": "Une anomalie acceptée de ces Features n’est pas listée dans les problèmes connus.",
+      "story_without_implementation": "Une histoire approuvée d’une Feature de la mise en production n’a pas de dossier de réalisation approuvé.",
+      "planned_soon": "La date prévue est aujourd’hui ou passée."
     }
   },
   "comments": {

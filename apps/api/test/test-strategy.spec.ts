@@ -18,7 +18,7 @@ const form = latestForm('test_strategy')!;
 const vctx = {
   members: new Set<string>(),
   files: new Set<string>(),
-  tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: ['dev', 'test'] },
+  tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: ['dev', 'test'], go_live_checklist: [] },
   linkable: { feature: new Set<string>() },
 };
 

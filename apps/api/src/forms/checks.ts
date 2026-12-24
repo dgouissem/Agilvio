@@ -33,6 +33,8 @@ export type RowCondition =
  */
 export type Condition =
   | { empty: string }
+  /** Has a value or entries (a source naming chosen Features with an open defect, US-1604). */
+  | { notEmpty: string }
   | { shorterThan: string; min: number }
   /** Filled, with fewer words than this. */
   | { fewerWords: string; min: number }
@@ -192,6 +194,7 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     const days = (Date.parse(`${v}T00:00:00Z`) - Date.UTC(ctx.today.getUTCFullYear(), ctx.today.getUTCMonth(), ctx.today.getUTCDate())) / 86_400_000;
     return days < c.days;
   }
+  if ('notEmpty' in c) return !isEmpty(value(c.notEmpty, ctx));
   if ('notActiveMember' in c) {
     const v = value(c.notActiveMember, ctx);
     return typeof v === 'string' && !ctx.activeMembers.has(v);

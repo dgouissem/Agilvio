@@ -106,8 +106,8 @@ describe('project dashboard and navigator (US-408, US-409)', () => {
     // Stage 10 has its form since release 4 (F14.1).
     expect(d.navigator[9]).toMatchObject({ stage: 'implementation', later: false });
     expect(d.navigator[10]).toMatchObject({ stage: 'qa_validation', later: false });
-    expect(d.navigator.slice(11).every((s: { later: boolean }) => s.later)).toBe(true);
-    expect(d.navigator[11].stage).toBe('acceptance_release');
+    // Stage 12 has its form since F16.1: no stage is later any more.
+    expect(d.navigator[11]).toMatchObject({ stage: 'acceptance_release', later: false });
   });
 
   it('lists blocked items with their reasons, overdue reviews and recent changes', async () => {
