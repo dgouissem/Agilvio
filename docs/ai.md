@@ -231,3 +231,31 @@ All of these answer in JSON; an answer the platform can't read is
 - Tables are sent with their text columns only; the other columns (row numbers, dates, choices) are kept from the original row by row. A list or table that comes back with a different number of entries is left out rather than lose an entry, and the panel names the fields that stay in the original language.
 - A translation is taken whole, never field by field, so an item is never half in one language. The person may edit any translated text first.
 - On an open draft the text, title and language go through the normal autosave. On an approved item only its owner can use a translation: the page reopens the item (US-213) and saves the translation as the new draft version, which then goes through review again. The decision is in the audit log as `ai_suggestion.decided` with `kind: translate` and `newVersion`.
+
+## Stages 6 to 9 (F13.4, US-1307 to US-1309)
+
+- **Stage notes.** Each new stage has a short prompt `stage-<stage>` (for
+  example `stage-test-strategy`) with what the AI must know about it: never
+  write design links, estimates or branch names, never invent technologies,
+  never use real personal data as test data. Drafting, completion and the
+  quality review insert it through `{{stageNotes}}` (draft-item,
+  suggest-completion and quality-review v2). Stages 1 to 5 get an empty
+  value, so their requests read as before.
+- **Related approved items.** Besides the parents, a new-stage draft reads
+  the approved items of the same Feature it is written against: stories for
+  a design, functional specifications and stories for a technical
+  specification, technical specifications for a development plan, stories
+  and technical specifications for a test strategy. Drafts are never a
+  source.
+- **More entries** ("Suggest criteria and questions") adds screens and open
+  questions to a design, risks and open questions to a technical
+  specification, tasks and feature flags to a development plan, and risks to
+  a test strategy. Estimates stay the team's.
+- **Proposed test cases (US-1309).** `POST .../ai/test-cases` on a test
+  strategy, optionally with `story` (a code). Prompt `propose-test-cases`.
+  Each case names its criterion by the code the form offers
+  (`US-0001/AC-2`); a case for any other criterion, or without steps or an
+  expected result, is dropped. The suggestion (kind `test_cases`) arrives
+  with every case unticked; the decision `{ decision: 'accept', rows: [..] }`
+  adds only those rows after the draft's own cases, and the audit event
+  records which rows.

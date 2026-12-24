@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, type AiFinding, type AiSuggestion, type ImproveMode } from '../../core/ai.api';
-import type { FieldDefinition } from '../../core/items.models';
+import type { DerivedOption, FieldDefinition } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
 import { TITLE_KEY, draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
 
@@ -43,6 +43,8 @@ export class AiPanel {
   readonly contentLanguage = input.required<'en' | 'fr'>();
   /** Whether this person may save a translation: an editor, or the owner of an approved item (who reopens it). */
   readonly canSaveTranslation = input.required<boolean>();
+  /** A test strategy's approved stories, to propose test cases for one of them (US-1309). */
+  readonly stories = input<readonly DerivedOption[]>([]);
   /** Accepted values, for the item page to put into the form. */
   readonly apply = output<Record<string, unknown>>();
   /** An accepted translation: the values with the title, the new language, and whether to reopen first. */
@@ -62,6 +64,8 @@ export class AiPanel {
   protected readonly draftField = signal('');
   protected readonly improveField = signal('');
   protected readonly improveMode = signal<ImproveMode>('clearer');
+  /** US-1309: the story whose criteria get test cases; '' for every story. */
+  protected readonly caseStory = signal('');
   protected readonly suggestions = signal<AiSuggestion[]>([]);
   protected readonly choices = signal<Record<string, Choice>>({});
   protected readonly modes: ImproveMode[] = ['clearer', 'shorter', 'more_precise'];
@@ -150,7 +154,30 @@ export class AiPanel {
   }
 
   protected choice(s: AiSuggestion): Choice {
-    return this.choices()[s.id] ?? { selected: this.offered(s), edits: {} };
+    // Proposed test cases start unticked: each one is the person's choice (US-1309).
+    return this.choices()[s.id] ?? { selected: s.kind === 'test_cases' ? [] : this.offered(s), edits: {} };
+  }
+
+  /** US-1309: the proposed test cases, in order. */
+  protected cases(s: AiSuggestion): Record<string, string>[] {
+    const rows = s.proposed['test_cases'];
+    return Array.isArray(rows) ? (rows as Record<string, string>[]) : [];
+  }
+
+  /** US-1309: add the ticked cases only. */
+  protected async acceptCases(s: AiSuggestion) {
+    const rows = this.choice(s).selected.map(Number).sort((a, b) => a - b);
+    if (!rows.length) return;
+    await this.run(`accept-${s.id}`, async () => {
+      const res = await this.api.decide(this.projectId(), this.itemId(), s.id, { decision: 'accept', rows });
+      this.remove(s.id);
+      if (res.applied) this.apply.emit(res.applied);
+    });
+  }
+
+  /** US-1309 */
+  protected async proposeCases() {
+    await this.run('cases', async () => this.add(await this.api.testCases(this.projectId(), this.itemId(), this.caseStory() ? { story: this.caseStory() } : {})));
   }
 
   protected editText(s: AiSuggestion, key: string) {
@@ -294,6 +321,8 @@ export class AiPanel {
           ? await this.api.translate(this.projectId(), this.itemId(), { to: s.mode === 'fr' ? 'fr' : 'en', replaces: s.id })
           : s.kind === 'complete'
           ? await this.api.complete(this.projectId(), this.itemId(), { replaces: s.id })
+          : s.kind === 'test_cases'
+          ? await this.api.testCases(this.projectId(), this.itemId(), { replaces: s.id })
           : s.kind === 'improve' && s.mode
           ? await this.api.improve(this.projectId(), this.itemId(), {
               field: s.fieldKeys[0],

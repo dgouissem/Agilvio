@@ -174,3 +174,22 @@ h3 {
 h4 {
   margin: 8px 0 4px;
 }
+.cases {
+  border: 0;
+  margin: 8px 0;
+  padding: 0;
+  legend {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+}
+.case {
+  padding: 8px 0;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+  p {
+    margin: 2px 0 2px 40px;
+  }
+  .steps {
+    white-space: pre-line;
+  }
+}

@@ -129,7 +129,10 @@
     "CODE_LINK_NOT_FOUND": "GitHub has no such pull request or branch (or the app cannot see it).",
     "CODE_LINK_EXISTS": "This is already linked to the item.",
     "APPROVAL_RULES_MISSING_STAGE": "This stage has no approval rules yet. Ask a company admin to publish the approval rules.",
-    "LINK_NOT_SAVED": "Save the link in the form before checking it."
+    "LINK_NOT_SAVED": "Save the link in the form before checking it.",
+    "NOT_A_TEST_STRATEGY": "Test cases can only be proposed for a test strategy.",
+    "STORY_NOT_IN_FEATURE": "This story is not an approved story of the Feature.",
+    "NO_CRITERIA": "The approved stories have no acceptance criteria to write cases for yet."
   },
   "shell": {
     "company": "Company",
@@ -2494,7 +2497,8 @@
       "compare_parent": "Comparison with parent",
       "summarise_comments": "Comment summary",
       "explain_checks": "Check results explained",
-      "translate": "Translation"
+      "translate": "Translation",
+      "propose_test_cases": "Proposed test cases"
     },
     "outcomes": {
       "ok": "Answered",
@@ -2584,7 +2588,8 @@
       "acceptAll": "Accept all",
       "accept": "Accept",
       "complete": "Suggested additions",
-      "translate": "Suggested translation into {{to}}"
+      "translate": "Suggested translation into {{to}}",
+      "test_cases": "Proposed test cases"
     },
     "check": {
       "title": "Check with AI",
@@ -2639,6 +2644,17 @@
       "newVersion": "Save as a new draft version",
       "reopenComment": "Reopened to save an AI translation.",
       "notTranslated": "These fields came back unusable and stay in {{from}}; translate them yourself or ask again:"
+    },
+    "cases": {
+      "title": "Propose test cases",
+      "story": "From the criteria of",
+      "allStories": "Every approved story of the Feature",
+      "hint": "The AI writes cases for the acceptance criteria of the approved stories. Nothing is added until you tick a case and add it.",
+      "button": "Propose cases",
+      "pick": "Tick the cases to add",
+      "priority": "priority {{n}}",
+      "expected": "Expected: {{text}}",
+      "add": "Add ticked cases ({{count}})"
     }
   },
   "handoff": {

@@ -102,6 +102,16 @@ export class AiService {
     private readonly permissions: PermissionService,
   ) {}
 
+  /**
+   * US-1307: what the AI must know about a stage, from the prompt
+   * stage-<stage> (stages 6 to 9 have one), for the {{stageNotes}} value.
+   * Empty for a stage without notes.
+   */
+  stageNotes(stage: string): string {
+    const id = `stage-${stage.replace(/_/g, '-')}`;
+    return this.prompts.all().some((p) => p.id === id) ? this.prompts.systemText(id) : '';
+  }
+
   /** For tenant admins: the provider, its data terms and the company switch. */
   async status(ctx: TenantContext) {
     return this.db.withTenant(ctx, async (tx) => {

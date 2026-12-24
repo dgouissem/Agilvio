@@ -62,6 +62,18 @@ export class AiDraftingController {
     return this.drafting.improve(ctx, projectId, itemId, body);
   }
 
+  /** US-1309: test cases proposed from the acceptance criteria of the Feature's approved stories. */
+  @Post('projects/:id/items/:itemId/ai/test-cases')
+  @Requires({ on: 'project', action: 'view' })
+  testCases(
+    @Ctx() ctx: TenantContext,
+    @Param('id', ParseUUIDPipe) projectId: string,
+    @Param('itemId', ParseUUIDPipe) itemId: string,
+    @Body() body: unknown,
+  ) {
+    return this.drafting.proposeTestCases(ctx, projectId, itemId, body);
+  }
+
   /** US-515: anyone who may read the item can ask for a translation. */
   @Post('projects/:id/items/:itemId/ai/translate')
   @Requires({ on: 'project', action: 'view' })
