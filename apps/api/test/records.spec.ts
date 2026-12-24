@@ -18,7 +18,7 @@ let otherProject: string;
 type Person = { userId: string; token: string };
 let paula: Person; // Product Owner
 let bea: Person; // Business Analyst
-let dev: Person; // Developer (view only)
+let dev: Person; // DevOps Engineer (view only; Developers write stage 10 since release 4)
 let globexAdmin: string;
 
 const http = () => request(app.getHttpServer());
@@ -55,7 +55,7 @@ beforeAll(async () => {
   };
   paula = await person('Paula Owner', 'product_owner');
   bea = await person('Bea Analyst', 'business_analyst');
-  dev = await person('Dev Eloper', 'developer');
+  dev = await person('Dev Ops', 'devops_engineer');
   const request1 = await item(paula, 'business_request', 'Mobile account opening');
   epic = await item(paula, 'epic', 'Digital onboarding', request1);
   feature = await item(bea, 'feature', 'Identity check', epic);

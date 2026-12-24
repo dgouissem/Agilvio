@@ -13,7 +13,7 @@ import { approvedDesignData, storiesWithoutDesign } from '../trace/designs.js';
 import { criteriaWithoutCase, requirementsWithoutComponent } from '../trace/gaps.js';
 
 /** The 12 lifecycle stages (spec v0.8, 4.1); release 3 adds stages 6 to 9 to STAGES. */
-export const LIFECYCLE = [...STAGES, 'implementation', 'qa_validation', 'acceptance_release'] as const;
+export const LIFECYCLE = STAGES;
 
 const STATUSES = ['not_started', 'draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'] as const;
 
@@ -86,7 +86,7 @@ export class WorkService {
       const navigator = LIFECYCLE.map((stage, index) => {
         const here = items.filter((i) => i.stage === stage);
         // A stage whose form is not built yet shows as coming later.
-        if (index >= STAGES.length || !latestForm(stage as Stage)) return { stage, number: index + 1, later: true as const };
+        if (!latestForm(stage)) return { stage, number: index + 1, later: true as const };
         const byStatus = Object.fromEntries(STATUSES.map((s) => [s, here.filter((i) => i.status === s).length]));
         // Filled in: every required field has a value; approval is counted apart.
         const filledIn = here.filter((i) => {

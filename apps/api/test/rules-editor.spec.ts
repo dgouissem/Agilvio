@@ -228,6 +228,9 @@ describe('reset to default (US-310)', () => {
       technical_spec: true,
       development_preparation: true,
       test_strategy: true,
+      implementation: true,
+      qa_validation: true,
+      acceptance_release: true,
     });
     await http().post(`${rules}/draft/publish`).set(as(admin)).send({ note: 'Back to the Product Owner' }).expect(201);
     const history = await http().get(`${rules}/history`).set(as(admin)).expect(200);
