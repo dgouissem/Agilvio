@@ -1633,7 +1633,8 @@
     "item_rejected": "{{name}} a rejeté {{code}}",
     "settingsLink": "Paramètres des e-mails",
     "unread": "non lue(s)",
-    "ado_edit": "{{code}} a été modifié dans Azure DevOps"
+    "ado_edit": "{{code}} a été modifié dans Azure DevOps",
+    "requirement_uncovered": "{{code}} ne couvre pas une nouvelle exigence"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -1793,7 +1794,8 @@
       "item_changes_requested": "Des modifications sont demandées sur un élément que vous avez rédigé",
       "item_rejected": "Un élément que vous avez rédigé est rejeté",
       "mention": "Quelqu'un vous mentionne dans un commentaire",
-      "ado_edit": "Un élément dont vous êtes responsable est modifié dans Azure DevOps"
+      "ado_edit": "Un élément dont vous êtes responsable est modifié dans Azure DevOps",
+      "requirement_uncovered": "Une nouvelle exigence approuvée n’est pas couverte par une spécification technique dont vous êtes responsable, ou construite sur votre spécification fonctionnelle"
     }
   },
   "records": {
@@ -2016,6 +2018,16 @@
     "withoutDesign": {
       "title": "Stories approuvées sans design approuvé : {{count}}",
       "hint": "Un UX Designer peut démarrer un design depuis cette Feature pour les couvrir."
+    },
+    "coverage": {
+      "title": "Couverture des exigences",
+      "requirement": "Exigence",
+      "components": "Composants qui la couvrent",
+      "none": "Aucun composant pour l’instant"
+    },
+    "notCovered": {
+      "title": "Exigences approuvées couvertes par aucun composant : {{count}}",
+      "hint": "Ajoutez un composant, ou choisissez ces exigences pour un composant existant, et soumettez une nouvelle version."
     }
   },
   "exports": {

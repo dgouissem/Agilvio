@@ -9,6 +9,7 @@ export const NOTIFICATION_KINDS = [
   'item_changes_requested',
   'item_rejected',
   'ado_edit',
+  'requirement_uncovered',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -61,6 +62,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       subject: `${f.code} was changed in Azure DevOps`,
       lines: [`Someone changed approved text of ${f.code} "${f.title}" in Azure DevOps. Open the item to start a new version from it or keep the approved text.`],
     }),
+    requirement_uncovered: (f) => ({
+      subject: `${f.code} misses a new requirement`,
+      lines: [`A newly approved functional specification adds a requirement that no component of ${f.code} "${f.title}" covers yet. Open it to see which.`],
+    }),
   },
   fr: {
     mention: (f) => ({
@@ -91,6 +96,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
     ado_edit: (f) => ({
       subject: `${f.code} a été modifié dans Azure DevOps`,
       lines: [`Quelqu'un a modifié le texte approuvé de ${f.code} « ${f.title} » dans Azure DevOps. Ouvrez l'élément pour en faire une nouvelle version ou garder le texte approuvé.`],
+    }),
+    requirement_uncovered: (f) => ({
+      subject: `${f.code} ne couvre pas une nouvelle exigence`,
+      lines: [`Une spécification fonctionnelle nouvellement approuvée ajoute une exigence qu'aucun composant de ${f.code} « ${f.title} » ne couvre encore. Ouvrez-la pour voir laquelle.`],
     }),
   },
 };

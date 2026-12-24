@@ -7,6 +7,7 @@ import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ItemsService } from '../items/items.service.js';
 import { parentIds } from '../items/parents.js';
+import { approvedSpecsOf, requirementCoverage, uncoveredBy } from './coverage.js';
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
@@ -98,8 +99,22 @@ export class TraceService {
             )
           : null;
 
+      // F10.2: on a functional specification, the components covering each
+      // requirement (US-1005); on a technical specification, the requirements
+      // of the approved specifications it leaves out (US-1006).
+      const techSpecs = [...all.values()].filter((i) => i.stage === 'technical_spec');
+      const coverage = self.stage === 'functional_spec' ? requirementCoverage(self, techSpecs) : null;
+      const uncoveredRequirements =
+        self.stage === 'technical_spec' && typeof self.data.feature === 'string'
+          ? uncoveredBy(self.data, await approvedSpecsOf(tx, projectId, self.data.feature))
+          : self.stage === 'technical_spec'
+            ? []
+            : null;
+
       return {
         item: node(self),
+        coverage,
+        uncoveredRequirements,
         up,
         down,
         code,

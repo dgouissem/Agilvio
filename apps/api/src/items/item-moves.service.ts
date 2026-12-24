@@ -13,6 +13,7 @@ import { ReviewRounds } from '../reviews/review-rounds.js';
 import { AdoSendService } from '../integrations/azure-devops/send.service.js';
 import { GitHubPublishService } from '../integrations/github/publish.service.js';
 import { ItemsService, type LoadedItem } from './items.service.js';
+import { notifyNewUncovered } from '../trace/coverage.js';
 import { canMove, MOVE_RULES, SUPERSEDED, type Move } from './moves.js';
 
 const comment = z.string().trim().max(2000).optional();
@@ -256,6 +257,10 @@ export class ItemMovesService {
     if (move === 'approve') await this.azureDevOps.onApproved(tx, ctx, loaded.item, loaded.version.number);
     // US-703: every approved version is published to the project's GitHub folder.
     if (move === 'approve') await this.gitHub.onApproved(tx, ctx, loaded.item, loaded.version.number);
+    // US-1006: a new requirement no technical specification covers yet is told to its owners.
+    if (move === 'approve' && loaded.item.stage === 'functional_spec') {
+      await notifyNewUncovered(tx, ctx, loaded.item, loaded.version.number);
+    }
   }
 
   /** The person's role on the stage allows the move (screens hide it too). */

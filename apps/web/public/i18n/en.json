@@ -1633,7 +1633,8 @@
     "item_rejected": "{{name}} rejected {{code}}",
     "settingsLink": "Email settings",
     "unread": "unread",
-    "ado_edit": "{{code}} was changed in Azure DevOps"
+    "ado_edit": "{{code}} was changed in Azure DevOps",
+    "requirement_uncovered": "{{code}} misses a new requirement"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -1793,7 +1794,8 @@
       "item_changes_requested": "Changes are requested on an item you wrote",
       "item_rejected": "An item you wrote is rejected",
       "mention": "Someone mentions you in a comment",
-      "ado_edit": "An item you own is changed in Azure DevOps"
+      "ado_edit": "An item you own is changed in Azure DevOps",
+      "requirement_uncovered": "A new approved requirement is not covered by a technical specification you own or by one built on your functional specification"
     }
   },
   "records": {
@@ -2016,6 +2018,16 @@
     "withoutDesign": {
       "title": "Approved stories with no approved design yet: {{count}}",
       "hint": "A UX/UI Designer can start a design from this Feature and cover them."
+    },
+    "coverage": {
+      "title": "Requirement coverage",
+      "requirement": "Requirement",
+      "components": "Components that cover it",
+      "none": "No component yet"
+    },
+    "notCovered": {
+      "title": "Approved requirements no component covers: {{count}}",
+      "hint": "Add a component, or pick these requirements for an existing one, and submit a new version."
     }
   },
   "exports": {

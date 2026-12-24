@@ -85,4 +85,32 @@ describe('TracePanel', () => {
     expect(el.textContent).toContain('Approved stories with no approved design yet: 1');
     expect(el.textContent).toContain('US-0006 Check my address');
   });
+
+  it('shows which components cover each requirement of a specification (US-1005)', async () => {
+    const el = await show({
+      ...data,
+      item: n('FS-0001', 'functional_spec'),
+      uncovered: null,
+      coverage: [
+        { id: 'FR-01', text: 'Scan the ID card', components: [{ itemId: 'TS-0001', itemCode: 'TS-0001', status: 'draft', id: 'CMP-01', component: 'ID-check service' }] },
+        { id: 'FR-02', text: 'Keep the result', components: [] },
+      ],
+    });
+    const rows = [...el.querySelectorAll('table.coverage tbody tr')].map((r) => [...r.querySelectorAll('td')].map((c) => c.textContent?.replace(/\s+/g, ' ').trim()));
+    expect(rows).toEqual([
+      ['FR-01: Scan the ID card', 'TS-0001 CMP-01 ID-check service'],
+      ['FR-02: Keep the result', 'No component yet'],
+    ]);
+  });
+
+  it('flags approved requirements a technical specification leaves out (US-1006)', async () => {
+    const el = await show({
+      ...data,
+      item: n('TS-0001', 'technical_spec'),
+      uncovered: null,
+      uncoveredRequirements: [{ ref: 'FS-0001/FR-03', specCode: 'FS-0001', id: 'FR-03', text: 'Check the address' }],
+    });
+    expect(el.textContent).toContain('Approved requirements no component covers: 1');
+    expect(el.textContent).toContain('FS-0001 FR-03: Check the address');
+  });
 });
