@@ -29,6 +29,10 @@ export interface Trace {
   uncovered: { specId: string; specCode: string; id: string; text: string }[] | null;
   /** US-905: on a story, the designs covering it, with the screens that show it and their files; null for other stages. */
   designs?: TraceDesign[] | null;
+  /** US-1005: on a functional specification, the components covering each requirement; null for other stages. */
+  coverage?: { id: string; text: string; components: { itemId: string; itemCode: string; status: ItemStatus; id: string; component: string }[] }[] | null;
+  /** US-1006: on a technical specification, approved requirements its components leave out; null for other stages. */
+  uncoveredRequirements?: { ref: string; specCode: string; id: string; text: string }[] | null;
   /** US-906: on a Feature, its approved stories no approved design covers yet; null for other stages. */
   storiesWithoutDesign?: { id: string; code: string; title: string }[] | null;
   canEdit: boolean;

@@ -81,3 +81,26 @@ a.code {
     }
   }
 }
+
+.coverage {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 16px;
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .cmp {
+    display: block;
+    min-height: 24px;
+  }
+
+  .none {
+    color: var(--mat-sys-error);
+  }
+}

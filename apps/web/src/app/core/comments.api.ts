@@ -29,7 +29,7 @@ export interface NewComment {
 /** Something the person should know about (US-216: a mention). */
 export interface AppNotification {
   id: string;
-  kind: 'mention' | 'review_requested' | 'review_invited' | 'review_reminder' | 'item_approved' | 'item_changes_requested' | 'item_rejected' | 'ado_edit';
+  kind: 'mention' | 'review_requested' | 'review_invited' | 'review_reminder' | 'item_approved' | 'item_changes_requested' | 'item_rejected' | 'ado_edit' | 'requirement_uncovered';
   actorName: string | null;
   item: { id: string; projectId: string; code: string; title: string } | null;
   commentId: string | null;
