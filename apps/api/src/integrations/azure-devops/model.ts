@@ -84,7 +84,7 @@ export interface AdoWorkItemType {
 export interface MappingCheck {
   /** Problems that stop the mapping from being saved. */
   /** "task": the type development plan tasks become (US-1105). */
-  errors: { stage: SyncedStage | 'task'; field: MappedField | null; code: 'TYPE_NOT_FOUND' | 'FIELD_NOT_FOUND' | 'FIELD_REQUIRED' | 'FIELD_TWICE' }[];
+  errors: { stage: SyncedStage | 'task' | 'bug'; field: MappedField | null; code: 'TYPE_NOT_FOUND' | 'FIELD_NOT_FOUND' | 'FIELD_REQUIRED' | 'FIELD_TWICE' }[];
   /** Fields that will not be synced. */
   warnings: { stage: SyncedStage; field: MappedField; code: 'FIELD_NOT_FOUND' | 'NOT_MAPPED' }[];
 }

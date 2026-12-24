@@ -139,6 +139,18 @@
             }
           </section>
         }
+        @if (d.openDefects?.length) {
+          <section aria-labelledby="defects-heading">
+            <h3 id="defects-heading">{{ t('dashboard.openDefects.title', { count: d.totals.openDefects?.total ?? 0 }) }}</h3>
+            @for (f of d.openDefects; track f.feature.id) {
+              <p class="entry">
+                <a [routerLink]="['/projects', f.feature.projectId, 'items', f.feature.id]">{{ f.feature.code }}</a>
+                <span class="muted">{{ f.feature.title }}</span>
+                {{ t('dashboard.openDefects.counts', { critical: f.critical, major: f.major, minor: f.minor }) }}
+              </p>
+            }
+          </section>
+        }
         @if (d.requirementsWithoutComponent?.length) {
           <section aria-labelledby="requirements-gap-heading">
             <h3 id="requirements-gap-heading">{{ t('dashboard.requirementsWithoutComponent.title', { count: d.totals.requirementsWithoutComponent ?? d.requirementsWithoutComponent!.length }) }}</h3>

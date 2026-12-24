@@ -11,6 +11,7 @@ import { approvedSpecsOf, requirementCoverage, uncoveredBy } from './coverage.js
 import { criteriaWithoutCase, partsOf, requirementsWithoutComponent } from './gaps.js';
 import { approvedDesignData, designsOfStory, storiesWithoutDesign } from './designs.js';
 import { implementationsOfStory } from './implementation.js';
+import { bySeverity, openDefects } from './defects.js';
 import { casesToReview, criterionChanges, strategyBaselines, storyVersions, testCoverage, type StrategyItem } from './test-coverage.js';
 
 export const LINK_TYPES = ['relates_to', 'depends_on', 'duplicates', 'replaces'] as const;
@@ -143,6 +144,13 @@ export class TraceService {
       // US-1407: on a story, its implementation records and their pull requests.
       const implementations = self.stage === 'user_story' ? await implementationsOfStory(tx, projectId, self.id, [...all.values()]) : null;
 
+      // US-1507: on a Feature or a story, its open defects, critical first.
+      let defects: { counts: ReturnType<typeof bySeverity>; list: Awaited<ReturnType<typeof openDefects>> } | null = null;
+      if (self.stage === 'feature' || self.stage === 'user_story') {
+        const mine = (await openDefects(tx, [...all.values()])).filter((d) => (self.stage === 'feature' ? d.featureId : d.storyId) === self.id);
+        defects = { counts: bySeverity(mine), list: mine.slice(0, 50) };
+      }
+
       // US-1304: on a Feature, the criteria no test case checks and the requirements no component covers.
       const featureGaps =
         self.stage === 'feature'
@@ -165,6 +173,7 @@ export class TraceService {
         code,
         designs: storyDesigns,
         implementations,
+        openDefects: defects,
         storiesWithoutDesign: withoutDesign,
         links: links
           .filter((l) => all.has(l.fromItemId === itemId ? l.toItemId : l.fromItemId))

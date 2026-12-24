@@ -11,6 +11,7 @@ import { AzureDevOpsService } from './azure-devops/azure-devops.service.js';
 import { AdoReadBackService } from './azure-devops/read-back.service.js';
 import { AdoSendService } from './azure-devops/send.service.js';
 import { AdoTasksService } from './azure-devops/tasks.service.js';
+import { AdoDefectsService } from './azure-devops/defects.service.js';
 import type { SyncHandlers } from './sync/handlers.js';
 import { ConfiguredSecretStore } from './secrets/secret-store.js';
 import { FakeGitHubClient } from './github/fake-github-client.js';
@@ -30,6 +31,7 @@ import { ListsService } from '../forms/lists.service.js';
     AzureDevOpsService,
     AdoSendService,
     AdoTasksService,
+    AdoDefectsService,
     AdoReadBackService,
     SyncJobsService,
     GitHubService,
@@ -41,10 +43,11 @@ import { ListsService } from '../forms/lists.service.js';
     // What each kind of sync job does (linking runs in the request: US-610 checks the work item at once).
     {
       provide: SYNC_HANDLERS,
-      inject: [AdoSendService, AdoReadBackService, GitHubPublishService, CodeLinksService, AdoTasksService],
-      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService, code: CodeLinksService, tasks: AdoTasksService): SyncHandlers => ({
+      inject: [AdoSendService, AdoReadBackService, GitHubPublishService, CodeLinksService, AdoTasksService, AdoDefectsService],
+      useFactory: (send: AdoSendService, readBack: AdoReadBackService, github: GitHubPublishService, code: CodeLinksService, tasks: AdoTasksService, defects: AdoDefectsService): SyncHandlers => ({
         push_item: (job) => send.push(job),
         push_tasks: (job) => tasks.push(job),
+        push_defects: (job) => defects.push(job),
         pull_changes: (job) => readBack.pull(job),
         publish_github: (job) => github.publish(job),
         publish_prompts: (job) => github.publishPrompts(job),
@@ -63,6 +66,6 @@ import { ListsService } from '../forms/lists.service.js';
       useFactory: (config: AppConfig) => (config.GITHUB_API === 'fake' ? new FakeGitHubClient(config.WEB_ORIGIN).seedDemo() : new HttpGitHubClient(config)),
     },
   ],
-  exports: [AzureDevOpsService, AdoSendService, AdoTasksService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService, CodeLinksService],
+  exports: [AzureDevOpsService, AdoSendService, AdoTasksService, AdoDefectsService, AdoReadBackService, SyncJobsService, GitHubService, GitHubPublishService, CodeLinksService],
 })
 export class IntegrationsModule {}

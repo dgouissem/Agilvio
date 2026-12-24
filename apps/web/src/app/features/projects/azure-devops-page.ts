@@ -43,6 +43,7 @@ export class AzureDevOpsPage {
   protected readonly types = signal<ProjectTypes | null>(null);
   /** US-1105: the work item type development plan tasks become; '' sends none. */
   protected readonly taskType = signal('');
+  protected readonly bugType = signal('');
   protected readonly check = signal<MappingCheck | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -69,7 +70,7 @@ export class AzureDevOpsPage {
       if (!state.connected) return;
       this.adoProjects.set(await this.api.adoProjects(projectId));
       if (state.mapping) {
-        await this.pick(state.mapping.adoProjectId, state.mapping.types, state.mapping.taskType);
+        await this.pick(state.mapping.adoProjectId, state.mapping.types, state.mapping.taskType, state.mapping.bugType);
         this.areaPath.set(state.mapping.areaPath);
       }
     } catch (e) {
@@ -77,7 +78,7 @@ export class AzureDevOpsPage {
     }
   }
 
-  protected async pick(adoProjectId: string, types?: ProjectTypes, taskType?: string | null) {
+  protected async pick(adoProjectId: string, types?: ProjectTypes, taskType?: string | null, bugType?: string | null) {
     this.adoProjectId.set(adoProjectId);
     this.details.set(null);
     this.check.set(null);
@@ -89,6 +90,7 @@ export class AzureDevOpsPage {
       this.details.set(d);
       this.types.set(structuredClone(types ?? d.suggested));
       this.taskType.set((types ? taskType : d.suggestedTaskType) ?? '');
+      this.bugType.set((types ? bugType : d.suggestedBugType) ?? '');
       this.areaPath.set(d.areaPaths[0] ?? '');
       this.check.set(types ? null : d.check);
     } catch (e) {
@@ -113,7 +115,12 @@ export class AzureDevOpsPage {
     this.saved.set(false);
   }
 
-  protected problems(stage: SyncedStage | 'task', field: MappedField | null) {
+  protected setBugType(type: string) {
+    this.bugType.set(type);
+    this.saved.set(false);
+  }
+
+  protected problems(stage: SyncedStage | 'task' | 'bug', field: MappedField | null) {
     const c = this.check();
     return c ? [...c.errors, ...c.warnings].filter((p) => p.stage === stage && p.field === field) : [];
   }
@@ -124,7 +131,7 @@ export class AzureDevOpsPage {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const res = await this.api.saveMapping(this.id(), { adoProjectId: this.adoProjectId(), areaPath: this.areaPath(), types, taskType: this.taskType() || null });
+      const res = await this.api.saveMapping(this.id(), { adoProjectId: this.adoProjectId(), areaPath: this.areaPath(), types, taskType: this.taskType() || null, bugType: this.bugType() || null });
       this.state.set(res);
       this.check.set({ errors: [], warnings: res.warnings });
       this.saved.set(true);

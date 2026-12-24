@@ -50,9 +50,17 @@ export type NavigatorStage =
       done: boolean;
     };
 
+/** Open defects by severity (US-1507). */
+export interface DefectCounts {
+  total: number;
+  critical: number;
+  major: number;
+  minor: number;
+}
+
 /** The project dashboard (US-408) and its 12-stage navigator (US-409). */
 export interface Dashboard {
-  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number };
+  totals: { items: number; approved: number; inReview: number; blocked: number; overdueReviews: number; inAzureDevOps: number; syncFailures: number; storiesWithoutDesign?: number; criteriaWithoutCase?: number; requirementsWithoutComponent?: number; openDefects?: DefectCounts };
   navigator: NavigatorStage[];
   /** US-608: items on the Azure DevOps board, by its state. */
   boardStates?: Record<string, number>;
@@ -64,6 +72,8 @@ export interface Dashboard {
   /** US-1304: acceptance criteria of approved stories no test case checks, and approved requirements no component covers. */
   criteriaWithoutCase?: { story: ItemRef; ref: string; text: string }[];
   requirementsWithoutComponent?: { spec: ItemRef; ref: string; text: string }[];
+  /** US-1507: Features with open defects, the most critical first (first 50). */
+  openDefects?: ({ feature: ItemRef } & DefectCounts)[];
   recent: { item: ItemRef; action: string; versionNumber: number; toStatus: ItemStatus | null; actorName: string | null; at: string }[];
 }
 

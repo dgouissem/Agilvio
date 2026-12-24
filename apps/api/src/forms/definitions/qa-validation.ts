@@ -80,7 +80,12 @@ export const QA_VALIDATION_V1: FormDefinition = {
       id: 'ready_with_open_defect',
       severity: 'error',
       field: 'recommendation',
-      when: [{ valueIn: 'recommendation', values: ['ready'] }, { anyRow: 'defects', where: [{ in: 'severity', values: ['critical', 'major'] }, { equals: 'status', value: 'open' }] }],
+      when: [{ valueIn: 'recommendation', values: ['ready'] }, {
+          anyRow: 'defects',
+          // F15.2: a defect whose Bug is closed on the board counts as fixed.
+          where: [{ in: 'severity', values: ['critical', 'major'] }, { equals: 'status', value: 'open' }, { notInSource: 'id', source: '@run_defects_fixed_on_board' }],
+        },
+      ],
     },
     {
       id: 'measure_missing',

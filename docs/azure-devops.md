@@ -73,6 +73,15 @@ When a development plan (stage 8) is approved, one sync job per plan version (`p
 - A task that a newer approved plan drops is moved to the `Removed` state when the task type has it, otherwise tagged `dp-removed`. It is never deleted; its row stays, marked removed, and the audit log records `ado_task.removed`. A task that comes back in a later plan is put back on the board.
 - The read-back job (F6.3) also reads each task's state, assignee name (never the email) and remaining work; the plan's page shows them.
 
+## QA defects as Bugs (release 4, F15.2, US-1505 to US-1507)
+
+When a QA validation (stage 11) is saved with new or changed defects, one sync job (`push_defects`, dedupe key `defects:<run>:<hash of its defects>`, run 30 seconds later so a defect being typed goes once) sends each numbered defect with a title (DEF-01, DEF-02…) as a work item of the mapping's bug type (`ado_project_mappings.bug_type`, `Bug` by default when the process has it; none: defects are not sent). The job sends what the run holds when it runs; a later job finds the Bugs up to date and calls nothing.
+
+- The Bug sits under the work item of its case's story (from the approved test strategy); a defect with no case goes under the Feature's. One not sent yet is sent first (`PARENT_NOT_SENT`, retried).
+- The platform writes the title (`DEF-01 <title>`), the repro steps (case, severity, build, environment, link to the run; the description when the type has no Repro Steps field) and Severity (critical `1 - Critical`, major `2 - High`, minor `3 - Medium`). Azure DevOps is in charge of the state and the assignee.
+- A defect is recorded in `ado_defects` as soon as its Bug exists, and carries the tag `dp-<run id>-DEF-01`, so a retry never makes a second one. A defect taken out of the run gets the `dp-removed` tag; its Bug is never deleted.
+- The read-back job also reads each Bug's state and assignee name (never the email). A Bug in Resolved, Closed, Done or Completed counts as fixed: the run's page says so, the "ready with an open critical or major defect" check lets it pass, and the dashboard and the trace leave it out of the open defects.
+
 ## Background sync jobs (F6.4, US-611 to US-613)
 
 Every send to Azure DevOps and every read back runs as a background job (`sync_jobs`), never inside a person's request.

@@ -41,7 +41,7 @@ export class FakeAdoClient implements AdoClient {
       parentTypeId: null,
       processName: 'Agile',
       areas: ['Mobile Banking', 'Mobile Banking\\Onboarding', 'Mobile Banking\\Payments'],
-      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('User Story', ['Microsoft.VSTS.Scheduling.StoryPoints', 'Microsoft.VSTS.Scheduling.RemainingWork']), type('Task', ['Microsoft.VSTS.Scheduling.OriginalEstimate', 'Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Scheduling.CompletedWork', 'Microsoft.VSTS.Common.Activity'])],
+      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('User Story', ['Microsoft.VSTS.Scheduling.StoryPoints', 'Microsoft.VSTS.Scheduling.RemainingWork']), type('Task', ['Microsoft.VSTS.Scheduling.OriginalEstimate', 'Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Scheduling.CompletedWork', 'Microsoft.VSTS.Common.Activity']), type('Bug', ['Microsoft.VSTS.TCM.ReproSteps', 'Microsoft.VSTS.Common.Severity'])],
     },
     {
       id: '22222222-2222-4222-8222-222222222222',
@@ -50,7 +50,7 @@ export class FakeAdoClient implements AdoClient {
       parentTypeId: null,
       processName: 'Scrum',
       areas: ['Core Platform'],
-      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('Product Backlog Item', ['Microsoft.VSTS.Scheduling.Effort']), type('Task', ['Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Common.Activity'])],
+      types: [type('Epic', ['Microsoft.VSTS.Scheduling.Effort', 'Microsoft.VSTS.Scheduling.StartDate', 'Microsoft.VSTS.Scheduling.TargetDate']), type('Feature', ['Microsoft.VSTS.Scheduling.Effort']), type('Product Backlog Item', ['Microsoft.VSTS.Scheduling.Effort']), type('Task', ['Microsoft.VSTS.Scheduling.RemainingWork', 'Microsoft.VSTS.Common.Activity']), type('Bug', ['Microsoft.VSTS.TCM.ReproSteps', 'Microsoft.VSTS.Common.Severity'])],
     },
     {
       id: '33333333-3333-4333-8333-333333333333',
@@ -67,6 +67,7 @@ export class FakeAdoClient implements AdoClient {
   states: Record<string, string[]> = {
     Task: ['New', 'Active', 'Closed', 'Removed'],
     'User Story': ['New', 'Active', 'Resolved', 'Closed', 'Removed'],
+    Bug: ['New', 'Active', 'Resolved', 'Closed'],
   };
 
   async workItemTypeStates(target: AdoTarget, projectId: string, type: string) {
