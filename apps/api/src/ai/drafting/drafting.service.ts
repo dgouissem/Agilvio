@@ -470,14 +470,16 @@ export class AiDraftingService {
   /** The person's open suggestions on this item (the panel shows them again after a reload). */
   async openSuggestions(ctx: TenantContext, projectId: string, itemId: string) {
     await this.permissions.assertProject(ctx, projectId, 'view', undefined);
-    return this.db.withTenant(ctx, (tx) =>
-      tx.aiSuggestion.findMany({
+    return this.db.withTenant(ctx, async (tx) => {
+      // An item of another project (or company) is "not found", not "no suggestions" (US-1311).
+      if (!(await tx.item.findFirst({ where: { id: itemId, projectId }, select: { id: true } }))) throw new NotFoundException({ code: 'NOT_FOUND' });
+      return tx.aiSuggestion.findMany({
         where: { projectId, itemId, createdById: ctx.userId, status: 'open' },
         orderBy: { createdAt: 'desc' },
         take: 20,
         select: SUGGESTION_SELECT,
-      }),
-    );
+      });
+    });
   }
 
   /**

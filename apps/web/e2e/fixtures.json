@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-23T17:51:21.311Z",
+ "recordedAt": "2026-12-24T17:28:02.645Z",
  "answers": {
   "/api/v1/me": {
    "user": {
@@ -47,6 +47,7 @@
       }
      ]
     },
+    "branchPattern": "feature/{code}-*",
     "handoffRoles": {
      "export": [
       "tech_lead",
@@ -86,7 +87,10 @@
     "aiEnabled": true,
     "createdAt": "2026-12-21T07:16:46.969Z",
     "myRoles": [
-     "product_owner"
+     "product_owner",
+     "ux_designer",
+     "tech_lead",
+     "qa_engineer"
     ],
     "iAmProjectAdmin": true
    }
@@ -226,6 +230,30 @@
     "overdue": false
    }
   ],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
+   {
+    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "email": "alice@acme.example",
+    "displayName": "Alice Martin",
+    "roles": [
+     "product_owner",
+     "ux_designer",
+     "tech_lead",
+     "qa_engineer"
+    ],
+    "projectAdmin": true
+   },
+   {
+    "id": "22404476-5317-485a-94ee-9f16d53ec325",
+    "email": "bob@globex.example",
+    "displayName": "Bob Durand",
+    "roles": [
+     "business_analyst",
+     "requester"
+    ],
+    "projectAdmin": false
+   }
+  ],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705": {
    "id": "b70d5305-430e-4ab7-943d-bbc405b9b705",
    "key": "MOB",
@@ -288,60 +316,139 @@
      ],
      "ux_ui_design": [
       "view",
+      "create",
+      "edit",
+      "submit",
       "comment",
+      "reopen",
       "export",
       "administer"
      ],
      "technical_spec": [
       "view",
+      "create",
+      "edit",
+      "submit",
       "comment",
+      "reopen",
       "export",
       "administer"
      ],
      "development_preparation": [
       "view",
+      "create",
+      "edit",
+      "submit",
       "comment",
+      "reopen",
       "export",
       "administer"
      ],
      "test_strategy": [
       "view",
+      "create",
+      "edit",
+      "submit",
       "comment",
+      "reopen",
       "export",
       "administer"
      ]
     }
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/members": [
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
    {
-    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "email": "alice@acme.example",
-    "displayName": "Alice Martin",
-    "roles": [
-     "product_owner"
-    ],
-    "projectAdmin": true
+    "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "test_strategy",
+    "code": "TP-0001",
+    "title": "Tests du contrôle d’identité",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T12:33:07.049Z",
+    "updatedAt": "2026-12-24T16:51:58.760Z"
    },
    {
-    "id": "22404476-5317-485a-94ee-9f16d53ec325",
-    "email": "bob@globex.example",
-    "displayName": "Bob Durand",
-    "roles": [
-     "business_analyst",
-     "requester"
-    ],
-    "projectAdmin": false
-   }
-  ],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items": [
+    "id": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "development_preparation",
+    "code": "DP-0002",
+    "title": "Plan pour l’envoi de pièce",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T08:00:24.592Z",
+    "updatedAt": "2026-12-24T08:00:29.281Z"
+   },
+   {
+    "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "development_preparation",
+    "code": "DP-0001",
+    "title": "Plan pour l’envoi de pièce",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T07:59:44.363Z",
+    "updatedAt": "2026-12-24T07:59:49.107Z"
+   },
+   {
+    "id": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "technical_spec",
+    "code": "TS-0001",
+    "title": "ID check service",
+    "status": "approved",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T07:16:53.922Z",
+    "updatedAt": "2026-12-24T07:16:54.006Z"
+   },
+   {
+    "id": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "ux_ui_design",
+    "code": "UX-0002",
+    "title": "Identity check screens",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-23T22:34:50.349Z",
+    "updatedAt": "2026-12-23T22:34:50.421Z"
+   },
+   {
+    "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "ux_ui_design",
+    "code": "UX-0001",
+    "title": "Identity check screens",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-23T22:34:11.400Z",
+    "updatedAt": "2026-12-23T22:34:11.474Z"
+   },
    {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
     "stage": "user_story",
     "code": "US-0001",
     "title": "Scan my ID card",
-    "status": "draft",
+    "status": "approved",
     "blockedReason": null,
     "blockedAt": null,
     "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
@@ -833,17 +940,6 @@
      ]
     },
     {
-     "stage": "feature",
-     "problems": [
-      {
-       "position": 2,
-       "role": "tech_lead",
-       "userId": null,
-       "reason": "NOBODY"
-      }
-     ]
-    },
-    {
      "stage": "functional_spec",
      "problems": [
       {
@@ -858,13 +954,16 @@
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/dashboard": {
    "totals": {
-    "items": 34,
-    "approved": 8,
+    "items": 40,
+    "approved": 10,
     "inReview": 3,
     "blocked": 2,
     "overdueReviews": 0,
     "inAzureDevOps": 2,
-    "syncFailures": 1
+    "syncFailures": 1,
+    "storiesWithoutDesign": 1,
+    "criteriaWithoutCase": 0,
+    "requirementsWithoutComponent": 1
    },
    "navigator": [
     {
@@ -950,7 +1049,26 @@
      "total": 1,
      "byStatus": {
       "not_started": 0,
-      "draft": 1,
+      "draft": 0,
+      "in_review": 0,
+      "changes_requested": 0,
+      "approved": 1,
+      "rejected": 0,
+      "superseded": 0
+     },
+     "filledIn": 0,
+     "approved": 1,
+     "blocked": 0,
+     "done": true
+    },
+    {
+     "stage": "ux_ui_design",
+     "number": 6,
+     "later": false,
+     "total": 2,
+     "byStatus": {
+      "not_started": 0,
+      "draft": 2,
       "in_review": 0,
       "changes_requested": 0,
       "approved": 0,
@@ -963,24 +1081,61 @@
      "done": false
     },
     {
-     "stage": "ux_ui_design",
-     "number": 6,
-     "later": true
-    },
-    {
      "stage": "technical_spec",
      "number": 7,
-     "later": true
+     "later": false,
+     "total": 1,
+     "byStatus": {
+      "not_started": 0,
+      "draft": 0,
+      "in_review": 0,
+      "changes_requested": 0,
+      "approved": 1,
+      "rejected": 0,
+      "superseded": 0
+     },
+     "filledIn": 1,
+     "approved": 1,
+     "blocked": 0,
+     "done": true
     },
     {
      "stage": "development_preparation",
      "number": 8,
-     "later": true
+     "later": false,
+     "total": 2,
+     "byStatus": {
+      "not_started": 0,
+      "draft": 2,
+      "in_review": 0,
+      "changes_requested": 0,
+      "approved": 0,
+      "rejected": 0,
+      "superseded": 0
+     },
+     "filledIn": 0,
+     "approved": 0,
+     "blocked": 0,
+     "done": false
     },
     {
      "stage": "test_strategy",
      "number": 9,
-     "later": true
+     "later": false,
+     "total": 1,
+     "byStatus": {
+      "not_started": 0,
+      "draft": 1,
+      "in_review": 0,
+      "changes_requested": 0,
+      "approved": 0,
+      "rejected": 0,
+      "superseded": 0
+     },
+     "filledIn": 0,
+     "approved": 0,
+     "blocked": 0,
+     "done": false
     },
     {
      "stage": "implementation",
@@ -1026,7 +1181,7 @@
     "sync": {
      "failed": 1,
      "waiting": 0,
-     "lastSucceededAt": "2026-12-22T18:28:01.295Z"
+     "lastSucceededAt": "2026-12-24T16:51:38.817Z"
     }
    },
    "blocked": [
@@ -1060,6 +1215,43 @@
     }
    ],
    "overdueReviews": [],
+   "storiesWithoutDesign": [
+    {
+     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "US-0001",
+     "title": "Scan my ID card",
+     "stage": "user_story",
+     "status": "approved",
+     "ownerName": "Alice Martin",
+     "azureDevOps": null,
+     "gitHub": null,
+     "feature": {
+      "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+      "code": "FE-0001"
+     }
+    }
+   ],
+   "criteriaWithoutCase": [],
+   "requirementsWithoutComponent": [
+    {
+     "spec": {
+      "id": "e03b6252-6d87-4fc8-9f55-b01540fb41c1",
+      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+      "code": "FS-0001",
+      "title": "Identity check specification",
+      "stage": "functional_spec",
+      "status": "approved",
+      "ownerName": "Bob Durand",
+      "azureDevOps": null,
+      "gitHub": {
+       "url": "https://github.com/acme-bank/delivery-docs/blob/main/docs/projects/mob/04-functional-specs/FS-0001.md"
+      }
+     },
+     "ref": "FS-0001/FR-02",
+     "text": "Compare a selfie with the ID photo"
+    }
+   ],
    "recent": [
     {
      "item": {
@@ -2464,6 +2656,1162 @@
        ]
       }
      ]
+    },
+    {
+     "key": "ux_ui_design",
+     "version": 1,
+     "codePrefix": "UX",
+     "fields": [
+      {
+       "key": "feature",
+       "type": "link",
+       "target": "feature",
+       "many": false,
+       "required": true
+      },
+      {
+       "key": "covered_stories",
+       "type": "derived_choice",
+       "source": "feature_stories",
+       "many": true,
+       "allowOther": false,
+       "minItems": 1
+      },
+      {
+       "key": "personas",
+       "type": "repeatable",
+       "minItems": 1,
+       "columns": [
+        {
+         "key": "persona",
+         "type": "short_text"
+        },
+        {
+         "key": "need",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "user_journeys",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "navigation",
+       "type": "long_text"
+      },
+      {
+       "key": "screens",
+       "type": "repeatable",
+       "minItems": 1,
+       "columns": [
+        {
+         "key": "id",
+         "type": "auto_id",
+         "prefix": "SCR"
+        },
+        {
+         "key": "screen",
+         "type": "short_text"
+        },
+        {
+         "key": "purpose",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "stories",
+         "type": "multi_choice",
+         "choices": {
+          "options": "covered_stories"
+         }
+        }
+       ]
+      },
+      {
+       "key": "design_links",
+       "type": "repeatable",
+       "minItems": 1,
+       "columns": [
+        {
+         "key": "url",
+         "type": "short_text",
+         "maxLength": 500,
+         "noAiDraft": true
+        },
+        {
+         "key": "kind",
+         "type": "choice",
+         "choices": {
+          "list": "design_link_kind"
+         }
+        },
+        {
+         "key": "screen",
+         "type": "short_text",
+         "maxLength": 20
+        }
+       ]
+      },
+      {
+       "key": "interaction",
+       "type": "long_text"
+      },
+      {
+       "key": "responsive",
+       "type": "multi_choice",
+       "choices": {
+        "list": "screen_size"
+       },
+       "required": true
+      },
+      {
+       "key": "accessibility_target",
+       "type": "choice",
+       "choices": {
+        "list": "accessibility_target"
+       },
+       "required": true
+      },
+      {
+       "key": "accessibility_notes",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "design_system",
+       "type": "long_text"
+      },
+      {
+       "key": "ux_feedback",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "source",
+         "type": "short_text"
+        },
+        {
+         "key": "finding",
+         "type": "long_text",
+         "maxLength": 2000
+        },
+        {
+         "key": "decision",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "open_questions",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "question",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "asked_of",
+         "type": "short_text",
+         "noAiDraft": true
+        },
+        {
+         "key": "answer",
+         "type": "long_text",
+         "maxLength": 2000,
+         "noAiDraft": true
+        },
+        {
+         "key": "state",
+         "type": "choice",
+         "choices": {
+          "list": "question_state"
+         }
+        },
+        {
+         "key": "blocking",
+         "type": "boolean"
+        }
+       ]
+      },
+      {
+       "key": "attachments",
+       "type": "attachments"
+      }
+     ],
+     "checks": [
+      {
+       "id": "feature_not_approved",
+       "severity": "error",
+       "field": "feature",
+       "when": [
+        {
+         "linkedNotApproved": "feature"
+        }
+       ]
+      },
+      {
+       "id": "story_not_in_feature",
+       "severity": "error",
+       "field": "covered_stories",
+       "when": [
+        {
+         "notInOptions": "covered_stories"
+        }
+       ]
+      },
+      {
+       "id": "story_without_screen",
+       "severity": "error",
+       "field": "screens",
+       "when": [
+        {
+         "choicesNotInColumn": "covered_stories",
+         "table": {
+          "field": "screens",
+          "column": "stories"
+         }
+        }
+       ]
+      },
+      {
+       "id": "screen_story_not_covered",
+       "severity": "error",
+       "field": "screens",
+       "when": [
+        {
+         "columnChoicesNotIn": {
+          "field": "screens",
+          "column": "stories"
+         },
+         "source": "covered_stories"
+        }
+       ]
+      },
+      {
+       "id": "link_not_https",
+       "severity": "error",
+       "field": "design_links",
+       "when": [
+        {
+         "anyRow": "design_links",
+         "where": [
+          {
+           "notHttps": "url"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "link_unreachable",
+       "severity": "warning",
+       "field": "design_links",
+       "when": [
+        {
+         "linkUnreachable": {
+          "field": "design_links",
+          "column": "url"
+         }
+        }
+       ]
+      },
+      {
+       "id": "screen_without_story",
+       "severity": "warning",
+       "field": "screens",
+       "when": [
+        {
+         "anyRow": "screens",
+         "where": [
+          {
+           "empty": "stories"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "technical_spec",
+     "version": 1,
+     "codePrefix": "TS",
+     "fields": [
+      {
+       "key": "feature",
+       "type": "link",
+       "target": "feature",
+       "many": false,
+       "required": true
+      },
+      {
+       "key": "context",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "architecture",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "components",
+       "type": "repeatable",
+       "minItems": 1,
+       "columns": [
+        {
+         "key": "id",
+         "type": "auto_id",
+         "prefix": "CMP"
+        },
+        {
+         "key": "component",
+         "type": "short_text"
+        },
+        {
+         "key": "responsibility",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "requirements",
+         "type": "multi_choice",
+         "choices": {
+          "derived": "feature_spec_requirements"
+         }
+        }
+       ]
+      },
+      {
+       "key": "interfaces",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "name",
+         "type": "short_text"
+        },
+        {
+         "key": "direction",
+         "type": "choice",
+         "choices": {
+          "list": "interface_direction"
+         }
+        },
+        {
+         "key": "protocol",
+         "type": "short_text",
+         "maxLength": 60
+        },
+        {
+         "key": "owner",
+         "type": "short_text",
+         "noAiDraft": true
+        }
+       ]
+      },
+      {
+       "key": "data_model",
+       "type": "long_text"
+      },
+      {
+       "key": "security",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "performance",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "measure",
+         "type": "short_text"
+        },
+        {
+         "key": "target",
+         "type": "short_text"
+        }
+       ]
+      },
+      {
+       "key": "observability",
+       "type": "long_text"
+      },
+      {
+       "key": "constraints",
+       "type": "long_text"
+      },
+      {
+       "key": "decisions",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "id",
+         "type": "auto_id",
+         "prefix": "DEC"
+        },
+        {
+         "key": "decision",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "reason",
+         "type": "long_text",
+         "maxLength": 2000
+        },
+        {
+         "key": "alternatives",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "risks",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "risk",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "impact",
+         "type": "choice",
+         "choices": {
+          "list": "risk_impact"
+         }
+        },
+        {
+         "key": "mitigation",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "open_questions",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "question",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "asked_of",
+         "type": "short_text",
+         "noAiDraft": true
+        },
+        {
+         "key": "answer",
+         "type": "long_text",
+         "maxLength": 2000,
+         "noAiDraft": true
+        },
+        {
+         "key": "state",
+         "type": "choice",
+         "choices": {
+          "list": "question_state"
+         }
+        },
+        {
+         "key": "blocking",
+         "type": "boolean"
+        }
+       ]
+      },
+      {
+       "key": "attachments",
+       "type": "attachments"
+      }
+     ],
+     "checks": [
+      {
+       "id": "feature_not_approved",
+       "severity": "error",
+       "field": "feature",
+       "when": [
+        {
+         "linkedNotApproved": "feature"
+        }
+       ]
+      },
+      {
+       "id": "spec_not_approved",
+       "severity": "error",
+       "field": "feature",
+       "when": [
+        {
+         "empty": "@feature_spec_requirements"
+        }
+       ]
+      },
+      {
+       "id": "requirement_without_component",
+       "severity": "error",
+       "field": "components",
+       "when": [
+        {
+         "choicesNotInColumn": "@feature_spec_requirements",
+         "table": {
+          "field": "components",
+          "column": "requirements"
+         }
+        }
+       ]
+      },
+      {
+       "id": "requirement_not_in_spec",
+       "severity": "error",
+       "field": "components",
+       "when": [
+        {
+         "columnChoicesNotIn": {
+          "field": "components",
+          "column": "requirements"
+         },
+         "source": "@feature_spec_requirements"
+        }
+       ]
+      },
+      {
+       "id": "high_risk_no_mitigation",
+       "severity": "error",
+       "field": "risks",
+       "when": [
+        {
+         "anyRow": "risks",
+         "where": [
+          {
+           "equals": "impact",
+           "value": "high"
+          },
+          {
+           "empty": "mitigation"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "blocking_question_open",
+       "severity": "error",
+       "field": "open_questions",
+       "when": [
+        {
+         "anyRow": "open_questions",
+         "where": [
+          {
+           "equals": "blocking",
+           "value": true
+          },
+          {
+           "in": "state",
+           "values": [
+            "open",
+            null
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "security_too_short",
+       "severity": "warning",
+       "field": "security",
+       "when": [
+        {
+         "fewerWords": "security",
+         "min": 20
+        }
+       ]
+      },
+      {
+       "id": "interface_without_owner",
+       "severity": "warning",
+       "field": "interfaces",
+       "when": [
+        {
+         "anyRow": "interfaces",
+         "where": [
+          {
+           "empty": "owner"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "development_preparation",
+     "version": 1,
+     "codePrefix": "DP",
+     "fields": [
+      {
+       "key": "story",
+       "type": "link",
+       "target": "user_story",
+       "many": false,
+       "required": true
+      },
+      {
+       "key": "approach",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "tasks",
+       "type": "repeatable",
+       "minItems": 1,
+       "total": "estimate",
+       "columns": [
+        {
+         "key": "id",
+         "type": "auto_id",
+         "prefix": "TSK"
+        },
+        {
+         "key": "task",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "kind",
+         "type": "choice",
+         "choices": {
+          "list": "task_kind"
+         }
+        },
+        {
+         "key": "component",
+         "type": "choice",
+         "choices": {
+          "derived": "story_tech_components"
+         }
+        },
+        {
+         "key": "estimate",
+         "type": "number",
+         "min": 0,
+         "max": 1000,
+         "noAiDraft": true
+        }
+       ]
+      },
+      {
+       "key": "branch",
+       "type": "short_text",
+       "maxLength": 120,
+       "required": true,
+       "noAiDraft": true
+      },
+      {
+       "key": "configuration",
+       "type": "long_text"
+      },
+      {
+       "key": "environments",
+       "type": "multi_choice",
+       "choices": {
+        "tenantList": "environments"
+       }
+      },
+      {
+       "key": "feature_flags",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "flag",
+         "type": "short_text",
+         "maxLength": 80
+        },
+        {
+         "key": "purpose",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "default",
+         "type": "boolean"
+        }
+       ]
+      },
+      {
+       "key": "quality",
+       "type": "long_text"
+      },
+      {
+       "key": "definition_of_done",
+       "type": "checklist",
+       "items": {
+        "tenantList": "definition_of_done"
+       }
+      },
+      {
+       "key": "dod_exceptions",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "item",
+         "type": "choice",
+         "choices": {
+          "tenantList": "definition_of_done"
+         }
+        },
+        {
+         "key": "reason",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "dod_additions",
+       "type": "list",
+       "maxLength": 200,
+       "maxItems": 20
+      },
+      {
+       "key": "dependencies",
+       "type": "long_text"
+      },
+      {
+       "key": "open_questions",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "question",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "asked_of",
+         "type": "short_text",
+         "noAiDraft": true
+        },
+        {
+         "key": "answer",
+         "type": "long_text",
+         "maxLength": 2000,
+         "noAiDraft": true
+        },
+        {
+         "key": "state",
+         "type": "choice",
+         "choices": {
+          "list": "question_state"
+         }
+        },
+        {
+         "key": "blocking",
+         "type": "boolean"
+        }
+       ]
+      },
+      {
+       "key": "attachments",
+       "type": "attachments"
+      }
+     ],
+     "checks": [
+      {
+       "id": "story_not_approved",
+       "severity": "error",
+       "field": "story",
+       "when": [
+        {
+         "linkedNotApproved": "story"
+        }
+       ]
+      },
+      {
+       "id": "tech_spec_not_approved",
+       "severity": "error",
+       "field": "story",
+       "when": [
+        {
+         "empty": "@story_tech_components"
+        }
+       ]
+      },
+      {
+       "id": "task_estimate",
+       "severity": "error",
+       "field": "tasks",
+       "when": [
+        {
+         "anyRow": "tasks",
+         "where": [
+          {
+           "emptyOrAbove": "estimate",
+           "max": 40
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "component_not_in_spec",
+       "severity": "error",
+       "field": "tasks",
+       "when": [
+        {
+         "columnChoicesNotIn": {
+          "field": "tasks",
+          "column": "component"
+         },
+         "source": "@story_tech_components"
+        }
+       ]
+      },
+      {
+       "id": "done_unexplained",
+       "severity": "error",
+       "field": "definition_of_done",
+       "when": [
+        {
+         "checklistUnexplained": "definition_of_done",
+         "reasons": {
+          "field": "dod_exceptions",
+          "column": "item",
+          "reason": "reason"
+         }
+        }
+       ]
+      },
+      {
+       "id": "blocking_question_open",
+       "severity": "error",
+       "field": "open_questions",
+       "when": [
+        {
+         "anyRow": "open_questions",
+         "where": [
+          {
+           "equals": "blocking",
+           "value": true
+          },
+          {
+           "in": "state",
+           "values": [
+            "open",
+            null
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "component_without_task",
+       "severity": "warning",
+       "field": "tasks",
+       "when": [
+        {
+         "choicesNotInColumn": "@story_tech_components",
+         "table": {
+          "field": "tasks",
+          "column": "component"
+         }
+        }
+       ]
+      },
+      {
+       "id": "branch_pattern",
+       "severity": "warning",
+       "field": "branch",
+       "when": [
+        {
+         "breaksPattern": "branch"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "test_strategy",
+     "version": 1,
+     "codePrefix": "TP",
+     "fields": [
+      {
+       "key": "feature",
+       "type": "link",
+       "target": "feature",
+       "many": false,
+       "required": true
+      },
+      {
+       "key": "objectives",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "levels",
+       "type": "multi_choice",
+       "choices": {
+        "list": "test_level"
+       },
+       "required": true
+      },
+      {
+       "key": "environments",
+       "type": "multi_choice",
+       "choices": {
+        "tenantList": "environments"
+       },
+       "required": true
+      },
+      {
+       "key": "test_data",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "test_cases",
+       "type": "repeatable",
+       "minItems": 1,
+       "columns": [
+        {
+         "key": "id",
+         "type": "auto_id",
+         "prefix": "TC"
+        },
+        {
+         "key": "title",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "story",
+         "type": "choice",
+         "choices": {
+          "derived": "feature_stories"
+         }
+        },
+        {
+         "key": "criterion",
+         "type": "choice",
+         "choices": {
+          "derived": "feature_story_criteria"
+         }
+        },
+        {
+         "key": "kind",
+         "type": "choice",
+         "choices": {
+          "list": "test_case_kind"
+         }
+        },
+        {
+         "key": "steps",
+         "type": "long_text",
+         "maxLength": 4000
+        },
+        {
+         "key": "expected",
+         "type": "long_text",
+         "maxLength": 2000
+        },
+        {
+         "key": "priority",
+         "type": "choice",
+         "choices": {
+          "list": "priority"
+         }
+        },
+        {
+         "key": "automate",
+         "type": "boolean"
+        }
+       ]
+      },
+      {
+       "key": "regression",
+       "type": "long_text"
+      },
+      {
+       "key": "non_functional",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "measure",
+         "type": "choice",
+         "choices": {
+          "derived": "feature_performance_targets"
+         }
+        },
+        {
+         "key": "target",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "how",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "entry_criteria",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "exit_criteria",
+       "type": "long_text",
+       "required": true
+      },
+      {
+       "key": "risks",
+       "type": "repeatable",
+       "columns": [
+        {
+         "key": "risk",
+         "type": "short_text",
+         "maxLength": 300
+        },
+        {
+         "key": "mitigation",
+         "type": "short_text",
+         "maxLength": 300
+        }
+       ]
+      },
+      {
+       "key": "attachments",
+       "type": "attachments"
+      }
+     ],
+     "checks": [
+      {
+       "id": "feature_not_approved",
+       "severity": "error",
+       "field": "feature",
+       "when": [
+        {
+         "linkedNotApproved": "feature"
+        }
+       ]
+      },
+      {
+       "id": "no_approved_story",
+       "severity": "error",
+       "field": "feature",
+       "when": [
+        {
+         "empty": "@feature_story_criteria"
+        }
+       ]
+      },
+      {
+       "id": "criterion_without_case",
+       "severity": "error",
+       "field": "test_cases",
+       "when": [
+        {
+         "choicesNotInColumn": "@feature_story_criteria",
+         "table": {
+          "field": "test_cases",
+          "column": "criterion"
+         }
+        }
+       ]
+      },
+      {
+       "id": "criterion_not_offered",
+       "severity": "error",
+       "field": "test_cases",
+       "when": [
+        {
+         "columnChoicesNotIn": {
+          "field": "test_cases",
+          "column": "criterion"
+         },
+         "source": "@feature_story_criteria"
+        }
+       ]
+      },
+      {
+       "id": "criterion_other_story",
+       "severity": "error",
+       "field": "test_cases",
+       "when": [
+        {
+         "anyRow": "test_cases",
+         "where": [
+          {
+           "notUnder": [
+            "criterion",
+            "story"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "case_incomplete",
+       "severity": "error",
+       "field": "test_cases",
+       "when": [
+        {
+         "anyRow": "test_cases",
+         "where": [
+          {
+           "anyEmpty": [
+            "steps",
+            "expected"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "few_negative_cases",
+       "severity": "warning",
+       "field": "test_cases",
+       "when": [
+        {
+         "shareBelow": 0.5,
+         "source": "@feature_stories",
+         "table": {
+          "field": "test_cases",
+          "column": "story"
+         },
+         "where": [
+          {
+           "equals": "kind",
+           "value": "negative"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "target_untested",
+       "severity": "warning",
+       "field": "non_functional",
+       "when": [
+        {
+         "choicesNotInColumn": "@feature_performance_targets",
+         "table": {
+          "field": "non_functional",
+          "column": "measure"
+         }
+        }
+       ]
+      }
+     ]
     }
    ],
    "choiceLists": {
@@ -2529,6 +3877,51 @@
      "USD",
      "GBP",
      "CHF"
+    ],
+    "design_link_kind": [
+     "wireframe",
+     "mockup",
+     "prototype",
+     "other"
+    ],
+    "screen_size": [
+     "phone",
+     "tablet",
+     "desktop"
+    ],
+    "accessibility_target": [
+     "wcag22_aa",
+     "wcag22_aaa",
+     "other"
+    ],
+    "interface_direction": [
+     "in",
+     "out"
+    ],
+    "risk_impact": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "task_kind": [
+     "development",
+     "test",
+     "devops",
+     "documentation"
+    ],
+    "test_level": [
+     "unit",
+     "integration",
+     "end_to_end",
+     "performance",
+     "security",
+     "accessibility",
+     "user_acceptance"
+    ],
+    "test_case_kind": [
+     "functional",
+     "negative",
+     "edge"
     ]
    }
   },
@@ -2777,6 +4170,34 @@
      {
       "key": "fits_sprint"
      }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
     ]
    },
    "linkable": {},
@@ -2813,6 +4234,7 @@
     "epic"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/approvers": {
    "ruleSetVersion": 2,
    "steps": [
@@ -2837,7 +4259,6 @@
     "Alice Martin"
    ]
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/ai": {
    "available": true,
    "reason": null,
@@ -2849,21 +4270,13 @@
     "paused": false
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
-   "item": {
-    "id": "c8ceb382-b3ef-4655-83b8-761160382409",
-    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-    "code": "BR-0001",
-    "title": "Mobile account opening",
-    "stage": "business_request",
-    "status": "draft"
-   },
-   "up": [],
-   "down": [],
-   "code": {},
-   "links": [],
-   "uncovered": null,
-   "canEdit": true
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/code-links": {
    "mapped": true,
@@ -2876,18 +4289,34 @@
    "links": [],
    "canLink": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/trace": {
+   "item": {
+    "id": "c8ceb382-b3ef-4655-83b8-761160382409",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "BR-0001",
+    "title": "Mobile account opening",
+    "stage": "business_request",
+    "status": "draft"
+   },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": null,
+   "uncoveredRequirements": null,
+   "up": [],
+   "down": [],
+   "code": {},
+   "designs": null,
+   "storiesWithoutDesign": null,
+   "links": [],
+   "uncovered": null,
+   "canEdit": true
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/records": {
    "direct": [],
    "inherited": [],
    "canEdit": true
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/github": {
-   "mapped": true,
-   "repository": "acme-bank/delivery-docs",
-   "approvedVersion": null,
-   "published": null,
-   "job": null,
-   "canRetry": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/c8ceb382-b3ef-4655-83b8-761160382409/reviews": {
    "versionNumber": 1,
@@ -3142,6 +4571,34 @@
      {
       "key": "fits_sprint"
      }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
     ]
    },
    "linkable": {
@@ -3205,7 +4662,49 @@
     "administer"
    ],
    "startable": [
-    "user_story"
+    "user_story",
+    "ux_ui_design",
+    "technical_spec",
+    "test_strategy"
+   ]
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "needed": 1,
+     "afterPrevious": false,
+     "approvers": []
+    },
+    {
+     "position": 2,
+     "role": "tech_lead",
+     "userId": null,
+     "needed": 1,
+     "afterPrevious": true,
+     "approvers": []
+    }
+   ],
+   "problems": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "reason": "ONLY_AUTHORS"
+    },
+    {
+     "position": 2,
+     "role": "tech_lead",
+     "userId": null,
+     "reason": "ONLY_AUTHORS"
+    }
+   ],
+   "askNames": [
+    "Alice Martin"
    ]
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/azure-devops": {
@@ -3247,46 +4746,36 @@
      }
     },
     "createdAt": "2026-12-22T09:37:04.729Z"
-   }
+   },
+   "tasks": null,
+   "lastTasksSend": null
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/comments": [],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/approvers": {
-   "ruleSetVersion": 2,
-   "steps": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "needed": 1,
-     "afterPrevious": false,
-     "approvers": []
-    },
-    {
-     "position": 2,
-     "role": "tech_lead",
-     "userId": null,
-     "needed": 1,
-     "afterPrevious": true,
-     "approvers": []
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": 1,
+   "published": {
+    "version": 1,
+    "path": "docs/projects/mob/03-features/FE-0001.md",
+    "url": "https://github.com/acme-bank/delivery-docs/blob/main/docs/projects/mob/03-features/FE-0001.md",
+    "method": "pull_request",
+    "publishedAt": "2026-12-22T12:58:14.724Z",
+    "pull": {
+     "number": 8,
+     "url": "https://github.com/acme-bank/delivery-docs/pull/8",
+     "state": "open"
     }
-   ],
-   "problems": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "reason": "ONLY_AUTHORS"
-    },
-    {
-     "position": 2,
-     "role": "tech_lead",
-     "userId": null,
-     "reason": "NOBODY"
-    }
-   ],
-   "askNames": [
-    "Alice Martin"
-   ]
+   },
+   "job": {
+    "id": "4f107f66-2a89-4311-805f-efc99a44f4ec",
+    "status": "succeeded",
+    "errorCode": null,
+    "errorMessage": null,
+    "attempts": 1,
+    "nextRunAt": "2026-12-22T12:58:12.470Z",
+    "updatedAt": "2026-12-22T12:58:14.727Z"
+   },
+   "canRetry": true
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/code-links": {
    "mapped": true,
@@ -3352,32 +4841,28 @@
    ],
    "canLink": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/github": {
-   "mapped": true,
-   "repository": "acme-bank/delivery-docs",
-   "approvedVersion": 1,
-   "published": {
-    "version": 1,
-    "path": "docs/projects/mob/03-features/FE-0001.md",
-    "url": "https://github.com/acme-bank/delivery-docs/blob/main/docs/projects/mob/03-features/FE-0001.md",
-    "method": "pull_request",
-    "publishedAt": "2026-12-22T12:58:14.724Z",
-    "pull": {
-     "number": 8,
-     "url": "https://github.com/acme-bank/delivery-docs/pull/8",
-     "state": "open"
-    }
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
+   "versionNumber": 1,
+   "status": "approved",
+   "round": null,
+   "ruleSetVersion": null,
+   "reasons": {
+    "approve": false,
+    "request_changes": true,
+    "reject": true
    },
-   "job": {
-    "id": "4f107f66-2a89-4311-805f-efc99a44f4ec",
-    "status": "succeeded",
-    "errorCode": null,
-    "errorMessage": null,
-    "attempts": 1,
-    "nextRunAt": "2026-12-22T12:58:12.470Z",
-    "updatedAt": "2026-12-22T12:58:14.727Z"
-   },
-   "canRetry": true
+   "steps": [],
+   "reviewers": [],
+   "me": {
+    "canDecide": false,
+    "dueAt": null,
+    "canInvite": false
+   }
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/trace": {
    "item": {
@@ -3388,6 +4873,19 @@
     "stage": "feature",
     "status": "approved"
    },
+   "criteriaWithoutCase": [],
+   "requirementsWithoutComponent": [
+    {
+     "specId": "e03b6252-6d87-4fc8-9f55-b01540fb41c1",
+     "specCode": "FS-0001",
+     "ref": "FS-0001/FR-02",
+     "text": "Compare a selfie with the ID photo"
+    }
+   ],
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": null,
+   "uncoveredRequirements": null,
    "up": [
     {
      "id": "40b78bed-734a-4f4e-9972-4b24c8122297",
@@ -3420,12 +4918,91 @@
      "children": []
     },
     {
+     "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "TP-0001",
+     "title": "Tests du contrôle d’identité",
+     "stage": "test_strategy",
+     "status": "draft",
+     "parts": {
+      "kind": "test_cases",
+      "count": 2
+     },
+     "children": []
+    },
+    {
+     "id": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "TS-0001",
+     "title": "ID check service",
+     "stage": "technical_spec",
+     "status": "approved",
+     "parts": {
+      "kind": "components",
+      "count": 1
+     },
+     "children": []
+    },
+    {
      "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
      "code": "US-0001",
      "title": "Scan my ID card",
      "stage": "user_story",
+     "status": "approved",
+     "children": [
+      {
+       "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "DP-0001",
+       "title": "Plan pour l’envoi de pièce",
+       "stage": "development_preparation",
+       "status": "draft",
+       "parts": {
+        "kind": "tasks",
+        "count": 1
+       },
+       "children": []
+      },
+      {
+       "id": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "DP-0002",
+       "title": "Plan pour l’envoi de pièce",
+       "stage": "development_preparation",
+       "status": "draft",
+       "parts": {
+        "kind": "tasks",
+        "count": 1
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "UX-0001",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
      "status": "draft",
+     "parts": {
+      "kind": "screens",
+      "count": 2
+     },
+     "children": []
+    },
+    {
+     "id": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "UX-0002",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
+     "status": "draft",
+     "parts": {
+      "kind": "screens",
+      "count": 2
+     },
      "children": []
     }
    ],
@@ -3480,6 +5057,15 @@
      }
     ]
    },
+   "designs": null,
+   "storiesWithoutDesign": [
+    {
+     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "code": "US-0001",
+     "title": "Scan my ID card",
+     "featureId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d"
+    }
+   ],
    "links": [
     {
      "id": "9c555549-1324-448f-a035-c76eb72cdda7",
@@ -3505,30 +5091,7 @@
    ],
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/reviews": {
-   "versionNumber": 1,
-   "status": "approved",
-   "round": null,
-   "ruleSetVersion": null,
-   "reasons": {
-    "approve": false,
-    "request_changes": true,
-    "reject": true
-   },
-   "steps": [],
-   "reviewers": [],
-   "me": {
-    "canDecide": false,
-    "dueAt": null,
-    "canInvite": false
-   }
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/findings": [],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/records": {
-   "direct": [],
-   "inherited": [],
-   "canEdit": true
-  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ee1a10e8-739e-449e-935c-b5dc7aad7b9d/ai/suggestions": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551": {
    "item": {
@@ -3537,7 +5100,7 @@
     "stage": "user_story",
     "code": "US-0001",
     "title": "Scan my ID card",
-    "status": "draft",
+    "status": "approved",
     "blockedReason": null,
     "blockedAt": null,
     "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
@@ -3548,7 +5111,7 @@
    "version": {
     "id": "532a1add-2274-43b9-ac5c-41c68a1eaa24",
     "number": 1,
-    "status": "draft",
+    "status": "approved",
     "submittedAt": null,
     "formKey": "user_story",
     "formVersion": 1,
@@ -3562,7 +5125,17 @@
      "requirements": [
       "FS-0001/FR-01"
      ],
-     "parent_feature": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d"
+     "parent_feature": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "acceptance_criteria": [
+      {
+       "then": "the card is read",
+       "when": "I upload a photo of it",
+       "given": "a valid ID card"
+      },
+      {
+       "text": "An expired card is refused with a clear message"
+      }
+     ]
     },
     "revision": 4,
     "updatedAt": "2026-12-22T01:57:30.974Z"
@@ -3799,6 +5372,34 @@
      {
       "key": "fits_sprint"
      }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
     ]
    },
    "linkable": {
@@ -3846,19 +5447,19 @@
     ]
    },
    "files": [],
-   "canEdit": true,
+   "canEdit": false,
    "moves": {
-    "submit": true,
+    "submit": false,
     "withdraw": false,
-    "reopen": false,
+    "reopen": true,
     "block": true
    },
    "versions": [
     {
      "number": 1,
-     "status": "draft",
+     "status": "approved",
      "submittedAt": null,
-     "decidedAt": null,
+     "decidedAt": "2026-12-23T22:33:52.899Z",
      "createdAt": "2026-12-21T14:05:27.060Z"
     }
    ],
@@ -3873,33 +5474,11 @@
     "export",
     "administer"
    ],
-   "startable": []
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
-   "ruleSetVersion": 2,
-   "steps": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "needed": 1,
-     "afterPrevious": false,
-     "approvers": []
-    }
-   ],
-   "problems": [
-    {
-     "position": 1,
-     "role": "product_owner",
-     "userId": null,
-     "reason": "ONLY_AUTHORS"
-    }
-   ],
-   "askNames": [
-    "Alice Martin"
+   "startable": [
+    "development_preparation"
    ]
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/comments": [],
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/azure-devops": {
    "mapped": true,
    "reference": null,
@@ -3908,15 +5487,9 @@
     "errorCode": "NO_HANDLER",
     "createdAt": "2026-12-22T07:55:22.623Z"
    },
-   "proposal": null
-  },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/github": {
-   "mapped": true,
-   "repository": "acme-bank/delivery-docs",
-   "approvedVersion": null,
-   "published": null,
-   "job": null,
-   "canRetry": true
+   "proposal": null,
+   "tasks": null,
+   "lastTasksSend": null
   },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/code-links": {
    "mapped": true,
@@ -3943,6 +5516,38 @@
    ],
    "canLink": true
   },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "needed": 1,
+     "afterPrevious": false,
+     "approvers": []
+    }
+   ],
+   "problems": [
+    {
+     "position": 1,
+     "role": "product_owner",
+     "userId": null,
+     "reason": "ONLY_AUTHORS"
+    }
+   ],
+   "askNames": [
+    "Alice Martin"
+   ]
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": 1,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
   "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/trace": {
    "item": {
     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
@@ -3950,8 +5555,740 @@
     "code": "US-0001",
     "title": "Scan my ID card",
     "stage": "user_story",
-    "status": "draft"
+    "status": "approved"
    },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": [
+    {
+     "id": "AC-1",
+     "text": "a valid ID card / I upload a photo of it / the card is read",
+     "cases": [
+      {
+       "itemId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+       "itemCode": "TP-0001",
+       "status": "draft",
+       "id": "TC-02",
+       "title": "[fake] Upload a valid ID card",
+       "kind": "functional",
+       "toReview": false
+      }
+     ]
+    },
+    {
+     "id": "AC-2",
+     "text": "An expired card is refused with a clear message",
+     "cases": [
+      {
+       "itemId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+       "itemCode": "TP-0001",
+       "status": "draft",
+       "id": "TC-01",
+       "title": "Carte expirée",
+       "kind": "negative",
+       "toReview": false
+      }
+     ]
+    }
+   ],
+   "casesToReview": null,
+   "uncoveredRequirements": null,
+   "up": [
+    {
+     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "FE-0001",
+     "title": "Identity check",
+     "stage": "feature",
+     "status": "approved",
+     "children": [
+      {
+       "id": "40b78bed-734a-4f4e-9972-4b24c8122297",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "EP-0001",
+       "title": "Digital onboarding",
+       "stage": "epic",
+       "status": "approved",
+       "children": [
+        {
+         "id": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
+         "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+         "code": "BR-0027",
+         "title": "Open an account without a branch",
+         "stage": "business_request",
+         "status": "approved",
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "down": [
+    {
+     "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "DP-0001",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft",
+     "parts": {
+      "kind": "tasks",
+      "count": 1
+     },
+     "children": []
+    },
+    {
+     "id": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "DP-0002",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft",
+     "parts": {
+      "kind": "tasks",
+      "count": 1
+     },
+     "children": []
+    }
+   ],
+   "code": {
+    "ee1a10e8-739e-449e-935c-b5dc7aad7b9d": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 2,
+      "branch": "feature/fe-0001-api-client",
+      "title": "Card limits API client",
+      "state": "merged",
+      "url": "https://github.com/acme-bank/mobile-app/pull/2"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 1,
+      "branch": "feature/fe-0001-card-limits",
+      "title": "FE-0001: card limits screen",
+      "state": "open",
+      "url": "https://github.com/acme-bank/mobile-app/pull/1"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-card-limits",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-card-limits"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-api-client",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-api-client"
+     }
+    ],
+    "618a1d54-1cb5-47ed-850e-59a1d034b551": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "spike/us-0001-identity-check",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/spike/us-0001-identity-check"
+     }
+    ]
+   },
+   "designs": [
+    {
+     "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "code": "UX-0001",
+     "title": "Identity check screens",
+     "status": "draft",
+     "screens": [
+      {
+       "id": "SCR-01",
+       "screen": "ID scan",
+       "purpose": "Scan the front of the ID card"
+      }
+     ],
+     "links": [
+      {
+       "url": "https://www.figma.com/file/abc",
+       "kind": "prototype",
+       "screen": "SCR-01"
+      },
+      {
+       "url": "https://designs.invalid/old",
+       "kind": "mockup",
+       "screen": null
+      }
+     ]
+    },
+    {
+     "id": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "code": "UX-0002",
+     "title": "Identity check screens",
+     "status": "draft",
+     "screens": [
+      {
+       "id": "SCR-01",
+       "screen": "ID scan",
+       "purpose": "Scan the front of the ID card"
+      }
+     ],
+     "links": [
+      {
+       "url": "https://www.figma.com/file/abc",
+       "kind": "prototype",
+       "screen": "SCR-01"
+      },
+      {
+       "url": "https://designs.invalid/old",
+       "kind": "mockup",
+       "screen": null
+      }
+     ]
+    }
+   ],
+   "storiesWithoutDesign": null,
+   "links": [],
+   "uncovered": null,
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
+   "versionNumber": 1,
+   "status": "approved",
+   "round": null,
+   "ruleSetVersion": null,
+   "reasons": {
+    "approve": false,
+    "request_changes": true,
+    "reject": true
+   },
+   "steps": [],
+   "reviewers": [],
+   "me": {
+    "canDecide": false,
+    "dueAt": null,
+    "canInvite": false
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0": {
+   "item": {
+    "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "ux_ui_design",
+    "code": "UX-0001",
+    "title": "Identity check screens",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-23T22:34:11.400Z",
+    "updatedAt": "2026-12-23T22:34:11.474Z"
+   },
+   "version": {
+    "id": "3bbf8551-0abe-4005-a5d5-0adbb760eaa7",
+    "number": 1,
+    "status": "draft",
+    "submittedAt": null,
+    "formKey": "ux_ui_design",
+    "formVersion": 1,
+    "contentLanguage": "en",
+    "contributorIds": [],
+    "tags": [],
+    "data": {
+     "feature": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "screens": [
+      {
+       "id": "SCR-01",
+       "screen": "ID scan",
+       "purpose": "Scan the front of the ID card",
+       "stories": [
+        "US-0001"
+       ]
+      },
+      {
+       "id": "SCR-02",
+       "screen": "Help"
+      }
+     ],
+     "personas": [
+      {
+       "need": "Open an account on a phone",
+       "persona": "First-time customer"
+      }
+     ],
+     "responsive": [
+      "phone"
+     ],
+     "design_links": [
+      {
+       "url": "https://www.figma.com/file/abc",
+       "kind": "prototype",
+       "screen": "SCR-01"
+      },
+      {
+       "url": "https://designs.invalid/old",
+       "kind": "mockup"
+      }
+     ],
+     "covered_stories": [
+      "US-0001"
+     ],
+     "accessibility_target": "wcag22_aa"
+    },
+    "revision": 2,
+    "updatedAt": "2026-12-23T22:34:11.471Z"
+   },
+   "form": {
+    "key": "ux_ui_design",
+    "version": 1,
+    "codePrefix": "UX",
+    "fields": [
+     {
+      "key": "feature",
+      "type": "link",
+      "target": "feature",
+      "many": false,
+      "required": true
+     },
+     {
+      "key": "covered_stories",
+      "type": "derived_choice",
+      "source": "feature_stories",
+      "many": true,
+      "allowOther": false,
+      "minItems": 1
+     },
+     {
+      "key": "personas",
+      "type": "repeatable",
+      "minItems": 1,
+      "columns": [
+       {
+        "key": "persona",
+        "type": "short_text"
+       },
+       {
+        "key": "need",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "user_journeys",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "navigation",
+      "type": "long_text"
+     },
+     {
+      "key": "screens",
+      "type": "repeatable",
+      "minItems": 1,
+      "columns": [
+       {
+        "key": "id",
+        "type": "auto_id",
+        "prefix": "SCR"
+       },
+       {
+        "key": "screen",
+        "type": "short_text"
+       },
+       {
+        "key": "purpose",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "stories",
+        "type": "multi_choice",
+        "choices": {
+         "options": "covered_stories"
+        }
+       }
+      ]
+     },
+     {
+      "key": "design_links",
+      "type": "repeatable",
+      "minItems": 1,
+      "columns": [
+       {
+        "key": "url",
+        "type": "short_text",
+        "maxLength": 500,
+        "noAiDraft": true
+       },
+       {
+        "key": "kind",
+        "type": "choice",
+        "choices": {
+         "list": "design_link_kind"
+        }
+       },
+       {
+        "key": "screen",
+        "type": "short_text",
+        "maxLength": 20
+       }
+      ]
+     },
+     {
+      "key": "interaction",
+      "type": "long_text"
+     },
+     {
+      "key": "responsive",
+      "type": "multi_choice",
+      "choices": {
+       "list": "screen_size"
+      },
+      "required": true
+     },
+     {
+      "key": "accessibility_target",
+      "type": "choice",
+      "choices": {
+       "list": "accessibility_target"
+      },
+      "required": true
+     },
+     {
+      "key": "accessibility_notes",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "design_system",
+      "type": "long_text"
+     },
+     {
+      "key": "ux_feedback",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "source",
+        "type": "short_text"
+       },
+       {
+        "key": "finding",
+        "type": "long_text",
+        "maxLength": 2000
+       },
+       {
+        "key": "decision",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "open_questions",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "question",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "asked_of",
+        "type": "short_text",
+        "noAiDraft": true
+       },
+       {
+        "key": "answer",
+        "type": "long_text",
+        "maxLength": 2000,
+        "noAiDraft": true
+       },
+       {
+        "key": "state",
+        "type": "choice",
+        "choices": {
+         "list": "question_state"
+        }
+       },
+       {
+        "key": "blocking",
+        "type": "boolean"
+       }
+      ]
+     },
+     {
+      "key": "attachments",
+      "type": "attachments"
+     }
+    ],
+    "checks": [
+     {
+      "id": "feature_not_approved",
+      "severity": "error",
+      "field": "feature",
+      "when": [
+       {
+        "linkedNotApproved": "feature"
+       }
+      ]
+     },
+     {
+      "id": "story_not_in_feature",
+      "severity": "error",
+      "field": "covered_stories",
+      "when": [
+       {
+        "notInOptions": "covered_stories"
+       }
+      ]
+     },
+     {
+      "id": "story_without_screen",
+      "severity": "error",
+      "field": "screens",
+      "when": [
+       {
+        "choicesNotInColumn": "covered_stories",
+        "table": {
+         "field": "screens",
+         "column": "stories"
+        }
+       }
+      ]
+     },
+     {
+      "id": "screen_story_not_covered",
+      "severity": "error",
+      "field": "screens",
+      "when": [
+       {
+        "columnChoicesNotIn": {
+         "field": "screens",
+         "column": "stories"
+        },
+        "source": "covered_stories"
+       }
+      ]
+     },
+     {
+      "id": "link_not_https",
+      "severity": "error",
+      "field": "design_links",
+      "when": [
+       {
+        "anyRow": "design_links",
+        "where": [
+         {
+          "notHttps": "url"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "link_unreachable",
+      "severity": "warning",
+      "field": "design_links",
+      "when": [
+       {
+        "linkUnreachable": {
+         "field": "design_links",
+         "column": "url"
+        }
+       }
+      ]
+     },
+     {
+      "id": "screen_without_story",
+      "severity": "warning",
+      "field": "screens",
+      "when": [
+       {
+        "anyRow": "screens",
+        "where": [
+         {
+          "empty": "stories"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lists": {
+    "strategic_goals": [
+     {
+      "key": "c-e3e556ad3f",
+      "label": "Digital first 2027"
+     }
+    ],
+    "definition_of_ready": [
+     {
+      "key": "clear_user_benefit"
+     },
+     {
+      "key": "testable_criteria"
+     },
+     {
+      "key": "dependencies_known"
+     },
+     {
+      "key": "design_ready"
+     },
+     {
+      "key": "estimated"
+     },
+     {
+      "key": "fits_sprint"
+     }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
+    ]
+   },
+   "linkable": {
+    "feature": [
+     {
+      "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+      "code": "FE-0001",
+      "title": "Identity check",
+      "status": "approved"
+     },
+     {
+      "id": "7889657d-59e7-4e20-a35a-68e50b3a74e7",
+      "code": "FE-0002",
+      "title": "Records demo Feature",
+      "status": "draft"
+     }
+    ]
+   },
+   "options": {
+    "covered_stories": [
+     {
+      "value": "US-0001",
+      "label": "US-0001 Scan my ID card"
+     }
+    ]
+   },
+   "files": [],
+   "canEdit": true,
+   "moves": {
+    "submit": true,
+    "withdraw": false,
+    "reopen": false,
+    "block": true
+   },
+   "versions": [
+    {
+     "number": 1,
+     "status": "draft",
+     "submittedAt": null,
+     "decidedAt": null,
+     "createdAt": "2026-12-23T22:34:11.403Z"
+    }
+   ],
+   "history": [],
+   "permissions": [
+    "view",
+    "create",
+    "edit",
+    "submit",
+    "comment",
+    "reopen",
+    "export",
+    "administer"
+   ],
+   "startable": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [],
+   "problems": [],
+   "askNames": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/code-links": {
+   "mapped": true,
+   "code": "UX-0001",
+   "repositories": [
+    "acme-bank/delivery-docs",
+    "acme-bank/mobile-app"
+   ],
+   "scannedAt": "2026-12-22T18:28:01.285Z",
+   "links": [],
+   "canLink": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/trace": {
+   "item": {
+    "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "UX-0001",
+    "title": "Identity check screens",
+    "stage": "ux_ui_design",
+    "status": "draft",
+    "parts": {
+     "kind": "screens",
+     "count": 2
+    }
+   },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": null,
+   "uncoveredRequirements": null,
    "up": [
     {
      "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
@@ -4022,30 +6359,20 @@
       "state": "active",
       "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-api-client"
      }
-    ],
-    "618a1d54-1cb5-47ed-850e-59a1d034b551": [
-     {
-      "repository": "acme-bank/mobile-app",
-      "kind": "branch",
-      "number": null,
-      "branch": "spike/us-0001-identity-check",
-      "title": null,
-      "state": "active",
-      "url": "https://github.com/acme-bank/mobile-app/tree/spike/us-0001-identity-check"
-     }
     ]
    },
+   "designs": null,
+   "storiesWithoutDesign": null,
    "links": [],
    "uncovered": null,
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/records": {
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/records": {
    "direct": [],
    "inherited": [],
    "canEdit": true
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/findings": [],
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/reviews": {
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/reviews": {
    "versionNumber": 1,
    "status": "draft",
    "round": null,
@@ -4063,7 +6390,1910 @@
     "canInvite": true
    }
   },
-  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/618a1d54-1cb5-47ed-850e-59a1d034b551/ai/suggestions": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/link-checks": {
+   "checks": [
+    {
+     "url": "https://designs.invalid/old",
+     "ok": false,
+     "reason": "NOT_FOUND",
+     "status": null,
+     "checkedAt": "2026-12-23T22:34:11.516Z"
+    }
+   ]
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/ai/findings": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/60e2ca71-63fd-4792-807f-480087896ee0/ai/suggestions": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a": {
+   "item": {
+    "id": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "technical_spec",
+    "code": "TS-0001",
+    "title": "ID check service",
+    "status": "approved",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T07:16:53.922Z",
+    "updatedAt": "2026-12-24T07:16:54.006Z"
+   },
+   "version": {
+    "id": "3bfa50cb-7f9d-4a55-b5a7-3bec7bd86649",
+    "number": 1,
+    "status": "approved",
+    "submittedAt": null,
+    "formKey": "technical_spec",
+    "formVersion": 1,
+    "contentLanguage": "en",
+    "contributorIds": [],
+    "tags": [],
+    "data": {
+     "risks": [
+      {
+       "risk": "Provider outage",
+       "impact": "high"
+      }
+     ],
+     "context": "Identity check.",
+     "feature": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "security": "TLS everywhere.",
+     "components": [
+      {
+       "id": "CMP-01",
+       "component": "ID-check service",
+       "requirements": [
+        "FS-0001/FR-01"
+       ],
+       "responsibility": "Calls the provider"
+      }
+     ],
+     "performance": [
+      {
+       "target": "2 seconds",
+       "measure": "Upload time"
+      }
+     ],
+     "architecture": "App, service, provider."
+    },
+    "revision": 2,
+    "updatedAt": "2026-12-24T07:16:54.001Z"
+   },
+   "form": {
+    "key": "technical_spec",
+    "version": 1,
+    "codePrefix": "TS",
+    "fields": [
+     {
+      "key": "feature",
+      "type": "link",
+      "target": "feature",
+      "many": false,
+      "required": true
+     },
+     {
+      "key": "context",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "architecture",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "components",
+      "type": "repeatable",
+      "minItems": 1,
+      "columns": [
+       {
+        "key": "id",
+        "type": "auto_id",
+        "prefix": "CMP"
+       },
+       {
+        "key": "component",
+        "type": "short_text"
+       },
+       {
+        "key": "responsibility",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "requirements",
+        "type": "multi_choice",
+        "choices": {
+         "derived": "feature_spec_requirements"
+        }
+       }
+      ]
+     },
+     {
+      "key": "interfaces",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "name",
+        "type": "short_text"
+       },
+       {
+        "key": "direction",
+        "type": "choice",
+        "choices": {
+         "list": "interface_direction"
+        }
+       },
+       {
+        "key": "protocol",
+        "type": "short_text",
+        "maxLength": 60
+       },
+       {
+        "key": "owner",
+        "type": "short_text",
+        "noAiDraft": true
+       }
+      ]
+     },
+     {
+      "key": "data_model",
+      "type": "long_text"
+     },
+     {
+      "key": "security",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "performance",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "measure",
+        "type": "short_text"
+       },
+       {
+        "key": "target",
+        "type": "short_text"
+       }
+      ]
+     },
+     {
+      "key": "observability",
+      "type": "long_text"
+     },
+     {
+      "key": "constraints",
+      "type": "long_text"
+     },
+     {
+      "key": "decisions",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "id",
+        "type": "auto_id",
+        "prefix": "DEC"
+       },
+       {
+        "key": "decision",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "reason",
+        "type": "long_text",
+        "maxLength": 2000
+       },
+       {
+        "key": "alternatives",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "risks",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "risk",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "impact",
+        "type": "choice",
+        "choices": {
+         "list": "risk_impact"
+        }
+       },
+       {
+        "key": "mitigation",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "open_questions",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "question",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "asked_of",
+        "type": "short_text",
+        "noAiDraft": true
+       },
+       {
+        "key": "answer",
+        "type": "long_text",
+        "maxLength": 2000,
+        "noAiDraft": true
+       },
+       {
+        "key": "state",
+        "type": "choice",
+        "choices": {
+         "list": "question_state"
+        }
+       },
+       {
+        "key": "blocking",
+        "type": "boolean"
+       }
+      ]
+     },
+     {
+      "key": "attachments",
+      "type": "attachments"
+     }
+    ],
+    "checks": [
+     {
+      "id": "feature_not_approved",
+      "severity": "error",
+      "field": "feature",
+      "when": [
+       {
+        "linkedNotApproved": "feature"
+       }
+      ]
+     },
+     {
+      "id": "spec_not_approved",
+      "severity": "error",
+      "field": "feature",
+      "when": [
+       {
+        "empty": "@feature_spec_requirements"
+       }
+      ]
+     },
+     {
+      "id": "requirement_without_component",
+      "severity": "error",
+      "field": "components",
+      "when": [
+       {
+        "choicesNotInColumn": "@feature_spec_requirements",
+        "table": {
+         "field": "components",
+         "column": "requirements"
+        }
+       }
+      ]
+     },
+     {
+      "id": "requirement_not_in_spec",
+      "severity": "error",
+      "field": "components",
+      "when": [
+       {
+        "columnChoicesNotIn": {
+         "field": "components",
+         "column": "requirements"
+        },
+        "source": "@feature_spec_requirements"
+       }
+      ]
+     },
+     {
+      "id": "high_risk_no_mitigation",
+      "severity": "error",
+      "field": "risks",
+      "when": [
+       {
+        "anyRow": "risks",
+        "where": [
+         {
+          "equals": "impact",
+          "value": "high"
+         },
+         {
+          "empty": "mitigation"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "blocking_question_open",
+      "severity": "error",
+      "field": "open_questions",
+      "when": [
+       {
+        "anyRow": "open_questions",
+        "where": [
+         {
+          "equals": "blocking",
+          "value": true
+         },
+         {
+          "in": "state",
+          "values": [
+           "open",
+           null
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "security_too_short",
+      "severity": "warning",
+      "field": "security",
+      "when": [
+       {
+        "fewerWords": "security",
+        "min": 20
+       }
+      ]
+     },
+     {
+      "id": "interface_without_owner",
+      "severity": "warning",
+      "field": "interfaces",
+      "when": [
+       {
+        "anyRow": "interfaces",
+        "where": [
+         {
+          "empty": "owner"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "lists": {
+    "strategic_goals": [
+     {
+      "key": "c-e3e556ad3f",
+      "label": "Digital first 2027"
+     }
+    ],
+    "definition_of_ready": [
+     {
+      "key": "clear_user_benefit"
+     },
+     {
+      "key": "testable_criteria"
+     },
+     {
+      "key": "dependencies_known"
+     },
+     {
+      "key": "design_ready"
+     },
+     {
+      "key": "estimated"
+     },
+     {
+      "key": "fits_sprint"
+     }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
+    ]
+   },
+   "linkable": {
+    "feature": [
+     {
+      "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+      "code": "FE-0001",
+      "title": "Identity check",
+      "status": "approved"
+     },
+     {
+      "id": "7889657d-59e7-4e20-a35a-68e50b3a74e7",
+      "code": "FE-0002",
+      "title": "Records demo Feature",
+      "status": "draft"
+     }
+    ]
+   },
+   "options": {
+    "@feature_spec_requirements": [
+     {
+      "value": "FS-0001/FR-01",
+      "label": "FS-0001 FR-01: Scan the front and back of the ID card"
+     },
+     {
+      "value": "FS-0001/FR-02",
+      "label": "FS-0001 FR-02: Compare a selfie with the ID photo"
+     }
+    ]
+   },
+   "files": [],
+   "canEdit": false,
+   "moves": {
+    "submit": false,
+    "withdraw": false,
+    "reopen": true,
+    "block": true
+   },
+   "versions": [
+    {
+     "number": 1,
+     "status": "approved",
+     "submittedAt": null,
+     "decidedAt": "2026-12-24T07:57:49.403Z",
+     "createdAt": "2026-12-24T07:16:53.926Z"
+    }
+   ],
+   "history": [],
+   "permissions": [
+    "view",
+    "create",
+    "edit",
+    "submit",
+    "comment",
+    "reopen",
+    "export",
+    "administer"
+   ],
+   "startable": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [],
+   "problems": [],
+   "askNames": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": 1,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/code-links": {
+   "mapped": true,
+   "code": "TS-0001",
+   "repositories": [
+    "acme-bank/delivery-docs",
+    "acme-bank/mobile-app"
+   ],
+   "scannedAt": "2026-12-22T18:28:01.285Z",
+   "links": [],
+   "canLink": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/trace": {
+   "item": {
+    "id": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "TS-0001",
+    "title": "ID check service",
+    "stage": "technical_spec",
+    "status": "approved",
+    "parts": {
+     "kind": "components",
+     "count": 1
+    }
+   },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": null,
+   "uncoveredRequirements": [
+    {
+     "ref": "FS-0001/FR-02",
+     "specCode": "FS-0001",
+     "id": "FR-02",
+     "text": "Compare a selfie with the ID photo"
+    }
+   ],
+   "up": [
+    {
+     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "FE-0001",
+     "title": "Identity check",
+     "stage": "feature",
+     "status": "approved",
+     "children": [
+      {
+       "id": "40b78bed-734a-4f4e-9972-4b24c8122297",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "EP-0001",
+       "title": "Digital onboarding",
+       "stage": "epic",
+       "status": "approved",
+       "children": [
+        {
+         "id": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
+         "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+         "code": "BR-0027",
+         "title": "Open an account without a branch",
+         "stage": "business_request",
+         "status": "approved",
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "down": [],
+   "code": {
+    "ee1a10e8-739e-449e-935c-b5dc7aad7b9d": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 2,
+      "branch": "feature/fe-0001-api-client",
+      "title": "Card limits API client",
+      "state": "merged",
+      "url": "https://github.com/acme-bank/mobile-app/pull/2"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 1,
+      "branch": "feature/fe-0001-card-limits",
+      "title": "FE-0001: card limits screen",
+      "state": "open",
+      "url": "https://github.com/acme-bank/mobile-app/pull/1"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-card-limits",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-card-limits"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-api-client",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-api-client"
+     }
+    ]
+   },
+   "designs": null,
+   "storiesWithoutDesign": null,
+   "links": [],
+   "uncovered": null,
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/reviews": {
+   "versionNumber": 1,
+   "status": "approved",
+   "round": null,
+   "ruleSetVersion": null,
+   "reasons": {
+    "approve": false,
+    "request_changes": true,
+    "reject": true
+   },
+   "steps": [],
+   "reviewers": [],
+   "me": {
+    "canDecide": false,
+    "dueAt": null,
+    "canInvite": false
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/ai/findings": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/49c891d4-77ec-4f46-875b-6279d1ce078a/ai/suggestions": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1": {
+   "item": {
+    "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "development_preparation",
+    "code": "DP-0001",
+    "title": "Plan pour l’envoi de pièce",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T07:59:44.363Z",
+    "updatedAt": "2026-12-24T07:59:49.107Z"
+   },
+   "version": {
+    "id": "850a9cd7-2547-40d2-b7af-63443b8f85f1",
+    "number": 1,
+    "status": "draft",
+    "submittedAt": null,
+    "formKey": "development_preparation",
+    "formVersion": 1,
+    "contentLanguage": "fr",
+    "contributorIds": [],
+    "tags": [],
+    "data": {
+     "story": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "tasks": [
+      {
+       "id": "TSK-01",
+       "task": "Créer l’écran d’envoi",
+       "estimate": 12
+      }
+     ],
+     "branch": "feature/US-0001-scan-my-id-card"
+    },
+    "revision": 2,
+    "updatedAt": "2026-12-24T07:59:49.100Z"
+   },
+   "form": {
+    "key": "development_preparation",
+    "version": 1,
+    "codePrefix": "DP",
+    "fields": [
+     {
+      "key": "story",
+      "type": "link",
+      "target": "user_story",
+      "many": false,
+      "required": true
+     },
+     {
+      "key": "approach",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "tasks",
+      "type": "repeatable",
+      "minItems": 1,
+      "total": "estimate",
+      "columns": [
+       {
+        "key": "id",
+        "type": "auto_id",
+        "prefix": "TSK"
+       },
+       {
+        "key": "task",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "kind",
+        "type": "choice",
+        "choices": {
+         "list": "task_kind"
+        }
+       },
+       {
+        "key": "component",
+        "type": "choice",
+        "choices": {
+         "derived": "story_tech_components"
+        }
+       },
+       {
+        "key": "estimate",
+        "type": "number",
+        "min": 0,
+        "max": 1000,
+        "noAiDraft": true
+       }
+      ]
+     },
+     {
+      "key": "branch",
+      "type": "short_text",
+      "maxLength": 120,
+      "required": true,
+      "noAiDraft": true
+     },
+     {
+      "key": "configuration",
+      "type": "long_text"
+     },
+     {
+      "key": "environments",
+      "type": "multi_choice",
+      "choices": {
+       "tenantList": "environments"
+      }
+     },
+     {
+      "key": "feature_flags",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "flag",
+        "type": "short_text",
+        "maxLength": 80
+       },
+       {
+        "key": "purpose",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "default",
+        "type": "boolean"
+       }
+      ]
+     },
+     {
+      "key": "quality",
+      "type": "long_text"
+     },
+     {
+      "key": "definition_of_done",
+      "type": "checklist",
+      "items": {
+       "tenantList": "definition_of_done"
+      }
+     },
+     {
+      "key": "dod_exceptions",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "item",
+        "type": "choice",
+        "choices": {
+         "tenantList": "definition_of_done"
+        }
+       },
+       {
+        "key": "reason",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "dod_additions",
+      "type": "list",
+      "maxLength": 200,
+      "maxItems": 20
+     },
+     {
+      "key": "dependencies",
+      "type": "long_text"
+     },
+     {
+      "key": "open_questions",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "question",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "asked_of",
+        "type": "short_text",
+        "noAiDraft": true
+       },
+       {
+        "key": "answer",
+        "type": "long_text",
+        "maxLength": 2000,
+        "noAiDraft": true
+       },
+       {
+        "key": "state",
+        "type": "choice",
+        "choices": {
+         "list": "question_state"
+        }
+       },
+       {
+        "key": "blocking",
+        "type": "boolean"
+       }
+      ]
+     },
+     {
+      "key": "attachments",
+      "type": "attachments"
+     }
+    ],
+    "checks": [
+     {
+      "id": "story_not_approved",
+      "severity": "error",
+      "field": "story",
+      "when": [
+       {
+        "linkedNotApproved": "story"
+       }
+      ]
+     },
+     {
+      "id": "tech_spec_not_approved",
+      "severity": "error",
+      "field": "story",
+      "when": [
+       {
+        "empty": "@story_tech_components"
+       }
+      ]
+     },
+     {
+      "id": "task_estimate",
+      "severity": "error",
+      "field": "tasks",
+      "when": [
+       {
+        "anyRow": "tasks",
+        "where": [
+         {
+          "emptyOrAbove": "estimate",
+          "max": 40
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "component_not_in_spec",
+      "severity": "error",
+      "field": "tasks",
+      "when": [
+       {
+        "columnChoicesNotIn": {
+         "field": "tasks",
+         "column": "component"
+        },
+        "source": "@story_tech_components"
+       }
+      ]
+     },
+     {
+      "id": "done_unexplained",
+      "severity": "error",
+      "field": "definition_of_done",
+      "when": [
+       {
+        "checklistUnexplained": "definition_of_done",
+        "reasons": {
+         "field": "dod_exceptions",
+         "column": "item",
+         "reason": "reason"
+        }
+       }
+      ]
+     },
+     {
+      "id": "blocking_question_open",
+      "severity": "error",
+      "field": "open_questions",
+      "when": [
+       {
+        "anyRow": "open_questions",
+        "where": [
+         {
+          "equals": "blocking",
+          "value": true
+         },
+         {
+          "in": "state",
+          "values": [
+           "open",
+           null
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "component_without_task",
+      "severity": "warning",
+      "field": "tasks",
+      "when": [
+       {
+        "choicesNotInColumn": "@story_tech_components",
+        "table": {
+         "field": "tasks",
+         "column": "component"
+        }
+       }
+      ]
+     },
+     {
+      "id": "branch_pattern",
+      "severity": "warning",
+      "field": "branch",
+      "when": [
+       {
+        "breaksPattern": "branch"
+       }
+      ]
+     }
+    ]
+   },
+   "lists": {
+    "strategic_goals": [
+     {
+      "key": "c-e3e556ad3f",
+      "label": "Digital first 2027"
+     }
+    ],
+    "definition_of_ready": [
+     {
+      "key": "clear_user_benefit"
+     },
+     {
+      "key": "testable_criteria"
+     },
+     {
+      "key": "dependencies_known"
+     },
+     {
+      "key": "design_ready"
+     },
+     {
+      "key": "estimated"
+     },
+     {
+      "key": "fits_sprint"
+     }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
+    ]
+   },
+   "linkable": {
+    "user_story": [
+     {
+      "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+      "code": "US-0001",
+      "title": "Scan my ID card",
+      "status": "approved"
+     }
+    ]
+   },
+   "options": {
+    "@story_tech_components": [
+     {
+      "value": "TS-0001/CMP-01",
+      "label": "TS-0001 CMP-01: ID-check service"
+     }
+    ]
+   },
+   "files": [],
+   "canEdit": true,
+   "moves": {
+    "submit": true,
+    "withdraw": false,
+    "reopen": false,
+    "block": true
+   },
+   "versions": [
+    {
+     "number": 1,
+     "status": "draft",
+     "submittedAt": null,
+     "decidedAt": null,
+     "createdAt": "2026-12-24T07:59:44.366Z"
+    }
+   ],
+   "history": [],
+   "permissions": [
+    "view",
+    "create",
+    "edit",
+    "submit",
+    "comment",
+    "reopen",
+    "export",
+    "administer"
+   ],
+   "startable": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [],
+   "problems": [],
+   "askNames": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/azure-devops": {
+   "mapped": true,
+   "reference": null,
+   "lastSend": null,
+   "proposal": null,
+   "tasks": [
+    {
+     "taskKey": "TSK-01",
+     "title": "Créer l’écran d’envoi",
+     "workItemId": 201,
+     "url": "https://dev.azure.com/acme-bank/11111111-1111-4111-8111-111111111111/_workitems/edit/201",
+     "sentVersion": 1,
+     "removedAt": null,
+     "removedHow": null,
+     "adoState": "Active",
+     "adoAssignee": "Dana Developer",
+     "adoRemainingWork": 5,
+     "readAt": "2026-12-24T12:07:06.028Z",
+     "missing": true
+    },
+    {
+     "taskKey": "TSK-02",
+     "title": "Enregistrer le résultat",
+     "workItemId": 202,
+     "url": "https://dev.azure.com/acme-bank/11111111-1111-4111-8111-111111111111/_workitems/edit/202",
+     "sentVersion": 1,
+     "removedAt": null,
+     "removedHow": null,
+     "adoState": "New",
+     "adoAssignee": null,
+     "adoRemainingWork": 8,
+     "readAt": "2026-12-24T12:07:06.033Z",
+     "missing": true
+    },
+    {
+     "taskKey": "TSK-03",
+     "title": "Tests de l’API",
+     "workItemId": 203,
+     "url": "https://dev.azure.com/acme-bank/11111111-1111-4111-8111-111111111111/_workitems/edit/203",
+     "sentVersion": 1,
+     "removedAt": "2026-12-24T12:05:32.331Z",
+     "removedHow": "state",
+     "adoState": "Removed",
+     "adoAssignee": null,
+     "adoRemainingWork": 6,
+     "readAt": "2026-12-24T12:07:06.034Z",
+     "missing": true
+    }
+   ],
+   "lastTasksSend": null
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/code-links": {
+   "mapped": true,
+   "code": "DP-0001",
+   "repositories": [
+    "acme-bank/delivery-docs",
+    "acme-bank/mobile-app"
+   ],
+   "scannedAt": "2026-12-22T18:28:01.285Z",
+   "links": [],
+   "canLink": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/trace": {
+   "item": {
+    "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "DP-0001",
+    "title": "Plan pour l’envoi de pièce",
+    "stage": "development_preparation",
+    "status": "draft",
+    "parts": {
+     "kind": "tasks",
+     "count": 1
+    }
+   },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": null,
+   "uncoveredRequirements": null,
+   "up": [
+    {
+     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "US-0001",
+     "title": "Scan my ID card",
+     "stage": "user_story",
+     "status": "approved",
+     "children": [
+      {
+       "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "FE-0001",
+       "title": "Identity check",
+       "stage": "feature",
+       "status": "approved",
+       "children": [
+        {
+         "id": "40b78bed-734a-4f4e-9972-4b24c8122297",
+         "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+         "code": "EP-0001",
+         "title": "Digital onboarding",
+         "stage": "epic",
+         "status": "approved",
+         "children": [
+          {
+           "id": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
+           "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+           "code": "BR-0027",
+           "title": "Open an account without a branch",
+           "stage": "business_request",
+           "status": "approved",
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "down": [],
+   "code": {
+    "ee1a10e8-739e-449e-935c-b5dc7aad7b9d": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 2,
+      "branch": "feature/fe-0001-api-client",
+      "title": "Card limits API client",
+      "state": "merged",
+      "url": "https://github.com/acme-bank/mobile-app/pull/2"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 1,
+      "branch": "feature/fe-0001-card-limits",
+      "title": "FE-0001: card limits screen",
+      "state": "open",
+      "url": "https://github.com/acme-bank/mobile-app/pull/1"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-card-limits",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-card-limits"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-api-client",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-api-client"
+     }
+    ],
+    "618a1d54-1cb5-47ed-850e-59a1d034b551": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "spike/us-0001-identity-check",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/spike/us-0001-identity-check"
+     }
+    ]
+   },
+   "designs": null,
+   "storiesWithoutDesign": null,
+   "links": [],
+   "uncovered": null,
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/reviews": {
+   "versionNumber": 1,
+   "status": "draft",
+   "round": null,
+   "ruleSetVersion": null,
+   "reasons": {
+    "approve": false,
+    "request_changes": true,
+    "reject": true
+   },
+   "steps": [],
+   "reviewers": [],
+   "me": {
+    "canDecide": false,
+    "dueAt": null,
+    "canInvite": true
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/ai/findings": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/1d6f4f13-021c-4488-aa3e-216037f733f1/ai/suggestions": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1": {
+   "item": {
+    "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "stage": "test_strategy",
+    "code": "TP-0001",
+    "title": "Tests du contrôle d’identité",
+    "status": "draft",
+    "blockedReason": null,
+    "blockedAt": null,
+    "ownerId": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdById": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "createdAt": "2026-12-24T12:33:07.049Z",
+    "updatedAt": "2026-12-24T16:51:58.760Z"
+   },
+   "version": {
+    "id": "feb00f00-53fc-4e26-bf04-c389554481eb",
+    "number": 1,
+    "status": "draft",
+    "submittedAt": null,
+    "formKey": "test_strategy",
+    "formVersion": 1,
+    "contentLanguage": "fr",
+    "contributorIds": [],
+    "tags": [],
+    "data": {
+     "feature": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "test_cases": [
+      {
+       "id": "TC-01",
+       "kind": "negative",
+       "steps": "Envoyer une carte expirée",
+       "story": "US-0001",
+       "title": "Carte expirée",
+       "expected": "Refusée",
+       "criterion": "US-0001/AC-2"
+      },
+      {
+       "id": "TC-02",
+       "kind": "functional",
+       "steps": "1. Open the upload screen\n2. Choose a valid ID card photo\n3. Press Upload",
+       "story": "US-0001",
+       "title": "[fake] Upload a valid ID card",
+       "expected": "The document shows as received.",
+       "priority": "1",
+       "criterion": "US-0001/AC-1"
+      }
+     ]
+    },
+    "revision": 5,
+    "updatedAt": "2026-12-24T16:51:58.757Z"
+   },
+   "form": {
+    "key": "test_strategy",
+    "version": 1,
+    "codePrefix": "TP",
+    "fields": [
+     {
+      "key": "feature",
+      "type": "link",
+      "target": "feature",
+      "many": false,
+      "required": true
+     },
+     {
+      "key": "objectives",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "levels",
+      "type": "multi_choice",
+      "choices": {
+       "list": "test_level"
+      },
+      "required": true
+     },
+     {
+      "key": "environments",
+      "type": "multi_choice",
+      "choices": {
+       "tenantList": "environments"
+      },
+      "required": true
+     },
+     {
+      "key": "test_data",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "test_cases",
+      "type": "repeatable",
+      "minItems": 1,
+      "columns": [
+       {
+        "key": "id",
+        "type": "auto_id",
+        "prefix": "TC"
+       },
+       {
+        "key": "title",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "story",
+        "type": "choice",
+        "choices": {
+         "derived": "feature_stories"
+        }
+       },
+       {
+        "key": "criterion",
+        "type": "choice",
+        "choices": {
+         "derived": "feature_story_criteria"
+        }
+       },
+       {
+        "key": "kind",
+        "type": "choice",
+        "choices": {
+         "list": "test_case_kind"
+        }
+       },
+       {
+        "key": "steps",
+        "type": "long_text",
+        "maxLength": 4000
+       },
+       {
+        "key": "expected",
+        "type": "long_text",
+        "maxLength": 2000
+       },
+       {
+        "key": "priority",
+        "type": "choice",
+        "choices": {
+         "list": "priority"
+        }
+       },
+       {
+        "key": "automate",
+        "type": "boolean"
+       }
+      ]
+     },
+     {
+      "key": "regression",
+      "type": "long_text"
+     },
+     {
+      "key": "non_functional",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "measure",
+        "type": "choice",
+        "choices": {
+         "derived": "feature_performance_targets"
+        }
+       },
+       {
+        "key": "target",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "how",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "entry_criteria",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "exit_criteria",
+      "type": "long_text",
+      "required": true
+     },
+     {
+      "key": "risks",
+      "type": "repeatable",
+      "columns": [
+       {
+        "key": "risk",
+        "type": "short_text",
+        "maxLength": 300
+       },
+       {
+        "key": "mitigation",
+        "type": "short_text",
+        "maxLength": 300
+       }
+      ]
+     },
+     {
+      "key": "attachments",
+      "type": "attachments"
+     }
+    ],
+    "checks": [
+     {
+      "id": "feature_not_approved",
+      "severity": "error",
+      "field": "feature",
+      "when": [
+       {
+        "linkedNotApproved": "feature"
+       }
+      ]
+     },
+     {
+      "id": "no_approved_story",
+      "severity": "error",
+      "field": "feature",
+      "when": [
+       {
+        "empty": "@feature_story_criteria"
+       }
+      ]
+     },
+     {
+      "id": "criterion_without_case",
+      "severity": "error",
+      "field": "test_cases",
+      "when": [
+       {
+        "choicesNotInColumn": "@feature_story_criteria",
+        "table": {
+         "field": "test_cases",
+         "column": "criterion"
+        }
+       }
+      ]
+     },
+     {
+      "id": "criterion_not_offered",
+      "severity": "error",
+      "field": "test_cases",
+      "when": [
+       {
+        "columnChoicesNotIn": {
+         "field": "test_cases",
+         "column": "criterion"
+        },
+        "source": "@feature_story_criteria"
+       }
+      ]
+     },
+     {
+      "id": "criterion_other_story",
+      "severity": "error",
+      "field": "test_cases",
+      "when": [
+       {
+        "anyRow": "test_cases",
+        "where": [
+         {
+          "notUnder": [
+           "criterion",
+           "story"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "case_incomplete",
+      "severity": "error",
+      "field": "test_cases",
+      "when": [
+       {
+        "anyRow": "test_cases",
+        "where": [
+         {
+          "anyEmpty": [
+           "steps",
+           "expected"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "few_negative_cases",
+      "severity": "warning",
+      "field": "test_cases",
+      "when": [
+       {
+        "shareBelow": 0.5,
+        "source": "@feature_stories",
+        "table": {
+         "field": "test_cases",
+         "column": "story"
+        },
+        "where": [
+         {
+          "equals": "kind",
+          "value": "negative"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "target_untested",
+      "severity": "warning",
+      "field": "non_functional",
+      "when": [
+       {
+        "choicesNotInColumn": "@feature_performance_targets",
+        "table": {
+         "field": "non_functional",
+         "column": "measure"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "lists": {
+    "strategic_goals": [
+     {
+      "key": "c-e3e556ad3f",
+      "label": "Digital first 2027"
+     }
+    ],
+    "definition_of_ready": [
+     {
+      "key": "clear_user_benefit"
+     },
+     {
+      "key": "testable_criteria"
+     },
+     {
+      "key": "dependencies_known"
+     },
+     {
+      "key": "design_ready"
+     },
+     {
+      "key": "estimated"
+     },
+     {
+      "key": "fits_sprint"
+     }
+    ],
+    "definition_of_done": [
+     {
+      "key": "code_reviewed"
+     },
+     {
+      "key": "unit_tests_pass"
+     },
+     {
+      "key": "acceptance_met"
+     },
+     {
+      "key": "docs_updated"
+     },
+     {
+      "key": "deployed_test"
+     }
+    ],
+    "environments": [
+     {
+      "key": "dev"
+     },
+     {
+      "key": "test"
+     },
+     {
+      "key": "staging"
+     }
+    ]
+   },
+   "linkable": {
+    "feature": [
+     {
+      "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+      "code": "FE-0001",
+      "title": "Identity check",
+      "status": "approved"
+     },
+     {
+      "id": "7889657d-59e7-4e20-a35a-68e50b3a74e7",
+      "code": "FE-0002",
+      "title": "Records demo Feature",
+      "status": "draft"
+     }
+    ]
+   },
+   "options": {
+    "@feature_stories": [
+     {
+      "value": "US-0001",
+      "label": "US-0001 Scan my ID card"
+     }
+    ],
+    "@feature_story_criteria": [
+     {
+      "value": "US-0001/AC-1",
+      "label": "US-0001 AC-1: a valid ID card / I upload a photo of it / the card is read"
+     },
+     {
+      "value": "US-0001/AC-2",
+      "label": "US-0001 AC-2: An expired card is refused with a clear message"
+     }
+    ],
+    "@feature_performance_targets": [
+     {
+      "value": "TS-0001: Upload time",
+      "label": "TS-0001: Upload time (2 seconds)"
+     }
+    ]
+   },
+   "files": [],
+   "canEdit": true,
+   "moves": {
+    "submit": true,
+    "withdraw": false,
+    "reopen": false,
+    "block": true
+   },
+   "versions": [
+    {
+     "number": 1,
+     "status": "draft",
+     "submittedAt": null,
+     "decidedAt": null,
+     "createdAt": "2026-12-24T12:33:07.053Z"
+    }
+   ],
+   "history": [],
+   "permissions": [
+    "view",
+    "create",
+    "edit",
+    "submit",
+    "comment",
+    "reopen",
+    "export",
+    "administer"
+   ],
+   "startable": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/comments": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/approvers": {
+   "ruleSetVersion": 2,
+   "steps": [],
+   "problems": [],
+   "askNames": []
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/code-links": {
+   "mapped": true,
+   "code": "TP-0001",
+   "repositories": [
+    "acme-bank/delivery-docs",
+    "acme-bank/mobile-app"
+   ],
+   "scannedAt": "2026-12-22T18:28:01.285Z",
+   "links": [],
+   "canLink": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/github": {
+   "mapped": true,
+   "repository": "acme-bank/delivery-docs",
+   "approvedVersion": null,
+   "published": null,
+   "job": null,
+   "canRetry": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/reviews": {
+   "versionNumber": 1,
+   "status": "draft",
+   "round": null,
+   "ruleSetVersion": null,
+   "reasons": {
+    "approve": false,
+    "request_changes": true,
+    "reject": true
+   },
+   "steps": [],
+   "reviewers": [],
+   "me": {
+    "canDecide": false,
+    "dueAt": null,
+    "canInvite": true
+   }
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/trace": {
+   "item": {
+    "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
+    "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+    "code": "TP-0001",
+    "title": "Tests du contrôle d’identité",
+    "stage": "test_strategy",
+    "status": "draft",
+    "parts": {
+     "kind": "test_cases",
+     "count": 2
+    }
+   },
+   "criteriaWithoutCase": null,
+   "requirementsWithoutComponent": null,
+   "coverage": null,
+   "testCoverage": null,
+   "casesToReview": [],
+   "uncoveredRequirements": null,
+   "up": [
+    {
+     "id": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "FE-0001",
+     "title": "Identity check",
+     "stage": "feature",
+     "status": "approved",
+     "children": [
+      {
+       "id": "40b78bed-734a-4f4e-9972-4b24c8122297",
+       "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+       "code": "EP-0001",
+       "title": "Digital onboarding",
+       "stage": "epic",
+       "status": "approved",
+       "children": [
+        {
+         "id": "f5e1d732-00b2-4ff2-8982-707c2c4ec15d",
+         "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+         "code": "BR-0027",
+         "title": "Open an account without a branch",
+         "stage": "business_request",
+         "status": "approved",
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "down": [],
+   "code": {
+    "ee1a10e8-739e-449e-935c-b5dc7aad7b9d": [
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 2,
+      "branch": "feature/fe-0001-api-client",
+      "title": "Card limits API client",
+      "state": "merged",
+      "url": "https://github.com/acme-bank/mobile-app/pull/2"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "pull",
+      "number": 1,
+      "branch": "feature/fe-0001-card-limits",
+      "title": "FE-0001: card limits screen",
+      "state": "open",
+      "url": "https://github.com/acme-bank/mobile-app/pull/1"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-card-limits",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-card-limits"
+     },
+     {
+      "repository": "acme-bank/mobile-app",
+      "kind": "branch",
+      "number": null,
+      "branch": "feature/fe-0001-api-client",
+      "title": null,
+      "state": "active",
+      "url": "https://github.com/acme-bank/mobile-app/tree/feature/fe-0001-api-client"
+     }
+    ]
+   },
+   "designs": null,
+   "storiesWithoutDesign": null,
+   "links": [],
+   "uncovered": null,
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/records": {
+   "direct": [],
+   "inherited": [],
+   "canEdit": true
+  },
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/ai/findings": [],
+  "/api/v1/projects/b70d5305-430e-4ab7-943d-bbc405b9b705/items/ecf080cd-86e3-4066-a017-9c72108166b1/ai/suggestions": [],
   "/api/v1/me/work": [
    {
     "type": "approve",
@@ -4098,17 +8328,77 @@
    {
     "type": "draft",
     "item": {
-     "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
+     "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
      "projectName": "Mobile onboarding",
-     "code": "US-0001",
-     "title": "Scan my ID card",
-     "stage": "user_story",
+     "code": "TP-0001",
+     "title": "Tests du contrôle d’identité",
+     "stage": "test_strategy",
      "status": "draft"
     },
     "dueAt": null,
     "overdue": false,
-    "at": "2026-12-22T01:57:30.979Z"
+    "at": "2026-12-24T16:51:58.760Z"
+   },
+   {
+    "type": "draft",
+    "item": {
+     "id": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "DP-0002",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft"
+    },
+    "dueAt": null,
+    "overdue": false,
+    "at": "2026-12-24T08:00:29.281Z"
+   },
+   {
+    "type": "draft",
+    "item": {
+     "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "DP-0001",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft"
+    },
+    "dueAt": null,
+    "overdue": false,
+    "at": "2026-12-24T07:59:49.107Z"
+   },
+   {
+    "type": "draft",
+    "item": {
+     "id": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "UX-0002",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
+     "status": "draft"
+    },
+    "dueAt": null,
+    "overdue": false,
+    "at": "2026-12-23T22:34:50.421Z"
+   },
+   {
+    "type": "draft",
+    "item": {
+     "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "projectName": "Mobile onboarding",
+     "code": "UX-0001",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
+     "status": "draft"
+    },
+    "dueAt": null,
+    "overdue": false,
+    "at": "2026-12-23T22:34:11.474Z"
    },
    {
     "type": "draft",
@@ -4442,17 +8732,89 @@
    }
   ],
   "/api/v1/items/search?page=1&pageSize=25": {
-   "total": 34,
+   "total": 40,
    "page": 1,
    "pageSize": 25,
    "items": [
+    {
+     "id": "ecf080cd-86e3-4066-a017-9c72108166b1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "TP-0001",
+     "title": "Tests du contrôle d’identité",
+     "stage": "test_strategy",
+     "status": "draft",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-24T16:51:58.760Z"
+    },
+    {
+     "id": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "DP-0002",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-24T08:00:29.281Z"
+    },
+    {
+     "id": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "DP-0001",
+     "title": "Plan pour l’envoi de pièce",
+     "stage": "development_preparation",
+     "status": "draft",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-24T07:59:49.107Z"
+    },
+    {
+     "id": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "TS-0001",
+     "title": "ID check service",
+     "stage": "technical_spec",
+     "status": "approved",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-24T07:16:54.006Z"
+    },
+    {
+     "id": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "UX-0002",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
+     "status": "draft",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-23T22:34:50.421Z"
+    },
+    {
+     "id": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "code": "UX-0001",
+     "title": "Identity check screens",
+     "stage": "ux_ui_design",
+     "status": "draft",
+     "ownerName": "Alice Martin",
+     "projectName": "Mobile onboarding",
+     "blockedReason": null,
+     "updatedAt": "2026-12-23T22:34:11.474Z"
+    },
     {
      "id": "618a1d54-1cb5-47ed-850e-59a1d034b551",
      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
      "code": "US-0001",
      "title": "Scan my ID card",
      "stage": "user_story",
-     "status": "draft",
+     "status": "approved",
      "ownerName": "Alice Martin",
      "projectName": "Mobile onboarding",
      "blockedReason": null,
@@ -4673,81 +9035,47 @@
      "projectName": "Mobile onboarding",
      "blockedReason": "Waiting for legal",
      "updatedAt": "2026-12-21T08:29:05.157Z"
-    },
-    {
-     "id": "a6fa517e-2901-4390-91cd-10ec02c35aa0",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0015",
-     "title": "Status test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T08:28:50.119Z"
-    },
-    {
-     "id": "89210f3a-378f-4ab4-9c2b-00c1393ff341",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0014",
-     "title": "Status test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T08:28:11.660Z"
-    },
-    {
-     "id": "76594cfe-b8d8-490c-8cb0-c658a232d4f3",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0013",
-     "title": "Check test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T08:11:44.832Z"
-    },
-    {
-     "id": "fd050fe2-f288-404e-8847-d5f3b5841ca3",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0012",
-     "title": "Check test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T08:11:26.925Z"
-    },
-    {
-     "id": "27bc65ec-0b3a-4f6c-a991-1a4ad957b45e",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0011",
-     "title": "Check test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T08:10:53.016Z"
-    },
-    {
-     "id": "e4ab4d8f-9279-439f-af1c-db10ce8dec74",
-     "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "code": "BR-0010",
-     "title": "Autosave test",
-     "stage": "business_request",
-     "status": "draft",
-     "ownerName": "Alice Martin",
-     "projectName": "Mobile onboarding",
-     "blockedReason": null,
-     "updatedAt": "2026-12-21T07:54:22.865Z"
     }
    ]
   },
+  "/api/v1/approval-rules/history": [
+   {
+    "version": 2,
+    "note": "Tech Leads sign off Features",
+    "publishedAt": "2026-12-21T09:39:14.399Z",
+    "publishedBy": "Alice Martin",
+    "changedStages": [
+     "feature"
+    ]
+   },
+   {
+    "version": 1,
+    "note": "Default template",
+    "publishedAt": "2026-12-21T09:09:40.109Z",
+    "publishedBy": null,
+    "changedStages": []
+   }
+  ],
+  "/api/v1/tenant/people": [
+   {
+    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "email": "alice@acme.example",
+    "displayName": "Alice Martin",
+    "status": "active",
+    "tenantAdmin": true,
+    "createdAt": "2026-12-21T07:16:46.957Z",
+    "hasSignedIn": true
+   },
+   {
+    "id": "22404476-5317-485a-94ee-9f16d53ec325",
+    "email": "bob@globex.example",
+    "displayName": "Bob Durand",
+    "status": "active",
+    "tenantAdmin": false,
+    "createdAt": "2026-12-21T08:58:33.396Z",
+    "hasSignedIn": true
+   }
+  ],
   "/api/v1/approval-rules": {
    "id": "3ec3fc45-a58b-442e-9506-5484e308c4aa",
    "version": 2,
@@ -4940,44 +9268,6 @@
     "test_strategy"
    ]
   },
-  "/api/v1/tenant/people": [
-   {
-    "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "email": "alice@acme.example",
-    "displayName": "Alice Martin",
-    "status": "active",
-    "tenantAdmin": true,
-    "createdAt": "2026-12-21T07:16:46.957Z",
-    "hasSignedIn": true
-   },
-   {
-    "id": "22404476-5317-485a-94ee-9f16d53ec325",
-    "email": "bob@globex.example",
-    "displayName": "Bob Durand",
-    "status": "active",
-    "tenantAdmin": false,
-    "createdAt": "2026-12-21T08:58:33.396Z",
-    "hasSignedIn": true
-   }
-  ],
-  "/api/v1/approval-rules/history": [
-   {
-    "version": 2,
-    "note": "Tech Leads sign off Features",
-    "publishedAt": "2026-12-21T09:39:14.399Z",
-    "publishedBy": "Alice Martin",
-    "changedStages": [
-     "feature"
-    ]
-   },
-   {
-    "version": 1,
-    "note": "Default template",
-    "publishedAt": "2026-12-21T09:09:40.109Z",
-    "publishedBy": null,
-    "changedStages": []
-   }
-  ],
   "/api/v1/tenant/members": [
    {
     "id": "3acc1996-5fad-411c-872d-d342e77140e5",
@@ -4994,6 +9284,406 @@
   ],
   "/api/v1/audit-events?limit=50": {
    "events": [
+    {
+     "id": "2269ac52-5e75-4a3c-8024-e2f39b625b62",
+     "createdAt": "2026-12-24T16:51:58.762Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+     "outcome": "success",
+     "correlationId": "7e88f9b5-fb71-4695-9a74-b9fb94925ae3",
+     "details": {
+      "code": "TP-0001",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "a898fefa-df1a-413a-9740-19b2e86b7827",
+     "createdAt": "2026-12-24T16:51:57.711Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "ai_suggestion.decided",
+     "recordType": "AiSuggestion",
+     "recordId": "ac1b276f-b87e-4a5a-b014-23e4613065d4",
+     "outcome": "success",
+     "correlationId": "29dc56c3-9505-4e7c-be34-d9dc9012a165",
+     "details": {
+      "code": "TP-0001",
+      "kind": "test_cases",
+      "rows": [
+       0
+      ],
+      "edited": false,
+      "fields": [
+       "test_cases"
+      ],
+      "itemId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+      "status": "accepted",
+      "aiRequestId": "677bc65e-9524-429d-bb95-a2c3e8d5c59a"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "9bb29fa7-858e-4eea-8521-85ca24e30aa5",
+     "createdAt": "2026-12-24T16:51:38.811Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "52087211-facc-4ec7-a6e5-bcf947f1dbe9",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "tasksRead": 0,
+      "taskChanges": 0,
+      "boardChanges": 0,
+      "tasksMissing": 3
+     },
+     "actor": null
+    },
+    {
+     "id": "65fef401-2abf-42e7-85b0-3b207c65ceb0",
+     "createdAt": "2026-12-24T12:33:11.688Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+     "outcome": "success",
+     "correlationId": "c62c68ba-d4be-4c05-b418-773ee8a1d1e7",
+     "details": {
+      "code": "TP-0001",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "7f7c85e5-d7b1-4b70-b95d-e34df0df2f41",
+     "createdAt": "2026-12-24T12:33:07.055Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "ecf080cd-86e3-4066-a017-9c72108166b1",
+     "outcome": "success",
+     "correlationId": "180cf448-e1f8-4f55-8e62-d71b497ee330",
+     "details": {
+      "code": "TP-0001",
+      "from": "FE-0001",
+      "stage": "test_strategy"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "9a7bb6b9-abde-41fd-befa-58fabf78aca7",
+     "createdAt": "2026-12-24T12:32:33.272Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "c5d95ee1-565a-44a9-897b-4de3c73d6af3",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "tasksRead": 0,
+      "taskChanges": 0,
+      "boardChanges": 0,
+      "tasksMissing": 3
+     },
+     "actor": null
+    },
+    {
+     "id": "05781567-b811-493d-81c8-beced83d9060",
+     "createdAt": "2026-12-24T12:07:06.046Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "c2f33b40-268a-4bd1-b3cc-d364a8a420d0",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "tasksRead": 0,
+      "taskChanges": 0,
+      "boardChanges": 0,
+      "tasksMissing": 3
+     },
+     "actor": null
+    },
+    {
+     "id": "fb060932-7ff7-4494-ad37-1a32eb719c75",
+     "createdAt": "2026-12-24T08:00:29.283Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+     "outcome": "success",
+     "correlationId": "04fd2c45-30f5-4923-8c6c-e7e0de7f55de",
+     "details": {
+      "code": "DP-0002",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "7d3b1afe-a5e9-49d6-a93d-56f7cbd9b669",
+     "createdAt": "2026-12-24T08:00:24.595Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "7ab00306-6457-4514-9637-c566cb0ed4e1",
+     "outcome": "success",
+     "correlationId": "d2e43a83-1ed3-4d19-b7d1-b5767f9c9bd6",
+     "details": {
+      "code": "DP-0002",
+      "from": "US-0001",
+      "stage": "development_preparation"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "6b1dbe05-0972-4771-afeb-d1c977704882",
+     "createdAt": "2026-12-24T07:59:49.109Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+     "outcome": "success",
+     "correlationId": "b3be0322-7b2f-40dd-88ef-2d1c6db7e387",
+     "details": {
+      "code": "DP-0001",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "a23c346f-dbdb-4193-98dd-4c9aa50baab8",
+     "createdAt": "2026-12-24T07:59:44.369Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "1d6f4f13-021c-4488-aa3e-216037f733f1",
+     "outcome": "success",
+     "correlationId": "715c5862-54d0-4625-a5a8-18d5bb747166",
+     "details": {
+      "code": "DP-0001",
+      "from": "US-0001",
+      "stage": "development_preparation"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "a1f11431-4602-4b79-8479-fdebe5d17c5e",
+     "createdAt": "2026-12-24T07:59:36.422Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "80ecc697-4138-4a1e-8ae5-f30508380842",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "boardChanges": 0
+     },
+     "actor": null
+    },
+    {
+     "id": "299e977a-7408-4c4d-80cc-a27b3b18e92c",
+     "createdAt": "2026-12-24T07:16:54.007Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+     "outcome": "success",
+     "correlationId": "94d5cc74-7425-41b7-8727-6c0d42427f3b",
+     "details": {
+      "code": "TS-0001",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "1e05b9f3-f6e2-4f1b-83ce-079b5decaa4e",
+     "createdAt": "2026-12-24T07:16:53.932Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "49c891d4-77ec-4f46-875b-6279d1ce078a",
+     "outcome": "success",
+     "correlationId": "778eecc8-b3e6-4402-b072-9108f0b62176",
+     "details": {
+      "code": "TS-0001",
+      "from": "FE-0001",
+      "stage": "technical_spec"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "7ad70638-a0da-4461-91cd-af1f4380c152",
+     "createdAt": "2026-12-23T22:35:08.471Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "2c8aab6b-5334-4fdb-90ea-6064382323f9",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "boardChanges": 0
+     },
+     "actor": null
+    },
+    {
+     "id": "992aa4ce-8e85-4531-b7bf-9f2c62e6b719",
+     "createdAt": "2026-12-23T22:34:50.422Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "outcome": "success",
+     "correlationId": "22ba5669-9327-4128-a91c-7ad4f19df48e",
+     "details": {
+      "code": "UX-0002",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "99e3324c-6f82-4eeb-ba3f-208df3b4e06f",
+     "createdAt": "2026-12-23T22:34:50.352Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "141f8a7f-c382-4071-a3ca-6c43e47caeac",
+     "outcome": "success",
+     "correlationId": "4001cea6-fd44-4ef5-bd91-df61c635c3e0",
+     "details": {
+      "code": "UX-0002",
+      "from": "FE-0001",
+      "stage": "ux_ui_design"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "4871c97c-96ff-465c-b06c-f4cf995330c3",
+     "createdAt": "2026-12-23T22:34:11.476Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.draft_saved",
+     "recordType": "Item",
+     "recordId": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "outcome": "success",
+     "correlationId": "40883aa2-6396-4b31-9a66-8c4ccd84103b",
+     "details": {
+      "code": "UX-0001",
+      "version": 1,
+      "ownerChanged": false
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "3bfff710-0b7c-4b24-ab74-9a249777d3dd",
+     "createdAt": "2026-12-23T22:34:11.406Z",
+     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
+     "action": "item.created",
+     "recordType": "Item",
+     "recordId": "60e2ca71-63fd-4792-807f-480087896ee0",
+     "outcome": "success",
+     "correlationId": "6a2b53e3-f119-47ea-806a-cf2a81bd95e9",
+     "details": {
+      "code": "UX-0001",
+      "from": "FE-0001",
+      "stage": "ux_ui_design"
+     },
+     "actor": {
+      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
+      "displayName": "Alice Martin",
+      "email": "alice@acme.example"
+     }
+    },
+    {
+     "id": "b0fdaa2d-4cd9-4fb9-a607-640005abe76e",
+     "createdAt": "2026-12-23T17:52:00.135Z",
+     "actorUserId": null,
+     "action": "project.read_from_ado",
+     "recordType": "Project",
+     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
+     "outcome": "success",
+     "correlationId": "058395e4-e417-4b5d-bd84-67b4639b29b3",
+     "details": {
+      "read": 0,
+      "missing": 2,
+      "proposals": 0,
+      "boardChanges": 0
+     },
+     "actor": null
+    },
     {
      "id": "de8ecdff-e58b-49c7-9360-1b6b0a8e72a6",
      "createdAt": "2026-12-22T18:27:01.267Z",
@@ -5621,448 +10311,9 @@
       "workItemId": 102
      },
      "actor": null
-    },
-    {
-     "id": "541f3710-0e97-4c37-ae6e-38e2393290d8",
-     "createdAt": "2026-12-22T08:27:01.608Z",
-     "actorUserId": null,
-     "action": "item.sent_to_ado",
-     "recordType": "Item",
-     "recordId": "40b78bed-734a-4f4e-9972-4b24c8122297",
-     "outcome": "success",
-     "correlationId": "sync-96a477f8-2727-4856-8ad7-61d5ef5f4bb4",
-     "details": {
-      "code": "EP-0001",
-      "version": 1,
-      "adoProject": "Mobile Banking",
-      "workItemId": 101
-     },
-     "actor": null
-    },
-    {
-     "id": "6365a34f-adaf-4c38-ae66-01f8063308fe",
-     "createdAt": "2026-12-22T08:27:01.374Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "project.ado_backfill",
-     "recordType": "Project",
-     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "outcome": "success",
-     "correlationId": "2c450243-42f2-4a84-ba32-55184884ce46",
-     "details": {
-      "create": 2,
-      "queued": 2,
-      "update": 0,
-      "waiting": 0,
-      "upToDate": 0
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "6ccac504-b31d-4698-b72e-c6b0eb4c9930",
-     "createdAt": "2026-12-22T08:26:55.527Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "project.ado_mapped",
-     "recordType": "Project",
-     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "outcome": "success",
-     "correlationId": "ab846707-1b5d-4384-8abe-b18932694839",
-     "details": {
-      "types": {
-       "epic": "Epic",
-       "feature": "Feature",
-       "user_story": "User Story"
-      },
-      "process": "agile",
-      "areaPath": "Mobile Banking\\Onboarding",
-      "warnings": 2,
-      "mappingId": "3d7f8f0f-4c9e-4d08-9df0-2b45dc2af676",
-      "adoProject": "Mobile Banking"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "3ee68416-464d-41f4-9c7d-3e0e27fbcc8d",
-     "createdAt": "2026-12-22T07:59:48.501Z",
-     "actorUserId": null,
-     "action": "sync_job.failed",
-     "recordType": "SyncJob",
-     "recordId": "ea536749-87c7-4de4-8a9f-e7d070d0957f",
-     "outcome": "success",
-     "correlationId": "sync-ea536749-87c7-4de4-8a9f-e7d070d0957f",
-     "details": {
-      "code": "NO_HANDLER",
-      "kind": "push_item",
-      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-      "attempts": 3,
-      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705"
-     },
-     "actor": null
-    },
-    {
-     "id": "4406d2ff-7ecd-4e2c-8db8-e6ea8c51f730",
-     "createdAt": "2026-12-22T07:55:43.376Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "sync_job.resolved",
-     "recordType": "SyncJob",
-     "recordId": "88277be6-3e40-44a4-8559-83cc6b1dc601",
-     "outcome": "success",
-     "correlationId": "a0373a6c-0a1c-4e60-bc88-9ca0570ac04b",
-     "details": {
-      "code": "ADO_NO_ACCESS",
-      "kind": "push_item",
-      "note": "Élément 1234 créé à la main",
-      "itemId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
-      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "6f6adf74-2143-4345-9ac9-614a2d7dafa7",
-     "createdAt": "2026-12-22T06:11:10.749Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "integration.tested",
-     "recordType": "IntegrationConnection",
-     "recordId": "a4185f54-f873-470c-9fa9-e315f1942734",
-     "outcome": "success",
-     "correlationId": "510b8ce9-b07a-40d0-9b9a-1570b5bb84e2",
-     "details": {
-      "ok": true,
-      "code": null,
-      "kind": "azure_devops",
-      "projects": 3
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "73207554-bf3d-4302-8668-ece5ac21eb43",
-     "createdAt": "2026-12-22T06:11:10.643Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "integration.connected",
-     "recordType": "IntegrationConnection",
-     "recordId": "a4185f54-f873-470c-9fa9-e315f1942734",
-     "outcome": "success",
-     "correlationId": "d06d382f-d59f-4879-9085-943205a269df",
-     "details": {
-      "kind": "azure_devops",
-      "before": null,
-      "clientId": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
-      "authMethod": "service_principal",
-      "secretChanged": true,
-      "organizationUrl": "https://dev.azure.com/acme-bank"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "7fc41be7-5c81-47f9-885e-a5a068bc0b81",
-     "createdAt": "2026-12-22T05:32:12.223Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "agent_handoff.created",
-     "recordType": "AgentHandoff",
-     "recordId": "4f4d08d2-ad26-427e-8b37-c866e10fdd9a",
-     "outcome": "success",
-     "correlationId": "d8eaaa4a-d62a-4291-ad81-6febe838bb41",
-     "details": {
-      "code": "FE-0001",
-      "mode": "export",
-      "itemId": "ee1a10e8-739e-449e-935c-b5dc7aad7b9d",
-      "sources": 3,
-      "language": "en",
-      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-      "versionNumber": 1
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "63be72b3-50e7-4fdf-9909-4327304089e7",
-     "createdAt": "2026-12-22T01:57:30.982Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-     "outcome": "success",
-     "correlationId": "5f83ba78-1f67-4436-89a0-766d1e26950a",
-     "details": {
-      "code": "US-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "4ca415b9-2239-4345-a09c-e10a010f8dab",
-     "createdAt": "2026-12-22T01:57:29.926Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "ai_suggestion.decided",
-     "recordType": "AiSuggestion",
-     "recordId": "046ff66a-f98c-41ac-9876-a6f79af4fc5a",
-     "outcome": "success",
-     "correlationId": "ba3c1569-f9f8-4e6d-a9ea-79b3282335e4",
-     "details": {
-      "code": "US-0001",
-      "kind": "translate",
-      "edited": false,
-      "fields": [
-       "@title",
-       "need",
-       "benefit"
-      ],
-      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-      "status": "accepted",
-      "aiRequestId": "efd6c31a-42b7-443f-a068-6f9556ee67b4"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "f7bcc520-43fb-427e-8a73-edae108db4ed",
-     "createdAt": "2026-12-22T00:54:18.003Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "ai_finding.dismissed",
-     "recordType": "AiFinding",
-     "recordId": "01007c6c-861c-4b71-bab7-b405f0d34177",
-     "outcome": "success",
-     "correlationId": "b8ed3a82-0251-4908-ac64-c89f2802604c",
-     "details": {
-      "code": "US-0001",
-      "kind": "vague",
-      "field": "description",
-      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-      "reason": "Voulu par le métier"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "211451b3-5adf-426a-8a29-de064264f042",
-     "createdAt": "2026-12-21T21:25:00.917Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "ai_suggestion.decided",
-     "recordType": "AiSuggestion",
-     "recordId": "2e3c5244-9265-45e2-a002-73e40ed1f7db",
-     "outcome": "success",
-     "correlationId": "deb6cd59-e2bf-4ad0-b46b-54b0e52c0d75",
-     "details": {
-      "code": "US-0001",
-      "kind": "draft",
-      "edited": false,
-      "fields": [],
-      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-      "status": "rejected",
-      "aiRequestId": "180755a4-15df-4828-8b8e-915bbb5564d6"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "e2dc646f-3c70-46aa-a427-812f0ae0a025",
-     "createdAt": "2026-12-21T21:23:14.492Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "tenant.ai_style_changed",
-     "recordType": "TenantSettings",
-     "recordId": "396cc9f7-518c-403c-8555-4faa9638b8f1",
-     "outcome": "success",
-     "correlationId": "406c052a-b2b9-4d62-8d0d-5d8f3843d08e",
-     "details": {
-      "tone": "plain",
-      "detail": "standard",
-      "glossaryTerms": 1,
-      "glossaryTermsBefore": 0
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "411f2820-fa5c-452a-9ed3-c16baf84374b",
-     "createdAt": "2026-12-21T21:23:09.074Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "item.draft_saved",
-     "recordType": "Item",
-     "recordId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-     "outcome": "success",
-     "correlationId": "6ddb0c44-bba2-4777-ab9d-227235896ca7",
-     "details": {
-      "code": "US-0001",
-      "version": 1,
-      "ownerChanged": false
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "4e754988-19ad-4a95-b42b-b1f98e13e195",
-     "createdAt": "2026-12-21T21:23:08.013Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "ai_suggestion.decided",
-     "recordType": "AiSuggestion",
-     "recordId": "fe6e9f3c-1bb3-4a64-9363-7f4bf681cea6",
-     "outcome": "success",
-     "correlationId": "c7c87573-79f1-4560-beac-dbb9f878270f",
-     "details": {
-      "code": "US-0001",
-      "kind": "draft",
-      "edited": false,
-      "fields": [
-       "description",
-       "design_links",
-       "iteration"
-      ],
-      "itemId": "618a1d54-1cb5-47ed-850e-59a1d034b551",
-      "status": "partly_accepted",
-      "aiRequestId": "75ba4756-69e6-4bd2-84f0-3ad7bba4bf83"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "4577d04e-9374-4759-8c62-ac570d8f639d",
-     "createdAt": "2026-12-21T21:01:28.016Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "tenant.ai_limit_changed",
-     "recordType": "TenantSettings",
-     "recordId": "396cc9f7-518c-403c-8555-4faa9638b8f1",
-     "outcome": "success",
-     "correlationId": "b5992f72-d069-4dd8-a51a-380686f13956",
-     "details": {
-      "limitAfter": 50,
-      "limitBefore": 0
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "4d755e32-41d1-4f85-b22c-b3b99e93f064",
-     "createdAt": "2026-12-21T21:01:26.821Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "tenant.ai_limit_changed",
-     "recordType": "TenantSettings",
-     "recordId": "396cc9f7-518c-403c-8555-4faa9638b8f1",
-     "outcome": "success",
-     "correlationId": "53ea7aab-e25d-4761-8529-2bdbb1406c59",
-     "details": {
-      "limitAfter": 0,
-      "limitBefore": 50
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "8c5a72ad-929b-4ec8-a962-bdb5f8f04b64",
-     "createdAt": "2026-12-21T18:43:02.072Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "tenant.ai_switched",
-     "recordType": "TenantSettings",
-     "recordId": "396cc9f7-518c-403c-8555-4faa9638b8f1",
-     "outcome": "success",
-     "correlationId": "1897ff7c-8a72-4f7b-9f8f-4e23e76299e3",
-     "details": {
-      "model": "fake-1",
-      "enabled": true,
-      "provider": "fake",
-      "termsVersion": "1"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "d310c712-aea7-40d2-82fa-9f8a93d34c51",
-     "createdAt": "2026-12-21T16:10:06.514Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "project.settings.changed",
-     "recordType": "Project",
-     "recordId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-     "outcome": "success",
-     "correlationId": "42f0f733-e3f7-4add-8149-97c2c21e5699",
-     "details": {
-      "languageAfter": null,
-      "languageBefore": "fr"
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
-    },
-    {
-     "id": "0b5fdba4-0e0a-4c8d-bc6b-e196a1de5854",
-     "createdAt": "2026-12-21T16:10:05.464Z",
-     "actorUserId": "3acc1996-5fad-411c-872d-d342e77140e5",
-     "action": "export.created",
-     "recordType": "Export",
-     "recordId": "23cac387-7dd7-4061-9f74-2573adca45c1",
-     "outcome": "success",
-     "correlationId": "2e10db4f-3da1-40f7-98f8-2e39186b2f0d",
-     "details": {
-      "items": 2,
-      "scope": "stage",
-      "stage": "feature",
-      "itemId": null,
-      "language": "fr",
-      "projectId": "b70d5305-430e-4ab7-943d-bbc405b9b705",
-      "templateVersion": 1
-     },
-     "actor": {
-      "id": "3acc1996-5fad-411c-872d-d342e77140e5",
-      "displayName": "Alice Martin",
-      "email": "alice@acme.example"
-     }
     }
    ],
-   "nextCursor": "0b5fdba4-0e0a-4c8d-bc6b-e196a1de5854"
+   "nextCursor": "a58d9ea8-4bd0-4cb3-a4fc-9fcaa2a1690b"
   },
   "/api/v1/tenant/handoff": {
    "export": [
@@ -6090,6 +10341,78 @@
     "lastTestOk": true,
     "lastTestMessage": "3 project(s) visible",
     "updatedAt": "2026-12-22T06:11:10.747Z"
+   }
+  },
+  "/api/v1/tenant/github": {
+   "configured": true,
+   "connection": {
+    "id": "0dd1bc31-59a9-443f-9e08-196d9913662f",
+    "status": "active",
+    "installationId": 4242,
+    "account": "acme-bank",
+    "accountType": "Organization",
+    "repositorySelection": "selected",
+    "repositories": [
+     {
+      "id": 901,
+      "private": true,
+      "fullName": "acme-bank/delivery-docs",
+      "defaultBranch": "main"
+     },
+     {
+      "id": 902,
+      "private": true,
+      "fullName": "acme-bank/mobile-app",
+      "defaultBranch": "main"
+     }
+    ],
+    "publishMethod": "pull_request",
+    "manageUrl": "https://github.com/organizations/acme-bank/settings/installations/4242",
+    "lastTestedAt": "2026-12-22T10:45:30.830Z",
+    "lastTestOk": true,
+    "lastTestMessage": "3 repository(ies) visible, 2 chosen",
+    "updatedAt": "2026-12-22T10:45:30.831Z"
+   }
+  },
+  "/api/v1/tenant/branch-pattern": {
+   "pattern": "feature/{code}-*"
+  },
+  "/api/v1/tenant/ai": {
+   "configured": true,
+   "provider": {
+    "id": "fake",
+    "label": "Built-in test provider",
+    "model": "fake-1",
+    "region": "EU",
+    "dataTermsUrl": null,
+    "dataTermsVersion": "1"
+   },
+   "enabled": true,
+   "acceptedTerms": {
+    "model": "fake-1",
+    "region": "EU",
+    "provider": "fake",
+    "acceptedAt": "2026-12-21T18:43:02.062Z",
+    "acceptedBy": "3acc1996-5fad-411c-872d-d342e77140e5",
+    "termsVersion": "1"
+   },
+   "style": {
+    "tone": "plain",
+    "detail": "standard",
+    "glossary": [
+     {
+      "term": "KYC",
+      "meaning": "Vérification d’identité du client",
+      "translation": ""
+     }
+    ]
+   },
+   "usage": {
+    "month": "2026-12-01",
+    "spentEur": 0.0002,
+    "limitEur": 50,
+    "warning": false,
+    "paused": false
    }
   },
   "/api/v1/tenant/lists": {
@@ -6148,78 +10471,9 @@
     }
    ]
   },
-  "/api/v1/tenant/github": {
-   "configured": true,
-   "connection": {
-    "id": "0dd1bc31-59a9-443f-9e08-196d9913662f",
-    "status": "active",
-    "installationId": 4242,
-    "account": "acme-bank",
-    "accountType": "Organization",
-    "repositorySelection": "selected",
-    "repositories": [
-     {
-      "id": 901,
-      "private": true,
-      "fullName": "acme-bank/delivery-docs",
-      "defaultBranch": "main"
-     },
-     {
-      "id": 902,
-      "private": true,
-      "fullName": "acme-bank/mobile-app",
-      "defaultBranch": "main"
-     }
-    ],
-    "publishMethod": "pull_request",
-    "manageUrl": "https://github.com/organizations/acme-bank/settings/installations/4242",
-    "lastTestedAt": "2026-12-22T10:45:30.830Z",
-    "lastTestOk": true,
-    "lastTestMessage": "3 repository(ies) visible, 2 chosen",
-    "updatedAt": "2026-12-22T10:45:30.831Z"
-   }
-  },
   "/api/v1/tenant/sso": {
    "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
    "connection": null
-  },
-  "/api/v1/tenant/ai": {
-   "configured": true,
-   "provider": {
-    "id": "fake",
-    "label": "Built-in test provider",
-    "model": "fake-1",
-    "region": "EU",
-    "dataTermsUrl": null,
-    "dataTermsVersion": "1"
-   },
-   "enabled": true,
-   "acceptedTerms": {
-    "model": "fake-1",
-    "region": "EU",
-    "provider": "fake",
-    "acceptedAt": "2026-12-21T18:43:02.062Z",
-    "acceptedBy": "3acc1996-5fad-411c-872d-d342e77140e5",
-    "termsVersion": "1"
-   },
-   "style": {
-    "tone": "plain",
-    "detail": "standard",
-    "glossary": [
-     {
-      "term": "KYC",
-      "meaning": "Vérification d’identité du client",
-      "translation": ""
-     }
-    ]
-   },
-   "usage": {
-    "month": "2026-12-01",
-    "spentEur": 0.0002,
-    "limitEur": 50,
-    "warning": false,
-    "paused": false
-   }
   },
   "/api/v1/tenant/github/repositories": {
    "repositories": [
@@ -6303,6 +10557,7 @@
       }
      }
     },
+    "taskType": "Task",
     "updatedAt": "2026-12-22T08:26:55.520Z"
    },
    "ownership": [
@@ -6576,8 +10831,20 @@
        "name": "AcceptanceCriteria"
       },
       {
+       "referenceName": "Microsoft.VSTS.Scheduling.OriginalEstimate",
+       "name": "OriginalEstimate"
+      },
+      {
        "referenceName": "Microsoft.VSTS.Scheduling.RemainingWork",
        "name": "RemainingWork"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Scheduling.CompletedWork",
+       "name": "CompletedWork"
+      },
+      {
+       "referenceName": "Microsoft.VSTS.Common.Activity",
+       "name": "Activity"
       }
      ]
     }
@@ -6629,6 +10896,7 @@
      }
     }
    },
+   "suggestedTaskType": "Task",
    "check": {
     "errors": [],
     "warnings": [
@@ -6649,7 +10917,7 @@
    "counts": {
     "failed": 1,
     "resolved": 1,
-    "succeeded": 44
+    "succeeded": 50
    },
    "jobs": [
     {
@@ -6736,9 +11004,6 @@
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
     "updatedAt": "2026-12-22T18:28:01.293Z"
    }
-  },
-  "/api/v1/tenant/branch-pattern": {
-   "pattern": "feature/{code}-*"
   }
  }
 }

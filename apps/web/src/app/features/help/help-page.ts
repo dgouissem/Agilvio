@@ -11,7 +11,7 @@ import { StageGuide } from './stage-guide';
   styleUrl: './help-page.scss',
 })
 export class HelpPage {
-  protected readonly stages = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story'];
+  protected readonly stages = ['business_request', 'epic', 'feature', 'functional_spec', 'user_story', 'ux_ui_design', 'technical_spec', 'development_preparation', 'test_strategy'];
   protected readonly statuses = ['draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'];
   protected readonly roles = PROJECT_ROLES;
   protected readonly faq = [1, 2, 3, 4, 5, 6];
