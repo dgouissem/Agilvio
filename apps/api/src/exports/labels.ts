@@ -47,7 +47,7 @@ export function extractLabels(i18n: Json): Labels {
     Object.fromEntries(Object.entries(obj(v)).filter(([, x]) => typeof x === 'string')) as Record<string, string>;
   const choices = Object.fromEntries(Object.entries(obj(i18n.choices)).map(([k, v]) => [k, strings(v)]));
   const lists: Labels['lists'] = {};
-  for (const key of ['strategic_goals', 'definition_of_ready', 'definition_of_done', 'environments']) {
+  for (const key of ['strategic_goals', 'definition_of_ready', 'definition_of_done', 'environments', 'go_live_checklist']) {
     lists[key] = Object.fromEntries(Object.entries(strings(obj(i18n.lists)[key])).filter(([k]) => !LIST_SCREEN_WORDS.has(k)));
   }
   const items = obj(i18n.items);

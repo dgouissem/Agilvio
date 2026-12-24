@@ -1250,6 +1250,113 @@ export const KNOWLEDGE: KnowledgeSet = {
         "many_not_run": "More than 10% of the cases were not run.",
         "target_missed": "A non-functional target was missed."
       }
+    },
+    "acceptance_release": {
+      "title": "Acceptance and release",
+      "guide": {
+        "purpose": "A release gathers the Features that are ready, records their acceptance and plans how they go live, with a way back.",
+        "writer": "Written by the Release Owner or the Product Owner.",
+        "approver": "Approved by the Product Owner and the Sponsor, under the default rules.",
+        "tips": "Pick only Features whose test runs are approved. List every accepted defect with a workaround. Write the rollback plan before the deployment plan.",
+        "next": "When the release is approved, its documents go to GitHub and the items it covers are marked as released in it."
+      },
+      "fields": {
+        "version": {
+          "label": "Release name or version",
+          "help": "How the team and users will name this release.",
+          "example": "Mobile onboarding 1.0"
+        },
+        "features": {
+          "label": "Features in this release",
+          "help": "Only Features whose latest QA validation is approved are offered."
+        },
+        "acceptance": {
+          "label": "Acceptance",
+          "help": "One row per Feature: accepted or not, with notes. A Feature not accepted must leave the release. The Product Owner’s approval of the release records who accepted.",
+          "example": "FE-0001 Identity check | Yes | Accepted at the demo of 12 January",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Accepted",
+            "notes": "Notes"
+          }
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "The defects accepted in the QA validations of these Features, each with a workaround for users and support.",
+          "example": "QA-0001/DEF-02 Typo on the result page | None needed; fixed in 1.0.1",
+          "columns": {
+            "defect": "Defect",
+            "workaround": "Workaround"
+          }
+        },
+        "release_notes": {
+          "label": "Release notes",
+          "help": "What changes for users, in their words.",
+          "example": "You can now open an account from your phone by uploading your ID card."
+        },
+        "planned_at": {
+          "label": "Planned date",
+          "help": "The day the release goes live."
+        },
+        "planned_window": {
+          "label": "Time window",
+          "help": "When on that day, with the time zone.",
+          "example": "22:00 to 23:00 CET"
+        },
+        "environment": {
+          "label": "Target environment",
+          "help": "Where the release goes."
+        },
+        "deployment_steps": {
+          "label": "Deployment plan",
+          "help": "The steps, in order, and who does each.",
+          "example": "1. Freeze merges (Tom). 2. Deploy tag 1.0.0 with the pipeline (Dana). 3. Smoke test (Quinn)."
+        },
+        "rollback": {
+          "label": "Rollback plan",
+          "help": "How to go back if the release goes wrong, and who decides.",
+          "example": "Redeploy tag 0.9.4 with the pipeline; the Release Owner decides within 30 minutes."
+        },
+        "communication": {
+          "label": "Who is told",
+          "help": "The people to inform, how and when.",
+          "example": "Branch staff | Email | The day before",
+          "columns": {
+            "audience": "Audience",
+            "channel": "Channel",
+            "when": "When"
+          }
+        },
+        "checklist": {
+          "label": "Go-live checklist",
+          "help": "Tick each item of the company’s go-live checklist, or explain below why it is not done."
+        },
+        "checklist_exceptions": {
+          "label": "Checklist items not done",
+          "help": "An item left unticked needs a reason.",
+          "example": "Data backed up | No data change in this release",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          }
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "checks": {
+        "required": "Required: fill this in before you submit.",
+        "feature_not_ready": "A chosen Feature no longer has an approved latest QA validation.",
+        "acceptance_missing": "A Feature of the release has no acceptance row.",
+        "feature_not_accepted": "A Feature is marked not accepted but is still in the release.",
+        "feature_open_defect": "A Feature of the release has an open critical or major defect.",
+        "workaround_missing": "A known issue needs a defect and a workaround.",
+        "checklist_unexplained": "An item of the go-live checklist is neither ticked nor explained.",
+        "accepted_defect_not_listed": "An accepted defect of these Features is not listed in the known issues.",
+        "story_without_implementation": "An approved story of a Feature in the release has no approved implementation record.",
+        "planned_soon": "The planned date is today or in the past."
+      }
     }
   },
   "fr": {
@@ -2498,6 +2605,113 @@ export const KNOWLEDGE: KnowledgeSet = {
         "measure_missing": "Une mesure non fonctionnelle de la stratégie n’a pas de résultat.",
         "many_not_run": "Plus de 10 % des cas n’ont pas été exécutés.",
         "target_missed": "Une cible non fonctionnelle n’est pas atteinte."
+      }
+    },
+    "acceptance_release": {
+      "title": "Recette et mise en production",
+      "guide": {
+        "purpose": "Une mise en production rassemble les Features prêtes, enregistre leur recette et prévoit leur passage en production, avec un retour arrière.",
+        "writer": "Rédigée par le Release Owner ou le Product Owner.",
+        "approver": "Approuvée par le Product Owner et le Sponsor, selon les règles par défaut.",
+        "tips": "Ne choisissez que des Features dont les campagnes de test sont approuvées. Listez chaque anomalie acceptée avec un contournement. Écrivez le retour arrière avant le plan de déploiement.",
+        "next": "Quand la mise en production est approuvée, ses documents partent vers GitHub et les éléments qu’elle couvre sont marqués comme livrés dans celle-ci."
+      },
+      "fields": {
+        "version": {
+          "label": "Nom ou version de la mise en production",
+          "help": "Comment l’équipe et les utilisateurs nommeront cette mise en production.",
+          "example": "Ouverture de compte mobile 1.0"
+        },
+        "features": {
+          "label": "Features de cette mise en production",
+          "help": "Seules les Features dont la dernière validation QA est approuvée sont proposées."
+        },
+        "acceptance": {
+          "label": "Recette",
+          "help": "Une ligne par Feature : acceptée ou non, avec des notes. Une Feature non acceptée doit sortir de la mise en production. L’approbation du Product Owner enregistre qui a accepté.",
+          "example": "FE-0001 Vérification d’identité | Oui | Acceptée à la démo du 12 janvier",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Acceptée",
+            "notes": "Notes"
+          }
+        },
+        "known_issues": {
+          "label": "Problèmes connus",
+          "help": "Les anomalies acceptées dans les validations QA de ces Features, chacune avec un contournement pour les utilisateurs et le support.",
+          "example": "QA-0001/DEF-02 Faute de frappe sur la page de résultat | Aucun ; corrigée en 1.0.1",
+          "columns": {
+            "defect": "Anomalie",
+            "workaround": "Contournement"
+          }
+        },
+        "release_notes": {
+          "label": "Notes de version",
+          "help": "Ce qui change pour les utilisateurs, avec leurs mots.",
+          "example": "Vous pouvez maintenant ouvrir un compte depuis votre téléphone en envoyant votre carte d’identité."
+        },
+        "planned_at": {
+          "label": "Date prévue",
+          "help": "Le jour de la mise en production."
+        },
+        "planned_window": {
+          "label": "Créneau",
+          "help": "À quelle heure ce jour-là, avec le fuseau horaire.",
+          "example": "22 h à 23 h CET"
+        },
+        "environment": {
+          "label": "Environnement cible",
+          "help": "Où part la mise en production."
+        },
+        "deployment_steps": {
+          "label": "Plan de déploiement",
+          "help": "Les étapes, dans l’ordre, et qui fait quoi.",
+          "example": "1. Geler les merges (Tom). 2. Déployer le tag 1.0.0 par la pipeline (Dana). 3. Test de fumée (Quinn)."
+        },
+        "rollback": {
+          "label": "Plan de retour arrière",
+          "help": "Comment revenir en arrière si la mise en production se passe mal, et qui décide.",
+          "example": "Redéployer le tag 0.9.4 par la pipeline ; le Release Owner décide sous 30 minutes."
+        },
+        "communication": {
+          "label": "Qui est informé",
+          "help": "Les personnes à informer, comment et quand.",
+          "example": "Personnel des agences | E-mail | La veille",
+          "columns": {
+            "audience": "Public",
+            "channel": "Canal",
+            "when": "Quand"
+          }
+        },
+        "checklist": {
+          "label": "Checklist de mise en production",
+          "help": "Cochez chaque point de la checklist de l’entreprise, ou expliquez ci-dessous pourquoi il n’est pas fait."
+        },
+        "checklist_exceptions": {
+          "label": "Points non faits",
+          "help": "Un point non coché demande une raison.",
+          "example": "Données sauvegardées | Aucun changement de données dans cette version",
+          "columns": {
+            "item": "Point",
+            "reason": "Raison"
+          }
+        },
+        "attachments": {
+          "label": "Pièces jointes",
+          "help": "Déposez des fichiers ou liez des documents externes."
+        }
+      },
+      "checks": {
+        "required": "Obligatoire : à remplir avant la soumission.",
+        "feature_not_ready": "Une Feature choisie n’a plus de dernière validation QA approuvée.",
+        "acceptance_missing": "Une Feature de la mise en production n’a pas de ligne de recette.",
+        "feature_not_accepted": "Une Feature est marquée non acceptée mais reste dans la mise en production.",
+        "feature_open_defect": "Une Feature de la mise en production a une anomalie critique ou majeure ouverte.",
+        "workaround_missing": "Un problème connu demande une anomalie et un contournement.",
+        "checklist_unexplained": "Un point de la checklist de mise en production n’est ni coché ni expliqué.",
+        "accepted_defect_not_listed": "Une anomalie acceptée de ces Features n’est pas listée dans les problèmes connus.",
+        "story_without_implementation": "Une histoire approuvée d’une Feature de la mise en production n’a pas de dossier de réalisation approuvé.",
+        "planned_soon": "La date prévue est aujourd’hui ou passée."
       }
     }
   }

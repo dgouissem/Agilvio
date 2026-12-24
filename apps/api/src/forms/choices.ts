@@ -57,7 +57,15 @@ export const DEFAULT_TENANT_LISTS: Record<TenantListKey, ListEntry[]> = {
     { key: 'docs_updated' },
     { key: 'deployed_test' },
   ],
-  environments: [{ key: 'dev' }, { key: 'test' }, { key: 'staging' }],
+  environments: [{ key: 'dev' }, { key: 'test' }, { key: 'staging' }, { key: 'production' }],
+  // Release 4, stage 12 (US-1603).
+  go_live_checklist: [
+    { key: 'notes_ready' },
+    { key: 'rollback_tested' },
+    { key: 'backup_done' },
+    { key: 'monitoring_ready' },
+    { key: 'support_informed' },
+  ],
 };
 
 export const TENANT_LIST_KEYS = Object.keys(DEFAULT_TENANT_LISTS) as TenantListKey[];

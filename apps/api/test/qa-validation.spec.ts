@@ -23,7 +23,7 @@ describe('the QA validation form (US-1502)', () => {
     const vctx = {
       members: new Set<string>(),
       files: new Set<string>(),
-      tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: ['test', 'staging'] },
+      tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: ['test', 'staging'], go_live_checklist: [] },
       linkable: { test_strategy: new Set<string>() },
     };
     const ok = validateFormData(

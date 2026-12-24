@@ -4,7 +4,7 @@ import type { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { decide, type PermissionFacts } from '../src/access/permissions.js';
-import { CODE_PREFIX } from '../src/forms/registry.js';
+import { CODE_PREFIX, latestForm } from '../src/forms/registry.js';
 import { LIFECYCLE } from '../src/work/work.service.js';
 import { addToProjects, createCompany, createIssuer, createPerson, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
@@ -73,21 +73,23 @@ describe('the twelve stages (US-1701)', () => {
     expect(decide(member(['developer']), 'comment', 'feature')).toEqual({ allowed: false, reason: 'ROLE_NOT_ALLOWED' });
   });
 
-  it('nothing can be started in a stage whose form is not built yet, and the project page does not offer it', async () => {
-    // Stages 10 and 11 have their forms since F14.1 and F15.1; stage 12 is next.
-    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.rita.token)).send({ stage: 'acceptance_release', title: 'Release 1' });
-    expect(res.status).toBe(400);
-    expect(res.body.code).toBe('FORM_NOT_AVAILABLE');
+  it('every stage has its form since F16.1, and the Release Owner can start a release from the project page', async () => {
+    for (const stage of LAST_STAGES) expect(latestForm(stage), stage).toBeTruthy();
     const page = await http().get(`/api/v1/projects/${project}`).set(as(people.rita.token)).expect(200);
-    expect(page.body.permissions.stages.acceptance_release).toEqual(expect.arrayContaining(['view', 'comment']));
-    expect(page.body.permissions.stages.acceptance_release).not.toContain('create');
+    expect(page.body.permissions.stages.acceptance_release).toContain('create');
+    const res = await http().post(`/api/v1/projects/${project}/items`).set(as(people.rita.token)).send({ stage: 'acceptance_release', title: 'Release 1' });
+    expect(res.status).toBe(201);
+    expect(res.body.code).toMatch(/^RL-\d{4}$/);
   });
 
-  it('the dashboard shows the stages whose form is not built yet as coming later', async () => {
+  it('the dashboard shows no stage as coming later', async () => {
     const res = await http().get(`/api/v1/projects/${project}/dashboard`).set(as(people.paula.token)).expect(200);
-    expect(res.body.navigator.slice(-1)).toEqual([{ stage: 'acceptance_release', number: 12, later: true }]);
-    expect(res.body.navigator[9]).toMatchObject({ stage: 'implementation', number: 10, later: false });
-    expect(res.body.navigator[10]).toMatchObject({ stage: 'qa_validation', number: 11, later: false });
+    expect(res.body.navigator.map((s: { later: boolean }) => s.later)).toEqual(Array(12).fill(false));
+    expect(res.body.navigator.slice(-3).map((s: { stage: string; number: number }) => [s.stage, s.number])).toEqual([
+      ['implementation', 10],
+      ['qa_validation', 11],
+      ['acceptance_release', 12],
+    ]);
   });
 });
 

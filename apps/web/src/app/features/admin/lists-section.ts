@@ -25,7 +25,7 @@ interface Draft {
 })
 export class ListsSection implements OnInit {
   private readonly api = inject(ItemsApi);
-  protected readonly keys = ['strategic_goals', 'definition_of_ready', 'definition_of_done', 'environments'] as const;
+  protected readonly keys = ['strategic_goals', 'definition_of_ready', 'definition_of_done', 'environments', 'go_live_checklist'] as const;
   protected readonly pattern = signal('');
   protected readonly patternMessage = signal<{ kind: 'saved' | 'error'; key: string } | null>(null);
   protected readonly drafts = signal<Record<string, Draft[]> | null>(null);

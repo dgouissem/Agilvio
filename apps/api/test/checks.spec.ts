@@ -233,6 +233,7 @@ describe('declared checks', () => {
       }
       // Sources only checks read, all loaded with the form's options (the merged pull requests).
       if (form.key === 'implementation') ['@plan_merged_pull_requests', '@plan_merged_pull_requests_ci_not_passed'].forEach((k) => keys.add(k));
+      if (form.key === 'acceptance_release') ['@release_open_defect_features', '@release_stories_without_implementation'].forEach((k) => keys.add(k));
       const ids = (form.checks ?? []).map((c: CheckDefinition) => c.id);
       expect(new Set(ids).size, form.key).toBe(ids.length);
       for (const check of form.checks ?? []) {

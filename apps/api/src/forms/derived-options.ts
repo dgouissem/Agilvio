@@ -1,5 +1,6 @@
 import type { Tx } from '../db/tenant-db.service.js';
 import { closedOnBoard } from '../integrations/azure-devops/defects.service.js';
+import { releaseSource, RELEASE_SOURCES } from './release-sources.js';
 import type { DerivedSource, FormDefinition } from './types.js';
 
 /** One choice offered by a linked item; the label is what the screen shows. */
@@ -55,6 +56,7 @@ function checkSources(form: FormDefinition): DerivedSource[] {
 const DONE_TASK_STATES = new Set(['closed', 'done', 'completed']);
 
 async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data, itemId?: string): Promise<DerivedOption[]> {
+  if (RELEASE_SOURCES.has(source)) return releaseSource(tx, projectId, source, data);
   if (source === 'strategy_test_cases' || source === 'strategy_measures') {
     const strategyId = stringOf(data.strategy);
     if (!strategyId) return [];

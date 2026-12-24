@@ -24,7 +24,7 @@ describe('the implementation record form (US-1401, US-1403)', () => {
     const vctx = {
       members: new Set<string>(),
       files: new Set<string>(),
-      tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: DONE, environments: [] },
+      tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: DONE, environments: [], go_live_checklist: [] },
       linkable: { development_preparation: new Set<string>() },
     };
     const ok = validateFormData(form, { definition_of_done: ['code_reviewed'], known_issues: [{ issue: 'Slow on big photos', impact: 'low' }] }, vctx);

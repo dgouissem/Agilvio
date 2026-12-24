@@ -34,7 +34,7 @@ export type ChoiceListKey =
   | 'qa_recommendation';
 
 /** Lists each company edits itself (US-204). */
-export type TenantListKey = 'strategic_goals' | 'definition_of_ready' | 'definition_of_done' | 'environments';
+export type TenantListKey = 'strategic_goals' | 'definition_of_ready' | 'definition_of_done' | 'environments' | 'go_live_checklist';
 
 /**
  * Where a choice's entries come from: a platform list, a company list, or
@@ -119,7 +119,18 @@ export type DerivedSource =
   | 'strategy_test_cases'
   | 'strategy_measures'
   /** Checks only: the defects of this run whose Bug is closed on the board (F15.2). */
-  | 'run_defects_fixed_on_board';
+  | 'run_defects_fixed_on_board'
+  /**
+   * Stage 12 (US-1601, US-1602, US-1604): Features whose latest QA validation
+   * is approved (by code, FE-0001); the accepted defects of the chosen Features'
+   * test runs ("QA-0001/DEF-02"); checks only, the chosen Features with an
+   * open critical or major defect, and their approved stories with no
+   * approved implementation record.
+   */
+  | 'ready_features'
+  | 'release_accepted_defects'
+  | 'release_open_defect_features'
+  | 'release_stories_without_implementation';
 
 export type FieldDefinition =
   | ColumnField
