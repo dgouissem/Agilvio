@@ -246,6 +246,7 @@ function references(when: Condition[]): string[] {
     if ('sameValue' in c) return c.sameValue;
     if ('columnNotIn' in c) return [c.columnNotIn.field, c.source.field];
     if ('anyRow' in c) return [c.anyRow];
+    if ('checklistUnexplained' in c) return [c.checklistUnexplained, c.reasons.field];
     if ('valueIn' in c) return [c.valueIn];
     if ('moreThan' in c) return [c.moreThan];
     if ('shorterThan' in c) return [c.shorterThan];

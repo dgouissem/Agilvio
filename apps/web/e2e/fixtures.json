@@ -6118,6 +6118,34 @@
     {
      "key": "fits_sprint"
     }
+   ],
+   "definition_of_done": [
+    {
+     "key": "code_reviewed"
+    },
+    {
+     "key": "unit_tests_pass"
+    },
+    {
+     "key": "acceptance_met"
+    },
+    {
+     "key": "docs_updated"
+    },
+    {
+     "key": "deployed_test"
+    }
+   ],
+   "environments": [
+    {
+     "key": "dev"
+    },
+    {
+     "key": "test"
+    },
+    {
+     "key": "staging"
+    }
    ]
   },
   "/api/v1/tenant/github": {
@@ -6700,6 +6728,9 @@
     "url": "https://github.com/acme-bank/delivery-docs/tree/main/docs/projects/mob",
     "updatedAt": "2026-12-22T18:28:01.293Z"
    }
+  },
+  "/api/v1/tenant/branch-pattern": {
+   "pattern": "feature/{code}-*"
   }
  }
 }

@@ -251,6 +251,9 @@
             }
           </tbody>
         </table>
+        @if (total() !== null) {
+          <p class="total" aria-live="polite">{{ t(totalKey(), { hours: total() }) }}</p>
+        }
         @if (checkProblem()) { <p class="error" role="alert">{{ t(checkProblem()!) }}</p> }
         @if (!readonly()) {
           <button mat-stroked-button type="button" (click)="addRow()">{{ t('items.addRow') }}</button>

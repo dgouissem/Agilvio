@@ -211,4 +211,27 @@ describe('FormField', () => {
       { key: 'FS-0001/FR-09', label: 'FS-0001/FR-09' },
     ]);
   });
+
+  it('adds up the task hours under the table (US-1102)', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [FormField, TranslocoTestingModule.forRoot({ langs: { en }, translocoConfig: { defaultLang: 'en', availableLangs: ['en'] } })],
+    });
+    fixture = TestBed.createComponent(FormField);
+    ref = fixture.componentRef;
+    ref.setInput('field', {
+      key: 'tasks',
+      type: 'repeatable',
+      total: 'estimate',
+      columns: [
+        { key: 'task', type: 'short_text' },
+        { key: 'estimate', type: 'number', min: 0 },
+      ],
+    });
+    ref.setInput('value', [{ task: 'Screen', estimate: 12 }, { task: 'API', estimate: 6.5 }, { task: 'Docs' }]);
+    ref.setInput('labelKey', 'forms.development_preparation.fields.tasks.label');
+    ref.setInput('context', context);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.total')?.textContent?.trim()).toBe('Total: 18.5 hours');
+  });
 });

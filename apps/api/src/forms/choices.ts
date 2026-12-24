@@ -22,6 +22,7 @@ export const CHOICE_LISTS: Record<ChoiceListKey, readonly string[]> = {
   accessibility_target: ['wcag22_aa', 'wcag22_aaa', 'other'],
   interface_direction: ['in', 'out'],
   risk_impact: ['low', 'medium', 'high'],
+  task_kind: ['development', 'test', 'devops', 'documentation'],
 };
 
 export interface ListEntry {
@@ -41,6 +42,15 @@ export const DEFAULT_TENANT_LISTS: Record<TenantListKey, ListEntry[]> = {
     { key: 'estimated' },
     { key: 'fits_sprint' },
   ],
+  // Release 3, stage 8 (US-1103).
+  definition_of_done: [
+    { key: 'code_reviewed' },
+    { key: 'unit_tests_pass' },
+    { key: 'acceptance_met' },
+    { key: 'docs_updated' },
+    { key: 'deployed_test' },
+  ],
+  environments: [{ key: 'dev' }, { key: 'test' }, { key: 'staging' }],
 };
 
 export const TENANT_LIST_KEYS = Object.keys(DEFAULT_TENANT_LISTS) as TenantListKey[];

@@ -13,7 +13,7 @@ import { validateFormData } from '../src/forms/validate.js';
 import { addToProjects, createCompany, createIssuer, createPerson, createTestApp, ownerPrisma, type Company } from './helpers.js';
 
 const form = latestForm('technical_spec')!;
-const vctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [] }, linkable: { feature: new Set<string>() } };
+const vctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [] }, linkable: { feature: new Set<string>() } };
 
 describe('the technical specification form (US-1002, US-1003)', () => {
   it('numbers components CMP-01 and decisions DEC-01 and keeps the numbers', () => {

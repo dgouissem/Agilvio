@@ -5,6 +5,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { DEFAULT_TENANT_LISTS, TENANT_LIST_KEYS, type ListEntry } from './choices.js';
+import { validBranchPattern } from './branch-pattern.js';
 import type { TenantListKey } from './types.js';
 
 const entriesInput = z.object({
@@ -44,6 +45,40 @@ export class ListsService {
     return this.db.withTenant(ctx, (tx) => this.read(tx));
   }
 
+  /** The company's branch name pattern for development plans (US-1103). */
+  async branchPattern(tx: Tx): Promise<string> {
+    const row = await tx.tenantSettings.findFirst({ select: { branchPattern: true } });
+    return row?.branchPattern ?? 'feature/{code}-*';
+  }
+
+  getBranchPattern(ctx: TenantContext) {
+    return this.db.withTenant(ctx, async (tx) => ({ pattern: await this.branchPattern(tx) }));
+  }
+
+  async saveBranchPattern(ctx: TenantContext, raw: unknown) {
+    const parsed = patternInput.safeParse(raw);
+    if (!parsed.success || !validBranchPattern(parsed.data.pattern)) {
+      throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: [{ field: 'pattern', message: 'BRANCH_PATTERN_INVALID' }] });
+    }
+    const pattern = parsed.data.pattern;
+    return this.db.withTenant(ctx, async (tx) => {
+      const before = await this.branchPattern(tx);
+      await tx.tenantSettings.update({ where: { tenantId: ctx.tenantId }, data: { branchPattern: pattern } });
+      if (before !== pattern) {
+        await this.audit.record(tx, {
+          tenantId: ctx.tenantId,
+          actorUserId: ctx.userId,
+          action: 'tenant.branch_pattern_changed',
+          recordType: 'TenantSettings',
+          recordId: null,
+          correlationId: ctx.correlationId,
+          details: { from: before, to: pattern },
+        });
+      }
+      return { pattern };
+    });
+  }
+
   async save(ctx: TenantContext, key: string, raw: unknown): Promise<TenantLists> {
     if (!(TENANT_LIST_KEYS as string[]).includes(key)) throw new BadRequestException({ code: 'UNKNOWN_LIST' });
     const parsed = entriesInput.safeParse(raw);
@@ -81,6 +116,8 @@ export class ListsService {
     });
   }
 }
+
+const patternInput = z.object({ pattern: z.string().trim() });
 
 function newKey() {
   return `c-${randomBytes(5).toString('hex')}`;

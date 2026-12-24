@@ -17,7 +17,7 @@ import { addToProjects, createCompany, createIssuer, createPerson, createTestApp
 const form = latestForm('ux_ui_design')!;
 
 describe('the design form (US-901, US-902)', () => {
-  const vctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [] }, linkable: { feature: new Set<string>() } };
+  const vctx = { members: new Set<string>(), files: new Set<string>(), tenantLists: { strategic_goals: [], definition_of_ready: [], definition_of_done: [], environments: [] }, linkable: { feature: new Set<string>() } };
 
   it('numbers screens SCR-01, SCR-02 and keeps the stories each one shows', () => {
     const result = validateFormData(

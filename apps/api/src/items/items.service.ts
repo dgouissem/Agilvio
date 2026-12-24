@@ -6,6 +6,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
+import { branchRegex, suggestBranch } from '../forms/branch-pattern.js';
 import { runChecks } from '../forms/checks.js';
 import { derivedOptions, optionValues } from '../forms/derived-options.js';
 import { CODE_PREFIX, formVersion, latestForm } from '../forms/registry.js';
@@ -325,6 +326,7 @@ export class ItemsService {
     const options = optionValues(await derivedOptions(tx, projectId, form, data));
     // US-903: links that did not answer when last checked.
     const failed = await tx.linkCheck.findMany({ where: { itemId: item.id, ok: false }, select: { url: true } });
+    const patterns = await this.patterns(tx, projectId, form, data);
     return runChecks(form, {
       data,
       ownerId: item.ownerId,
@@ -334,7 +336,17 @@ export class ItemsService {
       options,
       today: new Date(),
       unreachable: new Set(failed.map((f) => f.url)),
+      patterns,
     });
+  }
+
+  /** Company patterns the checks test fields against: the branch name of a development plan (US-1104). */
+  private async patterns(tx: Tx, projectId: string, form: FormDefinition, data: Record<string, unknown>): Promise<Record<string, RegExp>> {
+    if (!form.fields.some((f) => f.key === 'branch') || form.key !== 'development_preparation') return {};
+    const storyId = typeof data.story === 'string' ? data.story : undefined;
+    const story = storyId ? await tx.item.findFirst({ where: { id: storyId, projectId }, select: { code: true } }) : null;
+    const regex = branchRegex(await this.lists.branchPattern(tx), story?.code);
+    return regex ? { branch: regex } : {};
   }
 
   /**
@@ -360,6 +372,7 @@ export class ItemsService {
    */
   private async startable(tx: Tx, projectId: string, item: { id: string; stage: string; status: string }, mayCreate: (stage: Stage) => boolean) {
     const stages = childStages(item.stage as Stage).filter(mayCreate);
+    if (stages.includes('development_preparation')) return (await this.planStartable(tx, projectId, item)) ? stages : stages.filter((s) => s !== 'development_preparation');
     if (!stages.includes('technical_spec')) return stages;
     const specs = await tx.item.findMany({
       where: { projectId, stage: 'functional_spec', versions: { some: { status: 'approved' } } },
@@ -373,14 +386,36 @@ export class ItemsService {
     return covered && featureApproved ? stages : stages.filter((s) => s !== 'technical_spec');
   }
 
+  /**
+   * A development plan builds on an approved story whose Feature has an
+   * approved technical specification (US-1101).
+   */
+  private async planStartable(tx: Tx, projectId: string, story: { id: string }) {
+    const approved = await tx.itemVersion.findFirst({
+      where: { itemId: story.id, status: 'approved' },
+      orderBy: { number: 'desc' },
+      select: { data: true },
+    });
+    const featureId = (approved?.data as Record<string, unknown> | null)?.parent_feature;
+    if (typeof featureId !== 'string') return false;
+    const specs = await tx.item.findMany({
+      where: { projectId, stage: 'technical_spec', versions: { some: { status: 'approved' } } },
+      select: { versions: { where: { status: 'approved' }, orderBy: { number: 'desc' }, take: 1, select: { data: true } } },
+    });
+    return specs.some((s) => (s.versions[0]?.data as Record<string, unknown> | null)?.feature === featureId);
+  }
+
   private async startingData(tx: Tx, projectId: string, stage: Stage, parentId: string | undefined) {
     if (!parentId) return undefined;
     const rule = FROM_PARENT[stage];
     if (!rule) throw new BadRequestException({ code: 'NO_PARENT_STAGE', stage });
-    const parent = await tx.item.findFirst({ where: { id: parentId, projectId }, select: { stage: true, code: true } });
+    const parent = await tx.item.findFirst({ where: { id: parentId, projectId }, select: { stage: true, code: true, title: true } });
     if (!parent) throw new NotFoundException({ code: 'NOT_FOUND' });
     if (parent.stage !== rule.parent) throw new BadRequestException({ code: 'WRONG_PARENT_STAGE', expected: rule.parent });
-    return { parentCode: parent.code, values: { [rule.field]: rule.many ? [parentId] : parentId } };
+    const values: Record<string, string | string[]> = { [rule.field]: rule.many ? [parentId] : parentId };
+    // A first branch name from the story code (US-1101), in the company's pattern.
+    if (stage === 'development_preparation') values.branch = suggestBranch(await this.lists.branchPattern(tx), parent.code, parent.title);
+    return { parentCode: parent.code, values };
   }
 
   /** Status moves and Blocked changes, newest first, with who made them. */

@@ -17,7 +17,9 @@ export type RowCondition =
   /** Some of these columns are filled and some are not (Given/When/Then). */
   | { partly: string[] }
   /** Filled, and not an https:// address. */
-  | { notHttps: string };
+  | { notHttps: string }
+  /** Empty, or a number above this (a task estimate over 40 hours). */
+  | { emptyOrAbove: string; max: number };
 
 /**
  * Field references are form field keys; `$owner` is the item's owner.
@@ -46,6 +48,13 @@ export type Condition =
   | { columnNotIn: { field: string; column: string }; source: { field: string; column: string } }
   /** Not every entry of the checklist's company list is ticked. */
   | { checklistIncomplete: string }
+  /**
+   * An entry of the checklist's company list neither ticked nor explained by
+   * a row of the table naming it with a reason (Definition of Done, US-1104).
+   */
+  | { checklistUnexplained: string; reasons: { field: string; column: string; reason: string } }
+  /** Filled, and not matching the company's pattern for this field (branch names, US-1104). */
+  | { breaksPattern: string }
   /** No row of the table meets every row condition. */
   | { noRow: string; where: RowCondition[] }
   /** A chosen value is not among the choices its linked items offer now. */
@@ -79,6 +88,8 @@ export interface CheckContext {
   options?: Record<string, readonly string[]>;
   /** Addresses that did not answer when last checked (US-903). */
   unreachable?: ReadonlySet<string>;
+  /** Company patterns per field, such as the branch name pattern (US-1103). */
+  patterns?: Record<string, RegExp>;
   today: Date;
 }
 
@@ -208,6 +219,21 @@ function holds(c: Condition, form: FormDefinition, ctx: CheckContext): boolean {
     const list = checklistList(c.checklistIncomplete, form, ctx);
     return list.some((k) => !ticked.has(k));
   }
+  if ('checklistUnexplained' in c) {
+    const ticked = new Set(stringList(value(c.checklistUnexplained, ctx)));
+    const { field, column, reason } = c.reasons;
+    const explained = new Set(
+      rows(value(field, ctx))
+        .filter((r) => typeof r[reason] === 'string' && (r[reason] as string).trim() !== '')
+        .map((r) => String(r[column] ?? '')),
+    );
+    return checklistList(c.checklistUnexplained, form, ctx).some((k) => !ticked.has(k) && !explained.has(k));
+  }
+  if ('breaksPattern' in c) {
+    const v = value(c.breaksPattern, ctx);
+    const pattern = ctx.patterns?.[c.breaksPattern];
+    return !!pattern && typeof v === 'string' && v.trim() !== '' && !pattern.test(v.trim());
+  }
   return false;
 }
 
@@ -219,6 +245,10 @@ function rowHolds(w: RowCondition, row: Record<string, unknown>) {
   }
   if ('equals' in w) return row[w.equals] === w.value;
   if ('in' in w) return w.values.includes(row[w.in]);
+  if ('emptyOrAbove' in w) {
+    const v = row[w.emptyOrAbove];
+    return isEmpty(v) || (typeof v === 'number' && v > w.max);
+  }
   const filled = w.partly.filter((col) => !isEmpty(row[col])).length;
   return filled > 0 && filled < w.partly.length;
 }
