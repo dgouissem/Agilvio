@@ -108,7 +108,7 @@ export class ProjectToolsService {
       // A failed send counts until a later test succeeds.
       const failedSince = Boolean(c && lastProblem && !(c.lastTestOk && c.lastTestedAt && c.lastTestedAt > lastProblem));
       const state: ToolState = !c ? 'not_connected' : (!c.secretRef && !NO_SECRET.includes(tool)) || c.lastTestOk === false || failedSince ? 'needs_attention' : 'connected';
-      return { tool, available, sends: this.connectors.sends(tool), state };
+      return { tool, available, state };
     });
   }
 

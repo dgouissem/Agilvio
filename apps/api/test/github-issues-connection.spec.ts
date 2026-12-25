@@ -3,7 +3,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { labelOf } from '../src/integrations/github/connector.js';
+import { labelOf } from '../src/integrations/github/issue-kinds.js';
 import { FakeGitHubClient } from '../src/integrations/github/fake-github-client.js';
 import { addToProjects, auditEvents, createCompany, createIssuer, createPerson, createTestApp, FakeFileStore, FakeMailer, FakeProvisioner, ownerPrisma, type Company } from './helpers.js';
 
@@ -97,7 +97,7 @@ describe('US-2001 the extra permissions', () => {
     expect((await http().post(issues).set(admin).expect(200)).body).toMatchObject({ on: true, approved: true, boards: false });
     installation().permissions = { ...PUBLISHING, issues: 'write', organization_projects: 'write' };
     expect((await http().post(issues).set(admin).expect(200)).body).toMatchObject({ on: true, approved: true, boards: true });
-    expect(await toolState()).toMatchObject({ state: 'connected', sends: false });
+    expect(await toolState()).toMatchObject({ state: 'connected' });
     installation().permissions = { ...PUBLISHING };
     expect((await http().post(issues).set(admin).expect(200)).body).toMatchObject({ on: true, approved: false, boards: false });
     expect(await toolState()).toMatchObject({ state: 'needs_attention' });

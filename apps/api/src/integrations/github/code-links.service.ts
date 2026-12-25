@@ -50,7 +50,11 @@ const parse = <T>(schema: z.ZodType<T>, raw: unknown): T => {
 };
 
 type Repo = { id: number; fullName: string };
-type Found = { itemId: string; repo: Repo; kind: 'pull' | 'branch'; branch: string; number: number | null; title: string | null; url: string; state: string };
+/** "issue": GitHub has it linked to the item's issue (US-2007). */
+type Source = 'auto' | 'issue';
+type Found = { source?: Source; itemId: string; repo: Repo; kind: 'pull' | 'branch'; branch: string; number: number | null; title: string | null; url: string; state: string };
+/** Projects whose stories are issues on GitHub. */
+const ISSUES = { system: 'github_issues', project: { projectTool: 'github_issues' } };
 type LinkRow = { id: string; itemId: string; repositoryId: bigint; kind: string; branch: string; number: number | null; state: string; dismissedAt: Date | null };
 
 const keyOf = (l: { itemId: string; repositoryId: bigint | number; kind: string; branch: string; number: number | null }) =>
@@ -97,8 +101,9 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
     let queued = 0;
     for (const { id: tenantId } of companies) {
       await this.db.withTenant({ tenantId }, async (tx) => {
-        const mappings = await tx.gitHubProjectMapping.findMany({ where: { connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
-        for (const m of mappings) {
+        const homes = await tx.gitHubProjectMapping.findMany({ where: { connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
+        const issues = await tx.toolMapping.findMany({ where: { ...ISSUES, connection: { status: 'active' } }, select: { projectId: true, updatedById: true } });
+        for (const m of [...homes, ...issues.filter((i) => !homes.some((h) => h.projectId === i.projectId))]) {
           const r = await enqueueSyncJob(tx, tenantId, { projectId: m.projectId, kind: 'scan_code', dedupeKey: `gh-scan:${m.projectId}`, createdById: m.updatedById });
           if (r.created) queued++;
         }
@@ -125,17 +130,21 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
 
   /** The repositories searched: the project's document repository and its code repositories, if the company still allows them. */
   private async home(ctx: TenantContext, projectId: string) {
-    const mapping = await this.db.withTenant(ctx, (tx) => tx.gitHubProjectMapping.findFirst({ where: { projectId }, include: { connection: true } }));
-    if (!mapping) throw new SyncError('GITHUB_NOT_MAPPED', 'The project has no GitHub repository.', false);
-    if (mapping.connection.status !== 'active') throw new SyncError('GITHUB_NOT_CONNECTED', 'GitHub is not connected.', false);
-    const settings = mapping.connection.settings as unknown as GitHubSettings;
-    const wanted: Repo[] = [{ id: Number(mapping.repositoryId), fullName: mapping.repositoryFullName }, ...((mapping.codeRepositories as unknown as Repo[]) ?? [])];
-    const repos = settings.repositories.filter((r) => wanted.some((w) => w.id === r.id)).map((r) => ({ id: r.id, fullName: r.fullName }));
-    return { mapping, settings, repos };
+    const { mapping, issues, connection } = await this.db.withTenant(ctx, async (tx) => ({
+      mapping: await tx.gitHubProjectMapping.findFirst({ where: { projectId } }),
+      issues: await tx.toolMapping.findFirst({ where: { projectId, ...ISSUES }, include: { connection: { select: { status: true } } } }),
+      connection: await tx.integrationConnection.findFirst({ where: { kind: 'github' } }),
+    }));
+    if (!mapping && !issues) throw new SyncError('GITHUB_NOT_MAPPED', 'The project has no GitHub repository.', false);
+    if (connection?.status !== 'active') throw new SyncError('GITHUB_NOT_CONNECTED', 'GitHub is not connected.', false);
+    const settings = connection.settings as unknown as GitHubSettings;
+    const wanted = [...(mapping ? [Number(mapping.repositoryId), ...((mapping.codeRepositories as unknown as Repo[]) ?? []).map((r) => r.id)] : []), ...(issues ? [Number(issues.externalProjectId)] : [])];
+    const allowed = settings.repositories.map((r) => ({ id: r.id, fullName: r.fullName }));
+    return { mapping, issues, settings, allowed, repos: allowed.filter((r) => wanted.includes(r.id)) };
   }
 
   private async scan(ctx: TenantContext, projectId: string, correlationId: string | null) {
-    const { mapping, settings, repos } = await this.home(ctx, projectId);
+    const { mapping, issues, settings, repos, allowed } = await this.home(ctx, projectId);
     const items = await this.db.withTenant(ctx, (tx) => tx.item.findMany({ where: { projectId }, select: { id: true, code: true } }));
     const byCode = new Map(items.map((i) => [i.code, i.id]));
 
@@ -169,11 +178,18 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
       }
     }
 
+    // US-2007: whatever their name, in any repository the company allows.
+    const linked = issues?.connection.status === 'active' ? await this.linkedToIssues(ctx, projectId, issues.externalProjectId, settings.installationId, allowed) : [];
+    for (const f of linked) {
+      if (f.headSha) heads.set(`${f.repo.id}|${f.number}`, f.headSha);
+      if (!found.some((x) => keyOf({ ...x, repositoryId: x.repo.id }) === keyOf({ ...f, repositoryId: f.repo.id }))) found.push(f);
+    }
+
     const existing = await this.db.withTenant(ctx, (tx) => tx.codeLink.findMany({ where: { projectId } }));
     const foundKeys = new Set(found.map((f) => keyOf({ ...f, repositoryId: f.repo.id })));
     // Linked pull requests that dropped out of the recent list: their state is read one by one.
     const refreshed = new Map<string, GitHubPullInfo>();
-    const stale = existing.filter((l) => l.kind === 'pull' && l.state === 'open' && !seenPulls.has(`${l.repositoryId}|${l.number}`) && repos.some((r) => r.id === Number(l.repositoryId)));
+    const stale = existing.filter((l) => l.kind === 'pull' && l.state === 'open' && !seenPulls.has(`${l.repositoryId}|${l.number}`) && !foundKeys.has(keyOf(l)) && allowed.some((r) => r.id === Number(l.repositoryId)));
     for (const l of stale.slice(0, REFRESH_LIMIT)) {
       const p = await this.github.pull(settings.installationId, l.repositoryFullName, l.number!);
       if (p) refreshed.set(l.id, p);
@@ -203,7 +219,7 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
             title: f.title,
             url: f.url,
             state: f.state,
-            source: 'auto',
+            source: f.source ?? 'auto',
             lastSeenAt: now,
             stateChangedAt: now,
           },
@@ -217,12 +233,12 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
           recordType: 'Item',
           recordId: f.itemId,
           correlationId,
-          details: { linkId: created.id, source: 'auto', kind: f.kind, repository: f.repo.fullName, number: f.number, branch: f.branch },
+          details: { linkId: created.id, source: created.source, kind: f.kind, repository: f.repo.fullName, number: f.number, branch: f.branch },
         });
       }
       for (const l of existing) {
-        if (foundKeys.has(keyOf(l)) || !repos.some((r) => r.id === Number(l.repositoryId))) continue;
         const p = refreshed.get(l.id);
+        if (foundKeys.has(keyOf(l)) || (!p && !repos.some((r) => r.id === Number(l.repositoryId)))) continue;
         if (p) {
           if (await this.refresh(tx, l, { title: p.title, state: pullState(p) }, now)) counts.updated++;
         } else if (l.kind === 'pull' && seenPulls.has(`${l.repositoryId}|${l.number}`)) {
@@ -231,10 +247,31 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
           if (await this.refresh(tx, l, { state: 'deleted' }, now)) counts.updated++;
         }
       }
-      await tx.gitHubProjectMapping.update({ where: { id: mapping.id }, data: { codeScannedAt: now } });
+      if (mapping) await tx.gitHubProjectMapping.update({ where: { id: mapping.id }, data: { codeScannedAt: now } });
+      if (issues) await tx.toolMapping.updateMany({ where: { id: issues.id }, data: { codeScannedAt: now, updatedAt: issues.updatedAt } });
     });
     const ci = await this.readCi(ctx, projectId, settings.installationId, heads, now);
     return { repositories: repos.map((r) => r.fullName), ...counts, ci, scannedAt: now };
+  }
+
+  /** The pull requests GitHub shows on the issues of the project's Epics, Features and stories. */
+  private async linkedToIssues(ctx: TenantContext, projectId: string, repositoryId: string, installationId: number, allowed: Repo[]) {
+    const repo = allowed.find((r) => String(r.id) === repositoryId);
+    if (!repo) return [];
+    const refs = await this.db.withTenant(ctx, (tx) =>
+      tx.externalReference.findMany({ where: { projectId, system: 'github_issues', externalProject: repositoryId, missing: false }, select: { itemId: true, externalId: true } }),
+    );
+    if (!refs.length) return [];
+    const items = new Map(refs.map((r) => [Number(r.externalId), r.itemId]));
+    const out: (Found & { headSha?: string })[] = [];
+    for (const issue of await this.github.issues(installationId, repo.fullName, [...items.keys()], { pulls: true })) {
+      for (const { repositoryId: id, pull: p } of issue.pulls) {
+        const of = allowed.find((r) => r.id === id);
+        if (!of || PLATFORM_BRANCH.test(p.branch)) continue;
+        out.push({ source: 'issue', itemId: items.get(issue.number)!, repo: of, kind: 'pull', branch: p.branch, number: p.number, title: p.title, url: p.url, state: pullState(p), headSha: p.headSha });
+      }
+    }
+    return out;
   }
 
   /**
@@ -314,16 +351,18 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
     return this.db.withTenant(ctx, async (tx) => {
       const item = await tx.item.findFirst({ where: { id: itemId, projectId }, select: { id: true, code: true, stage: true } });
       if (!item) throw new NotFoundException({ code: 'NOT_FOUND' });
-      const [mapping, links] = await Promise.all([
+      const [mapping, issues, links] = await Promise.all([
         tx.gitHubProjectMapping.findFirst({ where: { projectId }, select: { repositoryFullName: true, codeRepositories: true, codeScannedAt: true, connection: { select: { status: true } } } }),
+        tx.toolMapping.findFirst({ where: { projectId, ...ISSUES }, select: { externalProjectName: true, codeScannedAt: true, connection: { select: { status: true } } } }),
         tx.codeLink.findMany({ where: { itemId, dismissedAt: null }, orderBy: [{ kind: 'desc' }, { stateChangedAt: 'desc' }] }),
       ]);
-      const mapped = Boolean(mapping && mapping.connection.status === 'active');
+      const mapped = mapping?.connection.status === 'active' || issues?.connection.status === 'active';
+      const repositories = [...(mapping ? [mapping.repositoryFullName, ...((mapping.codeRepositories as unknown as Repo[]) ?? []).map((r) => r.fullName)] : []), ...(issues ? [issues.externalProjectName] : [])];
       return {
         mapped,
         code: item.code,
-        repositories: mapping ? [mapping.repositoryFullName, ...((mapping.codeRepositories as unknown as Repo[]) ?? []).map((r) => r.fullName)] : [],
-        scannedAt: mapping?.codeScannedAt ?? null,
+        repositories: [...new Set(repositories)],
+        scannedAt: mapping?.codeScannedAt ?? issues?.codeScannedAt ?? null,
         links: links.map(present),
         canLink: mapped && this.canLink(facts, item.stage as Stage),
       };
@@ -417,6 +456,7 @@ export class CodeLinksService implements OnApplicationBootstrap, OnApplicationSh
     let mappingId: string;
     try {
       const home = await this.home(ctx, projectId);
+      if (!home.mapping) throw new SyncError('GITHUB_NOT_MAPPED', 'The project has no GitHub repository.', false);
       settings = home.settings;
       mappingId = home.mapping.id;
     } catch (e) {
@@ -495,7 +535,7 @@ export function present(l: {
     title: l.title,
     url: l.url,
     state: l.state,
-    source: l.source as 'auto' | 'manual',
+    source: l.source as Source | 'manual',
     /** US-1405: passed, failed, running, none (no checks), or null when not read yet. */
     ci: l.kind === 'pull' ? ((l.ciState ?? null) as CiState | null) : null,
     stateChangedAt: l.stateChangedAt,

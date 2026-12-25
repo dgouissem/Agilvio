@@ -82,7 +82,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
           select: { projectId: true, system: true, updatedById: true },
         });
         for (const m of mappings) {
-          if (!this.connectors.sends(m.system as ProjectTool)) continue;
+          if (!this.connectors.has(m.system as ProjectTool)) continue;
           const where = { projectId: m.projectId, system: m.system };
           if (!(await tx.externalReference.count({ where })) && !(await tx.toolTask.count({ where }))) continue;
           const r = await enqueueSyncJob(tx, tenantId, { projectId: m.projectId, kind: 'pull_changes', dedupeKey: `pull:${m.projectId}`, createdById: m.updatedById });
@@ -316,7 +316,6 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
       const mapping = await currentMapping(tx, projectId);
       if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
       const connector = this.connectors.get(mapping.tool);
-      if (!this.connectors.sends(mapping.tool)) throw new ConflictException({ code: 'TOOL_NOT_SENDING' });
       if (!ticketType(mapping, item.stage)) throw new ConflictException({ code: 'STAGE_NOT_SYNCED' });
       const ticketId = connector.ticketId(typed);
       if (!ticketId) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: [{ field: 'ticketId', code: 'invalid_format' }] });

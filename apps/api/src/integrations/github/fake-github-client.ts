@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GitHubError, type CiState, type GitHubBoard, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubIssueType, type GitHubPull, type GitHubPullInfo, type GitHubRelease, type GitHubRepository } from './github-client.js';
+import { GitHubError, type CiState, type GitHubBoard, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubIssue, type GitHubIssueInput, type GitHubIssueType, type GitHubPull, type GitHubPullInfo, type GitHubRelease, type GitHubRepository } from './github-client.js';
 
 /** A stand-in repository: branches point to commits, commits to trees (path to text). */
 export interface FakeRepo {
@@ -9,6 +9,9 @@ export interface FakeRepo {
   pulls: { number: number; branch: string; base: string; title: string; body: string; state: 'open' | 'closed'; merged: boolean }[];
   releases: (GitHubRelease & { body: string; target: string })[];
 }
+
+/** An issue as the stand-in holds it. */
+export type FakeIssue = Omit<GitHubIssue, 'repositoryId'> & { repo: string };
 
 type FakeInstallation = Omit<GitHubInstallation, 'permissions'> & { permissions?: Record<string, string>; repos: GitHubRepository[]; issueTypes?: GitHubIssueType[]; boards?: GitHubBoard[]; noIssues?: string[] };
 /** What companies approved before GitHub Issues: enough to publish documents and link code. */
@@ -312,6 +315,105 @@ export class FakeGitHubClient implements GitHubClient {
     const i = this.installations.get(installationId);
     if (i?.account.login !== organization || !i.permissions?.organization_projects) throw new GitHubError('GITHUB_NO_ACCESS', 'The app has no access to this.', 403);
     return i.boards ?? [];
+  }
+
+  // ----- F20.2 -----
+
+  readonly stored: FakeIssue[] = [];
+  /** What the next calls that write issues answer with instead; "lost": the change is made, but the answer never arrives. */
+  readonly failWrites: (GitHubError | 'lost')[] = [];
+  /** Reads fail with this while it is set. */
+  failReads: GitHubError | null = null;
+  private clock = 0;
+
+  /** Later than every earlier change, as GitHub shows it. */
+  private now() {
+    this.clock = Math.max(Date.now(), this.clock + 1);
+    return new Date(this.clock);
+  }
+
+  private async writing<T>(method: string, repo: string, installationId: number, change: () => T): Promise<T> {
+    this.withRepo(method, repo, installationId);
+    const next = this.failWrites.shift();
+    if (next instanceof GitHubError) throw next;
+    const result = change();
+    if (next === 'lost') throw new GitHubError('GITHUB_UNREACHABLE', 'GitHub could not be reached.');
+    return result;
+  }
+
+  private issueIn(repo: string, number: number) {
+    const found = this.stored.find((i) => i.repo === repo && i.number === number);
+    if (!found) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
+    return found;
+  }
+
+  /** What a person changes on GitHub. */
+  edit(repo: string, number: number, change: Partial<Pick<FakeIssue, 'title' | 'body' | 'open' | 'assignees' | 'labels' | 'type' | 'pulls'>> & { status?: string }, by = 'Dana Developer') {
+    const { status, ...rest } = change;
+    const issue = this.issueIn(repo, number);
+    Object.assign(issue, rest);
+    if (rest.title !== undefined || rest.body !== undefined) issue.changedBy = by;
+    // Moving a card does not touch the issue itself.
+    if (status) for (const b of issue.boards) b.status = status;
+    if (Object.keys(rest).length) issue.updatedAt = this.now();
+  }
+
+  async issues(installationId: number, repo: string, numbers: number[], want: { board?: boolean; pulls?: boolean } = {}) {
+    const { repos } = this.withRepo('issues', repo, installationId);
+    if (this.failReads) throw this.failReads;
+    const { id: repositoryId } = repos.find((r) => r.fullName === repo)!;
+    return this.stored
+      .filter((i) => i.repo === repo && numbers.includes(i.number))
+      .map(({ repo: _, ...i }) => ({ ...i, labels: [...i.labels], repositoryId, boards: want.board ? i.boards.map((b) => ({ ...b })) : [], pulls: want.pulls ? i.pulls : [] }));
+  }
+
+  async issuesWith(installationId: number, repo: string, words: string) {
+    this.withRepo('issuesWith', repo, installationId);
+    return this.stored.filter((i) => i.repo === repo && i.body.includes(words)).map((i) => ({ number: i.number, body: i.body }));
+  }
+
+  async createIssue(installationId: number, repo: string, input: { title: string; body: string; labels: string[]; type?: string }) {
+    return this.writing('createIssue', repo, installationId, () => {
+      const id = 9000 + this.stored.length + 1;
+      const number = 100 + this.stored.filter((i) => i.repo === repo).length + 1;
+      this.stored.push({ id, number, repo, title: input.title, body: input.body, open: true, updatedAt: this.now(), changedBy: null, type: input.type ?? null, labels: [...input.labels], assignees: [], parent: null, boards: [], pulls: [] });
+      return { id, number };
+    });
+  }
+
+  async updateIssue(installationId: number, repo: string, number: number, input: GitHubIssueInput) {
+    await this.writing('updateIssue', repo, installationId, () => {
+      const { state, stateReason: _, ...rest } = input;
+      Object.assign(this.issueIn(repo, number), rest, state ? { open: state === 'open' } : {}, { updatedAt: this.now(), changedBy: 'delivery-platform' });
+    });
+  }
+
+  async addLabels(installationId: number, repo: string, number: number, labels: string[]) {
+    await this.writing('addLabels', repo, installationId, () => {
+      const issue = this.issueIn(repo, number);
+      issue.labels = [...new Set([...issue.labels, ...labels])];
+      issue.updatedAt = this.now();
+    });
+  }
+
+  async removeLabel(installationId: number, repo: string, number: number, label: string) {
+    await this.writing('removeLabel', repo, installationId, () => {
+      const issue = this.issueIn(repo, number);
+      issue.labels = issue.labels.filter((l) => l !== label);
+      issue.updatedAt = this.now();
+    });
+  }
+
+  async setParent(installationId: number, repo: string, parentNumber: number, issueId: number) {
+    await this.writing('setParent', repo, installationId, () => {
+      this.issueIn(repo, parentNumber);
+      Object.assign(this.stored.find((i) => i.id === issueId)!, { parent: parentNumber, updatedAt: this.now() });
+    });
+  }
+
+  async addToBoard(installationId: number, organization: string, board: number, issueId: number) {
+    if (!(await this.boards(installationId, organization)).some((b) => b.number === board)) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
+    this.stored.find((i) => i.id === issueId)!.boards.push({ number: board, status: 'Todo' });
   }
 
   async deleteInstallation(installationId: number) {

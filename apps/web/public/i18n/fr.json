@@ -108,6 +108,7 @@
     "GITHUB_NOT_FOUND": "Introuvable sur GitHub, ou l'application ne peut pas le voir.",
     "GITHUB_UNREACHABLE": "GitHub est injoignable. Réessayez plus tard.",
     "GITHUB_ERROR": "GitHub a répondu par une erreur. Réessayez plus tard.",
+    "GITHUB_BUSY": "GitHub est occupé et demande de patienter. Réessayez dans un instant.",
     "GITHUB_STATE_INVALID": "Cette installation GitHub n'a pas été lancée ici par vous. Relancez-la depuis Paramètres.",
     "GITHUB_STATE_EXPIRED": "L'installation a pris trop de temps. Relancez-la depuis Paramètres.",
     "GITHUB_INSTALLATION_NOT_YOURS": "Votre compte GitHub n'a pas accès à cette installation.",
@@ -153,8 +154,7 @@
     "JIRA_CHOOSE_SITE": "Un administrateur de l'entreprise doit d'abord choisir le site Jira, dans les paramètres de l'entreprise.",
     "JIRA_SITE_IN_USE": "Des projets sont encore associés au site Jira utilisé jusqu'ici. Supprimez d'abord ces associations, ou approuvez à nouveau ce site.",
     "JIRA_STATE_INVALID": "Cette connexion n'a pas été lancée ici par vous, ou vous avez changé d'entreprise entre-temps. Relancez-la.",
-    "JIRA_STATE_EXPIRED": "L'approbation a pris trop de temps. Relancez-la.",
-    "TOOL_NOT_SENDING": "La plateforme n'envoie pas encore vers cet outil."
+    "JIRA_STATE_EXPIRED": "L'approbation a pris trop de temps. Relancez-la."
   },
   "shell": {
     "company": "Entreprise",
@@ -3377,7 +3377,7 @@
       "NO_ITEM": "L’élément ne va plus dans {{tool}}.",
       "GITHUB_SIGN_IN_FAILED": "GitHub n'a pas accepté l'application de la plateforme.",
       "GITHUB_NO_ACCESS": "L'application GitHub ne peut pas écrire dans ce dépôt ou cette branche.",
-      "GITHUB_NOT_FOUND": "GitHub ne trouve pas le dépôt ou la branche.",
+      "GITHUB_NOT_FOUND": "GitHub ne trouve pas le dépôt, la branche ou l’issue.",
       "GITHUB_UNREACHABLE": "GitHub est injoignable.",
       "GITHUB_ERROR": "GitHub était occupé ou a rencontré un problème.",
       "GITHUB_REJECTED": "GitHub a refusé la modification.",
@@ -3410,10 +3410,10 @@
       "NO_ITEM": "Rien à faire : marquez-la comme corrigée.",
       "GITHUB_SIGN_IN_FAILED": "Demandez à l'équipe de la plateforme de vérifier les paramètres de l'application GitHub, puis relancez.",
       "GITHUB_NO_ACCESS": "Demandez à votre administrateur GitHub d’accepter les droits que l’application de la plateforme demande sur le dépôt, puis Relancer.",
-      "GITHUB_NOT_FOUND": "Vérifiez le dépôt et la branche sur la page GitHub du projet : l’un d’eux a peut-être été renommé ou supprimé. Corrigez, puis Relancer.",
+      "GITHUB_NOT_FOUND": "Si l’issue a été supprimée ou déplacée, liez l’élément à une autre sur sa page. Sinon, vérifiez le dépôt et la branche sur la page GitHub du projet : l’un d’eux a peut-être été renommé ou supprimé. Corrigez, puis Relancer.",
       "GITHUB_UNREACHABLE": "C'est retenté automatiquement. Si l'échec persiste, consultez la page d'état de GitHub, puis relancez.",
       "GITHUB_ERROR": "C'est retenté automatiquement. Si l'échec persiste, relancez plus tard.",
-      "GITHUB_REJECTED": "Lisez le message : souvent une branche protégée. Sur GitHub, autorisez l’application de la plateforme à écrire sur la branche, ou publiez par pull requests, puis Relancer.",
+      "GITHUB_REJECTED": "Lisez le message. Pour un document, c’est souvent une branche protégée : sur GitHub, autorisez l’application de la plateforme à écrire sur la branche, ou publiez par pull requests. Pour une issue, vérifiez les types d’issue du projet sur sa page de correspondance. Puis Relancer.",
       "GITHUB_NOT_CONNECTED": "Demandez à un administrateur de l'entreprise de connecter GitHub dans Paramètres de l'entreprise, puis relancez.",
       "GITHUB_NOT_CONFIGURED": "Demandez à l'équipe de la plateforme de configurer l'application GitHub, puis relancez.",
       "GITHUB_NOT_MAPPED": "Choisissez le dépôt sur la page GitHub du projet, puis Relancer.",
@@ -3590,7 +3590,8 @@
     },
     "source": {
       "auto": "Trouvée par son code",
-      "manual": "Liée à la main"
+      "manual": "Liée à la main",
+      "issue": "Liée à son issue sur GitHub"
     },
     "since": "depuis {{when}}",
     "none": "Aucun code n’est encore lié. Mettez le code de l’élément dans un nom de branche ou un titre de pull request, par exemple feature/{{code}}-inscription.",
@@ -3650,8 +3651,7 @@
       "confirmTitle": "Ne plus envoyer vers {{tool}} ?",
       "confirm": "Ce projet a {{count}} ticket(s) dans {{tool}}. Ils y restent, et leurs liens restent visibles ici. La plateforme ne les mettra plus à jour et ne lira plus leur avancement, et les envois en attente sont arrêtés.",
       "confirmYes": "Changer d’outil",
-      "confirmNo": "Garder {{tool}}",
-      "notSending": "Vous pouvez préparer ceci dès maintenant, mais la plateforme n'envoie pas encore vers {{tool}}. Rien n'est perdu : dès que ce sera possible, les éléments approuvés d'ici là pourront être envoyés en une fois."
+      "confirmNo": "Garder {{tool}}"
     }
   },
   "jira": {

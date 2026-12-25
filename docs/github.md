@@ -133,7 +133,7 @@ The platform keeps only the repository, branch, number, title, address and state
 
 ## GitHub Issues as the project tool (Epic 20)
 
-A company that plans its work in GitHub can have approved items as issues there, on the connection it already has. It is a project tool like Azure DevOps and Jira (`docs/project-tools.md`), with its own row in `integration_connections` (kind `github_issues`), so publishing documents never depends on it. **F20.1 connects and maps; sending the issues comes with F20.2**, and until then the project tool page says so.
+A company that plans its work in GitHub can have approved items as issues there, on the connection it already has. It is a project tool like Azure DevOps and Jira (`docs/project-tools.md`), with its own row in `integration_connections` (kind `github_issues`), so publishing documents never depends on it.
 
 ### Approving the permissions (US-2001)
 
@@ -159,6 +159,29 @@ On the shared mapping page a project admin picks:
 - what each stage becomes: an **issue type** of the organisation, or a **label** where there is none (shown as "user story (label)"). Suggested by name; a User Story is never put down as a *Task* by itself.
 
 An issue has a title, a text, a state and assignees only, so acceptance criteria, priority and business value go in the text, and there are no priorities to map.
+
+### Sending (US-2003, US-2004)
+
+An approved Epic, Feature or User Story becomes one issue, a sub-issue of its parent's. Tasks of an approved plan and QA defects become sub-issues of their story. (GitHub takes at most 100 sub-issues under one issue; it refuses the next, and the sync page shows it.) A new approved version updates the same issue. The rules are those of every tool (`docs/project-tools.md`); this is what is particular to GitHub:
+
+- **Who made it.** Each issue's text ends with a link back and a hidden mark, `<!-- delivery-platform:dp-<item id> -->`. It is how the platform finds its issue again, so there is no label per item in the repository. If a person removes the mark, a link that already exists still works.
+- **Never two.** When GitHub gives no clear answer while an issue is being made, the send fails with `GITHUB_ANSWER_LOST`, waits a minute, and looks for the mark (first in the 100 newest issues, then with GitHub's search) before it makes one. Other sends of the item wait too.
+- **Text.** What people typed is escaped, so it looks as typed. `@name` and `#12` are broken up with an empty comment, so no GitHub user is notified and no other issue is linked. Texts over 60,000 characters are cut, with a note.
+- **Labels.** People's own labels are never removed. Labels GitHub does not have yet are made on first use.
+- **Dropped tasks** are closed as *not planned*, and opened again if a later plan has them back. A dropped defect gets the label `dp-removed`.
+- **Asked to wait.** GitHub answers 403 both for a missing permission and for its rate limits. The client tells them apart (`GITHUB_BUSY`), and the send waits as long as GitHub asks.
+
+### Board and reading back (US-2005, US-2006)
+
+With a board mapped, each issue is placed on it once, where the board's own rules put new issues. If the board is closed, deleted or no longer allowed, the issue is still sent and the job's result says `skippedFields: ["board"]`.
+
+Every read asks for up to 50 issues in one GraphQL call. The state shown is the board's *Status*, or *Open* without one; a closed issue is *Closed* and counts as finished, wherever its card is. Moving a card does not change an issue's own date, so all linked issues are read each time. An edit to the title or the text becomes a proposal for the owner, with the name of the person who made it. Email addresses are never read.
+
+### Pull requests linked to an issue (US-2007)
+
+The search for code (*Found by the item code*) also asks GitHub which pull requests are linked to the items' issues, by "Closes #12" or by hand in the issue's *Development* box. They appear in the item's Code panel as *Linked to its issue on GitHub*, with their CI result, whatever their branch is called. Only those in repositories the company allows are shown. A project that has issues but no repository for its documents is searched too, in the repository of its issues. A link taken off on GitHub stays in the panel until a person removes it there.
+
+Not tried yet against a real GitHub organisation (US-2203). The GraphQL question was checked against GitHub's published schema.
 
 ## Local development
 

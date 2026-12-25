@@ -1,6 +1,6 @@
 # Project tools: one way to send and read back (F18.2)
 
-Every project tool works the same way for the person using the platform: one mapping page, one sync page, one panel on the item. The services in `apps/api/src/integrations/project-tools/` decide what is sent and when, keep the links and compare what comes back. A **connector** only adds what is particular to its tool. Azure DevOps (`docs/azure-devops.md`), Jira Cloud (`docs/jira.md`) and GitHub Issues (`docs/github.md`; mapped in F20.1, sent with F20.2) each have one.
+Every project tool works the same way for the person using the platform: one mapping page, one sync page, one panel on the item. The services in `apps/api/src/integrations/project-tools/` decide what is sent and when, keep the links and compare what comes back. A **connector** only adds what is particular to its tool. Azure DevOps (`docs/azure-devops.md`), Jira Cloud (`docs/jira.md`) and GitHub Issues (`docs/github.md`) each have one.
 
 ## What is shared and what a connector adds
 

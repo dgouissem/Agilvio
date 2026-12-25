@@ -967,6 +967,8 @@ model ToolMapping {
   taskType            String?  @map("task_type")
   /// US-1505: the work item type QA defects become; null: not sent.
   bugType             String?  @map("bug_type")
+  /// US-2007: github_issues only, when its pull requests were last looked for.
+  codeScannedAt       DateTime? @map("code_scanned_at") @db.Timestamptz(3)
   createdById         String   @map("created_by") @db.Uuid
   createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedById         String   @map("updated_by") @db.Uuid

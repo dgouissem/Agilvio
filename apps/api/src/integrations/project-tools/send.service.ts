@@ -336,7 +336,6 @@ export class ToolSendService {
     const mapping = await currentMapping(tx, projectId);
     if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
     if (mapping.connection.status !== 'active') throw new ConflictException({ code: 'NOT_CONNECTED' });
-    if (!this.connectors.sends(mapping.tool)) throw new ConflictException({ code: 'TOOL_NOT_SENDING' });
     const items = await tx.item.findMany({
       where: { projectId, stage: { in: SYNCED_STAGES.filter((s) => ticketType(mapping, s)) }, versions: { some: { status: 'approved' } } },
       select: {

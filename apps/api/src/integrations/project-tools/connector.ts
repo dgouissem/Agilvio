@@ -117,7 +117,7 @@ export interface ToolSession {
   changedSince?(since: Date | null): Promise<Map<string, number> | null>;
   /** The oldest ticket carrying exactly this label. */
   find(label: string): Promise<string | null>;
-  /** `sent`: the platform's values as written, to compare with later; `skipped`: fields the type does not have. */
+  /** `sent`: the platform's values as written, to compare with later; `skipped`: fields the type does not have, or a board it could not be placed on. */
   sendItem(input: SendItem): Promise<{ ticket: Ticket; sent: Partial<Record<MappedField, unknown>>; skipped: string[] }>;
   sendTask(input: SendTask): Promise<Ticket>;
   sendDefect(input: SendDefect): Promise<Ticket>;
@@ -141,8 +141,6 @@ export interface ToolFailure {
 
 export interface ToolConnector {
   readonly tool: ProjectTool;
-  /** Projects can be mapped, but nothing is sent or read yet: `open` is not built. */
-  readonly mapsOnly?: boolean;
   /** The company's projects in the tool, to pick from. */
   projects(ctx: TenantContext): Promise<{ id: string; name: string }[]>;
   describe(ctx: TenantContext, toolProjectId: string): Promise<ToolProjectDetails>;

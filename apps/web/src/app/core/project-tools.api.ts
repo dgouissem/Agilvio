@@ -11,8 +11,6 @@ export interface ToolStatus {
   tool: ProjectTool;
   /** False: the platform cannot connect it yet. */
   available: boolean;
-  /** False: projects can be mapped, but nothing is sent there yet. */
-  sends: boolean;
   state: 'connected' | 'needs_attention' | 'not_connected';
 }
 
