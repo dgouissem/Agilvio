@@ -8,6 +8,7 @@ import { adfText } from '../src/integrations/jira/adf.js';
 import { DEMO_SITE, FakeJiraClient, type } from '../src/integrations/jira/fake-jira-client.js';
 import { JiraError } from '../src/integrations/jira/jira-client.js';
 import { ToolConnectors } from '../src/integrations/project-tools/connectors.js';
+import { ToolReadBackService } from '../src/integrations/project-tools/read-back.service.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
 import { ItemMovesService } from '../src/items/item-moves.service.js';
 import { ItemsService } from '../src/items/items.service.js';
@@ -199,5 +200,89 @@ describe('F19.2 what is particular to Jira', () => {
     expect(own.stored.find((i) => i.key === old.key)).toMatchObject({ summary: 'Signature', labels: expect.arrayContaining(['team-label', f.code]) });
     // An Epic is only a label in this project: it has no issue to link.
     expect((await http().post(url(`/items/${epic.id}/ticket/link`)).set(admin).send({ ticketId: old.key })).body.code).toBe('STAGE_NOT_SYNCED');
+  });
+
+  // ----- F19.3 -----
+
+  const readBack = async () => {
+    await app.get(ToolReadBackService).schedule();
+    await jobs.runDue(later(1));
+    return inAcme((tx) => tx.syncJob.findFirstOrThrow({ where: { kind: 'pull_changes' }, orderBy: { createdAt: 'desc' } }));
+  };
+  const refOf = (itemId: string) => inAcme((tx) => tx.externalReference.findFirstOrThrow({ where: { itemId } }));
+
+  it('US-1909 shows status, sprint, assignee and estimate, and knows a finished status by any name', async () => {
+    const { body } = await http().get(url('/project-tool/projects/10000')).query({ tool: 'jira' }).set(admin).expect(200);
+    const { sprint, effort } = body.suggested.feature.fields;
+    const key = (await refOf(feature.id)).externalId;
+    own.edit(DEMO_SITE.id, key, {
+      status: 'Livré',
+      statusCategory: 'done',
+      assignee: 'Dana Developer',
+      custom: { ...(sprint ? { [sprint]: [{ name: 'Sprint 1', state: 'closed' }, { name: 'Sprint 2', state: 'active' }] } : {}), ...(effort ? { [effort]: 5 } : {}) },
+    });
+    expect((await readBack()).result).toMatchObject({ all: true });
+    expect(await refOf(feature.id)).toMatchObject({ boardState: 'Livré', boardDone: true, boardAssignee: 'Dana Developer', boardSprint: sprint ? 'Sprint 2' : null, boardEffort: effort ? 5 : null });
+  });
+
+  it('US-1911 then reads only what changed', async () => {
+    own.readKeys.length = 0;
+    const before = await refOf(feature.id);
+    expect((await readBack()).result).toMatchObject({ all: false, read: 0 });
+    expect(own.readKeys).toEqual([]);
+    // Looked at, though not read.
+    expect((await refOf(feature.id)).readAt!.getTime()).toBeGreaterThan(before.readAt!.getTime());
+  });
+
+  it('US-1910 an edit becomes one proposal, our own sends never do', async () => {
+    const proposals = () => inAcme((tx) => tx.toolProposal.findMany({ where: { status: 'open' } }));
+    expect(await proposals()).toEqual([]);
+    const { externalId } = await refOf(feature.id);
+    own.edit(DEMO_SITE.id, externalId, { summary: 'Identity check, edited' }, 'Sam Writer');
+    own.readKeys.length = 0;
+    await readBack();
+    expect(own.readKeys).toEqual([externalId]);
+    expect(await proposals()).toMatchObject([{ itemId: feature.id, changedBy: 'Sam Writer', fields: { title: { sent: 'Identity check', now: 'Identity check, edited' } } }]);
+  });
+
+  it('follows an issue whose key changed in Jira', async () => {
+    const { externalId } = await refOf(feature.id);
+    own.rename(DEMO_SITE.id, externalId, 'NEW-7');
+    // Seen when everything is read, at the latest an hour later.
+    await inAcme((tx) => tx.syncJob.updateMany({ where: { kind: 'pull_changes' }, data: { startedAt: new Date(Date.now() - 2 * 3_600_000) } }));
+    await readBack();
+    expect(await refOf(feature.id)).toMatchObject({ externalId: 'NEW-7', url: 'https://acme-bank.atlassian.net/browse/NEW-7', missing: false });
+    // The old key is the same issue: it cannot go to a second item.
+    const other = await create('feature', 'Second', epic.id);
+    expect((await http().post(url(`/items/${other.id}/ticket/link`)).set(admin).send({ ticketId: externalId })).body.code).toBe('TICKET_LINKED');
+  });
+
+  it('US-1911 waits when Jira says so, without calling again, and the usage is shown', async () => {
+    const f = await create('feature', 'Late check', epic.id);
+    own.throttled = new JiraError('JIRA_BUSY', 'Jira asked to wait.', 429, 1);
+    await approve(f.id, { description: 'Four.' });
+    await inAcme((tx) => tx.syncJob.updateMany({ where: { itemId: f.id }, data: { attempts: 6 } }));
+    await jobs.runDue(later(1));
+    // Told to wait: not given up, however often it was tried.
+    const job = await inAcme((tx) => tx.syncJob.findFirstOrThrow({ where: { itemId: f.id } }));
+    expect(job).toMatchObject({ status: 'queued', errorCode: 'JIRA_BUSY' });
+    own.throttled = null;
+    // Still within the second Jira asked for: refused by the platform itself.
+    expect((await http().get(url('/project-tool/projects')).query({ tool: 'jira' }).set(admin)).body.code).toBe('JIRA_BUSY');
+    await new Promise((r) => setTimeout(r, 1100));
+    await jobs.runDue(later(90));
+    expect(issuesOf(f.id)).toHaveLength(1);
+    const { body } = await http().get('/api/v1/tenant/jira').set(admin).expect(200);
+    expect(body.usage.day.refused).toBe(1);
+    expect(body.usage.day.points).toBeGreaterThan(body.usage.day.calls);
+  });
+
+  it('US-1911 leaves the rest of the allowance to sends', async () => {
+    own.nearLimit = true;
+    const f = await create('feature', 'Last check', epic.id);
+    await approve(f.id, { description: 'Five.' });
+    await jobs.runDue(later(1));
+    expect(issuesOf(f.id)).toHaveLength(1);
+    expect(await readBack()).toMatchObject({ status: 'queued', errorCode: 'JIRA_BUSY' });
   });
 });

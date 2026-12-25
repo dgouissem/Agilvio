@@ -3649,7 +3649,9 @@
       "test": "Test the connection",
       "testOk": "Connection works: {{count}} project(s) visible.",
       "disconnect": "Disconnect",
-      "disconnected": "Disconnected. The keys were removed; project mappings and links are kept. To withdraw the approval as well, remove the app from the connected apps of the Atlassian account that approved it."
+      "disconnected": "Disconnected. The keys were removed; project mappings and links are kept. To withdraw the approval as well, remove the app from the connected apps of the Atlassian account that approved it.",
+      "usage": "Calls to Jira: {{hour}} this hour ({{points}} points of Jira’s hourly allowance), {{day}} in the last 24 hours.",
+      "usageRefused": "Times Jira asked the platform to wait in the last 24 hours: {{count}}. Sends go out by themselves afterwards."
     }
   }
 }

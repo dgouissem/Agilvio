@@ -64,6 +64,13 @@ export class FakeJiraClient implements JiraApi {
   readonly stored: FakeIssue[] = [];
   /** Jira's search has not seen these new issues yet. */
   readonly unseen = new Set<string>();
+  /** Every call is told to wait, as over the hourly allowance. */
+  throttled: JiraError | null = null;
+  nearLimit = false;
+  /** Issue keys read, in order, to see that no more are read than needed. */
+  readonly readKeys: string[] = [];
+  /** Old keys of issues that were moved. */
+  private readonly movedTo = new Map<string, string>();
   isConfigured = true;
   private clock = 0;
   private count = 0;
@@ -188,14 +195,28 @@ export class FakeJiraClient implements JiraApi {
   }
 
   async issues(target: JiraTarget, ids: string[], custom: string[] = []) {
-    this.at(target);
-    const mine = this.stored.filter((i) => i.siteId === target.siteId && (ids.includes(i.key) || ids.includes(i.id)));
+    const now = ids.map((id) => this.movedTo.get(id) ?? id);
+    const mine = this.stored.filter((i) => i.siteId === target.siteId && (now.includes(i.key) || now.includes(i.id)));
+    this.at(target, mine.length);
+    this.readKeys.push(...mine.map((i) => i.key));
     return { issues: mine.map((i) => ({ ...structuredClone(i), custom: Object.fromEntries(custom.map((f) => [f, i.custom[f] ?? null])) })), failed: [] };
   }
 
   async findByLabel(target: JiraTarget, projectId: string, label: string) {
     this.at(target);
     return this.stored.filter((i) => i.siteId === target.siteId && i.projectId === projectId && i.labels.includes(label) && !this.unseen.has(i.key)).map((i) => i.key);
+  }
+
+  async changed(target: JiraTarget, projectId: string, minutes: number) {
+    this.at(target);
+    const from = Date.now() - minutes * 60_000;
+    return this.stored.filter((i) => i.siteId === target.siteId && i.projectId === projectId && i.updated!.getTime() >= from).map((i) => ({ key: i.key, updated: i.updated! }));
+  }
+
+  /** The issue gets another key, as when its project's key is changed; Jira still knows the old one. */
+  rename(siteId: string, key: string, newKey: string) {
+    this.stored.find((i) => i.siteId === siteId && i.key === key)!.key = newKey;
+    this.movedTo.set(key, newKey);
   }
 
   /** A person changes an issue in Jira. */
@@ -254,7 +275,12 @@ export class FakeJiraClient implements JiraApi {
     return sites;
   }
 
-  private at(target: JiraTarget) {
+  private at(target: JiraTarget, read = 0) {
+    if (this.throttled) {
+      target.meter?.({ status: 429, points: 1, nearLimit: true, retryAfterSeconds: this.throttled.retryAfterSeconds, reason: 'jira-quota-tenant-based' });
+      throw this.throttled;
+    }
+    target.meter?.({ status: 200, points: 1 + read, nearLimit: this.nearLimit });
     if (!this.signedIn(target.accessToken).some((s) => s.id === target.siteId)) throw new JiraError('JIRA_NOT_FOUND', 'Not found in Jira.', 404);
     if (!this.projectsOf.has(target.siteId)) this.projectsOf.set(target.siteId, projects());
     return this.projectsOf.get(target.siteId)!;

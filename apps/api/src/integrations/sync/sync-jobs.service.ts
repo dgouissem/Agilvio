@@ -16,6 +16,8 @@ import { NEEDS_A_PERSON, SYNC_KINDS, SyncError, TOOL_JOBS, backoffSeconds, type 
 /** How long a claimed job may run before another worker may take it over. */
 const LOCK_MINUTES = 10;
 const BATCH = 20;
+/** A tool that names how long to wait is waited for, however often it does, until a job is this old. */
+const WAIT_HOURS = 24;
 
 const JOB_FIELDS = {
   id: true,
@@ -142,7 +144,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
    * two workers never run the same job at the same time.
    */
   private claim(tx: Tx, now: Date) {
-    return tx.$queryRaw<{ id: string; project_id: string; item_id: string | null; kind: SyncKind; payload: Record<string, unknown>; attempts: number; max_attempts: number; created_by: string; next_run_at: Date }[]>`
+    return tx.$queryRaw<{ id: string; project_id: string; item_id: string | null; kind: SyncKind; payload: Record<string, unknown>; attempts: number; max_attempts: number; created_by: string; next_run_at: Date; created_at: Date }[]>`
       UPDATE sync_jobs SET status = 'running', attempts = attempts + 1, started_at = ${now},
              locked_until = ${now}::timestamptz + make_interval(mins => ${LOCK_MINUTES}), updated_at = ${now}
        WHERE id IN (
@@ -160,7 +162,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
           ORDER BY next_run_at
           LIMIT ${BATCH}
           FOR UPDATE SKIP LOCKED)
-      RETURNING id, project_id, item_id, kind, payload, attempts, max_attempts, created_by, next_run_at`;
+      RETURNING id, project_id, item_id, kind, payload, attempts, max_attempts, created_by, next_run_at, created_at`;
   }
 
   private async runOne(tenantId: string, job: Awaited<ReturnType<SyncJobsService['claim']>>[number]) {
@@ -182,7 +184,8 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
         await tx.syncJob.update({ where: { id: job.id }, data: { status: 'succeeded', holdItem: false, finishedAt, lockedUntil: null, result: (result ?? {}) as Prisma.InputJsonValue, errorCode: null, errorMessage: null } });
         return;
       }
-      const again = failure.retryable && job.attempts < job.max_attempts;
+      const asked = Boolean(failure.retryAfterSeconds && !failure.holdItem) && finishedAt.getTime() - job.created_at.getTime() < WAIT_HOURS * 3_600_000;
+      const again = failure.retryable && (job.attempts < job.max_attempts || asked);
       await tx.syncJob.update({
         where: { id: job.id },
         data: {

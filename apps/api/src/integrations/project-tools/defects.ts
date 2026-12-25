@@ -2,9 +2,9 @@ import { identityTag } from './connector.js';
 
 const SEVERITIES = ['critical', 'major', 'minor'];
 
-/** Bug states that mean the defect is fixed (US-1506), in the Agile, Scrum, Basic and CMMI processes. */
+/** Bug states, for a tool that does not say itself what is finished, that mean the defect is fixed (US-1506): the Agile, Scrum, Basic and CMMI processes of Azure DevOps. */
 const CLOSED_STATES = new Set(['resolved', 'closed', 'done', 'completed']);
-export const closedOnBoard = (state: string | null | undefined) => CLOSED_STATES.has((state ?? '').trim().toLowerCase());
+export const closedOnBoard = (bug: { boardState: string | null; boardDone: boolean | null }) => bug.boardDone ?? CLOSED_STATES.has((bug.boardState ?? '').trim().toLowerCase());
 
 /** One defect of a test run, as the form stores it. */
 export interface RunDefect {

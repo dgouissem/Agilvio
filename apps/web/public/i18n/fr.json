@@ -3649,7 +3649,9 @@
       "test": "Tester la connexion",
       "testOk": "La connexion fonctionne : {{count}} projet(s) visible(s).",
       "disconnect": "Déconnecter",
-      "disconnected": "Déconnecté. Les clés ont été supprimées ; les associations de projets et les liens sont conservés. Pour retirer aussi l'approbation, supprimez l'application des applications connectées du compte Atlassian qui l'a approuvée."
+      "disconnected": "Déconnecté. Les clés ont été supprimées ; les associations de projets et les liens sont conservés. Pour retirer aussi l'approbation, supprimez l'application des applications connectées du compte Atlassian qui l'a approuvée.",
+      "usage": "Appels à Jira : {{hour}} cette heure-ci ({{points}} points du quota horaire de Jira), {{day}} ces dernières 24 heures.",
+      "usageRefused": "Fois où Jira a demandé à la plateforme d’attendre ces dernières 24 heures : {{count}}. Les envois repartent ensuite d’eux-mêmes."
     }
   }
 }

@@ -88,7 +88,7 @@ export class JiraConnector implements ToolConnector {
 
   async open(ctx: TenantContext, project: MappedProject) {
     const site = await this.jira.site(ctx);
-    return new JiraSession((call) => this.jira.use(ctx, call), site.url, project.id);
+    return new JiraSession((call, purpose) => this.jira.use(ctx, call, purpose), site.url, project.id);
   }
 
   failure(e: unknown): ToolFailure | null {

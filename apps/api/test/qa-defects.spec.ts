@@ -147,8 +147,11 @@ describe('US-1505 a saved defect becomes a Bug', () => {
     expect(runDefects({ defects: [{ id: 'DEF-01', title: ' Crash ', severity: 'critical', case: 'TC-01' }, { id: 'DEF-02' }, { title: 'no number' }, null] })).toEqual([
       { key: 'DEF-01', title: 'Crash', severity: 'critical', caseKey: 'TC-01' },
     ]);
-    expect(['Closed', 'resolved', 'Done'].every(closedOnBoard)).toBe(true);
-    expect(closedOnBoard('Active')).toBe(false);
+    expect(['Closed', 'resolved', 'Done'].every((boardState) => closedOnBoard({ boardState, boardDone: null }))).toBe(true);
+    expect(closedOnBoard({ boardState: 'Active', boardDone: null })).toBe(false);
+    // US-1909: a tool that says itself what is finished is believed, whatever the state is called.
+    expect(closedOnBoard({ boardState: 'Livré', boardDone: true })).toBe(true);
+    expect(closedOnBoard({ boardState: 'Done', boardDone: false })).toBe(false);
   });
 
   it('queues nothing while no defect has a title, then one job that sends the story first and the Bug under it', async () => {

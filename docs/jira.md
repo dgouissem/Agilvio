@@ -1,6 +1,6 @@
 # Jira Cloud (Epic 19)
 
-**State:** a company can connect its Jira Cloud site (US-1901), is told when it needs a new approval (US-1902), can map a project to a Jira project (US-1903), and sends its approved items, plan tasks and QA defects there (US-1904 to US-1908). Edits made in Jira already come back through the shared read-back; F19.3 finishes that part (statuses with other names, estimates, the hourly allowance). Everything is tested against a stand-in; it has not been tried on a real Jira site.
+**State:** a company can connect its Jira Cloud site (US-1901), is told when it needs a new approval (US-1902), can map a project to a Jira project (US-1903), and sends its approved items, plan tasks and QA defects there (US-1904 to US-1908), and sees their progress and edits come back (US-1909 to US-1911). Everything is tested against a stand-in; it has not been tried on a real Jira site.
 
 All code is in `apps/api/src/integrations/jira/`.
 
@@ -9,6 +9,7 @@ All code is in `apps/api/src/integrations/jira/`.
 | `jira.service.ts`, `jira.controller.ts` | The company's connection: approve, choose a site, test, remove; notice a lost approval |
 | `connector.ts` | Jira as a project tool: projects, issue types, levels, required fields, suggested mapping |
 | `session.ts` | One visit to a Jira project: sends items, tasks and defects, reads issues |
+| `jira-allowance.ts` | Keeps within Jira's hourly allowance (US-1911) |
 | `fake-jira-client.ts` | The stand-in (`JIRA_API=fake`) |
 | `jira-client.ts` | The Jira calls: approval address, keys, sites, projects, issue types, fields; create, update, read and find issues |
 | `jira-keys.ts` | Keeps and renews each company's keys (US-1902) |
@@ -74,6 +75,20 @@ The platform keeps an issue by its key (`MOB-12`), and links to `<site>/browse/<
 
 Jira's search [can lag behind](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/) by seconds, sometimes minutes. When Jira gives no clear answer while an issue is being made, the issue may exist and not be found yet. The send then fails with `JIRA_ANSWER_LOST`, waits 4 minutes and looks for the label `dp-<item id>` before it makes one. Until then no other send of that item runs, not even of a newer approved version. If Jira's search were ever more than 4 minutes behind, a second issue would still be possible.
 
-## Limits
+## What comes back (US-1909, US-1910)
 
-When Jira answers 429, the call fails with `JIRA_BUSY` and the wait Jira asked for (`retryAfterSeconds`). The client does not wait or retry itself: the sync job runs again after that time, or later. All customers share the app's [hourly allowance](https://developer.atlassian.com/cloud/jira/platform/rate-limiting), so issues are read 100 at a time.
+Every `ADO_READ_BACK_SECONDS` (default 2 minutes, for every tool) a job per project brings back status, sprint, assignee name, estimate and remaining time. A sprint is the active one, else the next, else the last. Names only: when an account shows its email address as its name, the part from the `@` on is dropped.
+
+Companies name their statuses as they like, so "finished" is Jira's own status category `done`, kept in `board_done`. The open defects, the open tasks and "fixed on the board" use it. Azure DevOps does not give one; there the state's name decides.
+
+An edit to approved text becomes a proposal for the owner, as for every tool. The name shown is the person who last changed the title, description or priority, not one who only moved the issue on. What the platform sent itself is recognised by its words, whatever Jira did to the formatting.
+
+An issue that was moved, or whose project got another key, is followed to its new key.
+
+## Limits (US-1911)
+
+All customers share 65,000 points an hour by default, and each issue read costs one. So a read-back does not read every issue each time: it asks which issues of the project changed since the last time (with 10 minutes of overlap, because the search can be late) and reads only those, 100 at a time. Once an hour, and after a change of mapping, it reads them all; **a deleted issue is noticed then**, so up to an hour late.
+
+When Jira answers 429, nothing calls it before the time it gave: for that site, or for every company when the shared allowance is used up. The waiting sends go out by themselves, and are not given up for waiting until they are 24 hours old. When less than a fifth is left, read-backs wait for the next hour, so that sends can go on. Each copy of the API keeps this in memory and learns it from its own first answer.
+
+**Seeing the usage.** Every call is counted per company and hour in `tool_usage` (calls, points by Atlassian's published rules, times told to wait; no content). A company admin sees its own numbers in Company settings. The platform team runs `npm run tool:usage -w apps/api -- --hours 24` for all companies together, per hour, against the 65,000. The points are the platform's own count, not Atlassian's.

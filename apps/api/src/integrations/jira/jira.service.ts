@@ -10,6 +10,7 @@ import { APP_CONFIG, JIRA_CLIENT, SECRET_STORE } from '../../tokens.js';
 import { APPROVAL_NEEDED } from '../project-tools/tools.js';
 import { secretName, type SecretStore } from '../secrets/secret-store.js';
 import { JiraError, type JiraApi, type JiraSite, type JiraTarget } from './jira-client.js';
+import { hourOf, JiraAllowance, type JiraUse } from './jira-allowance.js';
 import { JiraKeys } from './jira-keys.js';
 
 const KIND = 'jira';
@@ -52,6 +53,7 @@ function answer(e: unknown): never {
 export class JiraService implements OnApplicationBootstrap, OnApplicationShutdown {
   private readonly logger = new Logger(JiraService.name);
   private readonly keys: JiraKeys;
+  private readonly allowance = new JiraAllowance();
   private timer: NodeJS.Timeout | undefined;
 
   constructor(
@@ -79,8 +81,14 @@ export class JiraService implements OnApplicationBootstrap, OnApplicationShutdow
   // ----- US-1901: connect, test and remove (tenant admin) -----
 
   async connection(ctx: TenantContext) {
-    const row = await this.db.withTenant(ctx, (tx) => this.row(tx));
-    return { configured: this.jira.configured(), connection: row ? present(row) : null };
+    const { row, usage } = await this.db.withTenant(ctx, async (tx) => ({
+      row: await this.row(tx),
+      usage: await tx.toolUsage.findMany({ where: { system: KIND, hour: { gt: new Date(hourOf(new Date()).getTime() - 24 * 3_600_000) } }, select: { hour: true, calls: true, points: true, refused: true } }),
+    }));
+    // US-1911: this hour, and the last 24 of them.
+    const sum = (rows: typeof usage) => rows.reduce((s, r) => ({ calls: s.calls + r.calls, points: s.points + r.points, refused: s.refused + r.refused }), { calls: 0, points: 0, refused: 0 });
+    const now = hourOf(new Date()).getTime();
+    return { configured: this.jira.configured(), connection: row ? present(row) : null, usage: { hour: sum(usage.filter((r) => r.hour.getTime() === now)), day: sum(usage) } };
   }
 
   /** Step 1: Atlassian's page, where the admin approves the app. The signed state carries who started it. */
@@ -200,11 +208,30 @@ export class JiraService implements OnApplicationBootstrap, OnApplicationShutdow
   // ----- US-1902: keys that look after themselves -----
 
   /** Runs calls to the company's own site, with keys renewed as needed. */
-  async use<T>(ctx: TenantContext, call: (client: JiraApi, target: JiraTarget) => Promise<T>): Promise<T> {
+  async use<T>(ctx: TenantContext, call: (client: JiraApi, target: JiraTarget) => Promise<T>, purpose: 'read' | 'any' = 'any'): Promise<T> {
     const current = await this.active(ctx);
     const { site } = current.settings;
     if (!site) throw new ConflictException({ code: 'JIRA_CHOOSE_SITE' });
-    return this.withKeys(ctx, current, (accessToken) => call(this.jira, { siteId: site.id, accessToken }));
+    if (purpose === 'read') this.allowance.checkRead(site.id);
+    else this.allowance.check(site.id);
+    const { use, meter } = this.allowance.meter(site.id);
+    try {
+      return await this.withKeys(ctx, current, (accessToken) => call(this.jira, { siteId: site.id, accessToken, meter }));
+    } finally {
+      if (use.calls) await this.count(ctx, use).catch((e: unknown) => this.logger.error(`Jira usage was not counted: ${String(e)}`));
+      if (use.refused) this.logger.warn(`Jira asked company ${ctx.tenantId} to wait`);
+    }
+  }
+
+  private count(ctx: TenantContext, use: JiraUse) {
+    return this.db.withTenant(
+      ctx,
+      (tx) => tx.$executeRaw`
+        INSERT INTO tool_usage (tenant_id, system, hour, calls, points, refused)
+        VALUES (${ctx.tenantId}::uuid, ${KIND}, ${hourOf(new Date())}, ${use.calls}, ${use.points}, ${use.refused})
+        ON CONFLICT (tenant_id, system, hour) DO UPDATE
+           SET calls = tool_usage.calls + EXCLUDED.calls, points = tool_usage.points + EXCLUDED.points, refused = tool_usage.refused + EXCLUDED.refused`,
+    );
   }
 
   /** The site projects are mapped to. */
