@@ -129,7 +129,7 @@ describe('US-1801 the company sees its tools', () => {
   it('lists every tool, and which ones can be connected today', async () => {
     expect(await companyTools()).toEqual([
       { tool: 'azure_devops', available: true, sends: true, state: 'not_connected' },
-      { tool: 'jira', available: true, sends: false, state: 'not_connected' },
+      { tool: 'jira', available: true, sends: true, state: 'not_connected' },
       { tool: 'github_issues', available: false, sends: false, state: 'not_connected' },
     ]);
   });

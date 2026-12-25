@@ -3232,7 +3232,7 @@
       "taskTypeHint": "Quand un plan de développement est approuvé, chaque tâche arrive sur le tableau sous sa story.",
       "bugType": "Les anomalies QA deviennent",
       "noBugs": "Non envoyées",
-      "bugTypeHint": "Quand une validation QA est enregistrée, chaque anomalie part sur le tableau sous l’histoire de son cas.",
+      "bugTypeHint": "Quand une validation QA est enregistrée, chaque anomalie part sur le tableau, sous l’histoire de son cas ou liée à elle.",
       "noTool": "Ce projet n’a pas encore d’outil, et votre entreprise n’en a connecté aucun.",
       "currentProcess": "Associé à {{project}}, zone {{area}} (processus {{process}}).",
       "toolProject": "Projet dans {{tool}}",

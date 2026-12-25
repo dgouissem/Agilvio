@@ -68,6 +68,8 @@ export interface SendItem {
   mapping: TypeMapping & { type: string };
   priorities: PriorityMapping | null;
   parentId: string | null;
+  /** The parent's code, when the parent's stage is only a label in the tool. */
+  parentLabel: string | null;
   /** The ticket to update; null: a new one. */
   ticketId: string | null;
 }
@@ -116,6 +118,10 @@ export interface ToolFailure {
   message: string;
   /** Busy or out of reach: tried again on its own. */
   retryable: boolean;
+  /** Not before this: the tool asked to wait, or it needs time to show what it did. */
+  retryAfterSeconds?: number;
+  /** A ticket may have been made: no other send of the item before the next try, or there could be two. */
+  holdItem?: boolean;
 }
 
 export interface ToolConnector {

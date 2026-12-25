@@ -1,6 +1,6 @@
 # Jira Cloud (Epic 19)
 
-**State:** a company can connect its Jira Cloud site (US-1901), is told when it needs a new approval (US-1902), and can map a project to a Jira project (US-1903). **Nothing is sent to Jira or read back yet:** that comes with F19.2 and F19.3, and the project tool page says so. Everything is tested against a stand-in; it has not been tried on a real Jira site.
+**State:** a company can connect its Jira Cloud site (US-1901), is told when it needs a new approval (US-1902), can map a project to a Jira project (US-1903), and sends its approved items, plan tasks and QA defects there (US-1904 to US-1908). Edits made in Jira already come back through the shared read-back; F19.3 finishes that part (statuses with other names, estimates, the hourly allowance). Everything is tested against a stand-in; it has not been tried on a real Jira site.
 
 All code is in `apps/api/src/integrations/jira/`.
 
@@ -8,6 +8,7 @@ All code is in `apps/api/src/integrations/jira/`.
 | --- | --- |
 | `jira.service.ts`, `jira.controller.ts` | The company's connection: approve, choose a site, test, remove; notice a lost approval |
 | `connector.ts` | Jira as a project tool: projects, issue types, levels, required fields, suggested mapping |
+| `session.ts` | One visit to a Jira project: sends items, tasks and defects, reads issues |
 | `fake-jira-client.ts` | The stand-in (`JIRA_API=fake`) |
 | `jira-client.ts` | The Jira calls: approval address, keys, sites, projects, issue types, fields; create, update, read and find issues |
 | `jira-keys.ts` | Keeps and renews each company's keys (US-1902) |
@@ -63,10 +64,16 @@ The refresh token works once: each renewal gives the next one. The new one is wr
 - A Feature becomes an **Epic** and a User Story a **Story** (decision Q1). The platform's Epic uses the level just above Epic when the project has one; otherwise its code is a label on the issue.
 - Jira has no standard field for acceptance criteria, so they are in the description.
 - Labels: `dp-<item id>` finds the issue again, then the item code and tags. An update adds labels and never removes the team's own.
-- Priority stays 1 to 4 until the project's mapping says which Jira priority each one is, because names differ per site.
+- The mapping says which Jira priority each of the platform's four is, because names differ per site.
+- A development plan's tasks become sub-tasks of the story (US-1906). The estimate is set when the sub-task is made; after that Jira is in charge of the remaining time. A task the approved plan no longer has gets the label `dp-removed` and is never deleted.
+- A QA defect becomes a Bug (US-1907). Jira puts bugs beside stories, not under them, so the bug gets a "Relates" link to its story. A defect with no story goes under its Feature. A site with issue links switched off gets the bug without a link.
+
+The platform keeps an issue by its key (`MOB-12`), and links to `<site>/browse/<key>`.
+
+## Never a second issue (US-1904)
+
+Jira's search [can lag behind](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/) by seconds, sometimes minutes. When Jira gives no clear answer while an issue is being made, the issue may exist and not be found yet. The send then fails with `JIRA_ANSWER_LOST`, waits 4 minutes and looks for the label `dp-<item id>` before it makes one. Until then no other send of that item runs, not even of a newer approved version. If Jira's search were ever more than 4 minutes behind, a second issue would still be possible.
 
 ## Limits
 
-When Jira answers 429, the call fails with `JIRA_BUSY` and the wait Jira asked for (`retryAfterSeconds`). The client does not wait or retry itself: that is for the sync jobs. All customers share the app's [hourly allowance](https://developer.atlassian.com/cloud/jira/platform/rate-limiting), so issues are read 100 at a time.
-
-Jira's search [can lag behind](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/) by seconds, sometimes minutes. An empty `findByLabel` right after a create whose answer was lost does not prove that there is no issue. F19.2 has to wait before it creates again.
+When Jira answers 429, the call fails with `JIRA_BUSY` and the wait Jira asked for (`retryAfterSeconds`). The client does not wait or retry itself: the sync job runs again after that time, or later. All customers share the app's [hourly allowance](https://developer.atlassian.com/cloud/jira/platform/rate-limiting), so issues are read 100 at a time.

@@ -207,6 +207,13 @@ export class JiraService implements OnApplicationBootstrap, OnApplicationShutdow
     return this.withKeys(ctx, current, (accessToken) => call(this.jira, { siteId: site.id, accessToken }));
   }
 
+  /** The site projects are mapped to. */
+  async site(ctx: TenantContext) {
+    const { site } = (await this.active(ctx)).settings;
+    if (!site) throw new ConflictException({ code: 'JIRA_CHOOSE_SITE' });
+    return site;
+  }
+
   /** Uses every company's keys once, so that none runs out for lack of use and a lost approval is noticed early. */
   async checkKeys() {
     const companies = await this.prisma.$queryRaw<{ id: string }[]>`SELECT app.company_ids() AS id`;

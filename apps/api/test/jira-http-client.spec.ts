@@ -153,24 +153,39 @@ describe('US-1904 issues', () => {
     expect(seen[0]!.body).toEqual({ fields: { summary: input.summary, description: input.description }, update: { labels: [{ add: 'dp-1' }, { add: 'FE-0001' }] } });
   });
 
+  it('takes issue keys, and links a bug to its story', async () => {
+    reply = () => ({ status: 204 });
+    await client.updateIssue(target, 'MOB-7', { ...input, parentId: 'MOB-1', removeLabels: ['dp-removed'] });
+    expect(seen[0]!.url).toBe(`${API}/issue/MOB-7`);
+    expect(seen[0]!.body.fields.parent).toEqual({ key: 'MOB-1' });
+    expect(seen[0]!.body.update.labels).toContainEqual({ remove: 'dp-removed' });
+    seen = [];
+    reply = (r) => (r.method === 'GET' ? { status: 200, body: { issueLinkTypes: [{ id: '1', name: 'Blocks' }, { id: '3', name: 'Relates' }] } } : { status: 201 });
+    expect(await client.relate(target, 'MOB-8', 'MOB-7')).toBe(true);
+    expect(seen[1]).toMatchObject({ method: 'POST', url: `${API}/issueLink`, body: { type: { id: '3' }, inwardIssue: { key: 'MOB-8' }, outwardIssue: { key: 'MOB-7' } } });
+    // Links switched off on the site: the bug stands without one.
+    reply = () => ({ status: 404 });
+    expect(await client.relate(target, 'MOB-8', 'MOB-7')).toBe(false);
+  });
+
   it('reads issues in groups of 100, keeps no email address, and tells failed from missing', async () => {
     reply = (r) => ({
       status: 200,
       body: {
-        issues: (r.body.issueIdsOrKeys as string[]).slice(0, 1).map((id) => ({ id, key: `MOB-${id}`, fields: { summary: 'S', labels: ['x'], issuetype: { id: '3' }, parent: { id: '5' }, status: { name: 'En cours', statusCategory: { key: 'indeterminate' } }, assignee: { displayName: 'Sam', emailAddress: 'sam@example.com' } } })),
+        issues: (r.body.issueIdsOrKeys as string[]).slice(0, 1).map((id) => ({ id, key: `MOB-${id}`, fields: { summary: 'S', labels: ['x'], issuetype: { id: '3', name: 'Story' }, project: { id: '10000' }, priority: { id: '2' }, issuelinks: [{ inwardIssue: { key: 'MOB-9' } }], updated: '2026-12-25T10:00:00.000+0000', timeestimate: 7200, customfield_1: 5, parent: { id: '5' }, status: { name: 'En cours', statusCategory: { key: 'indeterminate' } }, assignee: { displayName: 'Sam', emailAddress: 'sam@example.com' } }, changelog: { histories: [{ created: '2026-12-25T09:00:00.000+0000', author: { displayName: 'Old' } }, { created: '2026-12-25T10:00:00.000+0000', author: { displayName: 'Sam', emailAddress: 'sam@example.com' } }] } })),
         issueErrors: [{ id: '2', errorMessage: 'try again' }],
       },
     });
-    const { issues, failed } = await client.issues(target, Array.from({ length: 150 }, (_, i) => String(i + 1)));
+    const { issues, failed } = await client.issues(target, Array.from({ length: 150 }, (_, i) => String(i + 1)), ['customfield_1']);
     expect(seen.map((s) => s.body.issueIdsOrKeys.length)).toEqual([100, 50]);
-    expect(issues[0]).toEqual({ id: '1', key: 'MOB-1', summary: 'S', description: null, labels: ['x'], issueTypeId: '3', parentId: '5', status: 'En cours', statusCategory: 'indeterminate', assignee: 'Sam' });
+    expect(issues[0]).toEqual({ id: '1', key: 'MOB-1', summary: 'S', description: null, labels: ['x'], issueTypeId: '3', type: 'Story', projectId: '10000', parentId: '5', priorityId: '2', linkedTo: ['MOB-9'], updated: new Date('2026-12-25T10:00:00Z'), changedBy: 'Sam', remainingEstimate: 7200, custom: { customfield_1: 5 }, status: 'En cours', statusCategory: 'indeterminate', assignee: 'Sam' });
     expect(failed).toContain('2');
     expect(JSON.stringify(issues)).not.toContain('@');
   });
 
   it('finds an issue again by its label, and sends nothing unsafe', async () => {
-    reply = () => ({ status: 200, body: { issues: [{ id: '10055' }], isLast: true } });
-    expect(await client.findByLabel(target, '10000', 'dp-abc-1')).toEqual(['10055']);
+    reply = () => ({ status: 200, body: { issues: [{ key: 'MOB-7', fields: { labels: ['dp-abc-1'] } }, { key: 'MOB-8', fields: { labels: ['DP-ABC-1'] } }], isLast: true } });
+    expect(await client.findByLabel(target, '10000', 'dp-abc-1')).toEqual(['MOB-7']);
     expect(seen[0]).toMatchObject({ method: 'POST', url: `${API}/search/jql`, body: { jql: 'project = 10000 AND labels = "dp-abc-1" ORDER BY created ASC' } });
     seen = [];
     await expect(client.findByLabel(target, '10000', 'x" OR 1=1')).rejects.toThrow('unsafe');

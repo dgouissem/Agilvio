@@ -1,11 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import type { TenantContext } from '../../common/request-context.js';
-import type { ToolConnector, ToolFailure, ToolSession } from '../project-tools/connector.js';
+import { type MappedProject, type ToolConnector, type ToolFailure } from '../project-tools/connector.js';
 import { PRIORITIES, type MappedField, type PriorityMapping, type SyncedStage, type TicketType, type ToolProjectDetails, type TypeMapping } from '../project-tools/mapping.js';
-import { SyncError } from '../sync/handlers.js';
 import { adfText } from './adf.js';
 import { JiraError } from './jira-client.js';
 import { JiraService, type JiraSettings } from './jira.service.js';
+import { JiraSession } from './session.js';
 import { isEstimate, isSprint, suggestedTypes, unfilledRequired, type JiraField } from './model.js';
 
 const BUG_NAMES = ['bug', 'bogue'];
@@ -26,13 +26,15 @@ const FIELDS: Record<MappedField, string | null> = {
 /** Only these have another id on every site, so only these are a choice. */
 const CHOICES: MappedField[] = ['sprint', 'effort'];
 
+/** Before looking for an issue whose creation got no answer. */
+const SEARCH_DELAY_SECONDS = 240;
+
 const label = (p: { key: string; name: string }) => `${p.name} (${p.key})`;
 
-/** Jira Cloud as a project tool. F19.1: the connection and the mapping; sending and reading come with F19.2 and F19.3. */
+/** Jira Cloud as a project tool (Epic 19). */
 @Injectable()
 export class JiraConnector implements ToolConnector {
   readonly tool = 'jira';
-  readonly mapsOnly = true;
 
   constructor(private readonly jira: JiraService) {}
 
@@ -84,14 +86,17 @@ export class JiraConnector implements ToolConnector {
     });
   }
 
-  async open(): Promise<ToolSession> {
-    throw new SyncError('NO_HANDLER', 'Sending to Jira is not available yet.', false);
+  async open(ctx: TenantContext, project: MappedProject) {
+    const site = await this.jira.site(ctx);
+    return new JiraSession((call) => this.jira.use(ctx, call), site.url, project.id);
   }
 
   failure(e: unknown): ToolFailure | null {
     if (!(e instanceof JiraError)) return null;
+    // Jira's search needs time to show a new issue; looking too early would make a second one.
+    if (e.code === 'JIRA_ANSWER_LOST') return { code: e.code, message: e.message, retryable: true, retryAfterSeconds: SEARCH_DELAY_SECONDS, holdItem: true };
     const retryable = e.code === 'JIRA_BUSY' || e.code === 'JIRA_UNREACHABLE' || (e.code === 'JIRA_ERROR' && (e.status === undefined || e.status >= 500));
-    return { code: e.code === 'JIRA_ERROR' && !retryable ? 'JIRA_REJECTED' : e.code, message: e.message, retryable };
+    return { code: e.code === 'JIRA_ERROR' && !retryable ? 'JIRA_REJECTED' : e.code, message: e.message, retryable, ...(e.retryAfterSeconds ? { retryAfterSeconds: e.retryAfterSeconds } : {}) };
   }
 
   /** An issue key, such as MOB-12. */

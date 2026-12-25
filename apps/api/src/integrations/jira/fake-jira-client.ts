@@ -1,11 +1,11 @@
-import { JiraError, type JiraApi, type JiraProject, type JiraSite, type JiraTarget, type JiraTokens } from './jira-client.js';
+import { JiraError, type JiraApi, type JiraIssue, type JiraIssueInput, type JiraProject, type JiraSite, type JiraTarget, type JiraTokens } from './jira-client.js';
 import type { JiraField, JiraIssueType } from './model.js';
 
-interface FakeProject extends JiraProject {
+export interface FakeProject extends JiraProject {
   types: (JiraIssueType & { fields: JiraField[] })[];
 }
 
-const field = (id: string, name: string, more: Partial<JiraField> = {}): JiraField => ({ id, name, required: false, hasDefault: false, type: 'string', custom: null, allowed: [], ...more });
+export const field = (id: string, name: string, more: Partial<JiraField> = {}): JiraField => ({ id, name, required: false, hasDefault: false, type: 'string', custom: null, allowed: [], ...more });
 const COMMON = [
   field('project', 'Project', { required: true }),
   field('issuetype', 'Issue Type', { required: true }),
@@ -15,11 +15,12 @@ const COMMON = [
   field('labels', 'Labels'),
   field('parent', 'Parent'),
   field('priority', 'Priority'),
+  field('timetracking', 'Time tracking'),
   field('assignee', 'Assignee'),
   field('customfield_10020', 'Sprint', { type: 'array', custom: 'com.pyxis.greenhopper.jira:gh-sprint' }),
 ];
 const POINTS = field('customfield_10016', 'Story point estimate', { type: 'number', custom: 'com.pyxis.greenhopper.jira:jsw-story-points' });
-const type = (id: string, name: string, level: number, more: JiraField[] = []) => ({ id, name, level, fields: [...COMMON, ...more] });
+export const type = (id: string, name: string, level: number, more: JiraField[] = []) => ({ id, name, level, fields: [...COMMON, ...more] });
 
 const projects = (): FakeProject[] => [
   {
@@ -45,6 +46,12 @@ const projects = (): FakeProject[] => [
 
 export const DEMO_SITE: JiraSite = { id: '11111111-aaaa-4bbb-8ccc-000000000001', name: 'acme-bank', url: 'https://acme-bank.atlassian.net' };
 
+/** An issue as the stand-in holds it. */
+export interface FakeIssue extends JiraIssue {
+  siteId: string;
+  parentKey: string | null;
+}
+
 /** A stand-in for Jira Cloud, for local development and tests: approving comes straight back. */
 export class FakeJiraClient implements JiraApi {
   /** The sites an approval covers, by the code Atlassian would give. */
@@ -52,7 +59,13 @@ export class FakeJiraClient implements JiraApi {
   readonly projectsOf = new Map<string, FakeProject[]>();
   /** What the next call answers with instead. */
   failNext: JiraError | null = null;
+  /** What the next calls that write answer with instead; "lost": the change is made, but the answer never arrives. */
+  readonly failWrites: (JiraError | 'lost')[] = [];
+  readonly stored: FakeIssue[] = [];
+  /** Jira's search has not seen these new issues yet. */
+  readonly unseen = new Set<string>();
   isConfigured = true;
+  private clock = 0;
   private count = 0;
   private readonly refreshTokens = new Map<string, JiraSite[]>();
   private readonly accessTokens = new Map<string, JiraSite[]>();
@@ -113,6 +126,118 @@ export class FakeJiraClient implements JiraApi {
   async priorities(target: JiraTarget, projectId: string) {
     this.project(target, projectId);
     return ['Highest', 'High', 'Medium', 'Low', 'Lowest'].map((name, i) => ({ id: String(i + 1), name }));
+  }
+
+  async createIssue(target: JiraTarget, projectId: string, issueTypeId: string, input: JiraIssueInput) {
+    const project = this.project(target, projectId);
+    const t = project.types.find((x) => x.id === issueTypeId)!;
+    const lost = this.writing();
+    const number = this.stored.filter((i) => i.siteId === target.siteId).length + 1;
+    const issue: FakeIssue = {
+      siteId: target.siteId,
+      id: String(20000 + this.stored.length),
+      key: `${project.key}-${number}`,
+      summary: '',
+      description: null,
+      labels: [],
+      issueTypeId,
+      type: t.name,
+      projectId,
+      parentId: null,
+      parentKey: null,
+      priorityId: '3',
+      linkedTo: [],
+      status: 'To Do',
+      statusCategory: 'new',
+      assignee: null,
+      updated: null,
+      changedBy: null,
+      remainingEstimate: null,
+      custom: {},
+    };
+    if (t.level < 0 && !input.parentId) throw new JiraError('JIRA_REJECTED', 'Jira answered 400. parent: a sub-task needs one.', 400);
+    this.write(issue, input);
+    const estimate = (input.extra?.timetracking as { originalEstimate?: string } | undefined)?.originalEstimate;
+    if (estimate) issue.remainingEstimate = Number.parseFloat(estimate) * 3600;
+    this.stored.push(issue);
+    if (lost) throw new JiraError('JIRA_UNREACHABLE', 'Jira could not be reached.');
+    return { id: issue.id, key: issue.key };
+  }
+
+  async updateIssue(target: JiraTarget, issueId: string, input: JiraIssueInput) {
+    const issue = this.stand(target, issueId);
+    const lost = this.writing();
+    this.write(issue, input);
+    if (lost) throw new JiraError('JIRA_UNREACHABLE', 'Jira could not be reached.');
+  }
+
+  async addLabel(target: JiraTarget, issueId: string, label: string) {
+    const issue = this.stand(target, issueId);
+    this.writing();
+    issue.labels = [...new Set([...issue.labels, label])];
+    this.touch(issue, 'Delivery Platform');
+  }
+
+  async relate(target: JiraTarget, from: string, to: string) {
+    const [a, b] = [this.stand(target, from), this.stand(target, to)];
+    this.writing();
+    a.linkedTo.push(b.key);
+    b.linkedTo.push(a.key);
+    this.touch(a, 'Delivery Platform');
+    return true;
+  }
+
+  async issues(target: JiraTarget, ids: string[], custom: string[] = []) {
+    this.at(target);
+    const mine = this.stored.filter((i) => i.siteId === target.siteId && (ids.includes(i.key) || ids.includes(i.id)));
+    return { issues: mine.map((i) => ({ ...structuredClone(i), custom: Object.fromEntries(custom.map((f) => [f, i.custom[f] ?? null])) })), failed: [] };
+  }
+
+  async findByLabel(target: JiraTarget, projectId: string, label: string) {
+    this.at(target);
+    return this.stored.filter((i) => i.siteId === target.siteId && i.projectId === projectId && i.labels.includes(label) && !this.unseen.has(i.key)).map((i) => i.key);
+  }
+
+  /** A person changes an issue in Jira. */
+  edit(siteId: string, key: string, change: Partial<JiraIssue>, by = 'Dana Developer') {
+    const issue = this.stored.find((i) => i.siteId === siteId && i.key === key)!;
+    Object.assign(issue, change);
+    this.touch(issue, by);
+  }
+
+  private write(issue: FakeIssue, input: JiraIssueInput) {
+    const priority = input.extra?.priority as { id: string } | undefined;
+    issue.summary = input.summary;
+    issue.description = structuredClone(input.description);
+    issue.labels = [...new Set([...issue.labels, ...input.labels])].filter((l) => !input.removeLabels?.includes(l));
+    if (priority) issue.priorityId = priority.id;
+    if (input.parentId) {
+      const parent = this.stored.find((i) => i.siteId === issue.siteId && i.key === input.parentId);
+      const level = (i: FakeIssue) => this.projectsOf.get(i.siteId)!.find((p) => p.id === i.projectId)!.types.find((t) => t.id === i.issueTypeId)!.level;
+      if (!parent || level(parent) !== level(issue) + 1) throw new JiraError('JIRA_REJECTED', 'Jira answered 400. parent: not on the right level.', 400);
+      issue.parentId = parent.id;
+      issue.parentKey = parent.key;
+    }
+    this.touch(issue, 'Delivery Platform');
+  }
+
+  private touch(issue: FakeIssue, by: string) {
+    this.clock = Math.max(Date.now(), this.clock + 1);
+    issue.updated = new Date(this.clock);
+    issue.changedBy = by;
+  }
+
+  private stand(target: JiraTarget, idOrKey: string) {
+    this.at(target);
+    const issue = this.stored.find((i) => i.siteId === target.siteId && (i.key === idOrKey || i.id === idOrKey));
+    if (!issue) throw new JiraError('JIRA_NOT_FOUND', 'Not found in Jira.', 404);
+    return issue;
+  }
+
+  private writing() {
+    const next = this.failWrites.shift();
+    if (next instanceof JiraError) throw next;
+    return next === 'lost';
   }
 
   private issue(sites: JiraSite[]): JiraTokens {

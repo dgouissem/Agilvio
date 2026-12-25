@@ -15357,7 +15357,7 @@
      "tool": "jira",
      "available": true,
      "state": "connected",
-     "sends": false
+     "sends": true
     },
     {
      "tool": "github_issues",
@@ -15384,7 +15384,7 @@
      "state": "connected",
      "mapped": false,
      "tickets": 0,
-     "sends": false
+     "sends": true
     },
     {
      "tool": "github_issues",

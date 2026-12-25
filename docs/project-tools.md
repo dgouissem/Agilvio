@@ -12,11 +12,13 @@ Every project tool works the same way for the person using the platform: one map
 | The mapping, its checks and who is in charge of each value | What a project offers: types, fields, priorities, areas, and a suggested mapping |
 | Retries, "a person is needed", the audit log | Which of its errors is which failure |
 
-To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations.module.ts`, and make it pass the common tests. A tool can be chosen as soon as it has a connector; the services, the pages and the database do not change. A connector marked `mapsOnly` can be connected and mapped, but nothing is queued for it and the project tool page says that sending comes later (Jira, until F19.2).
+To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations.module.ts`, and make it pass the common tests. A tool can be chosen as soon as it has a connector; the services, the pages and the database do not change. A connector marked `mapsOnly` can be connected and mapped, but nothing is queued for it and the project tool page says that sending comes later (no connector at the moment).
 
-**Common tests (US-1808).** `test/connector-contract.ts` runs the same 15 checks on every connector: nothing is created twice after a stop mid-job, retries only when the tool is busy or out of reach, a refused sign-in needs a person, each company keeps to itself, and so on. `connector-azure-devops.spec.ts` runs them on Azure DevOps, `connector-second-tool.spec.ts` on a made-up tool with ticket keys and named priorities and without areas, so that nothing shared quietly depends on Azure DevOps.
+**Common tests (US-1808).** `test/connector-contract.ts` runs the same 15 checks on every connector: nothing is created twice after a stop mid-job, retries only when the tool is busy or out of reach, a refused sign-in needs a person, each company keeps to itself, and so on. `connector-azure-devops.spec.ts` runs them on Azure DevOps, `connector-jira.spec.ts` on Jira, and `connector-second-tool.spec.ts` on a made-up tool with ticket keys and named priorities and without areas, so that nothing shared quietly depends on Azure DevOps.
 
-**Failure codes** keep the tool's prefix and one of six endings: `ADO_NO_ACCESS`, later `JIRA_NO_ACCESS` (`_SIGN_IN_FAILED`, `_NO_ACCESS`, `_NOT_FOUND`, `_UNREACHABLE`, `_ERROR`, `_REJECTED`). The sync page says both with the text of `TOOL_NO_ACCESS` and the tool's name; a tool can have its own fix steps (`sync-codes.ts`, US-1805).
+**Waiting before a retry.** A failure can name the seconds the tool asked to wait, and can hold the item (`holdItem`): then no other send of that item runs until this one has been tried again. A tool whose search is slow to show a new ticket needs this, or a newer version would make a second ticket.
+
+**Failure codes** keep the tool's prefix and one of six endings: `ADO_NO_ACCESS`, `JIRA_NO_ACCESS` (`_SIGN_IN_FAILED`, `_NO_ACCESS`, `_NOT_FOUND`, `_UNREACHABLE`, `_ERROR`, `_REJECTED`). The sync page says both with the text of `TOOL_NO_ACCESS` and the tool's name; a tool can have its own fix steps (`sync-codes.ts`, US-1805).
 
 ## Addresses
 
