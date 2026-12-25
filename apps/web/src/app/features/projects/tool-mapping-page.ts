@@ -113,6 +113,7 @@ export class ToolMappingPage {
           {
             externalProjectId,
             area: (stored ? stored.area : null) ?? d.areas[0] ?? null,
+            board: stored?.board ?? null,
             types: structuredClone(stored?.types ?? d.suggested),
             priorities: { ...d.suggestedPriorities, ...stored?.priorities },
             taskType: stored ? stored.taskType : d.suggestedTaskType,
@@ -190,6 +191,10 @@ export class ToolMappingPage {
 
   protected areaGone(area: string | null) {
     return !!area && !this.details()?.areas.includes(area);
+  }
+
+  protected boardGone(board: string | null) {
+    return !!board && !this.details()?.boards?.some((b) => b.id === board);
   }
 
   protected priorityGone(id: string) {

@@ -920,6 +920,7 @@ model IntegrationConnection {
   /// azure_devops: { organizationUrl, authMethod, entraTenantId?, clientId? }
   /// jira: { site: { id, name, url } | null, sites?, approvedAt, approvalNeededAt? }
   /// github: { installationId, account, accountType, repositorySelection, repositories: [{ id, fullName, defaultBranch, private }] }
+  /// github_issues: { installationId, account, site, boards }; its repositories are those of github
   settings        Json
   secretRef       String?   @map("secret_ref")
   lastTestedAt    DateTime? @map("last_tested_at") @db.Timestamptz(3)
@@ -952,6 +953,9 @@ model ToolMapping {
   externalProjectId   String   @map("external_project_id")
   externalProjectName String   @map("external_project_name")
   area                String?
+  /// US-2002: the board its tickets are also placed on (a GitHub project's number); null: none.
+  board               String?
+  boardName           String?  @map("board_name")
   /// agile | scrum | custom
   process             String?
   processName         String?  @map("process_name")

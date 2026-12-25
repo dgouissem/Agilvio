@@ -8,7 +8,8 @@ The platform talks to GitHub as one **GitHub App**. Each company installs it on 
 
 Register the App (GitHub, Settings, Developer settings, GitHub Apps, New GitHub App):
 
-- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2, and reading pull requests for code links in F7.3), and Checks read-only (CI results of linked pull requests, F14.2, release 4 decision Q1 A). No organisation or account permissions.
+- **Repository permissions, the fewest needed:** Metadata read-only (always), Contents read and write and Pull requests read and write (for publishing in F7.2, and reading pull requests for code links in F7.3), and Checks read-only (CI results of linked pull requests, F14.2, release 4 decision Q1 A). For GitHub Issues as a project tool (release 5, F20.1): **Issues read and write**.
+- **Organisation permissions:** **Projects read and write**, for the project boards (F20.1). No account permissions. Adding these two to an App that companies already use changes nothing for them until an owner accepts (see *GitHub Issues as the project tool*).
 - **Setup URL:** `<WEB_ORIGIN>/settings/github/installed`, with *Redirect on update* on.
 - **Callback URL:** `<API_PUBLIC_URL>/api/v1/github/callback`. Leave *Request user authorization (OAuth) during installation* off: the platform asks for it itself, with its own state.
 - **Where it can be installed:** any account.
@@ -129,6 +130,35 @@ On the item page, developers, DevOps engineers, the item's writers and project a
 Each search also updates the state: pull requests **open**, **merged** or **closed**, branches **active** or **deleted**, with the time the state last changed. A linked pull request that dropped out of the latest 200 is checked on its own while it is open. The item page's **Code** panel lists them; the traceability panel shows the item's code and a chip on each item up and down the tree (`GET .../trace` returns `code` by item id).
 
 The platform keeps only the repository, branch, number, title, address and state: no commit content and no GitHub user names.
+
+## GitHub Issues as the project tool (Epic 20)
+
+A company that plans its work in GitHub can have approved items as issues there, on the connection it already has. It is a project tool like Azure DevOps and Jira (`docs/project-tools.md`), with its own row in `integration_connections` (kind `github_issues`), so publishing documents never depends on it. **F20.1 connects and maps; sending the issues comes with F20.2**, and until then the project tool page says so.
+
+### Approving the permissions (US-2001)
+
+Creating issues needs *Issues: write*, and the boards need the organisation's *Projects: write*. When the platform team adds them to the App, GitHub keeps every existing installation on the permissions it has and asks an owner of each organisation to accept the new ones.
+
+In Company settings, GitHub Issues, a tenant admin opens the App's page on GitHub, has an owner accept, comes back and clicks **Check and turn on**. The API asks GitHub what the installation was granted (`GET /app/installations/:id`, `permissions`):
+
+| Granted | What happens |
+| --- | --- |
+| Not *Issues: write* | It stays off. Publishing, code links and CI results go on as before. |
+| *Issues: write* only, or a personal account | On, without boards (GitHub gives Apps no way to a personal account's boards). |
+| Both | On, with boards. |
+| *Issues: write* taken back later | Stays on and shows *Needs attention*; accept it again and check. |
+
+`GET`, `POST` and `DELETE tenant/github/issues` (tenant admin). Audit: `integration.connected`, `integration.tested`, `integration.disconnected` with kind `github_issues`. Disconnecting GitHub, or changing to another organisation, turns it off too; mappings are kept.
+
+### Repository and board (US-2002)
+
+On the shared mapping page a project admin picks:
+
+- the **repository** its issues go to, only from those the company allows in Company settings. It must have issues switched on and not be archived (`GITHUB_ISSUES_OFF`). While a project uses it, it cannot be taken off the company's list;
+- optionally a **project board**, one of the organisation's open ones (`tool_project_mappings.board`, its number, and `board_name`). Without one everything else works;
+- what each stage becomes: an **issue type** of the organisation, or a **label** where there is none (shown as "user story (label)"). Suggested by name; a User Story is never put down as a *Task* by itself.
+
+An issue has a title, a text, a state and assignees only, so acceptance criteria, priority and business value go in the text, and there are no priorities to map.
 
 ## Local development
 

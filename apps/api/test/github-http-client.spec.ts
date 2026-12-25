@@ -12,7 +12,7 @@ import { appJwt, ciStateOf, GitHubError, HttpGitHubClient } from '../src/integra
 
 type Seen = { method: string; url: string; auth?: string; version?: string; body: unknown };
 const seen: Seen[] = [];
-let reply: (req: Seen) => { status: number; body: unknown } = () => ({ status: 200, body: {} });
+let reply: (req: Seen) => { status: number; body: unknown; link?: string } = () => ({ status: 200, body: {} });
 let server: Server;
 let client: HttpGitHubClient;
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
@@ -31,7 +31,7 @@ beforeAll(async () => {
     const s: Seen = { method: req.method!, url: req.url!, auth: req.headers.authorization, version: req.headers['x-github-api-version'] as string, body: text ? JSON.parse(text) : null };
     seen.push(s);
     const r = reply(s);
-    res.writeHead(r.status, { 'Content-Type': 'application/json' });
+    res.writeHead(r.status, { 'Content-Type': 'application/json', ...(r.link ? { Link: r.link } : {}) });
     res.end(JSON.stringify(r.body));
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -82,7 +82,7 @@ describe('installation calls', () => {
 
   it('reads an installation as the App', async () => {
     reply = () => ({ status: 200, body: { id: 77, account: { login: 'acme-bank', type: 'Organization', email: 'x@y' }, repository_selection: 'selected' } });
-    expect(await client.installation(77)).toEqual({ id: 77, account: { login: 'acme-bank', type: 'Organization' }, repositorySelection: 'selected' });
+    expect(await client.installation(77)).toEqual({ id: 77, account: { login: 'acme-bank', type: 'Organization' }, repositorySelection: 'selected', permissions: {} });
     const s = seen.at(-1)!;
     expect(s).toMatchObject({ method: 'GET', url: '/api/app/installations/77', version: '2022-11-28' });
     expect(s.auth).toMatch(/^Bearer ey/);
@@ -153,5 +153,37 @@ describe('CI results from check runs (US-1405)', () => {
     expect(seen.at(-1)!.url).toBe('/api/repos/acme-bank/app/commits/abc123/check-runs?per_page=100');
     reply = () => ({ status: 200, body: { total_count: 150, check_runs: [{ status: 'completed', conclusion: 'success' }] } });
     expect(await client.checks(78, 'acme-bank/app', 'abc123')).toBe('running');
+  });
+});
+
+describe('issues and boards (F20.1)', () => {
+  const token = (req: Seen) => (req.url.endsWith('/access_tokens') ? { status: 201, body: { token: `t-${seen.length}`, expires_at: new Date(Date.now() + 3_600_000).toISOString() } } : null);
+
+  it('reads what was approved, and uses a new token afterwards', async () => {
+    reply = (req) => token(req) ?? (req.url.includes('/app/installations/') ? { status: 200, body: { id: 77, account: { login: 'acme', type: 'Organization' }, repository_selection: 'all', permissions: { issues: 'write' } } } : { status: 200, body: { has_issues: true, archived: false } });
+    expect(await client.takesIssues(77, 'acme/app')).toBe(true);
+    const before = seen.at(-1)!.auth;
+    expect((await client.installation(77)).permissions).toEqual({ issues: 'write' });
+    await client.takesIssues(77, 'acme/app');
+    expect(seen.at(-1)!.auth).not.toBe(before);
+    reply = (req) => token(req) ?? { status: 200, body: { has_issues: true, archived: true } };
+    expect(await client.takesIssues(77, 'acme/app')).toBe(false);
+  });
+
+  it('lists the issue types in use, and none where GitHub has no such list', async () => {
+    reply = (req) => token(req) ?? { status: 200, body: [{ id: 1, name: 'Task', is_enabled: true }, { id: 2, name: 'Old', is_enabled: false }] };
+    expect(await client.issueTypes(77, 'acme/app')).toEqual([{ id: 1, name: 'Task' }]);
+    expect(seen.at(-1)!.url).toBe('/api/repos/acme/app/issue-types');
+    reply = (req) => token(req) ?? { status: 404, body: {} };
+    expect(await client.issueTypes(77, 'acme/app')).toEqual([]);
+  });
+
+  it('lists the open boards page after page', async () => {
+    reply = (req) =>
+      token(req) ??
+      (req.url.includes('after=c2')
+        ? { status: 200, body: [{ number: 3, title: 'Alpha', state: 'open' }] }
+        : { status: 200, body: [{ number: 1, title: 'Zeta', state: 'open' }, { number: 2, title: 'Done', state: 'closed' }], link: '<https://api.github.com/orgs/acme/projectsV2?per_page=100&after=c2>; rel="next"' });
+    expect(await client.boards(77, 'acme')).toEqual([{ number: 3, title: 'Alpha' }, { number: 1, title: 'Zeta' }]);
   });
 });

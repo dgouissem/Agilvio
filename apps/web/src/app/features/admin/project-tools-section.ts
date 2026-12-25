@@ -13,7 +13,7 @@ import { errorKey } from '../../core/projects.api';
 export class ProjectToolsSection {
   private readonly api = inject(ProjectToolsApi);
   /** The heading of each tool's own section on this page. */
-  protected readonly sections: Partial<Record<ProjectTool, string>> = { azure_devops: 'ado-heading', jira: 'jira-heading' };
+  protected readonly sections: Partial<Record<ProjectTool, string>> = { azure_devops: 'ado-heading', jira: 'jira-heading', github_issues: 'github-issues-heading' };
   protected readonly tools = signal<ToolStatus[] | null>(null);
   protected readonly error = signal<string | null>(null);
 

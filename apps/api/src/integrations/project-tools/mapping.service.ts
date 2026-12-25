@@ -35,6 +35,8 @@ const mappingInput = z.object({
   tool: toolInput,
   externalProjectId: name,
   area: z.string().trim().min(1).max(4000).nullable().optional(),
+  /** US-2002: a board of the tool, where it has them; null: none. */
+  board: z.string().trim().min(1).max(200).nullable().optional(),
   /** Each left out: what the tool's connector suggests. Types are required where the suggestion is only a start. */
   types: typesInput.optional(),
   priorities: z.object(Object.fromEntries(PRIORITIES.map((p) => [p, z.string().trim().max(200)])) as Record<string, z.ZodString>).optional(),
@@ -77,6 +79,8 @@ export class ToolMappingService {
           externalProjectId: mapping.externalProjectId,
           externalProjectName: mapping.externalProjectName,
           area: mapping.area,
+          board: mapping.board,
+          boardName: mapping.boardName,
           process: mapping.process,
           processName: mapping.processName,
           types: mapping.types as unknown as ProjectTypes,
@@ -139,6 +143,8 @@ export class ToolMappingService {
         externalProjectId: details.project.id,
         externalProjectName: details.project.name,
         area,
+        board: draft.board ?? null,
+        boardName: details.boards?.find((b) => b.id === draft.board)?.name ?? null,
         process: details.process,
         processName: details.processName,
         types: draft.types as object,
@@ -164,6 +170,7 @@ export class ToolMappingService {
           mappingId: saved.id,
           toolProject: details.project.name,
           area,
+          ...(details.boards !== undefined ? { board: data.boardName } : {}),
           process: details.process,
           types: Object.fromEntries(SYNCED_STAGES.map((s) => [s, draft.types[s].type])),
           priorities: draft.priorities,
@@ -198,6 +205,7 @@ export class ToolMappingService {
   private draft(input: Partial<z.infer<typeof mappingInput>>, details: ToolProjectDetails): MappingDraft {
     return {
       area: input.area ?? details.areas[0] ?? null,
+      board: input.board ?? null,
       types: this.types(input.types as ProjectTypes | undefined, details),
       priorities: (input.priorities as PriorityMapping | undefined) ?? details.suggestedPriorities,
       taskType: input.taskType === undefined ? details.suggestedTaskType : input.taskType,

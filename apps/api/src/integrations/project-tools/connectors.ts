@@ -36,7 +36,7 @@ export class ToolConnectors {
 
   /** Signs in to the tool's project of a mapping. */
   open(ctx: TenantContext, mapping: ProjectMapping) {
-    return this.get(mapping.tool).open(ctx, { id: mapping.externalProjectId, name: mapping.externalProjectName, area: mapping.area });
+    return this.get(mapping.tool).open(ctx, { id: mapping.externalProjectId, name: mapping.externalProjectName, area: mapping.area, board: mapping.board });
   }
 }
 

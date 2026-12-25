@@ -30,6 +30,8 @@ const stored = (extra: Partial<NonNullable<ToolMappingState['mapping']>> = {}): 
   externalProjectId: 'MOB',
   externalProjectName: 'Mobile',
   area: null,
+  board: null,
+  boardName: null,
   process: null,
   processName: null,
   types,
@@ -103,6 +105,28 @@ describe('ToolMappingPage', () => {
     await settle();
     expect(el.querySelector('.area')).not.toBeNull();
     expect(el.textContent).toContain('Process: Agile.');
+  });
+
+  it('offers a board only for a tool that has them, and hides priorities where there are none (US-2002)', async () => {
+    const github = details({ priorities: [], boards: [{ id: '7', name: 'Mobile delivery' }] });
+    const { el, settle, save, savedDrafts } = await open({ tool: 'github_issues', details: github, mapping: stored({ board: '7', boardName: 'Mobile delivery' }) });
+    await settle();
+    expect(el.textContent).toContain('Mapped to Mobile, on the board Mobile delivery.');
+    expect(el.textContent).toContain('Project board (optional)');
+    expect(el.textContent).toContain('Repository');
+    expect(el.querySelectorAll('.priority')).toHaveLength(0);
+    save().click();
+    await settle();
+    expect(savedDrafts[0]).toMatchObject({ board: '7' });
+  });
+
+  it('says that the boards cannot be read, and saves without one', async () => {
+    const { el, page, settle, save } = await open({ tool: 'github_issues', details: details({ priorities: [], boards: null }) });
+    await page.pick('MOB');
+    await settle();
+    expect(el.textContent).toContain('It works without a board.');
+    expect(el.textContent).not.toContain('Project board (optional)');
+    expect(save().disabled).toBe(false);
   });
 
   it('checks each change and does not let a mapping with problems be saved', async () => {

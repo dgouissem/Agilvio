@@ -40,6 +40,7 @@
     <app-project-tools-section #tools />
     <app-azure-devops-section (changed)="tools.load()" />
     <app-jira-section (changed)="tools.load()" />
-    <app-github-section />
+    <app-github-section (changed)="issues.load(); tools.load()" />
+    <app-github-issues-section #issues (changed)="tools.load()" />
   }
 </ng-container>

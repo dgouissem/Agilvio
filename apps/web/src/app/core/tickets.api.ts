@@ -21,7 +21,7 @@ export type PriorityMapping = Record<Priority, string>;
 
 export interface MappingProblem {
   /** "task" and "bug": the types plan tasks (US-1105) and QA defects (US-1505) become. */
-  stage: SyncedStage | 'task' | 'bug' | 'priority' | 'area';
+  stage: SyncedStage | 'task' | 'bug' | 'priority' | 'area' | 'board';
   field: MappedField | Priority | null;
   code: string;
   /** The fields the problem is about. */
@@ -39,6 +39,8 @@ export interface MappingDraft {
   externalProjectId: string;
   /** Null for a tool without areas. */
   area: string | null;
+  /** US-2002: a board the tickets are also placed on; null: none. */
+  board: string | null;
   types: ProjectTypes;
   priorities: PriorityMapping;
   /** US-1105: the ticket type plan tasks become; null: not sent. */
@@ -57,6 +59,7 @@ export interface ToolMappingState {
     | (Omit<MappingDraft, 'priorities'> & {
         priorities: PriorityMapping | null;
         externalProjectName: string;
+        boardName: string | null;
         /** Azure DevOps only. */
         process: string | null;
         processName: string | null;
@@ -79,6 +82,8 @@ export interface ToolProjectDetails {
   process: string | null;
   processName: string | null;
   areas: string[];
+  /** Left out: this tool has no boards of its own; null: they cannot be read. */
+  boards?: { id: string; name: string }[] | null;
   ticketTypes: TicketType[];
   priorities: { id: string; name: string }[];
   suggested: ProjectTypes;

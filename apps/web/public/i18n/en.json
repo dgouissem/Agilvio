@@ -116,6 +116,7 @@
     "GITHUB_REPOSITORY_IN_USE": "A project still uses this repository. Move the project first.",
     "GITHUB_REPOSITORY_MISSING": "A chosen repository is no longer reachable by the app. Add it again on GitHub or remove it here.",
     "GITHUB_REPOSITORY_NOT_ALLOWED": "This repository is not one the company chose.",
+    "GITHUB_ISSUES_OFF": "Issues cannot be created in this repository. Switch them on in its settings on GitHub, or choose another repository.",
     "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it.",
     "GITHUB_NOT_MAPPED": "This project has no GitHub repository yet.",
     "GITHUB_PROMPTS_OFF": "Publishing the AI instructions is off for this project.",
@@ -3225,7 +3226,8 @@
         "PRIORITY_NOT_FOUND": "Choose a priority of the project.",
         "AREA_NOT_FOUND": "This area is not in the project.",
         "WRONG_LEVEL": "This type is not on the right level: a Feature goes one level under the Epic, a story one under the Feature, a task one under its story, and a defect on the level of the story.",
-        "FIELDS_UNFILLED": "This type requires fields the platform cannot fill in: {{names}}. Ask your {{tool}} admin to make them optional or give them a default value, or choose another type."
+        "FIELDS_UNFILLED": "This type requires fields the platform cannot fill in: {{names}}. Ask your {{tool}} admin to make them optional or give them a default value, or choose another type.",
+        "BOARD_NOT_FOUND": "This board is closed or gone. Choose another one, or none."
       },
       "taskType": "Development plan tasks become",
       "noTasks": "Not sent",
@@ -3245,7 +3247,14 @@
       "noProblems": "No problem found: you can save.",
       "asLabel": "A label on its Features",
       "noType": "Choose a ticket type",
-      "inDescription": "In the description"
+      "inDescription": "In the description",
+      "repository": "Repository",
+      "board": "Project board (optional)",
+      "noBoard": "No board",
+      "boardHint": "Tickets are also placed on the board, if you choose one.",
+      "noBoards": "Your organisation has no open project board. It works without one.",
+      "boardsUnreadable": "Project boards cannot be read: the permission for them is missing, or this is a personal account. It works without a board.",
+      "currentBoard": "Mapped to {{project}}, on the board {{board}}."
     },
     "owners": {
       "platform": "Platform"
@@ -3485,6 +3494,28 @@
         "direct": "Each approved version is committed straight to the project's branch. Use it only where the branch allows the app to push."
       },
       "methodSaved": "Publishing method saved."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Use GitHub as the tool your teams plan their work in: approved Epics, Features and User Stories become issues in the repositories chosen above. This is separate from publishing documents.",
+      "connectFirst": "Connect GitHub first, in the section above.",
+      "on": "On",
+      "off": "Off",
+      "withBoards": "issues and project boards approved",
+      "withoutBoards": "issues approved, project boards not available",
+      "takenBack": "GitHub says the permission for issues is no longer approved. Nothing is lost: accept it again, then check.",
+      "how": "How to turn it on",
+      "step1": "On GitHub, an owner of your organisation accepts the new permissions: Issues, and Projects for the boards. GitHub notifies the owners and shows the request on the app's page.",
+      "step2": "Come back here and check.",
+      "nothingElse": "Until they are accepted, publishing documents and links to code go on as today. Boards can be used with an organisation only, not with a personal account.",
+      "open": "Open the app on GitHub",
+      "turnOn": "Check and turn on",
+      "check": "Check the permissions",
+      "turnOff": "Turn off",
+      "turnedOn": "GitHub Issues is on. Each project can now choose it as its tool.",
+      "checked": "The permissions are in place.",
+      "turnedOff": "GitHub Issues is off. What projects were set to is kept.",
+      "notApproved": "The permission for issues is not approved on GitHub yet. Ask an owner of your organisation to accept it, then check again."
     },
     "mapping": {
       "link": "GitHub repository",

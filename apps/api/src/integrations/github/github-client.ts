@@ -24,6 +24,20 @@ export interface GitHubInstallation {
   account: GitHubAccount;
   /** all: every repository of the account; selected: the ones chosen on GitHub. */
   repositorySelection: 'all' | 'selected' | string;
+  /** What the company has approved so far, such as { issues: 'write' }; less than the App asks for until an owner accepts (US-2001). */
+  permissions: Record<string, string>;
+}
+
+/** A kind of issue the organisation defined, such as Bug. */
+export interface GitHubIssueType {
+  id: number;
+  name: string;
+}
+
+/** A project board (GitHub Projects) of the organisation. */
+export interface GitHubBoard {
+  number: number;
+  title: string;
 }
 
 export interface GitHubRepository {
@@ -122,6 +136,14 @@ export interface GitHubClient {
   /** A draft release: nobody is told and no tag is made until a person publishes it on GitHub. */
   createDraftRelease(installationId: number, repo: string, input: { tag: string; name: string; body: string; target: string }): Promise<GitHubRelease>;
 
+  // ----- F20.1: issues and boards -----
+  /** Whether issues can be made in the repository: switched on there, and not archived. */
+  takesIssues(installationId: number, repo: string): Promise<boolean>;
+  /** The issue types in use for the repository; none where the account has not set any up. */
+  issueTypes(installationId: number, repo: string): Promise<GitHubIssueType[]>;
+  /** The organisation's open boards; needs the "Projects" organisation permission. */
+  boards(installationId: number, organization: string): Promise<GitHubBoard[]>;
+
   // ----- US-805: company erasure -----
   /** Uninstalls the App from the company's account (as the App). */
   deleteInstallation(installationId: number): Promise<void>;
@@ -194,8 +216,10 @@ export class HttpGitHubClient implements GitHubClient {
   }
 
   async installation(installationId: number) {
-    const { body } = await this.call<{ id: number; account: GitHubAccount; repository_selection: string }>(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`);
-    return { id: body.id, account: { login: body.account.login, type: body.account.type }, repositorySelection: body.repository_selection };
+    const { body } = await this.call<{ id: number; account: GitHubAccount; repository_selection: string; permissions?: Record<string, string> }>(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`);
+    // A token only holds what was approved when it was made.
+    this.tokens.delete(installationId);
+    return { id: body.id, account: { login: body.account.login, type: body.account.type }, repositorySelection: body.repository_selection, permissions: body.permissions ?? {} };
   }
 
   async repositories(installationId: number) {
@@ -319,6 +343,36 @@ export class HttpGitHubClient implements GitHubClient {
     return out.slice(0, limit);
   }
 
+  async takesIssues(installationId: number, repo: string) {
+    const { body } = await this.call<{ has_issues: boolean; archived: boolean }>(`/repos/${repoPath(repo)}`, await this.auth(installationId));
+    return body.has_issues && !body.archived;
+  }
+
+  async issueTypes(installationId: number, repo: string) {
+    try {
+      const { body } = await this.call<{ id: number; name: string; is_enabled?: boolean }[]>(`/repos/${repoPath(repo)}/issue-types`, await this.auth(installationId));
+      return body.filter((t) => t.is_enabled !== false).map((t) => ({ id: t.id, name: t.name }));
+    } catch (e) {
+      // An account or a GitHub Enterprise version without issue types.
+      if (e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND') return [];
+      throw e;
+    }
+  }
+
+  async boards(installationId: number, organization: string) {
+    const auth = await this.auth(installationId);
+    const out: GitHubBoard[] = [];
+    let after: string | null = null;
+    for (let page = 1; page <= 10; page++) {
+      const q = new URLSearchParams({ per_page: '100', ...(after ? { after } : {}) });
+      const res: { body: { number: number; title: string; state?: string; closed_at?: string | null; is_template?: boolean }[]; after: string | null } = await this.call(`/orgs/${encodeURIComponent(organization)}/projectsV2?${q}`, auth);
+      out.push(...res.body.filter((b) => b.state !== 'closed' && !b.closed_at && !b.is_template).map((b) => ({ number: b.number, title: b.title })));
+      after = res.after;
+      if (!after) break;
+    }
+    return out.sort((a, b) => a.title.localeCompare(b.title));
+  }
+
   async deleteInstallation(installationId: number) {
     try {
       await this.call(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`, { method: 'DELETE' });
@@ -355,7 +409,7 @@ export class HttpGitHubClient implements GitHubClient {
     if (!this.configured()) throw new GitHubError('GITHUB_NOT_CONFIGURED', 'The GitHub App is not set up on this platform.');
   }
 
-  protected async call<T>(path: string, authorization: string, send?: { method: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown }): Promise<{ body: T; status: number }> {
+  protected async call<T>(path: string, authorization: string, send?: { method: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown }): Promise<{ body: T; status: number; /** For lists read page by page: where the next one starts. */ after: string | null }> {
     let res: Response;
     try {
       res = await fetch(`${this.config.GITHUB_API_URL.replace(/\/$/, '')}${path}`, {
@@ -381,7 +435,8 @@ export class HttpGitHubClient implements GitHubClient {
       const detail = String(((await res.json().catch(() => ({}))) as { message?: string }).message ?? '').slice(0, 300);
       throw new GitHubError('GITHUB_ERROR', `GitHub answered ${res.status}.${detail ? ` ${detail}` : ''}`, res.status);
     }
-    return { body: (res.status === 204 ? null : await res.json()) as T, status: res.status };
+    const next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('link') ?? '')?.[1];
+    return { body: (res.status === 204 ? null : await res.json()) as T, status: res.status, after: next ? new URL(next).searchParams.get('after') : null };
   }
 }
 

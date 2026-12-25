@@ -31,6 +31,8 @@ import { FakeGitHubClient } from './github/fake-github-client.js';
 import { GitHubController } from './github/github.controller.js';
 import { HttpGitHubClient } from './github/github-client.js';
 import { GitHubService } from './github/github.service.js';
+import { GitHubIssuesService } from './github/issues.service.js';
+import { GitHubIssuesConnector } from './github/connector.js';
 import { GitHubPublishService } from './github/publish.service.js';
 import { CodeLinksService } from './github/code-links.service.js';
 import { ExportsService } from '../exports/exports.service.js';
@@ -47,7 +49,7 @@ import { ListsService } from '../forms/lists.service.js';
     JiraService,
     JiraConnector,
     // A new project tool is one more connector here (F18.2).
-    { provide: TOOL_CONNECTORS, inject: [AzureDevOpsConnector, JiraConnector], useFactory: (...connectors: ToolConnector[]) => connectors },
+    { provide: TOOL_CONNECTORS, inject: [AzureDevOpsConnector, JiraConnector, GitHubIssuesConnector], useFactory: (...connectors: ToolConnector[]) => connectors },
     ToolConnectors,
     ToolMappingService,
     ToolSendService,
@@ -57,6 +59,8 @@ import { ListsService } from '../forms/lists.service.js';
     ToolReadBackService,
     SyncJobsService,
     GitHubService,
+    GitHubIssuesService,
+    GitHubIssuesConnector,
     GitHubPublishService,
     CodeLinksService,
     // The release 1 export layout, for published files (US-703).
