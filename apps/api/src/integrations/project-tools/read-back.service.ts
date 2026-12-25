@@ -11,7 +11,7 @@ import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import { answerFailure, type Ticket, type ToolConnector } from './connector.js';
-import { mappingForJob, ToolConnectors } from './connectors.js';
+import { mappingForJob, ticketType, ToolConnectors } from './connectors.js';
 import { ToolDefectsService } from './defects.service.js';
 import { isSynced, LONG_TEXT, PLATFORM_FIELDS, platformPriority, PRIORITIES, type MappedField, type PriorityMapping, type ProjectTypes, type SyncedStage } from './mapping.js';
 import { ToolTasksService } from './tasks.service.js';
@@ -76,7 +76,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
           select: { projectId: true, system: true, updatedById: true },
         });
         for (const m of mappings) {
-          if (!this.connectors.has(m.system as ProjectTool)) continue;
+          if (!this.connectors.sends(m.system as ProjectTool)) continue;
           const where = { projectId: m.projectId, system: m.system };
           if (!(await tx.externalReference.count({ where })) && !(await tx.toolTask.count({ where }))) continue;
           const r = await enqueueSyncJob(tx, tenantId, { projectId: m.projectId, kind: 'pull_changes', dedupeKey: `pull:${m.projectId}`, createdById: m.updatedById });
@@ -289,6 +289,8 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
       const mapping = await currentMapping(tx, projectId);
       if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
       const connector = this.connectors.get(mapping.tool);
+      if (!this.connectors.sends(mapping.tool)) throw new ConflictException({ code: 'TOOL_NOT_SENDING' });
+      if (!ticketType(mapping, item.stage)) throw new ConflictException({ code: 'STAGE_NOT_SYNCED' });
       const ticketId = connector.ticketId(typed);
       if (!ticketId) throw new BadRequestException({ code: 'VALIDATION_FAILED', fields: [{ field: 'ticketId', code: 'invalid_format' }] });
       if (await tx.externalReference.findFirst({ where: { itemId, system: mapping.tool }, select: { id: true } })) throw new ConflictException({ code: 'ALREADY_LINKED' });
@@ -303,7 +305,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     if (![mapping.externalProjectId, mapping.externalProjectName].some((p) => p.toLowerCase() === ticket.project.toLowerCase())) {
       throw new ConflictException({ code: 'TICKET_OTHER_PROJECT', project: mapping.externalProjectName });
     }
-    if (ticket.type.toLowerCase() !== typeMapping.type.toLowerCase()) throw new ConflictException({ code: 'TICKET_WRONG_TYPE', expected: typeMapping.type });
+    if (ticket.type.toLowerCase() !== typeMapping.type!.toLowerCase()) throw new ConflictException({ code: 'TICKET_WRONG_TYPE', expected: typeMapping.type });
     await this.db.withTenant(ctx, async (tx) => {
       const ref = await tx.externalReference.create({
         data: { tenantId: ctx.tenantId, projectId, itemId, system: mapping.tool, externalId: ticket.id, url: session.url(ticket.id), ticketType: typeMapping.type, externalProject: mapping.externalProjectId },

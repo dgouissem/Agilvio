@@ -17,6 +17,7 @@ export const NOTIFICATION_KINDS = [
   'ado_edit',
   'requirement_uncovered',
   'criterion_changed',
+  'tool_approval_needed',
 ];
 
 /** US-316: which notifications also come by email, for the active company. In-app ones are always on. */

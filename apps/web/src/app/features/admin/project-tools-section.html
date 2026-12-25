@@ -8,8 +8,8 @@
           <li>
             <strong>{{ t('tools.names.' + x.tool) }}</strong>
             <span class="state" [class.error]="x.state === 'needs_attention'">{{ t(x.available ? 'tools.states.' + x.state : 'tools.notAvailable') }}</span>
-            @if (x.tool === 'azure_devops') {
-              <a href="/settings#ado-heading" (click)="$event.preventDefault(); show('ado-heading')">{{ t(x.state === 'not_connected' ? 'tools.connect' : 'tools.manage', { tool: t('tools.names.' + x.tool) }) }}</a>
+            @if (sections[x.tool]; as section) {
+              <a [href]="'/settings#' + section" (click)="$event.preventDefault(); show(section)">{{ t(x.state === 'not_connected' ? 'tools.connect' : 'tools.manage', { tool: t('tools.names.' + x.tool) }) }}</a>
             }
           </li>
         }

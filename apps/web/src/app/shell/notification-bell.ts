@@ -96,6 +96,8 @@ export class NotificationBell {
     void this.refresh();
     if (n.item) {
       await this.router.navigate(['/projects', n.item.projectId, 'items', n.item.id], { queryParams: { comment: n.commentId } });
+    } else if (n.kind === 'tool_approval_needed') {
+      await this.router.navigate(['/settings']);
     }
   }
 

@@ -9,7 +9,8 @@ export type SyncedStage = (typeof SYNCED_STAGES)[number];
 export const MAPPED_FIELDS = ['title', 'description', 'acceptance_criteria', 'priority', 'business_value', 'state', 'sprint', 'assignee', 'effort', 'remaining_work'] as const;
 export type MappedField = (typeof MAPPED_FIELDS)[number];
 export interface TypeMapping {
-  type: string;
+  /** Null: no ticket of its own; its code is a label on the tickets below it. */
+  type: string | null;
   fields: Record<MappedField, string | null>;
 }
 export type ProjectTypes = Record<SyncedStage, TypeMapping>;
@@ -23,6 +24,8 @@ export interface MappingProblem {
   stage: SyncedStage | 'task' | 'bug' | 'priority' | 'area';
   field: MappedField | Priority | null;
   code: string;
+  /** The fields the problem is about. */
+  names?: string;
 }
 export interface MappingCheck {
   /** These stop the mapping from being saved. */
@@ -82,6 +85,12 @@ export interface ToolProjectDetails {
   suggestedPriorities: PriorityMapping;
   suggestedTaskType: string | null;
   suggestedBugType: string | null;
+  /** Values that always go to the suggested field: shown, not chosen. */
+  fixedFields?: MappedField[];
+  /** Values written in the description. */
+  inDescription?: MappedField[];
+  /** Stages that may be a label instead of a ticket. */
+  labelStages?: SyncedStage[];
   readyMade: boolean;
   check: MappingCheck;
 }

@@ -14,8 +14,15 @@ export interface JiraField {
   required: boolean;
   hasDefault: boolean;
   type: string;
+  /** Which add-on or Jira part a custom field belongs to. */
+  custom?: string | null;
   allowed: { id: string; name: string }[];
 }
+
+/** The sprint and estimate fields have another id on every site; Jira's own add-on tells which they are. */
+export const isSprint = (f: JiraField) => f.custom === 'com.pyxis.greenhopper.jira:gh-sprint';
+export const isEstimate = (f: JiraField) =>
+  f.custom === 'com.pyxis.greenhopper.jira:jsw-story-points' || (f.type === 'number' && /^story points?( estimate)?$/i.test(f.name));
 
 const STORY_NAMES = ['story', 'user story', 'récit', 'récit utilisateur'];
 

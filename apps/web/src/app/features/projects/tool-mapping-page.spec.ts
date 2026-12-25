@@ -143,4 +143,25 @@ describe('ToolMappingPage', () => {
     const { el } = await open({ tool: null });
     expect(el.textContent).toContain('This project has no tool yet');
   });
+
+  it('shows a stage that is a label, values that are no choice, and the required fields nobody fills in (US-1903)', async () => {
+    const jiraTypes = { ...types, epic: { type: null, fields } };
+    const { el, page, settle } = await open({
+      details: details({
+        suggested: jiraTypes,
+        labelStages: ['epic'],
+        fixedFields: ['title', 'description', 'state'],
+        inDescription: ['acceptance_criteria'],
+        check: { errors: [{ stage: 'feature', field: null, code: 'FIELDS_UNFILLED', names: 'Business unit' }], warnings: [] },
+      }),
+    });
+    await page.pick('MOB');
+    await settle();
+    expect(el.textContent).toContain('This type requires fields the platform cannot fill in: Business unit. Ask your Jira Cloud admin');
+    const row = (name: string) => [...el.querySelectorAll('tbody tr')].find((r) => r.querySelector('th')!.textContent!.trim() === name)!;
+    expect([...row('Title').querySelectorAll('.fixed')].map((x) => x.textContent!.trim())).toEqual(['–', 'Summary', 'Summary']);
+    expect(row('Title').querySelector('mat-select')).toBeNull();
+    expect(row('Acceptance criteria').textContent).toContain('In the description');
+    expect(row('Sprint').querySelectorAll('mat-select').length).toBe(2);
+  });
 });

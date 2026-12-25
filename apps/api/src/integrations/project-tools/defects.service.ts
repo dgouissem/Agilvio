@@ -8,7 +8,7 @@ import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import type { Ticket, ToolSession } from './connector.js';
-import { mappingForJob, parentNotSent, parentTicket, readyToSend, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
+import { mappingForJob, parentNotSent, parentTicket, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
 import { closedOnBoard, defectTag, runDefects, str, type RunDefect } from './defects.js';
 import { ofTool, projectTool } from './tools.js';
 
@@ -43,7 +43,7 @@ export class ToolDefectsService {
     const was = JSON.stringify(runDefects(before));
     const now = runDefects(after);
     if (was === JSON.stringify(now)) return null;
-    const mapping = await readyToSend(tx, item.projectId);
+    const mapping = await this.connectors.readyToSend(tx, item.projectId);
     if (!mapping?.bugType) return null;
     // A defect taken out still needs its bug marked, so an empty list is sent too, once something was sent.
     if (!now.length && !(await tx.toolDefect.count({ where: { system: mapping.tool, runId: item.id, removedAt: null } }))) return null;

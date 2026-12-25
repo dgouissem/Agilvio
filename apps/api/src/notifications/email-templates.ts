@@ -11,6 +11,7 @@ export const NOTIFICATION_KINDS = [
   'ado_edit',
   'requirement_uncovered',
   'criterion_changed',
+  'tool_approval_needed',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -24,7 +25,7 @@ export interface EmailFacts {
   actor: string;
   code: string;
   title: string;
-  /** Link to the item, and to the email settings page. */
+  /** Link to the item (or to Company settings, for a connection), and to the email settings page. */
   link: string;
   settingsLink: string;
   /** The comment, for mentions. */
@@ -73,6 +74,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       subject: `${f.code} has test cases to review`,
       lines: [`A newly approved user story changes an acceptance criterion that test cases of ${f.code} "${f.title}" check. Open it to see which cases to review.`],
     }),
+    tool_approval_needed: (f) => ({
+      subject: `The ${f.tool} connection needs a new approval`,
+      lines: [`${f.tool} no longer accepts the approval your company gave. Nothing is lost: what waits to be sent goes out once a company admin approves the connection again in Company settings.`],
+    }),
   },
   fr: {
     mention: (f) => ({
@@ -111,6 +116,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
     criterion_changed: (f) => ({
       subject: `${f.code} a des cas de test à revoir`,
       lines: [`Une user story nouvellement approuvée modifie un critère d'acceptation que des cas de test de ${f.code} « ${f.title} » vérifient. Ouvrez-la pour voir quels cas revoir.`],
+    }),
+    tool_approval_needed: (f) => ({
+      subject: `La connexion à ${f.tool} doit être approuvée à nouveau`,
+      lines: [`${f.tool} n'accepte plus l'approbation donnée par votre entreprise. Rien n'est perdu : ce qui attend d'être envoyé partira dès qu'un administrateur de l'entreprise aura approuvé à nouveau la connexion dans les paramètres de l'entreprise.`],
     }),
   },
 };

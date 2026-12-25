@@ -3,7 +3,7 @@ import type { AppConfig } from '../config.js';
 import { PrismaService } from '../db/prisma.service.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { APP_CONFIG, MAILER } from '../tokens.js';
-import { TOOL_NAMES, toolsOfEdits } from '../integrations/project-tools/tools.js';
+import { APPROVAL_NEEDED, TOOL_NAMES, toolsOfEdits } from '../integrations/project-tools/tools.js';
 import { renderEmail, type Lang, type NotificationKind } from './email-templates.js';
 import type { Email, Mailer } from './mailer.js';
 
@@ -108,26 +108,27 @@ export class EmailDispatcherService implements OnApplicationBootstrap, OnApplica
       for (const r of rows) {
         const reader = userById.get(r.userId);
         const item = r.itemId ? itemById.get(r.itemId) : undefined;
-        if (!reader || !item || !active.has(r.userId) || off.has(`${r.userId}:${r.kind}`)) {
+        const about = r.kind === APPROVAL_NEEDED;
+        if (!reader || !(item || about) || !active.has(r.userId) || off.has(`${r.userId}:${r.kind}`)) {
           skipped.push(r.id);
           continue;
         }
         const lang: Lang = reader.preferredLanguage ?? settings?.defaultLanguage ?? 'en';
         const comment = r.commentId ? commentById.get(r.commentId) : undefined;
-        const review = reviews.find((v) => v.userId === r.userId && v.itemId === item.id);
+        const review = reviews.find((v) => v.userId === r.userId && v.itemId === r.itemId);
         const email = renderEmail(
           {
             kind: r.kind as NotificationKind,
             lang,
             productName: settings?.productName ?? 'Delivery Platform (pilot)',
             actor: userById.get(r.actorId)?.displayName ?? '',
-            code: item.code,
-            title: item.title,
-            link: `${origin}/projects/${item.projectId}/items/${item.id}${r.commentId ? `?comment=${r.commentId}` : ''}`,
+            code: item?.code ?? '',
+            title: item?.title ?? '',
+            link: item ? `${origin}/projects/${item.projectId}/items/${item.id}${r.commentId ? `?comment=${r.commentId}` : ''}` : `${origin}/settings`,
             settingsLink: `${origin}/notification-settings`,
             excerpt: comment ? comment.body.slice(0, 300) : null,
             dueAt: review?.dueAt ?? null,
-            tool: tools.has(item.id) ? TOOL_NAMES[tools.get(item.id)!] : null,
+            tool: about ? TOOL_NAMES.jira : item && tools.has(item.id) ? TOOL_NAMES[tools.get(item.id)!] : null,
           },
           reader.email,
         );

@@ -25,7 +25,7 @@ import {
 /** How long after the last change the mapping is checked. */
 const CHECK_DELAY_MS = 300;
 
-const named = (list: TicketType[], name: string) => list.find((x) => x.name.toLowerCase() === name.toLowerCase());
+const named = (list: TicketType[], name: string | null) => (name ? list.find((x) => x.name.toLowerCase() === name.toLowerCase()) : undefined);
 
 /**
  * US-1804: where this project's items land in its tool, on one page whatever
@@ -140,7 +140,7 @@ export class ToolMappingPage {
     this.timer = setTimeout(() => void this.checkNow(turn), CHECK_DELAY_MS);
   }
 
-  protected setType(stage: SyncedStage, type: string) {
+  protected setType(stage: SyncedStage, type: string | null) {
     const { types } = this.draft()!;
     this.set({ types: { ...types, [stage]: { ...types[stage], type } } });
   }
@@ -170,7 +170,7 @@ export class ToolMappingPage {
 
   protected problems(stage: MappingProblem['stage'], field: MappingProblem['field'] = null) {
     const c = this.check();
-    const here = (list: MappingProblem[], error: boolean) => list.filter((p) => p.stage === stage && p.field === field).map((p) => ({ code: p.code, error }));
+    const here = (list: MappingProblem[], error: boolean) => list.filter((p) => p.stage === stage && p.field === field).map((p) => ({ code: p.code, names: p.names, error }));
     return c ? [...here(c.errors, true), ...here(c.warnings, false)] : [];
   }
 
@@ -181,6 +181,11 @@ export class ToolMappingPage {
 
   protected fieldGone(stage: SyncedStage, ref: string | null) {
     return !!ref && !this.fieldsOf()[stage].some((f) => f.referenceName === ref);
+  }
+
+  /** A field that is no choice, by its name in the tool. */
+  protected fieldName(stage: SyncedStage, ref: string | null) {
+    return this.fieldsOf()[stage].find((f) => f.referenceName === ref)?.name ?? null;
   }
 
   protected areaGone(area: string | null) {
@@ -234,7 +239,7 @@ function withToolSpelling(draft: MappingDraft, d: ToolProjectDetails): MappingDr
   const types = structuredClone(draft.types);
   for (const stage of SYNCED_STAGES) {
     const t = types[stage];
-    t.type = type(t.type)!;
+    t.type = type(t.type);
     const fields = named(d.ticketTypes, t.type)?.fields ?? [];
     for (const key of MAPPED_FIELDS) {
       const ref = t.fields[key];

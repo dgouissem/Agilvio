@@ -16,6 +16,7 @@ import {
   type MappingDraft,
   type PriorityMapping,
   type ProjectTypes,
+  type SyncedStage,
   type ToolProjectDetails,
 } from './mapping.js';
 import { projectTool, PROJECT_TOOLS, type ProjectTool } from './tools.js';
@@ -24,7 +25,7 @@ const toolInput = z.enum(PROJECT_TOOLS).optional();
 const name = z.string().trim().min(1).max(200);
 const fieldRef = z.string().trim().regex(/^[A-Za-z][A-Za-z0-9_.-]{0,127}$/).nullable();
 const typesInput = z.object(
-  Object.fromEntries(SYNCED_STAGES.map((s) => [s, z.object({ type: name, fields: z.object(Object.fromEntries(MAPPED_FIELDS.map((f) => [f, fieldRef])) as Record<string, typeof fieldRef>) })])) as Record<
+  Object.fromEntries(SYNCED_STAGES.map((s) => [s, z.object({ type: name.nullable(), fields: z.object(Object.fromEntries(MAPPED_FIELDS.map((f) => [f, fieldRef])) as Record<string, typeof fieldRef>) })])) as Record<
     string,
     z.ZodTypeAny
   >,
@@ -197,11 +198,18 @@ export class ToolMappingService {
   private draft(input: Partial<z.infer<typeof mappingInput>>, details: ToolProjectDetails): MappingDraft {
     return {
       area: input.area ?? details.areas[0] ?? null,
-      types: (input.types as ProjectTypes | undefined) ?? details.suggested,
+      types: this.types(input.types as ProjectTypes | undefined, details),
       priorities: (input.priorities as PriorityMapping | undefined) ?? details.suggestedPriorities,
       taskType: input.taskType === undefined ? details.suggestedTaskType : input.taskType,
       bugType: input.bugType === undefined ? details.suggestedBugType : input.bugType,
     };
+  }
+
+  /** What was picked, with the fields that are no choice in this tool as suggested. */
+  private types(picked: ProjectTypes | undefined, details: ToolProjectDetails): ProjectTypes {
+    if (!picked) return details.suggested;
+    const fixed = (stage: SyncedStage) => Object.fromEntries((details.fixedFields ?? []).map((f) => [f, details.suggested[stage].fields[f]]));
+    return Object.fromEntries(SYNCED_STAGES.map((s) => [s, { ...picked[s], fields: { ...picked[s].fields, ...fixed(s) } }])) as ProjectTypes;
   }
 
   private describe(ctx: TenantContext, connector: ToolConnector, toolProjectId: string) {

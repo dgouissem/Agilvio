@@ -5,7 +5,7 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { releaseSlug } from '../../exports/release-notes.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
-import { mappingForJob, readyToSend, ToolConnectors } from './connectors.js';
+import { mappingForJob, ToolConnectors } from './connectors.js';
 
 /** The label an approved release puts on its items' tickets (decision Q6): "released-mobile-onboarding-1.0". */
 export const releaseTag = (name: string, code: string) => `released-${releaseSlug(name, code)}`;
@@ -25,7 +25,7 @@ export class ToolReleaseTagsService {
 
   /** Called in the release's approval transaction, after its items are marked. */
   async onApproved(tx: Tx, ctx: TenantContext, release: { id: string; projectId: string }, version: number) {
-    if (!(await readyToSend(tx, release.projectId))) return null;
+    if (!(await this.connectors.readyToSend(tx, release.projectId))) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: release.projectId,
       itemId: release.id,

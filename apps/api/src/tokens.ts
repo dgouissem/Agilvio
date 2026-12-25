@@ -12,6 +12,8 @@ export const SECRET_STORE = Symbol('SECRET_STORE');
 export const TOOL_CONNECTORS = Symbol('TOOL_CONNECTORS');
 /** Calls to Azure DevOps (Epic 6). */
 export const ADO_CLIENT = Symbol('ADO_CLIENT');
+/** Calls to Jira Cloud (Epic 19). */
+export const JIRA_CLIENT = Symbol('JIRA_CLIENT');
 /** The sync job handlers, by kind (F6.4); sending and reading back add theirs. */
 export const SYNC_HANDLERS = Symbol('SYNC_HANDLERS');
 /** Calls to GitHub (Epic 7). */

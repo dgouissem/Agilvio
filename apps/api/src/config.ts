@@ -126,14 +126,18 @@ const schema = z.object({
   GITHUB_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
   /**
    * Epic 19: the platform's Jira app (OAuth 2.0; one for the platform, each
-   * company approves it for its own Jira Cloud site). Nothing uses Jira
-   * until these are set.
+   * company approves it for its own Jira Cloud site). live: the addresses
+   * below, once the client ID and secret are set; fake: a stand-in site, for
+   * local development only.
    */
+  JIRA_API: z.enum(['live', 'fake']).default('live'),
   JIRA_CLIENT_ID: z.string().optional(),
   JIRA_CLIENT_SECRET: z.string().optional(),
   JIRA_AUTH_URL: z.string().url().default('https://auth.atlassian.com'),
   JIRA_API_URL: z.string().url().default('https://api.atlassian.com'),
   JIRA_TIMEOUT_SECONDS: z.coerce.number().int().min(5).max(120).default(30),
+  /** How often each company's Jira keys are used, so they are renewed and a withdrawn approval is noticed (US-1902); 0 turns it off. */
+  JIRA_KEY_CHECK_HOURS: z.coerce.number().int().min(0).max(168).default(6),
   /**
    * US-903: checking that a design link answers. live: one HEAD request to
    * the public address; fake: a stand-in that calls nothing (tests and local
@@ -153,6 +157,7 @@ export function productionProblems(config: AppConfig, nodeEnv: string | undefine
   const problems: string[] = [];
   if (config.ADO_API === 'fake') problems.push('ADO_API=fake');
   if (config.GITHUB_API === 'fake') problems.push('GITHUB_API=fake');
+  if (config.JIRA_API === 'fake') problems.push('JIRA_API=fake');
   if (config.LINK_CHECK === 'fake') problems.push('LINK_CHECK=fake');
   if (config.AI_PROVIDER === 'fake') problems.push('AI_PROVIDER=fake');
   if (config.SECRET_STORE === 'local') problems.push('SECRET_STORE=local');

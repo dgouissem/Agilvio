@@ -7,7 +7,7 @@ import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import type { Ticket, ToolSession } from './connector.js';
-import { mappingForJob, parentNotSent, parentTicket, readyToSend, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
+import { mappingForJob, parentNotSent, parentTicket, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
 import { planTasks, taskTag, type PlanTask } from './tasks.js';
 import { ofTool, projectTool } from './tools.js';
 
@@ -33,7 +33,7 @@ export class ToolTasksService {
   /** Called in the approval's transaction: one job per plan version, when the project sends tasks. */
   async onApproved(tx: Tx, ctx: TenantContext, item: { id: string; projectId: string; stage: string }, version: number) {
     if (item.stage !== PLAN_STAGE) return null;
-    if (!(await readyToSend(tx, item.projectId))?.taskType) return null;
+    if (!(await this.connectors.readyToSend(tx, item.projectId))?.taskType) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: item.projectId,
       itemId: item.id,

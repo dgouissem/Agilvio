@@ -46,6 +46,7 @@ export class SyncError extends Error {
 export const NEEDS_A_PERSON = new Set([
   'NOT_CONNECTED',
   'SECRET_MISSING',
+  'JIRA_CHOOSE_SITE',
   'SECRET_STORE_NOT_CONFIGURED',
   'NOT_MAPPED',
   'MAPPING_INVALID',

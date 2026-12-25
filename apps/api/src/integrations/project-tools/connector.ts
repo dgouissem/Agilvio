@@ -65,7 +65,7 @@ export interface SendItem {
   item: ApprovedItem;
   /** Address of the item on the platform. */
   link: string;
-  mapping: TypeMapping;
+  mapping: TypeMapping & { type: string };
   priorities: PriorityMapping | null;
   parentId: string | null;
   /** The ticket to update; null: a new one. */
@@ -120,6 +120,8 @@ export interface ToolFailure {
 
 export interface ToolConnector {
   readonly tool: ProjectTool;
+  /** Projects can be mapped, but nothing is sent or read yet: `open` is not built. */
+  readonly mapsOnly?: boolean;
   /** The company's projects in the tool, to pick from. */
   projects(ctx: TenantContext): Promise<{ id: string; name: string }[]>;
   describe(ctx: TenantContext, toolProjectId: string): Promise<ToolProjectDetails>;

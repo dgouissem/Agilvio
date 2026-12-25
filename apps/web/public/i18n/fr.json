@@ -138,7 +138,22 @@
     "TICKET_NOT_FOUND": "Aucun ticket avec ce numéro n’a été trouvé.",
     "TICKET_WRONG_TYPE": "Ce ticket n’est pas du type associé à cette étape.",
     "TICKET_OTHER_PROJECT": "Ce ticket est dans un autre projet de l’outil.",
-    "TOOL_PROJECT_NOT_FOUND": "Ce projet n’est pas visible pour la connexion."
+    "TOOL_PROJECT_NOT_FOUND": "Ce projet n’est pas visible pour la connexion.",
+    "JIRA_NOT_CONFIGURED": "L'application Jira n'est pas encore configurée sur cette plateforme.",
+    "JIRA_APPROVAL_NEEDED": "Jira demande une nouvelle approbation. Un administrateur de l'entreprise la donne dans les paramètres de l'entreprise.",
+    "JIRA_APPROVAL_REFUSED": "L'approbation n'a pas été donnée sur la page d'Atlassian. Recommencez quand vous êtes prêt.",
+    "JIRA_SIGN_IN_FAILED": "Jira n'a pas accepté la connexion. Connectez à nouveau.",
+    "JIRA_NO_ACCESS": "Le compte qui a approuvé la connexion n'a pas accès à cela dans Jira.",
+    "JIRA_NOT_FOUND": "Introuvable dans Jira, ou invisible pour le compte qui a approuvé la connexion.",
+    "JIRA_BUSY": "Jira est occupé et demande de patienter. Réessayez dans un instant.",
+    "JIRA_UNREACHABLE": "Jira est injoignable. Réessayez dans un instant.",
+    "JIRA_ERROR": "Jira a répondu par une erreur. Réessayez dans un instant.",
+    "JIRA_NO_SITE": "L'approbation ne couvre aucun site Jira que la plateforme peut utiliser. Approuvez à nouveau en choisissant un site avec Jira.",
+    "JIRA_CHOOSE_SITE": "Un administrateur de l'entreprise doit d'abord choisir le site Jira, dans les paramètres de l'entreprise.",
+    "JIRA_SITE_IN_USE": "Des projets sont encore associés au site Jira utilisé jusqu'ici. Supprimez d'abord ces associations, ou approuvez à nouveau ce site.",
+    "JIRA_STATE_INVALID": "Cette connexion n'a pas été lancée ici par vous, ou vous avez changé d'entreprise entre-temps. Relancez-la.",
+    "JIRA_STATE_EXPIRED": "L'approbation a pris trop de temps. Relancez-la.",
+    "TOOL_NOT_SENDING": "La plateforme n'envoie pas encore vers cet outil."
   },
   "shell": {
     "company": "Entreprise",
@@ -355,10 +370,10 @@
       "ai_finding_dismissed": "Constat de l’IA écarté",
       "agent_handoff_created": "Dossier de passation créé",
       "tenant_handoff_roles_changed": "Rôles de passation modifiés",
-      "integration_connected": "Azure DevOps connecté",
-      "integration_updated": "Connexion Azure DevOps modifiée",
-      "integration_tested": "Connexion Azure DevOps testée",
-      "integration_disconnected": "Azure DevOps déconnecté",
+      "integration_connected": "{{tool}} connecté",
+      "integration_updated": "Connexion {{tool}} modifiée",
+      "integration_tested": "Connexion {{tool}} testée",
+      "integration_disconnected": "{{tool}} déconnecté",
       "project_ado_mapped": "Projet associé à Azure DevOps",
       "project_ado_unmapped": "Association Azure DevOps supprimée",
       "sync_job_failed": "Échec de la synchronisation",
@@ -403,7 +418,8 @@
       "task_ticket_removed": "Tâche marquée comme retirée dans {{tool}}",
       "plan_tasks_sent_to_tool": "Tâches du plan de développement envoyées vers {{tool}}",
       "qa_validation_defects_sent_to_tool": "Anomalies QA envoyées vers {{tool}}",
-      "release_tagged_in_tool": "Éléments livrés étiquetés dans {{tool}}"
+      "release_tagged_in_tool": "Éléments livrés étiquetés dans {{tool}}",
+      "integration_approval_needed": "{{tool}} demande une nouvelle approbation"
     },
     "recordTypes": {
       "Tenant": "Entreprise",
@@ -2308,7 +2324,8 @@
     "unread": "non lue(s)",
     "ado_edit": "{{code}} a été modifié dans {{tool}}",
     "requirement_uncovered": "{{code}} ne couvre pas une nouvelle exigence",
-    "criterion_changed": "{{code}} a des cas de test à revoir"
+    "criterion_changed": "{{code}} a des cas de test à revoir",
+    "tool_approval_needed": "{{tool}} demande une nouvelle approbation"
   },
   "approvals": {
     "askedTitle": "Qui doit approuver",
@@ -2470,7 +2487,8 @@
       "mention": "Quelqu'un vous mentionne dans un commentaire",
       "ado_edit": "Un élément dont vous êtes responsable est modifié dans l’outil de projet",
       "requirement_uncovered": "Une nouvelle exigence approuvée n’est pas couverte par une spécification technique dont vous êtes responsable, ou construite sur votre spécification fonctionnelle",
-      "criterion_changed": "Une user story modifie un critère d’acceptation que des cas de test d’une stratégie dont vous êtes responsable vérifient"
+      "criterion_changed": "Une user story modifie un critère d’acceptation que des cas de test d’une stratégie dont vous êtes responsable vérifient",
+      "tool_approval_needed": "Un outil de projet demande une nouvelle approbation (administrateurs de l'entreprise)"
     }
   },
   "records": {
@@ -3205,7 +3223,9 @@
         "FIELD_TWICE": "Déjà utilisé pour une autre valeur.",
         "NOT_MAPPED": "Non synchronisé.",
         "PRIORITY_NOT_FOUND": "Choisissez une priorité du projet.",
-        "AREA_NOT_FOUND": "Cette zone n’existe pas dans le projet."
+        "AREA_NOT_FOUND": "Cette zone n’existe pas dans le projet.",
+        "WRONG_LEVEL": "Ce type n'est pas au bon niveau : une Feature va un niveau sous l'Epic, une story un niveau sous la Feature, une tâche un niveau sous sa story, et une anomalie au niveau de la story.",
+        "FIELDS_UNFILLED": "Ce type exige des champs que la plateforme ne peut pas remplir : {{names}}. Demandez à votre administrateur {{tool}} de les rendre facultatifs ou de leur donner une valeur par défaut, ou choisissez un autre type."
       },
       "taskType": "Les tâches des plans de développement deviennent",
       "noTasks": "Non envoyées",
@@ -3221,8 +3241,11 @@
       "priorities": "Priorités",
       "prioritiesHint": "La priorité que prend dans {{tool}} chacune des quatre priorités de la plateforme.",
       "checking": "Vérification de l’association…",
-      "problemCount": "{{count}} problème(s) à corriger avant d’enregistrer. Ils sont signalés ci-dessous.",
-      "noProblems": "Aucun problème : vous pouvez enregistrer."
+      "problemCount": "{{count}} problème(s) à corriger avant d’enregistrer. Ils sont signalés ci-dessus.",
+      "noProblems": "Aucun problème : vous pouvez enregistrer.",
+      "asLabel": "Une étiquette sur ses Features",
+      "noType": "Choisissez un type de ticket",
+      "inDescription": "Dans la description"
     },
     "owners": {
       "platform": "Plateforme"
@@ -3360,7 +3383,9 @@
       "TOOL_NOT_FOUND": "{{tool}} ne trouve pas le projet ou le ticket.",
       "TOOL_UNREACHABLE": "{{tool}} est injoignable.",
       "TOOL_ERROR": "{{tool}} était occupé ou a eu un problème.",
-      "TOOL_REJECTED": "{{tool}} a refusé la modification."
+      "TOOL_REJECTED": "{{tool}} a refusé la modification.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} demande une nouvelle approbation d'un administrateur de l'entreprise.",
+      "JIRA_CHOOSE_SITE": "Le site {{tool}} n'a pas encore été choisi."
     },
     "steps": {
       "ADO_NO_ACCESS": "Dans Azure DevOps, donnez au compte de la plateforme le rôle Contributor sur le projet (ou le droit de modifier les éléments de cette zone), puis Relancer.",
@@ -3391,7 +3416,9 @@
       "TOOL_ERROR": "Elle est réessayée d’elle-même. Si l’échec persiste, relancez plus tard.",
       "TOOL_REJECTED": "Lisez le message : souvent un champ obligatoire ou une valeur refusée par {{tool}}. Corrigez la correspondance ou l’élément, puis Relancer, ou faites la modification à la main dans {{tool}} et marquez-la comme corrigée.",
       "TOOL_NO_ACCESS": "Dans {{tool}}, autorisez le compte de la plateforme à créer et modifier des tickets dans le projet, puis Relancer.",
-      "BUGS_NOT_MAPPED": "Sur la page Outil de projet, ouvrez la destination des éléments et choisissez un type de ticket pour les anomalies QA, puis Relancer."
+      "BUGS_NOT_MAPPED": "Sur la page Outil de projet, ouvrez la destination des éléments et choisissez un type de ticket pour les anomalies QA, puis Relancer.",
+      "JIRA_APPROVAL_NEEDED": "Demandez à un administrateur de l'entreprise d'approuver à nouveau {{tool}} dans les paramètres de l'entreprise. L'envoi repart ensuite tout seul.",
+      "JIRA_CHOOSE_SITE": "Demandez à un administrateur de l'entreprise de choisir le site {{tool}} dans les paramètres de l'entreprise. L'envoi repart ensuite tout seul."
     },
     "jobs": "Historique des synchronisations",
     "backfill": {
@@ -3560,7 +3587,8 @@
       "azure_devops": "Azure DevOps",
       "jira": "Jira Cloud",
       "github_issues": "GitHub Issues",
-      "none": "l’outil de projet"
+      "none": "l’outil de projet",
+      "github": "GitHub"
     },
     "states": {
       "connected": "Connecté",
@@ -3591,7 +3619,37 @@
       "confirmTitle": "Ne plus envoyer vers {{tool}} ?",
       "confirm": "Ce projet a {{count}} ticket(s) dans {{tool}}. Ils y restent, et leurs liens restent visibles ici. La plateforme ne les mettra plus à jour et ne lira plus leur avancement, et les envois en attente sont arrêtés.",
       "confirmYes": "Changer d’outil",
-      "confirmNo": "Garder {{tool}}"
+      "confirmNo": "Garder {{tool}}",
+      "notSending": "Vous pouvez préparer ceci dès maintenant, mais la plateforme n'envoie pas encore vers {{tool}}. Rien n'est perdu : dès que ce sera possible, les éléments approuvés d'ici là pourront être envoyés en une fois."
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Connectez le site Jira Cloud de votre entreprise pour que les éléments approuvés puissent arriver dans les projets de vos équipes. Vous approuvez l'application de la plateforme sur la page d'Atlassian : aucun mot de passe ni jeton n'est saisi ici.",
+      "account": "La plateforme agit dans Jira avec les droits de la personne qui approuve. Utilisez un compte créé pour cela, qui peut créer des tickets dans les projets à associer.",
+      "notConfigured": "L'application Jira n'est pas encore configurée sur cette plateforme. Demandez à l'équipe de la plateforme.",
+      "status": {
+        "active": "Connecté",
+        "disconnected": "Déconnecté",
+        "attention": "À vérifier"
+      },
+      "site": "Site : {{name}} ({{url}})",
+      "approvalNeeded": "Jira n'accepte plus l'approbation donnée par votre entreprise. Approuvez à nouveau la connexion : ce qui attend d'être envoyé est conservé et partira tout seul ensuite.",
+      "chooseSite": "Votre approbation couvre plusieurs sites Jira. Choisissez celui où travaillent vos équipes.",
+      "siteLabel": "Site Jira",
+      "saveSite": "Utiliser ce site",
+      "siteSaved": "Site Jira enregistré.",
+      "connect": "Connecter Jira",
+      "approveAgain": "Approuver à nouveau",
+      "finishing": "Finalisation de la connexion…",
+      "connected": "Jira connecté. Un administrateur de projet peut maintenant associer un projet à un projet Jira.",
+      "lastTestOk": "dernier test réussi le {{when}}",
+      "lastTestFailed": "dernier test échoué le {{when}}",
+      "test": "Tester la connexion",
+      "testOk": "La connexion fonctionne : {{count}} projet(s) visible(s).",
+      "disconnect": "Déconnecter",
+      "disconnected": "Déconnecté. Les clés ont été supprimées ; les associations de projets et les liens sont conservés. Pour retirer aussi l'approbation, supprimez l'application des applications connectées du compte Atlassian qui l'a approuvée."
     }
   }
 }

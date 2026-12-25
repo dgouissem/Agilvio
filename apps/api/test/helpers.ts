@@ -10,7 +10,7 @@ import { loadConfig } from '../src/config.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { configureApp } from '../src/setup.js';
 import { createTenant } from '../src/tenancy/create-tenant.js';
-import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, GITHUB_CLIENT, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../src/tokens.js';
+import { ADO_CLIENT, AI_PROVIDER, FILE_STORE, GITHUB_CLIENT, JIRA_CLIENT, IDENTITY_PROVISIONER, MAILER, OIDC_OPTIONS, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../src/tokens.js';
 import type { GitHubClient } from '../src/integrations/github/github-client.js';
 import { FakeGitHubClient } from '../src/integrations/github/fake-github-client.js';
 import type { SyncHandlers } from '../src/integrations/sync/handlers.js';
@@ -138,6 +138,9 @@ export class FakeFileStore implements FileStore {
 }
 
 /** Integration secrets kept in memory, by name (US-601). */
+import { FakeJiraClient } from '../src/integrations/jira/fake-jira-client.js';
+import type { JiraApi } from '../src/integrations/jira/jira-client.js';
+
 export class FakeSecretStore implements SecretStore {
   readonly values = new Map<string, string>();
   async put(name: string, value: string) {
@@ -157,7 +160,7 @@ export async function createTestApp(
   files = new FakeFileStore(),
   mailer = new FakeMailer(),
   ai: AiProvider | null = new FakeAiProvider(),
-  integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers; github?: GitHubClient; connectors?: ToolConnector[] } = {},
+  integrations: { secrets?: SecretStore; ado?: AdoClient; syncHandlers?: SyncHandlers; github?: GitHubClient; connectors?: ToolConnector[]; jira?: JiraApi } = {},
 ) {
   let builder = Test.createTestingModule({ imports: [AppModule] });
   // Only replaced when a test brings its own: otherwise the real handlers run (against the fake Azure DevOps).
@@ -178,6 +181,8 @@ export async function createTestApp(
     .useValue(integrations.secrets ?? new FakeSecretStore())
     .overrideProvider(ADO_CLIENT)
     .useValue(integrations.ado ?? new FakeAdoClient())
+    .overrideProvider(JIRA_CLIENT)
+    .useValue(integrations.jira ?? new FakeJiraClient())
     .overrideProvider(GITHUB_CLIENT)
     .useValue(integrations.github ?? new FakeGitHubClient())
     .compile();

@@ -10,8 +10,8 @@ import { ProjectToolPage } from './project-tool-page';
 const state = (tool: ProjectTool | null, tickets = 0, connected = true): ProjectToolState => ({
   tool,
   tools: [
-    { tool: 'azure_devops', available: true, state: connected ? 'connected' : 'not_connected', mapped: tickets > 0, tickets },
-    { tool: 'jira', available: false, state: 'not_connected', mapped: false, tickets: 0 },
+    { tool: 'azure_devops', available: true, sends: true, state: connected ? 'connected' : 'not_connected', mapped: tickets > 0, tickets },
+    { tool: 'jira', available: false, sends: false, state: 'not_connected', mapped: false, tickets: 0 },
   ],
 });
 

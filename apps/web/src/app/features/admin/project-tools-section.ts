@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ProjectToolsApi, type ToolStatus } from '../../core/project-tools.api';
+import { ProjectToolsApi, type ProjectTool, type ToolStatus } from '../../core/project-tools.api';
 import { errorKey } from '../../core/projects.api';
 
 /** Tenant admin: the project tools and the state of each connection (US-1801). */
@@ -12,6 +12,8 @@ import { errorKey } from '../../core/projects.api';
 })
 export class ProjectToolsSection {
   private readonly api = inject(ProjectToolsApi);
+  /** The heading of each tool's own section on this page. */
+  protected readonly sections: Partial<Record<ProjectTool, string>> = { azure_devops: 'ado-heading', jira: 'jira-heading' };
   protected readonly tools = signal<ToolStatus[] | null>(null);
   protected readonly error = signal<string | null>(null);
 

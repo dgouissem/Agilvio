@@ -15350,17 +15350,20 @@
     {
      "tool": "azure_devops",
      "available": true,
-     "state": "connected"
+     "state": "connected",
+     "sends": true
     },
     {
      "tool": "jira",
-     "available": false,
-     "state": "not_connected"
+     "available": true,
+     "state": "connected",
+     "sends": false
     },
     {
      "tool": "github_issues",
      "available": false,
-     "state": "not_connected"
+     "state": "not_connected",
+     "sends": false
     }
    ]
   },
@@ -15372,23 +15375,50 @@
      "available": true,
      "state": "connected",
      "mapped": true,
-     "tickets": 2
+     "tickets": 2,
+     "sends": true
     },
     {
      "tool": "jira",
-     "available": false,
-     "state": "not_connected",
+     "available": true,
+     "state": "connected",
      "mapped": false,
-     "tickets": 0
+     "tickets": 0,
+     "sends": false
     },
     {
      "tool": "github_issues",
      "available": false,
      "state": "not_connected",
      "mapped": false,
-     "tickets": 0
+     "tickets": 0,
+     "sends": false
     }
    ]
+  },
+  "/api/v1/tenant/jira": {
+   "configured": true,
+   "connection": {
+    "id": "5d0c0f8e-6f0b-4f0e-9d1c-0f6b6d1f1901",
+    "status": "active",
+    "site": {
+     "id": "11111111-aaaa-4bbb-8ccc-000000000001",
+     "name": "acme-bank",
+     "url": "https://acme-bank.atlassian.net"
+    },
+    "sites": [
+     {
+      "id": "11111111-aaaa-4bbb-8ccc-000000000001",
+      "name": "acme-bank",
+      "url": "https://acme-bank.atlassian.net"
+     }
+    ],
+    "approvedAt": "2026-12-25T00:10:00.000Z",
+    "approvalNeeded": false,
+    "lastTestedAt": "2026-12-25T00:10:00.000Z",
+    "lastTestOk": true,
+    "updatedAt": "2026-12-25T00:10:00.000Z"
+   }
   }
  }
 }

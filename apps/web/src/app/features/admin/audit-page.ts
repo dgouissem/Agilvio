@@ -23,7 +23,7 @@ export interface AuditEventRow {
   recordType: string;
   recordId: string | null;
   outcome: 'success' | 'denied' | 'failure';
-  details: { tool?: string } | null;
+  details: { tool?: string; kind?: string } | null;
   actor: { id: string; displayName: string; email: string } | null;
 }
 
@@ -90,8 +90,9 @@ export class AuditPage {
 
   /** US-1807: the project tool an event is about, for "Sent to Jira Cloud". */
   protected toolKey(event: AuditEventRow) {
-    const tool = event.details?.tool;
-    return `tools.names.${PROJECT_TOOLS.includes(tool as ProjectTool) ? tool : 'none'}`;
+    // A connection's events name it as its kind.
+    const tool = event.details?.tool ?? event.details?.kind;
+    return `tools.names.${PROJECT_TOOLS.includes(tool as ProjectTool) || tool === 'github' ? tool : 'none'}`;
   }
 
   /** Translation key for an action code, for example project.member.added. */

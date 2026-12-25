@@ -138,7 +138,22 @@
     "TICKET_NOT_FOUND": "No ticket with that number was found.",
     "TICKET_WRONG_TYPE": "That ticket is not of the type this stage maps to.",
     "TICKET_OTHER_PROJECT": "That ticket is in another project of the tool.",
-    "TOOL_PROJECT_NOT_FOUND": "That project is not visible to the connection."
+    "TOOL_PROJECT_NOT_FOUND": "That project is not visible to the connection.",
+    "JIRA_NOT_CONFIGURED": "The Jira app is not set up on this platform yet.",
+    "JIRA_APPROVAL_NEEDED": "Jira needs a new approval. A company admin gives it in Company settings.",
+    "JIRA_APPROVAL_REFUSED": "The approval was not given on the Atlassian page. Start again when you are ready.",
+    "JIRA_SIGN_IN_FAILED": "Jira did not accept the sign-in. Connect again.",
+    "JIRA_NO_ACCESS": "The account that approved the connection has no access to this in Jira.",
+    "JIRA_NOT_FOUND": "Not found in Jira, or the account that approved the connection cannot see it.",
+    "JIRA_BUSY": "Jira is busy and asks to wait. Try again in a moment.",
+    "JIRA_UNREACHABLE": "Jira could not be reached. Try again in a moment.",
+    "JIRA_ERROR": "Jira answered with an error. Try again in a moment.",
+    "JIRA_NO_SITE": "The approval covers no Jira site the platform can use. Approve again and choose a site with Jira.",
+    "JIRA_CHOOSE_SITE": "A company admin has to choose the Jira site first, in Company settings.",
+    "JIRA_SITE_IN_USE": "Projects are still mapped to the Jira site used until now. Remove those mappings first, or approve that site again.",
+    "JIRA_STATE_INVALID": "This connection was not started here by you, or you changed company in the meantime. Start it again.",
+    "JIRA_STATE_EXPIRED": "The approval took too long. Start it again.",
+    "TOOL_NOT_SENDING": "The platform does not send to this tool yet."
   },
   "shell": {
     "company": "Company",
@@ -355,10 +370,10 @@
       "ai_finding_dismissed": "AI finding dismissed",
       "agent_handoff_created": "Hand-off package made",
       "tenant_handoff_roles_changed": "Hand-off roles changed",
-      "integration_connected": "Azure DevOps connected",
-      "integration_updated": "Azure DevOps connection changed",
-      "integration_tested": "Azure DevOps connection tested",
-      "integration_disconnected": "Azure DevOps disconnected",
+      "integration_connected": "{{tool}} connected",
+      "integration_updated": "{{tool}} connection changed",
+      "integration_tested": "{{tool}} connection tested",
+      "integration_disconnected": "{{tool}} disconnected",
       "project_ado_mapped": "Project mapped to Azure DevOps",
       "project_ado_unmapped": "Azure DevOps mapping removed",
       "sync_job_failed": "Sync failed",
@@ -403,7 +418,8 @@
       "task_ticket_removed": "Task marked removed in {{tool}}",
       "plan_tasks_sent_to_tool": "Development plan tasks sent to {{tool}}",
       "qa_validation_defects_sent_to_tool": "QA defects sent to {{tool}}",
-      "release_tagged_in_tool": "Released items tagged in {{tool}}"
+      "release_tagged_in_tool": "Released items tagged in {{tool}}",
+      "integration_approval_needed": "{{tool}} needs a new approval"
     },
     "recordTypes": {
       "Tenant": "Company",
@@ -2308,7 +2324,8 @@
     "unread": "unread",
     "ado_edit": "{{code}} was changed in {{tool}}",
     "requirement_uncovered": "{{code}} misses a new requirement",
-    "criterion_changed": "{{code}} has test cases to review"
+    "criterion_changed": "{{code}} has test cases to review",
+    "tool_approval_needed": "{{tool}} needs a new approval"
   },
   "approvals": {
     "askedTitle": "Who is asked to approve",
@@ -2470,7 +2487,8 @@
       "mention": "Someone mentions you in a comment",
       "ado_edit": "An item you own is changed in the project tool",
       "requirement_uncovered": "A new approved requirement is not covered by a technical specification you own or by one built on your functional specification",
-      "criterion_changed": "A user story changes an acceptance criterion that test cases of a strategy you own check"
+      "criterion_changed": "A user story changes an acceptance criterion that test cases of a strategy you own check",
+      "tool_approval_needed": "A project tool needs a new approval (company admins)"
     }
   },
   "records": {
@@ -3205,7 +3223,9 @@
         "FIELD_TWICE": "Already used for another value.",
         "NOT_MAPPED": "Not synced.",
         "PRIORITY_NOT_FOUND": "Choose a priority of the project.",
-        "AREA_NOT_FOUND": "This area is not in the project."
+        "AREA_NOT_FOUND": "This area is not in the project.",
+        "WRONG_LEVEL": "This type is not on the right level: a Feature goes one level under the Epic, a story one under the Feature, a task one under its story, and a defect on the level of the story.",
+        "FIELDS_UNFILLED": "This type requires fields the platform cannot fill in: {{names}}. Ask your {{tool}} admin to make them optional or give them a default value, or choose another type."
       },
       "taskType": "Development plan tasks become",
       "noTasks": "Not sent",
@@ -3221,8 +3241,11 @@
       "priorities": "Priorities",
       "prioritiesHint": "Which {{tool}} priority each of the platform’s four priorities becomes.",
       "checking": "Checking the mapping…",
-      "problemCount": "{{count}} problem(s) to fix before saving. They are marked below.",
-      "noProblems": "No problem found: you can save."
+      "problemCount": "{{count}} problem(s) to fix before saving. They are marked above.",
+      "noProblems": "No problem found: you can save.",
+      "asLabel": "A label on its Features",
+      "noType": "Choose a ticket type",
+      "inDescription": "In the description"
     },
     "owners": {
       "platform": "Platform"
@@ -3360,7 +3383,9 @@
       "TOOL_NOT_FOUND": "{{tool}} could not find the project or ticket.",
       "TOOL_UNREACHABLE": "{{tool}} could not be reached.",
       "TOOL_ERROR": "{{tool}} was busy or had a problem.",
-      "TOOL_REJECTED": "{{tool}} refused the change."
+      "TOOL_REJECTED": "{{tool}} refused the change.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} needs a new approval from a company admin.",
+      "JIRA_CHOOSE_SITE": "The {{tool}} site has not been chosen yet."
     },
     "steps": {
       "ADO_NO_ACCESS": "In Azure DevOps, give the platform’s account the Contributor role on the project (or “Edit work items” in this area), then Retry.",
@@ -3391,7 +3416,9 @@
       "TOOL_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
       "TOOL_REJECTED": "Read the message: usually a required field or a value {{tool}} does not allow. Fix the mapping or the item, then Retry, or make the change in {{tool}} by hand and mark it as fixed.",
       "TOOL_NO_ACCESS": "In {{tool}}, let the platform’s account create and edit tickets in the project, then Retry.",
-      "BUGS_NOT_MAPPED": "On the project tool page, open where the items go and pick a ticket type for QA defects, then Retry."
+      "BUGS_NOT_MAPPED": "On the project tool page, open where the items go and pick a ticket type for QA defects, then Retry.",
+      "JIRA_APPROVAL_NEEDED": "Ask a company admin to approve {{tool}} again in Company settings. This is then sent by itself.",
+      "JIRA_CHOOSE_SITE": "Ask a company admin to choose the {{tool}} site in Company settings. This is then sent by itself."
     },
     "jobs": "Sync history",
     "backfill": {
@@ -3560,7 +3587,8 @@
       "azure_devops": "Azure DevOps",
       "jira": "Jira Cloud",
       "github_issues": "GitHub Issues",
-      "none": "the project tool"
+      "none": "the project tool",
+      "github": "GitHub"
     },
     "states": {
       "connected": "Connected",
@@ -3591,7 +3619,37 @@
       "confirmTitle": "Stop sending to {{tool}}?",
       "confirm": "This project has {{count}} ticket(s) in {{tool}}. They stay there, and their links stay visible here. The platform will no longer update them or read their progress, and sends that are waiting are stopped.",
       "confirmYes": "Change the tool",
-      "confirmNo": "Keep {{tool}}"
+      "confirmNo": "Keep {{tool}}",
+      "notSending": "You can prepare this now, but the platform does not send to {{tool}} yet. Nothing is lost: once it does, the items approved until then can be sent in one go."
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Connect your company's Jira Cloud site so that approved items can go to the projects your teams work in. You approve the platform's app on Atlassian's own page: no password or token is typed here.",
+      "account": "The platform acts in Jira with the rights of the person who approves. Use an account made for this, which can create issues in the projects you want to map.",
+      "notConfigured": "The Jira app is not set up on this platform yet. Ask the platform team.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected",
+        "attention": "Needs attention"
+      },
+      "site": "Site: {{name}} ({{url}})",
+      "approvalNeeded": "Jira no longer accepts the approval your company gave. Approve the connection again: what waits to be sent is kept, and goes out by itself afterwards.",
+      "chooseSite": "Your approval covers several Jira sites. Choose the one your teams work in.",
+      "siteLabel": "Jira site",
+      "saveSite": "Use this site",
+      "siteSaved": "Jira site saved.",
+      "connect": "Connect Jira",
+      "approveAgain": "Approve again",
+      "finishing": "Finishing the connection…",
+      "connected": "Jira connected. A project admin can now map a project to a Jira project.",
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{count}} project(s) visible.",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected. The keys were removed; project mappings and links are kept. To withdraw the approval as well, remove the app from the connected apps of the Atlassian account that approved it."
     }
   }
 }
