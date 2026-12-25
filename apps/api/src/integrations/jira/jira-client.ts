@@ -14,6 +14,8 @@ export type JiraErrorCode =
   /** Jira asks to wait: see retryAfterSeconds. */
   | 'JIRA_BUSY'
   | 'JIRA_UNREACHABLE'
+  /** An issue was being made when the answer got lost: it may exist. */
+  | 'JIRA_ANSWER_LOST'
   | 'JIRA_ERROR';
 
 /** Why a Jira call failed, in words a person can act on. */
@@ -59,10 +61,12 @@ export interface JiraIssueInput {
   summary: string;
   description: AdfDoc;
   labels: string[];
-  /** Issue id of the parent. */
+  /** Id or key of the parent. */
   parentId?: string;
   /** Values by field id, for what the project's mapping adds (priority, a required field). */
   extra?: Record<string, unknown>;
+  /** Labels to take off when updating. */
+  removeLabels?: string[];
 }
 
 export interface JiraIssue {
@@ -72,16 +76,28 @@ export interface JiraIssue {
   description: unknown;
   labels: string[];
   issueTypeId: string | null;
+  type: string | null;
+  projectId: string | null;
   parentId: string | null;
+  priorityId: string | null;
+  /** Keys of the issues it is linked to. */
+  linkedTo: string[];
   status: string | null;
   /** Jira's own grouping of statuses, the same in every language. */
   statusCategory: 'new' | 'indeterminate' | 'done' | string | null;
   /** Display name only; an email address is never kept. */
   assignee: string | null;
+  updated: Date | null;
+  /** Name of the person behind the last change. */
+  changedBy: string | null;
+  /** Seconds. */
+  remainingEstimate: number | null;
+  /** The fields asked for by id, as Jira gives them. */
+  custom: Record<string, unknown>;
 }
 
 const SCOPES = ['read:jira-work', 'write:jira-work'];
-const READ_FIELDS = ['summary', 'description', 'labels', 'issuetype', 'parent', 'status', 'assignee'];
+const READ_FIELDS = ['summary', 'description', 'labels', 'issuetype', 'project', 'parent', 'priority', 'status', 'assignee', 'issuelinks', 'updated', 'timeestimate'];
 const MAX_PAGES = 40;
 
 type RawIssue = {
@@ -91,23 +107,40 @@ type RawIssue = {
     summary?: string;
     description?: unknown;
     labels?: string[];
-    issuetype?: { id?: string };
+    issuetype?: { id?: string; name?: string };
+    project?: { id?: string };
+    priority?: { id?: string } | null;
+    issuelinks?: { inwardIssue?: { key?: string }; outwardIssue?: { key?: string } }[];
+    updated?: string;
+    timeestimate?: number | null;
     parent?: { id?: string };
     status?: { name?: string; statusCategory?: { key?: string } };
     assignee?: { displayName?: string } | null;
+    [custom: string]: unknown;
   };
+  changelog?: { histories?: { created?: string; author?: { displayName?: string } }[] };
 };
-const toIssue = (i: RawIssue): JiraIssue => ({
+const lastEditor = (i: RawIssue) =>
+  [...(i.changelog?.histories ?? [])].sort((a, b) => Date.parse(b.created ?? '') - Date.parse(a.created ?? ''))[0]?.author?.displayName ?? null;
+const toIssue = (i: RawIssue, custom: string[]): JiraIssue => ({
   id: i.id,
   key: i.key,
   summary: i.fields?.summary ?? '',
   description: i.fields?.description ?? null,
   labels: i.fields?.labels ?? [],
   issueTypeId: i.fields?.issuetype?.id ?? null,
+  type: i.fields?.issuetype?.name ?? null,
+  projectId: i.fields?.project?.id ?? null,
   parentId: i.fields?.parent?.id ?? null,
+  priorityId: i.fields?.priority?.id ?? null,
+  linkedTo: (i.fields?.issuelinks ?? []).flatMap((l) => l.inwardIssue?.key ?? l.outwardIssue?.key ?? []),
   status: i.fields?.status?.name ?? null,
   statusCategory: i.fields?.status?.statusCategory?.key ?? null,
   assignee: i.fields?.assignee?.displayName ?? null,
+  updated: i.fields?.updated ? new Date(i.fields.updated) : null,
+  changedBy: lastEditor(i),
+  remainingEstimate: i.fields?.timeestimate ?? null,
+  custom: Object.fromEntries(custom.map((f) => [f, i.fields?.[f] ?? null])),
 });
 
 /** Retry-After is a number of seconds, or a date. */
@@ -118,8 +151,8 @@ function retryAfter(res: Response): number | undefined {
   return Number.isFinite(seconds) ? Math.max(0, seconds) : undefined;
 }
 
-/** What connecting and mapping use; the stand-in for local development and tests has the same. */
-export type JiraApi = Pick<JiraClient, 'configured' | 'authorizeUrl' | 'exchangeCode' | 'refresh' | 'sites' | 'projects' | 'issueTypes' | 'fields' | 'priorities'>;
+/** The calls; the stand-in for local development and tests has the same. */
+export type JiraApi = Pick<JiraClient, keyof JiraClient>;
 
 /** Jira Cloud REST calls (version 3), signed in with the platform's OAuth 2.0 app. */
 export class JiraClient {
@@ -201,7 +234,7 @@ export class JiraClient {
           summary: input.summary,
           description: input.description,
           labels: input.labels,
-          ...(input.parentId ? { parent: { id: numericId(input.parentId) } } : {}),
+          ...(input.parentId ? { parent: issueRef(input.parentId) } : {}),
         },
       },
     });
@@ -210,51 +243,69 @@ export class JiraClient {
 
   /** Writes the platform's values; labels are added, so the team's own labels stay. */
   async updateIssue(target: JiraTarget, issueId: string, input: JiraIssueInput): Promise<void> {
-    await this.api(target, `/issue/${numericId(issueId)}`, {
+    await this.api(target, `/issue/${issuePath(issueId)}`, {
       method: 'PUT',
       body: {
         fields: {
           ...input.extra,
           summary: input.summary,
           description: input.description,
-          ...(input.parentId ? { parent: { id: numericId(input.parentId) } } : {}),
+          ...(input.parentId ? { parent: issueRef(input.parentId) } : {}),
         },
-        update: { labels: input.labels.map((add) => ({ add })) },
+        update: { labels: [...input.labels.map((add) => ({ add })), ...(input.removeLabels ?? []).map((remove) => ({ remove }))] },
       },
     });
   }
 
+  async addLabel(target: JiraTarget, issueId: string, label: string): Promise<void> {
+    await this.api(target, `/issue/${issuePath(issueId)}`, { method: 'PUT', body: { update: { labels: [{ add: label }] } } });
+  }
+
+  /** "relates to" between two issues; false: this site has no such link. */
+  async relate(target: JiraTarget, from: string, to: string): Promise<boolean> {
+    const { issueLinkTypes = [] } = await this.api<{ issueLinkTypes?: { id: string; name: string }[] }>(target, '/issueLinkType').catch((e: unknown) => {
+      // Issue links are switched off on this site.
+      if (e instanceof JiraError && e.code === 'JIRA_NOT_FOUND') return {} as { issueLinkTypes?: { id: string; name: string }[] };
+      throw e;
+    });
+    const type = issueLinkTypes.find((t) => t.name.toLowerCase() === 'relates');
+    if (!type) return false;
+    await this.api(target, '/issueLink', { method: 'POST', body: { type: { id: type.id }, inwardIssue: issueRef(from), outwardIssue: issueRef(to) } });
+    return true;
+  }
+
   /**
-   * Issues by id. `failed` holds the ones Jira could not give right now; an
+   * Issues by id or key, with more fields by id. `failed` holds the ones Jira could not give right now; an
    * id in neither list is deleted or not visible to the app.
    */
-  async issues(target: JiraTarget, ids: string[]): Promise<{ issues: JiraIssue[]; failed: string[] }> {
+  async issues(target: JiraTarget, ids: string[], custom: string[] = []): Promise<{ issues: JiraIssue[]; failed: string[] }> {
     const issues: JiraIssue[] = [];
     const failed: string[] = [];
     for (let i = 0; i < ids.length; i += 100) {
       const body = await this.api<{ issues?: RawIssue[]; issueErrors?: { id?: string }[] }>(target, '/issue/bulkfetch', {
         method: 'POST',
-        body: { issueIdsOrKeys: ids.slice(i, i + 100).map(numericId), fields: READ_FIELDS },
+        body: { issueIdsOrKeys: ids.slice(i, i + 100).map(issuePath), fields: [...READ_FIELDS, ...custom], expand: ['changelog'] },
       });
-      issues.push(...(body.issues ?? []).map(toIssue));
+      issues.push(...(body.issues ?? []).map((x) => toIssue(x, custom)));
       failed.push(...(body.issueErrors ?? []).flatMap((e) => (e.id ? [e.id] : [])));
     }
     return { issues, failed };
   }
 
   /**
-   * Issue ids that carry the platform's label, to find an issue again when
+   * Keys of the issues that carry the platform's label, oldest first, to find an issue again when
    * the answer to a create was lost. Jira's search can lag a few seconds to
    * minutes behind, so an empty answer right after a create proves nothing.
    */
   async findByLabel(target: JiraTarget, projectId: string, label: string): Promise<string[]> {
     // Labels are made by the platform from an id: letters, digits and dashes only.
     if (!/^[A-Za-z0-9-]+$/.test(label)) throw new Error('unsafe label');
-    const body = await this.api<{ issues?: { id: string }[] }>(target, '/search/jql', {
+    const body = await this.api<{ issues?: { key: string; fields?: { labels?: string[] } }[] }>(target, '/search/jql', {
       method: 'POST',
-      body: { jql: `project = ${numericId(projectId)} AND labels = "${label}" ORDER BY created ASC`, fields: ['id'], maxResults: 10 },
+      body: { jql: `project = ${numericId(projectId)} AND labels = "${label}" ORDER BY created ASC`, fields: ['labels'], maxResults: 10 },
     });
-    return (body.issues ?? []).map((i) => i.id);
+    // Jira compares labels without case.
+    return (body.issues ?? []).filter((i) => i.fields?.labels?.includes(label)).map((i) => i.key);
   }
 
   private assertConfigured() {
@@ -314,8 +365,9 @@ export class JiraClient {
       const detail = [...(body.errorMessages ?? []), ...Object.entries(body.errors ?? {}).map(([field, why]) => `${field}: ${why}`)].join(' ').slice(0, 300);
       throw new JiraError(res.status === 400 ? 'JIRA_REJECTED' : 'JIRA_ERROR', `Jira answered ${res.status}.${detail ? ` ${detail}` : ''}`, res.status, retryAfter(res));
     }
-    // A change is answered with 204 and no body.
-    return (res.status === 204 ? undefined : await res.json()) as T;
+    // A change is answered without a body.
+    const text = await res.text();
+    return (text ? JSON.parse(text) : undefined) as T;
   }
 
   private async fetch(url: string, init: RequestInit) {
@@ -332,3 +384,10 @@ function numericId(id: string) {
   if (!/^\d+$/.test(id)) throw new Error('unsafe Jira id');
   return id;
 }
+
+/** An issue by its number or its key (MOB-12). */
+function issuePath(idOrKey: string) {
+  if (!/^(\d+|[A-Z][A-Z0-9_]*-\d+)$/.test(idOrKey)) throw new Error('unsafe Jira issue');
+  return idOrKey;
+}
+const issueRef = (idOrKey: string) => (/^\d+$/.test(issuePath(idOrKey)) ? { id: idOrKey } : { key: idOrKey });

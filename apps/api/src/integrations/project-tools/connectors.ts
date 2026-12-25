@@ -58,11 +58,13 @@ export async function mappingForJob(tx: Tx, projectId: string) {
  * version to send.
  */
 export async function parentTicket(tx: Tx, ctx: TenantContext, mapping: ProjectMapping, itemId: string, why: Record<string, unknown>): Promise<string | 'queued' | null> {
+  const item = await tx.item.findFirst({ where: { id: itemId, projectId: mapping.projectId }, select: { stage: true } });
+  // A stage that is only a label there has no ticket to go under.
+  if (!item || !ticketType(mapping, item.stage)) return null;
   const ref = await tx.externalReference.findFirst({ where: { itemId, system: mapping.tool }, select: { externalId: true } });
   if (ref) return ref.externalId;
-  const approved = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved', item: { projectId: mapping.projectId } }, orderBy: { number: 'desc' }, select: { number: true, item: { select: { stage: true } } } });
-  // A stage that is only a label there has no ticket to go under.
-  if (!approved || !ticketType(mapping, approved.item.stage)) return null;
+  const approved = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved', item: { projectId: mapping.projectId } }, orderBy: { number: 'desc' }, select: { number: true } });
+  if (!approved) return null;
   await enqueueSyncJob(tx, ctx.tenantId, {
     projectId: mapping.projectId,
     itemId,

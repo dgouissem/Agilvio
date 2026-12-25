@@ -57,6 +57,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
   let globexAdmin: Record<string, string>;
   let epic: { id: string; code: string };
   let feature: { id: string; code: string };
+  let story: { id: string; code: string };
 
   const http = () => request(app.getHttpServer());
   const url = (company: Company, path = '') => `/api/v1/projects/${company.projectIds[0]}${path}`;
@@ -135,9 +136,11 @@ export function connectorContract(name: string, t: ToolUnderTest) {
         types.epic.type = 'No such type';
         types.feature.fields.title = 'no_such_field';
         const wrong = { types, priorities: { ...body.suggestedPriorities, 1: 'no such priority' } };
+        const fixedTitle = (body.fixedFields ?? []).includes('title');
         const problems = [
           { stage: 'epic', field: null, code: 'TYPE_NOT_FOUND' },
-          { stage: 'feature', field: 'title', code: 'FIELD_NOT_FOUND' },
+          // Where the title's field is no choice, what was sent for it is ignored.
+          ...(fixedTitle ? [] : [{ stage: 'feature', field: 'title', code: 'FIELD_NOT_FOUND' }]),
           { stage: 'priority', field: '1', code: 'PRIORITY_NOT_FOUND' },
         ];
         const check = await http().post(url(acme, '/project-tool/mapping/check')).set(acmeAdmin).send({ tool: t.tool, externalProjectId: t.projectId, ...wrong }).expect(200);
@@ -282,10 +285,13 @@ export function connectorContract(name: string, t: ToolUnderTest) {
 
     describe('tasks, defects and releases', () => {
       const open = () => connector.open(contextOf(acme), { id: t.projectId, name: '', area: null });
-      const part = async () => ({ link: 'https://platform.example/items/1', language: 'en' as const, parentId: ticketsOf(feature.id)[0]!.id });
+      const part = async () => ({ link: 'https://platform.example/items/1', language: 'en' as const, parentId: ticketsOf(story.id)[0]!.id });
       const withLabel = (label: string) => t.tickets('one').filter((x) => x.labels.includes(label));
 
-      it('sends a task and a defect under their parent, and updates them in place', async () => {
+      it('sends a task and a defect under their story, and updates them in place', async () => {
+        story = await create(acme, acmeAdmin, 'user_story', 'Scan a card', feature.id);
+        await approve(acme, story.id, {});
+        await jobs.runDue(later(1));
         const details = await connector.describe(contextOf(acme), t.projectId);
         const session = await open();
         const task = { key: 'TSK-01', task: 'Build the screen', kind: 'development', component: 'App', estimate: 5 };

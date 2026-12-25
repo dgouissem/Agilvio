@@ -97,7 +97,7 @@ describe('US-1901 connect a Jira site', () => {
     expect(secrets.values.get(`t-${acme.tenantId}-jira`)).toMatch(/^fake-refresh-/);
     expect(JSON.stringify(await inAcme((tx) => tx.integrationConnection.findMany()))).not.toContain('fake-refresh');
     expect(JSON.stringify(await inAcme((tx) => tx.auditEvent.findMany()))).not.toMatch(/fake-(refresh|access|code)/);
-    expect(await toolState()).toEqual({ tool: 'jira', available: true, sends: false, state: 'connected' });
+    expect(await toolState()).toEqual({ tool: 'jira', available: true, sends: true, state: 'connected' });
   });
 
   it('is finished only by the person who started it, in the same company, in time', async () => {
@@ -196,8 +196,6 @@ describe('US-1903 map a project to a Jira project', () => {
     expect(res.body.mapping.types.feature.fields.title).toBe('summary');
     expect(res.body.mapping.types.user_story.fields.effort).toBeNull();
     expect((await http().get(project()).set(admin)).body.tool).toBe('jira');
-    // Sending comes with F19.2: nothing is queued that would only fail.
-    expect((await http().get(project('/backfill')).set(admin)).body.code).toBe('TOOL_NOT_SENDING');
   });
 
   it('does not move to another site while projects are mapped to this one', async () => {

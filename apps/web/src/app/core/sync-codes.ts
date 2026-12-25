@@ -31,6 +31,8 @@ export function syncCodeKey(code: string | null): string {
   if (code === 'GITHUB_NOT_CONNECTED') return 'NOT_CONNECTED';
   // Busy is the general "was busy or had a problem".
   if (code === 'JIRA_BUSY') return 'TOOL_ERROR';
+  // No clear answer: the send looks for the ticket before it makes one.
+  if (code === 'JIRA_ANSWER_LOST') return 'TOOL_UNREACHABLE';
   const general = code.replace(/^(ADO|JIRA|GITHUB_ISSUES|GITHUB)_/, 'TOOL_');
   return KNOWN.has(general) ? general : 'other';
 }

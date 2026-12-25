@@ -3232,7 +3232,7 @@
       "taskTypeHint": "When a development plan is approved, each task goes to the board under its story.",
       "bugType": "QA defects become",
       "noBugs": "Not sent",
-      "bugTypeHint": "When a QA validation is saved, each defect goes to the board under the story of its case.",
+      "bugTypeHint": "When a QA validation is saved, each defect goes to the board, under the story of its case or linked to it.",
       "noTool": "This project has no tool yet, and your company has connected none.",
       "currentProcess": "Mapped to {{project}}, area {{area}} ({{process}} process).",
       "toolProject": "{{tool}} project",

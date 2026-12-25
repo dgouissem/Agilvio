@@ -153,6 +153,10 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
             AND NOT EXISTS (SELECT 1 FROM sync_jobs r
                              WHERE r.item_id = sync_jobs.item_id AND r.id <> sync_jobs.id
                                AND r.status = 'running' AND r.locked_until >= ${now})
+            -- A ticket of the item may have been made without an answer: only that job's next try may look for it.
+            AND NOT EXISTS (SELECT 1 FROM sync_jobs h
+                             WHERE h.item_id = sync_jobs.item_id AND h.id <> sync_jobs.id
+                               AND h.status = 'queued' AND h.hold_item AND h.next_run_at > ${now})
           ORDER BY next_run_at
           LIMIT ${BATCH}
           FOR UPDATE SKIP LOCKED)
@@ -175,7 +179,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
     const finishedAt = new Date();
     await this.db.withTenant({ tenantId }, async (tx) => {
       if (!failure) {
-        await tx.syncJob.update({ where: { id: job.id }, data: { status: 'succeeded', finishedAt, lockedUntil: null, result: (result ?? {}) as Prisma.InputJsonValue, errorCode: null, errorMessage: null } });
+        await tx.syncJob.update({ where: { id: job.id }, data: { status: 'succeeded', holdItem: false, finishedAt, lockedUntil: null, result: (result ?? {}) as Prisma.InputJsonValue, errorCode: null, errorMessage: null } });
         return;
       }
       const again = failure.retryable && job.attempts < job.max_attempts;
@@ -184,8 +188,9 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
         data: {
           status: again ? 'queued' : 'failed',
           lockedUntil: null,
-          nextRunAt: again ? new Date(finishedAt.getTime() + backoffSeconds(job.attempts) * 1000) : undefined,
+          nextRunAt: again ? new Date(finishedAt.getTime() + Math.max(backoffSeconds(job.attempts), failure.retryAfterSeconds ?? 0) * 1000) : undefined,
           finishedAt: again ? null : finishedAt,
+          holdItem: again && Boolean(failure.holdItem),
           errorCode: failure.code,
           errorMessage: failure.message.slice(0, 1000),
         },

@@ -1,8 +1,7 @@
 /**
  * US-1808: the general part holds for a tool that is nothing like Azure
  * DevOps: ticket keys instead of numbers, named priorities, no areas, no
- * revision number, and its own way to store long text. It takes Jira's place
- * until the Jira connector (Epic 19) comes with its own spec.
+ * revision number, and its own way to store long text.
  */
 import { ConflictException } from '@nestjs/common';
 import type { TenantContext } from '../src/common/request-context.js';

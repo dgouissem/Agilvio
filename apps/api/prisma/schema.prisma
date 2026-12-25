@@ -1032,6 +1032,8 @@ model SyncJob {
   result         Json?
   errorCode      String?   @map("error_code")
   errorMessage   String?   @map("error_message")
+  /// Waiting to look for a ticket whose creation got no answer: the item's other jobs wait too.
+  holdItem       Boolean   @default(false) @map("hold_item")
   resolvedById   String?   @map("resolved_by") @db.Uuid
   resolutionNote String?   @map("resolution_note")
   createdById    String    @map("created_by") @db.Uuid

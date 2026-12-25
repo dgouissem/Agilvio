@@ -90,7 +90,7 @@ export class ToolSendService {
     const type = await session.type(typeMapping.type);
     if (!type) throw typeGone(mapping, typeMapping.type);
 
-    const parentId = await this.parent(ctx, mapping, item.id, item.stage, version.data);
+    const { parentId, parentLabel } = await this.parent(ctx, mapping, item.id, item.stage, version.data);
     const approved: ApprovedItem = {
       id: item.id,
       projectId: item.projectId,
@@ -110,6 +110,7 @@ export class ToolSendService {
       mapping: { ...typeMapping, type },
       priorities: mapping.priorities as PriorityMapping | null,
       parentId,
+      parentLabel,
       ticketId,
     });
     const { ticket, skipped } = result;
@@ -157,10 +158,14 @@ export class ToolSendService {
   private async parent(ctx: TenantContext, mapping: ProjectMapping, itemId: string, stage: SyncedStage, data: unknown) {
     const rule = FROM_PARENT[stage];
     const parentId = rule && (data as Record<string, unknown> | null)?.[rule.field];
-    if (typeof parentId !== 'string') return null;
-    const ticket = await this.db.withTenant(ctx, (tx) => parentTicket(tx, ctx, mapping, parentId, { forChild: itemId }));
+    if (typeof parentId !== 'string') return { parentId: null, parentLabel: null };
+    const { ticket, parent } = await this.db.withTenant(ctx, async (tx) => ({
+      ticket: await parentTicket(tx, ctx, mapping, parentId, { forChild: itemId }),
+      parent: await tx.item.findFirst({ where: { id: parentId, projectId: mapping.projectId }, select: { code: true, stage: true } }),
+    }));
     if (ticket === 'queued') throw parentNotSent();
-    return ticket;
+    const asLabel = parent && isSynced(parent.stage) && !ticketType(mapping, parent.stage);
+    return { parentId: ticket, parentLabel: asLabel ? parent.code : null };
   }
 
   // ----- US-605: where an item is in the project's tool -----
