@@ -3329,7 +3329,8 @@
       "keep": "Keep the approved text",
       "ownerDecides": "The item’s owner decides what to do with it.",
       "ticketId": "Ticket number or key",
-      "toolValue": "Now in {{tool}}"
+      "toolValue": "Now in {{tool}}",
+      "asLabel": "In this project an Epic has no ticket of its own in {{tool}}: its code is a label on the tickets of its Features."
     },
     "tasks": {
       "intro": "The plan’s tasks on the {{tool}} board. {{tool}} is in charge of their state, assignee and remaining work.",

@@ -130,6 +130,8 @@ export interface SyncJob {
 export interface ItemTicket {
   tool: ProjectTool | null;
   mapped: boolean;
+  /** Items of this stage are a label on their children's tickets in this project. */
+  asLabel?: boolean;
   reference: {
     system: ProjectTool;
     externalId: string;

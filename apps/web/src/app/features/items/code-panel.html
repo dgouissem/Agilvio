@@ -45,7 +45,7 @@
           }
         }
         @if (!s.links.length) {
-          <p>{{ t('code.none') }}</p>
+          <p>{{ t('code.none', { code: s.code.toLowerCase() }) }}</p>
         }
 
         @if (s.mapped) {
