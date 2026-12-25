@@ -9,10 +9,12 @@ import { FROM_PARENT } from '../../items/parents.js';
 import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
-import { identityTag, type ApprovedItem } from './connector.js';
+import { sameValue } from './changes.js';
+import { identityTag, type ApprovedItem, type ToolSession } from './connector.js';
 import { mappingForJob, parentNotSent, parentTicket, ticketType, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
+import { changedBySpec, covered } from './covered.js';
 import { ToolDefectsService } from './defects.service.js';
-import { isSynced, SYNCED_STAGES, type PriorityMapping, type ProjectTypes, type SyncedStage } from './mapping.js';
+import { isSynced, PLATFORM_FIELDS, SYNCED_STAGES, type PriorityMapping, type ProjectTypes, type SyncedStage } from './mapping.js';
 import { ToolReleaseTagsService } from './release-tags.service.js';
 import { ToolTasksService } from './tasks.service.js';
 import { currentMapping, ofTool, projectTool, PROJECT_TOOLS, type ProjectTool } from './tools.js';
@@ -49,6 +51,8 @@ export class ToolSendService {
     if (item.stage === 'development_preparation') return this.tasks.onApproved(tx, ctx, item, version);
     // US-1607: an approved release labels its items' tickets.
     if (item.stage === 'acceptance_release') return this.releaseTags.onApproved(tx, ctx, item, version);
+    // US-2105: the tickets that show its requirements follow an approved specification.
+    if (item.stage === 'functional_spec') return this.refresh(tx, ctx, item, version);
     if (!isSynced(item.stage)) return null;
     const mapping = await this.connectors.readyToSend(tx, item.projectId);
     if (!mapping || !ticketType(mapping, item.stage)) return null;
@@ -62,16 +66,39 @@ export class ToolSendService {
     });
   }
 
+  /** Writes the tickets again whose requirements or use cases the specification changed; items without a ticket get them when they are sent. */
+  private async refresh(tx: Tx, ctx: TenantContext, spec: { id: string; projectId: string }, version: number) {
+    const mapping = await this.connectors.readyToSend(tx, spec.projectId);
+    if (!mapping) return null;
+    const refs = await tx.externalReference.findMany({
+      where: { itemId: { in: await changedBySpec(tx, spec, version) }, system: mapping.tool, externalProject: mapping.externalProjectId, sentVersion: { not: null } },
+      select: { itemId: true },
+    });
+    for (const { itemId } of refs) {
+      await enqueueSyncJob(tx, ctx.tenantId, {
+        projectId: spec.projectId,
+        itemId,
+        kind: 'push_item',
+        dedupeKey: `push:${itemId}:${spec.id}:v${version}`,
+        payload: { refresh: true, specification: spec.id },
+        createdById: ctx.userId,
+      });
+    }
+    return { queued: refs.length };
+  }
+
   /** The sync job handler for push_item: safe to run twice (US-611). */
   async push(job: SyncJobRun) {
     const ctx = job.ctx;
     if (!job.itemId) throw new SyncError('NO_ITEM', 'The job names no item.', false);
-    const { mapping, item, version, ref } = await this.db.withTenant(ctx, async (tx) => {
+    const { mapping, item, version, ref, shown, proposal } = await this.db.withTenant(ctx, async (tx) => {
       const mapping = await mappingForJob(tx, job.projectId);
       const item = await tx.item.findFirst({ where: { id: job.itemId!, projectId: job.projectId }, select: { id: true, projectId: true, code: true, title: true, stage: true } });
       const version = item && (await tx.itemVersion.findFirst({ where: { itemId: item.id, status: 'approved' }, orderBy: { number: 'desc' } }));
       const ref = item && (await tx.externalReference.findFirst({ where: { itemId: item.id, system: mapping.tool } }));
-      return { mapping, item, version, ref };
+      const shown = item && version && isSynced(item.stage) ? await covered(tx, { ...item, stage: item.stage }, version.data) : undefined;
+      const proposal = item && (await tx.toolProposal.findFirst({ where: { itemId: item.id, system: mapping.tool, status: 'open' }, select: { id: true } }));
+      return { mapping, item, version, ref, shown, proposal };
     });
     if (!item || !isSynced(item.stage)) throw new SyncError('NO_ITEM', 'Items of this stage are not sent.', false);
     const typeMapping = (mapping.types as unknown as ProjectTypes)[item.stage];
@@ -82,11 +109,16 @@ export class ToolSendService {
     // A ticket moved to another project of the tool is not followed: a new one is made in the mapped project.
     const sent = ref?.externalProject === mapping.externalProjectId ? ref : null;
     // Already there, unless the approved text is being put back (US-609).
-    if (!job.payload.restore && sent && (sent.sentVersion ?? 0) >= version.number) {
+    const refresh = Boolean(job.payload.refresh) && sent !== null && (sent.sentVersion ?? 0) >= version.number;
+    if (!job.payload.restore && !refresh && sent && (sent.sentVersion ?? 0) >= version.number) {
       return { ticketId: sent.externalId, version: sent.sentVersion, upToDate: true };
     }
 
+    // Someone's edit waits for the owner, whose choice sends the ticket again, with the new requirements.
+    if (refresh && proposal) return { skipped: 'edited_in_tool' };
+
     const session = await this.connectors.open(ctx, mapping);
+    if (refresh && (await this.edited(session, mapping, sent, typeMapping))) return { skipped: 'edited_in_tool' };
     const type = await session.type(typeMapping.type);
     if (!type) throw typeGone(mapping, typeMapping.type);
 
@@ -101,6 +133,7 @@ export class ToolSendService {
       language: version.contentLanguage,
       tags: version.tags,
       data: (version.data ?? {}) as Record<string, unknown>,
+      covered: shown,
     };
     // Found by its label: created before, but the platform did not record it (a stop mid-job).
     const ticketId = sent?.externalId ?? (await session.find(identityTag(item.id)));
@@ -148,6 +181,14 @@ export class ToolSendService {
       });
     });
     return { ticketId: ticket.id, version: version.number, created, url, ...(skipped.length ? { skippedFields: skipped } : {}) };
+  }
+
+  /** An edit in the tool that the read-back has not seen yet: it must become a proposal, not be written over. */
+  private async edited(session: ToolSession, mapping: ProjectMapping, sent: { externalId: string; sentFields: unknown }, typeMapping: ProjectTypes[SyncedStage]) {
+    const [ticket] = await session.read([sent.externalId], () => typeMapping);
+    const connector = this.connectors.get(mapping.tool);
+    const fields = (sent.sentFields ?? {}) as Record<string, unknown>;
+    return Boolean(ticket && PLATFORM_FIELDS.some((f) => f in fields && f in ticket.values && !sameValue(connector, fields[f], ticket.values[f])));
   }
 
   /**

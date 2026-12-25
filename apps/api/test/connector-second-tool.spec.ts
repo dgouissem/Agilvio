@@ -7,6 +7,7 @@ import { ConflictException } from '@nestjs/common';
 import type { TenantContext } from '../src/common/request-context.js';
 import { REMOVED_TAG, type SendDefect, type SendTask, type Ticket, type ToolConnector, type ToolSession } from '../src/integrations/project-tools/connector.js';
 import { MAPPED_FIELDS, toolPriority, type MappedField, type TypeMapping } from '../src/integrations/project-tools/mapping.js';
+import { coveredSections } from '../src/integrations/project-tools/covered.js';
 import { connectorContract } from './connector-contract.js';
 import { createTestApp, ownerPrisma } from './helpers.js';
 
@@ -119,7 +120,7 @@ class BoardTool implements ToolConnector {
         const priority = Number(input.item.data.priority);
         const sent = {
           title: input.item.title,
-          description: { lines: [String(input.item.data.objective ?? input.item.data.description ?? ''), input.link] },
+          description: { lines: [String(input.item.data.objective ?? input.item.data.description ?? ''), ...coveredSections(input.item.stage, input.item.language, input.item.covered).flatMap((x) => [x.title, ...x.lines.map((l) => `${l.number}${l.text}`)]), input.link] },
           ...(priority ? { priority: toolPriority(input.priorities, priority) } : {}),
         };
         const c = write({ ticketId: input.ticketId, type: input.mapping.type, parentId: input.parentId }, [`dp-${input.item.id}`, input.item.code], { summary: sent.title, description: sent.description, priority: sent.priority });

@@ -109,6 +109,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
         // The admin also writes the items, in every role this needs.
         const helper = await createPerson(owner, issuer, c.tenantId, 'Helper');
         await addToProjects(owner, c.tenantId, helper.userId, c.projectIds, ['requester', 'sponsor']);
+        await inCompany(c, (tx) => tx.projectMembership.updateMany({ where: { userId: c.adminUserId }, data: { roles: ['product_owner', 'business_analyst'] } }));
       }
       await t.connect(app, acme, acmeAdmin, 'one');
       await t.connect(app, globex, globexAdmin, 'two');
@@ -326,6 +327,78 @@ export function connectorContract(name: string, t: ToolUnderTest) {
         expect(await session.addLabel(ids, 'released-1.0')).toEqual({ added: 0, upToDate: 2 });
         // A person's labels stay.
         expect(ticketsOf(epic.id)[0]!.labels).toContain(epic.code);
+      });
+    });
+
+    describe('requirements and use cases in the ticket (F21.2)', () => {
+      let spec: { id: string; code: string };
+      let covering: { id: string; code: string };
+      const words = async (itemId: string) => {
+        const { types } = await inCompany(acme, (tx) => tx.toolMapping.findFirstOrThrow({ where: { projectId: acme.projectIds[0], system: t.tool } }));
+        const session = await connector.open(contextOf(acme), { id: t.projectId, name: '', area: null });
+        const stage = itemId === feature.id ? 'feature' : 'user_story';
+        const [ticket] = await session.read([ticketsOf(itemId)[0]!.id], () => (types as unknown as ProjectTypes)[stage]);
+        return connector.plainText(ticket!.values.description);
+      };
+      const FR1 = { id: 'FR-01', text: 'The link expires after 30 minutes', priority: 'must' };
+      const FR2 = { id: 'FR-02', text: 'A new link <can> be asked for', priority: 'should' };
+      const UC1 = { id: 'UC-01', goal: 'Open the link', actor: 'New customer', steps: 'Open the mail\nPress the link', result: 'The page opens' };
+      const newSpecVersion = async (data: Record<string, unknown>) => {
+        await http().post(url(acme, `/items/${spec.id}/reopen`)).set(acmeAdmin).send({ reason: 'A change' }).expect((r) => expect(r.status, JSON.stringify(r.body)).toBeLessThan(300));
+        await approve(acme, spec.id, data);
+        await jobs.runDue(later(1));
+      };
+
+      it('US-2105 a Feature shows the requirements of its specification once that is approved', async () => {
+        expect(await words(feature.id)).not.toContain('FR-01');
+        spec = await create(acme, acmeAdmin, 'functional_spec', 'Links', feature.id);
+        await approve(acme, spec.id, { requirements: [FR1, FR2], use_cases: [UC1] });
+        await jobs.runDue(later(1));
+        const text = await words(feature.id);
+        expect(text).toContain('Functional requirements');
+        expect(text).toContain('FR-01 (Must): The link expires after 30 minutes');
+        expect(text).toContain('FR-02 (Should): A new link <can> be asked for');
+        expect(text).toContain('UC-01: Open the link');
+        expect(text).not.toContain('Press the link');
+        // The same version again: nothing to approve, and nobody's edit.
+        await readBack();
+        expect((await shown(acme, acmeAdmin, feature.id)).proposal).toBeNull();
+      });
+
+      it('US-2104 a story shows the ones it covers, with the steps', async () => {
+        covering = await create(acme, acmeAdmin, 'user_story', 'Follow the link', feature.id);
+        await approve(acme, covering.id, { requirements: [`${spec.code}/FR-01`], use_cases: [`${spec.code}/UC-01`] });
+        await jobs.runDue(later(1));
+        const text = await words(covering.id);
+        expect(text).toContain('Requirements covered');
+        expect(text).toContain('FR-01 (Must): The link expires after 30 minutes');
+        expect(text).not.toContain('FR-02');
+        expect(text).toContain('Press the link');
+        expect(text).toContain('Result: The page opens');
+      });
+
+      it('US-2105 a new version of the specification updates only the tickets it changes', async () => {
+        const sends = (id: string) => inCompany(acme, (tx) => tx.syncJob.count({ where: { itemId: id, kind: 'push_item' } }));
+        const before = [await sends(feature.id), await sends(covering.id)];
+        await newSpecVersion({ requirements: [FR1, { ...FR2, text: 'Two new links a day' }], use_cases: [UC1] });
+        expect(await words(feature.id)).toContain('Two new links a day');
+        expect([await sends(feature.id), await sends(covering.id)]).toEqual([before[0]! + 1, before[1]!]);
+        await newSpecVersion({ requirements: [FR2], use_cases: [UC1] });
+        expect(await words(covering.id)).toContain('FR-01: no longer in the approved specification');
+        expect(ticketsOf(covering.id)).toHaveLength(1);
+      });
+
+      it('does not write over an edit that waits for the owner', async () => {
+        t.edit('one', ticketsOf(feature.id)[0]!.id, { title: 'Edited meanwhile' });
+        await newSpecVersion({ requirements: [FR1], use_cases: [UC1] });
+        expect((await lastJob(acme, feature.id)).result).toEqual({ skipped: 'edited_in_tool' });
+        expect(ticketsOf(feature.id)[0]!.title).toBe('Edited meanwhile');
+        await readBack();
+        const { proposal } = await shown(acme, acmeAdmin, feature.id);
+        await http().post(url(acme, `/items/${feature.id}/ticket/proposals/${proposal.id}`)).set(acmeAdmin).send({ decision: 'keep_approved' }).expect(200);
+        await jobs.runDue(later(1));
+        expect(ticketsOf(feature.id)[0]!.title).toBe('Identity check');
+        expect(await words(feature.id)).toContain('FR-01 (Must)');
       });
     });
 

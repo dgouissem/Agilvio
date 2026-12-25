@@ -1,5 +1,6 @@
 import { BadGatewayException } from '@nestjs/common';
 import type { TenantContext } from '../../common/request-context.js';
+import type { Covered } from './covered.js';
 import type { PlanTask } from './tasks.js';
 import type { RunDefect } from './defects.js';
 import type { MappedField, PriorityMapping, SyncedStage, ToolProjectDetails, TypeMapping } from './mapping.js';
@@ -23,6 +24,8 @@ export interface ApprovedItem {
   language: 'en' | 'fr';
   tags: string[];
   data: Record<string, unknown>;
+  /** F21.2: the requirements and use cases its ticket shows. */
+  covered?: Covered;
 }
 
 /** The label that finds an item's ticket again, even if the platform lost track (US-611). */

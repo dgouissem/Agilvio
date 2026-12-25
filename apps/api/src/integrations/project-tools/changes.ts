@@ -1,4 +1,4 @@
-import type { Ticket } from './connector.js';
+import type { Ticket, ToolConnector } from './connector.js';
 
 /** The revision by ticket id of what changed since the last read-back; null: unknown, read every ticket. */
 export type Changed = Map<string, number> | null;
@@ -21,3 +21,9 @@ export function toRead<R extends Row>(rows: R[], ticketId: (row: R) => string, c
 
 /** Tickets by the id they were asked for. */
 export const byAskedId = (tickets: Ticket[]) => new Map(tickets.map((t) => [t.foundAs ?? t.id, t]));
+
+/** The same value, whatever the tool did to its spacing or markup. */
+export function sameValue(connector: ToolConnector, sent: unknown, now: unknown) {
+  if (typeof sent === 'number' || typeof now === 'number') return Number(sent) === Number(now);
+  return connector.plainText(sent) === connector.plainText(now);
+}

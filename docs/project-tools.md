@@ -14,9 +14,16 @@ Every project tool works the same way for the person using the platform: one map
 
 To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations.module.ts`, and make it pass the common tests. A tool can be chosen as soon as it has a connector; the services, the pages and the database do not change. A connector marked `mapsOnly` can be connected and mapped, but nothing is queued for it and the project tool page says that sending comes later (no connector at the moment).
 
-**Common tests (US-1808).** `test/connector-contract.ts` runs the same 15 checks on every connector: nothing is created twice after a stop mid-job, retries only when the tool is busy or out of reach, a refused sign-in needs a person, each company keeps to itself, and so on. `connector-azure-devops.spec.ts` runs them on Azure DevOps, `connector-jira.spec.ts` on Jira, and `connector-second-tool.spec.ts` on a made-up tool with ticket keys and named priorities and without areas, so that nothing shared quietly depends on Azure DevOps.
+**Common tests (US-1808).** `test/connector-contract.ts` runs the same 19 checks on every connector: nothing is created twice after a stop mid-job, retries only when the tool is busy or out of reach, a refused sign-in needs a person, each company keeps to itself, and so on. `connector-azure-devops.spec.ts` runs them on Azure DevOps, `connector-jira.spec.ts` on Jira, and `connector-second-tool.spec.ts` on a made-up tool with ticket keys and named priorities and without areas, so that nothing shared quietly depends on Azure DevOps.
 
 **Waiting before a retry.** A failure can name the seconds the tool asked to wait, and can hold the item (`holdItem`): then no other send of that item runs until this one has been tried again. A tool whose search is slow to show a new ticket needs this, or a newer version would make a second ticket.
+
+**Requirements and use cases (F21.2).** They are written in the ticket's description, not in tickets of their own (`covered.ts`, the same for every tool). A User Story shows the ones it covers: number, text and priority, and for a use case its goal, actor, steps and result. A Feature shows all those of its approved specifications, without the steps. When a new version of a specification is approved, the tickets that show a changed row are written again: the Features it covers and the stories that name the row. A row the new version dropped is shown as "no longer in the approved specification". Two limits:
+
+- A ticket with an edit that waits for the owner is left alone; the owner's choice sends it again, with the new requirements.
+- The lists take at most 12,000 characters, because Jira accepts 32,767 for a whole description. What does not fit is counted: "4 more on the platform".
+
+A ticket sent before this existed gets the lists the next time its item or its specification is approved.
 
 **Reading only what changed.** A tool that counts what is read can offer `changedSince`. The read-back then reads only those tickets, and all of them once an hour. `foundAs` on a ticket says that the tool gave it a new number; the link follows.
 
