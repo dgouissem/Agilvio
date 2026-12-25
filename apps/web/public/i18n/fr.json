@@ -2818,7 +2818,7 @@
     "title": "Aide",
     "nav": "Aide",
     "intro": "Comment fonctionne la plateforme, ce que chaque étape demande et qui fait quoi. Chaque formulaire montre aussi une aide à côté de chaque champ, et un exemple pour les champs à saisir.",
-    "lifecycleTitle": "Les neuf étapes",
+    "lifecycleTitle": "Les douze étapes",
     "lifecycle": "Le travail va d’une demande métier à un Epic, ses Features, leurs spécifications fonctionnelles et les user stories. Ensuite, chaque Feature reçoit son design UX/UI, sa spécification technique et sa stratégie de test, et chaque user story son plan de développement. Chaque plan approuvé reçoit son dossier de réalisation, chaque stratégie de test approuvée ses campagnes (validation QA), et les Features dont les campagnes sont approuvées partent ensemble dans une mise en production. Chaque élément a son formulaire, ses versions, ses revues et son approbation. Un élément ne peut partir que d’un parent approuvé.",
     "guideTitle": "Guide : {{stage}}",
     "purpose": "De quoi il s’agit",
@@ -2858,7 +2858,7 @@
     },
     "tools": {
       "title": "Outils connectés",
-      "intro": "L’assistant IA, Azure DevOps et GitHub. Un administrateur de l’entreprise active chacun pour l’entreprise, et un administrateur de projet pour le projet.",
+      "intro": "L’assistant IA, l’outil de projet où vos équipes planifient leur travail, et GitHub pour les documents et le code. Un administrateur de l’entreprise active chacun pour l’entreprise, et un administrateur de projet pour le projet.",
       "ai": {
         "title": "Assistant IA",
         "p1": "L’assistant propose du texte pour un champ, améliore ou complète ce que vous avez écrit, traduit, et signale ce qui manque, est vague ou se contredit. Il ne modifie jamais un formulaire de lui-même : vous acceptez, modifiez ou rejetez chaque proposition.",
@@ -2867,16 +2867,45 @@
         "p4": "Un administrateur peut désactiver l’assistant pour l’entreprise ou pour un projet.",
         "p5": "Exemple : sur une Feature, demandez des critères d’acceptation. L’assistant propose « Étant donné un client avec une pièce d’identité valide, quand il la scanne, alors les champs sont remplis ». Vous la gardez, la reformulez ou l’écartez."
       },
+      "projectTool": {
+        "title": "Outils de projet : ce qu’ils ont en commun",
+        "p1": "L’entreprise peut connecter Azure DevOps, Jira Cloud et GitHub Issues. Chaque projet envoie ensuite vers un seul d’entre eux. Pour le mettre en place : un administrateur de l’entreprise connecte l’outil dans les paramètres de l’entreprise, un administrateur de projet le choisit sur la page Outil de projet, puis indique où vont les éléments.",
+        "p2": "Ce qui part : les Epics, Features et user stories approuvées, les tâches des plans de développement approuvés et les anomalies QA. Le ticket d’une story montre aussi les exigences et les cas d’utilisation qu’elle couvre. Les brouillons ne sont jamais envoyés.",
+        "p3": "Ce qui revient toutes les quelques minutes : l’état, la personne assignée et, quand l’outil les a, le sprint et l’effort. Ils s’affichent sur l’élément et le tableau de bord.",
+        "p4": "Si quelqu’un modifie un texte approuvé dans l’outil, le responsable de l’élément reçoit une proposition : l’appliquer comme nouvelle version, qui doit être approuvée, ou garder le texte approuvé, qui est renvoyé.",
+        "p5": "Les éléments approuvés avant l’association du projet ne partent pas d’eux-mêmes : un administrateur de projet les prévisualise et les envoie depuis la page d’état de la synchronisation. Un ticket que l’équipe a déjà peut être lié à un élément au lieu d’en créer un nouveau.",
+        "p6": "Si un envoi échoue, la page d’état de la synchronisation dit pourquoi et comment corriger, avec un bouton Relancer pour les administrateurs de projet. Quand un outil est occupé, la plateforme réessaie d’elle-même.",
+        "p7": "Déconnecter un outil ou en changer n’y supprime rien : les tickets restent, mais ne sont plus mis à jour."
+      },
       "ado": {
         "title": "Azure DevOps",
-        "p1": "Quand un Epic, une Feature ou une user story est approuvé, il part dans le projet Azure DevOps du projet sous forme d’élément de travail. Une nouvelle approbation met à jour le même élément de travail.",
-        "p2": "La plateforme est responsable du contenu approuvé (titre, description, critères d’acceptation, priorité). Azure DevOps est responsable du travail : état sur le tableau, sprint, personne assignée, effort. Ces informations reviennent toutes les quelques minutes et s’affichent sur l’élément et le tableau de bord.",
-        "p3": "Si quelqu’un modifie du contenu approuvé dans Azure DevOps, le responsable de l’élément reçoit une proposition : l’appliquer comme nouvelle version, qui doit être approuvée, ou garder le texte approuvé, qui est renvoyé.",
-        "p4": "Si un envoi échoue, la page d’état de la synchronisation dit pourquoi et comment corriger, avec un bouton Réessayer pour les administrateurs de projet.",
-        "p5": "Exemple : la Feature « Scanner la pièce d’identité » est approuvée et devient l’élément de travail 1234. L’équipe la passe en Active dans le sprint 12 : la page de l’élément affiche Active, sprint 12."
+        "p1": "Connecter : un administrateur de l’entreprise saisit l’adresse de l’organisation et un accès créé pour la plateforme dans les paramètres de l’entreprise, puis le teste. Le secret est gardé dans un coffre et n’est plus jamais affiché.",
+        "p2": "Associer : choisissez le projet Azure DevOps, sa zone et le type d’élément de travail de chaque étape. Pour les processus Agile et Scrum, c’est déjà rempli.",
+        "p3": "Un élément approuvé devient un élément de travail sous celui de son parent. Une nouvelle approbation met à jour le même élément de travail. Les tâches des plans deviennent des Tasks sous la story, et les anomalies QA des Bugs.",
+        "p4": "La plateforme est responsable du contenu approuvé (titre, description, critères d’acceptation, priorité). Azure DevOps est responsable du travail : état sur le tableau, sprint, personne assignée, effort.",
+        "p5": "Une tâche ou une anomalie abandonnée est marquée dans Azure DevOps, jamais supprimée.",
+        "p6": "Exemple : la Feature « Scanner la pièce d’identité » est approuvée et devient l’élément de travail 1234. L’équipe la passe en Active dans le sprint 12 : la page de l’élément affiche Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Connecter : un administrateur de l’entreprise clique sur Connecter Jira dans les paramètres de l’entreprise et approuve la plateforme sur la page d’Atlassian. Aucun mot de passe n’est saisi ici. Utilisez un compte Jira créé pour cela : la plateforme peut faire dans Jira ce que ce compte peut faire.",
+        "p2": "Associer : choisissez le projet Jira. Une Feature devient un Epic Jira et une user story une Story Jira en dessous. L’Epic de la plateforme est une étiquette sur ses Features, ou un ticket à part si votre Jira a un niveau au-dessus de l’Epic.",
+        "p3": "Les tâches des plans deviennent des sous-tâches de la story. Les anomalies QA deviennent des bugs liés à la story, car Jira place les bugs à côté des stories. Les critères d’acceptation sont dans la description.",
+        "p4": "Si Jira exige un champ que la plateforme ne peut pas remplir, la page d’association le nomme. Votre administrateur Jira le rend facultatif ou lui donne une valeur par défaut.",
+        "p5": "Si Jira demande une nouvelle approbation, les administrateurs de l’entreprise reçoivent une notification. Approuvez à nouveau dans les paramètres de l’entreprise : ce qui attendait est alors envoyé.",
+        "p6": "Exemple : la Feature « Scanner la pièce d’identité » devient l’Epic Jira MOB-12, et sa story « Envoyer ma pièce d’identité » la Story MOB-13 en dessous. Quand l’équipe passe MOB-13 à Terminé, la story affiche Terminé ici."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Connecter : l’entreprise connecte d’abord GitHub. Un propriétaire de l’organisation GitHub accepte ensuite les droits supplémentaires sur GitHub, et un administrateur de l’entreprise clique sur Vérifier et activer dans les paramètres de l’entreprise. La publication des documents fonctionne sans cela.",
+        "p2": "Associer : choisissez un des dépôts que l’entreprise autorise et, si vous en utilisez un, un tableau de projet. Les issues d’un dépôt public peuvent être lues par n’importe qui sur Internet : utilisez un dépôt privé.",
+        "p3": "Un élément approuvé devient une issue, liée comme sous-issue de celle de son parent. Elle reçoit le type d’issue de votre organisation, ou une étiquette s’il n’y en a pas. La priorité et les critères d’acceptation sont dans son texte.",
+        "p4": "Les tâches des plans et les anomalies QA sont des sous-issues de leur story. Une tâche retirée du plan est fermée comme non prévue, jamais supprimée.",
+        "p5": "L’élément affiche le statut du tableau, ou Open et Closed sans tableau. Son panneau Code montre aussi les pull requests liées à son issue.",
+        "p6": "Exemple : la story « Envoyer ma pièce d’identité » devient l’issue 57 sur le tableau. Un développeur écrit « Closes #57 » dans une pull request : elle apparaît dans le panneau Code de la story, et une fois fusionnée l’issue est Closed."
       },
       "github": {
-        "title": "GitHub",
+        "title": "GitHub : documents et code",
         "p1": "Chaque version approuvée est écrite en fichier Markdown dans le dépôt du projet, un fichier par élément, par pull request ou directement, selon le choix de l’entreprise. Les versions précédentes restent dans l’historique Git.",
         "p2": "En option, les prompts de référence IA et les fichiers des outils de code (pour GitHub Copilot) sont aussi publiés.",
         "p3": "Les branches et pull requests qui citent un code d’élément, comme feature/us-0012-connexion, sont liées à cet élément. L’élément et la vue de traçabilité montrent si chaque pull request est ouverte, fusionnée ou fermée.",
@@ -3254,7 +3283,8 @@
       "boardHint": "Les tickets sont aussi placés sur le tableau, si vous en choisissez un.",
       "noBoards": "Votre organisation n’a aucun tableau de projet ouvert. Cela fonctionne aussi sans tableau.",
       "boardsUnreadable": "Les tableaux de projet ne peuvent pas être lus : le droit manque, ou il s’agit d’un compte personnel. Cela fonctionne aussi sans tableau.",
-      "currentBoard": "Associé à {{project}}, sur le tableau {{board}}."
+      "currentBoard": "Associé à {{project}}, sur le tableau {{board}}.",
+      "public": "Ce dépôt est public : n’importe qui sur Internet peut lire les issues qui y sont envoyées. Choisissez un dépôt privé, sauf si c’est ce que vous voulez."
     },
     "owners": {
       "platform": "Plateforme"

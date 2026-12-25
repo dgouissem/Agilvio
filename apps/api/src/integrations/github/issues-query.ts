@@ -53,7 +53,8 @@ export interface GraphQlAnswer {
 }
 
 const nodes = <T>(c: Nodes<T> | undefined) => (c?.nodes ?? []).filter((n): n is NonNullable<typeof n> => n !== null) as T[];
-const nameOf = (p: Person) => p?.name || p?.login || null;
+/** Some people have their email address as their name: only what is before the @ is kept. */
+const nameOf = (p: Person) => p?.name?.replace(/@.*$/, '').trim() || p?.login || null;
 
 /** The issues that exist; a number that is no issue (any more) is left out. */
 export function readIssues(repo: string, numbers: number[], answer: GraphQlAnswer): GitHubIssue[] {
@@ -90,7 +91,7 @@ function toIssue(repo: string, repositoryId: number, i: IssueAnswer): GitHubIssu
     changedBy: nameOf(edits.sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0]?.by ?? null),
     type: i.issueType?.name ?? null,
     labels: nodes(i.labels).map((l) => l.name),
-    assignees: nodes(i.assignees).map((a) => a.name || a.login),
+    assignees: nodes(i.assignees).map((a) => nameOf(a)!),
     parent: i.parent?.repository.nameWithOwner.toLowerCase() === repo.toLowerCase() ? i.parent.number : null,
     boards: nodes(i.projectItems).map((p) => ({ number: p.project.number, status: p.fieldValueByName?.name ?? null })),
     pulls: nodes(i.closedByPullRequestsReferences).map((p) => ({

@@ -34,4 +34,15 @@ describe('HelpPage', () => {
     const el = await show('fr');
     expect(el.querySelector('#guide-acceptance_release')!.closest('article')!.textContent).toContain(fr.forms.acceptance_release.guide.purpose);
   });
+
+  it('US-2201 has a guide for each project tool, in both languages', async () => {
+    for (const [lang, texts] of [['en', en], ['fr', fr]] as const) {
+      const el = await show(lang);
+      for (const tool of ['projectTool', 'ado', 'jira', 'githubIssues'] as const) {
+        const guide = el.querySelector(`#${tool}`)!;
+        const points = Object.entries(texts.help.tools[tool]).filter(([k]) => k !== 'title').map(([, v]) => v);
+        expect([...guide.querySelectorAll('li')].map((li) => li.textContent)).toEqual(points);
+      }
+    }
+  });
 });

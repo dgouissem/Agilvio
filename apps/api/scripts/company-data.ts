@@ -64,6 +64,7 @@ try {
     const text = JSON.stringify(receipt, null, 2) + '\n';
     if (values.receipt) writeFileSync(values.receipt, text);
     console.log(text);
+    if (receipt.notDone.length) throw new Error(`The company's rows are deleted, but these steps failed and must be finished by hand:\n- ${receipt.notDone.join('\n- ')}`);
   } else {
     throw new Error('Use "export" or "erase"');
   }

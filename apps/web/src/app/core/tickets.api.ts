@@ -97,6 +97,8 @@ export interface ToolProjectDetails {
   /** Stages that may be a label instead of a ticket. */
   labelStages?: SyncedStage[];
   readyMade: boolean;
+  /** Anyone on the internet can read the tickets there. */
+  public?: boolean;
   check: MappingCheck;
 }
 
