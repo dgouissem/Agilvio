@@ -1,6 +1,6 @@
 # Jira Cloud (Epic 19)
 
-**State:** the parts below are built and tested against a stand-in server. Nothing in the API uses them yet, so no screen, address or company changes. Connecting a site (F19.1), sending (F19.2) and reading back (F19.3) plug them in once the shared base (Epic 18) is there. They have not been tried on a real Jira site.
+**State:** the parts below are built and tested against a stand-in server. Nothing in the API uses them yet, so no screen, address or company changes. Connecting a site (F19.1), sending (F19.2) and reading back (F19.3) plug them in as a connector (`docs/project-tools.md`). They have not been tried on a real Jira site.
 
 All code is in `apps/api/src/integrations/jira/`.
 

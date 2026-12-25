@@ -7,7 +7,8 @@
   flex-wrap: wrap;
   gap: 16px;
 }
-.pickers .area {
+.pickers .area,
+.pickers .area mat-form-field {
   min-width: 320px;
 }
 .table-wrap {
@@ -43,7 +44,7 @@
   font-size: 0.8rem;
   white-space: nowrap;
 }
-.owner.ado {
+.owner.tool {
   background: var(--mat-sys-tertiary-container);
   color: var(--mat-sys-on-tertiary-container);
 }

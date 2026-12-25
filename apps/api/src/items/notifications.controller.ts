@@ -4,6 +4,7 @@ import { NOTIFICATION_KINDS } from '../notifications/email-templates.js';
 import { PermissionGuard } from '../access/permission.guard.js';
 import { NoPermissionNeeded, Requires } from '../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../common/request-context.js';
+import { toolsOfEdits } from '../integrations/project-tools/tools.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { TenantGuard } from '../tenancy/tenant.guard.js';
 
@@ -41,6 +42,7 @@ export class NotificationsController {
         }),
         tx.notification.count({ where: { userId: ctx.userId, readAt: null } }),
       ]);
+      const tools = await toolsOfEdits(tx, rows);
       const names = new Map(people.map((p) => [p.id, p.displayName]));
       const itemById = new Map(items.map((i) => [i.id, i]));
       const commentById = new Map(comments.map((c) => [c.id, c]));
@@ -51,6 +53,8 @@ export class NotificationsController {
           return {
             id: r.id,
             kind: r.kind,
+            /** US-1807: the tool an edit was made in. */
+            tool: (r.kind === 'ado_edit' && r.itemId && tools.get(r.itemId)) || null,
             actorName: names.get(r.actorId) ?? null,
             item: r.itemId ? (itemById.get(r.itemId) ?? null) : null,
             commentId: r.commentId,

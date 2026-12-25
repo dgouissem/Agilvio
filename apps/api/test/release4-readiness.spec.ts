@@ -1,6 +1,6 @@
 /**
  * Release 4, F17.5 readiness (US-1711): the items of stages 10 to 12 and the
- * tables release 4 added (ado_defects, item_releases) stay inside their
+ * tables release 4 added (tool_defects, item_releases) stay inside their
  * company, through the API and in the database itself; the records of the
  * Bugs sent to Azure DevOps can't be deleted and "released in" marks can't
  * be changed by the API; and every new action is audited. See
@@ -67,15 +67,16 @@ beforeAll(async () => {
 
   // Rows of the release 4 tables, as the platform writes them.
   await asOwner(acme.tenantId, async (tx) => {
-    await tx.adoDefect.create({
+    await tx.toolDefect.create({
       data: {
         tenantId: acme.tenantId,
         projectId: mob,
         runId: items.qa_validation,
+        system: 'azure_devops',
         defectKey: 'DEF-01',
         title: 'Expired card is accepted',
         severity: 'major',
-        workItemId: 601,
+        ticketId: '601',
         url: 'https://dev.azure.com/acme/_workitems/edit/601',
         externalProject: 'Mobile Banking',
         sentHash: 'h1',
@@ -95,7 +96,7 @@ afterAll(async () => {
 
 describe('US-1711 the last stages stay inside their company', () => {
   const NEW = ['implementation', 'qa_validation', 'acceptance_release'];
-  const READS = ['', '/options', '/trace', '/azure-devops', '/github', '/ai/suggestions'];
+  const READS = ['', '/options', '/trace', '/ticket', '/github', '/ai/suggestions'];
 
   it("another company's person gets \"not found\" for every read of a stage 10 to 12 item, even through their own project", async () => {
     const [mob] = acme.projectIds;
@@ -163,7 +164,7 @@ describe('US-1711 release 4 tables in the database', () => {
   };
 
   it('shows each company only its own defects sent as Bugs and "released in" marks', async () => {
-    for (const table of ['ado_defects', 'item_releases']) {
+    for (const table of ['tool_defects', 'item_releases']) {
       const mine = await inTenant(acme.tenantId, () => db.query(`SELECT count(*)::int AS n FROM ${table}`));
       expect(mine.rows[0].n, table).toBe(1);
       const theirs = await inTenant(globex.tenantId, () => db.query(`SELECT count(*)::int AS n FROM ${table}`));
@@ -181,12 +182,12 @@ describe('US-1711 release 4 tables in the database', () => {
         ),
       ),
     ).rejects.toThrow(/row-level security/);
-    const changed = await inTenant(globex.tenantId, () => db.query(`UPDATE ado_defects SET title = 'Hijacked' WHERE defect_key = 'DEF-01'`));
+    const changed = await inTenant(globex.tenantId, () => db.query(`UPDATE tool_defects SET title = 'Hijacked' WHERE defect_key = 'DEF-01'`));
     expect(changed.rowCount).toBe(0);
   });
 
   it('refuses everything without a company chosen', async () => {
-    for (const table of ['ado_defects', 'item_releases']) {
+    for (const table of ['tool_defects', 'item_releases']) {
       await db.query('BEGIN');
       try {
         await expect(db.query(`SELECT count(*) FROM ${table}`), table).rejects.toThrow();
@@ -199,7 +200,7 @@ describe('US-1711 release 4 tables in the database', () => {
   it("the API's role cannot delete the Bugs it sent, nor change or delete a \"released in\" mark", async () => {
     const can = async (table: string, privilege: string) =>
       (await db.query(`SELECT has_table_privilege(current_user, $1, $2) AS allowed`, [table, privilege])).rows[0].allowed as boolean;
-    expect(await can('ado_defects', 'DELETE')).toBe(false);
+    expect(await can('tool_defects', 'DELETE')).toBe(false);
     expect(await can('item_releases', 'UPDATE')).toBe(false);
     expect(await can('item_releases', 'DELETE')).toBe(false);
   });
@@ -212,7 +213,7 @@ describe('US-1711 new actions are audited', () => {
   const source = files(src).map((f) => readFileSync(f, 'utf8')).join('\n');
 
   it('records defects sent as Bugs, releases marking and tagging items, and draft GitHub releases', () => {
-    for (const action of ['qa_validation.defects_sent_to_ado', 'release.items_marked', 'release.tagged_in_ado', 'release.github_draft_created']) {
+    for (const action of ['qa_validation.defects_sent_to_tool', 'release.items_marked', 'release.tagged_in_tool', 'release.github_draft_created']) {
       expect(source.includes(`'${action}'`), action).toBe(true);
     }
   });

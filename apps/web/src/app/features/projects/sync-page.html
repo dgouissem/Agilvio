@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  <a mat-button [routerLink]="['/projects', id(), 'azure-devops']">{{ t('sync.back') }}</a>
+  <a mat-button [routerLink]="['/projects', id(), 'project-tool']">{{ t('sync.back') }}</a>
   <h1>{{ t('sync.title') }}</h1>
   <p>{{ t('sync.intro') }}</p>
 
@@ -7,7 +7,7 @@
     <h2 id="backfill-heading">{{ t('sync.backfill.title') }}</h2>
     <p>{{ t('sync.backfill.intro') }}</p>
     @if (plan(); as p) {
-      <p role="status">{{ t('sync.backfill.summary', { create: p.counts.create, update: p.counts.update, upToDate: p.counts.up_to_date, waiting: p.counts.waiting, project: p.adoProjectName }) }}</p>
+      <p role="status">{{ t('sync.backfill.summary', { create: p.counts.create, update: p.counts.update, upToDate: p.counts.up_to_date, waiting: p.counts.waiting, project: p.externalProjectName }) }}</p>
       @if (p.items.length) {
         <div class="table-wrap">
           <table class="plan">
@@ -26,7 +26,7 @@
                   <td>{{ i.version }}</td>
                   <td>
                     {{ t('sync.backfill.actions.' + i.action) }}
-                    @if (i.url) { · <a [href]="i.url" target="_blank" rel="noopener">{{ t('ado.item.short', { id: i.workItemId }) }}</a> }
+                    @if (i.url) { · <a [href]="i.url" target="_blank" rel="noopener">{{ t('tickets.item.link', { tool: t('tools.names.' + p.tool), id: ((i.ticketId ?? '') | ticketNumber) }) }}</a> }
                   </td>
                 </tr>
               }
@@ -74,7 +74,7 @@
         <li class="job" [class.failed]="j.status === 'failed'">
           <div class="head">
             <span class="status">{{ t('sync.status.' + j.status) }}</span>
-            <strong>{{ t('sync.kind.' + j.kind) }}</strong>
+            <strong>{{ t('sync.kind.' + j.kind, { tool: t(toolName(j)) }) }}</strong>
             <span>
               @if (j.item; as it) {
                 <a [routerLink]="['/projects', id(), 'items', j.itemId]">{{ it.code }} {{ it.title }}</a>
@@ -91,19 +91,19 @@
             <dl>
               <dt>{{ t('sync.what') }}</dt>
               <dd>
-                {{ t('sync.code.' + codeKey(j.errorCode)) }}
+                {{ t('sync.code.' + codeKey(j.errorCode), { tool: t(toolName(j)) }) }}
                 @if (j.errorMessage && j.errorMessage !== j.errorCode) {
                   <span class="detail">{{ j.errorMessage }}</span>
                 }
               </dd>
               @if (j.status === 'failed') {
                 <dt>{{ t('sync.fix') }}</dt>
-                <dd>{{ t('sync.steps.' + codeKey(j.errorCode)) }}</dd>
+                <dd>{{ t('sync.steps.' + stepsKey(j.errorCode), { tool: t(toolName(j)) }) }}</dd>
               }
             </dl>
           }
           @if (j.status === 'resolved') {
-            <p class="meta">{{ t('sync.resolvedBy', { name: j.resolvedByName ?? '', note: j.resolutionNote ?? '' }) }}</p>
+            <p class="meta">{{ t('sync.resolvedBy', { name: j.resolvedByName ?? '', note: j.resolutionNote === 'TOOL_CHANGED' ? t('sync.toolChanged') : (j.resolutionNote ?? '') }) }}</p>
           }
           @if (j.status === 'failed') {
             @if (fixing() === j.id) {

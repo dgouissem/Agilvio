@@ -54,6 +54,24 @@
   display: flex;
   gap: 8px;
 }
+.tools {
+  list-style: none;
+  padding: 0;
+}
+.tools li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+.tools strong {
+  min-width: 140px;
+}
+.tools .state {
+  min-width: 160px;
+}
 .lists {
   margin-top: 40px;
   max-width: 640px;

@@ -11,7 +11,7 @@ import { formForReopen, formVersion } from '../forms/registry.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { ListsService } from '../forms/lists.service.js';
 import { ReviewRounds } from '../reviews/review-rounds.js';
-import { AdoSendService } from '../integrations/azure-devops/send.service.js';
+import { ToolSendService } from '../integrations/project-tools/send.service.js';
 import { GitHubPublishService } from '../integrations/github/publish.service.js';
 import { ItemsService, type LoadedItem } from './items.service.js';
 import { notifyNewUncovered } from '../trace/coverage.js';
@@ -45,7 +45,7 @@ export class ItemMovesService {
     private readonly lists: ListsService,
     private readonly approvals: ApprovalsService,
     private readonly rounds: ReviewRounds,
-    private readonly azureDevOps: AdoSendService,
+    private readonly projectTool: ToolSendService,
     private readonly gitHub: GitHubPublishService,
   ) {}
 
@@ -256,12 +256,12 @@ export class ItemMovesService {
       }
     }
     await this.record(tx, ctx, loaded, move, note);
-    // US-1607: an approved release marks the items it covers, before Azure DevOps tags them.
+    // US-1607: an approved release marks the items it covers, before their tickets get its label.
     if (move === 'approve' && loaded.item.stage === RELEASE_STAGE) {
       await markReleased(tx, ctx, this.audit, loaded.item, { number: loaded.version.number, data: loaded.version.data });
     }
-    // Decision Q3: an approved Epic, Feature or story goes to Azure DevOps (US-604).
-    if (move === 'approve') await this.azureDevOps.onApproved(tx, ctx, loaded.item, loaded.version.number);
+    // Decision Q3: an approved Epic, Feature or story goes to the project's tool (US-604).
+    if (move === 'approve') await this.projectTool.onApproved(tx, ctx, loaded.item, loaded.version.number);
     // US-703: every approved version is published to the project's GitHub folder.
     if (move === 'approve') await this.gitHub.onApproved(tx, ctx, loaded.item, loaded.version.number);
     // US-1006: a new requirement no technical specification covers yet is told to its owners.

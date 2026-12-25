@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   @if (state(); as s) {
     @if (s.mapped || s.published) {
-      <section class="ado-panel" aria-labelledby="github-panel-heading">
+      <section class="ticket-panel" aria-labelledby="github-panel-heading">
         <h2 id="github-panel-heading">{{ t('github.item.title') }}</h2>
         @if (s.published; as p) {
           <p>

@@ -3,6 +3,7 @@ import type { AppConfig } from '../config.js';
 import { PrismaService } from '../db/prisma.service.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { APP_CONFIG, MAILER } from '../tokens.js';
+import { TOOL_NAMES, toolsOfEdits } from '../integrations/project-tools/tools.js';
 import { renderEmail, type Lang, type NotificationKind } from './email-templates.js';
 import type { Email, Mailer } from './mailer.js';
 
@@ -94,6 +95,7 @@ export class EmailDispatcherService implements OnApplicationBootstrap, OnApplica
         }),
         tx.tenantSettings.findUnique({ where: { tenantId }, select: { productName: true, defaultLanguage: true } }),
       ]);
+      const tools = await toolsOfEdits(tx, rows);
       const userById = new Map(users.map((u) => [u.id, u]));
       const active = new Set(members.map((m) => m.userId));
       const off = new Set(prefs.map((p) => `${p.userId}:${p.kind}`));
@@ -125,6 +127,7 @@ export class EmailDispatcherService implements OnApplicationBootstrap, OnApplica
             settingsLink: `${origin}/notification-settings`,
             excerpt: comment ? comment.body.slice(0, 300) : null,
             dueAt: review?.dueAt ?? null,
+            tool: tools.has(item.id) ? TOOL_NAMES[tools.get(item.id)!] : null,
           },
           reader.email,
         );

@@ -497,7 +497,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Written by the Product Owner or a Business Analyst, from an approved Feature.",
         "approver": "Approved by the Product Owner under the default rules.",
         "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Tick the Definition of Ready before Submit.",
-        "next": "Once approved, the story goes to the team’s Azure DevOps board when the project is connected, ready for a sprint."
+        "next": "Once approved, the story goes to the team’s board in the project’s tool, when it has one, ready for a sprint."
       },
       "fields": {
         "parent_feature": {
@@ -845,7 +845,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Written by a Tech Lead for one approved user story, once the technical specification of its Feature is approved.",
         "approver": "Approved by the Solution Architect, or by another Tech Lead, under the default rules.",
         "tips": "Give each component of the technical specification at least one task. Keep tasks small: split any task over 40 hours.",
-        "next": "When the plan is approved, its tasks appear on the Azure DevOps board under the story."
+        "next": "When the plan is approved, its tasks appear on the board of the project’s tool, under the story."
       },
       "fields": {
         "story": {
@@ -1084,7 +1084,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         },
         "open_tasks": {
           "label": "Tasks not done on the board",
-          "help": "Tasks of the plan that are not Closed or Done on the Azure DevOps board are listed by the checks. Explain each one here.",
+          "help": "Tasks of the plan that are not Closed or Done on the board are listed by the checks. Explain each one here.",
           "example": "TSK-04 | Moved to the next story with the Product Owner's agreement",
           "columns": {
             "task": "Task",
@@ -1853,7 +1853,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Rédigée par le Product Owner ou un Business Analyst, à partir d’une Feature approuvée.",
         "approver": "Approuvée par le Product Owner selon les règles par défaut.",
         "tips": "Utilisez « En tant que…, je veux… afin que… ». Écrivez les critères d’acceptation en Étant donné, Quand, Alors. Cochez la Definition of Ready avant de soumettre.",
-        "next": "Une fois approuvée, la story part sur le tableau Azure DevOps de l’équipe quand le projet est connecté, prête pour un sprint."
+        "next": "Une fois approuvée, la story part sur le tableau de l’équipe dans l’outil du projet, quand il en a un, prête pour un sprint."
       },
       "fields": {
         "parent_feature": {
@@ -2201,7 +2201,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         "writer": "Rédigé par un Tech Lead pour une user story approuvée, une fois la spécification technique de sa Feature approuvée.",
         "approver": "Approuvé par l’Architecte solution, ou par un autre Tech Lead, selon les règles par défaut.",
         "tips": "Donnez au moins une tâche à chaque composant de la spécification technique. Gardez des tâches courtes : découpez toute tâche de plus de 40 heures.",
-        "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau Azure DevOps sous la story."
+        "next": "Une fois le plan approuvé, ses tâches apparaissent sur le tableau de l’outil du projet, sous la story."
       },
       "fields": {
         "story": {
@@ -2440,7 +2440,7 @@ export const KNOWLEDGE: KnowledgeSet = {
         },
         "open_tasks": {
           "label": "Tâches non terminées sur le tableau",
-          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau Azure DevOps. Expliquez chacune ici.",
+          "help": "Les contrôles listent les tâches du plan qui ne sont pas Closed ou Done sur le tableau. Expliquez chacune ici.",
           "example": "TSK-04 | Reportée à l’histoire suivante avec l’accord du Product Owner",
           "columns": {
             "task": "Tâche",

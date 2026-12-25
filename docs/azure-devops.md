@@ -1,6 +1,6 @@
 # Azure DevOps sync (Epic 6)
 
-Approved Epics, Features and User Stories go to the team's Azure DevOps board, and the board's progress comes back. This page covers the connection and mapping (F6.1, US-601 to US-603); sending, reading back and sync jobs follow in F6.2 to F6.4.
+Approved Epics, Features and User Stories go to the team's Azure DevOps board, and the board's progress comes back. What is the same for every project tool (services, addresses, audit codes, common tests) is in `docs/project-tools.md`; this page covers Azure DevOps. Its connector is `apps/api/src/integrations/azure-devops/connector.ts`.
 
 ## Connecting the organisation (US-601)
 
@@ -15,14 +15,24 @@ A tenant admin connects the company's organisation in Company settings, Azure De
 
 Stored as `integration_connections` (spec v0.8 IntegrationConnection), one per company and kind; GitHub (Epic 7) uses the same table. Audit: `integration.connected`, `integration.updated`, `integration.tested`, `integration.disconnected`.
 
+## The project's tool (US-1801 to US-1803)
+
+Company settings list the project tools and their state (`GET tenant/project-tools`): connected, needs attention (the last test failed, the secret is missing, or sends failed on sign-in or access since the last good test) or not connected. Azure DevOps is the only one that can be connected today; Jira Cloud and GitHub Issues are listed as not available yet.
+
+A project sends to one tool (`projects.project_tool`, `GET/PUT projects/:id/project-tool`, project admins). Saving the first Azure DevOps mapping chooses Azure DevOps. While a project uses another tool or none, nothing is sent to or read from Azure DevOps (`currentMapping` in `integrations/project-tools/tools.ts`), and a mapping can't be saved (`OTHER_TOOL_CHOSEN`).
+
+Leaving a tool in which the project has tickets needs a confirmation (`CONFIRM_TOOL_CHANGE` with the number of tickets). Then sends that wait or failed are closed with a note, and the mapping, work items and links stay. Coming back finds them again. Audit: `project.tool_chosen`.
+
+The tables that were only for Azure DevOps now serve every tool, with a `system` column: `tool_project_mappings`, `tool_tasks`, `tool_defects` and `tool_proposals`. Migration `20261225100000_project_tools` renames them, so all data stays (`test/project-tools-migration.spec.ts`).
+
 ## Mapping a project (US-602)
 
-A project admin opens the project's Azure DevOps page (`projects/:id/azure-devops`), picks the Azure DevOps project and area, and checks the work item type and field of each value.
+A project admin opens where the items go (`projects/:id/project-tool/mapping`), picks the Azure DevOps project and area, and checks the work item type and field of each value.
 
 - The process is read from Azure DevOps. **Agile** and **Scrum** (and processes inherited from them) get a ready-made mapping: stories become User Stories (Agile) or Product Backlog Items (Scrum); Epics and Features keep their names.
 - Any other process (CMMI, Basic, or a customised one) needs a mapping, type by type and field by field, picked from what the project offers (decision Q2).
-- Saving checks the mapping live against the project: a missing type, a missing title or state field, or one field used twice stops it; an optional field that is missing is left out of the sync with a warning.
-- Stored as `ado_project_mappings`; audit `project.ado_mapped` and `project.ado_unmapped`.
+- Every change checks the mapping live against the project: a missing type, a missing title or state field, or one field used twice has to be fixed before it can be saved; an optional field that is missing is left out of the sync with a warning.
+- Stored as `tool_project_mappings`; audit `project.tool_mapped` and `project.tool_unmapped`.
 
 ## Who is in charge of each field (US-603)
 
@@ -53,33 +63,33 @@ Decision Q3: an Epic, Feature or User Story goes to Azure DevOps **as soon as it
 - **Tags.** Each work item carries the item code and a tag `dp-<item id>`. Tags added in Azure DevOps are kept.
 - **Never twice.** If the platform stopped between Azure DevOps and its own database, the next run finds the work item by its `dp-` tag instead of creating another. A version already sent is not sent again.
 - **ID and link (US-605).** The item page shows "Azure DevOps #id" linking to the work item, and whether a send is waiting or failed. The project dashboard shows the link next to items and counts items in Azure DevOps and sync failures.
-- **Items approved before the mapping (US-607).** On the Sync status page, *Send items approved before the mapping* previews each approved Epic, Feature and story (create, update, up to date, already waiting), then queues only what is missing, Epics first. Audit `project.ado_backfill`; each send is audited as `item.sent_to_ado` or `item.updated_in_ado`.
+- **Items approved before the mapping (US-607).** On the Sync status page, *Send items approved before the mapping* previews each approved Epic, Feature and story (create, update, up to date, already waiting), then queues only what is missing, Epics first. Audit `project.tool_backfill`; each send is audited as `item.sent_to_tool` or `item.updated_in_tool`.
 
 ## Reading back (F6.3, US-608 to US-610)
 
 - **Board state, sprint, assignee (US-608).** Every `ADO_READ_BACK_SECONDS` (default 120, so within 5 minutes with the 30-second job runner) each mapped project with work items gets one `pull_changes` job. It reads the work items in batches of 200 and keeps state, sprint, assignee (display name only, never the email), effort and remaining work on the item's link. The item page shows them in an *Azure DevOps* panel, apart from the platform status (which is about approval); the dashboard counts items per board state. A work item deleted in Azure DevOps is flagged.
 - **An edit there to approved content (US-609, decision Q1).** When a person changes a platform-owned field (title, description, acceptance criteria, priority, business value) in Azure DevOps, the read-back compares it with what was sent (ignoring markup and spacing) and opens a proposal: both values are kept, the approved version does not change, and the owner is notified (in the app and by email, kind `ado_edit`, which they can turn off). Our own sends are never taken for an edit. A further edit refreshes the same proposal. The owner either:
-  - **starts a new version from it**: an approved item is reopened, title, priority and business value are copied into the draft, and text changes are shown for the owner to copy into the right fields; the draft needs approval, and its approval sends it back to Azure DevOps (audit `ado_proposal.applied`); or
-  - **keeps the approved text**: it is put back in Azure DevOps (audit `ado_proposal.kept_approved`).
+  - **starts a new version from it**: an approved item is reopened, title, priority and business value are copied into the draft, and text changes are shown for the owner to copy into the right fields; the draft needs approval, and its approval sends it back to Azure DevOps (audit `ticket_proposal.applied`); or
+  - **keeps the approved text**: it is put back in Azure DevOps (audit `ticket_proposal.kept_approved`).
   A newer approved version sent meanwhile replaces an open proposal (status superseded, still on record).
-- **Link an existing work item (US-610).** On an Epic, Feature or story that has no work item yet, a project admin enters a work item ID. It must be in the mapped Azure DevOps project, of the mapped type, and not linked to another item. If the item is approved, its approved content is then sent to that work item (Azure DevOps keeps the old text in its history); no new work item is created. Audit `item.linked_to_ado`.
+- **Link an existing work item (US-610).** On an Epic, Feature or story that has no work item yet, a project admin enters a work item ID. It must be in the mapped Azure DevOps project, of the mapped type, and not linked to another item. If the item is approved, its approved content is then sent to that work item (Azure DevOps keeps the old text in its history); no new work item is created. Audit `item.linked_to_ticket`.
 
 ## Development plan tasks (release 3, F11.2, US-1105 to US-1107)
 
-When a development plan (stage 8) is approved, one sync job per plan version (`push_tasks`, dedupe key `tasks:<plan>:v<n>`) sends each task (TSK-01, TSK-02…) as a work item of the mapping's task type (`ado_project_mappings.task_type`, `Task` by default when the process has it; none: tasks are not sent). Each task sits under the story's work item; a story not sent yet is sent first (`PARENT_NOT_SENT`, retried).
+When a development plan (stage 8) is approved, one sync job per plan version (`push_tasks`, dedupe key `tasks:<plan>:v<n>`) sends each task (TSK-01, TSK-02…) as a work item of the mapping's task type (`tool_project_mappings.task_type`, `Task` by default when the process has it; none: tasks are not sent). Each task sits under the story's work item; a story not sent yet is sent first (`PARENT_NOT_SENT`, retried).
 
 - The platform writes the title (`TSK-01 <task>`), the description (component, estimate, link to the plan), Original Estimate and Activity (from the task kind) when the type has those fields. Remaining Work starts at the estimate; after that Azure DevOps is in charge of it, of the state and of the assignee.
-- A task is recorded in `ado_tasks` as soon as its work item exists, and carries the tag `dp-<plan id>-TSK-01`, so a retry never makes a second one.
-- A task that a newer approved plan drops is moved to the `Removed` state when the task type has it, otherwise tagged `dp-removed`. It is never deleted; its row stays, marked removed, and the audit log records `ado_task.removed`. A task that comes back in a later plan is put back on the board.
+- A task is recorded in `tool_tasks` as soon as its work item exists, and carries the tag `dp-<plan id>-TSK-01`, so a retry never makes a second one.
+- A task that a newer approved plan drops is moved to the `Removed` state when the task type has it, otherwise tagged `dp-removed`. It is never deleted; its row stays, marked removed, and the audit log records `task_ticket.removed`. A task that comes back in a later plan is put back on the board.
 - The read-back job (F6.3) also reads each task's state, assignee name (never the email) and remaining work; the plan's page shows them.
 
 ## QA defects as Bugs (release 4, F15.2, US-1505 to US-1507)
 
-When a QA validation (stage 11) is saved with new or changed defects, one sync job (`push_defects`, dedupe key `defects:<run>:<hash of its defects>`, run 30 seconds later so a defect being typed goes once) sends each numbered defect with a title (DEF-01, DEF-02…) as a work item of the mapping's bug type (`ado_project_mappings.bug_type`, `Bug` by default when the process has it; none: defects are not sent). The job sends what the run holds when it runs; a later job finds the Bugs up to date and calls nothing.
+When a QA validation (stage 11) is saved with new or changed defects, one sync job (`push_defects`, dedupe key `defects:<run>:<hash of its defects>`, run 30 seconds later so a defect being typed goes once) sends each numbered defect with a title (DEF-01, DEF-02…) as a work item of the mapping's bug type (`tool_project_mappings.bug_type`, `Bug` by default when the process has it; none: defects are not sent). The job sends what the run holds when it runs; a later job finds the Bugs up to date and calls nothing.
 
 - The Bug sits under the work item of its case's story (from the approved test strategy); a defect with no case goes under the Feature's. One not sent yet is sent first (`PARENT_NOT_SENT`, retried).
 - The platform writes the title (`DEF-01 <title>`), the repro steps (case, severity, build, environment, link to the run; the description when the type has no Repro Steps field) and Severity (critical `1 - Critical`, major `2 - High`, minor `3 - Medium`). Azure DevOps is in charge of the state and the assignee.
-- A defect is recorded in `ado_defects` as soon as its Bug exists, and carries the tag `dp-<run id>-DEF-01`, so a retry never makes a second one. A defect taken out of the run gets the `dp-removed` tag; its Bug is never deleted.
+- A defect is recorded in `tool_defects` as soon as its Bug exists, and carries the tag `dp-<run id>-DEF-01`, so a retry never makes a second one. A defect taken out of the run gets the `dp-removed` tag; its Bug is never deleted.
 - The read-back job also reads each Bug's state and assignee name (never the email). A Bug in Resolved, Closed, Done or Completed counts as fixed: the run's page says so, the "ready with an open critical or major defect" check lets it pass, and the dashboard and the trace leave it out of the open defects.
 
 ## Released items (release 4, F16.2, US-1607)
@@ -98,7 +108,7 @@ Every send to Azure DevOps and every read back runs as a background job (`sync_j
 - **Each company apart (US-613).** The runner goes company by company; each job runs in its own company's database context, with that company's connection and secret. Tests check that a job only ever sees its own company's Azure DevOps organisation and that one company can neither list nor retry another's jobs.
 - `SYNC_JOB_SECONDS` (default 30) sets how often due jobs run; 0 turns the runner off.
 
-**Status page.** Project admins open *Sync status* from the project's Azure DevOps page (`projects/:id/azure-devops/sync`). Failures show first, each with what went wrong, how to fix it, **Retry** (audit `sync_job.retried`) and **Mark as fixed**, which asks what was done by hand (audit `sync_job.resolved`).
+**Status page.** Project admins open *Sync status* from the project tool page (`projects/:id/project-tool/sync`). Failures show first, each with what went wrong, how to fix it, **Retry** (audit `sync_job.retried`) and **Mark as fixed**, which asks what was done by hand (audit `sync_job.resolved`).
 
 ## Local development
 

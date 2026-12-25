@@ -106,7 +106,9 @@ Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and require
 | Feature | Stories | State |
 | --- | --- | --- |
 | F21.1 Use cases in the functional specification | US-2101 use cases with a goal, an actor, steps and a result, numbered UC-01, UC-02 (form version 2; saved specifications keep version 1 until they are reopened); US-2102 a user story picks the use cases it covers from approved specifications only; US-2103 AI drafts them for a person to accept, exports print them (export template 7), and the trace lists the ones no story covers | Done |
-| Jira building blocks (for Epic 19) | The Jira Cloud calls, key renewal and text format, tested against a stand-in. Not switched on: no screen or address uses them yet (`docs/jira.md`) | Built, waits for Epic 18 |
+| F18.1 Choose the tool | US-1801 Company settings list the project tools and their state; US-1802 each project sends to one connected tool, with a confirmation before it leaves one that has tickets, and the old links stay; US-1803 the Azure DevOps mappings, links, tasks, defects and proposals moved to tables for every tool, with all data kept (`docs/azure-devops.md`) | Done |
+| F18.2 One way to send and read back | US-1804 one mapping page for every tool, with the problems shown before saving; US-1805 failed syncs name the tool and say how to fix them; US-1806 the owner decides on an edit made in any tool; US-1807 ticket number, link and state with the tool's name on items, dashboard and trace; US-1808 common tests every connector passes (`docs/project-tools.md`) | Done |
+| Jira building blocks (for Epic 19) | The Jira Cloud calls, key renewal and text format, tested against a stand-in. Not switched on: no screen or address uses them yet (`docs/jira.md`) | Built, F19.1 is next |
 
 ## Run it locally
 

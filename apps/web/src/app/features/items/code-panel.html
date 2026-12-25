@@ -1,7 +1,7 @@
 <ng-container *transloco="let t">
   @if (state(); as s) {
     @if (s.mapped || s.links.length) {
-      <section class="ado-panel" aria-labelledby="code-panel-heading">
+      <section class="ticket-panel" aria-labelledby="code-panel-heading">
         <h2 id="code-panel-heading">{{ t('code.title') }}</h2>
         <p class="hint">{{ t('code.intro', { code: s.code, repositories: s.repositories.join(', ') }) }}</p>
 

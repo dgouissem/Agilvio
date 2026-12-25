@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { ItemStatus } from './items.models';
+import type { ProjectTool } from './project-tools.api';
 
 export type LinkType = 'relates_to' | 'depends_on' | 'duplicates' | 'replaces';
 
@@ -70,7 +71,8 @@ export interface TraceDefect {
   title: string;
   severity: 'critical' | 'major' | 'minor' | null;
   caseKey: string | null;
-  workItem: { id: number; url: string; state: string | null } | null;
+  /** Its bug in the project's tool. */
+  ticket: { tool: ProjectTool; id: string; url: string; state: string | null } | null;
 }
 
 export interface TraceImplementation {

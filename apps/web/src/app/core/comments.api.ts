@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
+import type { ProjectTool } from './project-tools.api';
 
 /** A comment on an item or one of its fields (US-215). */
 export interface ItemComment {
@@ -30,6 +31,8 @@ export interface NewComment {
 export interface AppNotification {
   id: string;
   kind: 'mention' | 'review_requested' | 'review_invited' | 'review_reminder' | 'item_approved' | 'item_changes_requested' | 'item_rejected' | 'ado_edit' | 'requirement_uncovered' | 'criterion_changed';
+  /** For ado_edit: the project tool the change was made in. */
+  tool: ProjectTool | null;
   actorName: string | null;
   item: { id: string; projectId: string; code: string; title: string } | null;
   commentId: string | null;

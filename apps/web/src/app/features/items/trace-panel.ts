@@ -9,6 +9,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { ItemsApi } from '../../core/items.api';
 import type { ItemSummary } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
+import { TicketNumberPipe } from '../../core/ticket-number.pipe';
 import { TraceApi, type LinkType, type Trace } from '../../core/trace.api';
 
 /**
@@ -18,7 +19,7 @@ import { TraceApi, type LinkType, type Trace } from '../../core/trace.api';
  */
 @Component({
   selector: 'app-trace-panel',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatSelectModule, NgTemplateOutlet, RouterLink, TranslocoDirective],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatSelectModule, NgTemplateOutlet, RouterLink, TicketNumberPipe, TranslocoDirective],
   templateUrl: './trace-panel.html',
   styleUrl: './trace-panel.scss',
 })

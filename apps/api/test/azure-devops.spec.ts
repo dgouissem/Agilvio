@@ -47,7 +47,8 @@ const SP = { organizationUrl: 'https://dev.azure.com/acme-bank', authMethod: 'se
 
 const http = () => request(app.getHttpServer());
 const as = (token: string, tenantId = acme.tenantId) => ({ Authorization: `Bearer ${token}`, 'X-Tenant-Id': tenantId });
-const mappingUrl = () => `/api/v1/projects/${mob}/azure-devops`;
+const mappingUrl = () => `/api/v1/projects/${mob}/project-tool/mapping`;
+const toolUrl = (id = mob) => `/api/v1/projects/${id}/project-tool`;
 
 beforeAll(async () => {
   issuer = await createIssuer();
@@ -124,44 +125,44 @@ describe('US-601 connecting the organisation', () => {
 describe('US-602 and US-603 project mapping', () => {
   it('is for project admins', async () => {
     expect((await http().get(mappingUrl()).set(as(bea.token))).status).toBe(403);
-    expect((await http().put(mappingUrl()).set(as(bea.token)).send({ adoProjectId: AGILE_ID, areaPath: 'Mobile Banking' })).status).toBe(403);
+    expect((await http().put(mappingUrl()).set(as(bea.token)).send({ externalProjectId: AGILE_ID, area: 'Mobile Banking' })).status).toBe(403);
   });
 
   it('shows the field-ownership table and the organisation projects', async () => {
     const res = await http().get(mappingUrl()).set(as(pam.token)).expect(200);
-    expect(res.body).toMatchObject({ connected: true, organizationUrl: 'https://dev.azure.com/acme-bank', mapping: null });
+    expect(res.body).toMatchObject({ connected: true, tool: 'azure_devops', site: 'https://dev.azure.com/acme-bank', mapping: null });
     expect(res.body.ownership.filter((f: { owner: string }) => f.owner === 'platform').map((f: { key: string }) => f.key)).toEqual(['title', 'description', 'acceptance_criteria', 'priority', 'business_value']);
-    expect(res.body.ownership.filter((f: { owner: string }) => f.owner === 'azure_devops').map((f: { key: string }) => f.key)).toEqual(['state', 'sprint', 'assignee', 'effort', 'remaining_work']);
-    const projects = await http().get(`${mappingUrl()}/projects`).set(as(pam.token)).expect(200);
+    expect(res.body.ownership.filter((f: { owner: string }) => f.owner === 'tool').map((f: { key: string }) => f.key)).toEqual(['state', 'sprint', 'assignee', 'effort', 'remaining_work']);
+    const projects = await http().get(`${toolUrl()}/projects`).set(as(pam.token)).expect(200);
     expect(projects.body.map((p: { name: string }) => p.name)).toEqual(['Mobile Banking', 'Core Platform', 'Bank Process']);
   });
 
   it('maps an Agile project with its ready-made mapping', async () => {
-    const details = await http().get(`${mappingUrl()}/projects/${AGILE_ID}`).set(as(pam.token)).expect(200);
+    const details = await http().get(`${toolUrl()}/projects/${AGILE_ID}`).set(as(pam.token)).expect(200);
     expect(details.body).toMatchObject({ process: 'agile', processName: 'Agile', check: { errors: [] } });
     expect(details.body.suggested.user_story.type).toBe('User Story');
-    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: AGILE_ID, areaPath: 'Mobile Banking\\Nowhere' })).body.fields).toEqual([{ field: 'areaPath', code: 'ADO_AREA_NOT_FOUND' }]);
-    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: AGILE_ID, areaPath: 'mobile banking\\onboarding' }).expect(200);
-    expect(saved.body.mapping).toMatchObject({ adoProjectName: 'Mobile Banking', areaPath: 'Mobile Banking\\Onboarding', process: 'agile' });
+    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: AGILE_ID, area: 'Mobile Banking\\Nowhere' })).body.errors).toEqual([{ stage: 'area', field: null, code: 'AREA_NOT_FOUND' }]);
+    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: AGILE_ID, area: 'mobile banking\\onboarding' }).expect(200);
+    expect(saved.body.mapping).toMatchObject({ externalProjectName: 'Mobile Banking', area: 'Mobile Banking\\Onboarding', process: 'agile' });
     expect(saved.body.mapping.types.user_story.fields.effort).toBe('Microsoft.VSTS.Scheduling.StoryPoints');
     const [event] = await auditEvents(owner, acme.tenantId);
-    expect(event).toMatchObject({ action: 'project.ado_mapped', recordId: mob, details: { process: 'agile', types: { user_story: 'User Story' } } });
+    expect(event).toMatchObject({ action: 'project.tool_mapped', recordId: mob, details: { process: 'agile', types: { user_story: 'User Story' } } });
   });
 
   it('maps a Scrum project to Product Backlog Items', async () => {
-    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: SCRUM_ID, areaPath: 'Core Platform' }).expect(200);
+    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: SCRUM_ID, area: 'Core Platform' }).expect(200);
     expect(saved.body.mapping.types.user_story).toEqual(defaultTypes('scrum').user_story);
     expect(saved.body.mapping.process).toBe('scrum');
   });
 
   it('a customised process needs a mapping, checked against its work item types', async () => {
-    const details = await http().get(`${mappingUrl()}/projects/${CUSTOM_ID}`).set(as(pam.token)).expect(200);
+    const details = await http().get(`${toolUrl()}/projects/${CUSTOM_ID}`).set(as(pam.token)).expect(200);
     expect(details.body.process).toBe('custom');
     expect(details.body.check.errors).toContainEqual({ stage: 'user_story', field: null, code: 'TYPE_NOT_FOUND' });
-    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: CUSTOM_ID, areaPath: 'Bank Process' })).body.code).toBe('MAPPING_REQUIRED');
+    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: CUSTOM_ID, area: 'Bank Process' })).body.code).toBe('MAPPING_REQUIRED');
 
     const types = defaultTypes('agile');
-    const wrong = await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: CUSTOM_ID, areaPath: 'Bank Process', types });
+    const wrong = await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: CUSTOM_ID, area: 'Bank Process', types });
     expect(wrong.status).toBe(400);
     expect(wrong.body.code).toBe('MAPPING_INVALID');
 
@@ -170,9 +171,9 @@ describe('US-602 and US-603 project mapping', () => {
       user_story: { type: 'Requirement', fields: { ...types.user_story.fields, effort: 'Custom.Size', remaining_work: null } },
     };
     const twice = { ...custom, epic: { ...custom.epic, fields: { ...custom.epic.fields, description: 'System.Title' } } };
-    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: CUSTOM_ID, areaPath: 'Bank Process', types: twice })).body.errors).toContainEqual({ stage: 'epic', field: 'description', code: 'FIELD_TWICE' });
+    expect((await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: CUSTOM_ID, area: 'Bank Process', types: twice })).body.errors).toContainEqual({ stage: 'epic', field: 'description', code: 'FIELD_TWICE' });
 
-    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ adoProjectId: CUSTOM_ID, areaPath: 'Bank Process', types: custom }).expect(200);
+    const saved = await http().put(mappingUrl()).set(as(pam.token)).send({ externalProjectId: CUSTOM_ID, area: 'Bank Process', types: custom }).expect(200);
     expect(saved.body.mapping).toMatchObject({ process: 'custom', processName: 'Bank delivery process' });
     expect(saved.body.mapping.types.user_story.type).toBe('Requirement');
     // Effort is not on this process's Epic: left out of the sync, with a warning.
@@ -183,13 +184,13 @@ describe('US-602 and US-603 project mapping', () => {
     await http().delete(mappingUrl()).set(as(pam.token)).expect(204);
     expect((await http().get(mappingUrl()).set(as(pam.token))).body.mapping).toBeNull();
     const [event] = await auditEvents(owner, acme.tenantId);
-    expect(event).toMatchObject({ action: 'project.ado_unmapped', details: { adoProject: 'Bank Process' } });
+    expect(event).toMatchObject({ action: 'project.tool_unmapped', details: { toolProject: 'Bank Process' } });
   });
 
   it('disconnecting removes the secret and stops the mapping screen from reaching Azure DevOps', async () => {
     await http().delete('/api/v1/tenant/azure-devops').set(as(acmeAdmin)).expect(200);
     expect(secrets.values.has(`t-${acme.tenantId}-azure-devops`)).toBe(false);
-    expect((await http().get(`${mappingUrl()}/projects`).set(as(pam.token))).body.code).toBe('NOT_CONNECTED');
+    expect((await http().get(`${toolUrl()}/projects`).set(as(pam.token))).body.code).toBe('NOT_CONNECTED');
     const [event] = await auditEvents(owner, acme.tenantId);
     expect(event.action).toBe('integration.disconnected');
   });

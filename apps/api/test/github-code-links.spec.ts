@@ -181,7 +181,7 @@ describe('US-707 / US-708 links found by the item code', () => {
       // chore/br-0002-styles; feature/br-0001-identity-check was deleted.
       branches: 1,
     });
-    expect(dash.connections.azureDevOps).toBeNull();
+    expect(dash.connections.projectTool).toBeNull();
     expect(dash.connections.sync.failed).toBe(0);
   });
 

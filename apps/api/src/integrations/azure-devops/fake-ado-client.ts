@@ -1,11 +1,11 @@
 import { AdoError, PARENT_LINK, toWorkItem, type AdoClient, type AdoTarget, type PatchOp } from './ado-client.js';
-import type { AdoWorkItemType } from './model.js';
+import type { TicketType } from '../project-tools/mapping.js';
 
 const AGILE = 'adcc42ab-9882-485e-a3ed-7678f01f66bc';
 const SCRUM = '6b724908-ef14-45cf-84f8-768b5384da45';
 
 const COMMON = ['System.Title', 'System.Description', 'System.State', 'System.IterationPath', 'System.AssignedTo', 'System.AreaPath', 'Microsoft.VSTS.Common.Priority', 'Microsoft.VSTS.Common.BusinessValue', 'Microsoft.VSTS.Common.AcceptanceCriteria'];
-const type = (name: string, extra: string[]): AdoWorkItemType => ({
+const type = (name: string, extra: string[]): TicketType => ({
   name,
   referenceName: `Microsoft.VSTS.WorkItemTypes.${name.replace(/ /g, '')}`,
   fields: [...COMMON, ...extra].map((referenceName) => ({ referenceName, name: referenceName.split('.').pop()! })),
@@ -18,7 +18,7 @@ interface FakeProject {
   parentTypeId: string | null;
   processName: string;
   areas: string[];
-  types: AdoWorkItemType[];
+  types: TicketType[];
 }
 
 /**

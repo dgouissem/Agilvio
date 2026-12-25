@@ -112,7 +112,7 @@ beforeAll(async () => {
   await addToProjects(owner, acme.tenantId, bea.userId, [mob], ['business_analyst']);
 
   await http().put('/api/v1/tenant/azure-devops').set(as(adminToken)).send({ organizationUrl: ORG, authMethod: 'pat', secret: 'acme-token-value' }).expect(200);
-  await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking\\Onboarding' }).expect(200);
+  await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking\\Onboarding' }).expect(200);
 
   const br = await createItem(mob, 'business_request', 'Open accounts online');
   await approvedEarlier(br.id, {});
@@ -158,8 +158,8 @@ describe('US-604 / US-606 sent on approval', () => {
     expect(description).toContain('<ul><li>Mobile app</li><li>Web</li></ul>');
     expect(description).toContain(`/projects/${mob}/items/${epic.id}`);
     expect(String(wi.fields['System.Tags']).split('; ')).toEqual(expect.arrayContaining([`dp-${epic.id}`, epic.code]));
-    expect(ref).toMatchObject({ system: 'azure_devops', url: `${ORG}/${AGILE_PROJECT}/_workitems/edit/${wi.id}`, workItemType: 'Epic', sentVersion: 1 });
-    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.sent_to_ado')).toMatchObject({ recordId: epic.id, details: { workItemId: wi.id, version: 1 } });
+    expect(ref).toMatchObject({ system: 'azure_devops', url: `${ORG}/${AGILE_PROJECT}/_workitems/edit/${wi.id}`, ticketType: 'Epic', sentVersion: 1 });
+    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.sent_to_tool')).toMatchObject({ recordId: epic.id, details: { ticketId: String(wi.id), version: 1 } });
   });
 
   it('a Feature is linked under its Epic, with its acceptance conditions', async () => {
@@ -210,7 +210,7 @@ describe('US-604 / US-606 sent on approval', () => {
     expect(wi.fields).toMatchObject({ 'System.Title': 'Digital onboarding (phase 1)', 'System.State': 'Active' });
     expect(String(wi.fields['System.Tags']).split('; ')).toContain('Team-A');
     expect(tagged(epic.id)).toHaveLength(1);
-    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.updated_in_ado')).toMatchObject({ recordId: epic.id, details: { version: 2 } });
+    expect((await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'item.updated_in_tool')).toMatchObject({ recordId: epic.id, details: { version: 2 } });
   });
 
   it('tries again when Azure DevOps is out of reach, and never creates a second work item', async () => {
@@ -223,7 +223,7 @@ describe('US-604 / US-606 sent on approval', () => {
     expect((await jobsOf(story.id))[0]).toMatchObject({ status: 'succeeded' });
     // The platform loses its record (a stop between Azure DevOps and the database): the work item is found by its tag.
     await asOwner((tx) => tx.$executeRaw`DELETE FROM external_references WHERE item_id = ${story.id}::uuid`);
-    await http().post(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200);
+    await http().post(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200);
     await jobs.runDue(later(4));
     expect(tagged(story.id)).toHaveLength(1);
     expect((await refOf(story.id))!.externalId).toBe(String(tagged(story.id)[0]!.id));
@@ -241,10 +241,10 @@ describe('US-604 / US-606 sent on approval', () => {
 
 describe('US-605 ID and link on the item', () => {
   it('anyone who can see the item sees its work item', async () => {
-    const res = await http().get(`${itemUrl(mob, feature.id)}/azure-devops`).set(as(bea.token)).expect(200);
+    const res = await http().get(`${itemUrl(mob, feature.id)}/ticket`).set(as(bea.token)).expect(200);
     const ref = (await refOf(feature.id))!;
-    expect(res.body).toMatchObject({ mapped: true, reference: { externalId: ref.externalId, url: ref.url, workItemType: 'Feature', sentVersion: 1 }, lastSend: { status: 'succeeded' } });
-    expect((await http().get(`${itemUrl(mob, feature.id)}/azure-devops`).set(as(globexAdmin, globex.tenantId))).status).toBe(404);
+    expect(res.body).toMatchObject({ mapped: true, reference: { externalId: ref.externalId, url: ref.url, ticketType: 'Feature', sentVersion: 1 }, lastSend: { status: 'succeeded' } });
+    expect((await http().get(`${itemUrl(mob, feature.id)}/ticket`).set(as(globexAdmin, globex.tenantId))).status).toBe(404);
   });
 
   it('the project dashboard shows it too', async () => {
@@ -258,28 +258,28 @@ describe('US-607 send the already-approved items in one go', () => {
   it('previews, then sends only what is missing, parents first; running it twice adds nothing', async () => {
     const late = await createItem(mob, 'feature', 'Approved before mapping', epic.id);
     await approvedEarlier(late.id, { description: 'Old.', priority: '2' });
-    expect((await http().get(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(bea.token))).status).toBe(403);
-    const preview = (await http().get(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200)).body;
-    expect(preview.adoProjectName).toBe('Mobile Banking');
+    expect((await http().get(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(bea.token))).status).toBe(403);
+    const preview = (await http().get(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200)).body;
+    expect(preview.externalProjectName).toBe('Mobile Banking');
     expect(preview.items.find((i: { id: string }) => i.id === late.id)).toMatchObject({ action: 'create', version: 1, stage: 'feature' });
     expect(preview.items.find((i: { id: string }) => i.id === epic.id)).toMatchObject({ action: 'up_to_date', version: 2 });
     expect(preview.items.map((i: { stage: string }) => i.stage)).toEqual([...preview.items.map((i: { stage: string }) => i.stage)].sort((a, b) => ['epic', 'feature', 'user_story'].indexOf(a) - ['epic', 'feature', 'user_story'].indexOf(b)));
     expect(preview.counts.create).toBe(1);
 
-    const first = (await http().post(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200)).body;
+    const first = (await http().post(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200)).body;
     expect(first.queued).toBe(1);
-    const again = (await http().post(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200)).body;
+    const again = (await http().post(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200)).body;
     expect(again).toMatchObject({ queued: 0, counts: { waiting: 1, create: 0 } });
     await jobs.runDue(later(10));
     expect(tagged(late.id)).toHaveLength(1);
-    const after = (await http().get(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200)).body;
+    const after = (await http().get(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200)).body;
     expect(after.counts).toMatchObject({ create: 0, update: 0, waiting: 0 });
-    expect((await http().post(`/api/v1/projects/${mob}/azure-devops/backfill`).set(as(adminToken)).expect(200)).body.queued).toBe(0);
+    expect((await http().post(`/api/v1/projects/${mob}/project-tool/backfill`).set(as(adminToken)).expect(200)).body.queued).toBe(0);
     const [event] = await auditEvents(owner, acme.tenantId);
-    expect(event).toMatchObject({ action: 'project.ado_backfill', recordId: mob, details: { queued: 0 } });
+    expect(event).toMatchObject({ action: 'project.tool_backfill', recordId: mob, details: { queued: 0 } });
   });
 
   it('needs a mapped project', async () => {
-    expect((await http().get(`/api/v1/projects/${crm}/azure-devops/backfill`).set(as(adminToken))).body.code).toBe('MAPPING_REQUIRED');
+    expect((await http().get(`/api/v1/projects/${crm}/project-tool/backfill`).set(as(adminToken))).body.code).toBe('MAPPING_REQUIRED');
   });
 });

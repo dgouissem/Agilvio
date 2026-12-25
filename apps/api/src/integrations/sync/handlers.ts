@@ -2,6 +2,8 @@ import type { TenantContext } from '../../common/request-context.js';
 
 export const SYNC_KINDS = ['push_item', 'pull_changes', 'link_item', 'publish_github', 'publish_prompts', 'scan_code', 'push_tasks', 'push_defects', 'tag_release'] as const;
 export type SyncKind = (typeof SYNC_KINDS)[number];
+/** The ones that go to the project's tool; the GitHub ones publish documents and find code links. */
+export const TOOL_JOBS: readonly SyncKind[] = ['push_item', 'push_tasks', 'push_defects', 'tag_release', 'pull_changes', 'link_item'];
 
 /** What a handler is given: the job, and a context in the job's own company. */
 export interface SyncJobRun {
@@ -26,7 +28,7 @@ export type SyncHandler = (job: SyncJobRun) => Promise<Record<string, unknown> |
 export type SyncHandlers = Partial<Record<SyncKind, SyncHandler>>;
 
 /**
- * A failure a handler reports. Retryable ones (Azure DevOps busy or not
+ * A failure a handler reports. Retryable ones (the tool busy or not
  * reachable) are tried again with back-off; the others need a person, and
  * the status page shows the fix steps for the code.
  */
@@ -40,11 +42,8 @@ export class SyncError extends Error {
   }
 }
 
-/** Codes that a person has to fix; anything else is tried again. */
+/** Codes that a person has to fix; anything else is tried again. A project tool's own failures say it themselves (ToolConnector.failure). */
 export const NEEDS_A_PERSON = new Set([
-  'ADO_SIGN_IN_FAILED',
-  'ADO_NO_ACCESS',
-  'ADO_NOT_FOUND',
   'NOT_CONNECTED',
   'SECRET_MISSING',
   'SECRET_STORE_NOT_CONFIGURED',
@@ -53,7 +52,6 @@ export const NEEDS_A_PERSON = new Set([
   'TASKS_NOT_MAPPED',
   'BUGS_NOT_MAPPED',
   'NO_HANDLER',
-  'ADO_REJECTED',
   'NO_ITEM',
   'GITHUB_NOT_CONNECTED',
   'GITHUB_NOT_CONFIGURED',

@@ -195,10 +195,10 @@ describe('an implementation record through the API (US-1401, US-1402)', () => {
         data: [pull(story.id, 41, 'merged', 'Upload screen'), pull(plan.id, 42, 'open', 'Upload limits'), pull(story.id, 40, 'closed', 'First try')],
       });
       const sent = { tenantId: acme.tenantId, projectId: project, planId: plan.id, url: 'https://dev.azure.com/x', externalProject: 'Mobile', sentVersion: 1, sentAt: new Date() };
-      await tx.adoTask.createMany({
+      await tx.toolTask.createMany({
         data: [
-          { ...sent, taskKey: 'TSK-01', title: 'Upload screen', workItemId: 501, adoState: 'Closed' },
-          { ...sent, taskKey: 'TSK-02', title: 'Docs', workItemId: 502, adoState: 'Active', adoRemainingWork: 2 },
+          { ...sent, system: 'azure_devops', taskKey: 'TSK-01', title: 'Upload screen', ticketId: '501', boardState: 'Closed' },
+          { ...sent, system: 'azure_devops', taskKey: 'TSK-02', title: 'Docs', ticketId: '502', boardState: 'Active', boardRemainingWork: 2 },
         ],
       });
     });
@@ -268,9 +268,9 @@ describe('an implementation record through the API (US-1401, US-1402)', () => {
   });
 
   it('shows the plan’s tasks as the board has them (US-1406)', async () => {
-    const ado = (await http().get(url(`/${record}/azure-devops`)).set(as(tom)).expect(200)).body;
+    const ado = (await http().get(url(`/${record}/ticket`)).set(as(tom)).expect(200)).body;
     expect(ado.tasksPlan).toEqual({ id: plan.id, code: plan.code });
-    expect(ado.tasks.map((t: { taskKey: string; adoState: string; adoRemainingWork: number | null }) => [t.taskKey, t.adoState, t.adoRemainingWork])).toEqual([
+    expect(ado.tasks.map((t: { taskKey: string; boardState: string; boardRemainingWork: number | null }) => [t.taskKey, t.boardState, t.boardRemainingWork])).toEqual([
       ['TSK-01', 'Closed', null],
       ['TSK-02', 'Active', 2],
     ]);

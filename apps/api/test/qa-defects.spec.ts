@@ -10,10 +10,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { FakeAiProvider } from '../src/ai/providers/fake.js';
-import { closedOnBoard, defectTag, runDefects } from '../src/integrations/azure-devops/defects.service.js';
+import { closedOnBoard, defectTag, runDefects } from '../src/integrations/project-tools/defects.js';
 import { FakeAdoClient } from '../src/integrations/azure-devops/fake-ado-client.js';
-import { AdoReadBackService } from '../src/integrations/azure-devops/read-back.service.js';
-import { REMOVED_TAG } from '../src/integrations/azure-devops/tasks.service.js';
+import { ToolReadBackService } from '../src/integrations/project-tools/read-back.service.js';
+import { REMOVED_TAG } from '../src/integrations/project-tools/connector.js';
 import { SyncJobsService } from '../src/integrations/sync/sync-jobs.service.js';
 import {
   addToProjects,
@@ -83,7 +83,7 @@ async function save(data: Record<string, unknown>) {
 }
 
 const defectJobs = () => asOwner((tx) => tx.syncJob.findMany({ where: { itemId: run.id, kind: 'push_defects' }, orderBy: { createdAt: 'asc' } }));
-const rows = () => asOwner((tx) => tx.adoDefect.findMany({ where: { runId: run.id }, orderBy: { defectKey: 'asc' } }));
+const rows = () => asOwner((tx) => tx.toolDefect.findMany({ where: { runId: run.id }, orderBy: { defectKey: 'asc' } }));
 const bugs = () => [...ado.workItems.values()].filter((w) => w.type === 'Bug').sort((a, b) => a.id - b.id);
 const workItemOf = (itemId: string) => asOwner(async (tx) => Number((await tx.externalReference.findFirstOrThrow({ where: { itemId } })).externalId));
 async function runUntilDone() {
@@ -111,7 +111,7 @@ beforeAll(async () => {
   await addToProjects(owner, acme.tenantId, quinn.userId, [mob], ['qa_engineer']);
 
   await http().put('/api/v1/tenant/azure-devops').set(as(adminToken)).send({ organizationUrl: ORG, authMethod: 'pat', secret: 'acme-token-value' }).expect(200);
-  const mapped = await http().put(`/api/v1/projects/${mob}/azure-devops`).set(as(adminToken)).send({ adoProjectId: AGILE_PROJECT, areaPath: 'Mobile Banking\\Onboarding' }).expect(200);
+  const mapped = await http().put(`/api/v1/projects/${mob}/project-tool/mapping`).set(as(adminToken)).send({ externalProjectId: AGILE_PROJECT, area: 'Mobile Banking\\Onboarding' }).expect(200);
   // US-1505: the mapping page suggests the process's Bug type.
   expect(mapped.body.mapping.bugType).toBe('Bug');
 
@@ -177,24 +177,24 @@ describe('US-1505 a saved defect becomes a Bug', () => {
     expect(repro).toContain('2.4.0-rc.2');
     expect(repro).toContain(`From QA validation ${run.code}`);
     expect(bug.relations).toEqual([{ rel: 'System.LinkTypes.Hierarchy-Reverse', url: `${ORG}/_apis/wit/workItems/${parent}` }]);
-    expect((await rows()).map((r) => [r.defectKey, r.workItemId, r.storyId, r.severity])).toEqual([['DEF-01', bug.id, story.id, 'major']]);
-    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'qa_validation.defects_sent_to_ado');
+    expect((await rows()).map((r) => [r.defectKey, r.ticketId, r.storyId, r.severity])).toEqual([['DEF-01', String(bug.id), story.id, 'major']]);
+    const audit = (await auditEvents(owner, acme.tenantId)).find((e) => e.action === 'qa_validation.defects_sent_to_tool');
     expect(audit?.details).toMatchObject({ code: run.code, created: 1, updated: 0, removed: 0 });
   });
 
   it('updates the same Bug when the defect changes, puts a defect without a case under the Feature, and never makes a second Bug after a stop', async () => {
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted', severity: 'critical' }, { title: 'Typo on the result page', severity: 'minor', status: 'open' }] });
     // A stop after creating DEF-01's Bug but before it was recorded (only the owner role can delete).
-    await asOwner((tx) => tx.$executeRaw`DELETE FROM ado_defects WHERE run_id = ${run.id}::uuid AND defect_key = 'DEF-01'`);
+    await asOwner((tx) => tx.$executeRaw`DELETE FROM tool_defects WHERE run_id = ${run.id}::uuid AND defect_key = 'DEF-01'`);
     await runUntilDone();
     expect(bugs()).toHaveLength(2);
     const [first, second] = bugs();
     expect(first!.fields).toMatchObject({ 'System.Title': 'DEF-01 Expired ID card is accepted', 'Microsoft.VSTS.Common.Severity': '1 - Critical' });
     expect(second!.fields['System.Title']).toBe('DEF-02 Typo on the result page');
     expect(second!.relations[0]!.url).toBe(`${ORG}/_apis/wit/workItems/${await workItemOf(feature.id)}`);
-    expect((await rows()).map((r) => [r.defectKey, r.workItemId])).toEqual([
-      ['DEF-01', first!.id],
-      ['DEF-02', second!.id],
+    expect((await rows()).map((r) => [r.defectKey, r.ticketId])).toEqual([
+      ['DEF-01', String(first!.id)],
+      ['DEF-02', String(second!.id)],
     ]);
   });
 
@@ -208,11 +208,11 @@ describe('US-1505 a saved defect becomes a Bug', () => {
   });
 
   it('sends nothing when the project sends no defects', async () => {
-    await asOwner((tx) => tx.adoProjectMapping.updateMany({ data: { bugType: null } }));
+    await asOwner((tx) => tx.toolMapping.updateMany({ data: { bugType: null } }));
     const before = (await defectJobs()).length;
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted again' }] });
     expect(await defectJobs()).toHaveLength(before);
-    await asOwner((tx) => tx.adoProjectMapping.updateMany({ data: { bugType: 'Bug' } }));
+    await asOwner((tx) => tx.toolMapping.updateMany({ data: { bugType: 'Bug' } }));
     await save({ defects: [{ ...DEF_EXPIRED, id: 'DEF-01', title: 'Expired ID card is accepted', severity: 'critical' }] });
     await runUntilDone();
   });
@@ -235,10 +235,10 @@ describe('US-1506 and US-1507 the board read back, and open defects', () => {
 
     const bug = bugs()[0]!;
     ado.edit(ORG, bug.id, { 'System.State': 'Closed', 'System.AssignedTo': { displayName: 'Dana Developer', uniqueName: 'dana@example.com' } });
-    await app.get(AdoReadBackService).schedule();
+    await app.get(ToolReadBackService).schedule();
     await jobs.runDue(later(120));
-    const res = await http().get(`/api/v1/projects/${mob}/items/${run.id}/azure-devops`).set(as(quinn)).expect(200);
-    expect(res.body.defects[0]).toMatchObject({ defectKey: 'DEF-01', workItemId: bug.id, adoState: 'Closed', adoAssignee: 'Dana Developer', fixedOnBoard: true });
+    const res = await http().get(`/api/v1/projects/${mob}/items/${run.id}/ticket`).set(as(quinn)).expect(200);
+    expect(res.body.defects[0]).toMatchObject({ defectKey: 'DEF-01', ticketId: String(bug.id), boardState: 'Closed', boardAssignee: 'Dana Developer', fixedOnBoard: true });
     expect(JSON.stringify(res.body)).not.toContain('dana@example.com');
 
     expect((await http().post(`/api/v1/projects/${mob}/items/${run.id}/check`).set(as(quinn)).expect(201)).body.errors).not.toContainEqual({ check: 'ready_with_open_defect', field: 'recommendation' });

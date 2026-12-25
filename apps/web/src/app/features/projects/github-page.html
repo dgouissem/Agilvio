@@ -60,7 +60,7 @@
         @if (s.mapping.publishPrompts) {
           <button mat-stroked-button type="button" [disabled]="busy()" (click)="publishPromptsNow()">{{ t('github.mapping.publishPromptsNow') }}</button>
         }
-        <a mat-button [routerLink]="['/projects', id(), 'azure-devops', 'sync']">{{ t('github.mapping.syncStatus') }}</a>
+        <a mat-button [routerLink]="['/projects', id(), 'project-tool', 'sync']">{{ t('github.mapping.syncStatus') }}</a>
       </div>
       @if (s.mapping.promptsPublishedAt) {
         <p class="hint">{{ t('github.mapping.promptsPublishedAt', { when: (s.mapping.promptsPublishedAt | date: 'short') }) }}</p>

@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  max-width: 720px;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hint {
+  margin: 0 0 4px 40px;
+  color: var(--mat-sys-on-surface-variant);
+}
+.error {
+  color: var(--mat-sys-error);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.confirm {
+  margin: 16px 0;
+  padding: 4px 16px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 12px;
+}
+.confirm h2 {
+  font: var(--mat-sys-title-medium);
+}

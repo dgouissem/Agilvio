@@ -35,8 +35,8 @@ The main tables are:
 Release 2 adds (US-805), all in the same export:
 
 - AI logs: `ai_requests` (who asked, which prompt version, provider, outcome, cost), `ai_suggestions` and `ai_findings`, and the company's AI settings.
-- Connections: `integration_connections` (Azure DevOps and GitHub settings; for a secret, only its name in `secret_ref`), `ado_project_mappings` and `github_project_mappings`.
-- Sync records: `sync_jobs`, `external_references` (the Azure DevOps work item or GitHub file each item became), `ado_proposals` and `code_links`.
+- Connections: `integration_connections` (Azure DevOps and GitHub settings; for a secret, only its name in `secret_ref`), `tool_project_mappings` and `github_project_mappings`.
+- Sync records: `sync_jobs`, `external_references` (the ticket or GitHub file each item became), `tool_proposals` and `code_links`.
 
 Integration secrets (an Azure DevOps token) are never exported: the
 database holds only their name, and `manifest.json` says `"secrets": "not_exported"`.

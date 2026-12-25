@@ -6,7 +6,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { ListsService, type TenantLists } from '../forms/lists.service.js';
-import { AdoDefectsService } from '../integrations/azure-devops/defects.service.js';
+import { ToolDefectsService } from '../integrations/project-tools/defects.service.js';
 import { branchRegex, suggestBranch } from '../forms/branch-pattern.js';
 import { runChecks } from '../forms/checks.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -70,7 +70,7 @@ export class ItemsService {
     private readonly permissions: PermissionService,
     private readonly audit: AuditService,
     private readonly lists: ListsService,
-    private readonly defects: AdoDefectsService,
+    private readonly defects: ToolDefectsService,
   ) {}
 
   /**

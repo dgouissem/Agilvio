@@ -48,7 +48,7 @@
     <ng-container matColumnDef="what">
       <th mat-header-cell *matHeaderCellDef>{{ t('audit.what') }}</th>
       <td mat-cell *matCellDef="let e" [class.denied]="e.outcome === 'denied'">
-        {{ t(actionKey(e.action)) }}
+        {{ t(actionKey(e.action), { tool: t(toolKey(e)) }) }}
         @if (e.outcome !== 'success') {
           <span class="muted">({{ t('audit.outcomes.' + e.outcome) }})</span>
         }

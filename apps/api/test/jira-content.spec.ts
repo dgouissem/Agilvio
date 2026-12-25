@@ -1,6 +1,6 @@
 /** US-1905: an approved item in Jira's own text format, in English and French, and read back as plain text. */
 import { describe, expect, it } from 'vitest';
-import type { ApprovedItem } from '../src/integrations/azure-devops/content.js';
+import type { ApprovedItem } from '../src/integrations/project-tools/connector.js';
 import { adfText, sameText, type AdfNode } from '../src/integrations/jira/adf.js';
 import { jiraContent } from '../src/integrations/jira/content.js';
 
@@ -39,7 +39,7 @@ describe('an approved item in Jira', () => {
         'Acceptance criteria',
         '- Given a photo when I send it then it is checked',
         '- Works offline',
-        'From AGILIVIO: US-0003 version 2, approved. Change it there: edits made here to this text come back as a proposal.',
+        'From the Delivery Platform: US-0003 version 2, approved. Change it there: edits made here to this text come back as a proposal.',
       ].join('\n'),
     );
   });
@@ -56,7 +56,7 @@ describe('an approved item in Jira', () => {
     const text = adfText(jiraContent({ ...story, language: 'fr' }, LINK).description);
     expect(text).toContain('En tant que new customer, je veux');
     expect(text).toContain('Étant donné a photo quand I send it alors it is checked');
-    expect(text).toContain('Depuis AGILIVIO : US-0003 version 2, approuvée.');
+    expect(text).toContain('Depuis la Delivery Platform : US-0003 version 2, approuvée.');
   });
 
   it("puts a Feature's acceptance conditions in the description", () => {

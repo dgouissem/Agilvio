@@ -45,7 +45,7 @@ const handlers: SyncHandlers = {
     if (mode === 'rejected') throw new AdoError('ADO_ERROR', 'Azure DevOps answered 400.', 400);
     if (mode === 'crash') throw new Error('boom');
     if (mode === 'needs-mapping') throw new SyncError('NOT_MAPPED', 'The project is not mapped to Azure DevOps.', true);
-    return { workItemId: 42 };
+    return { ticketId: 42 };
   },
 };
 
@@ -104,7 +104,7 @@ describe('US-611 background jobs, safe to retry', () => {
     expect(a.created).toBe(true);
     expect(b).toEqual({ id: a.id, created: false });
     await jobs.runDue();
-    expect(await job(acme.tenantId, a.id)).toMatchObject({ status: 'succeeded', attempts: 1, result: { workItemId: 42 }, errorCode: null });
+    expect(await job(acme.tenantId, a.id)).toMatchObject({ status: 'succeeded', attempts: 1, result: { ticketId: 42 }, errorCode: null });
     // Done: nothing runs again, and a new request is a new job.
     expect(await jobs.runDue()).toBe(0);
     expect((await enqueue(acme.tenantId, mob, 'push:once', { mode: 'ok' }, pam.userId)).created).toBe(true);

@@ -12,14 +12,14 @@
       @if (d.item.blockedReason) {
         <span class="blocked" role="status">{{ t('items.blocked.flag') }}</span>
       }
-      @if (ado(); as a) {
+      @if (ticket(); as a) {
         @if (a.reference; as r) {
-          <a class="ado" [href]="r.url" target="_blank" rel="noopener">{{ t('ado.item.link', { id: r.externalId }) }}</a>
+          <a class="ticket" [href]="r.url" target="_blank" rel="noopener">{{ t('tickets.item.link', { tool: t('tools.names.' + r.system), id: (r.externalId | ticketNumber) }) }}</a>
         }
         @if (a.lastSend?.status === 'queued' || a.lastSend?.status === 'running') {
-          <span class="ado-state" role="status">{{ t('ado.item.sending') }}</span>
+          <span class="ticket-state" role="status">{{ t('tickets.item.sending', { tool: t('tools.names.' + (a.tool ?? 'none')) }) }}</span>
         } @else if (a.lastSend?.status === 'failed') {
-          <span class="ado-state failed" role="status">{{ t('ado.item.failed') }}</span>
+          <span class="ticket-state failed" role="status">{{ t('tickets.item.failed', { tool: t('tools.names.' + (a.tool ?? 'none')) }) }}</span>
         }
       }
       <button mat-stroked-button type="button" class="export" (click)="exportItem()">{{ t('exports.button') }}</button>
@@ -302,16 +302,16 @@
       }
     }
 
-    @if (ado(); as a) {
+    @if (ticket(); as a) {
       @if (a.mapped || a.reference) {
-        <app-ado-panel
+        <app-ticket-panel
           [projectId]="id()"
           [itemId]="itemId()"
-          [ado]="a"
+          [ticket]="a"
           [isOwner]="d.item.ownerId === me()"
           [canAdminister]="d.permissions.includes('administer')"
           [approved]="d.version.status === 'approved'"
-          (changed)="adoChanged()"
+          (changed)="ticketChanged()"
         />
       }
     }
