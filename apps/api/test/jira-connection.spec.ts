@@ -97,7 +97,7 @@ describe('US-1901 connect a Jira site', () => {
     expect(secrets.values.get(`t-${acme.tenantId}-jira`)).toMatch(/^fake-refresh-/);
     expect(JSON.stringify(await inAcme((tx) => tx.integrationConnection.findMany()))).not.toContain('fake-refresh');
     expect(JSON.stringify(await inAcme((tx) => tx.auditEvent.findMany()))).not.toMatch(/fake-(refresh|access|code)/);
-    expect(await toolState()).toEqual({ tool: 'jira', available: true, sends: true, state: 'connected' });
+    expect(await toolState()).toEqual({ tool: 'jira', available: true, state: 'connected' });
   });
 
   it('is finished only by the person who started it, in the same company, in time', async () => {

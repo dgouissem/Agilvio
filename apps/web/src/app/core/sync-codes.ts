@@ -19,7 +19,7 @@ const OTHERS = [
   'JIRA_APPROVAL_NEEDED',
   'JIRA_CHOOSE_SITE',
 ] as const;
-/** GitHub publishing works with files, not tickets: these differ from the general texts. */
+/** GitHub is also where documents are published: these differ from the general texts. */
 const OWN_CODES = new Set(['GITHUB_NOT_FOUND', 'GITHUB_NOT_MAPPED']);
 const OWN_STEPS = new Set(['ADO_NO_ACCESS', 'GITHUB_NO_ACCESS', 'GITHUB_NOT_FOUND', 'GITHUB_NOT_MAPPED', 'GITHUB_REJECTED']);
 const KNOWN = new Set<string>([...GENERAL, ...OTHERS]);
@@ -30,9 +30,9 @@ export function syncCodeKey(code: string | null): string {
   if (KNOWN.has(code) || OWN_CODES.has(code)) return code;
   if (code === 'GITHUB_NOT_CONNECTED') return 'NOT_CONNECTED';
   // Busy is the general "was busy or had a problem".
-  if (code === 'JIRA_BUSY') return 'TOOL_ERROR';
+  if (code === 'JIRA_BUSY' || code === 'GITHUB_BUSY') return 'TOOL_ERROR';
   // No clear answer: the send looks for the ticket before it makes one.
-  if (code === 'JIRA_ANSWER_LOST') return 'TOOL_UNREACHABLE';
+  if (code === 'JIRA_ANSWER_LOST' || code === 'GITHUB_ANSWER_LOST') return 'TOOL_UNREACHABLE';
   const general = code.replace(/^(ADO|JIRA|GITHUB_ISSUES|GITHUB)_/, 'TOOL_');
   return KNOWN.has(general) ? general : 'other';
 }

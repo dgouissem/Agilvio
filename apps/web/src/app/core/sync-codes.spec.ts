@@ -21,6 +21,8 @@ describe('sync failure texts', () => {
 
   it('keeps one tool’s own steps to that tool', () => {
     expect(syncCodeKey('JIRA_ANSWER_LOST')).toBe('TOOL_UNREACHABLE');
+    expect(syncCodeKey('GITHUB_ANSWER_LOST')).toBe('TOOL_UNREACHABLE');
+    expect(syncCodeKey('GITHUB_BUSY')).toBe('TOOL_ERROR');
     expect(syncStepsKey('ADO_NO_ACCESS')).toBe('ADO_NO_ACCESS');
     expect(syncStepsKey('JIRA_NO_ACCESS')).toBe('TOOL_NO_ACCESS');
     expect(syncStepsKey('GITHUB_ISSUES_NO_ACCESS')).toBe('TOOL_NO_ACCESS');

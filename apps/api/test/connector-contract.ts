@@ -36,8 +36,10 @@ export interface ToolUnderTest {
   connect(app: INestApplication, company: Company, adminHeaders: Record<string, string>, site: 'one' | 'two'): Promise<void>;
   /** A project of the tool with a ready-made mapping. */
   projectId: string;
-  /** Another priority of the tool than the suggested one for the platform's priority 1. */
-  otherPriority: string;
+  /** Another priority of the tool than the suggested one for the platform's priority 1; null: the tool has none. */
+  otherPriority: string | null;
+  /** What the mapping needs besides the project, so that a ticket can be "Active". */
+  mapping?: object;
   /** Every ticket on a site. */
   tickets(site: 'one' | 'two'): StoredTicket[];
   /** What a person changes in the tool. */
@@ -88,7 +90,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
   const lastJob = (company: Company, itemId: string) => inCompany(company, (tx) => tx.syncJob.findFirstOrThrow({ where: { itemId }, orderBy: { createdAt: 'desc' } }));
   const ticketsOf = (itemId: string, site: 'one' | 'two' = 'one') => t.tickets(site).filter((x) => x.labels.includes(identityTag(itemId)));
   const shown = async (company: Company, headers: Record<string, string>, itemId: string) => (await http().get(url(company, `/items/${itemId}/ticket`)).set(headers).expect(200)).body;
-  const map = (company: Company, headers: Record<string, string>, extra: object = {}) => http().put(url(company, '/project-tool/mapping')).set(headers).send({ tool: t.tool, externalProjectId: t.projectId, ...extra });
+  const map = (company: Company, headers: Record<string, string>, extra: object = {}) => http().put(url(company, '/project-tool/mapping')).set(headers).send({ tool: t.tool, externalProjectId: t.projectId, ...t.mapping, ...extra });
   const readBack = async () => {
     await app.get(ToolReadBackService).schedule();
     await jobs.runDue(later(1));
@@ -127,7 +129,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
         const { body } = await http().get(url(acme, `/project-tool/projects/${t.projectId}`)).query({ tool: t.tool }).set(acmeAdmin).expect(200);
         expect(body.ticketTypes.length).toBeGreaterThan(0);
         expect(Object.keys(body.suggestedPriorities)).toEqual(['1', '2', '3', '4']);
-        expect(body.priorities.map((p: { id: string }) => p.id)).toEqual(expect.arrayContaining([...Object.values(body.suggestedPriorities), t.otherPriority]));
+        expect(body.priorities.map((p: { id: string }) => p.id)).toEqual(expect.arrayContaining(t.otherPriority ? [...Object.values(body.suggestedPriorities), t.otherPriority] : []));
         expect(body.check.errors).toEqual([]);
       });
 
@@ -142,7 +144,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
           { stage: 'epic', field: null, code: 'TYPE_NOT_FOUND' },
           // Where the title's field is no choice, what was sent for it is ignored.
           ...(fixedTitle ? [] : [{ stage: 'feature', field: 'title', code: 'FIELD_NOT_FOUND' }]),
-          { stage: 'priority', field: '1', code: 'PRIORITY_NOT_FOUND' },
+          ...(t.otherPriority ? [{ stage: 'priority', field: '1', code: 'PRIORITY_NOT_FOUND' }] : []),
         ];
         const check = await http().post(url(acme, '/project-tool/mapping/check')).set(acmeAdmin).send({ tool: t.tool, externalProjectId: t.projectId, ...wrong }).expect(200);
         expect(check.body.errors).toEqual(problems);
@@ -154,8 +156,8 @@ export function connectorContract(name: string, t: ToolUnderTest) {
 
       it('saves the suggested mapping, and makes the tool the project’s', async () => {
         const { body } = await http().get(url(acme, `/project-tool/projects/${t.projectId}`)).query({ tool: t.tool }).set(acmeAdmin);
-        const saved = await map(acme, acmeAdmin, { priorities: { ...body.suggestedPriorities, 1: t.otherPriority } }).expect(200);
-        expect(saved.body).toMatchObject({ tool: t.tool, connected: true, mapping: { externalProjectId: t.projectId, priorities: { 1: t.otherPriority } } });
+        const saved = await map(acme, acmeAdmin, t.otherPriority ? { priorities: { ...body.suggestedPriorities, 1: t.otherPriority } } : {}).expect(200);
+        expect(saved.body).toMatchObject({ tool: t.tool, connected: true, mapping: { externalProjectId: t.projectId, ...(t.otherPriority ? { priorities: { 1: t.otherPriority } } : {}) } });
         await map(globex, globexAdmin).expect(200);
         expect((await http().get(url(acme, '/project-tool')).set(acmeAdmin)).body.tool).toBe(t.tool);
       });
@@ -177,7 +179,7 @@ export function connectorContract(name: string, t: ToolUnderTest) {
         expect(more).toEqual([]);
         expect(ticket).toMatchObject({ title: 'Digital onboarding', parentId: null });
         expect(ticket!.labels).toContain(epic.code);
-        expect(String(ticket!.priority)).toBe(t.otherPriority);
+        if (t.otherPriority) expect(String(ticket!.priority)).toBe(t.otherPriority);
         const job = await lastJob(acme, epic.id);
         expect(job).toMatchObject({ status: 'succeeded', tool: t.tool, result: { ticketId: ticket!.id, created: true } });
         const res = await shown(acme, acmeAdmin, epic.id);

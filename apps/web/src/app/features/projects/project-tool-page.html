@@ -47,9 +47,6 @@
       @if (!c.mapped) {
         <p>{{ t('tools.project.needsSetup', { tool: t('tools.names.' + c.tool) }) }}</p>
       }
-      @if (c.available && !c.sends) {
-        <p role="status">{{ t('tools.project.notSending', { tool: t('tools.names.' + c.tool) }) }}</p>
-      }
       @if (c.available) {
         <div class="actions">
           <a mat-stroked-button [routerLink]="['/projects', id(), 'project-tool', 'mapping']">{{ t(c.mapped ? 'tools.project.manage' : 'tools.project.setup', { tool: t('tools.names.' + c.tool) }) }}</a>

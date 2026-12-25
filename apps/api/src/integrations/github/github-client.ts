@@ -2,13 +2,16 @@ import { createSign } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import type { AppConfig } from '../../config.js';
 import { APP_CONFIG } from '../../tokens.js';
+import { ISSUES_AT_ONCE, issuesQuery, readIssues, type GraphQlAnswer } from './issues-query.js';
 
 /** Why a GitHub call failed, in words a person can act on. */
 export class GitHubError extends Error {
   constructor(
-    readonly code: 'GITHUB_NOT_CONFIGURED' | 'GITHUB_SIGN_IN_FAILED' | 'GITHUB_NO_ACCESS' | 'GITHUB_NOT_FOUND' | 'GITHUB_UNREACHABLE' | 'GITHUB_ERROR',
+    readonly code: 'GITHUB_NOT_CONFIGURED' | 'GITHUB_SIGN_IN_FAILED' | 'GITHUB_NO_ACCESS' | 'GITHUB_NOT_FOUND' | 'GITHUB_UNREACHABLE' | 'GITHUB_BUSY' | 'GITHUB_ANSWER_LOST' | 'GITHUB_ERROR',
     message: string,
     readonly status?: number,
+    /** GITHUB_BUSY: GitHub asks to wait this long. */
+    readonly retryAfterSeconds?: number,
   ) {
     super(message);
   }
@@ -77,6 +80,39 @@ export interface GitHubPullInfo extends GitHubPull {
   headSha?: string;
 }
 
+/** An issue as it is now (F20.2). */
+export interface GitHubIssue {
+  /** GitHub's own id, asked for by sub-issues and boards. */
+  id: number;
+  number: number;
+  repositoryId: number;
+  title: string;
+  body: string;
+  open: boolean;
+  updatedAt: Date;
+  /** Who last changed the title or the text, by name; null: nobody since it was made. */
+  changedBy: string | null;
+  type: string | null;
+  labels: string[];
+  /** Names, never email addresses. */
+  assignees: string[];
+  /** The issue it is a sub-issue of, in the same repository. */
+  parent: number | null;
+  /** The boards it is on and its status there; empty when not asked for. */
+  boards: { number: number; status: string | null }[];
+  /** The pull requests GitHub has linked to it, in any repository; empty when not asked for. */
+  pulls: { repositoryId: number; pull: GitHubPullInfo }[];
+}
+
+export interface GitHubIssueInput {
+  title?: string;
+  body?: string;
+  /** The name of one of the organisation's issue types. */
+  type?: string;
+  state?: 'open' | 'closed';
+  stateReason?: 'completed' | 'not_planned' | 'reopened';
+}
+
 /**
  * The CI result of a commit, from its GitHub check runs (US-1405): running
  * while one is queued or in progress, failed when one failed, passed when
@@ -143,6 +179,20 @@ export interface GitHubClient {
   issueTypes(installationId: number, repo: string): Promise<GitHubIssueType[]>;
   /** The organisation's open boards; needs the "Projects" organisation permission. */
   boards(installationId: number, organization: string): Promise<GitHubBoard[]>;
+
+  // ----- F20.2: sending and reading issues -----
+  /** The issues with these numbers that exist, with their board status or linked pull requests when wanted. */
+  issues(installationId: number, repo: string, numbers: number[], want?: { board?: boolean; pulls?: boolean }): Promise<GitHubIssue[]>;
+  /** Issues whose text may hold these words: the newest 100, which GitHub's search may not know yet, and what the search finds. */
+  issuesWith(installationId: number, repo: string, words: string): Promise<{ number: number; body: string }[]>;
+  createIssue(installationId: number, repo: string, input: { title: string; body: string; labels: string[]; type?: string }): Promise<{ id: number; number: number }>;
+  updateIssue(installationId: number, repo: string, number: number, input: GitHubIssueInput): Promise<void>;
+  /** Labels the repository does not have yet are made. */
+  addLabels(installationId: number, repo: string, number: number, labels: string[]): Promise<void>;
+  removeLabel(installationId: number, repo: string, number: number, label: string): Promise<void>;
+  /** Makes an issue (by its id) a sub-issue, taking it from another parent when it has one. */
+  setParent(installationId: number, repo: string, parentNumber: number, issueId: number): Promise<void>;
+  addToBoard(installationId: number, organization: string, board: number, issueId: number): Promise<void>;
 
   // ----- US-805: company erasure -----
   /** Uninstalls the App from the company's account (as the App). */
@@ -373,6 +423,62 @@ export class HttpGitHubClient implements GitHubClient {
     return out.sort((a, b) => a.title.localeCompare(b.title));
   }
 
+  async issues(installationId: number, repo: string, numbers: number[], want: { board?: boolean; pulls?: boolean } = {}) {
+    const auth = await this.auth(installationId);
+    // GitHub Enterprise has its REST calls under /api/v3 and GraphQL at /api/graphql.
+    const address = `${this.config.GITHUB_API_URL.replace(/\/$/, '').replace(/\/v3$/, '')}/graphql`;
+    const out: GitHubIssue[] = [];
+    const wanted = [...new Set(numbers)];
+    for (let i = 0; i < wanted.length; i += ISSUES_AT_ONCE) {
+      const part = wanted.slice(i, i + ISSUES_AT_ONCE);
+      const { body } = await this.call<GraphQlAnswer>(address, auth, { method: 'POST', body: issuesQuery(repo, part, { board: Boolean(want.board), pulls: Boolean(want.pulls) }) });
+      out.push(...readIssues(repo, part, body));
+    }
+    return out;
+  }
+
+  async issuesWith(installationId: number, repo: string, words: string) {
+    type Found = { number: number; body: string | null; pull_request?: unknown };
+    const auth = await this.auth(installationId);
+    const newest = await this.call<Found[]>(`/repos/${repoPath(repo)}/issues?${new URLSearchParams({ state: 'all', sort: 'created', direction: 'desc', per_page: '100' })}`, auth);
+    const shown = (list: Found[]) => list.filter((i) => !i.pull_request).map((i) => ({ number: i.number, body: i.body ?? '' }));
+    const direct = shown(newest.body);
+    // Fewer than a page: those were all there are.
+    if (newest.body.length < 100 || direct.some((i) => i.body.includes(words))) return direct;
+    const found = await this.call<{ items: Found[] }>(`/search/issues?${new URLSearchParams({ q: `repo:${repo} is:issue in:body "${words}"`, per_page: '100' })}`, auth);
+    return shown(found.body.items);
+  }
+
+  async createIssue(installationId: number, repo: string, input: { title: string; body: string; labels: string[]; type?: string }) {
+    const { body } = await this.call<{ id: number; number: number }>(`/repos/${repoPath(repo)}/issues`, await this.auth(installationId), { method: 'POST', body: input });
+    return { id: body.id, number: body.number };
+  }
+
+  async updateIssue(installationId: number, repo: string, number: number, { stateReason, ...input }: GitHubIssueInput) {
+    await this.call(`/repos/${repoPath(repo)}/issues/${number}`, await this.auth(installationId), { method: 'PATCH', body: { ...input, ...(stateReason ? { state_reason: stateReason } : {}) } });
+  }
+
+  async addLabels(installationId: number, repo: string, number: number, labels: string[]) {
+    await this.call(`/repos/${repoPath(repo)}/issues/${number}/labels`, await this.auth(installationId), { method: 'POST', body: { labels } });
+  }
+
+  async removeLabel(installationId: number, repo: string, number: number, label: string) {
+    try {
+      await this.call(`/repos/${repoPath(repo)}/issues/${number}/labels/${encodeURIComponent(label)}`, await this.auth(installationId), { method: 'DELETE' });
+    } catch (e) {
+      // A person took it off already.
+      if (!(e instanceof GitHubError && e.code === 'GITHUB_NOT_FOUND')) throw e;
+    }
+  }
+
+  async setParent(installationId: number, repo: string, parentNumber: number, issueId: number) {
+    await this.call(`/repos/${repoPath(repo)}/issues/${parentNumber}/sub_issues`, await this.auth(installationId), { method: 'POST', body: { sub_issue_id: issueId, replace_parent: true } });
+  }
+
+  async addToBoard(installationId: number, organization: string, board: number, issueId: number) {
+    await this.call(`/orgs/${encodeURIComponent(organization)}/projectsV2/${board}/items`, await this.auth(installationId), { method: 'POST', body: { type: 'Issue', id: issueId } });
+  }
+
   async deleteInstallation(installationId: number) {
     try {
       await this.call(`/app/installations/${installationId}`, `Bearer ${this.jwt()}`, { method: 'DELETE' });
@@ -412,7 +518,7 @@ export class HttpGitHubClient implements GitHubClient {
   protected async call<T>(path: string, authorization: string, send?: { method: 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: unknown }): Promise<{ body: T; status: number; /** For lists read page by page: where the next one starts. */ after: string | null }> {
     let res: Response;
     try {
-      res = await fetch(`${this.config.GITHUB_API_URL.replace(/\/$/, '')}${path}`, {
+      res = await fetch(path.startsWith('/') ? `${this.config.GITHUB_API_URL.replace(/\/$/, '')}${path}` : path, {
         method: send?.method ?? 'GET',
         headers: {
           Authorization: authorization,
@@ -429,6 +535,8 @@ export class HttpGitHubClient implements GitHubClient {
       throw new GitHubError('GITHUB_UNREACHABLE', 'GitHub could not be reached.');
     }
     if (res.status === 401) throw new GitHubError('GITHUB_SIGN_IN_FAILED', 'GitHub did not accept the app\u2019s credentials.', 401);
+    const wait = await askedToWait(res);
+    if (wait) throw new GitHubError('GITHUB_BUSY', 'GitHub asked to wait.', res.status, wait);
     if (res.status === 403) throw new GitHubError('GITHUB_NO_ACCESS', 'The app has no access to this.', 403);
     if (res.status === 404) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
     if (!res.ok) {
@@ -438,6 +546,16 @@ export class HttpGitHubClient implements GitHubClient {
     const next = /<([^>]+)>;\s*rel="next"/.exec(res.headers.get('link') ?? '')?.[1];
     return { body: (res.status === 204 ? null : await res.json()) as T, status: res.status, after: next ? new URL(next).searchParams.get('after') : null };
   }
+}
+
+/** How long GitHub asks to wait, in seconds; null: this is no such answer. It says so with a 429, or a 403 that looks like a missing permission. */
+async function askedToWait(res: Response): Promise<number | null> {
+  if (res.status !== 403 && res.status !== 429) return null;
+  const after = Number(res.headers.get('retry-after'));
+  if (after > 0) return after;
+  if (res.headers.get('x-ratelimit-remaining') === '0') return Math.max(60, Math.ceil(Number(res.headers.get('x-ratelimit-reset')) - Date.now() / 1000) || 0);
+  const { message } = (await res.clone().json().catch(() => ({}))) as { message?: string };
+  return res.status === 429 || /rate limit/i.test(message ?? '') ? 60 : null;
 }
 
 interface ReleaseBody {

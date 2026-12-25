@@ -8,7 +8,6 @@ import type { TenantContext } from '../../common/request-context.js';
 import type { AppConfig } from '../../config.js';
 import { PrismaService } from '../../db/prisma.service.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
-import { GitHubError } from '../github/github-client.js';
 import type { ToolConnector, ToolFailure } from '../project-tools/connector.js';
 import { APP_CONFIG, SYNC_HANDLERS, TOOL_CONNECTORS } from '../../tokens.js';
 import { NEEDS_A_PERSON, SYNC_KINDS, SyncError, TOOL_JOBS, backoffSeconds, type SyncHandlers, type SyncKind } from './handlers.js';
@@ -176,7 +175,7 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
     } catch (e) {
       const ofTool = this.connectors.map((c) => c.failure(e)).find((f) => f) ?? null;
       failure = ofTool ?? describe(e);
-      if (!ofTool && !(e instanceof SyncError) && !(e instanceof GitHubError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
+      if (!ofTool && !(e instanceof SyncError)) this.logger.error(`sync job ${job.id} (${job.kind}) failed: ${String(e)}`);
     }
     const finishedAt = new Date();
     await this.db.withTenant({ tenantId }, async (tx) => {
@@ -293,10 +292,6 @@ export class SyncJobsService implements OnApplicationBootstrap, OnApplicationShu
 
 function describe(e: unknown): ToolFailure {
   if (e instanceof SyncError) return { code: e.code, message: e.message, retryable: e.retryable && !NEEDS_A_PERSON.has(e.code) };
-  if (e instanceof GitHubError) {
-    const retryable = e.code === 'GITHUB_UNREACHABLE' || (e.code === 'GITHUB_ERROR' && (e.status === undefined || e.status === 429 || e.status >= 500));
-    return { code: e.code === 'GITHUB_ERROR' && !retryable ? 'GITHUB_REJECTED' : e.code, message: e.message, retryable };
-  }
   const code = (e as { response?: { code?: string } }).response?.code;
   if (code) return { code, message: code, retryable: !NEEDS_A_PERSON.has(code) };
   return { code: 'INTERNAL', message: 'Something went wrong on the platform; it will be tried again.', retryable: true };

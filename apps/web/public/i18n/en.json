@@ -108,6 +108,7 @@
     "GITHUB_NOT_FOUND": "Not found on GitHub, or the app cannot see it.",
     "GITHUB_UNREACHABLE": "GitHub could not be reached. Try again later.",
     "GITHUB_ERROR": "GitHub answered with an error. Try again later.",
+    "GITHUB_BUSY": "GitHub is busy and asks to wait. Try again in a moment.",
     "GITHUB_STATE_INVALID": "This GitHub installation was not started here by you. Start it again from Settings.",
     "GITHUB_STATE_EXPIRED": "The installation took too long. Start it again from Settings.",
     "GITHUB_INSTALLATION_NOT_YOURS": "Your GitHub account cannot reach this installation.",
@@ -153,8 +154,7 @@
     "JIRA_CHOOSE_SITE": "A company admin has to choose the Jira site first, in Company settings.",
     "JIRA_SITE_IN_USE": "Projects are still mapped to the Jira site used until now. Remove those mappings first, or approve that site again.",
     "JIRA_STATE_INVALID": "This connection was not started here by you, or you changed company in the meantime. Start it again.",
-    "JIRA_STATE_EXPIRED": "The approval took too long. Start it again.",
-    "TOOL_NOT_SENDING": "The platform does not send to this tool yet."
+    "JIRA_STATE_EXPIRED": "The approval took too long. Start it again."
   },
   "shell": {
     "company": "Company",
@@ -3377,7 +3377,7 @@
       "NO_ITEM": "The item no longer goes to {{tool}}.",
       "GITHUB_SIGN_IN_FAILED": "GitHub did not accept the platform's app.",
       "GITHUB_NO_ACCESS": "The GitHub app may not write to this repository or branch.",
-      "GITHUB_NOT_FOUND": "GitHub could not find the repository or branch.",
+      "GITHUB_NOT_FOUND": "GitHub could not find the repository, branch or issue.",
       "GITHUB_UNREACHABLE": "GitHub could not be reached.",
       "GITHUB_ERROR": "GitHub was busy or had a problem.",
       "GITHUB_REJECTED": "GitHub refused the change.",
@@ -3410,10 +3410,10 @@
       "NO_ITEM": "Nothing to do: mark it as fixed.",
       "GITHUB_SIGN_IN_FAILED": "Ask your platform team to check the GitHub app's settings, then Retry.",
       "GITHUB_NO_ACCESS": "Ask your GitHub admin to accept the permissions the platform’s app asks for on the repository, then Retry.",
-      "GITHUB_NOT_FOUND": "Check the repository and branch on the project’s GitHub page: one may have been renamed or deleted. Fix it, then Retry.",
+      "GITHUB_NOT_FOUND": "If the issue was deleted or moved, link the item to another one on its page. Otherwise check the repository and branch on the project’s GitHub page: one may have been renamed or deleted. Fix it, then Retry.",
       "GITHUB_UNREACHABLE": "It is tried again on its own. If it keeps failing, check GitHub's status page, then Retry.",
       "GITHUB_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
-      "GITHUB_REJECTED": "Read the message: often a protected branch. On GitHub, let the platform’s app write to the branch, or publish through pull requests, then Retry.",
+      "GITHUB_REJECTED": "Read the message. For a document it is often a protected branch: on GitHub, let the platform’s app write to the branch, or publish through pull requests. For an issue, check the project’s issue types on its mapping page. Then Retry.",
       "GITHUB_NOT_CONNECTED": "Ask a company admin to connect GitHub in Company settings, then Retry.",
       "GITHUB_NOT_CONFIGURED": "Ask your platform team to set up the GitHub app, then Retry.",
       "GITHUB_NOT_MAPPED": "Choose the repository on the project’s GitHub page, then Retry.",
@@ -3590,7 +3590,8 @@
     },
     "source": {
       "auto": "Found by its code",
-      "manual": "Linked by hand"
+      "manual": "Linked by hand",
+      "issue": "Linked to its issue on GitHub"
     },
     "since": "since {{when}}",
     "none": "No code is linked yet. Put the item code in a branch name or pull request title, for example feature/{{code}}-sign-up.",
@@ -3650,8 +3651,7 @@
       "confirmTitle": "Stop sending to {{tool}}?",
       "confirm": "This project has {{count}} ticket(s) in {{tool}}. They stay there, and their links stay visible here. The platform will no longer update them or read their progress, and sends that are waiting are stopped.",
       "confirmYes": "Change the tool",
-      "confirmNo": "Keep {{tool}}",
-      "notSending": "You can prepare this now, but the platform does not send to {{tool}} yet. Nothing is lost: once it does, the items approved until then can be sent in one go."
+      "confirmNo": "Keep {{tool}}"
     }
   },
   "jira": {

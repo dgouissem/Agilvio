@@ -15356,20 +15356,17 @@
     {
      "tool": "azure_devops",
      "available": true,
-     "state": "connected",
-     "sends": true
+     "state": "connected"
     },
     {
      "tool": "jira",
      "available": true,
-     "state": "connected",
-     "sends": true
+     "state": "connected"
     },
     {
      "tool": "github_issues",
      "available": true,
-     "state": "connected",
-     "sends": false
+     "state": "connected"
     }
    ]
   },
@@ -15381,24 +15378,21 @@
      "available": true,
      "state": "connected",
      "mapped": true,
-     "tickets": 2,
-     "sends": true
+     "tickets": 2
     },
     {
      "tool": "jira",
      "available": true,
      "state": "connected",
      "mapped": false,
-     "tickets": 0,
-     "sends": true
+     "tickets": 0
     },
     {
      "tool": "github_issues",
      "available": true,
      "state": "connected",
      "mapped": false,
-     "tickets": 0,
-     "sends": false
+     "tickets": 0
     }
    ]
   },

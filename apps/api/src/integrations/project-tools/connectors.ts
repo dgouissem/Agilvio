@@ -23,15 +23,10 @@ export class ToolConnectors {
     return found;
   }
 
-  /** Whether the platform sends to the tool, not only maps projects to it. */
-  sends(tool: ProjectTool) {
-    return this.has(tool) && !this.get(tool).mapsOnly;
-  }
-
   /** The project's mapping, when it can send now. */
   async readyToSend(tx: Tx, projectId: string) {
     const mapping = await currentMapping(tx, projectId);
-    return mapping?.connection.status === 'active' && this.sends(mapping.tool) ? mapping : null;
+    return mapping?.connection.status === 'active' && this.has(mapping.tool) ? mapping : null;
   }
 
   /** Signs in to the tool's project of a mapping. */

@@ -1,10 +1,14 @@
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { TenantContext } from '../../common/request-context.js';
 import { GITHUB_CLIENT } from '../../tokens.js';
-import type { ToolConnector, ToolFailure, ToolSession } from '../project-tools/connector.js';
+import type { MappedProject, ToolConnector, ToolFailure } from '../project-tools/connector.js';
 import type { MappedField, PriorityMapping, TicketType, ToolProjectDetails } from '../project-tools/mapping.js';
+import { SyncError } from '../sync/handlers.js';
+import { issueText } from './content.js';
 import { GitHubError, type GitHubClient, type GitHubIssueType } from './github-client.js';
+import { asLabel, KINDS } from './issue-kinds.js';
 import { GitHubIssuesService, type GitHubIssuesSettings } from './issues.service.js';
+import { GitHubIssuesSession } from './session.js';
 
 /** The same on every issue. An issue has no field for the rest of the platform's values: they are in its text. */
 const FIELDS: Record<MappedField, string | null> = {
@@ -27,27 +31,10 @@ const FIELD_NAMES = [
   { referenceName: 'assignees', name: 'Assignees' },
 ];
 
-/** What an issue can be marked as, by the issue types that fit it and the label used where there is none. */
-const KINDS = {
-  epic: { label: 'epic', types: ['epic', 'épopée'] },
-  feature: { label: 'feature', types: ['feature', 'fonctionnalité'] },
-  user_story: { label: 'user story', types: ['user story', 'story', 'histoire', 'récit utilisateur'] },
-  task: { label: 'task', types: ['task', 'tâche'] },
-  bug: { label: 'bug', types: ['bug', 'bogue', 'anomalie', 'defect'] },
-} as const;
-
-const LABEL = ' (label)';
-/** The name a mapping keeps for a label standing in for an issue type. */
-const asLabel = (label: string) => `${label}${LABEL}`;
-/** The label a mapped type stands for; null: it is one of the organisation's issue types. */
-export const labelOf = (type: string) => (type.endsWith(LABEL) ? type.slice(0, -LABEL.length) : null);
-
 /** GitHub Issues as a project tool (Epic 20). A project's "tool project" is one repository. */
 @Injectable()
 export class GitHubIssuesConnector implements ToolConnector {
   readonly tool = 'github_issues';
-  /** Sending comes with F20.2. */
-  readonly mapsOnly = true;
 
   constructor(
     private readonly issues: GitHubIssuesService,
@@ -101,14 +88,23 @@ export class GitHubIssuesConnector implements ToolConnector {
     }
   }
 
-  open(): Promise<ToolSession> {
-    return Promise.reject(new Error('GitHub Issues: nothing is sent before F20.2.'));
+  async open(ctx: TenantContext, project: MappedProject) {
+    const { github, issues } = await this.issues.target(ctx);
+    const repo = github.repositories.find((r) => String(r.id) === project.id);
+    if (!repo) throw new SyncError('GITHUB_REPOSITORY_NOT_ALLOWED', 'The company no longer allows the project’s repository.', false);
+    return new GitHubIssuesSession(this.github, {
+      installationId: github.installationId,
+      account: github.account,
+      repo: repo.fullName,
+      webUrl: new URL(issues.site).origin,
+      board: project.board ? Number(project.board) : null,
+    });
   }
 
+  /** Also asked about publishing and code links, which use the same calls. */
   failure(e: unknown): ToolFailure | null {
     if (!(e instanceof GitHubError)) return null;
-    const retryable = e.code === 'GITHUB_UNREACHABLE' || (e.code === 'GITHUB_ERROR' && (e.status === undefined || e.status >= 500 || e.status === 429));
-    return { code: e.code === 'GITHUB_ERROR' && !retryable ? 'GITHUB_REJECTED' : e.code, message: e.message, retryable };
+    return gitHubToolFailure(e);
   }
 
   /** An issue's number, as 12 or #12. */
@@ -117,7 +113,7 @@ export class GitHubIssuesConnector implements ToolConnector {
   }
 
   plainText(value: unknown) {
-    return typeof value === 'string' ? value : '';
+    return typeof value === 'string' ? issueText(value) : '';
   }
 
   site(settings: unknown) {
@@ -128,6 +124,15 @@ export class GitHubIssuesConnector implements ToolConnector {
     const site = this.site(settings);
     return site && `${new URL(site).origin}/${project.name}/issues`;
   }
+}
+
+/** Long enough for a new issue to be in the repository's own list. */
+const LOOK_AGAIN_SECONDS = 60;
+
+function gitHubToolFailure(e: GitHubError): ToolFailure {
+  if (e.code === 'GITHUB_ANSWER_LOST') return { code: e.code, message: e.message, retryable: true, retryAfterSeconds: LOOK_AGAIN_SECONDS, holdItem: true };
+  const retryable = e.code === 'GITHUB_BUSY' || e.code === 'GITHUB_UNREACHABLE' || (e.code === 'GITHUB_ERROR' && (e.status === undefined || e.status >= 500));
+  return { code: e.code === 'GITHUB_ERROR' && !retryable ? 'GITHUB_REJECTED' : e.code, message: e.message, retryable, ...(e.retryAfterSeconds ? { retryAfterSeconds: e.retryAfterSeconds } : {}) };
 }
 
 /** The organisation's issue types, and a label for each kind that may have none. */
