@@ -1,6 +1,7 @@
 import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import type { PatchOp } from './ado-client.js';
 import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
+import { coveredSections } from '../project-tools/covered.js';
 import { PLATFORM_FIELDS, toolPriority, type MappedField, type PriorityMapping, type SyncedStage, type TypeMapping } from '../project-tools/mapping.js';
 
 /**
@@ -69,6 +70,13 @@ function section(item: ApprovedItem, key: string) {
   return key === 'statement' ? body : `<h3>${escapeHtml(label(item.language, item.stage, key))}</h3>${body}`;
 }
 
+/** F21.2: requirements and use cases, their numbers in bold. */
+function shown(item: ApprovedItem) {
+  return coveredSections(item.stage, item.language, item.covered)
+    .map((s) => `<h3>${escapeHtml(s.title)}</h3>${ul([...s.lines.map((l) => `<b>${escapeHtml(l.number)}</b>${escapeHtml(l.text).replace(/\r?\n/g, '<br>')}`), ...(s.more ? [escapeHtml(s.more)] : [])])}`)
+    .join('');
+}
+
 function acceptance(item: ApprovedItem) {
   if (item.stage === 'feature') return ul(strings(item.data.acceptance_conditions).map(text));
   if (item.stage !== 'user_story' || !Array.isArray(item.data.acceptance_criteria)) return '';
@@ -92,7 +100,7 @@ export function platformValues(item: ApprovedItem, itemLink: string): PlatformVa
   const value = item.stage === 'epic' && typeof item.data.value_score === 'number' ? item.data.value_score : null;
   return {
     title: item.title.slice(0, 255),
-    description: DESCRIPTION[item.stage].map((k) => section(item, k)).join('') + footer,
+    description: DESCRIPTION[item.stage].map((k) => section(item, k)).join('') + shown(item) + footer,
     acceptance_criteria: acceptance(item),
     // Priority 1 to 4 is the same scale in both (US-606).
     priority: priority >= 1 && priority <= 4 ? priority : null,

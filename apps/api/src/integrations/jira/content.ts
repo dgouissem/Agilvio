@@ -1,5 +1,6 @@
 import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
+import { coveredSections } from '../project-tools/covered.js';
 import { bulletList, doc, EM, heading, inline, linkTo, paragraph, STRONG, type AdfDoc, type AdfNode } from './adf.js';
 
 /**
@@ -77,6 +78,14 @@ function section(item: ApprovedItem, key: string): AdfNode[] {
   return body.length ? [heading(3, LABELS_V1[item.language].forms[item.stage]?.fields[key]?.label ?? key), ...body] : [];
 }
 
+/** F21.2: requirements and use cases, their numbers in bold. */
+function shown(item: ApprovedItem): AdfNode[] {
+  return coveredSections(item.stage, item.language, item.covered).flatMap((s) => {
+    const lines = s.lines.map((l) => [...inline(l.number, [STRONG]), ...inline(l.text)]);
+    return [heading(3, s.title), bulletList(s.more ? [...lines, inline(s.more)] : lines)];
+  });
+}
+
 /** Jira labels hold no spaces and at most 255 characters. */
 export const jiraLabel = (s: string) => s.trim().replace(/\s+/g, '-').slice(0, 255);
 
@@ -89,7 +98,7 @@ export function jiraContent(item: ApprovedItem, itemLink: string, epicCode?: str
   const priority = Number(str(item.data.priority));
   return {
     summary: item.title.replace(/\s+/g, ' ').trim().slice(0, 255),
-    description: doc([...SECTIONS[item.stage].flatMap((key) => section(item, key)), paragraph(inline(footer, [EM, linkTo(itemLink)]))]),
+    description: doc([...SECTIONS[item.stage].flatMap((key) => section(item, key)), ...shown(item), paragraph(inline(footer, [EM, linkTo(itemLink)]))]),
     labels: [...new Set([identityTag(item.id), item.code, ...(epicCode ? [epicCode] : []), ...item.tags].map(jiraLabel).filter(Boolean))],
     priority: priority >= 1 && priority <= 4 ? priority : null,
   };

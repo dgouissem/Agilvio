@@ -10,7 +10,7 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
-import { byAskedId, toRead, type Changed } from './changes.js';
+import { byAskedId, sameValue, toRead, type Changed } from './changes.js';
 import { answerFailure, type Ticket, type ToolConnector, type ToolSession } from './connector.js';
 import { mappingForJob, ticketType, ToolConnectors, type ProjectMapping } from './connectors.js';
 import { ToolDefectsService } from './defects.service.js';
@@ -357,10 +357,4 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
       });
     });
   }
-}
-
-/** The same value, whatever the tool did to its spacing or markup. */
-function sameValue(connector: ToolConnector, sent: unknown, now: unknown) {
-  if (typeof sent === 'number' || typeof now === 'number') return Number(sent) === Number(now);
-  return connector.plainText(sent) === connector.plainText(now);
 }
