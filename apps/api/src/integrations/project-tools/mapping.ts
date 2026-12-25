@@ -73,6 +73,8 @@ export interface ToolProjectDetails {
   process: string | null;
   processName: string | null;
   areas: string[];
+  /** US-2002: boards the tickets can also be placed on. Left out: the tool has none apart from its projects; null: they cannot be read. */
+  boards?: { id: string; name: string }[] | null;
   ticketTypes: TicketType[];
   /** The tool's own priorities, highest first. */
   priorities: { id: string; name: string }[];
@@ -90,17 +92,19 @@ export interface ToolProjectDetails {
   readyMade: boolean;
 }
 
-export type ProblemCode = 'TYPE_NOT_FOUND' | 'FIELD_NOT_FOUND' | 'FIELD_REQUIRED' | 'FIELD_TWICE' | 'NOT_MAPPED' | 'PRIORITY_NOT_FOUND' | 'AREA_NOT_FOUND' | 'WRONG_LEVEL' | 'FIELDS_UNFILLED';
+export type ProblemCode = 'TYPE_NOT_FOUND' | 'FIELD_NOT_FOUND' | 'FIELD_REQUIRED' | 'FIELD_TWICE' | 'NOT_MAPPED' | 'PRIORITY_NOT_FOUND' | 'AREA_NOT_FOUND' | 'BOARD_NOT_FOUND' | 'WRONG_LEVEL' | 'FIELDS_UNFILLED';
 
 export interface MappingCheck {
   /** Problems that stop the mapping from being saved. "task" and "bug": the types tasks (US-1105) and QA defects (US-1505) become. */
-  errors: { stage: SyncedStage | 'task' | 'bug' | 'priority' | 'area'; field: MappedField | Priority | null; code: ProblemCode; /** FIELDS_UNFILLED: which. */ names?: string }[];
+  errors: { stage: SyncedStage | 'task' | 'bug' | 'priority' | 'area' | 'board'; field: MappedField | Priority | null; code: ProblemCode; /** FIELDS_UNFILLED: which. */ names?: string }[];
   /** Fields that will not be synced. */
   warnings: { stage: SyncedStage; field: MappedField; code: ProblemCode }[];
 }
 
 export interface MappingDraft {
   area: string | null;
+  /** Null: none is used. */
+  board?: string | null;
   types: ProjectTypes;
   priorities: PriorityMapping;
   taskType: string | null;
@@ -114,7 +118,7 @@ export const typeNamed = (types: TicketType[], name: string | null) => (name ? t
  * required field (title, state) is an error; a missing optional field is
  * left out of the sync with a warning.
  */
-export function checkMapping(draft: MappingDraft, details: Pick<ToolProjectDetails, 'ticketTypes' | 'areas' | 'priorities' | 'inDescription' | 'labelStages'>): MappingCheck {
+export function checkMapping(draft: MappingDraft, details: Pick<ToolProjectDetails, 'ticketTypes' | 'areas' | 'boards' | 'priorities' | 'inDescription' | 'labelStages'>): MappingCheck {
   const check: MappingCheck = { errors: [], warnings: [] };
   let sendsPriority = false;
   for (const stage of SYNCED_STAGES) {
@@ -170,5 +174,6 @@ export function checkMapping(draft: MappingDraft, details: Pick<ToolProjectDetai
     if (mine !== undefined && theirs !== undefined && mine !== theirs - steps) check.errors.push({ stage, field: null, code: 'WRONG_LEVEL' });
   }
   if (details.areas.length && !details.areas.some((a) => a.toLowerCase() === (draft.area ?? '').toLowerCase())) check.errors.push({ stage: 'area', field: null, code: 'AREA_NOT_FOUND' });
+  if (draft.board && !details.boards?.some((b) => b.id === draft.board)) check.errors.push({ stage: 'board', field: null, code: 'BOARD_NOT_FOUND' });
   return check;
 }

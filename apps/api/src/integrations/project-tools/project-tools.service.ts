@@ -20,6 +20,9 @@ export type ToolState = 'connected' | 'needs_attention' | 'not_connected';
 /** Failures that mean the connection itself has a problem, not one item. */
 const CONNECTION_PROBLEM = [{ errorCode: 'SECRET_MISSING' }, { errorCode: { endsWith: '_SIGN_IN_FAILED' } }, { errorCode: { endsWith: '_APPROVAL_NEEDED' } }, { errorCode: { endsWith: '_NO_ACCESS' } }];
 
+/** Tools the platform signs in to with its own key, so the company has none stored. */
+const NO_SECRET: ProjectTool[] = ['github_issues'];
+
 /** Shown on the sync page in the person's language. */
 export const TOOL_CHANGED_NOTE = 'TOOL_CHANGED';
 
@@ -104,7 +107,7 @@ export class ProjectToolsService {
       const c = available ? connections.find((x) => x.kind === tool && x.status === 'active') : undefined;
       // A failed send counts until a later test succeeds.
       const failedSince = Boolean(c && lastProblem && !(c.lastTestOk && c.lastTestedAt && c.lastTestedAt > lastProblem));
-      const state: ToolState = !c ? 'not_connected' : !c.secretRef || c.lastTestOk === false || failedSince ? 'needs_attention' : 'connected';
+      const state: ToolState = !c ? 'not_connected' : (!c.secretRef && !NO_SECRET.includes(tool)) || c.lastTestOk === false || failedSince ? 'needs_attention' : 'connected';
       return { tool, available, sends: this.connectors.sends(tool), state };
     });
   }

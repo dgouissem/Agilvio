@@ -7,6 +7,7 @@ import { Ctx, type TenantContext } from '../../common/request-context.js';
 import { TenantGuard } from '../../tenancy/tenant.guard.js';
 import { GitHubService } from './github.service.js';
 import { GitHubPublishService } from './publish.service.js';
+import { GitHubIssuesService } from './issues.service.js';
 import { CodeLinksService } from './code-links.service.js';
 
 /** GitHub connection (US-701) and a project's repository and folder (US-702). */
@@ -16,6 +17,7 @@ export class GitHubController {
     private readonly github: GitHubService,
     private readonly publishing: GitHubPublishService,
     private readonly code: CodeLinksService,
+    private readonly issues: GitHubIssuesService,
   ) {}
 
   /**
@@ -81,6 +83,30 @@ export class GitHubController {
   @Requires({ on: 'tenant', action: 'administer' })
   disconnect(@Ctx() ctx: TenantContext) {
     return this.github.disconnect(ctx);
+  }
+
+  /** US-2001: whether the company plans its work in GitHub Issues. */
+  @Get('tenant/github/issues')
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'tenant', action: 'administer' })
+  issuesState(@Ctx() ctx: TenantContext) {
+    return this.issues.state(ctx);
+  }
+
+  /** Looks up what the company approved on GitHub, and turns GitHub Issues on when it is enough. */
+  @Post('tenant/github/issues')
+  @HttpCode(200)
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'tenant', action: 'administer' })
+  issuesOn(@Ctx() ctx: TenantContext) {
+    return this.issues.turnOn(ctx);
+  }
+
+  @Delete('tenant/github/issues')
+  @UseGuards(TenantGuard, PermissionGuard)
+  @Requires({ on: 'tenant', action: 'administer' })
+  issuesOff(@Ctx() ctx: TenantContext) {
+    return this.issues.turnOff(ctx);
   }
 
   /** Decision Q4: pull request (default) or direct commit, for the whole company. */

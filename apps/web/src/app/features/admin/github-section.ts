@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -20,6 +20,8 @@ import { errorKey } from '../../core/projects.api';
 })
 export class GitHubSection {
   private readonly api = inject(GitHubApi);
+  /** The connection was made or removed: GitHub Issues depends on it. */
+  readonly changed = output<void>();
   protected readonly configured = signal(true);
   protected readonly connection = signal<GitHubConnection | null>(null);
   protected readonly repositories = signal<GitHubRepository[] | null>(null);
@@ -103,6 +105,7 @@ export class GitHubSection {
     await this.run(async () => {
       this.connection.set(await this.api.disconnect());
       this.repositories.set(null);
+      this.changed.emit();
       this.message.set({ kind: 'ok', key: 'github.connection.disconnected' });
     });
   }

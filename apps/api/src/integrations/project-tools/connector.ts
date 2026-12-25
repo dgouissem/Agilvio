@@ -38,6 +38,8 @@ export interface MappedProject {
   id: string;
   name: string;
   area: string | null;
+  /** US-2002: the board its tickets are also placed on. */
+  board?: string | null;
 }
 
 /** What the tool is in charge of (US-608); names only, never emails. */

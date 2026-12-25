@@ -23,6 +23,8 @@
         <p role="status" class="current">
           @if (m.area && m.processName) {
             {{ t('tickets.mapping.currentProcess', { project: m.externalProjectName, area: m.area, process: m.processName }) }}
+          } @else if (m.boardName) {
+            {{ t('tickets.mapping.currentBoard', { project: m.externalProjectName, board: m.boardName }) }}
           } @else {
             {{ t('tickets.mapping.current', { project: m.externalProjectName }) }}
           }
@@ -31,7 +33,7 @@
 
       <div class="pickers">
         <mat-form-field>
-          <mat-label>{{ t('tickets.mapping.toolProject', { tool }) }}</mat-label>
+          <mat-label>{{ s.tool === 'github_issues' ? t('tickets.mapping.repository') : t('tickets.mapping.toolProject', { tool }) }}</mat-label>
           <mat-select [value]="externalProjectId()" (selectionChange)="pick($event.value)">
             @for (p of toolProjects() ?? []; track p.id) {
               <mat-option [value]="p.id">{{ p.name }}</mat-option>
@@ -58,11 +60,33 @@
                 }
               </div>
             }
+            @if (d.boards?.length || m.board) {
+              <div class="area">
+                <mat-form-field subscriptSizing="dynamic">
+                  <mat-label>{{ t('tickets.mapping.board') }}</mat-label>
+                  <mat-select [value]="m.board ?? ''" (selectionChange)="set({ board: $event.value || null })">
+                    <mat-option value="">{{ t('tickets.mapping.noBoard') }}</mat-option>
+                    @if (boardGone(m.board)) {
+                      <mat-option [value]="m.board" disabled>{{ t('tickets.mapping.gone', { name: s.mapping?.boardName ?? m.board }) }}</mat-option>
+                    }
+                    @for (b of d.boards ?? []; track b.id) {
+                      <mat-option [value]="b.id">{{ b.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                @for (p of problems('board'); track p.code) {
+                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
+                }
+              </div>
+            }
           }
         }
       </div>
 
       @if (details(); as d) {
+        @if (d.boards !== undefined) {
+          <p class="hint">{{ t(d.boards === null ? 'tickets.mapping.boardsUnreadable' : d.boards.length ? 'tickets.mapping.boardHint' : 'tickets.mapping.noBoards') }}</p>
+        }
         @if (d.process) {
           <p role="status">
             <strong>{{ t('tickets.mapping.process', { name: d.processName }) }}</strong>
@@ -143,28 +167,30 @@
           </div>
           <p class="hint">{{ t('tickets.mapping.ownershipNote', { tool }) }}</p>
 
-          <h2>{{ t('tickets.mapping.priorities') }}</h2>
-          <p class="hint">{{ t('tickets.mapping.prioritiesHint', { tool }) }}</p>
-          <div class="pickers">
-            @for (n of priorities; track n) {
-              <div class="priority">
-                <mat-form-field subscriptSizing="dynamic">
-                  <mat-label>{{ t('choices.priority.' + n) }}</mat-label>
-                  <mat-select [value]="m.priorities[n]" (selectionChange)="setPriority(n, $event.value)">
-                    @if (priorityGone(m.priorities[n])) {
-                      <mat-option [value]="m.priorities[n]" disabled>{{ t('tickets.mapping.gone', { name: m.priorities[n] }) }}</mat-option>
-                    }
-                    @for (x of d.priorities; track x.id) {
-                      <mat-option [value]="x.id">{{ x.name }}</mat-option>
-                    }
-                  </mat-select>
-                </mat-form-field>
-                @for (p of problems('priority', n); track p.code) {
-                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
-                }
-              </div>
-            }
-          </div>
+          @if (d.priorities.length) {
+            <h2>{{ t('tickets.mapping.priorities') }}</h2>
+            <p class="hint">{{ t('tickets.mapping.prioritiesHint', { tool }) }}</p>
+            <div class="pickers">
+              @for (n of priorities; track n) {
+                <div class="priority">
+                  <mat-form-field subscriptSizing="dynamic">
+                    <mat-label>{{ t('choices.priority.' + n) }}</mat-label>
+                    <mat-select [value]="m.priorities[n]" (selectionChange)="setPriority(n, $event.value)">
+                      @if (priorityGone(m.priorities[n])) {
+                        <mat-option [value]="m.priorities[n]" disabled>{{ t('tickets.mapping.gone', { name: m.priorities[n] }) }}</mat-option>
+                      }
+                      @for (x of d.priorities; track x.id) {
+                        <mat-option [value]="x.id">{{ x.name }}</mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                  @for (p of problems('priority', n); track p.code) {
+                    <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          }
 
           <mat-form-field class="task-type">
             <mat-label>{{ t('tickets.mapping.taskType') }}</mat-label>

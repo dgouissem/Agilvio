@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="github-issues-heading">
+    <h2 id="github-issues-heading">{{ t('github.issues.title') }}</h2>
+    <p>{{ t('github.issues.intro') }}</p>
+    @if (state(); as s) {
+      @if (!s.approveUrl) {
+        <p role="status">{{ t('github.issues.connectFirst') }}</p>
+      } @else {
+        <p role="status">
+          <strong>{{ t(s.on ? 'github.issues.on' : 'github.issues.off') }}</strong>
+          @if (s.on && s.approved) {
+            · {{ t(s.boards ? 'github.issues.withBoards' : 'github.issues.withoutBoards') }}
+          }
+        </p>
+        @if (s.on && s.approved === false) {
+          <p class="error">{{ t('github.issues.takenBack') }}</p>
+        }
+        @if (!s.on || !s.approved || !s.boards) {
+          <h3>{{ t('github.issues.how') }}</h3>
+          <ol>
+            <li>{{ t('github.issues.step1') }}</li>
+            <li>{{ t('github.issues.step2') }}</li>
+          </ol>
+          <p class="hint">{{ t('github.issues.nothingElse') }}</p>
+        }
+        <div class="actions">
+          <a mat-stroked-button [href]="s.approveUrl" target="_blank" rel="noopener">{{ t('github.issues.open') }}</a>
+          @if (s.on) {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="turnOn()">{{ t('github.issues.check') }}</button>
+            <button mat-button type="button" [disabled]="busy()" (click)="turnOff()">{{ t('github.issues.turnOff') }}</button>
+          } @else {
+            <button mat-flat-button type="button" [disabled]="busy()" (click)="turnOn()">{{ t('github.issues.turnOn') }}</button>
+          }
+        </div>
+      }
+    }
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key) }}</p>
+    }
+  </section>
+</ng-container>

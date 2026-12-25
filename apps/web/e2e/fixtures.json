@@ -14709,6 +14709,12 @@
    "redirectUri": "http://localhost:8080/realms/delivery-platform/broker/entra-acme-bank/endpoint",
    "connection": null
   },
+  "/api/v1/tenant/github/issues": {
+   "on": true,
+   "approved": true,
+   "boards": true,
+   "approveUrl": "https://github.com/organizations/acme-bank/settings/installations/4242"
+  },
   "/api/v1/tenant/github/repositories": {
    "repositories": [
     {
@@ -15361,8 +15367,8 @@
     },
     {
      "tool": "github_issues",
-     "available": false,
-     "state": "not_connected",
+     "available": true,
+     "state": "connected",
      "sends": false
     }
    ]
@@ -15388,8 +15394,8 @@
     },
     {
      "tool": "github_issues",
-     "available": false,
-     "state": "not_connected",
+     "available": true,
+     "state": "connected",
      "mapped": false,
      "tickets": 0,
      "sends": false

@@ -28,6 +28,17 @@ export interface GitHubConnection {
   updatedAt: string;
 }
 
+/** US-2001: GitHub Issues as a project tool, on the same connection. */
+export interface GitHubIssuesState {
+  on: boolean;
+  /** Whether the permission is approved on GitHub; null: not looked up yet. */
+  approved: boolean | null;
+  /** The organisation's boards may be used too. */
+  boards: boolean | null;
+  /** Where an owner accepts the permissions; null: GitHub is not connected. */
+  approveUrl: string | null;
+}
+
 export type PublishMethod = 'pull_request' | 'direct';
 
 /** US-706: the item's file on GitHub and its last publish. */
@@ -122,6 +133,19 @@ export class GitHubApi {
 
   connection() {
     return firstValueFrom(this.http.get<{ configured: boolean; connection: GitHubConnection | null }>(`${this.api}/tenant/github`));
+  }
+
+  issuesState() {
+    return firstValueFrom(this.http.get<GitHubIssuesState>(`${this.api}/tenant/github/issues`));
+  }
+
+  /** Looks up what is approved on GitHub, and turns it on when that is enough. */
+  issuesOn() {
+    return firstValueFrom(this.http.post<GitHubIssuesState>(`${this.api}/tenant/github/issues`, {}));
+  }
+
+  issuesOff() {
+    return firstValueFrom(this.http.delete<GitHubIssuesState>(`${this.api}/tenant/github/issues`));
   }
 
   install() {

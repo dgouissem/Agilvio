@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GitHubError, type CiState, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubPull, type GitHubPullInfo, type GitHubRelease, type GitHubRepository } from './github-client.js';
+import { GitHubError, type CiState, type GitHubBoard, type GitHubClient, type GitHubFile, type GitHubInstallation, type GitHubIssueType, type GitHubPull, type GitHubPullInfo, type GitHubRelease, type GitHubRepository } from './github-client.js';
 
 /** A stand-in repository: branches point to commits, commits to trees (path to text). */
 export interface FakeRepo {
@@ -10,6 +10,10 @@ export interface FakeRepo {
   releases: (GitHubRelease & { body: string; target: string })[];
 }
 
+type FakeInstallation = Omit<GitHubInstallation, 'permissions'> & { permissions?: Record<string, string>; repos: GitHubRepository[]; issueTypes?: GitHubIssueType[]; boards?: GitHubBoard[]; noIssues?: string[] };
+/** What companies approved before GitHub Issues: enough to publish documents and link code. */
+const PUBLISHING = { metadata: 'read', contents: 'write', pull_requests: 'write', checks: 'read' };
+
 /**
  * A stand-in GitHub for tests and local development (GITHUB_API=fake).
  * Installation 4242 is "acme-bank" with three repositories, 5151 is
@@ -17,13 +21,17 @@ export interface FakeRepo {
  */
 export class FakeGitHubClient implements GitHubClient {
   readonly calls: { method: string; installationId?: number }[] = [];
-  installations = new Map<number, GitHubInstallation & { repos: GitHubRepository[] }>([
+  /** `issueTypes`, `boards` and `noIssues` (repositories with issues switched off): F20.1. */
+  installations = new Map<number, FakeInstallation>([
     [
       4242,
       {
         id: 4242,
         account: { login: 'acme-bank', type: 'Organization' },
         repositorySelection: 'selected',
+        permissions: { ...PUBLISHING, issues: 'write', organization_projects: 'write' },
+        issueTypes: [{ id: 1, name: 'Task' }, { id: 2, name: 'Bug' }, { id: 3, name: 'Feature' }],
+        boards: [{ number: 7, title: 'Mobile delivery' }],
         repos: [
           { id: 901, fullName: 'acme-bank/delivery-docs', defaultBranch: 'main', private: true },
           { id: 902, fullName: 'acme-bank/mobile-app', defaultBranch: 'main', private: true },
@@ -31,7 +39,7 @@ export class FakeGitHubClient implements GitHubClient {
         ],
       },
     ],
-    [5151, { id: 5151, account: { login: 'globex', type: 'Organization' }, repositorySelection: 'all', repos: [{ id: 951, fullName: 'globex/specs', defaultBranch: 'main', private: true }] }],
+    [5151, { id: 5151, account: { login: 'globex', type: 'Organization' }, repositorySelection: 'all', permissions: PUBLISHING, repos: [{ id: 951, fullName: 'globex/specs', defaultBranch: 'main', private: true }] }],
   ]);
 
   /** webOrigin: the stand-in "installs" at once and sends the admin straight back to the platform. */
@@ -67,7 +75,7 @@ export class FakeGitHubClient implements GitHubClient {
     this.calls.push({ method: 'installation', installationId });
     const i = this.installations.get(installationId);
     if (!i) throw new GitHubError('GITHUB_NOT_FOUND', 'Not found on GitHub (or the app cannot see it).', 404);
-    return { id: i.id, account: i.account, repositorySelection: i.repositorySelection };
+    return { id: i.id, account: i.account, repositorySelection: i.repositorySelection, permissions: { ...(i.permissions ?? PUBLISHING) } };
   }
 
   async repositories(installationId: number) {
@@ -282,6 +290,28 @@ export class FakeGitHubClient implements GitHubClient {
     const release = { id, tagName: input.tag, name: input.name, draft: true, url: `https://github.com/${repo}/releases/tag/untagged-${id}`, body: input.body, target: input.target };
     r.releases.push(release);
     return { id, tagName: release.tagName, name: release.name, draft: true, url: release.url };
+  }
+
+  // ----- F20.1 -----
+
+  private withRepo(method: string, repo: string, installationId: number) {
+    this.gitCall(method, repo, installationId);
+    return this.installations.get(installationId)!;
+  }
+
+  async takesIssues(installationId: number, repo: string) {
+    return !this.withRepo('takesIssues', repo, installationId).noIssues?.includes(repo);
+  }
+
+  async issueTypes(installationId: number, repo: string) {
+    return this.withRepo('issueTypes', repo, installationId).issueTypes ?? [];
+  }
+
+  async boards(installationId: number, organization: string) {
+    this.calls.push({ method: 'boards', installationId });
+    const i = this.installations.get(installationId);
+    if (i?.account.login !== organization || !i.permissions?.organization_projects) throw new GitHubError('GITHUB_NO_ACCESS', 'The app has no access to this.', 403);
+    return i.boards ?? [];
   }
 
   async deleteInstallation(installationId: number) {

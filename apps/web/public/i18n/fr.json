@@ -116,6 +116,7 @@
     "GITHUB_REPOSITORY_IN_USE": "Un projet utilise encore ce dépôt. Déplacez d'abord le projet.",
     "GITHUB_REPOSITORY_MISSING": "Un dépôt choisi n'est plus accessible à l'application. Ajoutez-le de nouveau sur GitHub ou retirez-le ici.",
     "GITHUB_REPOSITORY_NOT_ALLOWED": "Ce dépôt ne fait pas partie de ceux choisis par l'entreprise.",
+    "GITHUB_ISSUES_OFF": "Impossible de créer des tickets dans ce dépôt. Activez les « Issues » dans ses paramètres sur GitHub, ou choisissez un autre dépôt.",
     "GITHUB_FOLDER_IN_USE": "Un autre projet utilise déjà ce dossier, ou un dossier au-dessus ou en dessous.",
     "GITHUB_NOT_MAPPED": "Ce projet n'a pas encore de dépôt GitHub.",
     "GITHUB_PROMPTS_OFF": "La publication des instructions IA est désactivée pour ce projet.",
@@ -3225,7 +3226,8 @@
         "PRIORITY_NOT_FOUND": "Choisissez une priorité du projet.",
         "AREA_NOT_FOUND": "Cette zone n’existe pas dans le projet.",
         "WRONG_LEVEL": "Ce type n'est pas au bon niveau : une Feature va un niveau sous l'Epic, une story un niveau sous la Feature, une tâche un niveau sous sa story, et une anomalie au niveau de la story.",
-        "FIELDS_UNFILLED": "Ce type exige des champs que la plateforme ne peut pas remplir : {{names}}. Demandez à votre administrateur {{tool}} de les rendre facultatifs ou de leur donner une valeur par défaut, ou choisissez un autre type."
+        "FIELDS_UNFILLED": "Ce type exige des champs que la plateforme ne peut pas remplir : {{names}}. Demandez à votre administrateur {{tool}} de les rendre facultatifs ou de leur donner une valeur par défaut, ou choisissez un autre type.",
+        "BOARD_NOT_FOUND": "Ce tableau est fermé ou n’existe plus. Choisissez-en un autre, ou aucun."
       },
       "taskType": "Les tâches des plans de développement deviennent",
       "noTasks": "Non envoyées",
@@ -3245,7 +3247,14 @@
       "noProblems": "Aucun problème : vous pouvez enregistrer.",
       "asLabel": "Une étiquette sur ses Features",
       "noType": "Choisissez un type de ticket",
-      "inDescription": "Dans la description"
+      "inDescription": "Dans la description",
+      "repository": "Dépôt",
+      "board": "Tableau de projet (facultatif)",
+      "noBoard": "Aucun tableau",
+      "boardHint": "Les tickets sont aussi placés sur le tableau, si vous en choisissez un.",
+      "noBoards": "Votre organisation n’a aucun tableau de projet ouvert. Cela fonctionne aussi sans tableau.",
+      "boardsUnreadable": "Les tableaux de projet ne peuvent pas être lus : le droit manque, ou il s’agit d’un compte personnel. Cela fonctionne aussi sans tableau.",
+      "currentBoard": "Associé à {{project}}, sur le tableau {{board}}."
     },
     "owners": {
       "platform": "Plateforme"
@@ -3485,6 +3494,28 @@
         "direct": "Chaque version approuvée est enregistrée directement sur la branche du projet. À utiliser seulement si la branche autorise l'application à pousser."
       },
       "methodSaved": "Méthode de publication enregistrée."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Utilisez GitHub comme outil de planification de vos équipes : les Epics, Features et User Stories approuvés deviennent des tickets dans les dépôts choisis ci-dessus. C’est indépendant de la publication des documents.",
+      "connectFirst": "Connectez d’abord GitHub, dans la section ci-dessus.",
+      "on": "Activé",
+      "off": "Désactivé",
+      "withBoards": "tickets et tableaux de projet autorisés",
+      "withoutBoards": "tickets autorisés, tableaux de projet non disponibles",
+      "takenBack": "D’après GitHub, le droit sur les tickets n’est plus accordé. Rien n’est perdu : acceptez-le de nouveau, puis vérifiez.",
+      "how": "Comment l’activer",
+      "step1": "Sur GitHub, un propriétaire de votre organisation accepte les nouveaux droits : Issues, et Projects pour les tableaux. GitHub prévient les propriétaires et affiche la demande sur la page de l’application.",
+      "step2": "Revenez ici et vérifiez.",
+      "nothingElse": "Tant qu’ils ne sont pas acceptés, la publication des documents et les liens vers le code continuent comme aujourd’hui. Les tableaux ne sont utilisables qu’avec une organisation, pas avec un compte personnel.",
+      "open": "Ouvrir l’application sur GitHub",
+      "turnOn": "Vérifier et activer",
+      "check": "Vérifier les droits",
+      "turnOff": "Désactiver",
+      "turnedOn": "GitHub Issues est activé. Chaque projet peut maintenant le choisir comme outil.",
+      "checked": "Les droits sont en place.",
+      "turnedOff": "GitHub Issues est désactivé. Les réglages des projets sont conservés.",
+      "notApproved": "Le droit sur les tickets n’est pas encore accordé sur GitHub. Demandez à un propriétaire de votre organisation de l’accepter, puis vérifiez de nouveau."
     },
     "mapping": {
       "link": "Dépôt GitHub",

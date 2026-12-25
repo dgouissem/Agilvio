@@ -8,6 +8,7 @@ import type { AppConfig } from '../../config.js';
 import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG, GITHUB_CLIENT } from '../../tokens.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
+import { stopIssues } from './issues-switch.js';
 import { GitHubError, type GitHubClient, type GitHubRepository } from './github-client.js';
 
 const KIND = 'github';
@@ -71,6 +72,11 @@ const parse = <T>(schema: z.ZodType<T>, raw: unknown): T => {
 export function gitHubFailure(e: unknown): never {
   if (e instanceof GitHubError) throw new BadGatewayException({ code: e.code, message: e.message });
   throw e;
+}
+
+/** The installation's own page on GitHub, where an owner also accepts new permissions. */
+export function manageUrl(webUrl: string, s: Pick<GitHubSettings, 'account' | 'accountType' | 'installationId'>) {
+  return `${webUrl.replace(/\/$/, '')}/${s.accountType === 'Organization' ? `organizations/${encodeURIComponent(s.account)}/` : ''}settings/installations/${s.installationId}`;
 }
 
 /** The default home of a project's documents (US-702). */
@@ -168,6 +174,8 @@ export class GitHubService {
     };
     const row = await this.db.withTenant(ctx, async (tx) => {
       const data = { status: 'active', settings: settings as object, secretRef: null, updatedById: ctx.userId, lastTestedAt: null, lastTestOk: null, lastTestMessage: null };
+      // Its approval of issues belonged to the other installation.
+      if (before && before.installationId !== installation.id) await stopIssues(tx, this.audit, ctx);
       const saved = await (existing
         ? tx.integrationConnection.update({ where: { id: existing.id }, data })
         : tx.integrationConnection.create({ data: { ...data, tenantId: ctx.tenantId, kind: KIND, createdById: ctx.userId } })
@@ -220,8 +228,11 @@ export class GitHubService {
 
     const saved = await this.db.withTenant(ctx, async (tx) => {
       // A repository still used by a project stays until its project is moved.
-      const used = await tx.gitHubProjectMapping.findMany({ where: { repositoryId: { notIn: ids.map(BigInt) } }, select: { repositoryFullName: true, project: { select: { key: true } } } });
-      if (used.length) throw new ConflictException({ code: 'GITHUB_REPOSITORY_IN_USE', projects: used.map((u) => ({ key: u.project.key, repository: u.repositoryFullName })) });
+      const homes = await tx.gitHubProjectMapping.findMany({ where: { repositoryId: { notIn: ids.map(BigInt) } }, select: { repositoryFullName: true, project: { select: { key: true } } } });
+      // US-2002: also where a project's issues go now.
+      const issues = await tx.toolMapping.findMany({ where: { system: 'github_issues', project: { projectTool: 'github_issues' }, externalProjectId: { notIn: ids.map(String) } }, select: { externalProjectName: true, project: { select: { key: true } } } });
+      const used = [...homes.map((u) => ({ key: u.project.key, repository: u.repositoryFullName })), ...issues.map((u) => ({ key: u.project.key, repository: u.externalProjectName }))];
+      if (used.length) throw new ConflictException({ code: 'GITHUB_REPOSITORY_IN_USE', projects: used });
       const next: GitHubSettings = { ...settings, repositories };
       const updated = await tx.integrationConnection.update({ where: { id: row.id }, data: { settings: next as object, updatedById: ctx.userId } });
       const before = new Set(settings.repositories.map((r) => r.fullName));
@@ -290,6 +301,7 @@ export class GitHubService {
     const s = existing.settings as unknown as GitHubSettings;
     const row = await this.db.withTenant(ctx, async (tx) => {
       const saved = await tx.integrationConnection.update({ where: { id: existing.id }, data: { status: 'disconnected', updatedById: ctx.userId } });
+      await stopIssues(tx, this.audit, ctx);
       await this.audit.record(tx, {
         tenantId: ctx.tenantId,
         actorUserId: ctx.userId,
@@ -449,7 +461,7 @@ export class GitHubService {
       repositories: s.repositories,
       /** Decision Q4: pull_request (default) or direct. */
       publishMethod: (s as GitHubSettings & { publishMethod?: string }).publishMethod ?? 'pull_request',
-      manageUrl: `${this.config.GITHUB_WEB_URL.replace(/\/$/, '')}/${s.accountType === 'Organization' ? `organizations/${encodeURIComponent(s.account)}/` : ''}settings/installations/${s.installationId}`,
+      manageUrl: manageUrl(this.config.GITHUB_WEB_URL, s),
       lastTestedAt: row.lastTestedAt,
       lastTestOk: row.lastTestOk,
       lastTestMessage: row.lastTestMessage,
