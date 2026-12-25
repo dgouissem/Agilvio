@@ -13,13 +13,14 @@ import { HandoffSection } from './handoff-section';
 import { AzureDevOpsSection } from './azure-devops-section';
 import { ProjectToolsSection } from './project-tools-section';
 import { GitHubSection } from './github-section';
+import { JiraSection } from './jira-section';
 import { ListsSection } from './lists-section';
 import { SsoSection } from './sso-section';
 
 /** Tenant admin: product name, logo and default language (US-114), Microsoft sign-in (US-107) and AI help (US-503). */
 @Component({
   selector: 'app-settings-page',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective, ListsSection, SsoSection, AiSection, HandoffSection, AzureDevOpsSection, ProjectToolsSection, GitHubSection],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TranslocoDirective, ListsSection, SsoSection, AiSection, HandoffSection, AzureDevOpsSection, ProjectToolsSection, JiraSection, GitHubSection],
   templateUrl: './settings-page.html',
   styleUrl: './admin.scss',
 })

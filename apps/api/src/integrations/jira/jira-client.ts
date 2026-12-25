@@ -118,6 +118,9 @@ function retryAfter(res: Response): number | undefined {
   return Number.isFinite(seconds) ? Math.max(0, seconds) : undefined;
 }
 
+/** What connecting and mapping use; the stand-in for local development and tests has the same. */
+export type JiraApi = Pick<JiraClient, 'configured' | 'authorizeUrl' | 'exchangeCode' | 'refresh' | 'sites' | 'projects' | 'issueTypes' | 'fields' | 'priorities'>;
+
 /** Jira Cloud REST calls (version 3), signed in with the platform's OAuth 2.0 app. */
 export class JiraClient {
   constructor(private readonly config: AppConfig) {}
@@ -168,7 +171,7 @@ export class JiraClient {
   }
 
   async fields(target: JiraTarget, projectId: string, issueTypeId: string): Promise<JiraField[]> {
-    type Raw = { fieldId: string; name: string; required: boolean; hasDefaultValue?: boolean; schema?: { type?: string }; allowedValues?: { id?: string; name?: string; value?: string }[] };
+    type Raw = { fieldId: string; name: string; required: boolean; hasDefaultValue?: boolean; schema?: { type?: string; custom?: string }; allowedValues?: { id?: string; name?: string; value?: string }[] };
     const raw = await this.pages<Raw>(target, `/issue/createmeta/${numericId(projectId)}/issuetypes/${numericId(issueTypeId)}`, 'fields', 50);
     return raw.map((f) => ({
       id: f.fieldId,
@@ -176,8 +179,15 @@ export class JiraClient {
       required: f.required,
       hasDefault: Boolean(f.hasDefaultValue),
       type: f.schema?.type ?? 'any',
+      custom: f.schema?.custom ?? null,
       allowed: (f.allowedValues ?? []).filter((v) => v.id).map((v) => ({ id: v.id!, name: v.name ?? v.value ?? v.id! })),
     }));
+  }
+
+  /** The priorities a project uses, highest first. */
+  async priorities(target: JiraTarget, projectId: string): Promise<{ id: string; name: string }[]> {
+    const all = await this.pages<{ id: string; name: string }>(target, `/priority/search?projectId=${numericId(projectId)}`, 'values', 50);
+    return all.map(({ id, name }) => ({ id, name }));
   }
 
   async createIssue(target: JiraTarget, projectId: string, issueTypeId: string, input: JiraIssueInput): Promise<{ id: string; key: string }> {

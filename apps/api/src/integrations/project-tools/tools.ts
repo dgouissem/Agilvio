@@ -7,6 +7,9 @@ export type ProjectTool = (typeof PROJECT_TOOLS)[number];
 /** Product names, the same in every language. */
 export const TOOL_NAMES: Record<ProjectTool, string> = { azure_devops: 'Azure DevOps', jira: 'Jira', github_issues: 'GitHub Issues' };
 
+/** US-1902: the notification to company admins; only Jira's approval can run out. */
+export const APPROVAL_NEEDED = 'tool_approval_needed';
+
 /** The tool the project sends to; null: none. */
 export async function projectTool(tx: Tx, projectId: string) {
   const project = await tx.project.findFirst({ where: { id: projectId }, select: { projectTool: true } });

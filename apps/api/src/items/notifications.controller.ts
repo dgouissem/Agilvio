@@ -4,7 +4,7 @@ import { NOTIFICATION_KINDS } from '../notifications/email-templates.js';
 import { PermissionGuard } from '../access/permission.guard.js';
 import { NoPermissionNeeded, Requires } from '../access/requires.decorator.js';
 import { Ctx, type TenantContext } from '../common/request-context.js';
-import { toolsOfEdits } from '../integrations/project-tools/tools.js';
+import { APPROVAL_NEEDED, toolsOfEdits } from '../integrations/project-tools/tools.js';
 import { TenantDb, type Tx } from '../db/tenant-db.service.js';
 import { TenantGuard } from '../tenancy/tenant.guard.js';
 
@@ -54,7 +54,7 @@ export class NotificationsController {
             id: r.id,
             kind: r.kind,
             /** US-1807: the tool an edit was made in. */
-            tool: (r.kind === 'ado_edit' && r.itemId && tools.get(r.itemId)) || null,
+            tool: r.kind === APPROVAL_NEEDED ? 'jira' : (r.kind === 'ado_edit' && r.itemId && tools.get(r.itemId)) || null,
             actorName: names.get(r.actorId) ?? null,
             item: r.itemId ? (itemById.get(r.itemId) ?? null) : null,
             commentId: r.commentId,

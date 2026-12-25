@@ -128,9 +128,9 @@ const inTool = (tool: string | null) => asOwner((tx) => tx.project.update({ wher
 describe('US-1801 the company sees its tools', () => {
   it('lists every tool, and which ones can be connected today', async () => {
     expect(await companyTools()).toEqual([
-      { tool: 'azure_devops', available: true, state: 'not_connected' },
-      { tool: 'jira', available: false, state: 'not_connected' },
-      { tool: 'github_issues', available: false, state: 'not_connected' },
+      { tool: 'azure_devops', available: true, sends: true, state: 'not_connected' },
+      { tool: 'jira', available: true, sends: false, state: 'not_connected' },
+      { tool: 'github_issues', available: false, sends: false, state: 'not_connected' },
     ]);
   });
 
@@ -157,7 +157,7 @@ describe('US-1801 the company sees its tools', () => {
 
 describe('US-1802 a project sends to one tool', () => {
   it('chooses only a tool that is available and connected', async () => {
-    expect((await choose({ tool: 'jira' })).body.code).toBe('TOOL_NOT_AVAILABLE');
+    expect((await choose({ tool: 'github_issues' })).body.code).toBe('TOOL_NOT_AVAILABLE');
     expect((await choose({ tool: 'trello' })).status).toBe(400);
     expect((await http().put(`/api/v1/projects/${globex.projectIds[0]}/project-tool`).set(as(globexAdmin, globex.tenantId)).send({ tool: 'azure_devops' })).body.code).toBe('TOOL_NOT_CONNECTED');
     await http().put(toolUrl()).set(as(bea.token)).send({ tool: null }).expect(403);

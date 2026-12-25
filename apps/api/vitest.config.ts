@@ -23,6 +23,8 @@ export default defineConfig({
       SYNC_JOB_SECONDS: '0',
       GITHUB_API: 'fake',
       LINK_CHECK: 'fake',
+      JIRA_API: 'fake',
+      JIRA_KEY_CHECK_HOURS: '0',
       ADO_READ_BACK_SECONDS: '0',
       GITHUB_CODE_SCAN_SECONDS: '0',
       EMAIL_NOTIFICATION_MINUTES: '0',

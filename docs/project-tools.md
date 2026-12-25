@@ -12,7 +12,7 @@ Every project tool works the same way for the person using the platform: one map
 | The mapping, its checks and who is in charge of each value | What a project offers: types, fields, priorities, areas, and a suggested mapping |
 | Retries, "a person is needed", the audit log | Which of its errors is which failure |
 
-To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations.module.ts`, and make it pass the common tests. A tool can be chosen as soon as it has a connector; the services, the pages and the database do not change.
+To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations.module.ts`, and make it pass the common tests. A tool can be chosen as soon as it has a connector; the services, the pages and the database do not change. A connector marked `mapsOnly` can be connected and mapped, but nothing is queued for it and the project tool page says that sending comes later (Jira, until F19.2).
 
 **Common tests (US-1808).** `test/connector-contract.ts` runs the same 15 checks on every connector: nothing is created twice after a stop mid-job, retries only when the tool is busy or out of reach, a refused sign-in needs a person, each company keeps to itself, and so on. `connector-azure-devops.spec.ts` runs them on Azure DevOps, `connector-second-tool.spec.ts` on a made-up tool with ticket keys and named priorities and without areas, so that nothing shared quietly depends on Azure DevOps.
 
@@ -33,13 +33,15 @@ They replace `projects/:id/azure-devops…` and `projects/:id/items/:itemId/azur
 
 ## The mapping page (US-1804)
 
-It shows only what the tool's project really has. Every change is checked, and Save stays off while there is a problem: a missing type, title or state field, one field used twice, or a priority or area the project does not have. A value saved before that is gone from the tool is shown as "not in the project" and cannot be picked again.
+It shows only what the tool's project really has. Every change is checked, and Save stays off while there is a problem: a missing type, title or state field, one field used twice, or a priority or area the project does not have. For a tool with levels, such as Jira, a type on the wrong level is a problem too, and so are required fields that the platform cannot fill in: the page names them.
+
+A connector can say that a value has a fixed field (`fixedFields`), that a value is written in the description (`inDescription`), and that a stage may be a label instead of a ticket (`labelStages`). The type of such a stage is `null`, and the stage is never sent. A value saved before that is gone from the tool is shown as "not in the project" and cannot be picked again.
 
 Priorities 1 to 4 are mapped one by one to the tool's own (`tool_project_mappings.priorities`; empty means the tool's 1 to 4 are the same). Area and process show only for a tool that has them.
 
 ## Audit
 
-Events carry the tool in their details (`tool`), and the audit page says its name: `project.tool_mapped`, `project.tool_unmapped`, `project.tool_backfill`, `project.read_from_tool`, `item.sent_to_tool`, `item.updated_in_tool`, `item.linked_to_ticket`, `ticket_proposal.opened`, `.applied` and `.kept_approved`, `task_ticket.removed`, `plan.tasks_sent_to_tool`, `qa_validation.defects_sent_to_tool`, `release.tagged_in_tool`. Events from before keep their old codes (`item.sent_to_ado`…) and their labels.
+Connections use `integration.connected`, `.updated`, `.tested`, `.disconnected` and `.approval_needed`, with the tool as `kind`. Events carry the tool in their details (`tool`), and the audit page says its name: `project.tool_mapped`, `project.tool_unmapped`, `project.tool_backfill`, `project.read_from_tool`, `item.sent_to_tool`, `item.updated_in_tool`, `item.linked_to_ticket`, `ticket_proposal.opened`, `.applied` and `.kept_approved`, `task_ticket.removed`, `plan.tasks_sent_to_tool`, `qa_validation.defects_sent_to_tool`, `release.tagged_in_tool`. Events from before keep their old codes (`item.sent_to_ado`…) and their labels.
 
 ## Upgrading
 

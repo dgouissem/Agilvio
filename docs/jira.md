@@ -1,11 +1,14 @@
 # Jira Cloud (Epic 19)
 
-**State:** the parts below are built and tested against a stand-in server. Nothing in the API uses them yet, so no screen, address or company changes. Connecting a site (F19.1), sending (F19.2) and reading back (F19.3) plug them in as a connector (`docs/project-tools.md`). They have not been tried on a real Jira site.
+**State:** a company can connect its Jira Cloud site (US-1901), is told when it needs a new approval (US-1902), and can map a project to a Jira project (US-1903). **Nothing is sent to Jira or read back yet:** that comes with F19.2 and F19.3, and the project tool page says so. Everything is tested against a stand-in; it has not been tried on a real Jira site.
 
 All code is in `apps/api/src/integrations/jira/`.
 
 | File | What it does |
 | --- | --- |
+| `jira.service.ts`, `jira.controller.ts` | The company's connection: approve, choose a site, test, remove; notice a lost approval |
+| `connector.ts` | Jira as a project tool: projects, issue types, levels, required fields, suggested mapping |
+| `fake-jira-client.ts` | The stand-in (`JIRA_API=fake`) |
 | `jira-client.ts` | The Jira calls: approval address, keys, sites, projects, issue types, fields; create, update, read and find issues |
 | `jira-keys.ts` | Keeps and renews each company's keys (US-1902) |
 | `content.ts` | Turns an approved item into a Jira title, description and labels, in English or French (US-1905) |
@@ -20,9 +23,36 @@ One OAuth 2.0 (3LO) app serves the whole platform, registered in Atlassian's dev
 | --- | --- |
 | `JIRA_CLIENT_ID`, `JIRA_CLIENT_SECRET` | The app's client ID and secret. Without them Jira is not offered |
 | `JIRA_AUTH_URL`, `JIRA_API_URL` | `https://auth.atlassian.com` and `https://api.atlassian.com` |
+| `JIRA_API` | `live`, or `fake` for the stand-in; the API refuses to start with `fake` in production |
+| `JIRA_KEY_CHECK_HOURS` | How often each company's keys are used once (default 6; 0 is never) |
+| `API_PUBLIC_URL` | The app's callback address must be `<API_PUBLIC_URL>/api/v1/jira/callback` |
 | `JIRA_TIMEOUT_SECONDS` | Longest wait for one call (default 30) |
 
 Rights asked for: `read:jira-work`, `write:jira-work` and `offline_access`. The app acts with the rights of the person who approves it, so a company should use an account made for this.
+
+## Connecting a site (US-1901)
+
+1. A company admin presses *Connect Jira* in Company settings. `POST tenant/jira/authorize` gives Atlassian's address, with a signed state that holds the company, the person and an end time (30 minutes).
+2. The admin approves on Atlassian's page. Atlassian sends the browser to `GET jira/callback` on the API, which saves nothing and passes the answer to `/settings` as `jira_grant` and `jira_proof`. These names must not end in `code` or `state`: the web app's sign-in library removes such values from the address.
+3. The page, signed in, calls `POST tenant/jira/finish`. Only the same person in the same company is accepted, so nobody can be led to connect their Jira to another company.
+
+When the approval covers several sites, the admin chooses one (`PUT tenant/jira/site`). A new approval keeps the site already in use. While projects are mapped, the company cannot move to another site (`JIRA_SITE_IN_USE`): project numbers mean something else there.
+
+*Test* (`POST tenant/jira/test`) signs in and counts the visible projects. *Disconnect* (`DELETE tenant/jira`) removes the keys and keeps mappings and links. Erasing a company removes its keys too.
+
+## A new approval is needed (US-1902)
+
+Any call that Jira answers with "approval withdrawn or expired" marks the connection once: it shows as *Needs attention*, every company admin gets a notification and an email, and the audit log has `integration.approval_needed`. The check every few hours finds it even when nothing is sent, and its use of the keys stops them from running out after 90 days.
+
+A send that failed for this reason stays on the sync page. After the new approval (or after a site is chosen, or the company connects again) these sends are queued again by themselves, one per item version.
+
+## Mapping a project (US-1903)
+
+Issue types, their levels, fields, required fields and priorities are read from the Jira project. The suggestion follows decision Q1. When the project has a level above Epic, the platform's Epic uses it; the label is offered only when there is none.
+
+Jira puts an issue only under one exactly one level up, so the types are checked for that: Epic, Feature, story, task; a defect stands on the story's level. Required fields that neither the platform nor a default value fills in stop the mapping from being saved, by name, because Jira would refuse every issue. The Jira admin makes them optional or gives them a default value. **Not possible yet:** giving such a field a fixed value on the platform.
+
+Only the sprint and estimate fields are a choice, because they have another id on every site.
 
 ## Keys
 

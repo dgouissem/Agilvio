@@ -54,7 +54,7 @@
                   </mat-select>
                 </mat-form-field>
                 @for (p of problems('area'); track p.code) {
-                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
                 }
               </div>
             }
@@ -79,9 +79,12 @@
                   <th scope="col">{{ t('tickets.mapping.owner') }}</th>
                   @for (st of stages; track st) {
                     <th scope="col">
-                      <mat-form-field subscriptSizing="dynamic">
+                      <mat-form-field subscriptSizing="dynamic" floatLabel="always">
                         <mat-label>{{ t('items.stages.' + st) }}</mat-label>
-                        <mat-select [value]="m.types[st].type" (selectionChange)="setType(st, $event.value)">
+                        <mat-select [value]="m.types[st].type" [placeholder]="t(d.labelStages?.includes(st) ? 'tickets.mapping.asLabel' : 'tickets.mapping.noType')" (selectionChange)="setType(st, $event.value)">
+                          @if (d.labelStages?.includes(st)) {
+                            <mat-option [value]="null">{{ t('tickets.mapping.asLabel') }}</mat-option>
+                          }
                           @if (typeGone(m.types[st].type)) {
                             <mat-option [value]="m.types[st].type" disabled>{{ t('tickets.mapping.gone', { name: m.types[st].type }) }}</mat-option>
                           }
@@ -91,7 +94,7 @@
                         </mat-select>
                       </mat-form-field>
                       @for (p of problems(st); track p.code) {
-                        <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                        <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
                       }
                     </th>
                   }
@@ -104,22 +107,32 @@
                     <td><span class="owner" [class.tool]="f.owner === 'tool'">{{ f.owner === 'tool' ? tool : t('tickets.owners.platform') }}</span></td>
                     @for (st of stages; track st) {
                       <td>
-                        <mat-form-field subscriptSizing="dynamic">
-                          <mat-label>{{ t('tickets.mapping.toolField', { tool }) }}</mat-label>
-                          <mat-select [value]="m.types[st].fields[f.key] ?? ''" (selectionChange)="setField(st, f.key, $event.value)">
-                            @if (!f.required) {
-                              <mat-option value="">{{ t('tickets.mapping.notSynced') }}</mat-option>
-                            }
-                            @if (fieldGone(st, m.types[st].fields[f.key])) {
-                              <mat-option [value]="m.types[st].fields[f.key]" disabled>{{ t('tickets.mapping.gone', { name: m.types[st].fields[f.key] }) }}</mat-option>
-                            }
-                            @for (x of fieldsOf()[st]; track x.referenceName) {
-                              <mat-option [value]="x.referenceName">{{ x.name }} ({{ x.referenceName }})</mat-option>
-                            }
-                          </mat-select>
-                        </mat-form-field>
+                        @if (!m.types[st].type) {
+                          <span class="fixed">–</span>
+                        } @else if (d.inDescription?.includes(f.key)) {
+                          <span class="fixed">{{ t('tickets.mapping.inDescription') }}</span>
+                        } @else if (d.fixedFields?.includes(f.key)) {
+                          @if (fieldName(st, m.types[st].fields[f.key]); as name) {
+                            <span class="fixed">{{ name }}</span>
+                          }
+                        } @else {
+                          <mat-form-field subscriptSizing="dynamic">
+                            <mat-label>{{ t('tickets.mapping.toolField', { tool }) }}</mat-label>
+                            <mat-select [value]="m.types[st].fields[f.key] ?? ''" (selectionChange)="setField(st, f.key, $event.value)">
+                              @if (!f.required) {
+                                <mat-option value="">{{ t('tickets.mapping.notSynced') }}</mat-option>
+                              }
+                              @if (fieldGone(st, m.types[st].fields[f.key])) {
+                                <mat-option [value]="m.types[st].fields[f.key]" disabled>{{ t('tickets.mapping.gone', { name: m.types[st].fields[f.key] }) }}</mat-option>
+                              }
+                              @for (x of fieldsOf()[st]; track x.referenceName) {
+                                <mat-option [value]="x.referenceName">{{ x.name }} ({{ x.referenceName }})</mat-option>
+                              }
+                            </mat-select>
+                          </mat-form-field>
+                        }
                         @for (p of problems(st, f.key); track p.code) {
-                          <span class="problem" [class.error]="p.error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                          <span class="problem" [class.error]="p.error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
                         }
                       </td>
                     }
@@ -147,7 +160,7 @@
                   </mat-select>
                 </mat-form-field>
                 @for (p of problems('priority', n); track p.code) {
-                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</span>
+                  <span class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</span>
                 }
               </div>
             }
@@ -167,7 +180,7 @@
           </mat-form-field>
           <p class="hint">{{ t('tickets.mapping.taskTypeHint') }}</p>
           @for (p of problems('task'); track p.code) {
-            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</p>
+            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</p>
           }
           <mat-form-field class="task-type">
             <mat-label>{{ t('tickets.mapping.bugType') }}</mat-label>
@@ -183,7 +196,7 @@
           </mat-form-field>
           <p class="hint">{{ t('tickets.mapping.bugTypeHint') }}</p>
           @for (p of problems('bug'); track p.code) {
-            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code) }}</p>
+            <p class="problem error">{{ t('tickets.mapping.problems.' + p.code, { names: p.names ?? '', tool }) }}</p>
           }
 
           <p role="status" class="summary" [class.error]="!checking() && check()?.errors?.length">

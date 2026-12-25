@@ -5,6 +5,7 @@ import { TOOL_CONNECTORS } from '../../tokens.js';
 import { SyncError } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import type { ToolConnector } from './connector.js';
+import { isSynced, type ProjectTypes } from './mapping.js';
 import { currentMapping, type ProjectTool } from './tools.js';
 
 /** The connectors the platform has; a tool without one cannot be connected yet. */
@@ -22,6 +23,17 @@ export class ToolConnectors {
     return found;
   }
 
+  /** Whether the platform sends to the tool, not only maps projects to it. */
+  sends(tool: ProjectTool) {
+    return this.has(tool) && !this.get(tool).mapsOnly;
+  }
+
+  /** The project's mapping, when it can send now. */
+  async readyToSend(tx: Tx, projectId: string) {
+    const mapping = await currentMapping(tx, projectId);
+    return mapping?.connection.status === 'active' && this.sends(mapping.tool) ? mapping : null;
+  }
+
   /** Signs in to the tool's project of a mapping. */
   open(ctx: TenantContext, mapping: ProjectMapping) {
     return this.get(mapping.tool).open(ctx, { id: mapping.externalProjectId, name: mapping.externalProjectName, area: mapping.area });
@@ -30,17 +42,14 @@ export class ToolConnectors {
 
 export type ProjectMapping = NonNullable<Awaited<ReturnType<typeof currentMapping>>>;
 
+/** The ticket type a stage becomes; null: none. */
+export const ticketType = (mapping: Pick<ProjectMapping, 'types'>, stage: string) => (isSynced(stage) ? (mapping.types as unknown as ProjectTypes)[stage].type : null);
+
 /** For a sync job: the mapping of the project's tool, which it cannot run without. */
 export async function mappingForJob(tx: Tx, projectId: string) {
   const mapping = await currentMapping(tx, projectId);
   if (!mapping) throw new SyncError('NOT_MAPPED', 'The project is not mapped to a project of its tool.', false);
   return mapping;
-}
-
-/** The project sends to a connected tool. */
-export async function readyToSend(tx: Tx, projectId: string) {
-  const mapping = await currentMapping(tx, projectId);
-  return mapping?.connection.status === 'active' ? mapping : null;
 }
 
 /**
@@ -51,8 +60,9 @@ export async function readyToSend(tx: Tx, projectId: string) {
 export async function parentTicket(tx: Tx, ctx: TenantContext, mapping: ProjectMapping, itemId: string, why: Record<string, unknown>): Promise<string | 'queued' | null> {
   const ref = await tx.externalReference.findFirst({ where: { itemId, system: mapping.tool }, select: { externalId: true } });
   if (ref) return ref.externalId;
-  const approved = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved', item: { projectId: mapping.projectId } }, orderBy: { number: 'desc' }, select: { number: true } });
-  if (!approved) return null;
+  const approved = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved', item: { projectId: mapping.projectId } }, orderBy: { number: 'desc' }, select: { number: true, item: { select: { stage: true } } } });
+  // A stage that is only a label there has no ticket to go under.
+  if (!approved || !ticketType(mapping, approved.item.stage)) return null;
   await enqueueSyncJob(tx, ctx.tenantId, {
     projectId: mapping.projectId,
     itemId,

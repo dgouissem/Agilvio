@@ -43,8 +43,8 @@ describe('US-804 security review of the new connections', () => {
   it('refuses stand-ins and plain http in production', () => {
     const dev = loadConfig({ ...process.env, NODE_ENV: 'test' });
     expect(productionProblems(dev, 'test')).toEqual([]);
-    const risky = { ...dev, ADO_API: 'fake', GITHUB_API: 'fake', LINK_CHECK: 'fake', AI_PROVIDER: 'fake', SECRET_STORE: 'local', FILE_SCAN: 'skip', API_PUBLIC_URL: 'http://api.example' } as typeof dev;
-    expect(productionProblems(risky, 'production')).toEqual(['ADO_API=fake', 'GITHUB_API=fake', 'LINK_CHECK=fake', 'AI_PROVIDER=fake', 'SECRET_STORE=local', 'FILE_SCAN=skip', 'API_PUBLIC_URL must be https']);
+    const risky = { ...dev, ADO_API: 'fake', GITHUB_API: 'fake', JIRA_API: 'fake', LINK_CHECK: 'fake', AI_PROVIDER: 'fake', SECRET_STORE: 'local', FILE_SCAN: 'skip', API_PUBLIC_URL: 'http://api.example' } as typeof dev;
+    expect(productionProblems(risky, 'production')).toEqual(['ADO_API=fake', 'GITHUB_API=fake', 'JIRA_API=fake', 'LINK_CHECK=fake', 'AI_PROVIDER=fake', 'SECRET_STORE=local', 'FILE_SCAN=skip', 'API_PUBLIC_URL must be https']);
     expect(() => loadConfig({ ...process.env, NODE_ENV: 'production', GITHUB_API: 'fake' })).toThrow(/Not allowed in production: .*GITHUB_API=fake/);
   });
 

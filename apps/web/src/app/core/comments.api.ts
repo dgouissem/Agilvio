@@ -30,7 +30,7 @@ export interface NewComment {
 /** Something the person should know about (US-216: a mention). */
 export interface AppNotification {
   id: string;
-  kind: 'mention' | 'review_requested' | 'review_invited' | 'review_reminder' | 'item_approved' | 'item_changes_requested' | 'item_rejected' | 'ado_edit' | 'requirement_uncovered' | 'criterion_changed';
+  kind: 'mention' | 'review_requested' | 'review_invited' | 'review_reminder' | 'item_approved' | 'item_changes_requested' | 'item_rejected' | 'ado_edit' | 'requirement_uncovered' | 'criterion_changed' | 'tool_approval_needed';
   /** For ado_edit: the project tool the change was made in. */
   tool: ProjectTool | null;
   actorName: string | null;

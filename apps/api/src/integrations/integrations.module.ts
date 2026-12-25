@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TenancyModule } from '../tenancy/tenancy.module.js';
-import { ADO_CLIENT, APP_CONFIG, GITHUB_CLIENT, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../tokens.js';
+import { ADO_CLIENT, APP_CONFIG, GITHUB_CLIENT, JIRA_CLIENT, SECRET_STORE, SYNC_HANDLERS, TOOL_CONNECTORS } from '../tokens.js';
 import { SyncJobsController } from './sync/sync-jobs.controller.js';
 import { SyncJobsService } from './sync/sync-jobs.service.js';
 import type { AppConfig } from '../config.js';
@@ -9,6 +9,11 @@ import { FakeAdoClient } from './azure-devops/fake-ado-client.js';
 import { AzureDevOpsController } from './azure-devops/azure-devops.controller.js';
 import { AzureDevOpsService } from './azure-devops/azure-devops.service.js';
 import { AzureDevOpsConnector } from './azure-devops/connector.js';
+import { JiraConnector } from './jira/connector.js';
+import { FakeJiraClient } from './jira/fake-jira-client.js';
+import { JiraClient } from './jira/jira-client.js';
+import { JiraController } from './jira/jira.controller.js';
+import { JiraService } from './jira/jira.service.js';
 import { ToolConnectors } from './project-tools/connectors.js';
 import { ToolDefectsService } from './project-tools/defects.service.js';
 import { ToolMappingService } from './project-tools/mapping.service.js';
@@ -34,13 +39,15 @@ import { ListsService } from '../forms/lists.service.js';
 /** Connections to the delivery tools (Epics 6 and 7). */
 @Module({
   imports: [TenancyModule],
-  controllers: [ProjectToolsController, TicketsController, AzureDevOpsController, SyncJobsController, GitHubController],
+  controllers: [ProjectToolsController, TicketsController, AzureDevOpsController, JiraController, SyncJobsController, GitHubController],
   providers: [
     ProjectToolsService,
     AzureDevOpsService,
     AzureDevOpsConnector,
+    JiraService,
+    JiraConnector,
     // A new project tool is one more connector here (F18.2).
-    { provide: TOOL_CONNECTORS, inject: [AzureDevOpsConnector], useFactory: (azureDevOps: AzureDevOpsConnector): ToolConnector[] => [azureDevOps] },
+    { provide: TOOL_CONNECTORS, inject: [AzureDevOpsConnector, JiraConnector], useFactory: (...connectors: ToolConnector[]) => connectors },
     ToolConnectors,
     ToolMappingService,
     ToolSendService,
@@ -75,6 +82,11 @@ import { ListsService } from '../forms/lists.service.js';
       provide: ADO_CLIENT,
       inject: [APP_CONFIG],
       useFactory: (config: AppConfig) => (config.ADO_API === 'fake' ? new FakeAdoClient() : new HttpAdoClient(config)),
+    },
+    {
+      provide: JIRA_CLIENT,
+      inject: [APP_CONFIG],
+      useFactory: (config: AppConfig) => (config.JIRA_API === 'fake' ? new FakeJiraClient() : new JiraClient(config)),
     },
     {
       provide: GITHUB_CLIENT,

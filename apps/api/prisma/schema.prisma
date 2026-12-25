@@ -501,7 +501,7 @@ model Notification {
   userId     String    @map("user_id") @db.Uuid
   /// mention, review_requested, review_invited, review_reminder,
   /// item_approved, item_changes_requested, item_rejected, ado_edit,
-  /// requirement_uncovered or criterion_changed
+  /// requirement_uncovered, criterion_changed or tool_approval_needed
   kind       String
   actorId    String    @map("actor_id") @db.Uuid
   itemId     String?   @map("item_id") @db.Uuid
@@ -917,6 +917,7 @@ model IntegrationConnection {
   /// active | disconnected
   status          String
   /// azure_devops: { organizationUrl, authMethod, entraTenantId?, clientId? }
+  /// jira: { site: { id, name, url } | null, sites?, approvedAt, approvalNeededAt? }
   /// github: { installationId, account, accountType, repositorySelection, repositories: [{ id, fullName, defaultBranch, private }] }
   settings        Json
   secretRef       String?   @map("secret_ref")

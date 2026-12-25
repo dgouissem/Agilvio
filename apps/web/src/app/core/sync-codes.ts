@@ -16,6 +16,8 @@ const OTHERS = [
   'INTERNAL',
   'PARENT_NOT_SENT',
   'NO_ITEM',
+  'JIRA_APPROVAL_NEEDED',
+  'JIRA_CHOOSE_SITE',
 ] as const;
 /** GitHub publishing works with files, not tickets: these differ from the general texts. */
 const OWN_CODES = new Set(['GITHUB_NOT_FOUND', 'GITHUB_NOT_MAPPED']);
@@ -27,6 +29,8 @@ export function syncCodeKey(code: string | null): string {
   if (!code) return 'other';
   if (KNOWN.has(code) || OWN_CODES.has(code)) return code;
   if (code === 'GITHUB_NOT_CONNECTED') return 'NOT_CONNECTED';
+  // Busy is the general "was busy or had a problem".
+  if (code === 'JIRA_BUSY') return 'TOOL_ERROR';
   const general = code.replace(/^(ADO|JIRA|GITHUB_ISSUES|GITHUB)_/, 'TOOL_');
   return KNOWN.has(general) ? general : 'other';
 }

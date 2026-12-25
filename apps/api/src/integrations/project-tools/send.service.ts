@@ -10,7 +10,7 @@ import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import { identityTag, type ApprovedItem } from './connector.js';
-import { mappingForJob, parentNotSent, parentTicket, readyToSend, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
+import { mappingForJob, parentNotSent, parentTicket, ticketType, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
 import { ToolDefectsService } from './defects.service.js';
 import { isSynced, SYNCED_STAGES, type PriorityMapping, type ProjectTypes, type SyncedStage } from './mapping.js';
 import { ToolReleaseTagsService } from './release-tags.service.js';
@@ -50,7 +50,8 @@ export class ToolSendService {
     // US-1607: an approved release labels its items' tickets.
     if (item.stage === 'acceptance_release') return this.releaseTags.onApproved(tx, ctx, item, version);
     if (!isSynced(item.stage)) return null;
-    if (!(await readyToSend(tx, item.projectId))) return null;
+    const mapping = await this.connectors.readyToSend(tx, item.projectId);
+    if (!mapping || !ticketType(mapping, item.stage)) return null;
     return enqueueSyncJob(tx, ctx.tenantId, {
       projectId: item.projectId,
       itemId: item.id,
@@ -73,6 +74,9 @@ export class ToolSendService {
       return { mapping, item, version, ref };
     });
     if (!item || !isSynced(item.stage)) throw new SyncError('NO_ITEM', 'Items of this stage are not sent.', false);
+    const typeMapping = (mapping.types as unknown as ProjectTypes)[item.stage];
+    // The mapping changed: the stage is only a label there now.
+    if (!typeMapping.type) return { skipped: 'label' };
     // Reopened and not approved again, or never approved: nothing to send.
     if (!version) return { skipped: 'not_approved' };
     // A ticket moved to another project of the tool is not followed: a new one is made in the mapped project.
@@ -83,7 +87,6 @@ export class ToolSendService {
     }
 
     const session = await this.connectors.open(ctx, mapping);
-    const typeMapping = (mapping.types as unknown as ProjectTypes)[item.stage];
     const type = await session.type(typeMapping.type);
     if (!type) throw typeGone(mapping, typeMapping.type);
 
@@ -192,7 +195,7 @@ export class ToolSendService {
           },
         }),
         tx.syncJob.findFirst({ where: { itemId, projectId, kind: 'push_item' }, orderBy: { createdAt: 'desc' }, select: { status: true, errorCode: true, createdAt: true } }),
-        readyToSend(tx, projectId),
+        this.connectors.readyToSend(tx, projectId),
         // US-609: an edit made in the tool, waiting for the owner.
         tx.toolProposal.findMany({
           where: { itemId, projectId, status: 'open' },
@@ -287,8 +290,9 @@ export class ToolSendService {
     const mapping = await currentMapping(tx, projectId);
     if (!mapping) throw new ConflictException({ code: 'MAPPING_REQUIRED' });
     if (mapping.connection.status !== 'active') throw new ConflictException({ code: 'NOT_CONNECTED' });
+    if (!this.connectors.sends(mapping.tool)) throw new ConflictException({ code: 'TOOL_NOT_SENDING' });
     const items = await tx.item.findMany({
-      where: { projectId, stage: { in: [...SYNCED_STAGES] }, versions: { some: { status: 'approved' } } },
+      where: { projectId, stage: { in: SYNCED_STAGES.filter((s) => ticketType(mapping, s)) }, versions: { some: { status: 'approved' } } },
       select: {
         id: true,
         code: true,

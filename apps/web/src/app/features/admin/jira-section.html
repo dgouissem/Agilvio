@@ -1,0 +1,60 @@
+<ng-container *transloco="let t">
+  <section class="ai" aria-labelledby="jira-heading">
+    <h2 id="jira-heading">{{ t('jira.connection.title') }}</h2>
+    <p>{{ t('jira.connection.intro') }}</p>
+    @if (finishing()) {
+      <p role="status">{{ t('jira.connection.finishing') }}</p>
+    } @else if (!configured()) {
+      <p role="status">{{ t('jira.connection.notConfigured') }}</p>
+    } @else {
+      @let c = connection();
+      @if (c) {
+        <p role="status">
+          <strong>{{ t('jira.connection.status.' + (c.approvalNeeded ? 'attention' : c.status)) }}</strong>
+          @if (c.site; as s) {
+            · {{ t('jira.connection.site', { name: s.name, url: s.url }) }}
+          }
+          @if (c.status === 'active' && c.site && c.lastTestedAt) {
+            · {{ t(c.lastTestOk ? 'jira.connection.lastTestOk' : 'jira.connection.lastTestFailed', { when: (c.lastTestedAt | date: 'short') }) }}
+          }
+        </p>
+        @if (c.approvalNeeded) {
+          <p role="alert" class="error">{{ t('jira.connection.approvalNeeded') }}</p>
+        }
+        @if (c.status === 'active' && !c.site) {
+          <p role="alert">{{ t('jira.connection.chooseSite') }}</p>
+          <mat-form-field>
+            <mat-label>{{ t('jira.connection.siteLabel') }}</mat-label>
+            <mat-select [value]="siteId()" (selectionChange)="siteId.set($event.value)">
+              @for (s of c.sites; track s.id) {
+                <mat-option [value]="s.id">{{ s.name }} ({{ s.url }})</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+      }
+      <p class="hint">{{ t('jira.connection.account') }}</p>
+      <div class="actions">
+        @if (c?.status !== 'active') {
+          <button mat-flat-button type="button" [disabled]="busy()" (click)="connect()">{{ t('jira.connection.connect') }}</button>
+        } @else {
+          @if (!c?.site) {
+            <button mat-flat-button type="button" [disabled]="busy() || !siteId()" (click)="chooseSite()">{{ t('jira.connection.saveSite') }}</button>
+          } @else if (c?.approvalNeeded) {
+            <button mat-flat-button type="button" [disabled]="busy()" (click)="connect()">{{ t('jira.connection.approveAgain') }}</button>
+          }
+          @if (c?.site) {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="test()">{{ t('jira.connection.test') }}</button>
+          }
+          @if (!c?.approvalNeeded) {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="connect()">{{ t('jira.connection.approveAgain') }}</button>
+          }
+          <button mat-button type="button" [disabled]="busy()" (click)="disconnect()">{{ t('jira.connection.disconnect') }}</button>
+        }
+      </div>
+    }
+    @if (message(); as m) {
+      <p [attr.role]="m.kind === 'error' ? 'alert' : 'status'" [class.error]="m.kind === 'error'">{{ t(m.key, m.params ?? {}) }}</p>
+    }
+  </section>
+</ng-container>
