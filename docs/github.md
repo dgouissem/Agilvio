@@ -181,7 +181,7 @@ Every read asks for up to 50 issues in one GraphQL call. The state shown is the 
 
 The search for code (*Found by the item code*) also asks GitHub which pull requests are linked to the items' issues, by "Closes #12" or by hand in the issue's *Development* box. They appear in the item's Code panel as *Linked to its issue on GitHub*, with their CI result, whatever their branch is called. Only those in repositories the company allows are shown. A project that has issues but no repository for its documents is searched too, in the repository of its issues. A link taken off on GitHub stays in the panel until a person removes it there.
 
-Not tried yet against a real GitHub organisation (US-2203). The GraphQL question was checked against GitHub's published schema.
+Not tried yet against a real GitHub organisation (US-2203, `docs/try-the-project-tools.md`). The GraphQL question was checked against GitHub's published schema.
 
 ## Local development
 

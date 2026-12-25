@@ -201,7 +201,7 @@ describe('F20.2 the calls for issues', () => {
   };
   const issue = {
     number: 1, fullDatabaseId: '901', title: 'T', body: 'B', state: 'OPEN', updatedAt: '2026-12-25T06:00:00Z', issueType: { name: 'Feature' },
-    labels: { nodes: [{ name: 'team' }] }, assignees: { nodes: [{ login: 'dana', name: 'Dana Developer' }, { login: 'sam', name: null }] },
+    labels: { nodes: [{ name: 'team' }] }, assignees: { nodes: [{ login: 'dana', name: 'Dana Developer' }, { login: 'sam', name: 'sam@example.com' }] },
     parent: { number: 9, repository: { nameWithOwner: 'Acme/App' } }, lastEditedAt: '2026-12-24T00:00:00Z', editor: { login: 'sam' },
     renamed: { nodes: [{ createdAt: '2026-12-25T00:00:00Z', actor: { login: 'dana', name: 'Dana Developer' } }] },
     projectItems: { nodes: [{ project: { number: 7 }, fieldValueByName: { name: 'Doing' } }, null] },

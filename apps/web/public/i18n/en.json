@@ -2818,7 +2818,7 @@
     "title": "Help",
     "nav": "Help",
     "intro": "How the platform works, what each stage asks for, and who does what. Each form also shows help next to every field, and an example for the fields you type into.",
-    "lifecycleTitle": "The nine stages",
+    "lifecycleTitle": "The twelve stages",
     "lifecycle": "Work flows from a business request to an Epic, its Features, their functional specifications and the user stories. Then each Feature gets its UX/UI design, its technical specification and its test strategy, and each user story its development plan. Each approved plan gets an implementation record, each approved test strategy its test runs (QA validation), and Features whose test runs are approved go out together in a release. Each item has its own form, versions, reviews and approval. An item can start only from an approved parent.",
     "guideTitle": "Guide: {{stage}}",
     "purpose": "What it is",
@@ -2858,7 +2858,7 @@
     },
     "tools": {
       "title": "Connected tools",
-      "intro": "The AI assistant, Azure DevOps and GitHub. A tenant admin turns each one on for the company, and a project admin for the project.",
+      "intro": "The AI assistant, the project tool your teams plan their work in, and GitHub for documents and code. A tenant admin turns each one on for the company, and a project admin for the project.",
       "ai": {
         "title": "AI assistant",
         "p1": "The assistant suggests text for a field, improves or completes what you wrote, translates, and points out what is missing, vague or contradictory. It never changes a form by itself: you accept, edit or reject each suggestion.",
@@ -2867,16 +2867,45 @@
         "p4": "An admin can turn the assistant off for the company or for one project.",
         "p5": "Example: on a Feature, ask for acceptance criteria. The assistant proposes \"Given a customer with a valid ID, when they scan it, then the fields are filled in\". You keep it, reword it, or discard it."
       },
+      "projectTool": {
+        "title": "Project tools: what they have in common",
+        "p1": "The company can connect Azure DevOps, Jira Cloud and GitHub Issues. Each project then sends to one of them. To set it up: a company admin connects the tool in Company settings, a project admin chooses it on the project’s Project tool page, then says where the items go there.",
+        "p2": "What goes out: approved Epics, Features and user stories, the tasks of approved development plans, and QA defects. A story’s ticket also shows the requirements and use cases it covers. Drafts are never sent.",
+        "p3": "What comes back every few minutes: the state, the person assigned and, where the tool has them, the sprint and the effort. They show on the item and the dashboard.",
+        "p4": "If someone changes approved text in the tool, the item’s owner gets a proposal: apply it as a new version, which needs approval, or keep the approved text, which is sent back.",
+        "p5": "Items approved before the project was mapped are not sent by themselves: a project admin previews and sends them from the sync status page. A ticket the team already has can be linked to an item instead of making a new one.",
+        "p6": "If a send fails, the sync status page says why and how to fix it, with a Retry button for project admins. When a tool is busy, the platform tries again by itself.",
+        "p7": "Disconnecting a tool or changing to another deletes nothing there: the tickets stay, but they are no longer updated."
+      },
       "ado": {
         "title": "Azure DevOps",
-        "p1": "When an Epic, Feature or user story is approved, it goes to the project’s Azure DevOps project as a work item. A new approval updates the same work item.",
-        "p2": "The platform owns the approved content (title, description, acceptance criteria, priority). Azure DevOps owns the work: board state, sprint, assignee, effort. Those come back every few minutes and show on the item and the dashboard.",
-        "p3": "If someone changes approved content in Azure DevOps, the item owner gets a proposal: apply it as a new version, which needs approval, or keep the approved text, which is sent back.",
-        "p4": "If a send fails, the sync status page says why and how to fix it, with a Retry button for project admins.",
-        "p5": "Example: the Feature \"Scan ID card\" is approved and becomes work item 1234. The team moves it to Active in sprint 12: the item page shows Active, sprint 12."
+        "p1": "Connect: a company admin enters the organisation’s address and a sign-in made for the platform in Company settings, then tests it. The secret is kept in a key vault and never shown again.",
+        "p2": "Map: choose the Azure DevOps project, its area, and the work item type of each stage. For the Agile and Scrum processes this is filled in already.",
+        "p3": "An approved item becomes a work item under its parent’s. A new approval updates the same work item. Plan tasks become Tasks under the story, and QA defects become Bugs.",
+        "p4": "The platform is in charge of the approved content (title, description, acceptance criteria, priority). Azure DevOps is in charge of the work: board state, sprint, assignee, effort.",
+        "p5": "A task or defect that is dropped is marked in Azure DevOps, never deleted.",
+        "p6": "Example: the Feature \"Scan ID card\" is approved and becomes work item 1234. The team moves it to Active in sprint 12: the item page shows Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Connect: a company admin presses Connect Jira in Company settings and approves the platform on Atlassian’s own page. No password is typed here. Use a Jira account made for this: the platform can do in Jira what that account can do.",
+        "p2": "Map: choose the Jira project. A Feature becomes a Jira Epic and a user story a Jira Story under it. The platform’s Epic is a label on its Features, or an issue of its own if your Jira has a level above Epic.",
+        "p3": "Plan tasks become sub-tasks of the story. QA defects become bugs linked to the story, because Jira puts bugs beside stories. Acceptance criteria are in the description.",
+        "p4": "If Jira requires a field the platform cannot fill in, the mapping page names it. Your Jira admin makes it optional or gives it a default value.",
+        "p5": "If Jira asks for a new approval, the company’s admins get a notification. Approve again in Company settings: what was waiting is then sent.",
+        "p6": "Example: the Feature \"Scan ID card\" becomes the Jira Epic MOB-12, and its story \"Upload my ID card\" the Story MOB-13 under it. When the team moves MOB-13 to Done, the story shows Done here."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Connect: the company first connects GitHub. An owner of the GitHub organisation then accepts the extra permissions on GitHub, and a company admin presses Check and turn on in Company settings. Publishing documents works without this.",
+        "p2": "Map: choose one of the repositories the company allows and, if you use one, a project board. Issues in a public repository can be read by anyone on the internet: use a private one.",
+        "p3": "An approved item becomes an issue, linked as a sub-issue of its parent’s. It gets your organisation’s issue type, or a label where there is none. Priority and acceptance criteria are in its text.",
+        "p4": "Plan tasks and QA defects are sub-issues of their story. A task dropped from the plan is closed as not planned, never deleted.",
+        "p5": "The item shows the board’s status, or Open and Closed without a board. Its Code panel also shows the pull requests linked to its issue.",
+        "p6": "Example: the story \"Upload my ID card\" becomes issue 57 on the board. A developer writes \"Closes #57\" in a pull request: it shows in the story’s Code panel, and once it is merged the issue is Closed."
       },
       "github": {
-        "title": "GitHub",
+        "title": "GitHub: documents and code",
         "p1": "Each approved version is written as a Markdown file in the project’s repository, one file per item, through a pull request or directly, as the company chose. Older versions stay in the Git history.",
         "p2": "Optionally, the AI master prompts and coding-tool files (for GitHub Copilot) are published too.",
         "p3": "Branches and pull requests that name an item code, like feature/us-0012-sign-in, are linked to that item. The item and the traceability view show whether each pull request is open, merged or closed.",
@@ -3254,7 +3283,8 @@
       "boardHint": "Tickets are also placed on the board, if you choose one.",
       "noBoards": "Your organisation has no open project board. It works without one.",
       "boardsUnreadable": "Project boards cannot be read: the permission for them is missing, or this is a personal account. It works without a board.",
-      "currentBoard": "Mapped to {{project}}, on the board {{board}}."
+      "currentBoard": "Mapped to {{project}}, on the board {{board}}.",
+      "public": "This repository is public: anyone on the internet can read the issues sent there. Choose a private one, unless that is what you want."
     },
     "owners": {
       "platform": "Platform"

@@ -37,12 +37,12 @@
   <section id="tools" aria-labelledby="tools-heading">
     <h2 id="tools-heading">{{ t('help.tools.title') }}</h2>
     <p>{{ t('help.tools.intro') }}</p>
-    @for (tool of tools; track tool) {
-      <article class="card" [id]="tool" [attr.aria-labelledby]="'tool-' + tool">
-        <h3 [id]="'tool-' + tool">{{ t('help.tools.' + tool + '.title') }}</h3>
+    @for (tool of tools; track tool.key) {
+      <article class="card" [id]="tool.key" [attr.aria-labelledby]="'tool-' + tool.key">
+        <h3 [id]="'tool-' + tool.key">{{ t('help.tools.' + tool.key + '.title') }}</h3>
         <ul>
-          @for (n of toolPoints; track n) {
-            <li>{{ t('help.tools.' + tool + '.p' + n) }}</li>
+          @for (n of tool.points; track n) {
+            <li>{{ t('help.tools.' + tool.key + '.p' + n) }}</li>
           }
         </ul>
       </article>

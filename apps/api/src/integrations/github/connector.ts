@@ -75,6 +75,7 @@ export class GitHubIssuesConnector implements ToolConnector {
       fixedFields: Object.keys(FIELDS) as MappedField[],
       inDescription: IN_DESCRIPTION,
       readyMade: true,
+      public: !repo.private,
     };
   }
 

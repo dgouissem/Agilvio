@@ -47,6 +47,8 @@ export class ToolMappingPage {
 
   protected readonly stages = SYNCED_STAGES;
   protected readonly priorities = PRIORITIES;
+  /** US-2201: the tool's part of the help page. */
+  protected readonly helpFor = { azure_devops: 'ado', jira: 'jira', github_issues: 'githubIssues' } as const;
   protected readonly state = signal<ToolMappingState | null>(null);
   protected readonly toolProjects = signal<{ id: string; name: string }[] | null>(null);
   protected readonly details = signal<ToolProjectDetails | null>(null);

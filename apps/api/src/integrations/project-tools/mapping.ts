@@ -90,6 +90,8 @@ export interface ToolProjectDetails {
   labelStages?: SyncedStage[];
   /** False: the suggestion is only a start, and a person has to confirm the mapping. */
   readyMade: boolean;
+  /** Anyone on the internet can read the tickets there. */
+  public?: boolean;
 }
 
 export type ProblemCode = 'TYPE_NOT_FOUND' | 'FIELD_NOT_FOUND' | 'FIELD_REQUIRED' | 'FIELD_TWICE' | 'NOT_MAPPED' | 'PRIORITY_NOT_FOUND' | 'AREA_NOT_FOUND' | 'BOARD_NOT_FOUND' | 'WRONG_LEVEL' | 'FIELDS_UNFILLED';

@@ -29,7 +29,7 @@ export interface CompanyIdentity {
 
 /** The company's connections to its own tools (Epics 6 and 7, US-805). */
 export interface CompanyIntegrations {
-  /** Deletes an integration secret (an Azure DevOps token) from the secret store. */
+  /** Deletes an integration secret (an Azure DevOps token or Jira keys) from the secret store. */
   removeSecret(name: string): Promise<void>;
   /** Uninstalls the platform's GitHub App from the company's GitHub account. */
   uninstallGitHub(installationId: number): Promise<void>;
@@ -42,9 +42,19 @@ export interface CompanyIntegrations {
  */
 export interface LeftInCompanyTools {
   toolTickets: number;
+  /** The same tickets by tool: items, plan tasks and QA defects. */
+  toolTicketsIn: Record<string, number>;
+  /**
+   * Jira sites whose approval of the platform's app stays listed in Atlassian
+   * until the person who gave it removes it there. The keys are deleted.
+   */
+  jiraSites: string[];
   gitHubFiles: number;
   gitHubRepositories: string[];
 }
+
+/** Connections with a secret of their own, and what it is called in the store. */
+const SECRET_KIND: Record<string, string> = { azure_devops: 'azure-devops', jira: 'jira' };
 
 export interface CompanyExport {
   manifest: {
@@ -82,6 +92,8 @@ export interface ErasureReceipt {
   gitHubInstallationsRemoved: number[];
   leftInCompanyTools: LeftInCompanyTools;
   signInAccountsDeleted: number;
+  /** Steps outside the database that failed: the rows are gone, so these are finished by hand. Empty when all is done. */
+  notDone: string[];
   identityProvidersRemoved: string[];
   /** Database backups still hold the data until they expire. */
   backupsExpireBy: string;
@@ -196,13 +208,19 @@ export async function eraseCompany(
       await tx.$queryRaw`SELECT set_config('app.user_id', '', true)`;
 
       // US-805: the connections' secrets and GitHub installation go after the rows; what the company's own tools hold is reported.
-      const connections = await tx.$queryRaw<{ kind: string; secret_ref: string | null; installation_id: string | null }[]>`
-        SELECT kind, secret_ref, settings->>'installationId' AS installation_id FROM integration_connections WHERE tenant_id = ${company.id}::uuid`;
-      const [left] = await tx.$queryRaw<{ work_items: number; files: number; repos: string[] }[]>`
-        SELECT count(*) FILTER (WHERE system <> 'github')::int AS work_items,
-               count(*) FILTER (WHERE system = 'github')::int AS files,
+      const connections = await tx.$queryRaw<{ kind: string; secret_ref: string | null; installation_id: string | null; site: string | null }[]>`
+        SELECT kind, secret_ref, settings->>'installationId' AS installation_id, settings->'site'->>'url' AS site FROM integration_connections WHERE tenant_id = ${company.id}::uuid`;
+      const [left] = await tx.$queryRaw<{ files: number; repos: string[] }[]>`
+        SELECT count(*) FILTER (WHERE system = 'github')::int AS files,
                coalesce(array_agg(DISTINCT external_project) FILTER (WHERE system = 'github'), '{}') AS repos
         FROM external_references WHERE tenant_id = ${company.id}::uuid`;
+
+      const tickets = await tx.$queryRaw<{ system: string; n: number }[]>`
+        SELECT system, count(*)::int AS n FROM (
+          SELECT system, tenant_id FROM external_references WHERE system <> 'github'
+          UNION ALL SELECT system, tenant_id FROM tool_tasks
+          UNION ALL SELECT system, tenant_id FROM tool_defects
+        ) sent WHERE tenant_id = ${company.id}::uuid GROUP BY system ORDER BY system`;
 
       const tables = await companyTables(tx);
       const fks = (await foreignKeys(tx)).filter((f) => tables.includes(f.child) && tables.includes(f.parent));
@@ -236,35 +254,42 @@ export async function eraseCompany(
         subjects: leaving.map((m) => m.subject).filter((s): s is string => Boolean(s)),
         idps: idps.map((i) => i.idp_alias),
         // The stored name, and the name the platform would use, in case a disconnect left one behind.
-        secrets: [...new Set([...connections.map((c) => c.secret_ref).filter((r): r is string => Boolean(r)), ...connections.filter((c) => c.kind === 'azure_devops').map(() => secretName(company.id, 'azure-devops'))])].sort(),
+        secrets: [...new Set([...connections.map((c) => c.secret_ref).filter((r): r is string => Boolean(r)), ...connections.flatMap((c) => (SECRET_KIND[c.kind] ? [secretName(company.id, SECRET_KIND[c.kind]!)] : []))])].sort(),
         installations: connections.filter((c) => c.kind === 'github' && c.installation_id).map((c) => Number(c.installation_id)),
-        left: { toolTickets: left?.work_items ?? 0, gitHubFiles: left?.files ?? 0, gitHubRepositories: [...(left?.repos ?? [])].sort() },
+        left: {
+          toolTickets: tickets.reduce((sum, t) => sum + t.n, 0),
+          toolTicketsIn: Object.fromEntries(tickets.map((t) => [t.system, t.n])),
+          jiraSites: connections.flatMap((c) => (c.kind === 'jira' && c.site ? [c.site] : [])),
+          gitHubFiles: left?.files ?? 0, gitHubRepositories: [...(left?.repos ?? [])].sort() },
       };
     },
     { timeout: 300_000 },
   );
 
-  // Outside the database: files and sign-in. Each step is safe to run again.
-  if (options.files) await options.files.removeAll(company.id);
+  // Outside the database. The rows are gone, so this can't be run again: one failure must not stop the rest, and each is reported.
+  const notDone: string[] = [];
+  const attempt = async (what: string, work: () => Promise<void>) => {
+    try {
+      await work();
+      return true;
+    } catch (e) {
+      notDone.push(`${what}: ${e instanceof Error ? e.message : String(e)}`);
+      return false;
+    }
+  };
+  const { files, integrations, identity } = options;
+  const filesRemoved = files ? await attempt('files', () => files.removeAll(company.id)) : false;
   const secretsRemoved: string[] = [];
   const gitHubInstallationsRemoved: number[] = [];
-  if (options.integrations) {
-    for (const name of result.secrets) {
-      await options.integrations.removeSecret(name);
-      secretsRemoved.push(name);
-    }
-    for (const id of result.installations) {
-      await options.integrations.uninstallGitHub(id);
-      gitHubInstallationsRemoved.push(id);
-    }
+  if (integrations) {
+    for (const name of result.secrets) if (await attempt(`secret ${name}`, () => integrations.removeSecret(name))) secretsRemoved.push(name);
+    for (const id of result.installations) if (await attempt(`GitHub installation ${id}`, () => integrations.uninstallGitHub(id))) gitHubInstallationsRemoved.push(id);
   }
   let accounts = 0;
-  if (options.identity) {
-    for (const alias of result.idps) await options.identity.removeProvider(alias);
-    for (const subject of result.subjects) {
-      await options.identity.deleteAccount(subject);
-      accounts++;
-    }
+  const providers: string[] = [];
+  if (identity) {
+    for (const alias of result.idps) if (await attempt(`identity provider ${alias}`, () => identity.removeProvider(alias))) providers.push(alias);
+    for (const subject of result.subjects) if (await attempt(`sign-in account ${subject}`, () => identity.deleteAccount(subject))) accounts++;
   }
   const erasedAt = new Date();
   return {
@@ -273,12 +298,13 @@ export async function eraseCompany(
     tables: result.counts,
     usersDeleted: result.usersDeleted,
     usersKept: result.usersKept,
-    filesRemoved: Boolean(options.files),
+    filesRemoved,
     secretsRemoved,
     gitHubInstallationsRemoved,
     leftInCompanyTools: result.left,
     signInAccountsDeleted: accounts,
-    identityProvidersRemoved: options.identity ? result.idps : [],
+    identityProvidersRemoved: providers,
+    notDone,
     backupsExpireBy: new Date(erasedAt.getTime() + options.backupRetentionDays * 86_400_000).toISOString().slice(0, 10),
   };
 }

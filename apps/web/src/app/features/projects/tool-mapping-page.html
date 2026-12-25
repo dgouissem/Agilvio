@@ -4,8 +4,8 @@
   <h1>{{ t('tickets.mapping.title', { tool }) }}</h1>
   <p>
     {{ t('tickets.mapping.intro', { tool }) }}
-    @if (state()?.tool === 'azure_devops') {
-      <a [routerLink]="['/help']" fragment="ado" [attr.aria-label]="t('help.linkLabel', { topic: tool })">{{ t('help.link') }}</a>
+    @if (state()?.tool; as key) {
+      <a [routerLink]="['/help']" [fragment]="helpFor[key]" [attr.aria-label]="t('help.linkLabel', { topic: tool })">{{ t('help.link') }}</a>
     }
   </p>
   <a mat-stroked-button [routerLink]="['/projects', id(), 'project-tool', 'sync']">{{ t('sync.link') }}</a>
@@ -29,6 +29,10 @@
             {{ t('tickets.mapping.current', { project: m.externalProjectName }) }}
           }
         </p>
+      }
+
+      @if (details()?.public) {
+        <p role="alert" class="problem error">{{ t('tickets.mapping.public') }}</p>
       }
 
       <div class="pickers">
@@ -170,7 +174,11 @@
           @if (d.priorities.length) {
             <h2>{{ t('tickets.mapping.priorities') }}</h2>
             <p class="hint">{{ t('tickets.mapping.prioritiesHint', { tool }) }}</p>
-            <div class="pickers">
+            @if (details()?.public) {
+        <p role="alert" class="problem error">{{ t('tickets.mapping.public') }}</p>
+      }
+
+      <div class="pickers">
               @for (n of priorities; track n) {
                 <div class="priority">
                   <mat-form-field subscriptSizing="dynamic">

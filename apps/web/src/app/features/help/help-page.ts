@@ -15,7 +15,13 @@ export class HelpPage {
   protected readonly statuses = ['draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'];
   protected readonly roles = PROJECT_ROLES;
   protected readonly faq = [1, 2, 3, 4, 5, 6];
-  /** US-803: the AI assistant and the connected tools. */
-  protected readonly tools = ['ai', 'ado', 'github'] as const;
-  protected readonly toolPoints = [1, 2, 3, 4, 5];
+  /** US-803: the AI assistant and the connected tools; US-2201: a guide for each project tool. */
+  protected readonly tools = [
+    { key: 'ai', points: [1, 2, 3, 4, 5] },
+    { key: 'projectTool', points: [1, 2, 3, 4, 5, 6, 7] },
+    { key: 'ado', points: [1, 2, 3, 4, 5, 6] },
+    { key: 'jira', points: [1, 2, 3, 4, 5, 6] },
+    { key: 'githubIssues', points: [1, 2, 3, 4, 5, 6] },
+    { key: 'github', points: [1, 2, 3, 4, 5] },
+  ] as const;
 }

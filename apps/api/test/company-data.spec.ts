@@ -82,6 +82,15 @@ async function populateRelease2(company: Company, person: Person, installationId
     const gh = await tx.integrationConnection.create({
       data: { tenantId: company.tenantId, kind: 'github', status: 'active', settings: { installationId, account: 'acme-bank', accountType: 'Organization', repositorySelection: 'selected', repositories: [{ id: 901, fullName: 'acme-bank/delivery-docs' }] }, ...by },
     });
+    // Release 5 (US-2204): Jira with its keys, GitHub Issues without a secret, and what was sent there.
+    await tx.integrationConnection.create({
+      data: { tenantId: company.tenantId, kind: 'jira', status: 'disconnected', settings: { site: { id: 's', name: 'acme', url: 'https://acme.atlassian.net' }, sites: [], approvedAt: '2026-12-25T00:00:00Z' }, ...by },
+    });
+    await tx.integrationConnection.create({ data: { tenantId: company.tenantId, kind: 'github_issues', status: 'active', settings: { installationId, account: 'acme-bank', site: 'https://github.com/acme-bank', boards: true }, ...by } });
+    const sent = { tenantId: company.tenantId, projectId, url: 'https://acme.atlassian.net/browse/MOB-1', externalProject: '10000', sentAt: new Date() };
+    await tx.toolTask.create({ data: { ...sent, planId: item.id, system: 'jira', taskKey: 'TSK-01', title: 'Build', ticketId: 'MOB-1', sentVersion: 1 } });
+    await tx.toolDefect.create({ data: { ...sent, runId: item.id, system: 'github_issues', defectKey: 'DEF-01', title: 'Wrong', ticketId: '7', sentHash: 'h' } });
+    await tx.toolUsage.create({ data: { tenantId: company.tenantId, system: 'jira', hour: new Date('2026-12-25T07:00:00Z'), calls: 3, points: 9, refused: 0 } });
     await tx.toolMapping.create({ data: { tenantId: company.tenantId, projectId, system: 'azure_devops', connectionId: ado.id, externalProjectId: 'p-1', externalProjectName: 'Mobile', area: 'Mobile', process: 'agile', processName: 'Agile', types: {}, ...by } });
     await tx.gitHubProjectMapping.create({ data: { tenantId: company.tenantId, projectId, connectionId: gh.id, repositoryId: 901n, repositoryFullName: 'acme-bank/delivery-docs', branch: 'main', folder: 'docs/projects/mob', ...by } });
     await tx.externalReference.create({ data: { tenantId: company.tenantId, projectId, itemId: item.id, system: 'azure_devops', externalProject: 'p-1', externalId: '101', url: 'https://dev.azure.com/acme/Mobile/_workitems/edit/101' } });
@@ -149,6 +158,8 @@ describe('company export (US-419)', () => {
       'items', 'item_versions', 'item_history', 'item_files', 'comments', 'reviews', 'notifications', 'project_records', 'item_links', 'exports', 'audit_events', 'approval_rule_sets',
       // Release 2 (US-805): AI logs, sync records, what was sent or published, and code links.
       'integration_connections', 'tool_project_mappings', 'github_project_mappings', 'external_references', 'sync_jobs', 'tool_proposals', 'code_links', 'ai_requests',
+      // Release 5 (US-2204)
+      'tool_tasks', 'tool_defects', 'tool_usage',
     ]) {
       expect(data.manifest.tables[t], t).toBeGreaterThan(0);
     }
@@ -209,18 +220,36 @@ describe('company erasure (US-419)', () => {
     expect(deleted).not.toContain(subjects.find((s) => s.id === paula.userId)!.keycloakSubject);
     expect(receipt.backupsExpireBy).toMatch(/^\d{4}-\d\d-\d\d$/);
     // US-805: the integration secret and the GitHub App installation go; what the company's own tools hold is reported.
-    expect(secrets).toEqual([`t-${acme.tenantId}-azure-devops`]);
+    // The Jira keys go even when a disconnect should have removed them already.
+    expect(secrets).toEqual([`t-${acme.tenantId}-azure-devops`, `t-${acme.tenantId}-jira`]);
     expect(uninstalled).toEqual([4242]);
     expect(receipt).toMatchObject({
       secretsRemoved: secrets,
       gitHubInstallationsRemoved: [4242],
-      leftInCompanyTools: { toolTickets: 1, gitHubFiles: 1, gitHubRepositories: ['acme-bank/delivery-docs'] },
+      notDone: [],
+      leftInCompanyTools: { toolTickets: 3, toolTicketsIn: { azure_devops: 1, github_issues: 1, jira: 1 }, jiraSites: ['https://acme.atlassian.net'], gitHubFiles: 1, gitHubRepositories: ['acme-bank/delivery-docs'] },
     });
     for (const t of ['integration_connections', 'external_references', 'sync_jobs', 'tool_proposals', 'code_links', 'ai_requests']) expect(receipt.tables[t], t).toBeGreaterThan(0);
 
     // Globex still works for Paula and Gus.
     await http().get(`/api/v1/projects/${globex.projectIds[0]}/items`).set(as(paula, globex.tenantId)).expect(200);
     await http().get(`/api/v1/projects/${globex.projectIds[0]}/items`).set(as(gus, globex.tenantId)).expect(200);
+  });
+
+  it('goes on when a step outside the database fails, and names what is left to do by hand', async () => {
+    const other = await createCompany(owner, 'Initech', ['INI']);
+    await owner.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT set_config('app.tenant_id', ${other.tenantId}, true)`;
+      const by = { tenantId: other.tenantId, status: 'active', createdById: other.adminUserId, updatedById: other.adminUserId };
+      await tx.integrationConnection.create({ data: { ...by, kind: 'jira', settings: {}, secretRef: `t-${other.tenantId}-jira` } });
+      await tx.integrationConnection.create({ data: { ...by, kind: 'azure_devops', settings: {}, secretRef: `t-${other.tenantId}-azure-devops` } });
+    });
+    const removeSecret = async (n: string) => {
+      if (n.endsWith('azure-devops')) throw new Error('vault is busy');
+    };
+    const receipt = await eraseCompany(owner, other.slug, { integrations: { removeSecret, uninstallGitHub: async () => undefined }, backupRetentionDays: 35 });
+    expect(receipt.secretsRemoved).toEqual([`t-${other.tenantId}-jira`]);
+    expect(receipt.notDone).toEqual([`secret t-${other.tenantId}-azure-devops: vault is busy`]);
   });
 
   it('refuses a company that does not exist', async () => {

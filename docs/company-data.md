@@ -1,4 +1,4 @@
-# A company's data: export and deletion (US-419, US-805)
+# A company's data: export and deletion (US-419, US-805, US-2204)
 
 A pilot agreement lets a company ask for all its data, and later ask for it
 to be deleted. A platform operator does both with one script, run as the
@@ -38,7 +38,13 @@ Release 2 adds (US-805), all in the same export:
 - Connections: `integration_connections` (Azure DevOps and GitHub settings; for a secret, only its name in `secret_ref`), `tool_project_mappings` and `github_project_mappings`.
 - Sync records: `sync_jobs`, `external_references` (the ticket or GitHub file each item became), `tool_proposals` and `code_links`.
 
-Integration secrets (an Azure DevOps token) are never exported: the
+Release 5 adds (US-2204):
+
+- Connections of kind `jira` and `github_issues` in `integration_connections`, and which tool each project sends to (`projects.project_tool`).
+- `tool_tasks` and `tool_defects`: the ticket each plan task and QA defect became.
+- `tool_usage`: calls per hour to Jira, counts only.
+
+Integration secrets (an Azure DevOps token, the Jira keys) are never exported: the
 database holds only their name, and `manifest.json` says `"secrets": "not_exported"`.
 
 Form field keys are listed in `apps/api/src/forms/definitions`.
@@ -65,13 +71,18 @@ Then, outside the database, it:
 
 4. Deletes the company's Azure Blob container (`t-<company id>`). Leave this out with `--no-files`.
 5. Removes the company's Entra ID sign-in from Keycloak, and deletes the Keycloak accounts of the people removed in step 2. Leave this out with `--no-sign-in`.
-6. Deletes the company's integration secrets from Key Vault (`t-<company id>-azure-devops`), and uninstalls the platform's GitHub App from the company's GitHub account. Leave this out with `--no-integrations`.
+6. Deletes the company's integration secrets from Key Vault (`t-<company id>-azure-devops`, `t-<company id>-jira`), and uninstalls the platform's GitHub App from the company's GitHub account. Leave this out with `--no-integrations`.
 
 **What stays in the company's own tools.** The platform does not delete what
-it wrote into tools the company owns: work items in its Azure DevOps, and the
+it wrote into tools the company owns: tickets in its Azure DevOps, Jira and GitHub Issues, and the
 published files, branches and pull requests in its GitHub repositories. The
-receipt lists them under `leftInCompanyTools` (work items, files and
-repositories), so the company can remove them itself if it wants to.
+receipt lists them under `leftInCompanyTools` (tickets in all and per tool,
+files and repositories), so the company can remove them itself if it wants to.
+
+**Jira's list of connected apps.** The keys are deleted, so the platform can no
+longer reach the Jira site. Atlassian still lists the platform's app under the
+connected apps of the person who approved it, until that person removes it.
+The receipt names the site under `jiraSites`: pass this on to the company.
 
 **The AI provider.** AI requests go to the provider the platform is set up
 with (`AI_PROVIDER`: Azure OpenAI, Anthropic or Mistral). The platform keeps
@@ -89,7 +100,10 @@ through Azure Backup is ever turned on, those backups keep the data for
 their own retention and must be added to the receipt. Send the receipt to the company, and keep it as the record of
 the deletion. The company's own audit log is deleted with it.
 
-Steps 4 to 6 can be run again safely if one fails.
+If one of the steps 4 to 6 fails, the others still run. The script then ends
+with an error, and the receipt lists what failed under `notDone`. The company's
+rows are gone by then, so the script can't be run again: finish those steps by
+hand (each line names the secret, installation or account).
 
 `apps/api/test/company-data.spec.ts` tests the whole procedure on every
 build. It fills two companies through the API. It then checks that:

@@ -188,4 +188,14 @@ describe('ToolMappingPage', () => {
     expect(row('Acceptance criteria').textContent).toContain('In the description');
     expect(row('Sprint').querySelectorAll('mat-select').length).toBe(2);
   });
+
+  it('links to the help of its own tool, and warns when anyone can read the tickets', async () => {
+    const jira = await open({ mapping: stored() });
+    expect(jira.el.querySelector('a[href="/help#jira"]')).not.toBeNull();
+    expect(jira.el.textContent).not.toContain(en.tickets.mapping.public);
+    TestBed.resetTestingModule();
+    const github = await open({ tool: 'github_issues', mapping: stored(), details: details({ public: true }) });
+    expect(github.el.querySelector('a[href="/help#githubIssues"]')).not.toBeNull();
+    expect(github.el.querySelector('[role="alert"]')?.textContent).toContain(en.tickets.mapping.public);
+  });
 });
