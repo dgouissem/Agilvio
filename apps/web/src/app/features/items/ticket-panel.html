@@ -112,6 +112,8 @@
         @if (r.sentVersion) { {{ t('tickets.panel.sent', { version: r.sentVersion }) }} }
         @if (r.readAt) { · {{ t('tickets.panel.read', { when: (r.readAt | date: 'short') }) }} }
       </p>
+    } @else if (ticket().asLabel) {
+      <p class="hint">{{ t('tickets.panel.asLabel', { tool }) }}</p>
     } @else if (canAdminister()) {
       <form class="link" (submit)="$event.preventDefault(); link()">
         <p>{{ t('tickets.panel.linkIntro', { tool }) }}</p>

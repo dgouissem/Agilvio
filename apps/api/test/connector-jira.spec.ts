@@ -198,7 +198,9 @@ describe('F19.2 what is particular to Jira', () => {
     await approve(f.id, { description: 'Sign.' });
     await jobs.runDue(later(1));
     expect(own.stored.find((i) => i.key === old.key)).toMatchObject({ summary: 'Signature', labels: expect.arrayContaining(['team-label', f.code]) });
-    // An Epic is only a label in this project: it has no issue to link.
+    // An Epic is only a label in this project: it has no issue to link, and its page says so.
+    expect((await http().get(url(`/items/${epic.id}/ticket`)).set(admin).expect(200)).body).toMatchObject({ asLabel: true, reference: null });
+    expect((await http().get(url(`/items/${f.id}/ticket`)).set(admin).expect(200)).body.asLabel).toBe(false);
     expect((await http().post(url(`/items/${epic.id}/ticket/link`)).set(admin).send({ ticketId: old.key })).body.code).toBe('STAGE_NOT_SYNCED');
   });
 

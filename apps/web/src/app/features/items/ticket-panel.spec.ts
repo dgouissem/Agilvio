@@ -118,3 +118,11 @@ describe('TicketPanel for another tool (US-1807)', () => {
     expect(el.textContent).not.toContain('Azure DevOps');
   });
 });
+
+describe('TicketPanel for an Epic that is only a label', () => {
+  it('says so instead of offering to link a ticket', () => {
+    const el = show({ ...base, tool: 'jira', tasks: null, asLabel: true });
+    expect(el.textContent).toContain('its code is a label on the tickets of its Features');
+    expect(el.querySelector('form.link')).toBeNull();
+  });
+});

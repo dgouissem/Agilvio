@@ -3329,7 +3329,8 @@
       "keep": "Garder le texte approuvé",
       "ownerDecides": "Le responsable de l’élément décide quoi en faire.",
       "ticketId": "Numéro ou clé du ticket",
-      "toolValue": "Actuellement dans {{tool}}"
+      "toolValue": "Actuellement dans {{tool}}",
+      "asLabel": "Dans ce projet, un Epic n’a pas de ticket à lui dans {{tool}} : son code est une étiquette sur les tickets de ses Features."
     },
     "tasks": {
       "intro": "Les tâches du plan sur le tableau {{tool}}. {{tool}} gère leur état, leur responsable et le travail restant.",

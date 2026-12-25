@@ -254,6 +254,8 @@ export class ToolSendService {
       const base = {
         tool: toolOf(),
         mapped: Boolean(ready),
+        /** The project's mapping makes this stage a label on its children's tickets: it gets none of its own. */
+        asLabel: Boolean(ready) && (ready?.types as ProjectTypes | undefined)?.[item.stage as SyncedStage]?.type === null,
         reference,
         lastSend: job,
         proposal: proposals.find((p) => p.system === reference?.system) ?? null,
