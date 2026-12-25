@@ -54,6 +54,18 @@ describe('JiraSection', () => {
     expect(el.querySelectorAll('input').length).toBe(0);
   });
 
+  it('US-1911 shows what the calls to Jira add up to', async () => {
+    const usage = { hour: { calls: 3, points: 12, refused: 0 }, day: { calls: 40, points: 90, refused: 0 } };
+    const { el } = await open({ configured: true, connection: connection(), usage });
+    expect(el.textContent).toContain('3 this hour (12 points');
+    expect(el.textContent).not.toContain('asked the platform to wait');
+  });
+
+  it('says how often Jira asked to wait', async () => {
+    const { el } = await open({ configured: true, connection: connection(), usage: { hour: { calls: 1, points: 1, refused: 1 }, day: { calls: 2, points: 2, refused: 2 } } });
+    expect(el.textContent).toContain('asked the platform to wait in the last 24 hours: 2');
+  });
+
   it('says so when the platform has no Jira app', async () => {
     const { el, buttons } = await open({ configured: false, connection: null });
     expect(el.textContent).toContain('not set up on this platform yet');

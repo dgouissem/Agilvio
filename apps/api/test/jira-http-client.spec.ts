@@ -172,15 +172,31 @@ describe('US-1904 issues', () => {
     reply = (r) => ({
       status: 200,
       body: {
-        issues: (r.body.issueIdsOrKeys as string[]).slice(0, 1).map((id) => ({ id, key: `MOB-${id}`, fields: { summary: 'S', labels: ['x'], issuetype: { id: '3', name: 'Story' }, project: { id: '10000' }, priority: { id: '2' }, issuelinks: [{ inwardIssue: { key: 'MOB-9' } }], updated: '2026-12-25T10:00:00.000+0000', timeestimate: 7200, customfield_1: 5, parent: { id: '5' }, status: { name: 'En cours', statusCategory: { key: 'indeterminate' } }, assignee: { displayName: 'Sam', emailAddress: 'sam@example.com' } }, changelog: { histories: [{ created: '2026-12-25T09:00:00.000+0000', author: { displayName: 'Old' } }, { created: '2026-12-25T10:00:00.000+0000', author: { displayName: 'Sam', emailAddress: 'sam@example.com' } }] } })),
+        issues: (r.body.issueIdsOrKeys as string[]).slice(0, 1).map((id) => ({ id, key: `MOB-${id}`, fields: { summary: 'S', labels: ['x'], issuetype: { id: '3', name: 'Story' }, project: { id: '10000' }, priority: { id: '2' }, issuelinks: [{ inwardIssue: { key: 'MOB-9' } }], updated: '2026-12-25T10:00:00.000+0000', timeestimate: 7200, customfield_1: 5, parent: { id: '5' }, status: { name: 'En cours', statusCategory: { key: 'indeterminate' } }, assignee: { displayName: 'Sam', emailAddress: 'sam@example.com' } }, changelog: { histories: [{ created: '2026-12-25T09:00:00.000+0000', author: { displayName: 'sam.writer@example.com' }, items: [{ field: 'summary', fieldId: 'summary' }] }, { created: '2026-12-25T10:00:00.000+0000', author: { displayName: 'Sam', emailAddress: 'sam@example.com' }, items: [{ field: 'status', fieldId: 'status' }] }] } })),
         issueErrors: [{ id: '2', errorMessage: 'try again' }],
       },
     });
     const { issues, failed } = await client.issues(target, Array.from({ length: 150 }, (_, i) => String(i + 1)), ['customfield_1']);
     expect(seen.map((s) => s.body.issueIdsOrKeys.length)).toEqual([100, 50]);
-    expect(issues[0]).toEqual({ id: '1', key: 'MOB-1', summary: 'S', description: null, labels: ['x'], issueTypeId: '3', type: 'Story', projectId: '10000', parentId: '5', priorityId: '2', linkedTo: ['MOB-9'], updated: new Date('2026-12-25T10:00:00Z'), changedBy: 'Sam', remainingEstimate: 7200, custom: { customfield_1: 5 }, status: 'En cours', statusCategory: 'indeterminate', assignee: 'Sam' });
+    expect(issues[0]).toEqual({ id: '1', key: 'MOB-1', summary: 'S', description: null, labels: ['x'], issueTypeId: '3', type: 'Story', projectId: '10000', parentId: '5', priorityId: '2', linkedTo: ['MOB-9'], updated: new Date('2026-12-25T10:00:00Z'), changedBy: 'sam.writer', remainingEstimate: 7200, custom: { customfield_1: 5 }, status: 'En cours', statusCategory: 'indeterminate', assignee: 'Sam' });
     expect(failed).toContain('2');
     expect(JSON.stringify(issues)).not.toContain('@');
+  });
+
+  it('US-1911 asks only what changed, page by page, and says what each answer took', async () => {
+    const answers: unknown[] = [];
+    reply = (r) => ({
+      status: 200,
+      body: { issues: [{ key: r.body.nextPageToken ? 'MOB-2' : 'MOB-1', fields: { updated: '2026-12-25T10:00:00.000+0100' } }], ...(r.body.nextPageToken ? {} : { nextPageToken: 'next' }) },
+      headers: { 'x-ratelimit-nearlimit': 'true' },
+    });
+    const list = await client.changed({ ...target, meter: (a) => answers.push(a) }, '10000', 12.2);
+    expect(list).toEqual(['MOB-1', 'MOB-2'].map((key) => ({ key, updated: new Date('2026-12-25T09:00:00Z') })));
+    expect(seen[0]!.body.jql).toBe('project = 10000 AND updated >= "-13m" ORDER BY updated DESC');
+    expect(answers).toEqual(Array(2).fill({ status: 200, points: 2, nearLimit: true }));
+    reply = () => ({ status: 429, headers: { 'retry-after': '90', 'ratelimit-reason': 'jira-quota-global-based' } });
+    await expect(client.issueTypes({ ...target, meter: (a) => answers.push(a) }, '10000')).rejects.toMatchObject({ code: 'JIRA_BUSY' });
+    expect(answers.at(-1)).toMatchObject({ status: 429, retryAfterSeconds: 90, reason: 'jira-quota-global-based' });
   });
 
   it('finds an issue again by its label, and sends nothing unsafe', async () => {

@@ -84,7 +84,7 @@ describe('US-1901 connect a Jira site', () => {
 
   it('says so when the platform has no Jira app', async () => {
     jira.isConfigured = false;
-    expect((await http().get(url('/tenant/jira')).set(admin).expect(200)).body).toEqual({ configured: false, connection: null });
+    expect((await http().get(url('/tenant/jira')).set(admin).expect(200)).body).toMatchObject({ configured: false, connection: null });
     expect((await http().post(url('/tenant/jira/authorize')).set(admin)).body.code).toBe('JIRA_NOT_CONFIGURED');
     jira.isConfigured = true;
   });

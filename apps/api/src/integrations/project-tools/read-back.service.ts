@@ -10,12 +10,18 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
-import { answerFailure, type Ticket, type ToolConnector } from './connector.js';
-import { mappingForJob, ticketType, ToolConnectors } from './connectors.js';
+import { byAskedId, toRead, type Changed } from './changes.js';
+import { answerFailure, type Ticket, type ToolConnector, type ToolSession } from './connector.js';
+import { mappingForJob, ticketType, ToolConnectors, type ProjectMapping } from './connectors.js';
 import { ToolDefectsService } from './defects.service.js';
 import { isSynced, LONG_TEXT, PLATFORM_FIELDS, platformPriority, PRIORITIES, type MappedField, type PriorityMapping, type ProjectTypes, type SyncedStage } from './mapping.js';
 import { ToolTasksService } from './tasks.service.js';
 import { currentMapping, PROJECT_TOOLS, type ProjectTool } from './tools.js';
+
+/** Where only changes are read, every ticket is still read this often: a deleted one shows up in no list of changes. */
+const READ_ALL_MINUTES = 60;
+/** A tool may list a change a little late. */
+const OVERLAP_MINUTES = 10;
 
 const EDITABLE = ['draft', 'changes_requested'];
 
@@ -93,36 +99,37 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     const { mapping, mine, taskCount, defectCount } = await this.db.withTenant(ctx, async (tx) => {
       const mapping = await mappingForJob(tx, job.projectId);
       const where = { projectId: job.projectId, system: mapping.tool, externalProject: mapping.externalProjectId };
-      const refs = await tx.externalReference.findMany({ where, select: { id: true, externalId: true, sentAt: true, item: { select: { stage: true } } } });
+      const refs = await tx.externalReference.findMany({ where, select: { id: true, externalId: true, sentAt: true, boardRev: true, readAt: true, missing: true, item: { select: { stage: true } } } });
       return { mapping, mine: refs.filter((r) => isSynced(r.item.stage)), taskCount: await tx.toolTask.count({ where }), defectCount: await tx.toolDefect.count({ where }) };
     });
     if (!mine.length && !taskCount && !defectCount) return { read: 0 };
     const connector = this.connectors.get(mapping.tool);
     const session = await this.connectors.open(ctx, mapping);
+    const changed = await this.changes(ctx, job, mapping, session);
     const nothing = { read: 0, changed: 0, missing: 0 };
     // US-1106: the tasks of approved development plans (state, assignee name, remaining work).
-    const tasks = taskCount ? await this.tasks.readBack(ctx, mapping, session) : nothing;
+    const tasks = taskCount ? await this.tasks.readBack(ctx, mapping, session, changed) : nothing;
     // US-1506: the bugs of QA defects (state and assignee name).
-    const bugs = defectCount ? await this.defects.readBack(ctx, mapping, session) : nothing;
+    const bugs = defectCount ? await this.defects.readBack(ctx, mapping, session, changed) : nothing;
     const types = mapping.types as unknown as ProjectTypes;
-    const mappings = new Map(mine.map((r) => [r.externalId, types[r.item.stage as SyncedStage]]));
-    const found = new Map(
-      mine.length
-        ? (
-            await session.read(
-              mine.map((r) => r.externalId),
-              (id) => mappings.get(id)!,
-            )
-          ).map((t) => [t.id, t])
+    const [due, same] = toRead(mine, (r) => r.externalId, changed);
+    if (same.length) await this.db.withTenant(ctx, (tx) => tx.externalReference.updateMany({ where: { id: { in: same } }, data: { readAt: new Date() } }));
+    const mappings = new Map(due.map((r) => [r.externalId, types[r.item.stage as SyncedStage]]));
+    const found = byAskedId(
+      due.length
+        ? await session.read(
+            due.map((r) => r.externalId),
+            (id) => mappings.get(id)!,
+          )
         : [],
     );
     let edits = 0;
     let missing = 0;
     let board = 0;
-    for (const ref of mine) {
+    for (const ref of due) {
       const ticket = found.get(ref.externalId) ?? null;
       if (!ticket) missing++;
-      const r = await this.db.withTenant(ctx, (tx) => this.record(tx, ctx, connector, ref, ticket, mapping.priorities as PriorityMapping | null));
+      const r = await this.db.withTenant(ctx, (tx) => this.record(tx, ctx, connector, session, ref, ticket, mapping.priorities as PriorityMapping | null));
       if (r.proposal) edits++;
       if (r.board) board++;
     }
@@ -150,7 +157,25 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
         }),
       );
     }
-    return { read: found.size, missing, edits, board, tasks, ...(defectCount ? { bugs } : {}) };
+    return { read: found.size, missing, edits, board, tasks, ...(defectCount ? { bugs } : {}), ...(session.changedSince ? { all: !changed } : {}) };
+  }
+
+  /** US-1911: what changed since the last read-back, for a tool that can say; null: read every ticket. */
+  private async changes(ctx: TenantContext, job: SyncJobRun, mapping: ProjectMapping, session: ToolSession): Promise<Changed> {
+    if (!session.changedSince) return null;
+    const from = new Date(Date.now() - READ_ALL_MINUTES * 60_000);
+    const { earlier, changedAt } = await this.db.withTenant(ctx, async (tx) => ({
+      earlier: await tx.syncJob.findMany({
+        where: { projectId: job.projectId, kind: 'pull_changes', tool: mapping.tool, status: 'succeeded', startedAt: { gte: from } },
+        orderBy: { startedAt: 'desc' },
+        select: { startedAt: true, result: true },
+      }),
+      changedAt: (await tx.toolMapping.findUniqueOrThrow({ where: { id: mapping.id }, select: { updatedAt: true } })).updatedAt,
+    }));
+    const all = earlier.find((j) => (j.result as { all?: boolean } | null)?.all);
+    // Another mapping reads other fields, perhaps of another project.
+    if (!all?.startedAt || changedAt > all.startedAt) return session.changedSince(null);
+    return session.changedSince(new Date(earlier[0]!.startedAt!.getTime() - OVERLAP_MINUTES * 60_000));
   }
 
   /**
@@ -161,6 +186,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     tx: Tx,
     ctx: TenantContext,
     connector: ToolConnector,
+    session: ToolSession,
     loaded: { id: string; sentAt: Date | null },
     ticket: Ticket | null,
     priorities: PriorityMapping | null,
@@ -176,13 +202,14 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     if (ref.sentAt?.getTime() !== loaded.sentAt?.getTime() || (ref.boardRev ?? 0) > ticket.rev) return none;
     const execution = {
       boardState: ticket.board.state,
+      boardDone: ticket.board.done ?? null,
       boardSprint: ticket.board.sprint,
       boardAssignee: ticket.board.assignee,
       boardEffort: ticket.board.effort,
       boardRemainingWork: ticket.board.remainingWork,
     };
     const board = (Object.keys(execution) as (keyof typeof execution)[]).some((k) => (ref[k] ?? null) !== (execution[k] ?? null));
-    await tx.externalReference.update({ where: { id: ref.id }, data: { ...execution, boardChangedAt: ticket.changedAt, boardRev: ticket.rev, readAt: new Date(), missing: false } });
+    await tx.externalReference.update({ where: { id: ref.id }, data: { ...execution, ...(ticket.foundAs ? { externalId: ticket.id, url: session.url(ticket.id) } : {}), boardChangedAt: ticket.changedAt, boardRev: ticket.rev, readAt: new Date(), missing: false } });
     if (ref.boardRev === ticket.rev || !ref.sentFields || ref.sentVersion === null) return { proposal: false, board };
 
     // US-609: a person changed what the platform owns.
@@ -200,7 +227,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     }
     if (!Object.keys(changed).length) return { proposal: false, board };
     const data = {
-      ticketId: ref.externalId,
+      ticketId: ticket.id,
       boardRev: ticket.rev,
       changedBy: ticket.changedBy,
       changedAt: ticket.changedAt,
@@ -221,7 +248,7 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
       recordType: 'Item',
       recordId: ref.itemId,
       correlationId: ctx.correlationId,
-      details: { tool: ref.system, code: ref.item.code, proposalId: created.id, ticketId: ref.externalId, fields: Object.keys(changed), changedBy: data.changedBy },
+      details: { tool: ref.system, code: ref.item.code, proposalId: created.id, ticketId: ticket.id, fields: Object.keys(changed), changedBy: data.changedBy },
     });
     return { proposal: true, board };
   }
@@ -307,10 +334,13 @@ export class ToolReadBackService implements OnApplicationBootstrap, OnApplicatio
     }
     if (ticket.type.toLowerCase() !== typeMapping.type!.toLowerCase()) throw new ConflictException({ code: 'TICKET_WRONG_TYPE', expected: typeMapping.type });
     await this.db.withTenant(ctx, async (tx) => {
+      // Typed by an old number of the same ticket.
+      const taken = ticket.foundAs && (await tx.externalReference.findFirst({ where: { system: mapping.tool, externalProject: mapping.externalProjectId, externalId: ticket.id }, select: { item: { select: { code: true } } } }));
+      if (taken) throw new ConflictException({ code: 'TICKET_LINKED', item: taken.item.code });
       const ref = await tx.externalReference.create({
         data: { tenantId: ctx.tenantId, projectId, itemId, system: mapping.tool, externalId: ticket.id, url: session.url(ticket.id), ticketType: typeMapping.type, externalProject: mapping.externalProjectId },
       });
-      await this.record(tx, ctx, connector, { id: ref.id, sentAt: null }, ticket, mapping.priorities as PriorityMapping | null);
+      await this.record(tx, ctx, connector, session, { id: ref.id, sentAt: null }, ticket, mapping.priorities as PriorityMapping | null);
       // The approved content goes to the linked ticket (decision Q1); the tool keeps the old text in its history.
       const approved = await tx.itemVersion.findFirst({ where: { itemId, status: 'approved' }, orderBy: { number: 'desc' }, select: { number: true } });
       if (approved) {

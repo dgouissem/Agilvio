@@ -78,8 +78,8 @@ async function load(tx: Tx, projectId: string, source: DerivedSource, data: Data
   }
   if (source === 'run_defects_fixed_on_board') {
     if (!itemId) return [];
-    const bugs = await tx.toolDefect.findMany({ where: { runId: itemId, removedAt: null }, orderBy: { sentAt: 'asc' }, select: { system: true, defectKey: true, boardState: true } });
-    return ofTool(bugs, await projectTool(tx, projectId)).filter((b) => closedOnBoard(b.boardState)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.boardState})` }));
+    const bugs = await tx.toolDefect.findMany({ where: { runId: itemId, removedAt: null }, orderBy: { sentAt: 'asc' }, select: { system: true, defectKey: true, boardState: true, boardDone: true } });
+    return ofTool(bugs, await projectTool(tx, projectId)).filter((b) => closedOnBoard(b)).map((b) => ({ value: b.defectKey, label: `${b.defectKey} (${b.boardState})` }));
   }
   if (source.startsWith('plan_')) {
     return fromPlan(tx, projectId, source, data, itemId);
@@ -188,7 +188,7 @@ async function fromPlan(tx: Tx, projectId: string, source: DerivedSource, data: 
     const tasks = await tx.toolTask.findMany({ where: { planId, removedAt: null }, orderBy: { sentAt: 'asc' } });
     return ofTool(tasks, await projectTool(tx, projectId))
       .sort((a, b) => a.taskKey.localeCompare(b.taskKey))
-      .filter((t) => !DONE_TASK_STATES.has((t.boardState ?? '').toLowerCase()))
+      .filter((t) => !(t.boardDone ?? DONE_TASK_STATES.has((t.boardState ?? '').toLowerCase())))
       .map((t) => ({ value: t.taskKey, label: `${t.taskKey} ${short(t.title)} (${t.boardState ?? '?'})` }));
   }
 

@@ -24,7 +24,7 @@ export class JiraSession implements ToolSession {
   private readonly fieldsByType = new Map<string, Promise<JiraField[]>>();
 
   constructor(
-    private readonly run: <T>(call: (client: JiraApi, target: JiraTarget) => Promise<T>) => Promise<T>,
+    private readonly run: <T>(call: (client: JiraApi, target: JiraTarget) => Promise<T>, purpose?: 'read') => Promise<T>,
     private readonly siteUrl: string,
     private readonly projectId: string,
   ) {}
@@ -43,7 +43,34 @@ export class JiraSession implements ToolSession {
     const { issues, failed } = await this.run((client, target) => client.issues(target, ids, custom));
     // Not the same as gone: a ticket is only called missing when Jira says so.
     if (failed.length) throw new JiraError('JIRA_ERROR', `Jira could not give ${failed.length} issue(s) right now.`);
-    return issues.map((i) => this.ticket(i, mappingOf?.(i.key)));
+    const asked = await this.askedAs(ids, issues, custom);
+    return issues.map((i) => {
+      const id = asked.get(i.key) ?? i.key;
+      return { ...this.ticket(i, mappingOf?.(id)), ...(id === i.key ? {} : { foundAs: id }) };
+    });
+  }
+
+  /** The first call of a read-back: it waits when little of the hourly allowance is left (US-1911). */
+  async changedSince(since: Date | null) {
+    const minutes = since && Math.max(1, (Date.now() - since.getTime()) / 60_000);
+    const list = await this.run(async (client, target) => (minutes ? client.changed(target, this.projectId, minutes) : null), 'read');
+    return list && new Map(list.map((i) => [i.key, i.updated.getTime()]));
+  }
+
+  /** Jira answers with the new key of an issue that was moved, or whose project got another key. */
+  private async askedAs(ids: string[], issues: JiraIssue[], custom: string[]) {
+    const asked = new Set(ids);
+    const got = new Set(issues.map((i) => i.key));
+    const renamed = issues.filter((i) => !asked.has(i.key));
+    const lost = renamed.length ? ids.filter((id) => !got.has(id)) : [];
+    const names = new Map<string, string>();
+    if (renamed.length === 1 && lost.length === 1) return names.set(renamed[0]!.key, lost[0]!);
+    // Which is which: asked one by one, once, because the new key is kept.
+    for (const id of lost) {
+      const [issue] = (await this.run((client, target) => client.issues(target, [id], custom))).issues;
+      if (issue) names.set(issue.key, id);
+    }
+    return names;
   }
 
   /** Jira's search shows a new issue only after a while: see JIRA_ANSWER_LOST. */
@@ -192,6 +219,8 @@ export class JiraSession implements ToolSession {
       changedBy: i.changedBy,
       board: {
         state: i.status,
+        // A company names its statuses as it likes; Jira's own grouping says which are finished.
+        done: i.statusCategory ? i.statusCategory === 'done' : null,
         sprint: mapping?.fields.sprint ? sprintName(i.custom[mapping.fields.sprint]) : null,
         assignee: i.assignee,
         effort: mapping?.fields.effort ? number(i.custom[mapping.fields.effort]) : null,

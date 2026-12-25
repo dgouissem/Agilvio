@@ -25,6 +25,8 @@ export class JiraSection {
   readonly changed = output<void>();
   protected readonly configured = signal(true);
   protected readonly connection = signal<JiraConnection | null>(null);
+  /** US-1911: what the company's calls to Jira add up to. */
+  protected readonly usage = signal<JiraState['usage'] | null>(null);
   protected readonly siteId = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly finishing = signal(false);
@@ -87,6 +89,7 @@ export class JiraSection {
   private show(state: JiraState, changed = true) {
     this.configured.set(state.configured);
     this.connection.set(state.connection);
+    if (state.usage) this.usage.set(state.usage);
     this.siteId.set(state.connection?.site?.id ?? null);
     if (changed) this.changed.emit();
   }

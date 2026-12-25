@@ -18,6 +18,8 @@ To add a tool: write the connector, add it to `TOOL_CONNECTORS` in `integrations
 
 **Waiting before a retry.** A failure can name the seconds the tool asked to wait, and can hold the item (`holdItem`): then no other send of that item runs until this one has been tried again. A tool whose search is slow to show a new ticket needs this, or a newer version would make a second ticket.
 
+**Reading only what changed.** A tool that counts what is read can offer `changedSince`. The read-back then reads only those tickets, and all of them once an hour. `foundAs` on a ticket says that the tool gave it a new number; the link follows.
+
 **Failure codes** keep the tool's prefix and one of six endings: `ADO_NO_ACCESS`, `JIRA_NO_ACCESS` (`_SIGN_IN_FAILED`, `_NO_ACCESS`, `_NOT_FOUND`, `_UNREACHABLE`, `_ERROR`, `_REJECTED`). The sync page says both with the text of `TOOL_NO_ACCESS` and the tool's name; a tool can have its own fix steps (`sync-codes.ts`, US-1805).
 
 ## Addresses

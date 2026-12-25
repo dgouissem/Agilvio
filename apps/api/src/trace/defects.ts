@@ -41,7 +41,7 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
     where: { runId: { in: runs.map((r) => r.id) }, removedAt: null },
     // A defect sent to two tools counts by the later one (US-1802).
     orderBy: { sentAt: 'asc' },
-    select: { system: true, runId: true, defectKey: true, ticketId: true, url: true, boardState: true },
+    select: { system: true, runId: true, defectKey: true, ticketId: true, url: true, boardState: true, boardDone: true },
   });
   const bugOf = new Map(bugs.map((b) => [`${b.runId}/${b.defectKey}`, b]));
   const out: OpenDefect[] = [];
@@ -53,7 +53,7 @@ export async function openDefects(tx: Tx, items: LiveItem[]): Promise<OpenDefect
       const key = text(d.id);
       if (!key || d.status !== 'open') continue;
       const bug = bugOf.get(`${run.id}/${key}`);
-      if (bug && closedOnBoard(bug.boardState)) continue;
+      if (bug && closedOnBoard(bug)) continue;
       const caseKey = text(d.case);
       const storyCode = caseKey ? caseStory.get(caseKey) : undefined;
       out.push({

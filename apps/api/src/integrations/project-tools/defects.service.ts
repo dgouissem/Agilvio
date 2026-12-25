@@ -7,6 +7,7 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
+import { byAskedId, toRead, type Changed } from './changes.js';
 import type { Ticket, ToolSession } from './connector.js';
 import { mappingForJob, parentNotSent, parentTicket, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
 import { closedOnBoard, defectTag, runDefects, str, type RunDefect } from './defects.js';
@@ -196,15 +197,16 @@ export class ToolDefectsService {
   }
 
   /** US-1506: reads a project's bugs back; called by the project's read-back job. */
-  async readBack(ctx: TenantContext, mapping: ProjectMapping, session: ToolSession) {
-    const rows = await this.db.withTenant(ctx, (tx) =>
-      tx.toolDefect.findMany({ where: { system: mapping.tool, projectId: mapping.projectId, externalProject: mapping.externalProjectId }, select: { id: true, ticketId: true, boardRev: true, missing: true } }),
+  async readBack(ctx: TenantContext, mapping: ProjectMapping, session: ToolSession, changed: Changed = null) {
+    const all = await this.db.withTenant(ctx, (tx) =>
+      tx.toolDefect.findMany({ where: { system: mapping.tool, projectId: mapping.projectId, externalProject: mapping.externalProjectId }, select: { id: true, ticketId: true, boardRev: true, readAt: true, missing: true } }),
     );
-    if (!rows.length) return { read: 0, changed: 0, missing: 0 };
-    const found = new Map((await session.read(rows.map((r) => r.ticketId))).map((t) => [t.id, t]));
-    let changed = 0;
+    const [rows, same] = toRead(all, (r) => r.ticketId, changed);
+    const found = byAskedId(rows.length ? await session.read(rows.map((r) => r.ticketId)) : []);
+    let changes = 0;
     let missing = 0;
     await this.db.withTenant(ctx, async (tx) => {
+      if (same.length) await tx.toolDefect.updateMany({ where: { id: { in: same } }, data: { readAt: new Date() } });
       for (const row of rows) {
         const ticket = found.get(row.ticketId);
         if (!ticket) {
@@ -212,11 +214,11 @@ export class ToolDefectsService {
           if (!row.missing) await tx.toolDefect.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
           continue;
         }
-        if (row.boardRev !== ticket.rev) changed++;
-        await tx.toolDefect.update({ where: { id: row.id }, data: { ...defectBoard(ticket), readAt: new Date(), missing: false } });
+        if (row.boardRev !== ticket.rev) changes++;
+        await tx.toolDefect.update({ where: { id: row.id }, data: { ...defectBoard(ticket), ...(ticket.foundAs ? { ticketId: ticket.id, url: session.url(ticket.id) } : {}), readAt: new Date(), missing: false } });
       }
     });
-    return { read: found.size, changed, missing };
+    return { read: found.size, changed: changes, missing };
   }
 
   /** A run's defects as the board shows them (US-1506), for the run's page. */
@@ -224,13 +226,13 @@ export class ToolDefectsService {
     const rows = await tx.toolDefect.findMany({
       where: { runId },
       orderBy: { sentAt: 'asc' },
-      select: { system: true, defectKey: true, title: true, severity: true, ticketId: true, url: true, removedAt: true, boardState: true, boardAssignee: true, readAt: true, missing: true },
+      select: { system: true, defectKey: true, title: true, severity: true, ticketId: true, url: true, removedAt: true, boardState: true, boardDone: true, boardAssignee: true, readAt: true, missing: true },
     });
     return ofTool(rows, await projectTool(tx, projectId))
-      .map((r) => ({ ...r, fixedOnBoard: closedOnBoard(r.boardState) }))
+      .map(({ boardDone, ...r }) => ({ ...r, fixedOnBoard: closedOnBoard({ ...r, boardDone }) }))
       .sort((a, b) => a.defectKey.localeCompare(b.defectKey));
   }
 }
 
 /** What the tool is in charge of (US-1506). */
-const defectBoard = (t: Ticket) => ({ boardRev: t.rev, boardState: t.board.state, boardAssignee: t.board.assignee, boardChangedAt: t.changedAt });
+const defectBoard = (t: Ticket) => ({ boardRev: t.rev, boardState: t.board.state, boardDone: t.board.done ?? null, boardAssignee: t.board.assignee, boardChangedAt: t.changedAt });

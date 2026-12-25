@@ -15418,6 +15418,18 @@
     "lastTestedAt": "2026-12-25T00:10:00.000Z",
     "lastTestOk": true,
     "updatedAt": "2026-12-25T00:10:00.000Z"
+   },
+   "usage": {
+    "hour": {
+     "calls": 3,
+     "points": 12,
+     "refused": 0
+    },
+    "day": {
+     "calls": 40,
+     "points": 96,
+     "refused": 1
+    }
    }
   }
  }

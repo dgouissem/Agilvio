@@ -49,6 +49,20 @@ export interface JiraSite {
 export interface JiraTarget {
   siteId: string;
   accessToken: string;
+  /** Told about every answer, to keep within Jira's hourly allowance (US-1911). */
+  meter?: (answer: JiraAnswer) => void;
+}
+
+/** What one answer says about the allowance. */
+export interface JiraAnswer {
+  status: number;
+  /** What the call took, by Atlassian's published rules: 1, and 1 per issue or project read. */
+  points: number;
+  /** Less than a fifth of the allowance is left. */
+  nearLimit: boolean;
+  /** Set when Jira asks to wait: how long, and which limit was reached. */
+  retryAfterSeconds?: number;
+  reason?: string | null;
 }
 
 export interface JiraProject {
@@ -98,8 +112,12 @@ export interface JiraIssue {
 
 const SCOPES = ['read:jira-work', 'write:jira-work'];
 const READ_FIELDS = ['summary', 'description', 'labels', 'issuetype', 'project', 'parent', 'priority', 'status', 'assignee', 'issuelinks', 'updated', 'timeestimate'];
+const WRITTEN_FIELDS = ['summary', 'description', 'priority'];
 const MAX_PAGES = 40;
+/** More changes than this at once: reading every issue of the platform costs no more. */
+const MAX_CHANGES = 1000;
 
+type RawHistory = { created?: string; author?: { displayName?: string }; items?: { field?: string; fieldId?: string }[] };
 type RawIssue = {
   id: string;
   key: string;
@@ -118,10 +136,17 @@ type RawIssue = {
     assignee?: { displayName?: string } | null;
     [custom: string]: unknown;
   };
-  changelog?: { histories?: { created?: string; author?: { displayName?: string } }[] };
+  changelog?: { histories?: RawHistory[] };
 };
-const lastEditor = (i: RawIssue) =>
-  [...(i.changelog?.histories ?? [])].sort((a, b) => Date.parse(b.created ?? '') - Date.parse(a.created ?? ''))[0]?.author?.displayName ?? null;
+/** Who last changed what the platform writes; someone who only moved the issue on did not edit the text. */
+function lastEditor(i: RawIssue) {
+  const all = [...(i.changelog?.histories ?? [])].sort((a, b) => Date.parse(b.created ?? '') - Date.parse(a.created ?? ''));
+  const edit = all.find((h) => h.items?.some((x) => WRITTEN_FIELDS.includes(x.fieldId ?? x.field ?? '')));
+  return personName((edit ?? all[0])?.author?.displayName);
+}
+
+/** An account without a name shows its email address instead: the address is never kept. */
+const personName = (name: string | undefined) => name?.replace(/@.*$/, '').trim() || null;
 const toIssue = (i: RawIssue, custom: string[]): JiraIssue => ({
   id: i.id,
   key: i.key,
@@ -136,7 +161,7 @@ const toIssue = (i: RawIssue, custom: string[]): JiraIssue => ({
   linkedTo: (i.fields?.issuelinks ?? []).flatMap((l) => l.inwardIssue?.key ?? l.outwardIssue?.key ?? []),
   status: i.fields?.status?.name ?? null,
   statusCategory: i.fields?.status?.statusCategory?.key ?? null,
-  assignee: i.fields?.assignee?.displayName ?? null,
+  assignee: personName(i.fields?.assignee?.displayName),
   updated: i.fields?.updated ? new Date(i.fields.updated) : null,
   changedBy: lastEditor(i),
   remainingEstimate: i.fields?.timeestimate ?? null,
@@ -308,6 +333,23 @@ export class JiraClient {
     return (body.issues ?? []).filter((i) => i.fields?.labels?.includes(label)).map((i) => i.key);
   }
 
+  /** Issues of a project changed in the last minutes, with the time of the change; null: more than MAX_CHANGES. */
+  async changed(target: JiraTarget, projectId: string, minutes: number): Promise<{ key: string; updated: Date }[] | null> {
+    const all: { key: string; updated: Date }[] = [];
+    let nextPageToken: string | undefined;
+    do {
+      const body: { issues?: { key: string; fields: { updated: string } }[]; nextPageToken?: string } = await this.api(target, '/search/jql', {
+        method: 'POST',
+        // A number of minutes, because a time would be read in the time zone of the approving account.
+        body: { jql: `project = ${numericId(projectId)} AND updated >= "-${Math.ceil(minutes)}m" ORDER BY updated DESC`, fields: ['updated'], maxResults: 100, ...(nextPageToken ? { nextPageToken } : {}) },
+      });
+      all.push(...(body.issues ?? []).map((i) => ({ key: i.key, updated: new Date(i.fields.updated) })));
+      nextPageToken = body.nextPageToken;
+      if (nextPageToken && all.length >= MAX_CHANGES) return null;
+    } while (nextPageToken);
+    return all;
+  }
+
   private assertConfigured() {
     if (!this.configured()) throw new JiraError('JIRA_NOT_CONFIGURED', 'The Jira app is not set up on this platform.');
   }
@@ -346,15 +388,17 @@ export class JiraClient {
 
   private api<T>(target: JiraTarget, path: string, send?: { method: 'POST' | 'PUT'; body: unknown }) {
     if (!/^[A-Za-z0-9-]+$/.test(target.siteId)) throw new Error('unsafe site id');
-    return this.request<T>(`/ex/jira/${target.siteId}/rest/api/3${path}`, target.accessToken, send);
+    return this.request<T>(`/ex/jira/${target.siteId}/rest/api/3${path}`, target.accessToken, send, target.meter);
   }
 
-  private async request<T>(path: string, accessToken: string, send?: { method: 'POST' | 'PUT'; body: unknown }): Promise<T> {
+  private async request<T>(path: string, accessToken: string, send?: { method: 'POST' | 'PUT'; body: unknown }, meter?: JiraTarget['meter']): Promise<T> {
     const res = await this.fetch(`${this.base('JIRA_API_URL')}${path}`, {
       method: send?.method ?? 'GET',
       headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json', ...(send ? { 'Content-Type': 'application/json' } : {}) },
       body: send ? JSON.stringify(send.body) : undefined,
     });
+    const nearLimit = res.headers.get('x-ratelimit-nearlimit') === 'true';
+    if (!res.ok) meter?.({ status: res.status, points: 1, nearLimit, ...(res.status === 429 ? { retryAfterSeconds: retryAfter(res), reason: res.headers.get('ratelimit-reason') } : {}) });
     if (res.status === 429) throw new JiraError('JIRA_BUSY', 'Jira asked to wait.', 429, retryAfter(res));
     if (res.status === 401) throw new JiraError('JIRA_SIGN_IN_FAILED', 'Jira did not accept the sign-in.', 401);
     if (res.status === 403) throw new JiraError('JIRA_NO_ACCESS', 'The account that approved the app has no access to this.', 403);
@@ -367,7 +411,9 @@ export class JiraClient {
     }
     // A change is answered without a body.
     const text = await res.text();
-    return (text ? JSON.parse(text) : undefined) as T;
+    const body = (text ? JSON.parse(text) : undefined) as T;
+    meter?.({ status: res.status, points: 1 + objectsRead(path, body), nearLimit });
+    return body;
   }
 
   private async fetch(url: string, init: RequestInit) {
@@ -377,6 +423,13 @@ export class JiraClient {
       throw new JiraError('JIRA_UNREACHABLE', 'Jira could not be reached.');
     }
   }
+}
+
+/** The issues and projects in an answer, which Atlassian counts one by one. */
+function objectsRead(path: string, body: unknown) {
+  const key = /\/(search\/jql|issue\/bulkfetch)$/.test(path) ? 'issues' : /\/project\/search\?/.test(path) ? 'values' : null;
+  const list = key && (body as Record<string, unknown> | undefined)?.[key];
+  return Array.isArray(list) ? list.length : 0;
 }
 
 /** Ids in addresses and queries are numbers; anything else is a mistake, never sent. */

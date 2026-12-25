@@ -73,6 +73,7 @@ model Tenant {
   exports            Export[]
   agentHandoffs AgentHandoff[]
   toolProposals ToolProposal[]
+  toolUsage     ToolUsage[]
   externalReferences ExternalReference[]
   syncJobs SyncJob[]
   integrationConnections IntegrationConnection[]
@@ -1071,6 +1072,8 @@ model ExternalReference {
   /// US-608: read back from Azure DevOps; shown apart from the platform status.
   boardRev           Float?    @map("board_rev")
   boardState         String?   @map("board_state")
+  /// Finished, where the tool says so itself whatever the state is called (Jira); null: judged by the name.
+  boardDone          Boolean?  @map("board_done")
   boardSprint        String?   @map("board_sprint")
   boardAssignee      String?   @map("board_assignee")
   boardEffort        Float?    @map("board_effort")
@@ -1101,6 +1104,23 @@ model ExternalReference {
   @@unique([tenantId, system, externalProject, externalId])
   @@index([tenantId, projectId])
   @@map("external_references")
+}
+
+/// US-1911: what a company's calls to its tool cost, per hour (UTC). Counts only, no content.
+model ToolUsage {
+  tenantId String   @map("tenant_id") @db.Uuid
+  system   String
+  hour     DateTime @db.Timestamptz(3)
+  calls    Int
+  /// What the calls take from the tool's hourly allowance, by its published rules.
+  points   Int
+  /// Calls the tool answered with "wait".
+  refused  Int
+
+  tenant Tenant @relation(fields: [tenantId], references: [id])
+
+  @@id([tenantId, system, hour])
+  @@map("tool_usage")
 }
 
 /// US-609: an edit made in Azure DevOps to a platform-owned field, waiting
@@ -1161,6 +1181,8 @@ model ToolTask {
   /// US-1106: read back; Azure DevOps is in charge of these.
   boardRev           Float?    @map("board_rev")
   boardState         String?   @map("board_state")
+  /// Finished, where the tool says so itself whatever the state is called (Jira); null: judged by the name.
+  boardDone          Boolean?  @map("board_done")
   boardAssignee      String?   @map("board_assignee")
   boardRemainingWork Float?    @map("board_remaining_work")
   boardChangedAt     DateTime? @map("board_changed_at") @db.Timestamptz(3)
@@ -1203,6 +1225,8 @@ model ToolDefect {
   /// US-1506: read back; Azure DevOps is in charge of these.
   boardRev        Float?    @map("board_rev")
   boardState      String?   @map("board_state")
+  /// Finished, where the tool says so itself whatever the state is called (Jira); null: judged by the name.
+  boardDone       Boolean?  @map("board_done")
   boardAssignee   String?   @map("board_assignee")
   boardChangedAt  DateTime? @map("board_changed_at") @db.Timestamptz(3)
   readAt          DateTime? @map("read_at") @db.Timestamptz(3)

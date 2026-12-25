@@ -40,6 +40,8 @@ export interface MappedProject {
 /** What the tool is in charge of (US-608); names only, never emails. */
 export interface Board {
   state: string | null;
+  /** Finished, when the tool says so itself; left out: judged by the state's name. */
+  done?: boolean | null;
   sprint: string | null;
   assignee: string | null;
   effort: number | null;
@@ -49,6 +51,8 @@ export interface Board {
 /** A ticket as the tool has it now. */
 export interface Ticket {
   id: string;
+  /** The id it was asked for by, when the tool gave it a new one since (moved, or the project's key renamed). */
+  foundAs?: string;
   /** Grows with every change: a revision number, or the time of the last change. */
   rev: number;
   type: string;
@@ -100,6 +104,12 @@ export interface ToolSession {
   type(name: string): Promise<string | null>;
   /** The tickets that still exist; the mapping says which fields to read. */
   read(ids: string[], mappingOf?: (id: string) => TypeMapping): Promise<Ticket[]>;
+  /**
+   * What changed in the project since then: the revision by ticket id. Lets the read-back ask only for
+   * those, for a tool that counts what is read. Null: too much to tell, read all. Called at every
+   * read-back, with null when all is read anyway: a tool short of its allowance makes it wait here.
+   */
+  changedSince?(since: Date | null): Promise<Map<string, number> | null>;
   /** The oldest ticket carrying exactly this label. */
   find(label: string): Promise<string | null>;
   /** `sent`: the platform's values as written, to compare with later; `skipped`: fields the type does not have. */

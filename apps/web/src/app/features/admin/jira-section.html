@@ -18,6 +18,12 @@
             · {{ t(c.lastTestOk ? 'jira.connection.lastTestOk' : 'jira.connection.lastTestFailed', { when: (c.lastTestedAt | date: 'short') }) }}
           }
         </p>
+        @if (usage(); as u) {
+          <p class="hint">{{ t('jira.connection.usage', { hour: u.hour.calls, points: u.hour.points, day: u.day.calls }) }}</p>
+          @if (u.day.refused) {
+            <p class="hint">{{ t('jira.connection.usageRefused', { count: u.day.refused }) }}</p>
+          }
+        }
         @if (c.approvalNeeded) {
           <p role="alert" class="error">{{ t('jira.connection.approvalNeeded') }}</p>
         }

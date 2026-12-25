@@ -6,6 +6,7 @@ import { TenantDb, type Tx } from '../../db/tenant-db.service.js';
 import { APP_CONFIG } from '../../tokens.js';
 import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
+import { byAskedId, toRead, type Changed } from './changes.js';
 import type { Ticket, ToolSession } from './connector.js';
 import { mappingForJob, parentNotSent, parentTicket, ToolConnectors, typeGone, type ProjectMapping } from './connectors.js';
 import { planTasks, taskTag, type PlanTask } from './tasks.js';
@@ -156,15 +157,16 @@ export class ToolTasksService {
   }
 
   /** US-1106: reads the tasks of a project back; called by the project's read-back job. */
-  async readBack(ctx: TenantContext, mapping: ProjectMapping, session: ToolSession) {
-    const rows = await this.db.withTenant(ctx, (tx) =>
-      tx.toolTask.findMany({ where: { system: mapping.tool, projectId: mapping.projectId, externalProject: mapping.externalProjectId }, select: { id: true, ticketId: true, boardRev: true, missing: true } }),
+  async readBack(ctx: TenantContext, mapping: ProjectMapping, session: ToolSession, changed: Changed = null) {
+    const all = await this.db.withTenant(ctx, (tx) =>
+      tx.toolTask.findMany({ where: { system: mapping.tool, projectId: mapping.projectId, externalProject: mapping.externalProjectId }, select: { id: true, ticketId: true, boardRev: true, readAt: true, missing: true } }),
     );
-    if (!rows.length) return { read: 0, changed: 0, missing: 0 };
-    const found = new Map((await session.read(rows.map((r) => r.ticketId))).map((t) => [t.id, t]));
-    let changed = 0;
+    const [rows, same] = toRead(all, (r) => r.ticketId, changed);
+    const found = byAskedId(rows.length ? await session.read(rows.map((r) => r.ticketId)) : []);
+    let changes = 0;
     let missing = 0;
     await this.db.withTenant(ctx, async (tx) => {
+      if (same.length) await tx.toolTask.updateMany({ where: { id: { in: same } }, data: { readAt: new Date() } });
       for (const row of rows) {
         const ticket = found.get(row.ticketId);
         if (!ticket) {
@@ -172,11 +174,11 @@ export class ToolTasksService {
           if (!row.missing) await tx.toolTask.update({ where: { id: row.id }, data: { missing: true, readAt: new Date() } });
           continue;
         }
-        if (row.boardRev !== ticket.rev) changed++;
-        await tx.toolTask.update({ where: { id: row.id }, data: { ...taskBoard(ticket), readAt: new Date(), missing: false } });
+        if (row.boardRev !== ticket.rev) changes++;
+        await tx.toolTask.update({ where: { id: row.id }, data: { ...taskBoard(ticket), ...(ticket.foundAs ? { ticketId: ticket.id, url: session.url(ticket.id) } : {}), readAt: new Date(), missing: false } });
       }
     });
-    return { read: found.size, changed, missing };
+    return { read: found.size, changed: changes, missing };
   }
 
   /** The tasks of a plan as the board shows them (US-1106), for the plan's page. */
@@ -205,4 +207,4 @@ export class ToolTasksService {
 }
 
 /** What the tool is in charge of (US-1106). */
-const taskBoard = (t: Ticket) => ({ boardRev: t.rev, boardState: t.board.state, boardAssignee: t.board.assignee, boardRemainingWork: t.board.remainingWork, boardChangedAt: t.changedAt });
+const taskBoard = (t: Ticket) => ({ boardRev: t.rev, boardState: t.board.state, boardDone: t.board.done ?? null, boardAssignee: t.board.assignee, boardRemainingWork: t.board.remainingWork, boardChangedAt: t.changedAt });

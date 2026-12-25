@@ -26,6 +26,15 @@ export interface JiraConnection {
 export interface JiraState {
   configured: boolean;
   connection: JiraConnection | null;
+  /** US-1911: calls to Jira this hour and in the last 24 hours; only when the page is loaded. */
+  usage?: { hour: JiraUsage; day: JiraUsage };
+}
+export interface JiraUsage {
+  calls: number;
+  /** What they take from Jira's hourly allowance. */
+  points: number;
+  /** Times Jira asked to wait. */
+  refused: number;
 }
 
 @Injectable({ providedIn: 'root' })
