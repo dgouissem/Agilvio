@@ -3501,7 +3501,7 @@ export const LABELS_V11: LabelSet = {
             "label": "Abnahmekriterien",
             "columns": {
               "given": "Gegeben",
-              "when": "Wann",
+              "when": "Wenn",
               "then": "Dann",
               "text": "Oder in Ihren Worten"
             }

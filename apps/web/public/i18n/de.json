@@ -1019,7 +1019,7 @@
           "help": "Gegeben, Wenn und Dann zusammen, oder freier Text.",
           "columns": {
             "given": "Gegeben",
-            "when": "Wann",
+            "when": "Wenn",
             "then": "Dann",
             "text": "Oder in Ihren Worten"
           },
