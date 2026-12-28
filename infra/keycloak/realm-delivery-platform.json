@@ -29,7 +29,8 @@
     "ru",
     "es",
     "sv",
-    "tr"
+    "tr",
+    "ar"
   ],
   "defaultLocale": "en",
   "accessTokenLifespan": 300,

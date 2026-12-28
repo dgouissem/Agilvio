@@ -27,7 +27,7 @@ import type { ApprovalProblem } from '../../core/approvals.api';
     </ng-container>
   `,
   styles: `
-    .problems { margin: 4px 0; padding-left: 20px; }
+    .problems { margin: 4px 0; padding-inline-start: 20px; }
     .ask { margin: 4px 0 0; font-weight: 500; }
   `,
 })

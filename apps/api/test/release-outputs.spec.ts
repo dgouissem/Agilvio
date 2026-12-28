@@ -294,7 +294,7 @@ describe('an approved release (US-1605 to US-1607)', () => {
     }
     const res = await http().post(`/api/v1/projects/${mob}/exports`).set(as(paula)).send({ itemId: release, language: 'en' }).expect(201);
     expect(res.body.content).toContain(`# ${releaseCode} Release 1`);
-    expect(res.body.content).toContain('| Document language | English |');
+    expect(res.body.content).toContain('| Document language | English (UK) |');
     expect(res.body.content).toContain(NAME);
     const stage = await http().post(`/api/v1/projects/${mob}/exports`).set(as(paula)).send({ stage: 'acceptance_release', language: 'en' }).expect(201);
     expect(stage.body.sources.map((s: { code: string }) => s.code)).toEqual([releaseCode]);

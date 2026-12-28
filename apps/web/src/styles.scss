@@ -20,3 +20,12 @@ body {
 
 /* Choices in a table cell: as wide as their words, up to a readable width. */
 .mat-mdc-select-panel.cell-panel { min-width: 160px; max-width: min(480px, 90vw); }
+
+/* What people typed keeps the direction of its own language on a right-to-left page, and the other way round. */
+input,
+textarea {
+  unicode-bidi: plaintext;
+}
+[dir='rtl'] :is(input, textarea) {
+  text-align: start;
+}

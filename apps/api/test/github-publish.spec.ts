@@ -176,7 +176,7 @@ describe('US-703 / US-704 publishing on approval', () => {
     expect(file.startsWith(`# ${br.code} Open accounts online`)).toBe(true);
     expect(file).toMatch(/\| Version \| 1 \|/);
     expect(file).toMatch(/\| Approval status \| Approved · Decided \d{4}-\d{2}-\d{2} \|/);
-    expect(file).toMatch(/\| Written in \| English \|/);
+    expect(file).toMatch(/\| Written in \| English \(UK\) \|/);
     expect(file).toContain('Customers must visit a branch to open an account.');
     // Not on the main branch until a person merges it.
     expect(github.files(REPO, 'main').has(brPath())).toBe(false);

@@ -30,6 +30,7 @@ export const LANGUAGES = {
   es: { locale: 'es-ES', name: 'Spanish', keycloak: 'es' },
   sv: { locale: 'sv-SE', name: 'Swedish', keycloak: 'sv' },
   tr: { locale: 'tr-TR', name: 'Turkish', keycloak: 'tr' },
+  ar: { locale: 'ar-u-nu-latn', name: 'Arabic (Modern Standard)', keycloak: 'ar' },
 } as const;
 
 export type Language = keyof typeof LANGUAGES;

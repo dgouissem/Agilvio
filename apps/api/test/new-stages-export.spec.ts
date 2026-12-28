@@ -95,7 +95,7 @@ describe('exporting stages 6 to 9 (US-1305)', () => {
       expect(body).toMatchObject({ scope: 'item', templateVersion: LATEST_TEMPLATE.version });
       expect(body.content).toContain(`# ${item.code} ${title}`);
       expect(body.content).toContain('| Version | 1 |');
-      expect(body.content).toContain('| Document language | English |');
+      expect(body.content).toContain('| Document language | English (UK) |');
       expect(body.content).toContain(heading);
     }
   });

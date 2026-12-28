@@ -48,7 +48,7 @@ table.rows {
   width: 100%;
 }
 table.rows th {
-  text-align: left;
+  text-align: start;
   font-weight: 500;
   font-size: 13px;
   padding: 4px;
@@ -62,7 +62,7 @@ table.rows td app-form-field mat-form-field {
 }
 .req {
   color: var(--mat-sys-error);
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 .error {
   color: var(--mat-sys-error);
@@ -95,7 +95,7 @@ table.rows td app-form-field mat-form-field {
 .statement {
   margin: 0 0 16px;
   padding: 8px 12px;
-  border-left: 3px solid var(--mat-sys-primary);
+  border-inline-start: 3px solid var(--mat-sys-primary);
   background: var(--mat-sys-surface-container-low);
 }
 .example {
@@ -111,7 +111,7 @@ table.rows td app-form-field mat-form-field {
 .example p {
   margin: 4px 0 0;
   padding: 6px 10px;
-  border-left: 3px solid rgba(0, 0, 0, 0.15);
+  border-inline-start: 3px solid rgba(0, 0, 0, 0.15);
   white-space: pre-line;
 }
 

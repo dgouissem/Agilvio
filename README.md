@@ -12,7 +12,7 @@ catalogue (kept outside this repository).
 
 | Folder | What |
 | --- | --- |
-| `apps/web` | Angular 22 front end: standalone components, Signals, Angular Material, Transloco (English and French) |
+| `apps/web` | Angular 22 front end: standalone components, Signals, Angular Material, Transloco (22 languages, see `docs/languages.md`) |
 | `apps/api` | NestJS 12 modular monolith, REST under `/api/v1`, Prisma 7 on PostgreSQL 16 |
 | `apps/api/prisma` | Data model and migrations, including the hand-written row-level security migration |
 | `infra` | Local PostgreSQL and Keycloak (Docker Compose), Keycloak realm with test users |

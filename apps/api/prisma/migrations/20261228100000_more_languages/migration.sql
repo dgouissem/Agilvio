@@ -1,4 +1,4 @@
--- 19 more languages for people, companies, items and documents. English (UK)
+-- 20 more languages for people, companies, items and documents. English (UK)
 -- keeps the value 'en', so nothing saved changes.
 ALTER TYPE "Language" ADD VALUE 'en_US';
 ALTER TYPE "Language" ADD VALUE 'zh_Hans';
@@ -19,3 +19,4 @@ ALTER TYPE "Language" ADD VALUE 'ru';
 ALTER TYPE "Language" ADD VALUE 'es';
 ALTER TYPE "Language" ADD VALUE 'sv';
 ALTER TYPE "Language" ADD VALUE 'tr';
+ALTER TYPE "Language" ADD VALUE 'ar';

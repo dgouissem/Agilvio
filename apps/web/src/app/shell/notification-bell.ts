@@ -52,7 +52,7 @@ const REFRESH_MS = 60_000;
     </ng-container>
   `,
   styles: `
-    .badge { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--mat-sys-error); color: var(--mat-sys-on-error); font-size: 12px; line-height: 18px; text-align: center; }
+    .badge { display: inline-block; min-width: 18px; margin-inline-start: 6px; padding: 0 5px; border-radius: 9px; background: var(--mat-sys-error); color: var(--mat-sys-on-error); font-size: 12px; line-height: 18px; text-align: center; }
     .menu-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px; }
     .entry { height: auto; min-height: 48px; padding-top: 8px; padding-bottom: 8px; white-space: normal; }
     .entry.unread .line { font-weight: 600; }

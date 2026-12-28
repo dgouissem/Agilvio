@@ -1,8 +1,8 @@
 import { browserLanguage, LANGUAGE_CODES, localeOf } from './languages';
 
 describe('languages', () => {
-  it('has the 21 languages, each with a locale the browser knows', () => {
-    expect(LANGUAGE_CODES).toHaveLength(21);
+  it('has the 22 languages, each with a locale the browser knows', () => {
+    expect(LANGUAGE_CODES).toHaveLength(22);
     for (const code of LANGUAGE_CODES) expect(Intl.DateTimeFormat.supportedLocalesOf(localeOf(code)), code).toHaveLength(1);
   });
 
@@ -16,8 +16,9 @@ describe('languages', () => {
     [['pt-PT'], 'pt_BR'],
     [['no'], 'nb'],
     [['de-AT'], 'de'],
-    [['ar', 'fr-CA'], 'fr'],
-    [['ar'], 'en'],
+    [['ar-EG'], 'ar'],
+    [['el', 'fr-CA'], 'fr'],
+    [['el'], 'en'],
     [[], 'en'],
   ])('picks a language for a browser that asks for %s', (wanted, expected) => {
     expect(browserLanguage(wanted, LANGUAGE_CODES)).toBe(expected);

@@ -1049,7 +1049,8 @@ export const LABELS_V11: LabelSet = {
       "ru": "Russian",
       "es": "Spanish",
       "sv": "Swedish",
-      "tr": "Turkish"
+      "tr": "Turkish",
+      "ar": "Arabic"
     },
     "statement": "As a {{persona}}, I want {{need}} so that {{benefit}}."
   },
@@ -2099,7 +2100,8 @@ export const LABELS_V11: LabelSet = {
       "ru": "Russian",
       "es": "Spanish",
       "sv": "Swedish",
-      "tr": "Turkish"
+      "tr": "Turkish",
+      "ar": "Arabic"
     },
     "statement": "As a {{persona}}, I want {{need}} so that {{benefit}}."
   },
@@ -3149,7 +3151,8 @@ export const LABELS_V11: LabelSet = {
       "ru": "Russe",
       "es": "Espagnol",
       "sv": "Suédois",
-      "tr": "Turc"
+      "tr": "Turc",
+      "ar": "Arabe"
     },
     "statement": "En tant que {{persona}}, je veux {{need}} afin de {{benefit}}."
   }

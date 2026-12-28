@@ -78,7 +78,7 @@ describe('ProjectDashboard', () => {
     const section = (fixture.nativeElement as HTMLElement).querySelector('[aria-labelledby="releases-heading"]')!;
     expect(section.textContent).toContain('RL-0001');
     expect(section.textContent).toContain('Mobile onboarding 1.0');
-    expect(section.textContent).toContain('6 items, approved Jan 12, 2027');
+    expect(section.textContent).toContain('6 items, approved 12 Jan 2027');
   });
 
   it('counts released Features and lists stories not built, cases without result and Features in no release (US-1703)', async () => {

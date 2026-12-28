@@ -45,7 +45,7 @@ import { LocalDatePipe } from '../../core/local-format.pipes';
   `,
   styles: `
     .intro, .counts { color: var(--mat-sys-on-surface-variant); }
-    .type { font-size: 12px; padding: 0 8px; margin-right: 4px; border-radius: 12px; background: var(--mat-sys-secondary-container); }
+    .type { font-size: 12px; padding: 0 8px; margin-inline-end: 4px; border-radius: 12px; background: var(--mat-sys-secondary-container); }
     .type-approve, .type-rework { background: var(--mat-sys-primary-container); }
     .overdue { color: var(--mat-sys-error); font-weight: 500; }
     .error { color: var(--mat-sys-error); }

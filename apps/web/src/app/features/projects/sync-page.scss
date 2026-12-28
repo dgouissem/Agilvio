@@ -20,7 +20,7 @@
   margin-bottom: 12px;
 }
 .job.failed {
-  border-left: 4px solid var(--mat-sys-error);
+  border-inline-start: 4px solid var(--mat-sys-error);
 }
 .head {
   display: flex;
@@ -76,7 +76,7 @@ dd {
 }
 .plan th,
 .plan td {
-  text-align: left;
+  text-align: start;
   padding: 6px 8px;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }

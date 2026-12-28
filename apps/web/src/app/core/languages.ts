@@ -28,6 +28,8 @@ export const LANGUAGES = {
   ko: { name: '한국어', locale: 'ko-KR' },
   zh_Hans: { name: '简体中文', locale: 'zh-Hans-CN' },
   zh_Hant: { name: '繁體中文', locale: 'zh-Hant-TW' },
+  // Digits as in codes and versions (US-0012), whatever the country.
+  ar: { name: 'العربية', locale: 'ar-u-nu-latn' },
 } as const;
 
 export type AppLanguage = keyof typeof LANGUAGES;
@@ -39,6 +41,9 @@ export const LANGUAGE_CODES = Object.keys(LANGUAGES) as AppLanguage[];
  * i18n.spec.ts checks that nothing is missing in it.
  */
 export const INTERFACE_LANGUAGES: readonly AppLanguage[] = ['en', 'en_US', 'fr'];
+
+/** Right-to-left languages turn the whole page around. */
+export const directionOf = (language: string): 'ltr' | 'rtl' => (language === 'ar' ? 'rtl' : 'ltr');
 
 /** The standard tag of a language, for Intl and the lang attribute. */
 export const localeOf = (language: string): string => LANGUAGES[language as AppLanguage]?.locale ?? LANGUAGES.en.locale;

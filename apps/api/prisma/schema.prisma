@@ -53,6 +53,7 @@ enum Language {
   es
   sv
   tr
+  ar
 }
 
 /// One customer company. Global table: rows are visible only to members (RLS).

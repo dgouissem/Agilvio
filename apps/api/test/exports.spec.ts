@@ -103,7 +103,7 @@ describe('exporting an item (US-415)', () => {
     expect(md).toContain(`| Project | MOB Acme MOB |`);
     expect(md).toContain('| Version | 1 |');
     expect(md).toContain('| Approval status | Approved · Decided 2026-12-21 · Approved by Olga Approver (2026-12-21) |');
-    expect(md).toContain('| Document language | English |');
+    expect(md).toContain('| Document language | English (UK) |');
     expect(md).toMatch(/\| Exported \| \d{4}-\d\d-\d\d \d\d:\d\d UTC, Paula Owner \|/);
     expect(md).toContain('## Business problem or opportunity\n\nCustomers wait | days');
     expect(md).toContain('## Urgency\n\nHigh');
@@ -180,7 +180,7 @@ describe('export language (US-416)', () => {
 
   it('lets only a project admin set the project language', async () => {
     await http().patch(`/api/v1/projects/${project}`).set(as(dev)).send({ language: 'fr' }).expect(403);
-    await http().patch(`/api/v1/projects/${project}`).set(as(paula)).send({ language: 'de' }).expect(400);
+    await http().patch(`/api/v1/projects/${project}`).set(as(paula)).send({ language: 'el' }).expect(400);
     const events = await auditEvents(owner, acme.tenantId);
     expect(events.some((e) => e.action === 'project.settings.changed')).toBe(true);
   });

@@ -9,7 +9,7 @@
   align-self: center;
 }
 .head .export {
-  margin-left: auto;
+  margin-inline-start: auto;
   align-self: center;
 }
 .code {
@@ -88,11 +88,11 @@
   padding: 12px 16px;
   margin-bottom: 16px;
   border-radius: 8px;
-  border-left: 4px solid var(--mat-sys-error);
+  border-inline-start: 4px solid var(--mat-sys-error);
   background: var(--mat-sys-surface-container-low);
 }
 .checks.passed {
-  border-left-color: var(--mat-sys-primary);
+  border-inline-start-color: var(--mat-sys-primary);
 }
 .checks h2 {
   font-size: 15px;
@@ -100,7 +100,7 @@
 }
 .checks ul {
   margin: 0 0 8px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 .checks li.error::marker {
   color: var(--mat-sys-error);
@@ -111,7 +111,7 @@
   background: none;
   font: inherit;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   text-decoration: underline;
   text-decoration-color: var(--mat-sys-outline);
@@ -119,12 +119,12 @@
 app-form-field.flag-error,
 app-form-field.flag-warning {
   display: block;
-  border-left: 3px solid var(--mat-sys-error);
-  padding-left: 8px;
+  border-inline-start: 3px solid var(--mat-sys-error);
+  padding-inline-start: 8px;
   scroll-margin: 80px;
 }
 app-form-field.flag-warning {
-  border-left-color: var(--mat-sys-tertiary);
+  border-inline-start-color: var(--mat-sys-tertiary);
 }
 .blocked {
   padding: 2px 8px;
@@ -156,7 +156,7 @@ app-form-field.flag-warning {
 .versions,
 .history {
   margin: 0 0 12px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 .versions li,
 .history li {
@@ -183,7 +183,7 @@ app-form-field.flag-warning {
 }
 .approver-steps {
   margin: 0 0 4px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 .approver-steps li {
   display: flex;

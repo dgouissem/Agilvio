@@ -24,7 +24,7 @@
   font-size: 12px;
 }
 .actions {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 .error {
@@ -63,7 +63,7 @@
   gap: 8px;
 }
 .section-head h2 {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 .language {
   margin: 8px 0 16px;

@@ -44,8 +44,8 @@
   background: var(--mat-sys-tertiary-container);
 }
 .row.changed > div:last-child {
-  border-left: 3px solid var(--mat-sys-tertiary);
-  padding-left: 8px;
+  border-inline-start: 3px solid var(--mat-sys-tertiary);
+  padding-inline-start: 8px;
 }
 .tag {
   display: inline-block;

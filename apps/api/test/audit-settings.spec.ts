@@ -102,7 +102,7 @@ describe('language preference (US-113)', () => {
   });
 
   it('refuses a language the platform does not offer', async () => {
-    await http().put('/api/v1/me/preferences').set(bearer(rita.token)).send({ preferredLanguage: 'de' }).expect(400);
+    await http().put('/api/v1/me/preferences').set(bearer(rita.token)).send({ preferredLanguage: 'el' }).expect(400);
   });
 });
 
