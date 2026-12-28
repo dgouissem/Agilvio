@@ -1,3 +1,4 @@
+import type { AppLanguage } from './languages';
 /** Mirrors apps/api/src/forms/types.ts: the form definitions the API serves. */
 
 /** options: the choices offered by a derived_choice field of the same form, limited to those chosen there. */
@@ -114,7 +115,7 @@ export interface ItemDetail {
     submittedAt: string | null;
     formKey: string;
     formVersion: number;
-    contentLanguage: 'en' | 'fr';
+    contentLanguage: AppLanguage;
     contributorIds: string[];
     tags: string[];
     data: Record<string, unknown>;
@@ -164,7 +165,7 @@ export interface VersionDetail {
   status: ItemStatus;
   formKey: string;
   formVersion: number;
-  contentLanguage: 'en' | 'fr';
+  contentLanguage: AppLanguage;
   contributorIds: string[];
   tags: string[];
   data: Record<string, unknown>;
@@ -181,7 +182,7 @@ export interface DraftInput {
   title: string;
   ownerId: string;
   contributorIds: string[];
-  contentLanguage: 'en' | 'fr';
+  contentLanguage: AppLanguage;
   tags: string[];
   data: Record<string, unknown>;
 }

@@ -10,13 +10,14 @@ import { ListsService, type TenantLists } from '../forms/lists.service.js';
 import { CODE_PREFIX, formVersion } from '../forms/registry.js';
 import type { ExportInput, ExportItem, Language } from './model.js';
 import { LATEST_TEMPLATE } from './templates/index.js';
+import { languageInput } from '../i18n/languages.js';
 
 const exportInput = z
   .object({
     itemId: z.uuid().optional(),
     stage: z.enum(STAGES).optional(),
     /** The person's pick for this export; otherwise the project's, theirs, the company's, English. */
-    language: z.enum(['en', 'fr']).optional(),
+    language: languageInput.optional(),
     /** Export the latest approved version instead of the latest version. */
     approvedOnly: z.boolean().default(false),
   })

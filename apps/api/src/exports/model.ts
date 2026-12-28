@@ -1,8 +1,9 @@
 import type { Stage } from '../access/permissions.js';
 import type { FormDefinition } from '../forms/types.js';
+import type { ByLanguage, Language } from '../i18n/languages.js';
 import type { LabelSet } from './labels.js';
 
-export type Language = 'en' | 'fr';
+export type { Language };
 
 /** Everything one item contributes to an export, already looked up. */
 export interface ExportItem {
@@ -74,6 +75,6 @@ export interface Words {
 export interface ExportTemplate {
   version: number;
   labels: LabelSet;
-  words: Record<Language, Words>;
+  words: ByLanguage<Words>;
   render(input: ExportInput, template: ExportTemplate): string;
 }

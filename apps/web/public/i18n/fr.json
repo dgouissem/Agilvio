@@ -276,8 +276,27 @@
     }
   },
   "languages": {
-    "en": "Anglais",
-    "fr": "Français"
+    "en": "Anglais (Royaume-Uni)",
+    "en_US": "Anglais (États-Unis)",
+    "zh_Hans": "Chinois (simplifié)",
+    "zh_Hant": "Chinois (traditionnel)",
+    "cs": "Tchèque",
+    "da": "Danois",
+    "nl": "Néerlandais",
+    "fi": "Finnois",
+    "fr": "Français",
+    "de": "Allemand",
+    "hu": "Hongrois",
+    "it": "Italien",
+    "ja": "Japonais",
+    "ko": "Coréen",
+    "nb": "Norvégien",
+    "pl": "Polonais",
+    "pt_BR": "Portugais (Brésil)",
+    "ru": "Russe",
+    "es": "Espagnol",
+    "sv": "Suédois",
+    "tr": "Turc"
   },
   "settings": {
     "title": "Paramètres de l'entreprise",
@@ -3076,7 +3095,7 @@
       "acceptAll": "Tout accepter",
       "accept": "Accepter",
       "complete": "Ajouts proposés",
-      "translate": "Traduction proposée en {{to}}",
+      "translate": "Traduction : {{to}}",
       "test_cases": "Cas de test proposés"
     },
     "check": {
@@ -3119,19 +3138,16 @@
     },
     "translate": {
       "title": "Traduire",
-      "hint": "Demandez le texte de cet élément en {{to}}. L’original ne change pas tant que vous n’avez pas choisi d’utiliser la traduction.",
-      "button": "Traduire en {{to}}",
-      "languages": {
-        "en": "anglais",
-        "fr": "français"
-      },
+      "into": "Traduire en",
+      "hint": "L’original reste tel quel jusqu’à ce que vous choisissiez d’utiliser la traduction.",
+      "button": "Traduire",
       "titleField": "Titre",
       "check": "Traduit par l’IA. Vérifiez le sens avant de l’utiliser : tout l’élément changera de langue.",
       "terms": "Termes sans traduction approuvée : une personne doit décider",
       "use": "Utiliser cette traduction",
       "newVersion": "Enregistrer comme nouvelle version brouillon",
       "reopenComment": "Rouvert pour enregistrer une traduction de l’IA.",
-      "notTranslated": "Ces champs sont revenus inutilisables et restent en {{from}} ; traduisez-les vous-même ou redemandez :"
+      "notTranslated": "Ces champs sont revenus inutilisables et gardent leur texte d’origine ; traduisez-les vous-même ou redemandez :"
     },
     "cases": {
       "title": "Proposer des cas de test",

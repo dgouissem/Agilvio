@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
+import type { AppLanguage } from './languages';
 
 /** One Markdown export, kept with the template version it was made with (US-417). */
 export interface ExportSummary {
@@ -10,7 +11,7 @@ export interface ExportSummary {
   stage: string;
   itemId: string | null;
   approvedOnly: boolean;
-  language: 'en' | 'fr';
+  language: AppLanguage;
   templateVersion: number;
   sources: { itemId: string; code: string; versionNumber: number; status: string }[];
   fileName: string;
@@ -24,7 +25,7 @@ export interface ExportRequest {
   itemId?: string;
   stage?: string;
   /** Left out: the project's language, then the person's, the company's, English. */
-  language?: 'en' | 'fr';
+  language?: AppLanguage;
   approvedOnly: boolean;
 }
 

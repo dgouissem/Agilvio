@@ -24,10 +24,8 @@ import { KNOWLEDGE } from '../generated/knowledge.js';
 import { fieldText, stageText, type Knowledge } from '../knowledge.js';
 import { draftableFields, fieldsText, improvableField, itemText, mergeRows, readDraftAnswer, shapeFor, translatableFields, valueText, type DraftableField } from './fields.js';
 import { readStyle, styleInput, styleText } from './style.js';
+import { inLanguage, languageInput, languageOf, LANGUAGES, type Language } from '../../i18n/languages.js';
 
-export type Lang = 'en' | 'fr';
-export const LANGUAGE_NAME: Record<Lang, string> = { en: 'English', fr: 'French' };
-export const lang = (l: string): Lang => (l === 'fr' ? 'fr' : 'en');
 
 /** Versions a person can still change (as on the item page). */
 const EDITABLE = new Set(['draft', 'changes_requested']);
@@ -56,7 +54,7 @@ const explainInput = z.object({
   stage: z.enum(STAGES),
   field: z.string().max(60).optional(),
   question: z.string().trim().max(500).optional(),
-  language: z.enum(['en', 'fr']),
+  language: languageInput,
 });
 const draftInput = z.object({
   /** One field, or several; left out: every draftable field that is still empty. */
@@ -176,7 +174,7 @@ export class AiDraftingService {
   /** US-505: what a stage, or one of its fields, needs, in the person's language. */
   async explain(ctx: TenantContext, projectId: string, raw: unknown) {
     const input = parse(explainInput, raw);
-    const knowledge = KNOWLEDGE[input.language][input.stage];
+    const knowledge = inLanguage(KNOWLEDGE, input.language)[input.stage];
     const field = input.field ? knowledge.fields[input.field] : undefined;
     if (input.field && !field) throw new BadRequestException({ code: 'UNKNOWN_FIELD' });
     const result = await this.ai.run(ctx, {
@@ -187,7 +185,7 @@ export class AiDraftingService {
       sources: [{ kind: 'knowledge_centre', code: input.field ? `${input.stage}.${input.field}` : input.stage }],
       values: {
         style: styleText(await this.style(ctx)),
-        language: LANGUAGE_NAME[input.language],
+        language: LANGUAGES[input.language].name,
         stageTitle: knowledge.title,
         stageGuide: stageText(knowledge),
         fieldHelp: field ? `Field: ${fieldText(field)}` : '',
@@ -249,7 +247,7 @@ export class AiDraftingService {
     const criteria = new Map<string, string>(stories.flatMap((s) => criteriaOf(s.data).map((text, i): [string, string] => [`${s.code}/AC-${i + 1}`, text])));
     if (!criteria.size) throw new ConflictException({ code: 'NO_CRITERIA' });
     const material = [...parents, ...related.filter((m) => m.stage !== 'user_story' || stories.includes(m))];
-    const language = lang(version.contentLanguage);
+    const language = languageOf(version.contentLanguage);
     const sources: AiSource[] = [...material.map((p) => p.source), { kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number }];
     const current = rowsOf(version.data.test_cases);
     const result = await this.ai.run(ctx, {
@@ -261,7 +259,7 @@ export class AiDraftingService {
       sources,
       values: {
         style: styleText(await this.style(ctx)),
-        language: LANGUAGE_NAME[language],
+        language: LANGUAGES[language].name,
         stageTitle: knowledge.title,
         stageNotes: this.ai.stageNotes(item.stage),
         sources: material.map((p) => this.materialText(p, language)).join('\n\n'),
@@ -312,7 +310,7 @@ export class AiDraftingService {
     const parents = await this.approvedParents(ctx, projectId, item.stage, version.data);
     if (FROM_PARENT[item.stage] && !parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
     parents.push(...(await this.relatedMaterial(ctx, projectId, item.stage, version.data, parents)));
-    const language = lang(version.contentLanguage);
+    const language = languageOf(version.contentLanguage);
     const sources: AiSource[] = [
       ...parents.map((p) => p.source),
       { kind: 'item_draft', id: item.id, code: item.code, versionNumber: version.number },
@@ -326,7 +324,7 @@ export class AiDraftingService {
       sources,
       values: {
         style: styleText(await this.style(ctx)),
-        language: LANGUAGE_NAME[language],
+        language: LANGUAGES[language].name,
         stageTitle: knowledge.title,
         stageNotes: this.ai.stageNotes(item.stage),
         shape: shapeFor(fields),
@@ -372,7 +370,7 @@ export class AiDraftingService {
       values: {
         style: styleText(await this.style(ctx)),
         goal: GOAL[input.mode],
-        language: LANGUAGE_NAME[lang(version.contentLanguage)],
+        language: LANGUAGES[languageOf(version.contentLanguage)].name,
         fieldLabel: help?.label ?? field.key,
         fieldHelp: help?.help ?? '',
         text: input.text,
@@ -400,9 +398,9 @@ export class AiDraftingService {
    * approved translation are flagged for a person.
    */
   async translate(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(z.object({ to: z.enum(['en', 'fr']), replaces: z.uuid().optional() }), raw);
+    const input = parse(z.object({ to: languageInput, replaces: z.uuid().optional() }), raw);
     const e = await this.loadItem(ctx, projectId, itemId, 'view');
-    const from = lang(e.version.contentLanguage);
+    const from = languageOf(e.version.contentLanguage);
     if (from === input.to) throw new BadRequestException({ code: 'SAME_LANGUAGE' });
     const fields = translatableFields(e.form).filter((f) => valueText(e.version.data[f.key]));
     const style = await this.style(ctx);
@@ -427,9 +425,9 @@ export class AiDraftingService {
       sources,
       values: {
         style: styleText(style),
-        stageTitle: KNOWLEDGE[input.to][e.item.stage].title,
-        from: LANGUAGE_NAME[from],
-        to: LANGUAGE_NAME[input.to],
+        stageTitle: inLanguage(KNOWLEDGE, input.to)[e.item.stage].title,
+        from: LANGUAGES[from].name,
+        to: LANGUAGES[input.to].name,
         shape: JSON.stringify({ title: '…', fields: shape.fields, unsureTerms: ['…'] }, null, 2),
         title: e.item.title,
         content: content || '(no text yet)',
@@ -642,7 +640,7 @@ export class AiDraftingService {
       item: { id: found.id, code: found.code, title: found.title, stage, ownerId: found.ownerId },
       version: { number: version.number, status: version.status, contentLanguage: version.contentLanguage, data: (version.data ?? {}) as Record<string, unknown> },
       form,
-      knowledge: KNOWLEDGE[lang(version.contentLanguage)][stage],
+      knowledge: inLanguage(KNOWLEDGE, languageOf(version.contentLanguage))[stage],
     };
   }
 
@@ -748,8 +746,8 @@ export class AiDraftingService {
     return out;
   }
 
-  materialText(m: AiItemMaterial, language: Lang) {
-    const k = KNOWLEDGE[language][m.stage];
+  materialText(m: AiItemMaterial, language: Language) {
+    const k = inLanguage(KNOWLEDGE, language)[m.stage];
     const form = formVersionFor(m);
     const body = form ? itemText(m.data, form, k.fields) : '';
     return `${k.title} ${m.source.code} (approved version ${m.source.versionNumber}): ${m.title}\n${body}`.trim();

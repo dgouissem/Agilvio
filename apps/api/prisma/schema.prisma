@@ -30,9 +30,29 @@ enum MembershipStatus {
   deactivated
 }
 
+/// The same list as src/i18n/languages.ts.
 enum Language {
   en
   fr
+  en_US
+  zh_Hans
+  zh_Hant
+  cs
+  da
+  nl
+  fi
+  de
+  hu
+  it
+  ja
+  ko
+  nb
+  pl
+  pt_BR
+  ru
+  es
+  sv
+  tr
 }
 
 /// One customer company. Global table: rows are visible only to members (RLS).

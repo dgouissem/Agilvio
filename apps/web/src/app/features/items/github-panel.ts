@@ -1,9 +1,9 @@
-import { DatePipe } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { GitHubApi, type ItemGitHub } from '../../core/github.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * The item's file on GitHub (US-706): where the approved version is, its
@@ -12,7 +12,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-github-panel',
-  imports: [DatePipe, MatButtonModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, TranslocoDirective],
   templateUrl: './github-panel.html',
   styleUrl: './ticket-panel.scss',
 })

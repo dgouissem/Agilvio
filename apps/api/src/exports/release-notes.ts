@@ -5,10 +5,12 @@
  */
 import type { Labels } from './labels.js';
 import type { Language } from './model.js';
+import { wordsOf } from '../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../i18n/languages.js';
 
 type Data = Record<string, unknown>;
 
-const WORDS: Record<Language, { title: string; from: string; planned: string; features: string; known: string; none: string }> = {
+const WORDS: ByLanguage<{ title: string; from: string; planned: string; features: string; known: string; none: string }> = {
   en: {
     title: 'Release notes',
     from: 'Approved version {{version}} of {{code}}, approved on {{date}}.',
@@ -25,6 +27,7 @@ const WORDS: Record<Language, { title: string; from: string; planned: string; fe
     known: 'Problèmes connus',
     none: 'Aucun.',
   },
+  ...wordsOf((w) => w.releaseNotes),
 };
 
 export interface ReleaseNotesInput {
@@ -54,7 +57,7 @@ export function releaseName(data: Data, code: string) {
 }
 
 export function renderReleaseNotes(input: ReleaseNotesInput): string {
-  const w = WORDS[input.language];
+  const w = inLanguage(WORDS, input.language);
   const form = input.labels.forms.acceptance_release;
   const { data } = input.release;
   const date = input.release.approvedAt.toISOString().slice(0, 10);

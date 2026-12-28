@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -6,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CommentsApi, type AppNotification } from '../core/comments.api';
 import { CompanyStore } from '../core/company.store';
+import { LocalDatePipe } from '../core/local-format.pipes';
 
 /** Checks for new notifications this often while the app is open. */
 const REFRESH_MS = 60_000;
@@ -13,7 +13,7 @@ const REFRESH_MS = 60_000;
 /** The header's notification list: mentions (US-216), review requests, reminders and decisions (F3.3). */
 @Component({
   selector: 'app-notification-bell',
-  imports: [DatePipe, MatButtonModule, MatMenuModule, RouterLink, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatMenuModule, RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       <button

@@ -1,20 +1,27 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { saveFile } from '../../core/exports.api';
 import { HandoffApi, type HandoffState, type HandoffSummary } from '../../core/handoff.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
+import { INTERFACE_LANGUAGES, type AppLanguage } from '../../core/languages';
+import { injectLanguageOptions } from '../../core/language-options';
 
 export interface HandoffDialogData {
   projectId: string;
   itemId: string;
   itemCode: string;
   /** The item's own language, the package's default. */
-  contentLanguage: 'en' | 'fr';
+  contentLanguage: AppLanguage;
+}
+
+/** The item's own language when the package's fixed words exist in it, else the reader's. */
+function documentLanguage(own: AppLanguage): AppLanguage {
+  return INTERFACE_LANGUAGES.includes(own) ? own : (inject(TranslocoService).getActiveLang() as AppLanguage);
 }
 
 /**
@@ -24,16 +31,17 @@ export interface HandoffDialogData {
  */
 @Component({
   selector: 'app-handoff-dialog',
-  imports: [DatePipe, MatButtonModule, MatDialogModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatDialogModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
   templateUrl: './handoff-dialog.html',
   styleUrl: '../exports/export-dialog.scss',
 })
 export class HandoffDialog {
+  protected readonly languages = injectLanguageOptions();
   protected readonly data = inject<HandoffDialogData>(MAT_DIALOG_DATA);
   private readonly api = inject(HandoffApi);
 
   protected readonly state = signal<HandoffState | null>(null);
-  protected readonly language = signal<'en' | 'fr'>(this.data.contentLanguage);
+  protected readonly language = signal<AppLanguage>(documentLanguage(this.data.contentLanguage));
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly prepared = signal<HandoffSummary['target'] | null>(null);

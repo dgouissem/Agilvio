@@ -1,15 +1,15 @@
-import { DatePipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CompanyStore } from '../../core/company.store';
 import { ReviewsApi, type MyReview } from '../../core/reviews.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /** What waits for my review in this company, soonest due first (US-314). */
 @Component({
   selector: 'app-my-reviews',
-  imports: [DatePipe, MatListModule, RouterLink, TranslocoDirective],
+  imports: [LocalDatePipe, MatListModule, RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       @if (list().length) {

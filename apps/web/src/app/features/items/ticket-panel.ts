@@ -1,5 +1,4 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -9,6 +8,7 @@ import { TicketsApi, type ItemTicket } from '../../core/tickets.api';
 import { ItemsApi } from '../../core/items.api';
 import { errorKey } from '../../core/projects.api';
 import { syncCodeKey } from '../../core/sync-codes';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * The item in the project's tool (F6.3, US-1807): what the board says (US-608), an edit
@@ -17,7 +17,7 @@ import { syncCodeKey } from '../../core/sync-codes';
  */
 @Component({
   selector: 'app-ticket-panel',
-  imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, TicketNumberPipe, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, TicketNumberPipe, TranslocoDirective],
   templateUrl: './ticket-panel.html',
   styleUrl: './ticket-panel.scss',
 })

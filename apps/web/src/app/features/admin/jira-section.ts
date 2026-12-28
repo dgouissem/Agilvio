@@ -1,4 +1,4 @@
-import { DatePipe, Location } from '@angular/common';
+import { Location } from '@angular/common';
 import { Component, inject, output, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { JiraApi, type JiraConnection, type JiraState } from '../../core/jira.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * Tenant admin: the company's Jira Cloud site (US-1901, US-1902). The
@@ -15,7 +16,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-jira-section',
-  imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
   templateUrl: './jira-section.html',
   styleUrl: './admin.scss',
 })

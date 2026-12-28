@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, effect, HostListener, inject, input, signal } from '@angular/core';
@@ -10,7 +9,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { APP_SETTINGS } from '../../app-settings';
+import { LANGUAGE_CODES, localeOf, type AppLanguage } from '../../core/languages';
+import { injectLanguageOptions } from '../../core/language-options';
 import type { ProjectMember } from '../../core/api.models';
 import { AiApi } from '../../core/ai.api';
 import { ApprovalsApi, type Approvers } from '../../core/approvals.api';
@@ -40,6 +40,7 @@ import { CopyCasesDialog, type CopyCasesData } from './copy-cases-dialog';
 import { QaTools } from './qa-tools';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
 import { NewItemDialog, type NewItemData } from './new-item-dialog';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 type FieldErrors = Record<string, { path: string; code: string }[]>;
 
@@ -53,7 +54,7 @@ const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
  */
 @Component({
   selector: 'app-item-page',
-  imports: [TicketPanel, TicketNumberPipe, CodePanel, QaTools, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
+  imports: [TicketPanel, TicketNumberPipe, CodePanel, QaTools, GitHubPanel, AiPanel, StageGuide, ApprovalProblems, Comments, LocalDatePipe, FormField, MatButtonModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, MatSelectModule, RecordsPanel, RouterLink, ReviewPanel, TracePanel, TranslocoDirective],
   templateUrl: './item-page.html',
   styleUrl: './item-page.scss',
 })
@@ -77,7 +78,7 @@ export class ItemPage {
 
   protected readonly tagsField = TAGS;
   protected readonly contributorsField = CONTRIBUTORS;
-  protected readonly languages = APP_SETTINGS.languages;
+  protected readonly languages = injectLanguageOptions(LANGUAGE_CODES);
 
   protected readonly detail = signal<ItemDetail | null>(null);
   /** US-605: the item's ticket in the project's tool. */
@@ -90,7 +91,7 @@ export class ItemPage {
   protected readonly title = signal('');
   protected readonly ownerId = signal('');
   protected readonly contributorIds = signal<string[]>([]);
-  protected readonly contentLanguage = signal<'en' | 'fr'>('en');
+  protected readonly contentLanguage = signal<AppLanguage>('en');
   protected readonly tags = signal<string[]>([]);
   protected readonly data = signal<Record<string, unknown>>({});
   protected readonly revision = signal(0);
@@ -324,7 +325,7 @@ export class ItemPage {
    * the translation becomes a new draft version; then the text, title and
    * language are saved like the person's own typing.
    */
-  protected async applyTranslation(t: { values: Record<string, unknown>; contentLanguage: 'en' | 'fr'; newVersion: boolean }) {
+  protected async applyTranslation(t: { values: Record<string, unknown>; contentLanguage: AppLanguage; newVersion: boolean }) {
     if (t.newVersion) {
       await this.move(() => this.items.reopen(this.id(), this.itemId(), this.transloco.translate('aiHelp.translate.reopenComment')));
       if (this.moveError() || !this.detail()?.canEdit) return;
@@ -364,7 +365,7 @@ export class ItemPage {
           ? (e.error as { code?: string; fields?: { field: string; code?: string }[]; savedBy?: string | null; savedAt?: string })
           : null;
       if (body?.code === 'DRAFT_CHANGED') {
-        const time = body.savedAt ? new Date(body.savedAt).toLocaleTimeString() : '';
+        const time = body.savedAt ? new Date(body.savedAt).toLocaleTimeString(localeOf(this.transloco.getActiveLang()), { timeStyle: 'short' }) : '';
         this.problem.set(
           body.savedBy ? { key: 'items.conflict', params: { name: body.savedBy, time } } : { key: 'items.conflictSomeone', params: { time } },
         );

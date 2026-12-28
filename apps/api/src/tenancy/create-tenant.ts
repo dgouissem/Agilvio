@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { randomUUID } from 'node:crypto';
 import type { PrismaClient } from '../generated/prisma/client.js';
+import { languageInput } from '../i18n/languages.js';
 
 export const createTenantInput = z.object({
   slug: z
@@ -9,7 +10,7 @@ export const createTenantInput = z.object({
   name: z.string().min(1).max(200),
   adminEmail: z.email().transform((e) => e.toLowerCase()),
   adminName: z.string().min(1).max(200),
-  defaultLanguage: z.enum(['en', 'fr']).default('en'),
+  defaultLanguage: languageInput.default('en'),
   productName: z.string().min(1).max(100).default('Delivery Platform (pilot)'),
 });
 

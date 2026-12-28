@@ -4,7 +4,7 @@ import { PrismaService } from '../db/prisma.service.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { APP_CONFIG, MAILER } from '../tokens.js';
 import { APPROVAL_NEEDED, TOOL_NAMES, toolsOfEdits } from '../integrations/project-tools/tools.js';
-import { renderEmail, type Lang, type NotificationKind } from './email-templates.js';
+import { renderEmail, type NotificationKind } from './email-templates.js';
 import type { Email, Mailer } from './mailer.js';
 
 const BATCH = 200;
@@ -113,7 +113,7 @@ export class EmailDispatcherService implements OnApplicationBootstrap, OnApplica
           skipped.push(r.id);
           continue;
         }
-        const lang: Lang = reader.preferredLanguage ?? settings?.defaultLanguage ?? 'en';
+        const lang = reader.preferredLanguage ?? settings?.defaultLanguage ?? 'en';
         const comment = r.commentId ? commentById.get(r.commentId) : undefined;
         const review = reviews.find((v) => v.userId === r.userId && v.itemId === r.itemId);
         const email = renderEmail(

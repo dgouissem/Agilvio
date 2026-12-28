@@ -23,7 +23,7 @@
         <strong>{{ t('ai.status') }}:</strong>
         {{ s.enabled ? t('ai.on') : t('ai.off') }}
         @if (s.enabled && s.acceptedTerms; as a) {
-          {{ t('ai.acceptedOn', { version: a.termsVersion, date: (a.acceptedAt | date: 'longDate' : undefined : lang()) }) }}
+          {{ t('ai.acceptedOn', { version: a.termsVersion, date: (a.acceptedAt | date: 'longDate') }) }}
         }
       </p>
       @if (s.enabled && s.acceptedTerms && s.acceptedTerms.termsVersion !== s.provider.dataTermsVersion) {
@@ -48,7 +48,7 @@
       <h3>{{ t('ai.budgetTitle') }}</h3>
       <p>{{ t('ai.budgetIntro') }}</p>
       <p id="ai-spent">
-        {{ t('ai.spent', { spent: (s.usage.spentEur | eur: lang()), limit: (s.usage.limitEur | eur: lang() : 0 : 2) }) }}
+        {{ t('ai.spent', { spent: (s.usage.spentEur | eur), limit: (s.usage.limitEur | eur: 0 : 2) }) }}
       </p>
       <mat-progress-bar mode="determinate" [value]="percent(s)" [color]="s.usage.warning ? 'warn' : 'primary'" aria-labelledby="ai-spent" />
       @if (s.usage.paused) {

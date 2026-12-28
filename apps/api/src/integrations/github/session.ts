@@ -3,11 +3,14 @@ import type { MappedField, TypeMapping } from '../project-tools/mapping.js';
 import { footer, gitHubLabel, issueBody, issueTitle, marksOf, plain } from './content.js';
 import { GitHubError, type GitHubClient, type GitHubIssue } from './github-client.js';
 import { asLabel, KIND_LABELS, labelOf } from './issue-kinds.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
 
-const WORDS = {
+const WORDS: ByLanguage<Record<'component' | 'estimate' | 'hours' | 'plan' | 'case' | 'severity' | 'build' | 'environment' | 'run', string>> = {
   en: { component: 'Component', estimate: 'Estimate', hours: 'hours', plan: 'From development plan {{code}}, approved version {{version}}', case: 'Test case', severity: 'Severity', build: 'Build', environment: 'Environment', run: 'From QA validation {{code}}' },
   fr: { component: 'Composant', estimate: 'Estimation', hours: 'heures', plan: 'Issu du plan de développement {{code}}, version approuvée {{version}}', case: 'Cas de test', severity: 'Gravité', build: 'Build', environment: 'Environnement', run: 'Issu de la validation QA {{code}}' },
-} as const;
+  ...wordsOf((w) => w.ticket),
+};
 
 /** What an issue should be; the rest of it is left as it is. */
 interface Wanted {
@@ -78,7 +81,7 @@ export class GitHubIssuesSession implements ToolSession {
   /** US-2004: a plan's task, under its story. */
   async sendTask(input: SendTask) {
     const { task, plan } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     const facts: [string, string | null][] = [
       [w.component, task.component],
       [w.estimate, task.estimate === null ? null : `${task.estimate} ${w.hours}`],
@@ -89,7 +92,7 @@ export class GitHubIssuesSession implements ToolSession {
   /** US-2004: a QA defect, under its story. */
   async sendDefect(input: SendDefect) {
     const { defect, run } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     const facts: [string, string | null][] = [
       [w.case, defect.caseKey],
       [w.severity, defect.severity],

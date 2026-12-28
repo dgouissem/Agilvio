@@ -4,11 +4,14 @@ import { jiraContent, jiraLabel } from './content.js';
 import { doc, EM, inline, linkTo, paragraph, STRONG, type AdfDoc, type AdfNode } from './adf.js';
 import { JiraError, type JiraApi, type JiraIssue, type JiraIssueInput, type JiraTarget } from './jira-client.js';
 import type { JiraField, JiraIssueType } from './model.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
 
-const WORDS = {
+const WORDS: ByLanguage<Record<'component' | 'estimate' | 'hours' | 'plan' | 'case' | 'severity' | 'build' | 'environment' | 'run', string>> = {
   en: { component: 'Component', estimate: 'Estimate', hours: 'hours', plan: 'From development plan {{code}}, approved version {{version}}', case: 'Test case', severity: 'Severity', build: 'Build', environment: 'Environment', run: 'From QA validation {{code}}' },
   fr: { component: 'Composant', estimate: 'Estimation', hours: 'heures', plan: 'Issu du plan de développement {{code}}, version approuvée {{version}}', case: 'Cas de test', severity: 'Gravité', build: 'Build', environment: 'Environnement', run: 'Issu de la validation QA {{code}}' },
-} as const;
+  ...wordsOf((w) => w.ticket),
+};
 
 /** The sprint an issue is in now: the active one, else the next, else the last one it was in. */
 function sprintName(value: unknown): string | null {
@@ -103,7 +106,7 @@ export class JiraSession implements ToolSession {
   /** US-1906: a plan's task, under its story. */
   async sendTask(input: SendTask) {
     const { task, plan } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     const estimate = task.estimate !== null && !input.ticketId && (await this.fieldsOf(input.type))('timetracking') ? { extra: { timetracking: { originalEstimate: `${task.estimate}h` } } } : {};
     return this.sendPart(input, {
       summary: `${task.key} ${task.task}`,
@@ -124,7 +127,7 @@ export class JiraSession implements ToolSession {
   /** US-1907: a QA defect, linked to its story. */
   async sendDefect(input: SendDefect) {
     const { defect, run } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     return this.sendPart(input, {
       summary: `${defect.key} ${defect.title}`,
       description: this.text(

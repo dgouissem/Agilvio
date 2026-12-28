@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, output, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +6,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { GitHubApi, type GitHubConnection, type GitHubRepository, type PublishMethod } from '../../core/github.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * Tenant admin: the company's installation of the platform's GitHub App
@@ -14,7 +14,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-github-section',
-  imports: [DatePipe, MatButtonModule, MatCheckboxModule, MatRadioModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatCheckboxModule, MatRadioModule, TranslocoDirective],
   templateUrl: './github-section.html',
   styleUrl: './admin.scss',
 })

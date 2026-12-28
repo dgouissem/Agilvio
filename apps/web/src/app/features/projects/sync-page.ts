@@ -1,5 +1,4 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,6 +9,7 @@ import { errorKey } from '../../core/projects.api';
 import { syncCodeKey, syncStepsKey } from '../../core/sync-codes';
 import { TicketNumberPipe } from '../../core/ticket-number.pipe';
 import { TicketsApi, type BackfillPlan, type SyncJob, type SyncStatus } from '../../core/tickets.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * US-612: the project's sync status, whatever its tool (US-1805). Failures come first, each
@@ -18,7 +18,7 @@ import { TicketsApi, type BackfillPlan, type SyncJob, type SyncStatus } from '..
  */
 @Component({
   selector: 'app-sync-page',
-  imports: [DatePipe, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TicketNumberPipe, TranslocoDirective],
+  imports: [LocalDatePipe, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, TicketNumberPipe, TranslocoDirective],
   templateUrl: './sync-page.html',
   styleUrl: './sync-page.scss',
 })

@@ -10,7 +10,4 @@ export const APP_SETTINGS = {
     issuer: 'http://localhost:8080/realms/delivery-platform',
     clientId: 'delivery-platform-web',
   },
-  languages: ['en', 'fr'] as const,
 };
-
-export type AppLanguage = (typeof APP_SETTINGS.languages)[number];

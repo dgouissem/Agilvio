@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import type { AppLanguage } from '../../core/languages';
 import { APP_SETTINGS } from '../../app-settings';
 
 export type PersonStatus = 'invited' | 'active' | 'deactivated';
@@ -23,7 +24,7 @@ export class PeopleApi {
     return firstValueFrom(this.http.get<CompanyMember[]>(this.url));
   }
 
-  invite(body: { email: string; displayName: string; tenantAdmin: boolean; language: 'en' | 'fr' }) {
+  invite(body: { email: string; displayName: string; tenantAdmin: boolean; language: AppLanguage }) {
     return firstValueFrom(this.http.post(`${this.url}/invitations`, body));
   }
 

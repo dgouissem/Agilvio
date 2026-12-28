@@ -9,9 +9,9 @@ import {
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { OAuthStorage, provideOAuthClient } from 'angular-oauth2-oidc';
-import { APP_SETTINGS } from './app-settings';
 import { routes } from './app.routes';
 import { apiInterceptor } from './core/api.interceptor';
+import { INTERFACE_LANGUAGES, browserLanguage } from './core/languages';
 import { AuthService } from './core/auth.service';
 import { MemoryTokenStorage } from './core/memory-token-storage';
 import { TranslocoHttpLoader } from './core/transloco-loader';
@@ -25,8 +25,8 @@ export const appConfig: ApplicationConfig = {
     { provide: OAuthStorage, useClass: MemoryTokenStorage },
     provideTransloco({
       config: {
-        availableLangs: [...APP_SETTINGS.languages],
-        defaultLang: 'en',
+        availableLangs: [...INTERFACE_LANGUAGES],
+        defaultLang: browserLanguage(),
         fallbackLang: 'en',
         reRenderOnLangChange: true,
         missingHandler: { useFallbackTranslation: true, logMissingKey: isDevMode() },

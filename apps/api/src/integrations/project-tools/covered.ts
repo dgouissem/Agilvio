@@ -1,6 +1,8 @@
 import type { Tx } from '../../db/tenant-db.service.js';
-import { LABELS_V10 } from '../../exports/templates/labels-v10.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage, type Language } from '../../i18n/languages.js';
 import type { SyncedStage } from './mapping.js';
+import { coveredLabels } from './ticket-labels.js';
 
 /**
  * F21.2: the requirements and use cases shown inside a ticket, so that a
@@ -10,7 +12,6 @@ import type { SyncedStage } from './mapping.js';
  */
 
 type Data = Record<string, unknown>;
-type Lang = 'en' | 'fr';
 const TABLES = { requirements: 'text', use_cases: 'goal' } as const;
 type Table = keyof typeof TABLES;
 
@@ -33,9 +34,10 @@ export interface CoveredSection {
 /** Room for these parts in a ticket: Jira takes 32,767 characters for the whole description. */
 const MAX_CHARACTERS = 12_000;
 
-const WORDS = {
+const WORDS: ByLanguage<{ gone: string; actor: string; steps: string; result: string; more: string }> = {
   en: { gone: 'no longer in the approved specification', actor: 'Actor', steps: 'Steps', result: 'Result', more: '{{count}} more on the platform' },
   fr: { gone: 'ne figure plus dans la spécification approuvée', actor: 'Acteur', steps: 'Étapes', result: 'Résultat', more: '{{count}} de plus sur la plateforme' },
+  ...wordsOf(({ ticket: t }) => ({ gone: t.gone, actor: t.actor, steps: t.steps, result: t.result, more: t.moreRows })),
 };
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -69,10 +71,10 @@ export async function covered(tx: Tx, item: { id: string; projectId: string; sta
 }
 
 /** The parts to write in the ticket, in the item's language. */
-export function coveredSections(stage: SyncedStage, language: Lang, all: Covered | undefined): CoveredSection[] {
+export function coveredSections(stage: SyncedStage, language: Language, all: Covered | undefined): CoveredSection[] {
   if (!all) return [];
-  const w = WORDS[language];
-  const labels = LABELS_V10[language];
+  const w = inLanguage(WORDS, language);
+  const labels = coveredLabels(language);
   const form = labels.forms[stage === 'user_story' ? 'user_story' : 'functional_spec']!;
   // The specification's number only when there are several to tell apart.
   const several = new Set(Object.values(all).flatMap((list) => list.map((r) => r.spec))).size > 1;

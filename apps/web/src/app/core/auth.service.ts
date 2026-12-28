@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { APP_SETTINGS } from '../app-settings';
 
@@ -12,6 +13,7 @@ const SESSION_FLAG = 'dp.signedIn';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly oauth = inject(OAuthService);
+  private readonly transloco = inject(TranslocoService);
   readonly signedIn = signal(false);
   /** True when Keycloak could not be reached; the page says so. */
   readonly unavailable = signal(false);
@@ -58,12 +60,18 @@ export class AuthService {
   }
 
   login(): void {
-    this.oauth.initCodeFlow(location.pathname + location.search);
+    this.oauth.initCodeFlow(location.pathname + location.search, this.signInLanguage());
+  }
+
+  /** The sign-in page opens in the language showing now. Keycloak calls Norwegian "no" and leaves regions out. */
+  private signInLanguage() {
+    const lang = this.transloco.getActiveLang();
+    return { ui_locales: lang === 'nb' ? 'no' : lang === 'en_US' ? 'en' : lang.replace('_', '-') };
   }
 
   /** Goes straight to the company's own sign-in, such as Microsoft Entra ID (US-107). */
   loginWith(identityProvider: string): void {
-    this.oauth.initCodeFlow(location.pathname + location.search, { kc_idp_hint: identityProvider });
+    this.oauth.initCodeFlow(location.pathname + location.search, { kc_idp_hint: identityProvider, ...this.signInLanguage() });
   }
 
   logout(): void {

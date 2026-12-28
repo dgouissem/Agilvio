@@ -17,8 +17,8 @@
       <mat-form-field>
         <mat-label>{{ t('people.invite.language') }}</mat-label>
         <mat-select formControlName="language">
-          @for (lang of languages; track lang) {
-            <mat-option [value]="lang">{{ t('languages.' + lang) }}</mat-option>
+          @for (l of languages(); track l.code) {
+            <mat-option [value]="l.code">{{ l.name }}</mat-option>
           }
         </mat-select>
         <mat-hint>{{ t('people.invite.languageHint') }}</mat-hint>

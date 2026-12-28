@@ -5,6 +5,7 @@ import type { PlanTask } from './tasks.js';
 import type { RunDefect } from './defects.js';
 import type { MappedField, PriorityMapping, SyncedStage, ToolProjectDetails, TypeMapping } from './mapping.js';
 import type { ProjectTool } from './tools.js';
+import type { Language } from '../../i18n/languages.js';
 
 /**
  * F18.2: what each project tool adds to the platform. The services in this
@@ -21,7 +22,7 @@ export interface ApprovedItem {
   title: string;
   stage: SyncedStage;
   version: number;
-  language: 'en' | 'fr';
+  language: Language;
   tags: string[];
   data: Record<string, unknown>;
   /** F21.2: the requirements and use cases its ticket shows. */
@@ -90,7 +91,7 @@ interface SendPart {
   parentId: string;
   ticketId: string | null;
   link: string;
-  language: 'en' | 'fr';
+  language: Language;
 }
 export interface SendTask extends SendPart {
   task: PlanTask;

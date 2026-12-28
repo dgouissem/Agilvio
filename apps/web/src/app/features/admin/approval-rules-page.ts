@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -15,6 +14,7 @@ import { ApprovalProblems } from '../items/approval-problems';
 import { PeopleApi, type CompanyMember } from './people.api';
 import { ruleSentence } from './rule-sentence';
 import { StageEditor } from './stage-editor';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 type Message = { kind: 'saved' | 'error'; key: string; params?: Record<string, unknown> };
 
@@ -26,7 +26,7 @@ type Message = { kind: 'saved' | 'error'; key: string; params?: Record<string, u
 @Component({
   selector: 'app-approval-rules-page',
   imports: [
-    DatePipe,
+    LocalDatePipe,
     FormsModule,
     MatButtonModule,
     MatChipsModule,

@@ -11,7 +11,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { ProjectDetail, ProjectMember } from '../../core/api.models';
@@ -23,17 +22,21 @@ import { ProjectDashboard } from './project-dashboard';
 import { NewItemDialog, type NewItemData } from '../items/new-item-dialog';
 import { MemberDialog, type MemberDialogData } from './member-dialog';
 import { ExportDialog, type ExportDialogData } from '../exports/export-dialog';
+import { LocalDatePipe } from '../../core/local-format.pipes';
+import type { AppLanguage } from '../../core/languages';
+import { injectLanguageOptions } from '../../core/language-options';
 
 /** A project's items (Epic 2) and its members and their roles (US-108, US-109). */
 const STAGE_ORDER: readonly string[] = STAGES;
 
 @Component({
   selector: 'app-project-page',
-  imports: [ApprovalProblems, ProjectDashboard, DatePipe, MatButtonModule, MatCheckboxModule, MatChipsModule, MatFormFieldModule, MatMenuModule, MatSelectModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [ApprovalProblems, ProjectDashboard, LocalDatePipe, MatButtonModule, MatCheckboxModule, MatChipsModule, MatFormFieldModule, MatMenuModule, MatSelectModule, MatProgressBarModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',
 })
 export class ProjectPage {
+  protected readonly languages = injectLanguageOptions();
   /** Route parameter. */
   readonly id = input.required<string>();
 
@@ -87,7 +90,7 @@ export class ProjectPage {
   }
 
   /** US-416: the language this project's documents are exported in. */
-  protected async setLanguage(language: 'en' | 'fr' | null) {
+  protected async setLanguage(language: AppLanguage | null) {
     const p = this.project();
     if (!p) return;
     this.languageSaved.set(false);

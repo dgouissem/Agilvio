@@ -1,3 +1,4 @@
+import type { AppLanguage } from './languages';
 export interface CompanySummary {
   id: string;
   name: string;
@@ -6,7 +7,7 @@ export interface CompanySummary {
 }
 
 export interface Me {
-  user: { id: string; email: string; displayName: string; preferredLanguage: 'en' | 'fr' | null };
+  user: { id: string; email: string; displayName: string; preferredLanguage: AppLanguage | null };
   tenants: CompanySummary[];
 }
 
@@ -16,7 +17,7 @@ export interface ActiveCompany {
   slug: string;
   tenantAdmin: boolean;
   supportAccess?: boolean;
-  settings: { productName: string; logoUrl: string | null; defaultLanguage: 'en' | 'fr'; aiEnabled?: boolean } | null;
+  settings: { productName: string; logoUrl: string | null; defaultLanguage: AppLanguage; aiEnabled?: boolean } | null;
 }
 
 export interface ProjectSummary {
@@ -24,7 +25,7 @@ export interface ProjectSummary {
   key: string;
   name: string;
   /** Language this project's documents are exported in; null follows each person (US-416). */
-  language?: 'en' | 'fr' | null;
+  language?: AppLanguage | null;
   /** AI may be used here when the company has it on (US-503). */
   aiEnabled?: boolean;
   createdAt: string;

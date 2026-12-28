@@ -83,7 +83,7 @@ export class ToolDefectsService {
     const byKey = new Map(rows.map((r) => [r.defectKey, r]));
     const kept = new Set(defects.map((d) => d.key));
     const dropped = rows.filter((r) => !kept.has(r.defectKey) && !r.removedAt && r.externalProject === mapping.externalProjectId);
-    const language = version.contentLanguage === 'fr' ? 'fr' : 'en';
+    const language = version.contentLanguage;
     const strategyData = (strategy?.data ?? {}) as Record<string, unknown>;
     const caseStory = new Map(
       (Array.isArray(strategyData.test_cases) ? strategyData.test_cases : []).flatMap((r) => {

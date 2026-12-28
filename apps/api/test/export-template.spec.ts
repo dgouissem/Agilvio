@@ -3,17 +3,16 @@
  * app's current words; every template writes the same file for the same
  * input, so an export can be produced again identically.
  */
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allForms } from '../src/forms/registry.js';
-import { extractLabels } from '../src/exports/labels.js';
+import { readLabels } from '../src/exports/read-labels.js';
 import type { ExportInput, ExportItem } from '../src/exports/model.js';
+import type { Language } from '../src/i18n/languages.js';
 import { LATEST_TEMPLATE, TEMPLATES, templateVersion } from '../src/exports/templates/index.js';
 import { USER_STORY_V1 } from '../src/forms/definitions/user-story.js';
 
 const i18n = join(import.meta.dirname, '..', '..', 'web', 'public', 'i18n');
-const read = (lang: string) => JSON.parse(readFileSync(join(i18n, `${lang}.json`), 'utf8'));
 
 describe('export templates (US-417)', () => {
   it('numbers versions 1, 2, 3... in order', () => {
@@ -25,13 +24,13 @@ describe('export templates (US-417)', () => {
     // When this fails, the app's form words changed: run
     // `npm run export:template -w apps/api` to add a new template version,
     // so exports made earlier keep their own words.
-    expect(LATEST_TEMPLATE.labels).toEqual({ en: extractLabels(read('en')), fr: extractLabels(read('fr')) });
+    expect(LATEST_TEMPLATE.labels).toEqual(readLabels(i18n));
   });
 
-  it.each(TEMPLATES.flatMap((t) => (['en', 'fr'] as const).map((lang) => [t.version, lang, t] as const)))(
+  it.each(TEMPLATES.flatMap((t) => (Object.keys(t.labels) as Language[]).map((lang) => [t.version, lang, t] as const)))(
     'template %s in %s names every field of every form it knows',
     (_v, lang, template) => {
-      const labels = template.labels[lang];
+      const labels = template.labels[lang]!;
       // A form, or a form version with new fields, added later is exported with a
       // later template; the latest knows every version of every form.
       const forms = template === LATEST_TEMPLATE ? allForms() : allForms().filter((f) => labels.forms[f.key] && f.version === 1);

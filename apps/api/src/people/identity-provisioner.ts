@@ -1,3 +1,5 @@
+import type { Language } from '../i18n/languages.js';
+
 /**
  * What the platform needs from the sign-in system to manage people (US-106).
  * Keycloak implements it; tests use a fake. Keeping it small means another
@@ -5,7 +7,7 @@
  */
 export interface IdentityProvisioner {
   /** Finds or creates the sign-in account for this email; returns its subject. */
-  ensureAccount(person: { email: string; displayName: string; language: 'en' | 'fr' }): Promise<string>;
+  ensureAccount(person: { email: string; displayName: string; language: Language }): Promise<string>;
   /** Sends the "set your password" email for this account. */
   sendInvitation(subject: string): Promise<void>;
   /** Blocks or allows signing in at all, for every company. */

@@ -16,8 +16,9 @@
           <mat-label>{{ t('projects.language') }}</mat-label>
           <mat-select [value]="p.language ?? ''" (selectionChange)="setLanguage($event.value || null)">
             <mat-option value="">{{ t('projects.languageAuto') }}</mat-option>
-            <mat-option value="en">{{ t('languages.en') }}</mat-option>
-            <mat-option value="fr">{{ t('languages.fr') }}</mat-option>
+            @for (l of languages(); track l.code) {
+              <mat-option [value]="l.code">{{ l.name }}</mat-option>
+            }
           </mat-select>
           <mat-hint>{{ languageSaved() ? t('projects.languageSaved') : t('projects.languageHint') }}</mat-hint>
         </mat-form-field>

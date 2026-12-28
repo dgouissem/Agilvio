@@ -7,15 +7,14 @@
  *
  * Then add the new version to src/exports/templates/index.ts.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractLabels } from '../src/exports/labels.js';
+import { readLabels } from '../src/exports/read-labels.js';
 import { LATEST_TEMPLATE } from '../src/exports/templates/index.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const i18n = (lang: string) => JSON.parse(readFileSync(join(here, '../../web/public/i18n', `${lang}.json`), 'utf8'));
-const labels = { en: extractLabels(i18n('en')), fr: extractLabels(i18n('fr')) };
+const labels = readLabels(join(here, '../../web/public/i18n'));
 
 if (JSON.stringify(labels) === JSON.stringify(LATEST_TEMPLATE.labels)) {
   console.log(`Template ${LATEST_TEMPLATE.version} already has the current words.`);

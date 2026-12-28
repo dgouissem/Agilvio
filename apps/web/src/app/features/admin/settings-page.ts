@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { APP_SETTINGS } from '../../app-settings';
+import { injectLanguageOptions } from '../../core/language-options';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey } from '../../core/projects.api';
 import { AiSection } from './ai-section';
@@ -17,6 +17,7 @@ import { GitHubSection } from './github-section';
 import { JiraSection } from './jira-section';
 import { ListsSection } from './lists-section';
 import { SsoSection } from './sso-section';
+import type { AppLanguage } from '../../core/languages';
 
 /** Tenant admin: product name, logo and default language (US-114), Microsoft sign-in (US-107) and AI help (US-503). */
 @Component({
@@ -27,14 +28,14 @@ import { SsoSection } from './sso-section';
 })
 export class SettingsPage {
   protected readonly store = inject(CompanyStore);
-  protected readonly languages = APP_SETTINGS.languages;
+  protected readonly languages = injectLanguageOptions();
   protected readonly message = signal<{ kind: 'saved' | 'error'; key: string } | null>(null);
   protected readonly saving = signal(false);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     productName: ['', [Validators.required, Validators.maxLength(100)]],
     logoUrl: ['', [Validators.pattern(/^https:\/\/\S+$/), Validators.maxLength(500)]],
-    defaultLanguage: ['en' as 'en' | 'fr', Validators.required],
+    defaultLanguage: ['en' as AppLanguage, Validators.required],
   });
 
   constructor() {

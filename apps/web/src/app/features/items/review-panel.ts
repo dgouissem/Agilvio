@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,6 +9,7 @@ import { firstValueFrom } from 'rxjs';
 import { errorKey } from '../../core/projects.api';
 import { ReviewsApi, type Decision, type ReviewPanelData } from '../../core/reviews.api';
 import { MoveDialog, type MoveDialogData } from './move-dialog';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * The review panel of an item (Epic 3, F3.3): who is asked, step by step,
@@ -18,7 +18,7 @@ import { MoveDialog, type MoveDialogData } from './move-dialog';
  */
 @Component({
   selector: 'app-review-panel',
-  imports: [DatePipe, FormsModule, MatButtonModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
+  imports: [LocalDatePipe, FormsModule, MatButtonModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
   templateUrl: './review-panel.html',
   styleUrl: './review-panel.scss',
 })

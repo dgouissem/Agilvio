@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { errorKey } from '../../core/projects.api';
 import { TicketNumberPipe } from '../../core/ticket-number.pipe';
 import { WorkApi, type Dashboard } from '../../core/work.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * Where the project stands (US-408): the 12-stage navigator (US-409),
@@ -13,7 +13,7 @@ import { WorkApi, type Dashboard } from '../../core/work.api';
  */
 @Component({
   selector: 'app-project-dashboard',
-  imports: [DatePipe, RouterLink, TicketNumberPipe, TranslocoDirective],
+  imports: [LocalDatePipe, RouterLink, TicketNumberPipe, TranslocoDirective],
   templateUrl: './project-dashboard.html',
   styleUrl: './project-dashboard.scss',
 })

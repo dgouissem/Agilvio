@@ -3,6 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { ActiveCompany, Me, ProjectSummary } from './api.models';
+import type { AppLanguage } from './languages';
 
 const ACTIVE_KEY = 'dp.activeTenantId';
 /** Sign-in refusals the person can act on, shown instead of a generic error. */
@@ -68,7 +69,7 @@ export class CompanyStore {
   }
 
   /** Saves the interface language as the person's preference (US-113). */
-  async savePreferredLanguage(lang: 'en' | 'fr'): Promise<void> {
+  async savePreferredLanguage(lang: AppLanguage): Promise<void> {
     const me = this.me();
     if (!me || me.user.preferredLanguage === lang) return;
     this.me.set({ ...me, user: { ...me.user, preferredLanguage: lang } });

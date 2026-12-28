@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
+import type { AppLanguage } from './languages';
 
 export interface AiProviderInfo {
   id: string;
@@ -68,7 +69,7 @@ export interface AiSuggestion {
   id: string;
   kind: 'draft' | 'improve' | 'complete' | 'translate' | 'test_cases';
   /** improve: how to rewrite; translate: the language it goes into. */
-  mode: 'clearer' | 'shorter' | 'more_precise' | 'en' | 'fr' | null;
+  mode: 'clearer' | 'shorter' | 'more_precise' | AppLanguage | null;
   aiRequestId: string;
   versionNumber: number;
   contentLanguage: string;
@@ -88,7 +89,7 @@ export interface AiDecision {
   edited: boolean;
   applied: Record<string, unknown> | null;
   /** A translation: the item's language from now on, and whether an approved item is reopened first (US-515). */
-  contentLanguage?: 'en' | 'fr';
+  contentLanguage?: AppLanguage;
   newVersion?: boolean;
 }
 
@@ -228,7 +229,7 @@ export class AiApi {
 
   /** US-508: accept all or part (possibly edited) or reject. */
   /** US-515: the item's text in the other language, as a suggestion. */
-  translate(projectId: string, itemId: string, body: { to: 'en' | 'fr'; replaces?: string }) {
+  translate(projectId: string, itemId: string, body: { to: AppLanguage; replaces?: string }) {
     return firstValueFrom(this.http.post<AiSuggestion & { untranslated: string[] }>(this.itemUrl(projectId, itemId, 'translate'), body));
   }
 

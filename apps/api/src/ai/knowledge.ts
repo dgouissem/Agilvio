@@ -1,3 +1,5 @@
+import type { ByLanguage } from '../i18n/languages.js';
+
 /**
  * The knowledge centre text the AI explains from (US-505): each stage's
  * guide and each field's label, help and example, as the app shows them.
@@ -21,7 +23,8 @@ export interface StageKnowledge {
 }
 
 export type Knowledge = Record<string, StageKnowledge>;
-export type KnowledgeSet = Record<'en' | 'fr', Knowledge>;
+/** The AI reads it in English for the other languages and answers in the person's own. */
+export type KnowledgeSet = ByLanguage<Knowledge> & { fr: Knowledge };
 
 type Json = Record<string, unknown>;
 const obj = (v: unknown): Json => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : {});
