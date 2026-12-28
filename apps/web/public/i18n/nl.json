@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Laden",
+    "cancel": "Annuleren",
+    "save": "Opslaan",
+    "reload": "Opnieuw laden",
+    "close": "Sluiten"
+  },
+  "errors": {
+    "loadFailed": "Er ging iets mis bij het laden van de gegevens van dit bedrijf. Probeer het opnieuw of kies een ander bedrijf.",
+    "NETWORK": "De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+    "UNKNOWN": "Er ging iets mis. Probeer het opnieuw.",
+    "NOT_FOUND": "Dit project bestaat niet of je bent er geen lid van.",
+    "FORBIDDEN": "Je hebt geen toestemming om dit te doen.",
+    "TENANT_FORBIDDEN": "Je hebt geen toegang tot dit bedrijf.",
+    "VALIDATION_FAILED": "Sommige velden zijn niet geldig. Controleer ze en probeer het opnieuw.",
+    "PROJECT_KEY_TAKEN": "Een ander project gebruikt deze sleutel al.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "De projectbeheerder moet een actief lid van het bedrijf zijn.",
+    "NOT_IN_COMPANY": "Deze persoon is geen actief lid van het bedrijf.",
+    "LAST_PROJECT_ADMIN": "Een project heeft minstens één beheerder nodig. Wijs eerst iemand anders aan.",
+    "ALREADY_IN_COMPANY": "Deze persoon hoort al bij je bedrijf (uitgenodigd, actief of gedeactiveerd).",
+    "SIGN_IN_SERVICE_FAILED": "De inlogdienst antwoordde niet. Er is niets opgeslagen. Probeer het over een paar minuten opnieuw.",
+    "INVITATION_EMAIL_FAILED": "De persoon is toegevoegd, maar de e-mail kon niet worden verstuurd. Gebruik “E-mail opnieuw versturen”.",
+    "CANNOT_CHANGE_SELF": "Je kunt jezelf niet deactiveren. Vraag het aan een andere bedrijfsbeheerder.",
+    "STILL_INVITED": "Deze persoon heeft de uitnodiging nog niet geaccepteerd.",
+    "NOT_INVITED": "Deze persoon heeft de uitnodiging al geaccepteerd.",
+    "ACCOUNT_MISMATCH": "Dit e-mailadres hoort bij een ander inlogaccount. Neem contact op met de platformondersteuning.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Het e-maildomein van je werkaccount is niet toegestaan voor het inloggen met Microsoft bij dit bedrijf. Vraag het aan je bedrijfsbeheerder.",
+    "DOMAIN_TAKEN": "Het domein {{domain}} wordt al door een ander bedrijf gebruikt. Neem contact op met de platformondersteuning als het van jou is.",
+    "ENTRA_SETUP_FAILED": "De inlogdienst kon het inloggen met Microsoft niet instellen. Controleer de directory-id en probeer het opnieuw. Er is niets opgeslagen.",
+    "ACCOUNT_LINK_REFUSED": "Dit e-mailadres is al gekoppeld aan een ander inlogaccount. Neem contact op met de platformondersteuning.",
+    "DRAFT_CHANGED": "Iemand anders heeft dit concept opgeslagen nadat je het had geopend. Laad opnieuw om die wijzigingen te zien; je eigen niet-opgeslagen wijzigingen gaan verloren.",
+    "NOT_AN_EDITOR": "Alleen de eigenaar en de medebewerkers kunnen dit concept wijzigen.",
+    "NOT_EDITABLE": "Deze versie kan niet meer worden gewijzigd.",
+    "FORM_NOT_AVAILABLE": "Dit soort item kan nog niet worden gemaakt.",
+    "UNKNOWN_LIST": "Deze lijst bestaat niet.",
+    "FILE_TOO_LARGE": "Dit bestand is groter dan 25 MB. Deel in plaats daarvan een link.",
+    "FILE_MISSING": "Kies een bestand om te uploaden.",
+    "FILE_STORE_FAILED": "Het bestand kon niet worden opgeslagen. Probeer het over een paar minuten opnieuw.",
+    "FILE_NOT_CLEAN": "Dit bestand kan nog niet worden geopend: het is niet door de malwarescan gekomen.",
+    "MOVE_NOT_ALLOWED": "Deze stap is niet mogelijk in de huidige status van het item. Laad opnieuw om te zien waar het staat.",
+    "OWNER_ONLY": "Alleen de eigenaar van het item kan dit doen.",
+    "CHECKS_FAILED": "Los de genoemde problemen op voordat je indient.",
+    "CHECKS_WARNINGS": "Lees de waarschuwingen en dien daarna eventueel toch in.",
+    "RESOLVE_THREAD_START": "Los het eerste commentaar van het gesprek op.",
+    "NO_ELIGIBLE_APPROVER": "Nog niemand kan dit item goedkeuren. Zie “Wie om goedkeuring wordt gevraagd” hieronder.",
+    "NO_APPROVAL_RULES": "Je bedrijf heeft nog geen goedkeuringsregels. Neem contact op met de ondersteuning.",
+    "STAGE_NEEDS_APPROVER": "Elke fase heeft minstens één goedkeurder nodig.",
+    "NOTHING_TO_PUBLISH": "Het concept is gelijk aan de geldende regels: er is niets te publiceren.",
+    "NO_DRAFT": "Er zijn geen niet-gepubliceerde wijzigingen.",
+    "NOT_A_MEMBER": "Deze persoon is geen actief lid van het bedrijf.",
+    "NOT_AN_APPROVER": "Je bent niet gevraagd om deze versie goed te keuren.",
+    "REASON_REQUIRED": "Je bedrijf vraagt om een reden voor deze beslissing.",
+    "NOT_OPEN_FOR_INPUT": "Reviewers kunnen alleen worden uitgenodigd terwijl het item wordt geschreven of beoordeeld.",
+    "CANNOT_INVITE_SELF": "Je kunt jezelf niet uitnodigen.",
+    "CANNOT_COMMENT": "Met de rol van deze persoon kun je in deze fase geen commentaar geven.",
+    "ALREADY_INVITED": "Deze persoon is al uitgenodigd.",
+    "NO_PARENT_STAGE": "Dit soort item komt niet uit een ander item voort.",
+    "WRONG_PARENT_STAGE": "Dit item kan niet uit dat item voortkomen.",
+    "ALREADY_LINKED": "Dit item is al aan een ticket gekoppeld.",
+    "RISK_ONLY": "Waarschijnlijkheid, impact en maatregel gelden alleen voor risico’s.",
+    "SAME_ITEM": "Een item kan niet aan zichzelf worden gekoppeld.",
+    "NO_APPROVED_VERSION": "Dit item heeft nog geen goedgekeurde versie. Vink “Alleen goedgekeurde versies” uit om de nieuwste versie te exporteren.",
+    "AI_OFF": "AI staat uit voor dit bedrijf. Een bedrijfsbeheerder kan AI aanzetten bij Instellingen.",
+    "AI_OFF_FOR_PROJECT": "AI staat uit voor dit project.",
+    "AI_NOT_CONFIGURED": "Er is nog geen AI-aanbieder ingesteld voor het platform.",
+    "AI_TERMS_NOT_ACCEPTED": "Lees en accepteer eerst de huidige gegevensvoorwaarden van de aanbieder.",
+    "AI_REJECTED_KEY": "De AI-aanbieder accepteerde de sleutel van het platform niet. Vraag het platformteam om die te controleren.",
+    "AI_RATE_LIMITED": "De AI-aanbieder is bezet. Probeer het over een minuut opnieuw.",
+    "AI_TIMEOUT": "De AI-aanbieder antwoordde niet op tijd. Probeer het opnieuw.",
+    "AI_UNREACHABLE": "De AI-aanbieder is niet bereikbaar. Probeer het later opnieuw.",
+    "AI_PROVIDER_ERROR": "De AI-aanbieder kon niet antwoorden. Probeer het later opnieuw.",
+    "AI_LIMIT_REACHED": "Het AI-budget van het bedrijf voor deze maand is op, dus AI is gepauzeerd tot de 1e van volgende maand. Een bedrijfsbeheerder kan de limiet verhogen bij Instellingen.",
+    "AI_SERVICE_REFUSED": "De AI-dienst kan geen acties uitvoeren in het platform.",
+    "NO_APPROVED_PARENT": "AI schrijft alleen concepten op basis van goedgekeurde bovenliggende items. Koppel eerst een goedgekeurd bovenliggend item.",
+    "NOTHING_TO_DRAFT": "Alle tekstvelden bevatten al tekst. Kies een veld om het opnieuw te laten schrijven.",
+    "NOT_DRAFTABLE": "AI kan alleen concepten schrijven voor tekstvelden.",
+    "NOT_IMPROVABLE": "AI kan alleen een tekstveld verbeteren.",
+    "AI_UNREADABLE_ANSWER": "AI antwoordde in een vorm die het platform niet kon gebruiken. Probeer het opnieuw.",
+    "AI_REFUSED": "De AI-aanbieder weigerde dit verzoek.",
+    "ALREADY_DECIDED": "Over deze suggestie is al beslist.",
+    "SUGGESTION_OUTDATED": "Het item heeft een nieuwe versie sinds deze suggestie. Vraag het opnieuw.",
+    "NOT_IN_SUGGESTION": "Dat veld hoort niet bij deze suggestie.",
+    "UNKNOWN_FIELD": "Dat veld staat niet in dit formulier.",
+    "NO_OPEN_COMMENTS": "Er is geen open commentaar om samen te vatten.",
+    "FINDING_CLOSED": "Deze opmerking is al genegeerd of vervangen door een nieuwere controle.",
+    "SAME_LANGUAGE": "Het item is al in die taal.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Je rol kan deze manier van overdragen niet gebruiken.",
+    "GITHUB_NOT_CONNECTED": "Je bedrijf heeft GitHub nog niet verbonden.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps accepteerde het inloggen niet. Controleer de id’s en het geheim, en of de app gebruiker is van de organisatie.",
+    "ADO_NO_ACCESS": "De verbinding heeft hier geen toegang toe in Azure DevOps. Vraag je Azure DevOps-beheerder om die te geven.",
+    "ADO_NOT_FOUND": "Niet gevonden in Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps is niet bereikbaar. Probeer het zo meteen opnieuw.",
+    "ADO_ERROR": "Azure DevOps antwoordde met een fout. Probeer het zo meteen opnieuw.",
+    "NOT_CONNECTED": "De projecttool is niet verbonden.",
+    "SECRET_MISSING": "Het opgeslagen geheim is niet gevonden. Voer het opnieuw in bij de bedrijfsinstellingen.",
+    "SECRET_STORE_NOT_CONFIGURED": "De sleutelkluis is niet ingesteld in deze installatie.",
+    "MAPPING_REQUIRED": "Dit proces is aangepast: wijs eerst elk type en elk veld toe.",
+    "MAPPING_INVALID": "De toewijzing bevat problemen: zie de markeringen in de tabel.",
+    "SYNC_NOT_FAILED": "Alleen een mislukte synchronisatie kan opnieuw worden geprobeerd of als opgelost worden gemarkeerd.",
+    "SYNC_ALREADY_WAITING": "Dezelfde synchronisatie wacht al op uitvoering.",
+    "PROPOSAL_CLOSED": "Deze wijziging is al afgehandeld.",
+    "NOT_A_DRAFT": "Heropen het item eerst: de wijziging gaat dan naar een nieuw concept.",
+    "STAGE_NOT_SYNCED": "Items van deze fase gaan niet naar de projecttool.",
+    "GITHUB_NOT_CONFIGURED": "De GitHub-app is nog niet ingesteld voor dit platform.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub accepteerde het inloggen niet. Probeer opnieuw te installeren.",
+    "GITHUB_NO_ACCESS": "De GitHub-app heeft hier geen toegang toe.",
+    "GITHUB_NOT_FOUND": "Niet gevonden op GitHub, of de app kan het niet zien.",
+    "GITHUB_UNREACHABLE": "GitHub is niet bereikbaar. Probeer het later opnieuw.",
+    "GITHUB_ERROR": "GitHub antwoordde met een fout. Probeer het later opnieuw.",
+    "GITHUB_BUSY": "GitHub is bezet en vraagt om te wachten. Probeer het zo meteen opnieuw.",
+    "GITHUB_STATE_INVALID": "Deze GitHub-installatie is niet hier door jou gestart. Start haar opnieuw vanuit Instellingen.",
+    "GITHUB_STATE_EXPIRED": "De installatie duurde te lang. Start haar opnieuw vanuit Instellingen.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Je GitHub-account heeft geen toegang tot deze installatie.",
+    "GITHUB_INSTALLATION_IN_USE": "Deze installatie wordt al door een ander bedrijf gebruikt. Installeer de app op je eigen organisatie.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "De app heeft geen toegang tot een van de gekozen repository’s.",
+    "GITHUB_REPOSITORY_IN_USE": "Een project gebruikt deze repository nog. Verplaats eerst het project.",
+    "GITHUB_REPOSITORY_MISSING": "De app heeft geen toegang meer tot een van de gekozen repository’s. Voeg die opnieuw toe op GitHub of verwijder die hier.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Deze repository is niet door het bedrijf gekozen.",
+    "GITHUB_ISSUES_OFF": "In deze repository kunnen geen issues worden gemaakt. Zet ze aan in de instellingen op GitHub of kies een andere repository.",
+    "GITHUB_FOLDER_IN_USE": "Deze map, of een map erin of erboven, wordt al door een ander project gebruikt.",
+    "GITHUB_NOT_MAPPED": "Dit project heeft nog geen GitHub-repository.",
+    "GITHUB_PROMPTS_OFF": "Het publiceren van de AI-instructies staat uit voor dit project.",
+    "GITHUB_REJECTED": "GitHub weigerde de wijziging.",
+    "CODE_LINK_URL_INVALID": "Dit is niet het adres van een pull request of branch op GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub heeft die pull request of branch niet (of de app kan die niet zien).",
+    "CODE_LINK_EXISTS": "Dit is al aan het item gekoppeld.",
+    "APPROVAL_RULES_MISSING_STAGE": "Deze fase heeft nog geen goedkeuringsregels. Vraag een bedrijfsbeheerder om de goedkeuringsregels te publiceren.",
+    "LINK_NOT_SAVED": "Sla de link op in het formulier voordat je hem controleert.",
+    "NOT_A_TEST_STRATEGY": "Testgevallen kunnen alleen voor een teststrategie worden voorgesteld.",
+    "STORY_NOT_IN_FEATURE": "Dit is geen goedgekeurde user story van de feature.",
+    "NO_CRITERIA": "De goedgekeurde stories hebben nog geen acceptatiecriteria om testgevallen voor te schrijven.",
+    "NOT_A_TEST_RUN": "Alleen een QA-validatie kan zo worden samengevat.",
+    "NO_RESULTS": "De testrun heeft nog geen resultaten.",
+    "TOOL_NOT_AVAILABLE": "Deze tool kan nog niet worden verbonden.",
+    "TOOL_NOT_CONNECTED": "Je bedrijf heeft deze tool niet verbonden.",
+    "OTHER_TOOL_CHOSEN": "Dit project gebruikt een andere tool. Wijzig eerst de projecttool.",
+    "CONFIRM_TOOL_CHANGE": "Dit project heeft tickets in de huidige tool. Bevestig eerst de overstap.",
+    "TICKET_LINKED": "Dat ticket is al aan een ander item gekoppeld.",
+    "TICKET_NOT_FOUND": "Er is geen ticket met dat nummer gevonden.",
+    "TICKET_WRONG_TYPE": "Dat ticket is niet van het type dat aan deze fase is toegewezen.",
+    "TICKET_OTHER_PROJECT": "Dat ticket staat in een ander project van de tool.",
+    "TOOL_PROJECT_NOT_FOUND": "De verbinding kan dat project niet zien.",
+    "JIRA_NOT_CONFIGURED": "De Jira-app is nog niet ingesteld voor dit platform.",
+    "JIRA_APPROVAL_NEEDED": "Jira heeft een nieuwe autorisatie nodig. Een bedrijfsbeheerder geeft die in de bedrijfsinstellingen.",
+    "JIRA_APPROVAL_REFUSED": "De autorisatie is niet gegeven op de pagina van Atlassian. Begin opnieuw wanneer je zover bent.",
+    "JIRA_SIGN_IN_FAILED": "Jira accepteerde het inloggen niet. Maak opnieuw verbinding.",
+    "JIRA_NO_ACCESS": "Het account dat de verbinding autoriseerde, heeft hier in Jira geen toegang toe.",
+    "JIRA_NOT_FOUND": "Niet gevonden in Jira, of het account dat de verbinding autoriseerde kan het niet zien.",
+    "JIRA_BUSY": "Jira is bezet en vraagt om te wachten. Probeer het zo meteen opnieuw.",
+    "JIRA_UNREACHABLE": "Jira is niet bereikbaar. Probeer het zo meteen opnieuw.",
+    "JIRA_ERROR": "Jira antwoordde met een fout. Probeer het zo meteen opnieuw.",
+    "JIRA_NO_SITE": "De autorisatie omvat geen Jira-site die het platform kan gebruiken. Autoriseer opnieuw en kies een site met Jira.",
+    "JIRA_CHOOSE_SITE": "Een bedrijfsbeheerder moet eerst de Jira-site kiezen in de bedrijfsinstellingen.",
+    "JIRA_SITE_IN_USE": "Er zijn nog projecten toegewezen aan de Jira-site die tot nu toe werd gebruikt. Verwijder eerst die toewijzingen of autoriseer die site opnieuw.",
+    "JIRA_STATE_INVALID": "Deze verbinding is niet hier door jou gestart, of je bent intussen van bedrijf gewisseld. Begin opnieuw.",
+    "JIRA_STATE_EXPIRED": "De autorisatie duurde te lang. Begin opnieuw."
+  },
+  "shell": {
+    "company": "Bedrijf",
+    "language": "Taal",
+    "signIn": "Inloggen",
+    "signOut": "Uitloggen",
+    "sections": "Onderdelen",
+    "projects": "Projecten",
+    "settings": "Bedrijfsinstellingen",
+    "audit": "Auditlogboek",
+    "people": "Personen",
+    "approvalRules": "Goedkeuringsregels",
+    "myWork": "Mijn werk",
+    "search": "Zoeken",
+    "help": "Hulp"
+  },
+  "welcome": {
+    "title": "Welkom",
+    "body": "Log in met je bedrijfsaccount om je projecten te zien.",
+    "unavailable": "De inlogdienst is op dit moment niet bereikbaar. Probeer het over een paar minuten opnieuw.",
+    "workTitle": "Of log in met je werkaccount",
+    "workEmail": "Werkmail",
+    "workContinue": "Doorgaan",
+    "workUnknown": "Je bedrijf gebruikt hier geen inloggen met Microsoft. Gebruik de knop “Inloggen” hierboven."
+  },
+  "home": {
+    "projectsTitle": "Projecten van {{company}}",
+    "noProjects": "Nog geen projecten. Je bedrijfsbeheerder kan het eerste maken.",
+    "chooseCompany": "Kies een bedrijf in de koptekst om de projecten te zien.",
+    "noCompanyTitle": "Je hoort nog niet bij een bedrijf",
+    "noCompanyBody": "Vraag je bedrijfsbeheerder om je uit te nodigen en log daarna opnieuw in.",
+    "noProjectsAdmin": "Nog geen projecten. Maak het eerste.",
+    "supportAccess": "Ondersteuningstoegang: alleen lezen, en elke pagina die je opent wordt vastgelegd in het auditlogboek van dit bedrijf.",
+    "notMember": "Geen lid (zichtbaar als bedrijfsbeheerder)"
+  },
+  "projects": {
+    "back": "Alle projecten",
+    "new": {
+      "button": "Nieuw project",
+      "title": "Nieuw project",
+      "name": "Projectnaam",
+      "key": "Sleutel",
+      "keyHint": "2 tot 10 hoofdletters of cijfers, beginnend met een letter, bijvoorbeeld MOB",
+      "projectAdmin": "Projectbeheerder",
+      "projectAdminHint": "Beheert de projectleden en hun rollen",
+      "create": "Project maken"
+    },
+    "language": "Exporttaal",
+    "languageAuto": "De eigen taal van elke persoon",
+    "languageSaved": "Opgeslagen",
+    "languageHint": "Documenten worden in deze taal geëxporteerd, tenzij de persoon een andere kiest."
+  },
+  "members": {
+    "title": "Leden",
+    "add": "Lid toevoegen",
+    "addTitle": "Een lid toevoegen",
+    "editTitle": "Rollen van {{name}}",
+    "person": "Persoon",
+    "roles": "Rollen",
+    "projectAdmin": "Projectbeheerder",
+    "projectAdminHint": "Kan leden toevoegen en verwijderen en hun rollen wijzigen. Geeft geen rechten op de items zelf.",
+    "noRole": "Nog geen rol",
+    "actions": "Acties",
+    "edit": "Rollen wijzigen",
+    "remove": "Verwijderen"
+  },
+  "roles": {
+    "requester": {
+      "name": "Aanvrager",
+      "help": "Dient businessaanvragen in en volgt ze"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Resultaten, prioriteiten, scope en acceptatie"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Financiert het werk; verantwoordelijk voor de businesscase"
+    },
+    "business_analyst": {
+      "name": "Businessanalist",
+      "help": "Functionele eisen, bedrijfsregels, user stories"
+    },
+    "solution_architect": {
+      "name": "Solution architect",
+      "help": "Architectuur, integraties, randvoorwaarden"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Deliverymanager",
+      "help": "Leidt het proces en let op blokkades"
+    },
+    "ux_designer": {
+      "name": "UX/UI-designer",
+      "help": "User journeys, wireframes, ontwerp"
+    },
+    "tech_lead": {
+      "name": "Technisch lead",
+      "help": "Implementatieaanpak en standaarden"
+    },
+    "developer": {
+      "name": "Ontwikkelaar",
+      "help": "Implementeert en legt bewijs vast"
+    },
+    "qa_engineer": {
+      "name": "QA-engineer",
+      "help": "Teststrategie, testgevallen, resultaten"
+    },
+    "devops_engineer": {
+      "name": "DevOps-engineer",
+      "help": "Omgevingen, pipelines, beheer"
+    },
+    "stakeholder": {
+      "name": "Stakeholder / Reviewer",
+      "help": "Geeft feedback en legt beslissingen vast"
+    },
+    "release_owner": {
+      "name": "Releasemanager",
+      "help": "Voorbereiding en afronding van de release"
+    }
+  },
+  "languages": {
+    "en": "Engels (VK)",
+    "en_US": "Engels (VS)",
+    "zh_Hans": "Chinees (vereenvoudigd)",
+    "zh_Hant": "Chinees (traditioneel)",
+    "cs": "Tsjechisch",
+    "da": "Deens",
+    "nl": "Nederlands",
+    "fi": "Fins",
+    "fr": "Frans",
+    "de": "Duits",
+    "hu": "Hongaars",
+    "it": "Italiaans",
+    "ja": "Japans",
+    "ko": "Koreaans",
+    "nb": "Noors",
+    "pl": "Pools",
+    "pt_BR": "Portugees (Brazilië)",
+    "ru": "Russisch",
+    "es": "Spaans",
+    "sv": "Zweeds",
+    "tr": "Turks",
+    "ar": "Arabisch"
+  },
+  "settings": {
+    "title": "Bedrijfsinstellingen",
+    "productName": "Productnaam",
+    "productNameHint": "Wordt voor iedereen in je bedrijf in de koptekst en op het browsertabblad getoond",
+    "logoUrl": "Logolink",
+    "logoUrlHint": "Een https-link naar je logoafbeelding. Laat leeg voor geen logo.",
+    "defaultLanguage": "Standaardtaal",
+    "defaultLanguageHint": "Voor mensen die nog geen taal hebben gekozen",
+    "saved": "Instellingen opgeslagen."
+  },
+  "audit": {
+    "title": "Auditlogboek",
+    "intro": "Elke wijziging en elke geweigerde poging in je bedrijf. Gebeurtenissen kunnen nooit worden gewijzigd of verwijderd.",
+    "person": "Persoon",
+    "anyone": "Iedereen",
+    "recordType": "Registratie",
+    "anything": "Elke registratie",
+    "from": "Van",
+    "to": "Tot",
+    "apply": "Filters toepassen",
+    "when": "Wanneer",
+    "what": "Wat er is gebeurd",
+    "record": "Registratie",
+    "system": "Platform (installatiescript)",
+    "empty": "Geen gebeurtenissen die aan deze filters voldoen.",
+    "more": "Meer tonen",
+    "outcomes": {
+      "denied": "geweigerd",
+      "failure": "mislukt",
+      "success": "gedaan"
+    },
+    "actions": {
+      "tenant_created": "Bedrijf aangemaakt",
+      "tenant_settings_changed": "Bedrijfsinstellingen gewijzigd",
+      "project_created": "Project gemaakt",
+      "project_member_added": "Lid aan een project toegevoegd",
+      "project_member_changed": "Rollen van een lid gewijzigd",
+      "project_member_removed": "Lid uit een project verwijderd",
+      "permission_denied": "Actie geweigerd",
+      "support_access_opened": "Ondersteuningstoegang geopend",
+      "support_access_closed": "Ondersteuningstoegang gesloten",
+      "support_view": "Pagina bekeken door ondersteuning",
+      "person_invited": "Persoon uitgenodigd",
+      "person_invitation_resent": "Uitnodiging opnieuw verstuurd",
+      "person_joined": "Persoon heeft de uitnodiging geaccepteerd",
+      "person_deactivated": "Persoon gedeactiveerd",
+      "person_reactivated": "Persoon opnieuw geactiveerd",
+      "sso_saved": "Inloggen met Microsoft opgeslagen",
+      "sso_removed": "Inloggen met Microsoft losgekoppeld",
+      "person_joined_via_sso": "Persoon toegetreden via inloggen met Microsoft",
+      "item_created": "Item gemaakt",
+      "item_draft_saved": "Concept opgeslagen",
+      "list_changed": "Bedrijfslijst gewijzigd",
+      "file_uploaded": "Bestand geüpload",
+      "file_opened": "Bestand geopend",
+      "item_submitted": "Item ingediend",
+      "item_withdrawn": "Item uit de beoordeling teruggetrokken",
+      "item_approved": "Item goedgekeurd",
+      "item_changes_requested": "Wijzigingen gevraagd",
+      "item_rejected": "Item afgewezen",
+      "item_reopened": "Item heropend",
+      "item_superseded": "Versie vervangen",
+      "item_blocked": "Item als geblokkeerd gemarkeerd",
+      "item_unblocked": "Blokkade opgeheven",
+      "comment_added": "Commentaar toegevoegd",
+      "comment_resolved": "Commentaar opgelost",
+      "comment_reopened": "Commentaar heropend",
+      "approval_rules_draft_started": "Begonnen met wijzigen van de goedkeuringsregels",
+      "approval_rules_stage_saved": "Een fase van de goedkeuringsregels gewijzigd",
+      "approval_rules_stage_reset": "Een fase van de goedkeuringsregels teruggezet op de standaard",
+      "approval_rules_stages_added": "Nieuwe levenscyclusfasen aan het concept van de goedkeuringsregels toegevoegd",
+      "approval_rules_published": "Nieuwe goedkeuringsregels gepubliceerd",
+      "approval_rules_draft_discarded": "Niet-gepubliceerde goedkeuringsregels verwijderd",
+      "review_decided": "Beoordelingsbeslissing genomen",
+      "review_reviewer_invited": "Reviewer uitgenodigd",
+      "record_created": "Risico, afhankelijkheid of beslissing vastgelegd",
+      "record_updated": "Risico, afhankelijkheid of beslissing gewijzigd",
+      "record_closed": "Risico, afhankelijkheid of beslissing gesloten",
+      "record_linked": "Risico, afhankelijkheid of beslissing aan een item gekoppeld",
+      "record_unlinked": "Risico, afhankelijkheid of beslissing van een item losgekoppeld",
+      "item_link_added": "Twee items gekoppeld",
+      "item_link_removed": "Koppeling tussen twee items verwijderd",
+      "export_created": "Item of fase als Markdown geëxporteerd",
+      "project_settings_changed": "Projectinstellingen gewijzigd",
+      "tenant_ai_switched": "AI aan- of uitgezet voor het bedrijf",
+      "project_ai_switched": "AI aan- of uitgezet voor een project",
+      "tenant_ai_limit_changed": "Maandelijkse AI-limiet gewijzigd",
+      "tenant_ai_style_changed": "AI-schrijfstijl gewijzigd",
+      "ai_suggestion_decided": "Over een AI-suggestie beslist",
+      "ai_finding_dismissed": "AI-opmerking genegeerd",
+      "agent_handoff_created": "Overdrachtspakket gemaakt",
+      "tenant_handoff_roles_changed": "Rollen voor overdracht gewijzigd",
+      "integration_connected": "{{tool}} verbonden",
+      "integration_updated": "Verbinding met {{tool}} gewijzigd",
+      "integration_tested": "Verbinding met {{tool}} getest",
+      "integration_disconnected": "Verbinding met {{tool}} verbroken",
+      "project_ado_mapped": "Project toegewezen aan Azure DevOps",
+      "project_ado_unmapped": "Toewijzing aan Azure DevOps verwijderd",
+      "sync_job_failed": "Synchronisatie mislukt",
+      "sync_job_retried": "Synchronisatie opnieuw geprobeerd",
+      "sync_job_resolved": "Synchronisatiefout handmatig opgelost",
+      "item_sent_to_ado": "Naar Azure DevOps gestuurd",
+      "item_updated_in_ado": "Bijgewerkt in Azure DevOps",
+      "project_ado_backfill": "Goedgekeurde items naar Azure DevOps gestuurd",
+      "ado_proposal_opened": "Goedgekeurde inhoud bewerkt in Azure DevOps",
+      "ado_proposal_applied": "Nieuwe versie gestart op basis van een bewerking in Azure DevOps",
+      "ado_proposal_kept_approved": "Goedgekeurde tekst behouden na een bewerking in Azure DevOps",
+      "item_linked_to_ado": "Gekoppeld aan een werkitem in Azure DevOps",
+      "integration_repositories_chosen": "Repository’s gekozen",
+      "project_github_mapped": "GitHub-map van het project ingesteld",
+      "project_github_unmapped": "GitHub-map van het project verwijderd",
+      "integration_publish_method_changed": "Manier van publiceren op GitHub gewijzigd",
+      "item_published_to_github": "Op GitHub gepubliceerd",
+      "project_prompts_published_to_github": "AI-instructies op GitHub gepubliceerd",
+      "project_github_publish_all": "Goedgekeurde items in de wachtrij voor GitHub",
+      "item_code_linked": "Code aan een item gekoppeld",
+      "item_code_unlinked": "Codekoppeling van een item verwijderd",
+      "project_code_repositories_changed": "Coderepository’s gewijzigd",
+      "project_read_from_ado": "Bord gelezen uit Azure DevOps",
+      "tenant_branch_pattern_changed": "Patroon voor branchnamen gewijzigd",
+      "ado_task_removed": "Taak als verwijderd gemarkeerd in Azure DevOps",
+      "plan_tasks_sent_to_ado": "Taken van het ontwikkelplan naar Azure DevOps gestuurd",
+      "qa_validation_defects_sent_to_ado": "QA-defecten naar Azure DevOps gestuurd",
+      "release_items_marked": "Items als uitgebracht gemarkeerd",
+      "release_github_draft_created": "Conceptrelease gemaakt op GitHub",
+      "release_tagged_in_ado": "Uitgebrachte items gelabeld in Azure DevOps",
+      "project_tool_chosen": "Projecttool gewijzigd",
+      "item_sent_to_tool": "Naar {{tool}} gestuurd",
+      "item_updated_in_tool": "Bijgewerkt in {{tool}}",
+      "item_linked_to_ticket": "Gekoppeld aan een {{tool}}-ticket",
+      "project_tool_mapped": "Project toegewezen aan {{tool}}",
+      "project_tool_unmapped": "Toewijzing aan {{tool}} verwijderd",
+      "project_tool_backfill": "Goedgekeurde items naar {{tool}} gestuurd",
+      "project_read_from_tool": "Bord gelezen uit {{tool}}",
+      "ticket_proposal_opened": "Goedgekeurde inhoud bewerkt in {{tool}}",
+      "ticket_proposal_applied": "Nieuwe versie gestart op basis van een bewerking in {{tool}}",
+      "ticket_proposal_kept_approved": "Goedgekeurde tekst behouden na een bewerking in {{tool}}",
+      "task_ticket_removed": "Taak als verwijderd gemarkeerd in {{tool}}",
+      "plan_tasks_sent_to_tool": "Taken van het ontwikkelplan naar {{tool}} gestuurd",
+      "qa_validation_defects_sent_to_tool": "QA-defecten naar {{tool}} gestuurd",
+      "release_tagged_in_tool": "Uitgebrachte items gelabeld in {{tool}}",
+      "integration_approval_needed": "{{tool}} heeft een nieuwe autorisatie nodig"
+    },
+    "recordTypes": {
+      "Tenant": "Bedrijf",
+      "TenantSettings": "Bedrijfsinstellingen",
+      "Project": "Project",
+      "ProjectMembership": "Projectlidmaatschap",
+      "SupportAccessGrant": "Ondersteuningstoegang",
+      "Route": "Pagina",
+      "TenantMembership": "Bedrijfslidmaatschap",
+      "SsoConnection": "Inloggen met Microsoft",
+      "Item": "Item",
+      "TenantList": "Bedrijfslijst",
+      "ItemFile": "Bestand",
+      "Comment": "Commentaar",
+      "ApprovalRuleSet": "Goedkeuringsregels",
+      "ProjectRecord": "Risico, afhankelijkheid of beslissing",
+      "Export": "Export",
+      "AiSuggestion": "AI-suggestie",
+      "AiFinding": "AI-opmerking",
+      "AgentHandoff": "Overdrachtspakket",
+      "IntegrationConnection": "Integratieverbinding",
+      "SyncJob": "Synchronisatietaak"
+    }
+  },
+  "people": {
+    "title": "Personen",
+    "intro": "Iedereen die het platform in je bedrijf kan gebruiken. Gedeactiveerde personen verliezen direct hun toegang.",
+    "status": "Status",
+    "tenantAdmin": "Bedrijfsbeheerder",
+    "statuses": {
+      "invited": "Uitgenodigd",
+      "active": "Actief",
+      "deactivated": "Gedeactiveerd"
+    },
+    "resend": "E-mail opnieuw versturen",
+    "deactivate": "Deactiveren",
+    "reactivate": "Opnieuw activeren",
+    "resent": "Uitnodiging opnieuw verstuurd.",
+    "deactivated": "Gedeactiveerd. Deze persoon kan de projecten van je bedrijf niet meer gebruiken.",
+    "reactivated": "Opnieuw geactiveerd.",
+    "invite": {
+      "button": "Een persoon uitnodigen",
+      "title": "Een persoon uitnodigen",
+      "intro": "Die krijgt een e-mail met een link om een wachtwoord te kiezen. De link werkt 7 dagen.",
+      "email": "Werkmail",
+      "emailInvalid": "Voer een geldig e-mailadres in.",
+      "name": "Volledige naam",
+      "language": "Taal van de e-mail",
+      "languageHint": "Ook de begintaal van deze persoon in het platform",
+      "tenantAdminHint": "Bedrijfsbeheerders beheren personen, projecten, instellingen en het auditlogboek.",
+      "send": "Uitnodiging versturen",
+      "sent": "Uitnodiging verstuurd."
+    }
+  },
+  "sso": {
+    "title": "Inloggen met Microsoft (Entra ID)",
+    "intro": "Laat je medewerkers inloggen met hun Microsoft-werkaccount. Iedereen met een e-mailadres in jullie domeinen wordt lid van je bedrijf, zonder projectrollen totdat een projectbeheerder de persoon toevoegt.",
+    "status": "Status",
+    "connected": "verbonden voor {{domains}}",
+    "notConnected": "niet verbonden",
+    "step1": "Registreer in het Microsoft Entra-beheercentrum een toepassing (één tenant).",
+    "step2": "Voeg deze web-omleidings-URI toe aan de toepassing:",
+    "step3": "Maak een clientgeheim en kopieer hieronder de directory-id, de toepassings-id en het geheim.",
+    "directoryId": "Directory-id (tenant)",
+    "directoryIdHint": "In het overzicht van de toepassing in Entra",
+    "clientId": "Toepassings-id (client)",
+    "clientIdHint": "In het overzicht van de toepassing in Entra",
+    "clientSecret": "Clientgeheim",
+    "clientSecretHint": "De waarde van het geheim uit Entra. Die wordt hier nooit meer getoond.",
+    "clientSecretKeep": "Laat leeg om het huidige geheim te behouden.",
+    "domains": "E-maildomeinen",
+    "domainsHint": "De e-maildomeinen van je bedrijf, gescheiden door komma’s. Openbare domeinen zoals gmail.com worden geweigerd.",
+    "connect": "Verbinden",
+    "update": "Wijzigingen opslaan",
+    "remove": "Verbinding verbreken",
+    "saved": "Inloggen met Microsoft opgeslagen.",
+    "removed": "Inloggen met Microsoft losgekoppeld. Je medewerkers gebruiken nu het platformwachtwoord."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Businessaanvraag",
+      "fields": {
+        "description": {
+          "label": "Beschrijving",
+          "help": "Wat er wordt gevraagd, in een paar zinnen.",
+          "example": "Nieuwe klanten een betaalrekening laten openen in de mobiele app, zonder naar een kantoor te gaan."
+        },
+        "problem": {
+          "label": "Bedrijfsprobleem of kans",
+          "help": "Waarom dit nu belangrijk is. Minstens 50 tekens: “zie bijlage” is niet genoeg.",
+          "example": "Klanten wachten gemiddeld 9 dagen op een afspraak op kantoor; 30% haakt af voordat de rekening is geopend."
+        },
+        "current_situation": {
+          "label": "Huidige situatie",
+          "help": "Hoe het vandaag gaat en wat het kost.",
+          "example": "Rekeningen worden op kantoor geopend met papieren formulieren; elke opening kost een adviseur 45 minuten."
+        },
+        "desired_outcome": {
+          "label": "Gewenst resultaat",
+          "help": "Wat waar is als dit klaar is. Een getal helpt de reviewers.",
+          "example": "80% van de nieuwe rekeningen, in de app geopend in minder dan 10 minuten, voor het einde van volgend jaar."
+        },
+        "success_measures": {
+          "label": "Succesmaatstaven",
+          "help": "Eén rij per maatstaf.",
+          "columns": {
+            "measure": "Maatstaf",
+            "today": "Vandaag",
+            "target": "Doel",
+            "by_when": "Wanneer"
+          },
+          "example": "Rekeningen geopend in de app | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Bedrijfswaarde en voordelen",
+          "help": "Wat het bedrijf wint: geld, tijd, risico, klanttevredenheid.",
+          "example": "Ongeveer 20.000 adviseursuren per jaar bespaard en minder verloren klanten."
+        },
+        "benefit_types": {
+          "label": "Soort voordeel",
+          "help": "Kies elk soort voordeel dat van toepassing is."
+        },
+        "impacted_groups": {
+          "label": "Doelgebruikers of betrokken groepen",
+          "help": "Minstens één groep.",
+          "columns": {
+            "group": "Groep",
+            "how_affected": "Gevolgen voor hen",
+            "rough_size": "Geschatte omvang"
+          },
+          "example": "Nieuwe particuliere klanten | Openen zelf een rekening | 40.000 per jaar"
+        },
+        "in_scope": {
+          "label": "Binnen scope",
+          "help": "Minstens één invoer.",
+          "example": "Betaalrekeningen voor volwassenen die in Frankrijk wonen"
+        },
+        "out_of_scope": {
+          "label": "Buiten scope",
+          "help": "Wat deze aanvraag niet dekt, om latere verrassingen te voorkomen.",
+          "example": "Zakelijke rekeningen"
+        },
+        "constraints": {
+          "label": "Randvoorwaarden",
+          "help": "Grenzen die de oplossing moet respecteren: wet, budget, datums, systemen.",
+          "example": "Identiteitscontroles moeten de antiwitwasregels volgen"
+        },
+        "assumptions": {
+          "label": "Aannames",
+          "help": "Wat je voor waar aanneemt maar nog niet hebt gecontroleerd.",
+          "example": "De meeste klanten hebben een geldig identiteitsbewijs en een telefoon met camera"
+        },
+        "urgency": {
+          "label": "Urgentie",
+          "help": "Hoe snel dit nodig is. Hoog of kritiek vraagt om een reden."
+        },
+        "urgency_reason": {
+          "label": "Reden voor de urgentie",
+          "help": "Nodig als de urgentie hoog of kritiek is.",
+          "example": "Een concurrent lanceert in maart dezelfde dienst."
+        },
+        "requested_by": {
+          "label": "Gewenste deadline",
+          "help": "De datum waarop de business graag een resultaat wil."
+        },
+        "requester": {
+          "label": "Aanvragende stakeholder",
+          "help": "De persoon die om dit werk vraagt."
+        },
+        "business_owner": {
+          "label": "Business owner",
+          "help": "De persoon die in de business verantwoordelijk is voor het resultaat."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Hier optioneel; verplicht op de epic."
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een businessaanvraag zegt wat de business nodig heeft en waarom, voordat iemand beslist hoe het gebouwd wordt.",
+        "writer": "Een aanvrager of een Product Owner schrijft die.",
+        "approver": "De Product Owner keurt die goed volgens de standaardregels; je bedrijf kan andere instellen.",
+        "tips": "Beschrijf het probleem, niet de oplossing. Geef cijfers: hoeveel mensen, hoeveel tijd of geld. Zeg wat buiten scope valt.",
+        "next": "Na goedkeuring maakt de Product Owner er een epic van."
+      }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Onderliggende businessaanvragen",
+          "help": "Minstens één goedgekeurde businessaanvraag."
+        },
+        "objective": {
+          "label": "Doelstelling",
+          "help": "Wat deze epic wil bereiken.",
+          "example": "Een volledig digitale rekeningopening aanbieden in de mobiele app."
+        },
+        "business_outcome": {
+          "label": "Bedrijfsresultaat",
+          "help": "De verandering die de business zal zien.",
+          "example": "De meeste nieuwe klanten worden klant zonder kantoorbezoek."
+        },
+        "strategic_goals": {
+          "label": "Strategische aansluiting",
+          "help": "Minstens één van de doelen van het bedrijf."
+        },
+        "alignment_note": {
+          "label": "Hoe dit aan deze doelen bijdraagt",
+          "help": "Een of twee zinnen over hoe deze epic de gekozen doelen dient.",
+          "example": "Draagt bij aan “Digitaal eerst” door ons belangrijkste verkoopproces naar de app te verplaatsen."
+        },
+        "in_scope": {
+          "label": "Binnen scope",
+          "help": "Minstens één invoer.",
+          "example": "Identiteitscontrole, rekening instellen, eerste kaart bestellen"
+        },
+        "out_of_scope": {
+          "label": "Buiten scope",
+          "help": "Wat deze epic niet dekt.",
+          "example": "Leningen en spaarproducten"
+        },
+        "expected_value": {
+          "label": "Verwachte waarde",
+          "help": "In woorden; voeg een bedrag toe als je dat hebt.",
+          "example": "Lagere kosten per nieuwe rekening en minder afgebroken openingen."
+        },
+        "expected_amount": {
+          "label": "Verwacht bedrag",
+          "help": "Een schatting is genoeg; laat leeg als het niet bekend is.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Valuta",
+          "help": "De valuta van het verwachte bedrag."
+        },
+        "success_measures": {
+          "label": "Succesmaatstaven",
+          "help": "Eén rij per maatstaf.",
+          "columns": {
+            "measure": "Maatstaf",
+            "baseline": "Uitgangswaarde",
+            "target": "Doel",
+            "by_when": "Wanneer"
+          },
+          "example": "Kosten per nieuwe rekening | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Belangrijkste capabilities",
+          "help": "Elke capability wordt meestal een feature.",
+          "example": "Identiteitscontrole"
+        },
+        "assumptions": {
+          "label": "Aannames",
+          "help": "Wat je voor waar aanneemt maar nog niet hebt gecontroleerd.",
+          "example": "De aanbieder van de identiteitscontrole is goedgekeurd door Compliance"
+        },
+        "stakeholders": {
+          "label": "Stakeholders",
+          "help": "Personen of groepen voor wie het resultaat telt, en waarom.",
+          "columns": {
+            "who": "Persoon of naam",
+            "role": "Rol in deze epic",
+            "interest": "Belang"
+          },
+          "example": "Complianceteam | Reviewer | Antiwitwasregels"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Verplicht. Standaard keurt de sponsor de epic goed."
+        },
+        "priority": {
+          "label": "Prioriteit",
+          "help": "1 is het dringendst, 4 het minst dringend."
+        },
+        "value_score": {
+          "label": "Waardescore",
+          "help": "Van 1 tot 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Startdatum",
+          "help": "Wanneer het werk naar verwachting begint."
+        },
+        "target_date": {
+          "label": "Streefdatum",
+          "help": "Wanneer het resultaat geleverd moet zijn."
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een epic is een groot stuk werk dat één bedrijfsresultaat oplevert. Hij bundelt de features die daarvoor nodig zijn.",
+        "writer": "De Product Owner schrijft hem, op basis van een of meer goedgekeurde businessaanvragen.",
+        "approver": "De sponsor keurt hem goed volgens de standaardregels.",
+        "tips": "Koppel hem aan de strategische doelen van het bedrijf. Noem de capabilities: elke wordt meestal een feature. Voeg succesmaatstaven toe met een uitgangswaarde en een doel.",
+        "next": "Na goedkeuring worden de capabilities opgesplitst in features."
+      }
+    },
+    "feature": {
+      "title": "Feature",
+      "fields": {
+        "parent_epic": {
+          "label": "Bovenliggende epic",
+          "help": "Een goedgekeurde epic."
+        },
+        "capability": {
+          "label": "Geleverde capability",
+          "help": "Een van de capabilities van de bovenliggende epic, of een nieuwe.",
+          "example": "Identiteitscontrole"
+        },
+        "description": {
+          "label": "Beschrijving",
+          "help": "Wat de feature doet, in gewone woorden.",
+          "example": "De klant fotografeert het identiteitsbewijs en maakt een selfie; de app controleert of ze overeenkomen."
+        },
+        "user_value": {
+          "label": "Waarde voor gebruikers",
+          "help": "Wat er verandert voor de mensen die het gebruiken.",
+          "example": "Bewijzen wie je bent duurt twee minuten in plaats van een kantoorbezoek."
+        },
+        "in_scope": {
+          "label": "Binnen scope",
+          "help": "Minstens één invoer.",
+          "example": "Franse identiteitskaarten en paspoorten"
+        },
+        "out_of_scope": {
+          "label": "Buiten scope",
+          "help": "Wat deze feature niet dekt.",
+          "example": "Verblijfsvergunningen"
+        },
+        "business_rules": {
+          "label": "Bedrijfsregels",
+          "help": "Regels die de feature moet volgen, één per invoer.",
+          "example": "Een verlopen identiteitsbewijs wordt geweigerd"
+        },
+        "acceptance_conditions": {
+          "label": "Acceptatievoorwaarden",
+          "help": "Minstens één: hoe de business deze feature accepteert.",
+          "example": "9 van de 10 testklanten slagen bij de eerste poging voor de controle"
+        },
+        "open_questions": {
+          "label": "Open vragen",
+          "help": "Een blokkerende vraag moet beantwoord of gesloten zijn vóór de goedkeuring.",
+          "columns": {
+            "question": "Vraag",
+            "asked_of": "Gericht aan",
+            "answer": "Antwoord",
+            "state": "Stand",
+            "blocking": "Blokkeert goedkeuring"
+          },
+          "example": "Accepteren we beschadigde documenten? | Compliance | Nee, als de foto onleesbaar is | Beantwoord | Nee"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Bepaalt de scope en accepteert de feature."
+        },
+        "business_analyst": {
+          "label": "Businessanalist",
+          "help": "Schrijft de specificatie en de stories."
+        },
+        "priority": {
+          "label": "Prioriteit",
+          "help": "1 is het dringendst, 4 het minst dringend."
+        },
+        "size": {
+          "label": "Omvang",
+          "help": "Een globale omvang: S, M, L of XL."
+        },
+        "target_release": {
+          "label": "Geplande release",
+          "help": "De release waarvoor deze feature is gepland.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een feature is één capability die gebruikers kunnen zien, klein genoeg om in een release te leveren.",
+        "writer": "De Product Owner of een businessanalist schrijft die, op basis van een goedgekeurde epic.",
+        "approver": "De Product Owner keurt die goed volgens de standaardregels (de sponsor als de Product Owner die schreef).",
+        "tips": "Zeg wat er voor gebruikers verandert. Schrijf acceptatievoorwaarden die de business kan controleren. Sluit blokkerende vragen voordat je indient.",
+        "next": "Na goedkeuring schrijft de businessanalist de functionele specificatie en de user stories ervan."
+      }
+    },
+    "functional_spec": {
+      "title": "Functionele specificatie",
+      "fields": {
+        "features": {
+          "label": "Gedekte features",
+          "help": "Een of meer goedgekeurde features."
+        },
+        "context": {
+          "label": "Context en doel",
+          "help": "Waarom deze specificatie bestaat en wat ze dekt.",
+          "example": "Beschrijft de identiteitscontrole voor het mobiel openen van een rekening, voor feature FE-0001."
+        },
+        "actors": {
+          "label": "Actoren",
+          "help": "Iedereen en alles wat meedoet.",
+          "columns": {
+            "actor": "Actor",
+            "description": "Beschrijving",
+            "kind": "Type"
+          },
+          "example": "Nieuwe klant | Opent de rekening in de app | Persoon"
+        },
+        "requirements": {
+          "label": "Functionele eisen",
+          "help": "Nummers (FR-01, FR-02…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "text": "Eis",
+            "priority": "Prioriteit",
+            "source": "Bron"
+          },
+          "example": "FR-01 | De app leest de naam en geboortedatum van het identiteitsbewijs | Must have | Compliance"
+        },
+        "rules": {
+          "label": "Bedrijfsregels",
+          "help": "Nummers (RULE-01…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "rule": "Regel",
+            "example": "Voorbeeld"
+          },
+          "example": "RULE-01 | Een document dat binnen 30 dagen verloopt, wordt geweigerd | Identiteitsbewijs geldig tot volgende week: geweigerd"
+        },
+        "data_items": {
+          "label": "Gegevens",
+          "help": "De informatie die de oplossing leest of opslaat.",
+          "columns": {
+            "item": "Gegevenselement",
+            "meaning": "Betekenis",
+            "format": "Formaat",
+            "mandatory": "Verplicht",
+            "source": "Bron",
+            "personal": "Persoonsgegevens"
+          },
+          "example": "Geboortedatum | Geboortedatum op het document | JJJJ-MM-DD | Ja | Identiteitsbewijs | Ja"
+        },
+        "process": {
+          "label": "Proces en schermen",
+          "help": "De stappen die mensen volgen en de schermen die ze zien.",
+          "example": "1. De klant scant het document. 2. De app toont de gelezen gegevens. 3. De klant maakt een selfie. 4. De app toont het resultaat."
+        },
+        "use_cases": {
+          "label": "Use cases",
+          "help": "Hoe een persoon een doel bereikt, stap voor stap. Nummers (UC-01, UC-02…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "goal": "Doel",
+            "actor": "Actor",
+            "steps": "Stappen",
+            "result": "Uitkomst"
+          },
+          "example": "UC-01 | Mijn identiteit aantonen | Nieuwe klant | 1. Document scannen. 2. De gelezen gegevens controleren. 3. Een selfie maken. | De identiteit is bevestigd"
+        },
+        "exceptions": {
+          "label": "Uitzonderingen en foutgevallen",
+          "help": "Wat er mis kan gaan en wat er dan moet gebeuren.",
+          "columns": {
+            "scenario": "Scenario",
+            "expected": "Verwacht gedrag"
+          },
+          "example": "De foto is onscherp | De klant vragen het opnieuw te proberen, tot 3 keer"
+        },
+        "permissions": {
+          "label": "Rechten",
+          "help": "Wie wat mag doen, en wanneer.",
+          "columns": {
+            "actor": "Actor",
+            "action": "Actie",
+            "allowed_when": "Toegestaan als"
+          },
+          "example": "Kantooradviseur | Het resultaat van de controle zien | De klant heeft om hulp gevraagd"
+        },
+        "nfrs": {
+          "label": "Niet-functionele eisen",
+          "help": "Snelheid, beveiliging, beschikbaarheid en andere kwaliteiten.",
+          "columns": {
+            "category": "Categorie",
+            "requirement": "Eis",
+            "target": "Doel",
+            "consulted": "Geraadpleegd"
+          },
+          "example": "Prestaties | De controle antwoordt snel | Minder dan 5 seconden | Ja"
+        },
+        "assumptions": {
+          "label": "Aannames",
+          "help": "Wat je voor waar aanneemt maar nog niet hebt gecontroleerd.",
+          "example": "De aanbieder geeft voor 99% van de controles een resultaat terug"
+        },
+        "open_questions": {
+          "label": "Open vragen",
+          "help": "Een blokkerende vraag moet beantwoord of gesloten zijn vóór de goedkeuring.",
+          "columns": {
+            "question": "Vraag",
+            "asked_of": "Gericht aan",
+            "answer": "Antwoord",
+            "state": "Stand",
+            "blocking": "Blokkeert goedkeuring"
+          },
+          "example": "Welke selfiekwaliteit is goed genoeg? | Aanbieder | Hun standaarddrempel | Beantwoord | Nee"
+        },
+        "business_analyst": {
+          "label": "Businessanalist",
+          "help": "De auteur van deze specificatie."
+        },
+        "solution_architect": {
+          "label": "Solution architect",
+          "help": "Controleert of de oplossing bij de systemen past."
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een functionele specificatie beschrijft precies wat de oplossing moet doen: actoren, eisen, regels, gegevens en foutgevallen.",
+        "writer": "Een businessanalist schrijft die voor een of meer goedgekeurde features.",
+        "approver": "De Product Owner en de solution architect keuren die samen goed volgens de standaardregels.",
+        "tips": "Eén eis per rij; het platform nummert ze FR-01, FR-02… Geef bij elke bedrijfsregel een voorbeeld. Beschrijf wie wat doet als use cases (UC-01, UC-02…). Denk na over wat er mis kan gaan.",
+        "next": "User stories verwijzen daarna naar de eisen en use cases, en het platform laat zien welke nog door geen enkele story worden gedekt."
+      }
+    },
+    "user_story": {
+      "title": "User story",
+      "fields": {
+        "parent_feature": {
+          "label": "Bovenliggende feature",
+          "help": "Een goedgekeurde feature."
+        },
+        "requirements": {
+          "label": "Gedekte eisen",
+          "help": "Uit de goedgekeurde specificaties van de bovenliggende feature."
+        },
+        "use_cases": {
+          "label": "Gedekte use cases",
+          "help": "Uit de goedgekeurde specificaties van de bovenliggende feature."
+        },
+        "persona": {
+          "label": "Als",
+          "help": "Een actor uit de specificatie, of iemand anders.",
+          "example": "nieuwe klant"
+        },
+        "need": {
+          "label": "Wil ik",
+          "help": "Wat de persoon wil doen, vanuit diens standpunt.",
+          "example": "mijn identiteitsbewijs scannen met mijn telefoon"
+        },
+        "benefit": {
+          "label": "Zodat",
+          "help": "Waarom het voor die persoon belangrijk is.",
+          "example": "ik mijn gegevens niet hoef te typen"
+        },
+        "statement": {
+          "label": "Story",
+          "help": "Opgebouwd uit de drie velden hierboven."
+        },
+        "description": {
+          "label": "Beschrijving",
+          "help": "Alles wat het team naast de story zelf nodig heeft.",
+          "example": "Het scanscherm opent de camera achterop en toont een kader voor het document."
+        },
+        "acceptance_criteria": {
+          "label": "Acceptatiecriteria",
+          "help": "Gegeven, Als en Dan samen, of vrije tekst.",
+          "columns": {
+            "given": "Gegeven",
+            "when": "Als",
+            "then": "Dan",
+            "text": "Of in je eigen woorden"
+          },
+          "example": "een geldig identiteitsbewijs | ik het scan | worden mijn naam en geboortedatum ingevuld"
+        },
+        "rules": {
+          "label": "Toegepaste bedrijfsregels",
+          "help": "Regels uit de specificatie die voor deze story gelden.",
+          "example": "FS-0001/RULE-01 (of schrijf een regel in je eigen woorden: “Een verlopen identiteitsbewijs wordt geweigerd”)"
+        },
+        "priority": {
+          "label": "Prioriteit",
+          "help": "1 is het dringendst, 4 het minst dringend."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "De inschatting van de inspanning door het team."
+        },
+        "ready_checklist": {
+          "label": "Definition of ready",
+          "help": "Elk punt moet zijn aangevinkt voordat je indient."
+        },
+        "business_analyst": {
+          "label": "Businessanalist",
+          "help": "Schrijft en beantwoordt vragen over deze story."
+        },
+        "design_links": {
+          "label": "Ontwerplinks",
+          "help": "Links naar mock-ups of ontwerpbestanden.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteratie",
+          "help": "De sprint die voor deze story is gepland.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een user story is een klein stukje waarde dat het team in één sprint kan bouwen, verteld vanuit de gebruiker.",
+        "writer": "De Product Owner of een businessanalist schrijft die, op basis van een goedgekeurde feature.",
+        "approver": "De Product Owner keurt die goed volgens de standaardregels.",
+        "tips": "Gebruik “Als…, wil ik…, zodat…”. Schrijf acceptatiecriteria als Gegeven, Als, Dan. Vink de definition of ready af voordat je indient.",
+        "next": "Na goedkeuring gaat de story naar het bord van het team in de projecttool, als die er is, klaar voor een sprint."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI-ontwerp",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "De goedgekeurde feature waar dit ontwerp bij hoort."
+        },
+        "covered_stories": {
+          "label": "Gedekte user stories",
+          "help": "De goedgekeurde stories van deze feature die het ontwerp toont. Elke story heeft minstens één scherm nodig."
+        },
+        "personas": {
+          "label": "Persona’s",
+          "help": "Wie deze schermen gebruikt en wat ze ervan nodig hebben.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Wat ze nodig hebben"
+          },
+          "example": "Klant die voor het eerst komt | In minder dan 10 minuten een rekening openen op de telefoon"
+        },
+        "user_journeys": {
+          "label": "User journeys",
+          "help": "De stappen van een persoon, van begin tot eind, inclusief de belangrijkste foutpaden.",
+          "example": "Welkom, document scannen, selfie maken, gegevens controleren, bevestigen. Als het scannen twee keer mislukt: een kantoorbezoek aanbieden."
+        },
+        "navigation": {
+          "label": "Navigatie",
+          "help": "Hoe de schermen samenhangen: menu’s, terugknoppen, waar elke journey begint.",
+          "example": "Opent vanaf het welkomstscherm; Terug gaat naar de vorige stap zonder dat ingevoerde tekst verloren gaat."
+        },
+        "screens": {
+          "label": "Schermen",
+          "help": "Eén rij per scherm. Nummers (SCR-01, SCR-02…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "screen": "Scherm",
+            "purpose": "Doel",
+            "stories": "Getoonde stories"
+          },
+          "example": "SCR-01 | Documentscan | De persoon begeleiden bij het scannen van de voorkant van het identiteitsbewijs | US-0004"
+        },
+        "design_links": {
+          "label": "Ontwerplinks",
+          "help": "Links naar de ontwerpbestanden (Figma, Adobe XD, Miro of een andere tool), alleen https. Het platform kan controleren of elke link antwoordt; het opent het bestand nooit.",
+          "columns": {
+            "url": "Link (https)",
+            "kind": "Type",
+            "screen": "Scherm (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01"
+        },
+        "interaction": {
+          "label": "Interactie en toestanden",
+          "help": "Toestanden voor laden, leeg, fout en gelukt; belangrijke animaties en gebaren.",
+          "example": "Tijdens het scannen verschijnt een voortgangsring; na 20 seconden zonder resultaat biedt de foutmelding aan het opnieuw te proberen."
+        },
+        "responsive": {
+          "label": "Schermformaten",
+          "help": "De schermformaten die het ontwerp dekt."
+        },
+        "accessibility_target": {
+          "label": "Toegankelijkheidsdoel",
+          "help": "Het niveau dat de schermen moeten halen."
+        },
+        "accessibility_notes": {
+          "label": "Toelichting toegankelijkheid",
+          "help": "Hoe het ontwerp het doel haalt: contrast, focusvolgorde, tekstalternatieven, grootte van aanraakvlakken.",
+          "example": "Alle tekst heeft een contrast van minstens 4,5:1; het camerascherm geeft gesproken aanwijzingen aan mensen die het kader niet kunnen zien."
+        },
+        "design_system": {
+          "label": "Designsysteem",
+          "help": "De gebruikte componenten en stijlen, en elke nieuwe component die dit ontwerp toevoegt.",
+          "example": "Gebruikt designsysteem 3.2 van de bank; voegt één nieuwe component toe: het kader voor het scannen van documenten."
+        },
+        "ux_feedback": {
+          "label": "Feedback van gebruikers",
+          "help": "Wat tests of interviews opleverden en wat er is besloten.",
+          "columns": {
+            "source": "Bron",
+            "finding": "Bevinding",
+            "decision": "Beslissing"
+          },
+          "example": "Informele test, 5 personen | 3 van de 5 misten de knop “Opnieuw proberen” | Knop boven de foto geplaatst"
+        },
+        "open_questions": {
+          "label": "Open vragen",
+          "help": "Een blokkerende vraag moet beantwoord of gesloten zijn vóór de goedkeuring.",
+          "columns": {
+            "question": "Vraag",
+            "asked_of": "Gericht aan",
+            "answer": "Antwoord",
+            "state": "Stand",
+            "blocking": "Blokkeert goedkeuring"
+          },
+          "example": "Accepteren we beschadigde documenten? | Compliance | Nee, als de foto onleesbaar is | Beantwoord | Nee"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een UX/UI-ontwerp laat zien hoe mensen een feature gaan gebruiken: wie ze zijn, hun journeys, de schermen en hoe die aan de toegankelijkheidsbehoeften voldoen.",
+        "writer": "Een UX-designer schrijft het voor een goedgekeurde feature, zodra de user stories ervan zijn goedgekeurd.",
+        "approver": "De Product Owner keurt het goed volgens de standaardregels.",
+        "tips": "Bewaar het eigenlijke ontwerp in je ontwerptool en plak hier de links. Noem bij elk scherm de stories die het toont, zodat reviewers zien dat elke story een scherm heeft.",
+        "next": "De technische specificatie en de teststrategie bouwen daarna voort op het goedgekeurde ontwerp."
+      }
+    },
+    "technical_spec": {
+      "title": "Technische specificatie",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "De goedgekeurde feature die deze specificatie bouwt. Die heeft een goedgekeurde functionele specificatie nodig."
+        },
+        "context": {
+          "label": "Context en scope",
+          "help": "Wat deze specificatie dekt en wat ze weglaat.",
+          "example": "Dekt de identiteitscontrole voor het mobiel openen van een rekening (FE-0001); het bestellen van een kaart valt buiten de scope."
+        },
+        "architecture": {
+          "label": "Overzicht van de architectuur",
+          "help": "Hoe de onderdelen in elkaar passen. Voeg een diagram toe of een link onder “Bijlagen”.",
+          "example": "De app roept een nieuwe identiteitscontroledienst aan, die de identiteitsaanbieder aanroept en het resultaat in het klantdossier opslaat."
+        },
+        "components": {
+          "label": "Componenten",
+          "help": "Eén rij per component. Nummers (CMP-01, CMP-02…) worden bij het opslaan toegekend en veranderen nooit. Kies de functionele eisen die elke component dekt: elke eis heeft minstens één component nodig.",
+          "columns": {
+            "id": "Nr.",
+            "component": "Component",
+            "responsibility": "Verantwoordelijkheid",
+            "requirements": "Gedekte eisen"
+          },
+          "example": "CMP-01 | Identiteitscontroledienst | Stuurt de scan naar de aanbieder en bewaart het resultaat | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API’s en integratiecontracten",
+          "help": "De interfaces die de componenten aanbieden (inkomend) of aanroepen (uitgaand), en van wie elke is.",
+          "columns": {
+            "name": "Naam",
+            "direction": "Richting",
+            "protocol": "Protocol",
+            "owner": "Eigenaar"
+          },
+          "example": "API van de identiteitsaanbieder | Uitgaand | REST via HTTPS | Partnerteam"
+        },
+        "data_model": {
+          "label": "Datamodel en gegevensstromen",
+          "help": "De gegevens die worden opgeslagen of doorgegeven, en waar ze naartoe gaan.",
+          "example": "Slaat het resultaat van de controle (geslaagd, mislukt, reden) 5 jaar op; slaat de foto van het document nooit op."
+        },
+        "security": {
+          "label": "Beveiliging",
+          "help": "Authenticatie, rechten, versleuteling, persoonsgegevens en de meegewogen dreigingen.",
+          "example": "Aanroepen naar de aanbieder gebruiken mutual TLS; resultaten zijn in rust versleuteld; alleen de onboardingdienst kan ze lezen."
+        },
+        "performance": {
+          "label": "Prestatiedoelen",
+          "help": "Meetbare doelen die de oplossing moet halen.",
+          "columns": {
+            "measure": "Maatstaf",
+            "target": "Doel"
+          },
+          "example": "Tijd tot resultaat | Minder dan 10 seconden bij 95% van de controles"
+        },
+        "observability": {
+          "label": "Logging en monitoring",
+          "help": "Wat er wordt gelogd, gemeten en gemeld.",
+          "example": "Elke controle logt de duur en de resultaatcode; er gaat een melding af als meer dan 5% binnen 10 minuten mislukt."
+        },
+        "constraints": {
+          "label": "Technische randvoorwaarden",
+          "help": "Grenzen die de oplossing moet respecteren: platforms, versies, hosting, budget.",
+          "example": "Moet draaien in de Europese Azure-regio van de bank; de aanbieder staat 20 aanroepen per seconde toe."
+        },
+        "decisions": {
+          "label": "Technische beslissingen",
+          "help": "Nummers (DEC-01, DEC-02…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "decision": "Beslissing",
+            "reason": "Reden",
+            "alternatives": "Overwogen alternatieven"
+          },
+          "example": "DEC-01 | De aanbieder vanaf de server aanroepen, niet vanuit de app | Houdt de API-sleutel weg van telefoons | Rechtstreekse aanroep vanuit de app"
+        },
+        "risks": {
+          "label": "Technische risico’s",
+          "help": "Een risico met grote impact heeft een maatregel nodig.",
+          "columns": {
+            "risk": "Risico",
+            "impact": "Impact",
+            "mitigation": "Maatregel"
+          },
+          "example": "Storing bij de aanbieder | Hoog | Controles in een wachtrij zetten en de klant melden dat het resultaat per e-mail komt"
+        },
+        "open_questions": {
+          "label": "Open vragen",
+          "help": "Een blokkerende vraag moet beantwoord of gesloten zijn vóór de goedkeuring.",
+          "columns": {
+            "question": "Vraag",
+            "asked_of": "Gericht aan",
+            "answer": "Antwoord",
+            "state": "Stand",
+            "blocking": "Blokkeert goedkeuring"
+          },
+          "example": "Accepteren we beschadigde documenten? | Compliance | Nee, als de foto onleesbaar is | Beantwoord | Nee"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een technische specificatie beschrijft hoe een feature wordt gebouwd: componenten, interfaces, gegevens, beveiliging en kwaliteitsdoelen, met de beslissingen en risico’s op papier.",
+        "writer": "Een solution architect of technisch lead schrijft die voor een goedgekeurde feature, zodra de functionele specificatie ervan is goedgekeurd.",
+        "approver": "De solution architect keurt die goed, of een technisch lead als de architect die schreef, volgens de standaardregels.",
+        "tips": "Begin bij de functionele eisen: geef elke eis minstens één component. Schrijf op waarom je een oplossing koos, niet alleen welke.",
+        "next": "Het ontwikkelplan verdeelt het werk daarna in taken per user story."
+      }
+    },
+    "development_preparation": {
+      "title": "Ontwikkelplan",
+      "fields": {
+        "story": {
+          "label": "User story",
+          "help": "De goedgekeurde user story die dit plan bouwt. De feature ervan heeft een goedgekeurde technische specificatie nodig."
+        },
+        "approach": {
+          "label": "Implementatieaanpak",
+          "help": "Hoe het team de story gaat bouwen, in een paar zinnen.",
+          "example": "Een uploadscherm aan de app toevoegen en een nieuw endpoint in de identiteitscontroledienst; de bestaande beeldcompressie hergebruiken."
+        },
+        "tasks": {
+          "label": "Technische taken",
+          "help": "Eén rij per taak. Nummers (TSK-01, TSK-02…) worden bij het opslaan toegekend en veranderen nooit. Kies de component uit de technische specificatie waaraan elke taak werkt en geef een schatting in uren: splits taken van meer dan 40 uur.",
+          "columns": {
+            "id": "Nr.",
+            "task": "Taak",
+            "kind": "Type",
+            "component": "Component",
+            "estimate": "Schatting (uren)"
+          },
+          "example": "TSK-01 | Het uploadscherm bouwen | Ontwikkeling | TS-0001/CMP-01 | 12",
+          "total": "Totaal: {{hours}} uur"
+        },
+        "branch": {
+          "label": "Branchnaam",
+          "help": "De Git-branch voor deze story. Er wordt een naam voorgesteld op basis van de code van de story; het patroon van het bedrijf staat bij Instellingen.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Benodigde configuratie en geheimen",
+          "help": "Instellingen en geheimen die het werk nodig heeft. Noem ze bij naam; typ hier nooit de waarde van een geheim.",
+          "example": "Een nieuw item in de sleutelkluis voor de API-sleutel van de identiteitsaanbieder; een time-out van 10 seconden."
+        },
+        "environments": {
+          "label": "Omgevingen",
+          "help": "Waar het werk vóór de release wordt uitgerold."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Schakelaars die het nieuwe gedrag aan- of uitzetten.",
+          "columns": {
+            "flag": "Flag",
+            "purpose": "Doel",
+            "default": "Standaard aan"
+          },
+          "example": "id-upload | Laat klanten een foto van hun document uploaden | Nee"
+        },
+        "quality": {
+          "label": "Kwaliteitsverwachtingen",
+          "help": "Codekwaliteit, testdekking of prestaties die het team voor deze story afspreekt.",
+          "example": "Unittests dekken het nieuwe endpoint; het scherm slaagt voor de toegankelijkheidscontroles."
+        },
+        "definition_of_done": {
+          "label": "Definition of done",
+          "help": "Vink elk punt aan dat het team belooft na te komen. Een niet-aangevinkt punt heeft hieronder een reden nodig."
+        },
+        "dod_exceptions": {
+          "label": "Niet-aangevinkte punten van de definition of done",
+          "help": "Zeg bij elk niet-aangevinkt punt waarom het niet voor deze story geldt.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reden"
+          },
+          "example": "Documentatie bijgewerkt | Geen zichtbare wijziging voor de gebruiker"
+        },
+        "dod_additions": {
+          "label": "Extra done-punten voor deze story",
+          "help": "Punten die het team alleen voor deze story toevoegt.",
+          "example": "Het beveiligingsteam heeft de uploadlimieten beoordeeld"
+        },
+        "dependencies": {
+          "label": "Afhankelijkheden en volgorde",
+          "help": "Wat er eerst moet gebeuren, binnen of buiten het team.",
+          "example": "Het testaccount van de aanbieder moet klaar zijn vóór TSK-02."
+        },
+        "open_questions": {
+          "label": "Open vragen",
+          "help": "Een blokkerende vraag moet beantwoord of gesloten zijn vóór de goedkeuring.",
+          "columns": {
+            "question": "Vraag",
+            "asked_of": "Gericht aan",
+            "answer": "Antwoord",
+            "state": "Stand",
+            "blocking": "Blokkeert goedkeuring"
+          },
+          "example": "Accepteren we beschadigde documenten? | Compliance | Nee, als de foto onleesbaar is | Beantwoord | Nee"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een ontwikkelplan verdeelt één goedgekeurde user story in technische taken met schattingen en legt de definition of done vast waar het team mee instemt.",
+        "writer": "Een technisch lead schrijft het voor een goedgekeurde user story, zodra de technische specificatie van de feature is goedgekeurd.",
+        "approver": "De solution architect, of een andere technisch lead, keurt het goed volgens de standaardregels.",
+        "tips": "Geef elke component van de technische specificatie minstens één taak. Houd taken klein: splits alles boven 40 uur.",
+        "next": "Zodra het plan is goedgekeurd, verschijnen de taken op het bord van de projecttool, onder de story."
+      }
+    },
+    "test_strategy": {
+      "title": "Teststrategie",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "De goedgekeurde feature die deze tests dekken. Testgevallen worden geschreven op basis van de acceptatiecriteria van de goedgekeurde user stories ervan."
+        },
+        "objectives": {
+          "label": "Testdoelen",
+          "help": "Wat de tests moeten aantonen, in een paar zinnen.",
+          "example": "Aantonen dat klanten een rekening kunnen openen met een geldig identiteitsbewijs, en dat verlopen of onleesbare documenten worden geweigerd."
+        },
+        "levels": {
+          "label": "Testniveaus",
+          "help": "De soorten tests die deze feature nodig heeft."
+        },
+        "environments": {
+          "label": "Testomgevingen",
+          "help": "Waar de tests draaien. De lijst is die van het bedrijf, bij Instellingen."
+        },
+        "test_data": {
+          "label": "Testgegevens",
+          "help": "De gegevens die de tests nodig hebben en waar ze vandaan komen. Beschrijf ze; gebruik nooit echte persoonsgegevens.",
+          "example": "Nepdocumenten uit de sandbox van de aanbieder: 5 geldig, 3 verlopen, 2 onleesbaar."
+        },
+        "test_cases": {
+          "label": "Testgevallen",
+          "help": "Eén rij per testgeval. Nummers (TC-01, TC-02…) worden bij het opslaan toegekend en veranderen nooit. Kies de story en het acceptatiecriterium dat elk testgeval controleert: elk criterium heeft minstens één testgeval nodig.",
+          "columns": {
+            "id": "Nr.",
+            "title": "Titel",
+            "story": "User story",
+            "criterion": "Acceptatiecriterium",
+            "kind": "Type",
+            "steps": "Stappen",
+            "expected": "Verwacht resultaat",
+            "priority": "Prioriteit",
+            "automate": "Te automatiseren"
+          },
+          "example": "TC-01 | Verlopen document | US-0001 | US-0001/AC-2 | Negatief | Een verlopen document uploaden | Het document wordt geweigerd met een duidelijke melding | 2 Hoog | Ja"
+        },
+        "regression": {
+          "label": "Regressiebereik",
+          "help": "Wat al werkt en opnieuw moet worden getest.",
+          "example": "Het inloggen en het huidige overzichtsscherm van de rekening."
+        },
+        "non_functional": {
+          "label": "Niet-functionele tests",
+          "help": "Hoe elk prestatiedoel van de technische specificatie wordt getest.",
+          "columns": {
+            "measure": "Maatstaf",
+            "target": "Doel",
+            "how": "Hoe het wordt getest"
+          },
+          "example": "TS-0001: Uploadtijd | 2 seconden | Belastingstest met 200 gebruikers"
+        },
+        "entry_criteria": {
+          "label": "Startcriteria",
+          "help": "Wat waar moet zijn voordat het testen begint.",
+          "example": "De build staat op de testomgeving en de testgegevens zijn geladen."
+        },
+        "exit_criteria": {
+          "label": "Eindcriteria",
+          "help": "Wat waar moet zijn voordat het testen eindigt.",
+          "example": "Alle testgevallen met prioriteit 1 en 2 geslaagd; geen kritiek defect open."
+        },
+        "risks": {
+          "label": "Testrisico’s",
+          "help": "Wat het testen kan stoppen of verzwakken, en hoe je daarmee omgaat.",
+          "columns": {
+            "risk": "Risico",
+            "mitigation": "Maatregel"
+          },
+          "example": "De sandbox van de aanbieder ligt eruit | Opgenomen antwoorden bewaren om af te spelen"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "copy": {
+        "button": "Testgevallen kopiëren van een andere feature",
+        "title": "Testgevallen kopiëren",
+        "intro": "Kies een teststrategie in dit project. De testgevallen komen als nieuwe rijen onder die van jou: ze krijgen nieuwe nummers bij het opslaan, en je kiest de story en het criterium opnieuw.",
+        "none": "Geen enkele andere teststrategie in dit project heeft al testgevallen.",
+        "cases": "Testgevallen: {{count}}",
+        "copy": "Kopiëren",
+        "cancel": "Annuleren",
+        "done": "Gekopieerde testgevallen: {{count}}. Koppel elk aan een story en een criterium."
+      },
+      "guide": {
+        "purpose": "Een teststrategie zegt hoe een goedgekeurde feature wordt getest en noemt de testgevallen die de acceptatiecriteria van de stories controleren.",
+        "writer": "Een QA-engineer schrijft die voor een goedgekeurde feature.",
+        "approver": "De Product Owner en een technisch lead keuren die goed, volgens de standaardregels.",
+        "tips": "Geef elk acceptatiecriterium minstens één testgeval en voeg voor minstens de helft van de stories negatieve gevallen toe (wat geweigerd moet worden).",
+        "next": "Zodra de strategie is goedgekeurd, voert het team de testgevallen uit in de testomgevingen, te beginnen met de hoogste prioriteit."
+      }
+    },
+    "implementation": {
+      "title": "Implementatieverslag",
+      "fields": {
+        "plan": {
+          "label": "Ontwikkelplan",
+          "help": "Het goedgekeurde ontwikkelplan dat dit verslag volgt. De story ervan is wat er is gebouwd."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "De pull requests die de story implementeren. Ze komen van GitHub: de pull requests die aan de story, het plan of dit verslag zijn gekoppeld worden aangeboden, en de open of gemergede worden ingevuld wanneer het verslag begint. Wil je er nog een toevoegen, koppel die dan eerst in het paneel “Code”. Minstens één moet gemerged zijn.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Opmerking"
+          },
+          "example": "acme-bank/mobile-app#42 Identiteitsbewijs uploaden (gemerged) | Belangrijkste wijziging"
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "De Git-branch waarop het werk is gedaan, uit het plan.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Wat er is gebouwd",
+          "help": "Wat de code nu doet, in een paar zinnen, voor de QA-engineer en de Product Owner.",
+          "example": "Klanten kunnen een foto van hun identiteitsbewijs maken of kiezen; de app comprimeert die en stuurt die naar de identiteitscontroledienst, die binnen 10 seconden antwoordt."
+        },
+        "open_tasks": {
+          "label": "Onvoltooide taken op het bord",
+          "help": "De controles noemen de taken van het plan die op het bord niet “Closed” of “Done” zijn. Leg elke taak hier uit.",
+          "columns": {
+            "task": "Taak",
+            "reason": "Waarom niet klaar"
+          },
+          "example": "TSK-04 | Naar de volgende story verplaatst in overleg met de Product Owner"
+        },
+        "deviations": {
+          "label": "Afwijkingen van de technische specificatie",
+          "help": "Alles wat anders is gebouwd dan de goedgekeurde technische specificatie: de component, wat er is veranderd en waarom.",
+          "columns": {
+            "component": "Component",
+            "change": "Wat er is veranderd",
+            "reason": "Waarom"
+          },
+          "example": "TS-0001/CMP-02 | Afbeeldingen worden op de telefoon gecomprimeerd, niet op de server | Sneller uploaden op trage netwerken"
+        },
+        "tests_added": {
+          "label": "Toegevoegde geautomatiseerde tests",
+          "help": "De unit-, integratie- of end-to-endtests die voor deze story zijn toegevoegd of gewijzigd.",
+          "example": "Unittests voor de compressie en het upload-endpoint; één end-to-endtest van het normale pad."
+        },
+        "coverage_report": {
+          "label": "Dekkingsrapport",
+          "help": "Een optionele link naar het testdekkingsrapport.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of done",
+          "help": "Begint met het plan. Vink elk punt aan waaraan is voldaan; een niet-aangevinkt punt heeft hieronder een reden nodig."
+        },
+        "dod_exceptions": {
+          "label": "Niet-aangevinkte punten van de definition of done",
+          "help": "Zeg bij elk niet-aangevinkt punt waarom.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reden"
+          },
+          "example": "Documentatie bijgewerkt | Geen zichtbare wijziging voor de gebruiker"
+        },
+        "known_issues": {
+          "label": "Bekende problemen",
+          "help": "Problemen die het team kent en later oplost, met hun impact.",
+          "columns": {
+            "issue": "Probleem",
+            "impact": "Impact",
+            "follow_up": "Opvolging"
+          },
+          "example": "Heel grote foto’s duren 15 seconden | Laag | Story US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Voor de releasenotes",
+          "help": "Eén zin over wat een gebruiker zal merken.",
+          "example": "Je kunt nu in de app een foto van je identiteitsbewijs uploaden."
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een implementatieverslag zegt hoe een goedgekeurd ontwikkelplan is gebouwd: de pull requests, de afwijkingen van de technische specificatie, de toegevoegde tests en de definition of done.",
+        "writer": "Een ontwikkelaar of technisch lead schrijft het zodra het ontwikkelplan is goedgekeurd.",
+        "approver": "De technisch lead keurt het goed, of de solution architect als een technisch lead het schreef, volgens de standaardregels.",
+        "tips": "Koppel de pull requests op GitHub door de code van de story in de titel of branch te zetten, zodat ze hier worden aangeboden. Leg elke onvoltooide taak en elk niet-aangevinkt done-punt uit.",
+        "next": "Zodra het verslag is goedgekeurd, is de story klaar voor QA-validatie."
+      }
+    },
+    "qa_validation": {
+      "title": "QA-validatie",
+      "fields": {
+        "strategy": {
+          "label": "Teststrategie",
+          "help": "De goedgekeurde teststrategie die deze run volgt. De testgevallen ervan staan hieronder zodra de run begint."
+        },
+        "environment": {
+          "label": "Omgeving",
+          "help": "Waar de testgevallen zijn uitgevoerd."
+        },
+        "build": {
+          "label": "Geteste build of versie",
+          "help": "Een tag, versienummer of commit, zodat iedereen precies kan terugvinden wat er is getest.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Testresultaten",
+          "help": "Eén rij per testgeval van de strategie: geslaagd, mislukt, geblokkeerd of niet uitgevoerd, met een link naar het bewijs. Resultaten van geautomatiseerde testgevallen kunnen uit een JUnit XML-rapport worden geïmporteerd. Een mislukt testgeval heeft een defect nodig.",
+          "columns": {
+            "case": "Testgeval",
+            "result": "Uitkomst",
+            "evidence": "Bewijs",
+            "notes": "Opmerkingen"
+          },
+          "example": "TC-03 Verlopen document | Mislukt | https://ci.example.com/run/88 | Accepteerde het document"
+        },
+        "defects": {
+          "label": "Defecten",
+          "help": "Wat niet werkt zoals het acceptatiecriterium zegt. Nummers (DEF-01, DEF-02…) worden bij het opslaan toegekend en veranderen nooit.",
+          "columns": {
+            "id": "Nr.",
+            "title": "Defect",
+            "severity": "Ernst",
+            "case": "Testgeval",
+            "status": "Status",
+            "board_link": "Op het bord"
+          },
+          "example": "DEF-01 | Een verlopen identiteitsbewijs wordt geaccepteerd | Ernstig | TC-03 | Open"
+        },
+        "non_functional": {
+          "label": "Niet-functionele resultaten",
+          "help": "De maatstaven uit de strategie, met de gemeten waarde en of het doel is gehaald.",
+          "columns": {
+            "measure": "Maatstaf",
+            "measured": "Gemeten",
+            "met": "Doel gehaald"
+          },
+          "example": "TS-0001: Antwoordtijd van de identiteitscontrole (minder dan 10 s) | 6,2 s | Ja"
+        },
+        "exit_criteria_met": {
+          "label": "Aan eindcriteria voldaan",
+          "help": "Vink aan wanneer aan de eindcriteria van de teststrategie is voldaan."
+        },
+        "exit_criteria": {
+          "label": "Toelichting op de eindcriteria",
+          "help": "Hoe de run aan elk eindcriterium van de strategie voldoet.",
+          "example": "Alle must-have-testgevallen geslaagd; één licht defect is door de Product Owner geaccepteerd."
+        },
+        "recommendation": {
+          "label": "Aanbeveling",
+          "help": "Of de feature naar de release kan. “Klaar” is niet mogelijk zolang er een kritiek of ernstig defect openstaat."
+        },
+        "summary": {
+          "label": "Samenvatting",
+          "help": "Wat er is getest, wat er is gevonden en wat er overblijft, voor de Product Owner.",
+          "example": "36 van de 38 testgevallen geslaagd. DEF-01 is opgelost in rc.2 en opnieuw getest; DEF-02 is licht en geaccepteerd."
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een QA-validatie legt één uitvoering van de goedgekeurde teststrategie van een feature vast: het resultaat van elk testgeval, de gevonden defecten en of de feature klaar is.",
+        "writer": "Een QA-engineer schrijft die zodra een story van de feature een goedgekeurd implementatieverslag heeft.",
+        "approver": "De Product Owner, of de sponsor, keurt die goed volgens de standaardregels.",
+        "tips": "Importeer de resultaten van geautomatiseerde testgevallen uit het JUnit XML-rapport van je CI. Leg voor elk mislukt testgeval een defect vast. Start een nieuwe run voor een andere omgeving of een andere build.",
+        "next": "Zodra de run met “Klaar” is goedgekeurd, kan de feature in een release."
+      },
+      "tools": {
+        "import": "JUnit XML importeren",
+        "imported": "{{cases}} testgevallen ingevuld uit {{tests}} tests.",
+        "importFailed": "Het bestand kon niet als JUnit XML-rapport worden gelezen.",
+        "unmatched": "Tests die geen testgeval van de strategie noemen: {{count}}",
+        "raiseIntro": "Mislukte testgevallen zonder defect:",
+        "raiseLabel": "Defect vastleggen",
+        "raise": "Een defect vastleggen voor {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Acceptatie en release",
+      "fields": {
+        "version": {
+          "label": "Naam of versie van de release",
+          "help": "Hoe het team en de gebruikers deze release noemen.",
+          "example": "Mobiele onboarding 1.0"
+        },
+        "features": {
+          "label": "Features in deze release",
+          "help": "Alleen features waarvan de laatste QA-validatie is goedgekeurd, worden aangeboden."
+        },
+        "acceptance": {
+          "label": "Acceptatie",
+          "help": "Eén rij per feature: geaccepteerd of niet, met opmerkingen. Een feature die niet is geaccepteerd, moet uit de release. De goedkeuring van de release door de Product Owner legt vast wie heeft geaccepteerd.",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Geaccepteerd",
+            "notes": "Opmerkingen"
+          },
+          "example": "FE-0001 Identiteitscontrole | Ja | Geaccepteerd bij de demo op 12 januari"
+        },
+        "known_issues": {
+          "label": "Bekende problemen",
+          "help": "De defecten die in de QA-validaties van deze features zijn geaccepteerd, elk met een tijdelijke oplossing voor gebruikers en support.",
+          "columns": {
+            "defect": "Defect",
+            "workaround": "Tijdelijke oplossing"
+          },
+          "example": "QA-0001/DEF-02 Typefout op de resultaatpagina | Niet nodig; opgelost in 1.0.1"
+        },
+        "release_notes": {
+          "label": "Releasenotes",
+          "help": "Wat er voor gebruikers verandert, in hun woorden.",
+          "example": "Je kunt nu met je telefoon een rekening openen door je identiteitsbewijs te uploaden."
+        },
+        "planned_at": {
+          "label": "Geplande datum",
+          "help": "De dag waarop de release live gaat."
+        },
+        "planned_window": {
+          "label": "Tijdvenster",
+          "help": "Hoe laat op die dag, met de tijdzone.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Doelomgeving",
+          "help": "Waar de release naartoe gaat."
+        },
+        "deployment_steps": {
+          "label": "Uitrolplan",
+          "help": "De stappen, op volgorde, en wie elke stap uitvoert.",
+          "example": "1. Merges bevriezen (Tom). 2. Tag 1.0.0 uitrollen met de pipeline (Dana). 3. Smoketest (Quinn)."
+        },
+        "rollback": {
+          "label": "Terugdraaiplan",
+          "help": "Hoe je teruggaat als de release misgaat, en wie dat beslist.",
+          "example": "Tag 0.9.4 opnieuw uitrollen met de pipeline; de releasemanager beslist binnen 30 minuten."
+        },
+        "communication": {
+          "label": "Wie er wordt ingelicht",
+          "help": "De mensen die het moeten weten, hoe en wanneer.",
+          "columns": {
+            "audience": "Doelgroep",
+            "channel": "Kanaal",
+            "when": "Wanneer"
+          },
+          "example": "Kantoormedewerkers | E-mail | De dag ervoor"
+        },
+        "checklist": {
+          "label": "Livegangchecklist",
+          "help": "Vink elk punt van de livegangchecklist van het bedrijf aan, of leg hieronder uit waarom het niet is gedaan."
+        },
+        "checklist_exceptions": {
+          "label": "Niet-uitgevoerde checklistpunten",
+          "help": "Een niet-aangevinkt punt heeft een reden nodig.",
+          "columns": {
+            "item": "Punt",
+            "reason": "Reden"
+          },
+          "example": "Back-up van de gegevens | In deze release veranderen geen gegevens"
+        },
+        "attachments": {
+          "label": "Bijlagen",
+          "help": "Upload bestanden of voeg links toe naar documenten elders."
+        }
+      },
+      "guide": {
+        "purpose": "Een release bundelt features die klaar zijn, legt hun acceptatie vast en plant de livegang, met een weg terug.",
+        "writer": "De releasemanager of de Product Owner schrijft die.",
+        "approver": "De Product Owner en de sponsor keuren die goed, volgens de standaardregels.",
+        "tips": "Kies alleen features waarvan de testruns zijn goedgekeurd. Noem elk geaccepteerd defect met een tijdelijke oplossing. Schrijf het terugdraaiplan vóór het uitrolplan.",
+        "next": "Zodra de release is goedgekeurd, gaan de documenten naar GitHub en worden de items die ze dekt gemarkeerd als uitgebracht in deze release."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog",
+      "critical": "Kritiek"
+    },
+    "benefit_type": {
+      "revenue": "Omzet",
+      "cost_saving": "Kostenbesparing",
+      "risk_compliance": "Risico of compliance",
+      "customer_experience": "Klantervaring",
+      "employee_efficiency": "Efficiëntie van medewerkers",
+      "other": "Anders"
+    },
+    "priority": {
+      "1": "1 Kritiek",
+      "2": "2 Hoog",
+      "3": "3 Gemiddeld",
+      "4": "4 Laag"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Must have",
+      "should": "Should have",
+      "could": "Could have"
+    },
+    "actor_kind": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "nfr_category": {
+      "performance": "Prestaties",
+      "security": "Beveiliging",
+      "privacy": "Privacy",
+      "availability": "Beschikbaarheid",
+      "accessibility": "Toegankelijkheid",
+      "usability": "Gebruiksgemak",
+      "other": "Anders"
+    },
+    "question_state": {
+      "open": "Open",
+      "closed": "Gesloten"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Mock-up",
+      "prototype": "Prototype",
+      "other": "Anders"
+    },
+    "screen_size": {
+      "phone": "Mobiel",
+      "tablet": "Tablet",
+      "desktop": "Desktop"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 niveau AA",
+      "wcag22_aaa": "WCAG 2.2 niveau AAA",
+      "other": "Anders (vermeld het in de toelichting)"
+    },
+    "interface_direction": {
+      "in": "Inkomend (aangeboden)",
+      "out": "Uitgaand (aangeroepen)"
+    },
+    "risk_impact": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog"
+    },
+    "task_kind": {
+      "development": "Ontwikkeling",
+      "test": "Testen",
+      "devops": "DevOps",
+      "documentation": "Documentatie"
+    },
+    "test_level": {
+      "unit": "Unit",
+      "integration": "Integratie",
+      "end_to_end": "End-to-end",
+      "performance": "Prestaties",
+      "security": "Beveiliging",
+      "accessibility": "Toegankelijkheid",
+      "user_acceptance": "Gebruikersacceptatie"
+    },
+    "test_case_kind": {
+      "functional": "Functioneel",
+      "negative": "Negatief",
+      "edge": "Grensgeval"
+    },
+    "test_result": {
+      "passed": "Geslaagd",
+      "failed": "Mislukt",
+      "blocked": "Geblokkeerd",
+      "not_run": "Niet uitgevoerd"
+    },
+    "defect_severity": {
+      "critical": "Kritiek",
+      "major": "Ernstig",
+      "minor": "Licht"
+    },
+    "defect_status": {
+      "open": "Open",
+      "fixed": "Opgelost",
+      "accepted": "Geaccepteerd"
+    },
+    "qa_recommendation": {
+      "ready": "Klaar",
+      "ready_with_known_issues": "Klaar met bekende problemen",
+      "not_ready": "Niet klaar"
+    }
+  },
+  "lists": {
+    "title": "Bedrijfslijsten",
+    "intro": "Lijsten die je formulieren gebruiken. Wijzigingen gelden voor concepten; ingediende en goedgekeurde versies houden de lijst waarmee ze zijn geschreven.",
+    "strategic_goals": {
+      "name": "Strategische doelen",
+      "help": "Epics sluiten aan op een of meer van deze doelen.",
+      "empty": "Nog geen doelen. Voeg de doelen van je bedrijf toe."
+    },
+    "definition_of_ready": {
+      "name": "Definition of ready",
+      "help": "De checklist waaraan een user story moet voldoen voordat het werk begint.",
+      "clear_user_benefit": "De story heeft een duidelijke gebruiker en een duidelijk voordeel",
+      "testable_criteria": "De acceptatiecriteria zijn testbaar",
+      "dependencies_known": "De afhankelijkheden zijn bekend",
+      "design_ready": "Het ontwerp is bijgevoegd of niet nodig",
+      "estimated": "Het team heeft de story ingeschat",
+      "fits_sprint": "De story past in één sprint"
+    },
+    "entry": "Invoer",
+    "add": "Een invoer toevoegen",
+    "remove": "Verwijderen",
+    "moveUp": "Omhoog",
+    "saved": "Lijst opgeslagen.",
+    "definition_of_done": {
+      "name": "Definition of done",
+      "help": "Waaraan het werk van een story moet voldoen om klaar te zijn. Ontwikkelplannen vinken de punten van deze lijst aan.",
+      "code_reviewed": "Code beoordeeld door een andere ontwikkelaar",
+      "unit_tests_pass": "Unittests geschreven en geslaagd",
+      "acceptance_met": "Aan de acceptatiecriteria voldaan",
+      "docs_updated": "Documentatie bijgewerkt",
+      "deployed_test": "Uitgerold in de testomgeving"
+    },
+    "environments": {
+      "name": "Omgevingen",
+      "help": "Waar het werk wordt uitgerold, tot en met productie. Ontwikkelplannen, testruns en releases kiezen uit deze lijst.",
+      "dev": "Ontwikkeling",
+      "test": "Testen",
+      "staging": "Staging",
+      "production": "Productie"
+    },
+    "branchPattern": {
+      "name": "Patroon voor branchnamen",
+      "help": "Ontwikkelplannen waarschuwen als een branchnaam dit patroon niet volgt. Schrijf {code} voor de code van de story en * voor kleine woorden verbonden met koppeltekens.",
+      "label": "Patroon",
+      "example": "Voorbeeld: {{example}}",
+      "invalid": "Gebruik letters, cijfers, / _ . - en de onderdelen {code} en *, tot 100 tekens."
+    },
+    "go_live_checklist": {
+      "name": "Livegangchecklist",
+      "help": "Wat er gedaan moet zijn voordat een release live gaat. Releaseformulieren vinken de punten van deze lijst aan.",
+      "notes_ready": "Releasenotes geschreven en gecontroleerd",
+      "rollback_tested": "Terugdraaiplan geoefend",
+      "backup_done": "Back-up van de gegevens gemaakt",
+      "monitoring_ready": "Monitoring en meldingen klaar",
+      "support_informed": "Supportteam ingelicht"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Dit veld hoort niet bij het formulier.",
+    "WRONG_TYPE": "Deze waarde heeft het verkeerde formaat.",
+    "TOO_LONG": "Dit is te lang.",
+    "TOO_MANY": "Er zijn te veel invoeren.",
+    "NOT_A_CHOICE": "Kies een van de opties.",
+    "NOT_A_MEMBER": "Kies een lid van het project.",
+    "NOT_A_DATE": "Voer een bestaande datum in.",
+    "OUT_OF_RANGE": "Dit getal ligt buiten het toegestane bereik.",
+    "NOT_A_WHOLE_NUMBER": "Voer een geheel getal in.",
+    "NOT_LINKABLE": "Kies een item van dit project.",
+    "NOT_A_LINK": "Voer een webadres in dat begint met https://",
+    "ROLE_CANNOT_OWN": "Met de rollen van deze persoon kan die geen eigenaar zijn van dit soort item."
+  },
+  "items": {
+    "title": "Items",
+    "none": "Nog geen items.",
+    "titleField": "Titel",
+    "titleHint": "Het enige wat nodig is om een eerste concept op te slaan",
+    "create": "Maken",
+    "code": "ID",
+    "stage": "Type",
+    "status": "Status",
+    "owner": "Eigenaar",
+    "updated": "Laatst gewijzigd",
+    "back": "Terug naar het project",
+    "header": {
+      "title": "Titel",
+      "owner": "Eigenaar",
+      "contributors": "Medebewerkers",
+      "contributorsHint": "Mensen die het concept kunnen bewerken",
+      "contentLanguage": "Taal van de inhoud",
+      "tags": "Labels",
+      "tagsHint": "Druk na elk label op Enter",
+      "version": "Versie {{number}}"
+    },
+    "save": "Concept opslaan",
+    "saved": "Concept opgeslagen.",
+    "readOnly": "Je kunt dit item lezen maar niet wijzigen.",
+    "required": "Verplicht bij indienen",
+    "addRow": "Rij toevoegen",
+    "removeRow": "Rij verwijderen",
+    "addEntry": "Toevoegen",
+    "linkLabel": "Label",
+    "linkUrl": "Link",
+    "choose": "Geen",
+    "yes": "Ja",
+    "no": "Nee",
+    "statuses": {
+      "not_started": "Niet begonnen",
+      "draft": "Concept",
+      "in_review": "In beoordeling",
+      "changes_requested": "Wijzigingen gevraagd",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "superseded": "Vervangen"
+    },
+    "stages": {
+      "business_request": "Businessaanvraag",
+      "epic": "Epic",
+      "feature": "Feature",
+      "functional_spec": "Functionele specificatie",
+      "user_story": "User story",
+      "ux_ui_design": "UX/UI-ontwerp",
+      "technical_spec": "Technische specificatie",
+      "development_preparation": "Voorbereiding van de ontwikkeling",
+      "test_strategy": "Teststrategie en testgevallen",
+      "implementation": "Implementatie",
+      "qa_validation": "QA-validatie",
+      "acceptance_release": "Acceptatie en release"
+    },
+    "autosave": {
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen om {{time}}",
+      "failed": "Opslaan mislukt. Nieuwe poging over een paar seconden…",
+      "unsaved": "Nog niet opgeslagen"
+    },
+    "conflict": "{{name}} heeft dit concept om {{time}} opgeslagen. Laad opnieuw om de wijzigingen te zien; wat je sindsdien hebt getypt, is niet opgeslagen.",
+    "conflictSomeone": "Iemand anders heeft dit concept om {{time}} opgeslagen. Laad opnieuw om de wijzigingen te zien; wat je sindsdien hebt getypt, is niet opgeslagen.",
+    "upload": "Bestand uploaden",
+    "uploading": "{{name}} uploaden…",
+    "uploadHint": "Tot 25 MB. Bestanden worden op malware gescand voordat iemand ze kan openen.",
+    "open": "Openen",
+    "scan": {
+      "pending": "Scannen op malware",
+      "clean": "Gescand",
+      "malicious": "Geblokkeerd: malware gevonden",
+      "failed": "Kon niet worden gescand"
+    },
+    "check": {
+      "run": "Controleren",
+      "hint": "Voert de controles uit die bij het indienen worden gedaan",
+      "running": "Controleren…",
+      "passed": "Geen problemen gevonden. Dit item is klaar om in te dienen.",
+      "errors": "{{count}} op te lossen vóór het indienen",
+      "warnings": "{{count}} om te overwegen (houden het indienen niet tegen)",
+      "close": "Sluiten",
+      "stale": "Het concept is sinds deze controle gewijzigd. Controleer opnieuw om de lijst bij te werken.",
+      "failed": "De controles konden niet worden uitgevoerd. Probeer het opnieuw.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Commentaar (optioneel)",
+      "reason": "Reden",
+      "submit": {
+        "button": "Indienen",
+        "title": "Ter beoordeling indienen",
+        "text": "Eerst worden de controles uitgevoerd. Na het indienen is deze versie vergrendeld tijdens de beoordeling.",
+        "confirm": "Indienen",
+        "anyway": "Toch indienen"
+      },
+      "withdraw": {
+        "button": "Terugtrekken",
+        "title": "Uit de beoordeling terugtrekken",
+        "text": "De versie wordt weer een concept, zodat je die kunt wijzigen. Dien opnieuw in wanneer je klaar bent.",
+        "confirm": "Terugtrekken"
+      },
+      "reopen": {
+        "button": "Heropenen",
+        "title": "Dit item heropenen",
+        "text": "Er begint een nieuw concept vanuit de goedgekeurde versie. De goedgekeurde versie blijft gelden tot de nieuwe is goedgekeurd.",
+        "confirm": "Heropenen"
+      },
+      "block": {
+        "button": "Als geblokkeerd markeren",
+        "title": "Als geblokkeerd markeren",
+        "text": "Zeg wat dit item blokkeert, zodat iedereen in het project het ziet.",
+        "confirm": "Als geblokkeerd markeren"
+      },
+      "approve": {
+        "button": "Goedkeuren",
+        "title": "Deze versie goedkeuren",
+        "text": "Je goedkeuring wordt bij de versie vastgelegd. Het item is goedgekeurd als elke stap genoeg goedkeuringen heeft.",
+        "confirm": "Goedkeuren"
+      },
+      "request_changes": {
+        "button": "Wijzigingen vragen",
+        "title": "Wijzigingen vragen",
+        "text": "Het item gaat terug naar de auteurs. Zeg wat er moet veranderen; na de volgende indiening beoordelen alle stappen opnieuw.",
+        "confirm": "Wijzigingen vragen"
+      },
+      "reject": {
+        "button": "Afwijzen",
+        "title": "Dit item afwijzen",
+        "text": "Afwijzen is definitief: het item kan niet opnieuw worden ingediend. Zeg waarom.",
+        "confirm": "Afwijzen"
+      }
+    },
+    "blocked": {
+      "flag": "Geblokkeerd",
+      "reason": "Geblokkeerd: {{reason}}",
+      "clear": "Blokkade opheffen"
+    },
+    "versions": {
+      "title": "Versies",
+      "compare": "Versies vergelijken",
+      "compareTitle": "Versies vergelijken",
+      "back": "Terug naar het item",
+      "from": "Oudere versie",
+      "to": "Nieuwere versie",
+      "onlyChanged": "Alleen gewijzigde velden",
+      "changed": "Gewijzigd",
+      "changedCount": "{{count}} veld(en) gewijzigd"
+    },
+    "history": {
+      "title": "Geschiedenis",
+      "none": "Nog geen statuswijzigingen.",
+      "someone": "Iemand",
+      "submitted": "{{name}} heeft versie {{number}} ingediend",
+      "withdrawn": "{{name}} heeft versie {{number}} uit de beoordeling teruggetrokken",
+      "approved": "{{name}} heeft versie {{number}} goedgekeurd",
+      "changes_requested": "{{name}} heeft wijzigingen gevraagd in versie {{number}}",
+      "rejected": "{{name}} heeft versie {{number}} afgewezen",
+      "reopened": "{{name}} heeft het item heropend als versie {{number}}",
+      "superseded": "Een nieuwere goedgekeurde versie heeft versie {{number}} vervangen",
+      "blocked": "{{name}} heeft het item als geblokkeerd gemarkeerd",
+      "unblocked": "{{name}} heeft de blokkade opgeheven"
+    },
+    "newMenu": "Nieuw item",
+    "newStage": {
+      "business_request": "Nieuwe businessaanvraag",
+      "epic": "Nieuwe epic",
+      "feature": "Nieuwe feature",
+      "functional_spec": "Nieuwe functionele specificatie",
+      "user_story": "Nieuwe user story",
+      "ux_ui_design": "Nieuw UX/UI-ontwerp",
+      "technical_spec": "Nieuwe technische specificatie",
+      "development_preparation": "Nieuw ontwikkelplan",
+      "test_strategy": "Nieuwe teststrategie",
+      "implementation": "Nieuw implementatieverslag",
+      "qa_validation": "Nieuwe QA-validatie",
+      "acceptance_release": "Nieuwe release"
+    },
+    "start": {
+      "label": "Beginnen vanuit dit item",
+      "epic": "Nieuwe epic uit deze aanvraag",
+      "feature": "Nieuwe feature uit deze epic",
+      "functional_spec": "Nieuwe specificatie voor deze feature",
+      "user_story": "Nieuwe user story voor deze feature",
+      "ux_ui_design": "Nieuw ontwerp voor deze feature",
+      "technical_spec": "Nieuwe technische specificatie voor deze feature",
+      "development_preparation": "Nieuw ontwikkelplan voor deze story",
+      "test_strategy": "Nieuwe teststrategie voor deze feature",
+      "implementation": "Nieuw implementatieverslag voor dit plan",
+      "qa_validation": "Nieuwe testrun voor deze strategie"
+    },
+    "derived": {
+      "gone": "(niet meer aangeboden)",
+      "other": "Of typ een andere waarde",
+      "others": "Andere, niet in de lijst",
+      "none": {
+        "epic_capabilities": "Kies eerst een goedgekeurde bovenliggende epic om de capabilities te zien.",
+        "spec_requirements": "Nog geen goedgekeurde specificatie dekt de bovenliggende feature.",
+        "spec_use_cases": "Nog geen goedgekeurde specificatie van de bovenliggende feature heeft use cases.",
+        "spec_actors": "Nog geen goedgekeurde specificatie dekt de bovenliggende feature.",
+        "spec_rules": "Nog geen goedgekeurde specificatie dekt de bovenliggende feature.",
+        "feature_stories": "Kies eerst een goedgekeurde feature om de goedgekeurde user stories te zien."
+      }
+    },
+    "statement": "Als {{persona}} wil ik {{need}}, zodat {{benefit}}.",
+    "statementEmpty": "Vul “Als”, “Wil ik” en “Zodat” in om de story te zien.",
+    "linkCheck": {
+      "column": "Linkcontrole",
+      "check": "Link controleren",
+      "checking": "Controleren…",
+      "ok": "Antwoordde",
+      "reasons": {
+        "NOT_HTTPS": "Geen https-link",
+        "PRIVATE_ADDRESS": "Geen openbaar adres",
+        "NOT_FOUND": "Adres niet gevonden",
+        "TIMEOUT": "Geen antwoord binnen 5 seconden",
+        "NO_ANSWER": "Geen antwoord",
+        "HTTP": "Antwoordde met fout {{status}}"
+      }
+    },
+    "releasedIn": "Uitgebracht in"
+  },
+  "checks": {
+    "required": "Verplicht: vul dit in voordat je indient.",
+    "business_request": {
+      "problem_too_short": "Beschrijf het probleem in minstens 50 tekens, zodat reviewers het zonder de bijlagen begrijpen.",
+      "business_owner_inactive": "De business owner is geen actief lid van het project meer. Kies iemand anders.",
+      "no_measurable_outcome": "Er is geen succesmaatstaf en het gewenste resultaat bevat geen getal. Reviewers kunnen vragen hoe succes wordt gemeten.",
+      "date_soon": "De gewenste datum is over minder dan 30 dagen."
+    },
+    "epic": {
+      "source_not_approved": "Elke onderliggende businessaanvraag moet zijn goedgekeurd.",
+      "sponsor_is_owner": "De sponsor is eigenaar van de epic. Standaard keurt de sponsor de epic goed en zou dus eigen werk goedkeuren.",
+      "measure_without_date": "Een succesmaatstaf heeft geen datum.",
+      "too_many_capabilities": "Meer dan 10 capabilities. Vaak betekent dit dat de epic moet worden gesplitst."
+    },
+    "feature": {
+      "parent_not_approved": "De bovenliggende epic moet zijn goedgekeurd.",
+      "blocking_question_open": "Er staat nog een blokkerende vraag open. Beantwoord of sluit die eerst.",
+      "no_business_analyst": "Er is geen businessanalist genoemd. Iemand moet de specificatie schrijven.",
+      "size_xl": "De feature heeft omvang XL. Vaak betekent dit dat die moet worden gesplitst."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Elke gedekte feature moet zijn goedgekeurd.",
+      "unknown_actor": "Een recht noemt een actor die niet in de tabel Actoren staat.",
+      "blocking_question_open": "Er staat nog een blokkerende vraag open. Beantwoord of sluit die eerst.",
+      "personal_data_no_privacy": "Er zijn persoonsgegevens, maar geen privacy-eis. Reviewers kunnen daarnaar vragen.",
+      "requirement_without_source": "Een eis heeft geen bron.",
+      "use_case_unknown_actor": "Een use case noemt een actor die niet in de tabel Actoren staat.",
+      "use_case_incomplete": "Bij een use case ontbreken het doel, de actor, de stappen of de uitkomst."
+    },
+    "user_story": {
+      "parent_not_approved": "De bovenliggende feature moet zijn goedgekeurd.",
+      "requirement_not_in_spec": "Een eis staat in geen enkele goedgekeurde specificatie van de bovenliggende feature meer. Kies opnieuw.",
+      "criterion_incomplete": "Een acceptatiecriterium heeft een deel van Gegeven, Als en Dan, maar niet alle drie.",
+      "not_ready": "Niet alle punten van de definition of ready zijn aangevinkt.",
+      "too_many_criteria": "Meer dan 8 acceptatiecriteria. Vaak betekent dit dat de story moet worden gesplitst.",
+      "points_13": "13 punten is veel voor één story. Overweeg te splitsen.",
+      "use_case_not_in_spec": "Een use case staat in geen enkele goedgekeurde specificatie van de bovenliggende feature meer. Kies opnieuw."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "De feature moet zijn goedgekeurd.",
+      "story_not_in_feature": "Een gedekte story is geen goedgekeurde user story van deze feature.",
+      "story_without_screen": "Een gedekte story heeft geen scherm. Geef elke story minstens één scherm.",
+      "screen_story_not_covered": "Een scherm toont een story die niet bij de gedekte user stories hoort.",
+      "link_not_https": "Een ontwerplink begint niet met https://.",
+      "link_unreachable": "Een ontwerplink antwoordde niet bij de laatste controle. Controleer of die met de reviewers is gedeeld.",
+      "screen_without_story": "Een scherm toont geen story."
+    },
+    "technical_spec": {
+      "feature_not_approved": "De feature moet zijn goedgekeurd.",
+      "spec_not_approved": "De feature heeft nog geen goedgekeurde functionele specificatie, dus er zijn geen eisen om te dekken.",
+      "requirement_without_component": "Een functionele eis wordt door geen enkele component gedekt. Geef elke eis minstens één component.",
+      "requirement_not_in_spec": "Een component dekt een eis die niet meer in de goedgekeurde functionele specificatie staat.",
+      "high_risk_no_mitigation": "Een risico met grote impact heeft geen maatregel.",
+      "blocking_question_open": "Er staat nog een blokkerende vraag open. Beantwoord of sluit die eerst.",
+      "security_too_short": "Het onderdeel Beveiliging is korter dan 20 woorden. Reviewers kunnen om meer vragen.",
+      "interface_without_owner": "Een interface heeft geen eigenaar."
+    },
+    "development_preparation": {
+      "story_not_approved": "De user story moet zijn goedgekeurd.",
+      "tech_spec_not_approved": "De feature van de story heeft nog geen goedgekeurde technische specificatie, dus er zijn geen componenten om voor te plannen.",
+      "task_estimate": "Een taak heeft geen schatting, of een van meer dan 40 uur. Splits grote taken.",
+      "component_not_in_spec": "Een taak werkt aan een component die niet meer in de goedgekeurde technische specificatie staat.",
+      "done_unexplained": "Een punt van de definition of done is niet aangevinkt en heeft ook geen reden.",
+      "blocking_question_open": "Er staat nog een blokkerende vraag open. Beantwoord of sluit die eerst.",
+      "component_without_task": "Een component van de technische specificatie heeft geen taak.",
+      "branch_pattern": "De branchnaam volgt het patroon van het bedrijf niet."
+    },
+    "test_strategy": {
+      "feature_not_approved": "De feature moet zijn goedgekeurd.",
+      "no_approved_story": "De feature heeft nog geen goedgekeurde user story met acceptatiecriteria, dus er is niets om te testen.",
+      "criterion_without_case": "Een acceptatiecriterium van een goedgekeurde story heeft geen testgeval.",
+      "criterion_not_offered": "Een testgeval verwijst naar een criterium dat niet meer in de goedgekeurde stories staat.",
+      "criterion_other_story": "Een testgeval verwijst naar een criterium van een andere story dan de eigen story.",
+      "case_incomplete": "Een testgeval heeft geen stappen of geen verwacht resultaat.",
+      "few_negative_cases": "Negatieve testgevallen dekken minder dan de helft van de stories.",
+      "target_untested": "Een prestatiedoel van de technische specificatie heeft geen niet-functionele test."
+    },
+    "implementation": {
+      "plan_not_approved": "Het ontwikkelplan moet zijn goedgekeurd.",
+      "no_merged_pull_request": "Er staat nog geen gemergede pull request in de lijst.",
+      "pull_request_unlinked": "Een pull request is niet meer aan de story, het plan of dit verslag gekoppeld.",
+      "task_not_done": "Een taak van het plan is niet klaar op het bord en ook niet uitgelegd.",
+      "task_reason_missing": "Een onvoltooide taak heeft een reden nodig.",
+      "done_unexplained": "Een punt van de definition of done is niet aangevinkt en heeft ook geen reden.",
+      "component_not_in_spec": "Een afwijking noemt een component die niet meer in de goedgekeurde technische specificatie staat.",
+      "deviation_without_component": "Een afwijking van de technische specificatie noemt geen component.",
+      "ci_not_passed": "De CI van een gemergede pull request in de lijst is mislukt, loopt nog of is niet bekend."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "De teststrategie moet zijn goedgekeurd.",
+      "case_missing": "Een testgeval van de strategie heeft geen rij in de resultaten.",
+      "result_missing": "Een testgeval heeft geen resultaat.",
+      "case_not_in_strategy": "Een resultaat noemt een testgeval dat niet meer in de goedgekeurde strategie staat.",
+      "failed_without_defect": "Een mislukt testgeval heeft geen defect.",
+      "defect_incomplete": "Een defect heeft een titel, ernst en status nodig.",
+      "ready_with_open_defect": "De aanbeveling is “Klaar” terwijl er een kritiek of ernstig defect openstaat.",
+      "measure_missing": "Een niet-functionele maatstaf van de strategie heeft geen resultaat.",
+      "many_not_run": "Meer dan 10% van de testgevallen is niet uitgevoerd.",
+      "target_missed": "Een niet-functioneel doel is niet gehaald."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "De laatste QA-validatie van een gekozen feature is niet meer goedgekeurd.",
+      "acceptance_missing": "Een feature van de release heeft geen acceptatierij.",
+      "feature_not_accepted": "Een feature is als niet geaccepteerd gemarkeerd maar zit nog in de release.",
+      "feature_open_defect": "Een feature van de release heeft een open kritiek of ernstig defect.",
+      "workaround_missing": "Een bekend probleem heeft een defect en een tijdelijke oplossing nodig.",
+      "checklist_unexplained": "Een punt van de livegangchecklist is niet aangevinkt en ook niet uitgelegd.",
+      "accepted_defect_not_listed": "Een geaccepteerd defect van deze features staat niet bij de bekende problemen.",
+      "story_without_implementation": "Een goedgekeurde story van een feature in de release heeft geen goedgekeurd implementatieverslag.",
+      "planned_soon": "De geplande datum is vandaag of al voorbij."
+    }
+  },
+  "comments": {
+    "count": "{{count}} commentaar, {{open}} open",
+    "add": "Commentaar",
+    "addItem": "Commentaar op het hele item",
+    "itemTitle": "Commentaar op het hele item",
+    "none": "Nog geen commentaar.",
+    "reply": "Beantwoorden",
+    "resolve": "Oplossen",
+    "reopen": "Heropenen",
+    "resolvedBy": "Opgelost door {{name}}",
+    "hide": "Commentaar verbergen",
+    "label": "Je commentaar",
+    "replyLabel": "Je antwoord",
+    "post": "Plaatsen",
+    "mentionHint": "Typ @ en een naam om een collega te noemen; die krijgt een melding.",
+    "mentionList": "Mensen die je kunt noemen",
+    "failed": "Het commentaar kon niet worden geplaatst. Je tekst is bewaard; probeer het opnieuw."
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "open": "{{count}} ongelezen meldingen",
+    "readAll": "Alles als gelezen markeren",
+    "none": "Niets nieuws.",
+    "mention": "{{name}} noemde je bij {{code}}",
+    "review_requested": "{{name}} vraagt je {{code}} goed te keuren",
+    "review_invited": "{{name}} nodigt je uit om {{code}} te beoordelen",
+    "review_reminder": "Herinnering: {{code}} wacht op je goedkeuring",
+    "item_approved": "{{name}} heeft {{code}} goedgekeurd",
+    "item_changes_requested": "{{name}} heeft wijzigingen gevraagd in {{code}}",
+    "item_rejected": "{{name}} heeft {{code}} afgewezen",
+    "settingsLink": "E-mailinstellingen",
+    "unread": "ongelezen",
+    "ado_edit": "{{code}} is gewijzigd in {{tool}}",
+    "requirement_uncovered": "{{code}} mist een nieuwe eis",
+    "criterion_changed": "{{code}} heeft testgevallen om te controleren",
+    "tool_approval_needed": "{{tool}} heeft een nieuwe autorisatie nodig"
+  },
+  "approvals": {
+    "askedTitle": "Wie om goedkeuring is gevraagd",
+    "wouldAskTitle": "Wie om goedkeuring wordt gevraagd",
+    "blocked": "Dit item kan nog niet worden ingediend: niemand kan het goedkeuren.",
+    "needed": "{{count}} goedkeuring(en) nodig",
+    "after": "na de vorige stap",
+    "parallel": "tegelijk met de vorige stap",
+    "standIn": "vervanger",
+    "nobody": "Nog niemand",
+    "namedPerson": "Aangewezen persoon",
+    "ownWork": "Niemand keurt eigen werk goed: de eigenaar van het item en iedereen die deze versie heeft bewerkt, worden nooit gevraagd.",
+    "ask": "Vraag {{names}} om de juiste persoon aan het project toe te voegen.",
+    "askAdmin": "Vraag je bedrijfsbeheerder om de juiste persoon aan het project toe te voegen.",
+    "gapsTitle": "Sommige items in dit project kunnen nog niet worden goedgekeurd",
+    "gapsHint": "Een projectbeheerder kan mensen met deze rollen toevoegen; een bedrijfsbeheerder kan de goedkeuringsregels wijzigen.",
+    "problems": {
+      "NOBODY": "Niemand heeft de rol {{role}} in dit project.",
+      "NOBODYPerson": "De persoon die in de goedkeuringsregels is aangewezen, zit niet in dit project.",
+      "ONLY_AUTHORS": "Iedereen met de rol {{role}} in dit project heeft deze versie geschreven of bewerkt, en er is geen vervanger beschikbaar.",
+      "ONLY_AUTHORSPerson": "De persoon die in de goedkeuringsregels is aangewezen, heeft deze versie geschreven of bewerkt.",
+      "NOT_ENOUGH": "Deze stap heeft {{needed}} goedkeuringen van de rol {{role}} nodig, maar slechts {{found}} persoon/personen kunnen die geven.",
+      "NOT_ENOUGHPerson": "Deze stap heeft {{needed}} goedkeuringen nodig, maar slechts {{found}} persoon/personen kunnen die geven."
+    }
+  },
+  "rulesEditor": {
+    "title": "Goedkeuringsregels",
+    "intro": "Wie elk soort item moet goedkeuren voordat het als goedgekeurd telt. Je wijzigingen worden als concept opgeslagen en gelden vanaf de volgende indiening nadat je ze publiceert. Items die al in beoordeling zijn, houden de regels waarmee ze zijn ingediend.",
+    "inForce": "Geldende regels: versie {{version}}",
+    "draftBanner": "Je hebt niet-gepubliceerde wijzigingen (concept van versie {{version}}). Ze gelden pas nadat je ze publiceert.",
+    "publishNote": "Wat er is veranderd en waarom",
+    "publishHint": "Wordt getoond in de geschiedenis, bijvoorbeeld “Sponsors keuren ook features goed”.",
+    "publish": "Publiceren",
+    "discard": "Wijzigingen verwerpen",
+    "published": "Versie {{version}} geldt nu.",
+    "discarded": "Niet-gepubliceerde wijzigingen verworpen.",
+    "saved": "Opgeslagen in het concept. Publiceer om het te laten gelden.",
+    "resetDone": "{{stage}} is in het concept terug op de standaard. Publiceer om het te laten gelden.",
+    "stage": "Fase",
+    "rule": "Regel",
+    "showing": "Het concept wordt getoond",
+    "default": "Standaard",
+    "customised": "Aangepast",
+    "edit": "Bewerken",
+    "reset": "Standaard herstellen",
+    "locked": {
+      "title": "Vaste regels",
+      "hint": "Voor elk bedrijf in het platform ingebouwd. Ze kunnen niet worden uitgezet.",
+      "ownWork": "Niemand keurt eigen werk goed: de eigenaar van het item en iedereen die de versie in beoordeling heeft bewerkt, worden nooit gevraagd en tellen niet mee voor het benodigde aantal.",
+      "oneApprover": "Elke fase heeft minstens één goedkeurder nodig, en elke stap vraagt minstens één persoon."
+    },
+    "editor": {
+      "title": "Bewerken: {{stage}}",
+      "step": "Stap {{n}}",
+      "kind": "Wie",
+      "kindRole": "Een rol",
+      "kindPerson": "Een aangewezen persoon",
+      "role": "Rol",
+      "person": "Persoon",
+      "howMany": "Hoeveel",
+      "atLeast": "Minstens een aantal van hen",
+      "everyone": "Iedereen met de rol",
+      "count": "Aantal goedkeuringen",
+      "order": "Volgorde",
+      "parallel": "Tegelijk met de vorige stap",
+      "after": "Nadat de vorige stap heeft goedgekeurd",
+      "standIn": "Vervanger als zij het item schreven",
+      "standInNone": "Niemand",
+      "standInRole": "Rol: {{role}}",
+      "moveUp": "Stap omhoog",
+      "moveDown": "Stap omlaag",
+      "remove": "Stap verwijderen",
+      "addStep": "Stap toevoegen",
+      "reasonToReject": "Een reden is verplicht bij afwijzen",
+      "reasonForChanges": "Een reden is verplicht bij wijzigingen vragen",
+      "reasonToApprove": "Een reden is verplicht bij goedkeuren",
+      "reviewDays": "Werkdagen om te beoordelen vóór een herinnering",
+      "preview": "In gewone woorden",
+      "save": "In het concept opslaan",
+      "needOne": "Elke fase heeft minstens één stap nodig."
+    },
+    "try": {
+      "title": "Uitproberen",
+      "hint": "Kies een project en een auteur om te zien wie er zou worden gevraagd, en in welke volgorde, voordat je publiceert.",
+      "project": "Project",
+      "author": "Geschreven door",
+      "rules": "Regels",
+      "rulesDraft": "Concept",
+      "rulesPublished": "Geldende regels",
+      "run": "Uitproberen",
+      "result": "Versie {{version}} op {{project}}, geschreven door {{author}}",
+      "standIn": "vervanger",
+      "first": "Eerst",
+      "parallel": "Tegelijkertijd",
+      "after": "Daarna",
+      "ok": "Kan worden goedgekeurd",
+      "cannot": "Kan in dit project niet worden goedgekeurd"
+    },
+    "history": {
+      "title": "Geschiedenis",
+      "version": "Versie {{version}}",
+      "by": "Gepubliceerd door {{name}} op {{date}}",
+      "byUnknown": "Gepubliceerd op {{date}}",
+      "changed": "Gewijzigd: {{stages}}",
+      "first": "Eerste versie"
+    },
+    "sentence": {
+      "first": "{{stage}}: goedkeuring door {{who}}.",
+      "parallel": "Tegelijkertijd: {{who}}.",
+      "after": "Daarna: {{who}}.",
+      "standIn": "Zijn zij de auteurs, dan keurt {{standIn}} goed.",
+      "count": "{{count}} mensen met de rol {{role}}",
+      "everyone": "iedereen met de rol {{role}}",
+      "someone": "een persoon die het bedrijf heeft verlaten",
+      "none": "{{stage}}: nog geen goedkeurder."
+    },
+    "missing": "Nieuw",
+    "missingBanner": "Nieuwe fasen hebben nog geen goedkeuringsregels: {{stages}}. Begin met bewerken, dan krijgen ze de standaardregels in het concept. Publiceer daarna het concept om ze te gebruiken.",
+    "startDraft": "Beginnen met bewerken"
+  },
+  "reviews": {
+    "title": "Beoordelingen",
+    "yourTurn": "Je beslissing is nodig.",
+    "dueBy": "Uiterlijk {{date}}",
+    "overdue": "Te laat sinds {{date}}",
+    "round": "Versie {{version}}, indiening {{round}}, goedkeuringsregels versie {{rules}}",
+    "step": "Stap {{n}}",
+    "progress": "{{approved}} van {{needed}} goedkeuring(en)",
+    "statuses": {
+      "waiting": "Wacht op de vorige stap",
+      "pending": "Gevraagd",
+      "approved": "Goedgekeurd",
+      "changes_requested": "Heeft wijzigingen gevraagd",
+      "rejected": "Afgewezen",
+      "not_needed": "Niet nodig",
+      "cancelled": "Teruggetrokken"
+    },
+    "reviewersTitle": "Uitgenodigde reviewers",
+    "reviewersHint": "Collega’s die de eigenaar om feedback heeft gevraagd. Zij geven commentaar maar keuren niet goed.",
+    "noReviewers": "Niemand uitgenodigd.",
+    "invitedBy": "uitgenodigd door {{name}}",
+    "invite": "Een reviewer uitnodigen",
+    "inviteButton": "Uitnodigen",
+    "mineTitle": "Wacht op mijn beoordeling",
+    "asApprover": "goed te keuren",
+    "asReviewer": "voor commentaar"
+  },
+  "emailSettings": {
+    "title": "E-mailmeldingen",
+    "intro": "Kies welke meldingen voor {{company}} ook per e-mail komen. Je ziet ze altijd in het menu Meldingen.",
+    "saved": "Opgeslagen.",
+    "kinds": {
+      "review_requested": "Je wordt gevraagd een item goed te keuren",
+      "review_reminder": "Herinnering als een beoordeling te laat is",
+      "review_invited": "Je wordt uitgenodigd een item te beoordelen",
+      "item_approved": "Een item dat je schreef wordt goedgekeurd",
+      "item_changes_requested": "Er worden wijzigingen gevraagd in een item dat je schreef",
+      "item_rejected": "Een item dat je schreef wordt afgewezen",
+      "mention": "Iemand noemt je in commentaar",
+      "ado_edit": "Een item waarvan je eigenaar bent, wordt gewijzigd in de projecttool",
+      "requirement_uncovered": "Een nieuwe goedgekeurde eis wordt niet gedekt door een technische specificatie waarvan je eigenaar bent of die op je functionele specificatie is gebaseerd",
+      "criterion_changed": "Een user story wijzigt een acceptatiecriterium dat door testgevallen van een strategie van jou wordt gecontroleerd",
+      "tool_approval_needed": "Een projecttool heeft een nieuwe autorisatie nodig (bedrijfsbeheerders)"
+    }
+  },
+  "records": {
+    "title": "Risico’s, afhankelijkheden en beslissingen",
+    "intro": "Gedeeld binnen het project: wat hier wordt vastgelegd, verschijnt ook bij de items die hieruit voortkomen.",
+    "none": "Nog niets gekoppeld.",
+    "inheritedTitle": "Uit bovenliggende items",
+    "via": "Uit {{codes}}",
+    "kinds": {
+      "risk": "Risico",
+      "dependency": "Afhankelijkheid",
+      "decision": "Beslissing"
+    },
+    "add": {
+      "risk": "Risico toevoegen",
+      "dependency": "Afhankelijkheid toevoegen",
+      "decision": "Beslissing vastleggen"
+    },
+    "linkExisting": "Een bestaande koppelen",
+    "chooseExisting": "Kies een registratie van dit project",
+    "link": "Koppelen",
+    "unlink": "Ontkoppelen",
+    "edit": "Bewerken",
+    "close": "Sluiten",
+    "reopen": "Heropenen",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "statuses": {
+      "open": "Open",
+      "closed": "Gesloten"
+    },
+    "levels": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beschrijving",
+      "owner": "Eigenaar",
+      "likelihood": "Waarschijnlijkheid",
+      "impact": "Impact",
+      "mitigation": "Maatregel",
+      "dueDate": {
+        "dependency": "Nodig op",
+        "decision": "Besloten op",
+        "risk": "Herzien vóór"
+      }
+    },
+    "riskLine": "Waarschijnlijkheid {{likelihood}}, impact {{impact}}",
+    "owner": "Eigenaar: {{name}}",
+    "due": {
+      "dependency": "Nodig op {{date}}",
+      "decision": "Besloten op {{date}}",
+      "risk": "Herzien vóór {{date}}"
+    },
+    "loadFailed": "De risico’s, afhankelijkheden en beslissingen konden niet worden geladen.",
+    "mitigationLine": "Maatregel: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Businessaanvraag",
+    "epic": "Epic",
+    "feature": "Feature",
+    "functional_spec": "Functionele specificatie",
+    "user_story": "User stories",
+    "ux_ui_design": "UX/UI-ontwerp",
+    "technical_spec": "Technische specificatie",
+    "development_preparation": "Voorbereiding van de ontwikkeling",
+    "test_strategy": "Teststrategie en testgevallen",
+    "implementation": "Implementatie",
+    "qa_validation": "QA-validatie",
+    "acceptance_release": "Acceptatie en release"
+  },
+  "dashboard": {
+    "title": "Hoe het project ervoor staat",
+    "totals": {
+      "items": "Items",
+      "inReview": "In beoordeling",
+      "approved": "Goedgekeurd",
+      "blocked": "Geblokkeerd",
+      "overdueReviews": "Te late beoordelingen",
+      "syncFailures": "Synchronisatiefouten",
+      "featuresReleased": "Uitgebrachte features",
+      "featuresInNoRelease": "Features zonder release",
+      "inTool": "In {{tool}}"
+    },
+    "navigator": {
+      "title": "De 12 fasen",
+      "later": "Latere release",
+      "none": "Nog niets",
+      "approved": "{{approved}} van {{total}} goedgekeurd",
+      "filledIn": "{{count}} van {{total}} ingevuld",
+      "open": "{{count}} in uitvoering",
+      "blocked": "{{count}} geblokkeerd",
+      "done": "Fase voltooid"
+    },
+    "blocked": {
+      "title": "Geblokkeerd",
+      "reason": "Reden: {{reason}}",
+      "none": "Er is niets geblokkeerd."
+    },
+    "overdue": {
+      "title": "Te late beoordelingen",
+      "line": "{{name}}, uiterlijk {{date}}",
+      "none": "Geen enkele beoordeling is te laat."
+    },
+    "recent": {
+      "title": "Recente wijzigingen",
+      "none": "Nog geen wijzigingen."
+    },
+    "board": "Op het {{tool}}-bord",
+    "connections": {
+      "title": "Verbonden tools",
+      "github": "GitHub",
+      "disconnected": "niet verbonden",
+      "lastRead": "Bord gelezen: {{when}}",
+      "published": "{{count}} documenten gepubliceerd",
+      "toMerge": "{{count}} pull requests om te mergen",
+      "code": "Code: {{open}} open pull requests, {{merged}} gemerged, {{branches}} branches",
+      "sync": "Synchronisatiestatus",
+      "failed": "{{count}} mislukte synchronisaties: bekijk waarom",
+      "healthy": "Alle synchronisaties werken.",
+      "waiting": "{{count}} in de wacht",
+      "lastOk": "Laatste succes: {{when}}",
+      "file": "GitHub-bestand",
+      "toolItems": "{{count}} items in {{tool}}"
+    },
+    "withoutDesign": {
+      "title": "Goedgekeurde stories zonder goedgekeurd ontwerp ({{count}})",
+      "feature": "Feature {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptatiecriteria die door geen testgeval worden gecontroleerd ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Goedgekeurde eisen die door geen component worden gedekt ({{count}})"
+    },
+    "openDefects": {
+      "title": "Open defecten ({{count}})",
+      "counts": "{{critical}} kritiek, {{major}} ernstig, {{minor}} licht"
+    },
+    "releases": {
+      "title": "Releases",
+      "items": "{{count}} items, goedgekeurd op {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Goedgekeurde stories zonder goedgekeurd implementatieverslag ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Testgevallen zonder resultaat in de laatste run ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Goedgekeurde features die nog niet in een release zitten ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Mijn werk",
+    "intro": "Je concepten, de beoordelingen die op je wachten en de vermeldingen, in dit bedrijf. Wat het eerst af moet, staat bovenaan.",
+    "none": "Er wacht niets op je. Goed gedaan.",
+    "counts": "{{reviews}} beoordelingen, {{drafts}} concepten, {{mentions}} vermeldingen",
+    "types": {
+      "approve": "Goed te keuren",
+      "review": "Te beoordelen",
+      "draft": "Concept",
+      "rework": "Wijzigingen gevraagd",
+      "mention": "Vermelding"
+    },
+    "mentionedBy": "{{name}} noemde je",
+    "dueBy": "uiterlijk {{date}}",
+    "overdue": "te laat sinds {{date}}"
+  },
+  "search": {
+    "title": "Zoeken",
+    "words": "Woorden uit de titel of code",
+    "wordsHint": "Bijvoorbeeld “onboarding” of “FE-0003”",
+    "project": "Project",
+    "type": "Soort",
+    "status": "Status",
+    "owner": "Eigenaar",
+    "ownerHint": "Kies een project om andere personen te kiezen",
+    "anyone": "Iedereen",
+    "me": "Ik",
+    "tag": "Label",
+    "blocked": "Alleen geblokkeerd",
+    "all": "Alle",
+    "go": "Zoeken",
+    "clear": "Wissen",
+    "count": "{{count}} items gevonden",
+    "pages": "Resultaatpagina’s",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "pageOf": "Pagina {{page}} van {{pages}}",
+    "pageSize": "Per pagina"
+  },
+  "trace": {
+    "title": "Traceerbaarheid",
+    "up": "Waar het vandaan komt",
+    "down": "Wat eruit is voortgekomen",
+    "noUp": "Niets erboven: dit item begint de keten.",
+    "noDown": "Nog niets eronder.",
+    "uncovered": {
+      "title": "Eisen nog zonder user story: {{count}}",
+      "hint": "Schrijf voor elk een story, of verwijder de eis als die niet meer nodig is."
+    },
+    "uncoveredUseCases": {
+      "title": "Use cases nog zonder user story: {{count}}",
+      "hint": "Schrijf voor elk een story, of verwijder de use case als die niet meer nodig is."
+    },
+    "links": {
+      "title": "Andere koppelingen",
+      "none": "Geen andere koppelingen.",
+      "start": "Koppeling toevoegen",
+      "type": "Link",
+      "item": "Item",
+      "add": "Toevoegen",
+      "remove": "Verwijderen"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Heeft te maken met",
+        "in": "Heeft te maken met"
+      },
+      "depends_on": {
+        "out": "Hangt af van",
+        "in": "Is nodig voor"
+      },
+      "duplicates": {
+        "out": "Dupliceert",
+        "in": "Gedupliceerd door"
+      },
+      "replaces": {
+        "out": "Vervangt",
+        "in": "Vervangen door"
+      }
+    },
+    "code": {
+      "title": "Code",
+      "none": "Geen code aan dit item gekoppeld.",
+      "pull": "PR #{{number}}",
+      "branch": "Branch"
+    },
+    "designs": {
+      "title": "Schermen en ontwerpbestanden",
+      "none": "Nog geen ontwerp dekt deze story.",
+      "noScreen": "Nog geen scherm toont deze story.",
+      "file": "Ontwerpbestand"
+    },
+    "withoutDesign": {
+      "title": "Goedgekeurde stories nog zonder goedgekeurd ontwerp: {{count}}",
+      "hint": "Een UX/UI-designer kan vanuit deze feature een ontwerp starten en ze dekken."
+    },
+    "coverage": {
+      "title": "Dekking van de eisen",
+      "requirement": "Eis",
+      "components": "Componenten die deze dekken",
+      "none": "Nog geen component"
+    },
+    "notCovered": {
+      "title": "Goedgekeurde eisen die door geen component worden gedekt: {{count}}",
+      "hint": "Voeg een component toe, of wijs deze eisen aan een bestaande toe, en dien een nieuwe versie in."
+    },
+    "testCoverage": {
+      "title": "Testdekking",
+      "criterion": "Acceptatiecriterium",
+      "cases": "Testgevallen die dit controleren",
+      "none": "Nog geen testgeval",
+      "toReview": "te controleren",
+      "dropped": "niet meer in de goedgekeurde story"
+    },
+    "casesToReview": {
+      "title": "Te controleren testgevallen: {{count}}",
+      "hint": "Een goedgekeurde versie van de story heeft het criterium dat deze testgevallen controleren gewijzigd of verwijderd. Werk ze bij en dien een nieuwe versie van deze strategie in."
+    },
+    "parts": {
+      "screens": "schermen: {{count}}",
+      "components": "componenten: {{count}}",
+      "tasks": "taken: {{count}}",
+      "test_cases": "testgevallen: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptatiecriteria die door geen testgeval worden gecontroleerd: {{count}}",
+      "hint": "Voeg er testgevallen voor toe in een teststrategie van deze feature."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Goedgekeurde eisen die door geen component worden gedekt: {{count}}",
+      "hint": "Dek ze met een component in een technische specificatie van deze feature."
+    },
+    "implementations": {
+      "title": "Implementatie",
+      "plan": "uit {{code}}",
+      "noPull": "Nog geen pull request in de lijst.",
+      "none": "Nog geen implementatieverslag voor deze story."
+    },
+    "openDefects": {
+      "title": "Open defecten ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Goedgekeurde stories zonder goedgekeurd implementatieverslag: {{count}}",
+      "hint": "Een ontwikkelaar legt het werk vast vanuit het goedgekeurde ontwikkelplan van de story."
+    },
+    "casesWithoutResult": {
+      "title": "Testgevallen zonder resultaat in de laatste run: {{count}}",
+      "hint": "Het QA-team vult de resultaten in de testrun in."
+    },
+    "inNoRelease": "Nog geen goedgekeurde release bevat deze feature."
+  },
+  "exports": {
+    "button": "Exporteren",
+    "titleItem": "{{code}} als Markdown exporteren",
+    "titleStage": "Een hele fase als Markdown exporteren",
+    "intro": "Het bestand vermeldt project, item, versie, taal, datum en goedkeuringsstatus. Elke export wordt bewaard en kan opnieuw worden gedownload, precies zoals die was.",
+    "stage": "Fase",
+    "language": "Taal van het document",
+    "languageAuto": "Automatisch",
+    "languageProject": "Projecttaal ({{language}})",
+    "languageHint": "Automatisch: de taal van het project, dan die van jou, dan die van het bedrijf en ten slotte Engels.",
+    "approvedOnly": "Alleen goedgekeurde versies",
+    "download": "Exporteren en downloaden",
+    "working": "Exporteren…",
+    "earlier": "Eerdere exports",
+    "none": "Nog geen exports.",
+    "again": "Opnieuw downloaden",
+    "template": "sjabloon {{version}}"
+  },
+  "help": {
+    "title": "Hulp",
+    "nav": "Hulp",
+    "intro": "Hoe het platform werkt, wat elke fase vraagt en wie wat doet. Elk formulier toont ook hulp bij elk veld, en een voorbeeld bij de velden waarin je schrijft.",
+    "lifecycleTitle": "De twaalf fasen",
+    "lifecycle": "Werk gaat van een businessaanvraag naar een epic, naar de features daarvan, naar hun functionele specificaties en naar user stories. Elke feature krijgt daarna een UX/UI-ontwerp, een technische specificatie en een teststrategie, en elke user story een ontwikkelplan. Elk goedgekeurd plan krijgt een implementatieverslag; elke goedgekeurde teststrategie krijgt testruns (QA-validatie), en de features met goedgekeurde runs gaan samen live in een release. Elk item heeft een eigen formulier, versies, beoordelingen en goedkeuring. Een item kan alleen uit een goedgekeurd bovenliggend item voortkomen.",
+    "guideTitle": "Handleiding: {{stage}}",
+    "purpose": "Wat het is",
+    "writer": "Wie het schrijft",
+    "approver": "Wie het goedkeurt",
+    "tips": "Tips",
+    "next": "Wat er daarna gebeurt",
+    "showGuide": "De handleiding voor deze fase tonen",
+    "hideGuide": "De handleiding verbergen",
+    "example": "Voorbeeld",
+    "showExample": "Een voorbeeld tonen",
+    "exampleFor": "Voorbeeld voor {{field}}",
+    "rolesTitle": "Rollen",
+    "statusesTitle": "Statussen",
+    "statuses": {
+      "draft": "Wordt geschreven. Alleen de eigenaar en de medebewerkers kunnen het wijzigen.",
+      "in_review": "Ingediend: goedkeurders en reviewers bekijken het. Het kan niet worden gewijzigd.",
+      "changes_requested": "Een goedkeurder vroeg om wijzigingen. De eigenaar bewerkt het en dient het opnieuw in.",
+      "approved": "Akkoord en vergrendeld. Heropen het om een nieuwe versie te maken.",
+      "rejected": "Definitief geweigerd.",
+      "superseded": "Een oudere goedgekeurde versie, vervangen door een nieuwere goedgekeurde."
+    },
+    "faqTitle": "Veelgestelde vragen",
+    "faq": {
+      "q1": "Raak ik mijn werk kwijt als ik de pagina sluit?",
+      "a1": "Nee. Concepten slaan zichzelf op kort nadat je stopt met typen; de pagina toont “Opgeslagen”.",
+      "q2": "Waarom kan ik mijn eigen item niet goedkeuren?",
+      "a2": "Niemand keurt werk goed dat die zelf schreef of bewerkte. Het platform vraagt zo nodig een vervangende goedkeurder.",
+      "q3": "Wat wordt er bij het indienen gecontroleerd?",
+      "a3": "De verplichte velden en de controles van de fase. Fouten moeten worden opgelost; waarschuwingen kun je accepteren met “Toch indienen”.",
+      "q4": "Hoe wijzig ik iets dat al is goedgekeurd?",
+      "a4": "De eigenaar heropent het. Er komt een nieuw concept; de goedgekeurde versie blijft bewaard.",
+      "q5": "Kan ik in het Frans schrijven en in het Engels delen?",
+      "a5": "Elk item legt vast in welke taal het is geschreven. Exports drukken de labels af in de taal die je kiest; de tekst zelf wordt niet vertaald.",
+      "q6": "Wie kan de gegevens van mijn bedrijf zien?",
+      "a6": "Alleen mensen van je bedrijf, in de projecten waar ze bij horen. De platformondersteuning kan alleen meekijken via toegang die alleen-lezen en tijdelijk is, en die in je auditlogboek wordt vastgelegd."
+    },
+    "tools": {
+      "title": "Verbonden tools",
+      "intro": "De AI-assistent, de projecttool waarin je teams hun werk plannen, en GitHub voor documenten en code. Een bedrijfsbeheerder zet elk ervan aan voor het bedrijf, een projectbeheerder voor het project.",
+      "ai": {
+        "title": "AI-assistent",
+        "p1": "De assistent stelt tekst voor een veld voor, verbetert of vult aan wat je schreef, vertaalt en wijst aan wat ontbreekt, vaag is of zichzelf tegenspreekt. Hij wijzigt nooit zelf een formulier: jij accepteert, bewerkt of weigert elke suggestie.",
+        "p2": "Hij leest alleen wat jij mag lezen: het item, de goedgekeurde bovenliggende items en het kenniscentrum van het project.",
+        "p3": "Elk verzoek wordt vastgelegd (wie, wanneer, welke versie van de instructie, kosten), en het bedrijf heeft een maandelijkse bestedingslimiet. Als die is bereikt, stopt de assistent tot de volgende maand of tot een beheerder de limiet verhoogt.",
+        "p4": "Een beheerder kan de assistent uitzetten voor het bedrijf of voor één project.",
+        "p5": "Voorbeeld: vraag bij een feature om acceptatiecriteria. De assistent stelt voor: “Gegeven een klant met een geldig document, als die het scant, dan worden de velden ingevuld”. Je houdt het, herschrijft het of gooit het weg."
+      },
+      "projectTool": {
+        "title": "Projecttools: wat ze gemeen hebben",
+        "p1": "Het bedrijf kan Azure DevOps, Jira Cloud en GitHub Issues verbinden. Elk project stuurt dan naar één daarvan. Zo stel je het in: een bedrijfsbeheerder verbindt de tool in de bedrijfsinstellingen, een projectbeheerder kiest die op de pagina “Projecttool” en stelt daarna in waar de items daar terechtkomen.",
+        "p2": "Wat eruit gaat: goedgekeurde epics, features en user stories, de taken van goedgekeurde ontwikkelplannen en QA-defecten. Het ticket van een story toont ook de eisen en use cases die ze dekt. Concepten worden nooit verstuurd.",
+        "p3": "Wat er elke paar minuten terugkomt: de status, de toegewezen persoon en, als de tool die heeft, de sprint en de inspanning. Ze verschijnen op het item en op het dashboard.",
+        "p4": "Wijzigt iemand goedgekeurde tekst in de tool, dan krijgt de eigenaar van het item een voorstel: het toepassen als nieuwe versie, die goedkeuring nodig heeft, of de goedgekeurde tekst behouden, die dan opnieuw wordt verstuurd.",
+        "p5": "Items die zijn goedgekeurd voordat het project was toegewezen, gaan niet vanzelf mee: een projectbeheerder bekijkt een voorbeeld en verstuurt ze vanaf de pagina met de synchronisatiestatus. Een ticket dat het team al heeft, kan aan een item worden gekoppeld in plaats van een tweede te maken.",
+        "p6": "Als versturen mislukt, zegt de pagina met de synchronisatiestatus waarom en hoe je het oplost, met een knop “Opnieuw proberen” voor projectbeheerders. Is een tool bezet, dan probeert het platform het zelf opnieuw.",
+        "p7": "Een tool loskoppelen of overstappen op een andere verwijdert daar niets: de tickets blijven, maar worden niet meer bijgewerkt."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Verbinden: een bedrijfsbeheerder voert in de bedrijfsinstellingen het adres van de organisatie in en een voor het platform gemaakte toegang, en test die daarna. Het geheim wordt in een sleutelkluis bewaard en nooit meer getoond.",
+        "p2": "Toewijzen: kies het Azure DevOps-project, het gebied en het type werkitem voor elke fase. Voor de processen Agile en Scrum is dat al ingevuld.",
+        "p3": "Een goedgekeurd item wordt een werkitem onder dat van het bovenliggende item. Een nieuwe goedkeuring werkt hetzelfde werkitem bij. Plantaken worden Tasks onder de story en QA-defecten worden Bugs.",
+        "p4": "Het platform is leidend voor de goedgekeurde inhoud (titel, beschrijving, acceptatiecriteria, prioriteit). Azure DevOps is leidend voor het werk: bordstatus, sprint, toegewezen persoon, inspanning.",
+        "p5": "Een taak of defect dat vervalt, wordt in Azure DevOps gemarkeerd en nooit verwijderd.",
+        "p6": "Voorbeeld: de feature “Identiteitsbewijs scannen” wordt goedgekeurd en wordt werkitem 1234. Het team zet het op Active in sprint 12: de itempagina toont Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Verbinden: een bedrijfsbeheerder klikt in de bedrijfsinstellingen op “Jira verbinden” en autoriseert het platform op de eigen pagina van Atlassian. Hier wordt geen wachtwoord ingevoerd. Gebruik een Jira-account dat hiervoor is gemaakt: het platform kan in Jira wat dat account kan.",
+        "p2": "Toewijzen: kies het Jira-project. Een feature wordt een Epic in Jira en een user story een Story daaronder. De epic van het platform is een label op de features ervan, of een eigen ticket als jullie Jira een niveau boven Epic heeft.",
+        "p3": "Plantaken worden subtaken van de story. QA-defecten worden bugs die aan de story zijn gekoppeld, omdat Jira bugs naast stories zet. De acceptatiecriteria staan in de beschrijving.",
+        "p4": "Als Jira een veld verplicht stelt dat het platform niet kan invullen, meldt de toewijzingspagina dat. Je Jira-beheerder maakt het optioneel of geeft het een standaardwaarde.",
+        "p5": "Als Jira om een nieuwe autorisatie vraagt, krijgen de bedrijfsbeheerders een melding. Autoriseer opnieuw in de bedrijfsinstellingen: wat nog wachtte, wordt dan verstuurd.",
+        "p6": "Voorbeeld: de feature “Identiteitsbewijs scannen” wordt Jira-Epic MOB-12 en de story “Mijn document uploaden” Story MOB-13 daaronder. Als het team MOB-13 op Done zet, toont de story hier Done."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Verbinden: het bedrijf verbindt eerst GitHub. Daarna accepteert een eigenaar van de GitHub-organisatie de extra rechten op GitHub, en klikt een bedrijfsbeheerder in de bedrijfsinstellingen op “Controleren en aanzetten”. Documenten publiceren werkt ook zonder.",
+        "p2": "Toewijzen: kies een van de repository’s die het bedrijf toestaat en, als je dat gebruikt, een projectbord. Iedereen op internet kan de issues van een openbare repository lezen: gebruik een privérepository.",
+        "p3": "Een goedgekeurd item wordt een issue, gekoppeld als sub-issue van dat van het bovenliggende item. Het krijgt het issuetype van je organisatie, of een label als dat er niet is. Prioriteit en acceptatiecriteria staan in de tekst.",
+        "p4": "Plantaken en QA-defecten zijn sub-issues van hun story. Een taak die uit het plan vervalt, wordt gesloten als niet gepland en nooit verwijderd.",
+        "p5": "Het item toont de status van het bord, of “Open” en “Gesloten” zonder bord. Het paneel “Code” toont ook de pull requests die aan het issue zijn gekoppeld.",
+        "p6": "Voorbeeld: de story “Mijn document uploaden” wordt issue 57 op het bord. Een ontwikkelaar schrijft “Closes #57” in een pull request: die verschijnt in het paneel “Code” van de story, en na het mergen is het issue gesloten."
+      },
+      "github": {
+        "title": "GitHub: documenten en code",
+        "p1": "Elke goedgekeurde versie wordt als Markdown-bestand in de repository van het project geschreven, één bestand per item, via een pull request of rechtstreeks, zoals het bedrijf heeft gekozen. Eerdere versies blijven in de Git-geschiedenis.",
+        "p2": "Desgewenst worden ook de AI-hoofdinstructies en de bestanden voor codeertools (voor GitHub Copilot) gepubliceerd.",
+        "p3": "Branches en pull requests die de code van een item noemen, zoals feature/us-0012-sign-in, worden aan dat item gekoppeld. Het item en de traceerbaarheidsweergave tonen of elke pull request open, gemerged of gesloten is.",
+        "p4": "Ontwikkelaars kunnen een pull request ook koppelen door het adres te plakken, of een verkeerde koppeling verwijderen.",
+        "p5": "Voorbeeld: een ontwikkelaar opent de pull request “FE-0001: card limits screen”. Een paar minuten later toont FE-0001 die als open. Na het mergen staat die er als gemerged."
+      }
+    },
+    "link": "Hulp",
+    "linkLabel": "Hulp over {{topic}}"
+  },
+  "ai": {
+    "title": "AI-hulp",
+    "intro": "AI kan concepten, verbeteringen, controles en vertalingen voorstellen. Suggesties zijn altijd als AI gemarkeerd, en alleen mensen beslissen wat blijft. AI staat uit totdat je die aanzet.",
+    "notConfigured": "Er is nog geen AI-aanbieder ingesteld voor het platform, dus AI blijft uit. Het platformteam stelt de aanbieder in.",
+    "provider": "Aanbieder",
+    "region": "Waar de gegevens worden verwerkt",
+    "dataTerms": "Gegevensvoorwaarden",
+    "dataTermsLink": "De gegevensvoorwaarden lezen (versie {{version}})",
+    "dataTermsVersion": "Versie {{version}}",
+    "status": "Status",
+    "on": "Aan",
+    "off": "Uit",
+    "acceptedOn": "(gegevensvoorwaarden versie {{version}} geaccepteerd op {{date}})",
+    "termsChanged": "De gegevensvoorwaarden van de aanbieder zijn gewijzigd. Lees ze en accepteer de nieuwe versie om AI aan te houden.",
+    "termsRead": "Ik heb de gegevensvoorwaarden van {{provider}} (versie {{version}}) gelezen en ga ermee akkoord dat de tekst van onze items naar deze aanbieder gaat wanneer iemand om AI-hulp vraagt.",
+    "switchOn": "AI aanzetten",
+    "switchOff": "AI uitzetten",
+    "switchedOn": "AI staat aan voor het bedrijf.",
+    "switchedOff": "AI staat uit voor het bedrijf.",
+    "test": "Verbinding testen",
+    "testHint": "De test stuurt een kort controlebericht, zonder bedrijfsgegevens.",
+    "testOk": "De AI-aanbieder heeft geantwoord.",
+    "testEmpty": "De AI-aanbieder heeft geantwoord, maar zonder iets bruikbaars. Vraag het platformteam om de instellingen te controleren.",
+    "projectSwitch": "AI-hulp toestaan in dit project",
+    "projectHintOn": "AI staat aan voor het bedrijf. Vink uit om AI buiten dit project te houden.",
+    "projectHintOff": "AI staat uit voor het bedrijf, dus deze instelling heeft geen effect totdat een bedrijfsbeheerder AI aanzet bij Instellingen.",
+    "projectSaved": "Opgeslagen.",
+    "budgetTitle": "Maandbudget",
+    "budgetIntro": "AI is inbegrepen tot een maandlimiet voor het bedrijf. Bij 80% krijgen mensen een waarschuwing, en bij 100% pauzeert AI tot de 1e van de volgende maand of tot je de limiet verhoogt.",
+    "spent": "Deze maand: {{spent}} van {{limit}}",
+    "nearLimit": "Het bedrijf heeft meer dan 80% van het AI-budget van deze maand gebruikt.",
+    "paused": "Het AI-budget van deze maand is op, dus AI is gepauzeerd. Verhoog de limiet om AI nu weer te gebruiken.",
+    "limit": "Maandlimiet",
+    "limitHint": "In euro’s. 0 pauzeert AI.",
+    "limitInvalid": "Voer een bedrag van 0 of meer in.",
+    "limitSaved": "Limiet opgeslagen.",
+    "reportLink": "Bekijk wie AI heeft gebruikt en waarvoor",
+    "reportTitle": "AI-gebruik",
+    "backToSettings": "Bedrijfsinstellingen",
+    "month": "Maand",
+    "requests": "Verzoeken",
+    "cost": "Kosten",
+    "tokens": "Tokens",
+    "noRequests": "Geen AI-verzoeken in deze maand.",
+    "byPerson": "Per persoon",
+    "byProject": "Per project",
+    "byPurpose": "Per doel",
+    "requestList": "Verzoeken",
+    "person": "Persoon",
+    "project": "Project",
+    "item": "Item",
+    "purpose": "Doel",
+    "prompt": "Instructie",
+    "model": "Aanbieder en model",
+    "when": "Wanneer",
+    "outcome": "Resultaat",
+    "formerMember": "Voormalig lid",
+    "noProject": "Geen project (bedrijfsinstellingen)",
+    "purposes": {
+      "connection_test": "Verbindingstest",
+      "blind_test": "Blinde test van aanbieders",
+      "explain": "Uitleg van een fase of veld",
+      "draft": "Concept schrijven",
+      "improve": "Een tekst verbeteren",
+      "quality_review": "Kwaliteitscontrole",
+      "complete": "Voorgestelde criteria en vragen",
+      "compare_parent": "Vergelijking met het bovenliggende item",
+      "summarise_comments": "Samenvatting van commentaar",
+      "explain_checks": "Uitleg van resultaten",
+      "translate": "Vertaling",
+      "propose_test_cases": "Voorgestelde testgevallen"
+    },
+    "outcomes": {
+      "ok": "Beantwoord",
+      "refused": "Geweigerd door de aanbieder",
+      "truncated": "Afgebroken",
+      "failed": "Mislukt"
+    },
+    "style": {
+      "title": "Schrijfstijl",
+      "intro": "AI-concepten en herschrijvingen volgen deze stijl. Termen uit de woordenlijst blijven precies zoals ze zijn geschreven.",
+      "tone": "Toon",
+      "tones": {
+        "plain": "Eenvoudig en direct",
+        "formal": "Formeel",
+        "friendly": "Warm"
+      },
+      "detail": "Mate van detail",
+      "details": {
+        "brief": "Kort",
+        "standard": "Normaal",
+        "detailed": "Gedetailleerd"
+      },
+      "glossary": "Woordenlijst",
+      "glossaryHint": "Bedrijfstermen en wat ze betekenen (tot 100).",
+      "term": "Term",
+      "meaning": "Betekenis (optioneel)",
+      "addTerm": "Term toevoegen",
+      "removeTerm": "{{term}} verwijderen",
+      "save": "Stijl opslaan",
+      "saved": "Stijl opgeslagen.",
+      "duplicate": "Elke term mag maar één keer voorkomen.",
+      "noTerms": "Nog geen termen.",
+      "translation": "Goedgekeurde vertaling (optioneel)"
+    }
+  },
+  "aiHelp": {
+    "title": "AI-hulp",
+    "badge": "AI",
+    "intro": "AI stelt voor, jij beslist. Er verandert niets in het formulier totdat je een suggestie accepteert, en je kunt die eerst bewerken.",
+    "working": "Bezig…",
+    "close": "Sluiten",
+    "paused": "AI-hulp is gepauzeerd: het budget van deze maand is op. Een bedrijfsbeheerder kan de limiet verhogen bij Instellingen.",
+    "explain": {
+      "title": "Vragen wat hier nodig is",
+      "about": "Over",
+      "wholeStage": "De hele fase “{{stage}}”",
+      "question": "Je vraag (optioneel)",
+      "button": "Vragen",
+      "source": "Uit de handleiding van het kenniscentrum"
+    },
+    "draft": {
+      "title": "Concept schrijven met AI",
+      "what": "Waarvoor",
+      "allEmpty": "Alle lege tekstvelden ({{count}})",
+      "hint": "Gebruikt alleen de goedgekeurde bovenliggende items en wat je tot nu toe hebt geschreven.",
+      "button": "Concept schrijven"
+    },
+    "improve": {
+      "title": "Een tekst verbeteren",
+      "field": "Veld",
+      "mode": "Maak de tekst",
+      "noText": "Schrijf eerst wat tekst",
+      "button": "Verbeteren"
+    },
+    "modes": {
+      "clearer": "Duidelijker",
+      "shorter": "Korter",
+      "more_precise": "Preciezer"
+    },
+    "suggestion": {
+      "label": "AI-suggestie",
+      "draft": "Voorgesteld concept",
+      "improve": "Voorgestelde herschrijving: {{mode}}",
+      "sources": "Bronnen:",
+      "ownText": "je eigen tekst",
+      "check": "Geschreven door AI. Controleer met de bronnen voordat je het gebruikt.",
+      "now": "Nu",
+      "suggested": "Voorgesteld",
+      "empty": "Leeg",
+      "edit": "Voorgestelde tekst (je kunt die bewerken)",
+      "editLines": "Eén invoer per regel (je kunt ze bewerken)",
+      "nothing": "AI vond niets om voor te stellen op basis van het materiaal. Zie de open vragen.",
+      "openQuestions": "Open vragen van AI",
+      "reject": "Weigeren",
+      "again": "Opnieuw vragen",
+      "acceptSelected": "Aangevinkte accepteren ({{count}})",
+      "acceptAll": "Alles accepteren",
+      "accept": "Accepteren",
+      "complete": "Voorgestelde aanvullingen",
+      "translate": "Vertaling: {{to}}",
+      "test_cases": "Voorgestelde testgevallen"
+    },
+    "check": {
+      "title": "Controleren met AI",
+      "review": "Kwaliteit controleren",
+      "complete": "Criteria en vragen voorstellen",
+      "compare": "Vergelijken met het bovenliggende item",
+      "summary": "Commentaar samenvatten"
+    },
+    "findings": {
+      "title": "Kwaliteitsopmerkingen ({{count}})",
+      "none": "AI vond niets om te melden.",
+      "wholeItem": "Hele item",
+      "fix": "Oplossing: {{fix}}",
+      "reason": "Waarom negeren?",
+      "confirm": "Negeren",
+      "dismiss": "Negeren…",
+      "kinds": {
+        "missing": "Ontbreekt",
+        "vague": "Vaag",
+        "contradictory": "Tegenstrijdig",
+        "duplicate": "Dubbel",
+        "glossary": "Woordenlijst"
+      }
+    },
+    "compare": {
+      "title": "Vergeleken met de goedgekeurde bovenliggende items",
+      "notCovered": "In het bovenliggende item, hier niet gedekt",
+      "notInParent": "Hier, niet in het bovenliggende item",
+      "nothing": "Niets gevonden.",
+      "decide": "Verschillen kunnen kloppen: de reviewer beslist."
+    },
+    "summary": {
+      "title": "Wat het open commentaar vraagt ({{count}} stuks)",
+      "comment": "commentaar {{n}}",
+      "unchanged": "Het commentaar zelf wordt niet gewijzigd."
+    },
+    "plain": {
+      "button": "Uitleggen in gewone woorden"
+    },
+    "translate": {
+      "title": "Vertalen",
+      "into": "Vertalen naar",
+      "hint": "Het origineel blijft zoals het is totdat je besluit de vertaling te gebruiken.",
+      "button": "Vertalen",
+      "titleField": "Titel",
+      "check": "Vertaald door AI. Controleer de betekenis voordat je de vertaling gebruikt: het hele item verandert van taal.",
+      "terms": "Termen zonder goedgekeurde vertaling: een mens zou moeten beslissen",
+      "use": "Deze vertaling gebruiken",
+      "newVersion": "Als nieuw concept opslaan",
+      "reopenComment": "Heropend om een AI-vertaling op te slaan.",
+      "notTranslated": "Deze velden kwamen onbruikbaar terug en houden hun oorspronkelijke tekst; vertaal ze zelf of vraag het opnieuw:"
+    },
+    "cases": {
+      "title": "Testgevallen voorstellen",
+      "story": "Uit de criteria van",
+      "allStories": "Alle goedgekeurde stories van de feature",
+      "hint": "AI schrijft testgevallen voor de acceptatiecriteria van de goedgekeurde stories. Er wordt niets toegevoegd totdat je een testgeval aanvinkt en toevoegt.",
+      "button": "Testgevallen voorstellen",
+      "pick": "Vink de testgevallen aan die je wilt toevoegen",
+      "priority": "prioriteit {{n}}",
+      "expected": "Verwacht: {{text}}",
+      "add": "Aangevinkte testgevallen toevoegen ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Releasenotes",
+      "hint": "AI schrijft de notes op basis van de goedgekeurde stories, implementatieverslagen en testruns van de gekozen features. Er verandert niets totdat je accepteert.",
+      "button": "Releasenotes schrijven"
+    },
+    "runSummary": {
+      "button": "Deze testrun samenvatten",
+      "title": "Samenvatting van de testrun",
+      "failed": "Wat is mislukt",
+      "atRisk": "Stories met risico",
+      "retest": "Wat opnieuw te testen",
+      "unchanged": "Deze samenvatting verandert geen resultaat. Controleer haar met de run voordat je erop vertrouwt."
+    }
+  },
+  "handoff": {
+    "button": "Overdrachtspakket",
+    "title": "Overdrachtspakket voor {{code}}",
+    "intro": "Eén Markdown-bestand met de goedgekeurde samenvatting, context, eisen, gegevens, acceptatiecriteria en open vragen, als startpunt voor een codeeragent of een persoon. Een mens start altijd de agent; het pakket publiceert, mergt of rolt nooit iets uit.",
+    "fromVersion": "Gemaakt uit de goedgekeurde versie {{number}}. Latere concepten zitten er niet in.",
+    "noApproved": "Dit item heeft nog geen goedgekeurde versie. Een overdrachtspakket wordt alleen uit goedgekeurde inhoud gemaakt.",
+    "noMode": "Met je rol in dit project kun je geen overdrachtspakketten maken. Je bedrijfsbeheerder kiest de rollen in de bedrijfsinstellingen.",
+    "download": "Pakket downloaden",
+    "earlier": "Al gemaakte pakketten",
+    "none": "Nog geen.",
+    "modes": {
+      "export": "Alleen exporteren",
+      "prepare": "Branch voorbereiden"
+    },
+    "prepare": {
+      "title": "Branch voorbereiden",
+      "hint": "Zet het pakket op een nieuwe branch in de repository van het project. Er wordt geen pull request geopend.",
+      "notReady": "Beschikbaar zodra dit project een GitHub-repository heeft.",
+      "button": "Branch voorbereiden",
+      "done": "Branch {{branch}} gemaakt in {{repository}}.",
+      "open": "Openen op GitHub"
+    },
+    "settings": {
+      "title": "Overdracht aan agents",
+      "intro": "Wie goedgekeurd werk aan een codeeragent mag overdragen, per manier. De rol moet ook in het project voorkomen.",
+      "exportHint": "Het overdrachtspakket van een goedgekeurd item downloaden.",
+      "prepareHint": "Het pakket op een nieuwe branch in de GitHub-repository van het project zetten.",
+      "separate": "Dit zijn aparte rechten: met geen van beide manieren kan iemand publiceren, mergen of uitrollen.",
+      "saved": "Rollen voor overdracht opgeslagen."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Verbind de Azure DevOps-organisatie van je bedrijf, zodat goedgekeurde epics, features en user stories op de borden van je teams verschijnen. Het geheim wordt in de sleutelkluis van het bedrijf bewaard en nooit meer getoond.",
+      "status": {
+        "active": "Verbonden",
+        "disconnected": "Niet verbonden"
+      },
+      "lastTestOk": "laatste test geslaagd: {{when}}",
+      "lastTestFailed": "laatste test mislukt: {{when}}",
+      "notTested": "nog niet getest",
+      "organizationUrl": "Adres van de organisatie",
+      "method": "Hoe het platform inlogt",
+      "methods": {
+        "service_principal": "Microsoft Entra-app (aanbevolen)",
+        "pat": "Persoonlijk toegangstoken"
+      },
+      "methodHints": {
+        "service_principal": "Een app-registratie in jullie Microsoft Entra-tenant, toegevoegd als gebruiker van de organisatie met Basic-toegang en toestemming om werkitems te maken in de toegewezen projecten.",
+        "pat": "Alleen als een Entra-app niet mogelijk is: een token beperkt tot deze organisatie met Work Items (lezen en schrijven). Microsoft perkt tokens in, dus plan een overstap naar een Entra-app."
+      },
+      "entraTenantId": "Directory-id (tenant)",
+      "clientId": "Toepassings-id (client)",
+      "clientSecret": "Clientgeheim",
+      "token": "Persoonlijk toegangstoken",
+      "secretHint": "Bewaard in de sleutelkluis; wordt nooit meer getoond.",
+      "secretKept": "Er is een geheim opgeslagen. Laat leeg om het te behouden.",
+      "save": "Verbinding opslaan",
+      "test": "Verbinding testen",
+      "testOk": "De verbinding werkt: {{count}} project(en) zichtbaar.",
+      "disconnect": "Verbinding verbreken",
+      "saved": "Verbinding opgeslagen. Test haar om het inloggen te controleren.",
+      "disconnected": "Verbinding verbroken. Het geheim is verwijderd; de projecttoewijzingen blijven bewaard."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Waar items in {{tool}} terechtkomen",
+      "intro": "Kies waar de goedgekeurde epics, features en user stories van dit project in {{tool}} terechtkomen, en welke velden en prioriteiten van de tool elke waarde bevatten.",
+      "notConnected": "Je bedrijf heeft {{tool}} nog niet verbonden. Een bedrijfsbeheerder doet dat in de bedrijfsinstellingen.",
+      "organization": "Adres: {{url}}",
+      "current": "Toegewezen aan {{project}}.",
+      "area": "Gebied",
+      "process": "Proces: {{name}}.",
+      "processHints": {
+        "agile": "De kant-en-klare Agile-toewijzing is ingevuld: stories worden User Stories.",
+        "scrum": "De kant-en-klare Scrum-toewijzing is ingevuld: stories worden Product Backlog Items.",
+        "custom": "Dit is een aangepast proces: controleer elk type en veld voordat je opslaat."
+      },
+      "caption": "Tickettype voor elke fase, en {{tool}}-veld voor elke waarde",
+      "field": "Waarde",
+      "owner": "Wie leidend is",
+      "notSynced": "Niet gesynchroniseerd",
+      "ownershipNote": "Voor elke waarde is één kant leidend. Het platform verandert nooit waarden waarvoor {{tool}} leidend is; een wijziging in {{tool}} aan een waarde van het platform komt terug als voorstel voor een nieuwe versie ter goedkeuring.",
+      "save": "Toewijzing opslaan",
+      "remove": "Toewijzing verwijderen",
+      "saved": "Toewijzing opgeslagen.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Dit tickettype zit niet in het project.",
+        "FIELD_NOT_FOUND": "Bestaat niet bij dit tickettype: wordt niet gesynchroniseerd.",
+        "FIELD_REQUIRED": "Nodig voor de synchronisatie.",
+        "FIELD_TWICE": "Al gebruikt voor een andere waarde.",
+        "NOT_MAPPED": "Niet gesynchroniseerd.",
+        "PRIORITY_NOT_FOUND": "Kies een prioriteit van het project.",
+        "AREA_NOT_FOUND": "Dit gebied zit niet in het project.",
+        "WRONG_LEVEL": "Dit type staat niet op het juiste niveau: een feature hoort één niveau onder de epic, een story één onder de feature, een taak één onder de story ervan, een defect op het niveau van de story.",
+        "FIELDS_UNFILLED": "Dit type vereist velden die het platform niet kan invullen: {{names}}. Vraag je {{tool}}-beheerder om ze optioneel te maken of een standaardwaarde te geven, of kies een ander type.",
+        "BOARD_NOT_FOUND": "Dit bord is gesloten of bestaat niet meer. Kies een ander, of geen."
+      },
+      "taskType": "Taken van het ontwikkelplan worden",
+      "noTasks": "Niet verstuurd",
+      "taskTypeHint": "Als een ontwikkelplan is goedgekeurd, gaat elke taak naar het bord onder de story ervan.",
+      "bugType": "QA-defecten worden",
+      "noBugs": "Niet verstuurd",
+      "bugTypeHint": "Als een QA-validatie wordt opgeslagen, gaat elk defect naar het bord, onder de story van het testgeval of eraan gekoppeld.",
+      "noTool": "Dit project heeft nog geen tool, en je bedrijf heeft er geen verbonden.",
+      "currentProcess": "Toegewezen aan {{project}}, gebied {{area}} (proces {{process}}).",
+      "toolProject": "{{tool}}-project",
+      "toolField": "{{tool}}-veld",
+      "gone": "{{name}} (niet in het project)",
+      "priorities": "Prioriteiten",
+      "prioritiesHint": "Welke {{tool}}-prioriteit elk van de vier prioriteiten van het platform wordt.",
+      "checking": "Toewijzing controleren…",
+      "problemCount": "{{count}} probleem/problemen op te lossen vóór het opslaan. Ze zijn hierboven gemarkeerd.",
+      "noProblems": "Geen problemen gevonden: je kunt opslaan.",
+      "asLabel": "Een label op de features ervan",
+      "noType": "Kies een tickettype",
+      "inDescription": "In de beschrijving",
+      "repository": "Repository",
+      "board": "Projectbord (optioneel)",
+      "noBoard": "Geen bord",
+      "boardHint": "De tickets komen ook op het bord, als je er een kiest.",
+      "noBoards": "Je organisatie heeft geen open projectbord. Het werkt ook zonder.",
+      "boardsUnreadable": "Projectborden kunnen niet worden gelezen: de toestemming ervoor ontbreekt, of dit is een persoonlijk account. Het werkt ook zonder bord.",
+      "currentBoard": "Toegewezen aan {{project}}, op het bord {{board}}.",
+      "public": "Deze repository is openbaar: iedereen op internet kan de issues lezen die ernaartoe worden gestuurd. Kies een privérepository, tenzij je dat zo wilt."
+    },
+    "owners": {
+      "platform": "Platform"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beschrijving",
+      "acceptance_criteria": "Acceptatiecriteria",
+      "priority": "Prioriteit",
+      "business_value": "Bedrijfswaarde",
+      "state": "Bordstatus",
+      "sprint": "Sprint",
+      "assignee": "Toegewezen aan",
+      "effort": "Inspanning",
+      "remaining_work": "Resterend werk"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Naar {{tool}} versturen…",
+      "failed": "Niet naar {{tool}} verstuurd: zie de synchronisatiestatus"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Wat het bord van het team zegt. {{tool}} is leidend voor deze gegevens; de platformstatus hierboven gaat over goedkeuring.",
+      "state": "Bordstatus",
+      "sprint": "Sprint",
+      "assignee": "Toegewezen aan",
+      "effort": "Inspanning",
+      "remaining": "Resterend werk",
+      "sent": "Versie {{version}} verstuurd",
+      "read": "gelezen: {{when}}",
+      "missing": "Ticket {{id}} is niet meer te vinden in {{tool}} (verwijderd of verplaatst).",
+      "notSent": "Nog niet in {{tool}}: het gaat ernaartoe na goedkeuring.",
+      "linkIntro": "Is het werk al begonnen in {{tool}}? Koppel het ticket in plaats van een tweede te maken. De goedgekeurde inhoud vervangt dan de titel en beschrijving; {{tool}} bewaart de oude tekst in de geschiedenis.",
+      "link": "Koppelen",
+      "proposalTitle": "Gewijzigd in {{tool}}",
+      "proposalIntro": "{{name}} wijzigde goedgekeurde tekst van versie {{version}} in {{tool}}. De goedgekeurde versie is niet veranderd.",
+      "field": "Veld",
+      "approvedValue": "Goedgekeurd",
+      "applyNote": "Begin een nieuwe versie: titel, prioriteit en bedrijfswaarde worden naar een nieuw concept gekopieerd, dat goedkeuring nodig heeft; kopieer tekstwijzigingen zelf naar de juiste velden. Of behoud de goedgekeurde tekst: die wordt dan in {{tool}} hersteld.",
+      "apply": "Hiermee een nieuwe versie beginnen",
+      "keep": "De goedgekeurde tekst behouden",
+      "ownerDecides": "De eigenaar van het item beslist wat ermee gebeurt.",
+      "ticketId": "Nummer of sleutel van het ticket",
+      "toolValue": "Nu in {{tool}}",
+      "asLabel": "In dit project heeft een epic geen eigen ticket in {{tool}}: de code ervan is een label op de tickets van de features."
+    },
+    "tasks": {
+      "intro": "De taken van het plan op het {{tool}}-bord. {{tool}} is leidend voor hun status, toegewezen persoon en resterende werk.",
+      "task": "Taak",
+      "removed": "Verwijderd",
+      "missing": "Niet gevonden",
+      "none": "De taken gaan naar het bord zodra het plan is goedgekeurd.",
+      "sending": "De taken naar {{tool}} versturen…",
+      "failed": "De taken konden niet worden verstuurd.",
+      "planIntro": "De taken van ontwikkelplan {{code}} op het {{tool}}-bord. {{tool}} is leidend voor hun status, toegewezen persoon en resterende werk.",
+      "ticket": "Ticket"
+    },
+    "defects": {
+      "intro": "De defecten van de run als bugs op het {{tool}}-bord, onder de story van elk testgeval. {{tool}} is leidend voor hun status en toegewezen persoon; een bug die daar is gesloten, telt als opgelost.",
+      "defect": "Defect",
+      "fixed": "Opgelost op het bord",
+      "none": "Elk defect gaat als bug naar het bord zodra het een titel heeft en is opgeslagen.",
+      "sending": "De defecten naar {{tool}} versturen…",
+      "failed": "De defecten konden niet worden verstuurd."
+    }
+  },
+  "sync": {
+    "link": "Synchronisatiestatus",
+    "title": "Synchronisatie met de projecttool en GitHub",
+    "back": "Terug naar de projecttool",
+    "intro": "Elk versturen naar de projecttool of GitHub, en elk lezen uit de projecttool, loopt op de achtergrond en wordt vanzelf herhaald als de dienst bezet of onbereikbaar is. Wat jou nodig heeft, staat hier.",
+    "filter": "Tonen",
+    "all": "Alles",
+    "none": "Niets om te tonen.",
+    "refresh": "Vernieuwen",
+    "counts": "{{failed}} mislukt, {{waiting}} in de wacht, {{done}} klaar",
+    "status": {
+      "queued": "In de wacht",
+      "running": "Bezig",
+      "succeeded": "Klaar",
+      "failed": "Mislukt",
+      "resolved": "Handmatig opgelost"
+    },
+    "kind": {
+      "push_item": "Naar {{tool}} versturen",
+      "pull_changes": "Uit {{tool}} lezen",
+      "link_item": "Aan een ticket koppelen",
+      "publish_github": "Op GitHub publiceren",
+      "publish_prompts": "De AI-instructies op GitHub publiceren",
+      "scan_code": "Naar code zoeken op GitHub",
+      "push_tasks": "De taken van het ontwikkelplan naar {{tool}} versturen",
+      "push_defects": "De QA-defecten naar {{tool}} versturen",
+      "tag_release": "De uitgebrachte items labelen in {{tool}}"
+    },
+    "whole": "Hele project",
+    "attempts": "Poging {{n}} van {{max}}",
+    "nextTry": "Volgende poging: {{when}}",
+    "startedBy": "Gestart door {{name}}",
+    "what": "Wat is mislukt",
+    "fix": "Hoe op te lossen",
+    "retry": "Opnieuw proberen",
+    "markFixed": "Als opgelost markeren",
+    "note": "Wat je hebt gedaan",
+    "notePlaceholder": "Bijvoorbeeld: ik heb ticket 1234 met de hand gemaakt",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "resolvedBy": "Opgelost door {{name}}: {{note}}",
+    "retried": "Weer in de wachtrij.",
+    "resolved": "Als opgelost gemarkeerd.",
+    "code": {
+      "NOT_CONNECTED": "Het bedrijf is niet verbonden met {{tool}}.",
+      "SECRET_MISSING": "Het geheim van {{tool}} ontbreekt.",
+      "SECRET_STORE_NOT_CONFIGURED": "De opslag voor geheimen is niet ingesteld.",
+      "NOT_MAPPED": "Dit project is niet aan een project van de tool toegewezen.",
+      "MAPPING_INVALID": "De toewijzing past niet meer bij {{tool}}.",
+      "NO_HANDLER": "Dit soort synchronisatie is nog niet beschikbaar.",
+      "INTERNAL": "Er ging iets mis in het platform.",
+      "other": "De synchronisatie is mislukt.",
+      "PARENT_NOT_SENT": "Het bovenliggende item is nog niet in {{tool}} aangekomen.",
+      "NO_ITEM": "Het item gaat niet meer naar {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub accepteerde de app van het platform niet.",
+      "GITHUB_NO_ACCESS": "De GitHub-app mag niet naar deze repository of branch schrijven.",
+      "GITHUB_NOT_FOUND": "GitHub kon de repository, de branch of het issue niet vinden.",
+      "GITHUB_UNREACHABLE": "GitHub was niet bereikbaar.",
+      "GITHUB_ERROR": "GitHub was bezet of had een probleem.",
+      "GITHUB_REJECTED": "GitHub weigerde de wijziging.",
+      "GITHUB_NOT_CONNECTED": "Het bedrijf is niet verbonden met GitHub.",
+      "GITHUB_NOT_CONFIGURED": "De GitHub-app is niet ingesteld voor dit platform.",
+      "GITHUB_NOT_MAPPED": "Dit project heeft geen GitHub-repository.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "De repository van het project hoort niet meer bij de repository’s die het bedrijf koos.",
+      "TASKS_NOT_MAPPED": "Het project verstuurt geen taken van het ontwikkelplan.",
+      "BUGS_NOT_MAPPED": "Het project verstuurt geen QA-defecten.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} accepteerde het inloggen van het platform niet.",
+      "TOOL_NO_ACCESS": "Het account van het platform mag dit niet in {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} kon het project of ticket niet vinden.",
+      "TOOL_UNREACHABLE": "{{tool}} was niet bereikbaar.",
+      "TOOL_ERROR": "{{tool}} was bezet of had een probleem.",
+      "TOOL_REJECTED": "{{tool}} weigerde de wijziging.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} heeft een nieuwe autorisatie van een bedrijfsbeheerder nodig.",
+      "JIRA_CHOOSE_SITE": "De {{tool}}-site is nog niet gekozen."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Geef in Azure DevOps het account van het platform de rol Contributor in het project (of “Edit work items” voor dit gebied) en klik op “Opnieuw proberen”.",
+      "NOT_CONNECTED": "Vraag een bedrijfsbeheerder om {{tool}} te verbinden in de bedrijfsinstellingen en klik op “Opnieuw proberen”.",
+      "SECRET_MISSING": "Vraag een bedrijfsbeheerder om het geheim opnieuw in te voeren in de bedrijfsinstellingen, {{tool}}, en klik op “Opnieuw proberen”.",
+      "SECRET_STORE_NOT_CONFIGURED": "Vraag het platformteam om de sleutelkluis in te stellen en klik op “Opnieuw proberen”.",
+      "NOT_MAPPED": "Stel op de pagina “Projecttool” in waar de items van dit project naartoe gaan en klik op “Opnieuw proberen”.",
+      "MAPPING_INVALID": "Open op de pagina “Projecttool” waar items naartoe gaan, los op wat is gemarkeerd, sla op en klik op “Opnieuw proberen”.",
+      "NO_HANDLER": "Nu nog niets te doen: markeer als opgelost.",
+      "INTERNAL": "Klik op “Opnieuw proberen”. Als het weer mislukt, vertel het platformteam hoe laat het gebeurde.",
+      "other": "Klik op “Opnieuw proberen”. Als het weer mislukt, voer de wijziging met de hand door in {{tool}} en markeer als opgelost.",
+      "PARENT_NOT_SENT": "Bekijk hieronder de synchronisatie van het bovenliggende item en los die eerst op; klik daarna bij deze op “Opnieuw proberen”.",
+      "NO_ITEM": "Niets te doen: markeer als opgelost.",
+      "GITHUB_SIGN_IN_FAILED": "Vraag het platformteam om de instellingen van de GitHub-app te controleren en klik op “Opnieuw proberen”.",
+      "GITHUB_NO_ACCESS": "Vraag je GitHub-beheerder om de rechten te accepteren die de app van het platform voor de repository vraagt en klik op “Opnieuw proberen”.",
+      "GITHUB_NOT_FOUND": "Is het issue verwijderd of verplaatst, koppel het item dan op de itempagina aan een ander issue. Controleer anders de repository en branch op de GitHub-pagina van het project: een ervan kan zijn hernoemd of verwijderd. Los het op en klik op “Opnieuw proberen”.",
+      "GITHUB_UNREACHABLE": "Probeert het vanzelf opnieuw. Blijft het mislukken, kijk dan op de statuspagina van GitHub en klik op “Opnieuw proberen”.",
+      "GITHUB_ERROR": "Probeert het vanzelf opnieuw. Blijft het mislukken, klik dan later op “Opnieuw proberen”.",
+      "GITHUB_REJECTED": "Lees het bericht. Bij een document gaat het vaak om een beschermde branch: sta op GitHub toe dat de app van het platform naar de branch schrijft, of publiceer via pull requests. Controleer bij een issue de issuetypen van het project op de toewijzingspagina. Klik daarna op “Opnieuw proberen”.",
+      "GITHUB_NOT_CONNECTED": "Vraag een bedrijfsbeheerder om GitHub te verbinden in de bedrijfsinstellingen en klik op “Opnieuw proberen”.",
+      "GITHUB_NOT_CONFIGURED": "Vraag het platformteam om de GitHub-app in te stellen en klik op “Opnieuw proberen”.",
+      "GITHUB_NOT_MAPPED": "Kies de repository op de GitHub-pagina van het project en klik op “Opnieuw proberen”.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Vraag een bedrijfsbeheerder om de repository opnieuw te kiezen in de bedrijfsinstellingen, of kies een andere op de GitHub-pagina van het project, en klik op “Opnieuw proberen”.",
+      "TASKS_NOT_MAPPED": "Open op de pagina “Projecttool” waar items naartoe gaan, kies een tickettype voor de taken van het ontwikkelplan en klik op “Opnieuw proberen”.",
+      "TOOL_SIGN_IN_FAILED": "Vraag een bedrijfsbeheerder om het inloggen te vernieuwen in de bedrijfsinstellingen, {{tool}}, en klik op “Testen” en “Opnieuw proberen”.",
+      "TOOL_NOT_FOUND": "Controleer waar items in {{tool}} terechtkomen: het project kan zijn hernoemd of het ticket verwijderd. Los het op en klik op “Opnieuw proberen”.",
+      "TOOL_UNREACHABLE": "Probeert het vanzelf opnieuw. Blijft het mislukken, controleer dan of {{tool}} werkt en klik op “Opnieuw proberen”.",
+      "TOOL_ERROR": "Probeert het vanzelf opnieuw. Blijft het mislukken, klik dan later op “Opnieuw proberen”.",
+      "TOOL_REJECTED": "Lees het bericht: vaak gaat het om een verplicht veld of een waarde die {{tool}} niet toestaat. Pas de toewijzing of het item aan en klik op “Opnieuw proberen”, of voer de wijziging met de hand door in {{tool}} en markeer als opgelost.",
+      "TOOL_NO_ACCESS": "Sta in {{tool}} toe dat het account van het platform tickets maakt en bewerkt in het project en klik op “Opnieuw proberen”.",
+      "BUGS_NOT_MAPPED": "Open op de pagina “Projecttool” waar items naartoe gaan, kies een tickettype voor de QA-defecten en klik op “Opnieuw proberen”.",
+      "JIRA_APPROVAL_NEEDED": "Vraag een bedrijfsbeheerder om {{tool}} opnieuw te autoriseren in de bedrijfsinstellingen. Daarna wordt dit vanzelf verstuurd.",
+      "JIRA_CHOOSE_SITE": "Vraag een bedrijfsbeheerder om de {{tool}}-site te kiezen in de bedrijfsinstellingen. Daarna wordt dit vanzelf verstuurd."
+    },
+    "jobs": "Synchronisatiegeschiedenis",
+    "backfill": {
+      "title": "Items versturen die vóór de toewijzing zijn goedgekeurd",
+      "intro": "Epics, features en stories die zijn goedgekeurd voordat dit project was toegewezen, zijn niet in de tool gekomen. Bekijk eerst een voorbeeld van wat er zou worden verstuurd: items die er al staan en actueel zijn, blijven ongemoeid, dus twee keer uitvoeren maakt niets dubbel aan.",
+      "preview": "Voorbeeld",
+      "summary": "In {{project}}: {{create}} te maken, {{update}} bij te werken, {{upToDate}} actueel, {{waiting}} al in de wacht.",
+      "item": "Item",
+      "version": "Goedgekeurde versie",
+      "action": "Wat er gebeurt",
+      "send": "{{count}} items versturen",
+      "queued": "In de wachtrij. Ze worden op de achtergrond verstuurd, epics eerst.",
+      "actions": {
+        "create": "Wordt gemaakt",
+        "update": "Wordt bijgewerkt",
+        "up_to_date": "Actueel",
+        "waiting": "Al in de wacht"
+      }
+    },
+    "toolChanged": "het project is van tool gewisseld"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Installeer de GitHub-app van het platform op je organisatie, zodat goedgekeurde documenten in je repository’s kunnen worden gepubliceerd. Geef de app op GitHub alleen de repository’s die nodig zijn; kies hier welke daarvan het platform mag gebruiken.",
+      "notConfigured": "De GitHub-app is nog niet ingesteld voor dit platform. Vraag het aan het platformteam.",
+      "status": {
+        "active": "Verbonden",
+        "disconnected": "Niet verbonden"
+      },
+      "account": "Organisatie: {{account}}",
+      "selection": {
+        "all": "De app heeft toegang tot elke repository van de organisatie. Overweeg dit op GitHub te beperken.",
+        "selected": "De app heeft alleen toegang tot de repository’s die op GitHub zijn gekozen."
+      },
+      "lastTestOk": "laatste test geslaagd: {{when}}",
+      "lastTestFailed": "laatste test mislukt: {{when}}",
+      "notTested": "nog niet getest",
+      "install": "Installeren op GitHub",
+      "reinstall": "Opnieuw installeren of van organisatie wisselen",
+      "manage": "De app beheren op GitHub",
+      "repositories": "Repository’s die het platform mag gebruiken",
+      "repositoriesHint": "Projectbeheerders zien alleen deze. De andere blijven onzichtbaar voor het platform.",
+      "noRepositories": "De app heeft nog geen toegang tot een repository. Voeg er op GitHub een paar toe en laad opnieuw.",
+      "missing": "Eerder gekozen, maar niet meer bereikbaar: {{names}}",
+      "private": "privé",
+      "saveRepositories": "Repository’s opslaan",
+      "repositoriesSaved": "Repository’s opgeslagen.",
+      "test": "Verbinding testen",
+      "testOk": "De verbinding werkt: {{visible}} repository(’s) zichtbaar, {{chosen}} gekozen.",
+      "disconnect": "Verbinding verbreken",
+      "disconnected": "Verbinding verbroken. De projectmappen blijven bewaard. Gebruik “De app beheren op GitHub” om de app van je organisatie te verwijderen.",
+      "installing": "GitHub-installatie afronden…",
+      "installed": "GitHub verbonden. Kies nu de repository’s die het platform mag gebruiken.",
+      "requested": "De installatie is ter autorisatie naar een eigenaar van de organisatie gestuurd. Kom terug zodra die is geautoriseerd.",
+      "back": "Terug naar de instellingen",
+      "method": "Hoe goedgekeurde bestanden in de repository komen",
+      "methods": {
+        "pull_request": "Via een pull request (aanbevolen)",
+        "direct": "Rechtstreeks op de branch van het project"
+      },
+      "methodHints": {
+        "pull_request": "Elke goedgekeurde versie opent of werkt een pull request bij; een persoon mergt die, zodat de regels en reviews van de repository gelden.",
+        "direct": "Elke goedgekeurde versie wordt rechtstreeks op de branch van het project gecommit. Gebruik dit alleen waar de app naar de branch mag schrijven."
+      },
+      "methodSaved": "Manier van publiceren opgeslagen."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Gebruik GitHub als de tool waarin je teams hun werk plannen: goedgekeurde epics, features en user stories worden issues in de hierboven gekozen repository’s. Dit staat los van het publiceren van documenten.",
+      "connectFirst": "Verbind eerst GitHub, in het onderdeel hierboven.",
+      "on": "Aan",
+      "off": "Uit",
+      "withBoards": "issues en projectborden geautoriseerd",
+      "withoutBoards": "issues geautoriseerd, projectborden niet beschikbaar",
+      "takenBack": "GitHub meldt dat de toestemming voor issues niet meer is geautoriseerd. Er is niets verloren: accepteer haar opnieuw en controleer daarna.",
+      "how": "Zo zet je het aan",
+      "step1": "Op GitHub accepteert een eigenaar van je organisatie de nieuwe rechten: Issues, en Projects voor de borden. GitHub informeert de eigenaren en toont het verzoek op de pagina van de app.",
+      "step2": "Kom hier terug en controleer.",
+      "nothingElse": "Tot ze zijn geaccepteerd, gaan het publiceren van documenten en de codekoppelingen gewoon door. Borden kunnen alleen met een organisatie worden gebruikt, niet met een persoonlijk account.",
+      "open": "De app openen op GitHub",
+      "turnOn": "Controleren en aanzetten",
+      "check": "De rechten controleren",
+      "turnOff": "Uitzetten",
+      "turnedOn": "GitHub Issues staat aan. Elk project kan het nu als tool kiezen.",
+      "checked": "De rechten zijn aanwezig.",
+      "turnedOff": "GitHub Issues staat uit. De projectinstellingen blijven bewaard.",
+      "notApproved": "De toestemming voor issues is nog niet geautoriseerd op GitHub. Vraag een eigenaar van je organisatie om haar te accepteren en controleer opnieuw."
+    },
+    "mapping": {
+      "link": "GitHub-repository",
+      "back": "Terug naar het project",
+      "title": "GitHub-repository",
+      "intro": "Kies waar de goedgekeurde documenten van dit project worden gepubliceerd: een repository en een map, met een submap per fase.",
+      "notConnected": "GitHub is nog niet verbonden. Een bedrijfsbeheerder verbindt het bij Instellingen.",
+      "noRepositories": "Er zijn nog geen repository’s beschikbaar. Een bedrijfsbeheerder kiest ze bij Instellingen.",
+      "current": "Documenten gaan naar {{repository}}, branch {{branch}}, map {{folder}}.",
+      "open": "Openen op GitHub",
+      "repository": "Repository",
+      "branch": "Branch",
+      "branchHint": "Leeg: de standaardbranch van de repository.",
+      "folder": "Map",
+      "folderHint": "Leeg: {{folder}}",
+      "stages": "Mappen van de fasen",
+      "save": "Opslaan",
+      "saved": "Opgeslagen.",
+      "remove": "Verwijderen",
+      "publishPrompts": "Ook de AI-instructies publiceren",
+      "publishPromptsHint": "De hoofdinstructies van het platform gaan naar de projectmap (ai-prompts), en de bestanden voor codeertools die eruit worden gegenereerd gaan naar .github, waar GitHub Copilot ze leest.",
+      "publishing": "Publiceren",
+      "publishingIntro": "Elke goedgekeurde versie wordt bij de goedkeuring gepubliceerd. Items die zijn goedgekeurd voordat dit project een repository had, kunnen nu worden gepubliceerd.",
+      "publishAll": "De goedgekeurde items publiceren",
+      "publishAllDone": "{{queued}} item(s) in de wachtrij voor publicatie; {{upToDate}} al actueel.",
+      "publishPromptsNow": "De AI-instructies nu publiceren",
+      "promptsQueued": "AI-instructies in de wachtrij voor publicatie.",
+      "promptsPublishedAt": "AI-instructies laatst gepubliceerd: {{when}}.",
+      "syncStatus": "Synchronisatiestatus"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Goedgekeurde versie {{version}} is gepubliceerd als {{path}}.",
+      "openFile": "Het bestand openen",
+      "pull": {
+        "open": "Wacht op het mergen van pull request #{{number}}.",
+        "merged": "Gemerged met pull request #{{number}}.",
+        "closed": "Pull request #{{number}} is gesloten zonder te mergen."
+      },
+      "openPull": "De pull request openen",
+      "direct": "Rechtstreeks op de branch van het project gecommit.",
+      "when": "Gepubliceerd: {{when}}.",
+      "notApproved": "Gaat naar {{repository}} wanneer een versie is goedgekeurd. Concepten worden nooit gepubliceerd.",
+      "notYet": "Nog niet gepubliceerd in {{repository}}.",
+      "failed": "Het publiceren is mislukt.",
+      "askAdmin": "Een projectbeheerder kan het opnieuw proberen.",
+      "retrying": "Het publiceren wordt vanzelf opnieuw geprobeerd.",
+      "queued": "Publiceren…",
+      "release": "De conceptrelease {{tag}} wacht op GitHub tot iemand die publiceert.",
+      "openRelease": "De conceptrelease openen"
+    },
+    "code": {
+      "title": "Coderepository’s",
+      "intro": "Om de paar minuten zoekt het platform in {{repository}} en in de hier aangevinkte repository’s naar branches en pull requests die de code van een item noemen.",
+      "legend": "Repository’s met de code van dit project",
+      "save": "Coderepository’s opslaan",
+      "saved": "Coderepository’s opgeslagen. Het platform zoekt nu naar code.",
+      "scanned": "Zoeken op GitHub: {{linked}} nieuwe koppelingen, {{updated}} gewijzigd."
+    }
+  },
+  "code": {
+    "title": "Code",
+    "intro": "Branches en pull requests met {{code}} in de naam of titel worden hier gekoppeld, uit {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Branches",
+    "state": {
+      "open": "Open",
+      "merged": "Gemerged",
+      "closed": "Gesloten",
+      "active": "Actief",
+      "deleted": "Verwijderd"
+    },
+    "source": {
+      "auto": "Gevonden via de code",
+      "manual": "Handmatig gekoppeld",
+      "issue": "Gekoppeld aan het issue op GitHub"
+    },
+    "since": "sinds {{when}}",
+    "none": "Nog geen code gekoppeld. Zet de code van het item in een branchnaam of in de titel van een pull request, bijvoorbeeld feature/{{code}}-sign-up.",
+    "scan": "Nu op GitHub zoeken",
+    "scannedAt": "Laatst gezocht: {{when}}",
+    "found": "Nieuwe codekoppelingen gevonden.",
+    "nothingNew": "Niets nieuws gevonden.",
+    "linkIntro": "Of plak het adres van een pull request of branch:",
+    "url": "Adres van de pull request of branch",
+    "link": "Koppelen",
+    "remove": "Verwijderen",
+    "removeLabel": "De koppeling met {{name}} verwijderen",
+    "ci": {
+      "passed": "CI geslaagd",
+      "failed": "CI mislukt",
+      "running": "CI loopt",
+      "none": "Geen CI-controles",
+      "unknown": "CI nog niet gelezen"
+    }
+  },
+  "tools": {
+    "title": "Projecttools",
+    "intro": "Goedgekeurde items gaan naar de tool waarin je teams werken. Verbind die hier; elk project kiest daarna één verbonden tool.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "de projecttool",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Verbonden",
+      "needs_attention": "Vraagt aandacht",
+      "not_connected": "Niet verbonden"
+    },
+    "notAvailable": "Nog niet beschikbaar",
+    "connect": "{{tool}} verbinden",
+    "manage": "{{tool}} beheren",
+    "project": {
+      "link": "Projecttool",
+      "back": "Terug naar het project",
+      "backToTool": "Terug naar de projecttool",
+      "title": "Projecttool",
+      "intro": "Kies waar de goedgekeurde items van dit project naartoe gaan. Een project verstuurt naar één tool.",
+      "choices": "Tool voor dit project",
+      "none": "Geen: goedgekeurde items blijven in het platform",
+      "notConnected": "Je bedrijf heeft deze tool nog niet verbonden. Een bedrijfsbeheerder doet dat in de bedrijfsinstellingen.",
+      "needsAttention": "Er is een probleem met deze verbinding. Een bedrijfsbeheerder kan haar testen in de bedrijfsinstellingen.",
+      "noTools": "Je bedrijf heeft nog geen projecttool verbonden. Een bedrijfsbeheerder doet dat in de bedrijfsinstellingen.",
+      "tickets": "Tickets daar: {{count}}",
+      "save": "Opslaan",
+      "saved": "Projecttool opgeslagen.",
+      "setup": "{{tool}} instellen",
+      "needsSetup": "Er wordt nog niets verstuurd: stel in waar items in {{tool}} terechtkomen.",
+      "manage": "Wijzigen waar items in {{tool}} terechtkomen",
+      "sync": "Synchronisatiestatus",
+      "confirmTitle": "Stoppen met versturen naar {{tool}}?",
+      "confirm": "Dit project heeft {{count}} ticket(s) in {{tool}}. Die blijven daar, en de links ernaar blijven hier zichtbaar. Het platform werkt ze niet meer bij en leest hun voortgang niet meer, en wat nog wacht op versturen, stopt.",
+      "confirmYes": "Van tool wisselen",
+      "confirmNo": "{{tool}} behouden"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Verbind de Jira Cloud-site van je bedrijf, zodat goedgekeurde items naar de projecten kunnen waarin je teams werken. Je autoriseert de app van het platform op de eigen pagina van Atlassian: hier wordt geen wachtwoord of token ingevoerd.",
+      "account": "Het platform handelt in Jira met de rechten van degene die autoriseert. Gebruik een account dat hiervoor is gemaakt en dat tickets kan maken in de projecten die je wilt toewijzen.",
+      "notConfigured": "De Jira-app is nog niet ingesteld voor dit platform. Vraag het aan het platformteam.",
+      "status": {
+        "active": "Verbonden",
+        "disconnected": "Niet verbonden",
+        "attention": "Vraagt aandacht"
+      },
+      "site": "Site: {{name}} ({{url}})",
+      "approvalNeeded": "Jira accepteert de autorisatie van je bedrijf niet meer. Autoriseer de verbinding opnieuw: wat op versturen wacht, blijft bewaard en gaat daarna vanzelf weg.",
+      "chooseSite": "Je autorisatie omvat meerdere Jira-sites. Kies de site waarin je teams werken.",
+      "siteLabel": "Jira-site",
+      "saveSite": "Deze site gebruiken",
+      "siteSaved": "Jira-site opgeslagen.",
+      "connect": "Jira verbinden",
+      "approveAgain": "Opnieuw autoriseren",
+      "finishing": "Verbinding afronden…",
+      "connected": "Jira verbonden. Een projectbeheerder kan nu een project aan een Jira-project toewijzen.",
+      "lastTestOk": "laatste test geslaagd: {{when}}",
+      "lastTestFailed": "laatste test mislukt: {{when}}",
+      "test": "Verbinding testen",
+      "testOk": "De verbinding werkt: {{count}} project(en) zichtbaar.",
+      "disconnect": "Verbinding verbreken",
+      "disconnected": "Verbinding verbroken. De sleutels zijn verwijderd; projecttoewijzingen en koppelingen blijven bewaard. Wil je ook de autorisatie intrekken, verwijder de app dan uit de verbonden apps van het Atlassian-account dat autoriseerde.",
+      "usage": "Aanroepen naar Jira: {{hour}} in dit uur ({{points}} punten van het uurtegoed van Jira), {{day}} in de laatste 24 uur.",
+      "usageRefused": "Hoe vaak Jira het platform in de laatste 24 uur vroeg te wachten: {{count}}. Het versturen gaat daarna vanzelf verder."
+    }
+  }
+}

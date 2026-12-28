@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Ladataan",
+    "cancel": "Peruuta",
+    "save": "Tallenna",
+    "reload": "Lataa uudelleen",
+    "close": "Sulje"
+  },
+  "errors": {
+    "loadFailed": "Jokin meni vikaan ladattaessa yrityksen tietoja. Yritä uudelleen tai vaihda yritystä.",
+    "NETWORK": "Palvelimeen ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
+    "UNKNOWN": "Jokin meni vikaan. Yritä uudelleen.",
+    "NOT_FOUND": "Projektia ei ole olemassa, tai et ole sen jäsen.",
+    "FORBIDDEN": "Sinulla ei ole oikeutta tehdä tätä.",
+    "TENANT_FORBIDDEN": "Sinulla ei ole pääsyä tähän yritykseen.",
+    "VALIDATION_FAILED": "Jotkin kentät eivät ole kelvollisia. Tarkista ne ja yritä uudelleen.",
+    "PROJECT_KEY_TAKEN": "Toinen projekti käyttää jo tätä avainta.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Projektin ylläpitäjän on oltava yrityksen aktiivinen jäsen.",
+    "NOT_IN_COMPANY": "Henkilö ei ole yrityksen aktiivinen jäsen.",
+    "LAST_PROJECT_ADMIN": "Projektilla on oltava vähintään yksi ylläpitäjä. Nimeä ensin joku toinen.",
+    "ALREADY_IN_COMPANY": "Henkilö on jo yrityksessäsi (kutsuttu, aktiivinen tai poistettu käytöstä).",
+    "SIGN_IN_SERVICE_FAILED": "Kirjautumispalvelu ei vastannut. Mitään ei tallennettu. Yritä uudelleen muutaman minuutin kuluttua.",
+    "INVITATION_EMAIL_FAILED": "Henkilö lisättiin, mutta sähköpostia ei voitu lähettää. Valitse ”Lähetä sähköposti uudelleen”.",
+    "CANNOT_CHANGE_SELF": "Et voi poistaa itseäsi käytöstä. Pyydä toista yrityksen ylläpitäjää.",
+    "STILL_INVITED": "Henkilö ei ole vielä hyväksynyt kutsua.",
+    "NOT_INVITED": "Henkilö on jo hyväksynyt kutsun.",
+    "ACCOUNT_MISMATCH": "Sähköpostiosoite kuuluu toiselle kirjautumistilille. Ota yhteyttä alustan tukeen.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Työtilisi sähköpostitoimialuetta ei ole sallittu yrityksen Microsoft-kirjautumisessa. Kysy yrityksesi ylläpitäjältä.",
+    "DOMAIN_TAKEN": "Toimialue {{domain}} on jo toisen yrityksen käytössä. Ota yhteyttä alustan tukeen, jos se on teidän.",
+    "ENTRA_SETUP_FAILED": "Kirjautumispalvelu ei voinut määrittää Microsoft-kirjautumista. Tarkista hakemistotunnus ja yritä uudelleen. Mitään ei tallennettu.",
+    "ACCOUNT_LINK_REFUSED": "Sähköpostiosoite on jo liitetty toiseen kirjautumistiliin. Ota yhteyttä alustan tukeen.",
+    "DRAFT_CHANGED": "Joku toinen on tallentanut luonnoksen sen jälkeen, kun avasit sen. Lataa uudelleen nähdäksesi muutokset; omat tallentamattomat muutoksesi menetetään.",
+    "NOT_AN_EDITOR": "Vain omistaja ja osallistujat voivat muuttaa tätä luonnosta.",
+    "NOT_EDITABLE": "Tätä versiota ei voi enää muuttaa.",
+    "FORM_NOT_AVAILABLE": "Tämän tyyppistä kohdetta ei voi vielä luoda.",
+    "UNKNOWN_LIST": "Luetteloa ei ole olemassa.",
+    "FILE_TOO_LARGE": "Tiedosto on yli 25 Mt. Jaa sen sijaan linkki.",
+    "FILE_MISSING": "Valitse ladattava tiedosto.",
+    "FILE_STORE_FAILED": "Tiedostoa ei voitu tallentaa. Yritä uudelleen muutaman minuutin kuluttua.",
+    "FILE_NOT_CLEAN": "Tiedostoa ei voi vielä avata: se ei ole läpäissyt haittaohjelmatarkistusta.",
+    "MOVE_NOT_ALLOWED": "Vaihe ei ole mahdollinen kohteen nykyisessä tilassa. Lataa uudelleen nähdäksesi, missä se on.",
+    "OWNER_ONLY": "Vain kohteen omistaja voi tehdä tämän.",
+    "CHECKS_FAILED": "Korjaa luetellut ongelmat ennen lähettämistä.",
+    "CHECKS_WARNINGS": "Lue varoitukset ja lähetä sitten silti, jos haluat.",
+    "RESOLVE_THREAD_START": "Ratkaise keskusteluketjun ensimmäinen kommentti.",
+    "NO_ELIGIBLE_APPROVER": "Kukaan ei voi vielä hyväksyä tätä kohdetta. Katso alta ”Keneltä pyydetään hyväksyntä”.",
+    "NO_APPROVAL_RULES": "Yritykselläsi ei ole vielä hyväksymissääntöjä. Ota yhteyttä tukeen.",
+    "STAGE_NEEDS_APPROVER": "Jokaisella vaiheella on oltava vähintään yksi hyväksyjä.",
+    "NOTHING_TO_PUBLISH": "Luonnos on sama kuin voimassa olevat säännöt: julkaistavaa ei ole.",
+    "NO_DRAFT": "Julkaisemattomia muutoksia ei ole.",
+    "NOT_A_MEMBER": "Henkilö ei ole yrityksen aktiivinen jäsen.",
+    "NOT_AN_APPROVER": "Sinulta ei ole pyydetty tämän version hyväksyntää.",
+    "REASON_REQUIRED": "Yrityksesi vaatii tälle päätökselle perustelun.",
+    "NOT_OPEN_FOR_INPUT": "Katselmoijia voi kutsua vain, kun kohdetta kirjoitetaan tai katselmoidaan.",
+    "CANNOT_INVITE_SELF": "Et voi kutsua itseäsi.",
+    "CANNOT_COMMENT": "Henkilön rooli ei anna oikeutta kommentoida tässä vaiheessa.",
+    "ALREADY_INVITED": "Henkilö on jo kutsuttu.",
+    "NO_PARENT_STAGE": "Tämän tyyppinen kohde ei perustu toiseen kohteeseen.",
+    "WRONG_PARENT_STAGE": "Kohde ei voi perustua siihen kohteeseen.",
+    "ALREADY_LINKED": "Kohde on jo linkitetty työkohteeseen.",
+    "RISK_ONLY": "Todennäköisyys, vaikutus ja lieventäminen koskevat vain riskejä.",
+    "SAME_ITEM": "Kohdetta ei voi linkittää itseensä.",
+    "NO_APPROVED_VERSION": "Kohteella ei ole vielä hyväksyttyä versiota. Poista valinta kohdasta ”Vain hyväksytyt versiot”, jos haluat viedä uusimman version.",
+    "AI_OFF": "Tekoäly on poissa käytöstä yrityksessä. Yrityksen ylläpitäjä voi ottaa sen käyttöön Asetuksissa.",
+    "AI_OFF_FOR_PROJECT": "Tekoäly on poissa käytöstä projektissa.",
+    "AI_NOT_CONFIGURED": "Alustalle ei ole vielä määritetty tekoälyn tarjoajaa.",
+    "AI_TERMS_NOT_ACCEPTED": "Lue ja hyväksy ensin tarjoajan nykyiset tietojenkäsittelyehdot.",
+    "AI_REJECTED_KEY": "Tekoälyn tarjoaja ei hyväksynyt alustan avainta. Pyydä alustatiimiä tarkistamaan se.",
+    "AI_RATE_LIMITED": "Tekoälyn tarjoaja on varattu. Yritä uudelleen minuutin kuluttua.",
+    "AI_TIMEOUT": "Tekoälyn tarjoaja ei vastannut ajoissa. Yritä uudelleen.",
+    "AI_UNREACHABLE": "Tekoälyn tarjoajaan ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
+    "AI_PROVIDER_ERROR": "Tekoälyn tarjoaja ei voinut vastata. Yritä myöhemmin uudelleen.",
+    "AI_LIMIT_REACHED": "Yrityksen tämän kuukauden tekoälybudjetti on käytetty, joten tekoäly on tauolla ensi kuun 1. päivään asti. Yrityksen ylläpitäjä voi nostaa rajaa Asetuksissa.",
+    "AI_SERVICE_REFUSED": "Tekoälypalvelu ei voi suorittaa toimintoja alustalla.",
+    "NO_APPROVED_PARENT": "Tekoäly luonnostelee vain hyväksyttyjen yläkohteiden pohjalta. Linkitä ensin hyväksytty yläkohde.",
+    "NOTHING_TO_DRAFT": "Kaikissa tekstikentissä on jo tekstiä. Valitse uudelleen luonnosteltava kenttä.",
+    "NOT_DRAFTABLE": "Tekoäly voi luonnostella vain tekstikenttiä.",
+    "NOT_IMPROVABLE": "Tekoäly voi parantaa vain tekstikenttää.",
+    "AI_UNREADABLE_ANSWER": "Tekoäly vastasi muodossa, jota alusta ei voinut käyttää. Yritä uudelleen.",
+    "AI_REFUSED": "Tekoälyn tarjoaja hylkäsi tämän pyynnön.",
+    "ALREADY_DECIDED": "Ehdotuksesta on jo päätetty.",
+    "SUGGESTION_OUTDATED": "Kohteesta on tullut uusi versio ehdotuksen jälkeen. Kysy uudelleen.",
+    "NOT_IN_SUGGESTION": "Kenttä ei kuulu tähän ehdotukseen.",
+    "UNKNOWN_FIELD": "Tässä lomakkeessa ei ole sellaista kenttää.",
+    "NO_OPEN_COMMENTS": "Avoimia kommentteja tiivistettäväksi ei ole.",
+    "FINDING_CLOSED": "Huomio on jo ohitettu tai korvattu uudemmalla tarkistuksella.",
+    "SAME_LANGUAGE": "Kohde on jo tällä kielellä.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Roolisi ei voi käyttää tätä luovutustapaa.",
+    "GITHUB_NOT_CONNECTED": "Yrityksesi ei ole vielä yhdistänyt GitHubia.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps ei hyväksynyt kirjautumista. Tarkista tunnukset ja salaisuus sekä se, että sovellus on organisaation käyttäjä.",
+    "ADO_NO_ACCESS": "Yhteydellä ei ole pääsyä tähän Azure DevOpsissa. Pyydä sitä Azure DevOps -ylläpitäjältänne.",
+    "ADO_NOT_FOUND": "Ei löytynyt Azure DevOpsista.",
+    "ADO_UNREACHABLE": "Azure DevOpsiin ei saatu yhteyttä. Yritä hetken kuluttua uudelleen.",
+    "ADO_ERROR": "Azure DevOps vastasi virheellä. Yritä hetken kuluttua uudelleen.",
+    "NOT_CONNECTED": "Projektityökalua ei ole yhdistetty.",
+    "SECRET_MISSING": "Tallennettua salaisuutta ei löytynyt. Syötä se uudelleen yrityksen asetuksissa.",
+    "SECRET_STORE_NOT_CONFIGURED": "Avainholvia ei ole määritetty tässä asennuksessa.",
+    "MAPPING_REQUIRED": "Prosessi on mukautettu: kohdista ensin jokainen tyyppi ja jokainen kenttä.",
+    "MAPPING_INVALID": "Kohdistuksessa on ongelmia: katso taulukon merkinnät.",
+    "SYNC_NOT_FAILED": "Vain epäonnistuneen synkronoinnin voi yrittää uudelleen tai merkitä ratkaistuksi.",
+    "SYNC_ALREADY_WAITING": "Sama synkronointi odottaa jo vuoroaan.",
+    "PROPOSAL_CLOSED": "Muutos on jo käsitelty.",
+    "NOT_A_DRAFT": "Avaa kohde ensin uudelleen: muutos menee silloin uuteen luonnokseen.",
+    "STAGE_NOT_SYNCED": "Tämän vaiheen kohteita ei lähetetä projektityökaluun.",
+    "GITHUB_NOT_CONFIGURED": "GitHub-sovellusta ei ole vielä määritetty alustalle.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub ei hyväksynyt kirjautumista. Yritä asentaa uudelleen.",
+    "GITHUB_NO_ACCESS": "GitHub-sovelluksella ei ole pääsyä tähän.",
+    "GITHUB_NOT_FOUND": "Ei löytynyt GitHubista, tai sovellus ei näe sitä.",
+    "GITHUB_UNREACHABLE": "GitHubiin ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
+    "GITHUB_ERROR": "GitHub vastasi virheellä. Yritä myöhemmin uudelleen.",
+    "GITHUB_BUSY": "GitHub on varattu ja pyytää odottamaan. Yritä hetken kuluttua uudelleen.",
+    "GITHUB_STATE_INVALID": "Et ole aloittanut tätä GitHub-asennusta täällä. Aloita se uudelleen Asetuksista.",
+    "GITHUB_STATE_EXPIRED": "Asennus kesti liian kauan. Aloita se uudelleen Asetuksista.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "GitHub-tililläsi ei ole pääsyä tähän asennukseen.",
+    "GITHUB_INSTALLATION_IN_USE": "Asennus on jo toisen yrityksen käytössä. Asenna sovellus omaan organisaatioonne.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Sovellus ei pääse yhteen valituista repositorioista.",
+    "GITHUB_REPOSITORY_IN_USE": "Projekti käyttää vielä tätä repositoriota. Siirrä projekti ensin.",
+    "GITHUB_REPOSITORY_MISSING": "Sovellus ei enää pääse yhteen valituista repositorioista. Lisää se uudelleen GitHubissa tai poista se täältä.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Repositorio ei ole yksi yrityksen valitsemista.",
+    "GITHUB_ISSUES_OFF": "Tähän repositorioon ei voi luoda issueita. Ota ne käyttöön sen asetuksissa GitHubissa tai valitse toinen repositorio.",
+    "GITHUB_FOLDER_IN_USE": "Kansio tai sen sisällä tai yläpuolella oleva kansio on jo toisen projektin käytössä.",
+    "GITHUB_NOT_MAPPED": "Projektilla ei ole vielä GitHub-repositoriota.",
+    "GITHUB_PROMPTS_OFF": "Tekoälyohjeiden julkaiseminen on poissa käytöstä projektissa.",
+    "GITHUB_REJECTED": "GitHub hylkäsi muutoksen.",
+    "CODE_LINK_URL_INVALID": "Tämä ei ole GitHubin pull requestin tai haaran osoite.",
+    "CODE_LINK_NOT_FOUND": "GitHubissa ei ole tätä pull requestia tai haaraa (tai sovellus ei näe sitä).",
+    "CODE_LINK_EXISTS": "Tämä on jo linkitetty kohteeseen.",
+    "APPROVAL_RULES_MISSING_STAGE": "Vaiheella ei ole vielä hyväksymissääntöjä. Pyydä yrityksen ylläpitäjää julkaisemaan hyväksymissäännöt.",
+    "LINK_NOT_SAVED": "Tallenna linkki lomakkeeseen ennen sen tarkistamista.",
+    "NOT_A_TEST_STRATEGY": "Testitapauksia voi ehdottaa vain testausstrategialle.",
+    "STORY_NOT_IN_FEATURE": "Tarina ei ole ominaisuuden hyväksytty käyttäjätarina.",
+    "NO_CRITERIA": "Hyväksytyissä tarinoissa ei ole vielä hyväksymiskriteerejä, joille kirjoittaa testitapauksia.",
+    "NOT_A_TEST_RUN": "Vain QA-validoinnin voi tiivistää tällä tavalla.",
+    "NO_RESULTS": "Testiajolla ei ole vielä tuloksia.",
+    "TOOL_NOT_AVAILABLE": "Työkalua ei voi vielä yhdistää.",
+    "TOOL_NOT_CONNECTED": "Yrityksesi ei ole yhdistänyt tätä työkalua.",
+    "OTHER_TOOL_CHOSEN": "Projekti käyttää toista työkalua. Vaihda ensin projektityökalu.",
+    "CONFIRM_TOOL_CHANGE": "Projektilla on työkohteita nykyisessä työkalussaan. Vahvista vaihto ensin.",
+    "TICKET_LINKED": "Työkohde on jo linkitetty toiseen kohteeseen.",
+    "TICKET_NOT_FOUND": "Tällä numerolla ei löytynyt työkohdetta.",
+    "TICKET_WRONG_TYPE": "Työkohde ei ole tälle vaiheelle kohdistettua tyyppiä.",
+    "TICKET_OTHER_PROJECT": "Työkohde on työkalun toisessa projektissa.",
+    "TOOL_PROJECT_NOT_FOUND": "Yhteys ei näe sitä projektia.",
+    "JIRA_NOT_CONFIGURED": "Jira-sovellusta ei ole vielä määritetty alustalle.",
+    "JIRA_APPROVAL_NEEDED": "Jira tarvitsee uuden valtuutuksen. Yrityksen ylläpitäjä antaa sen yrityksen asetuksissa.",
+    "JIRA_APPROVAL_REFUSED": "Valtuutusta ei annettu Atlassianin sivulla. Aloita uudelleen, kun olet valmis.",
+    "JIRA_SIGN_IN_FAILED": "Jira ei hyväksynyt kirjautumista. Yhdistä uudelleen.",
+    "JIRA_NO_ACCESS": "Yhteyden valtuuttaneella tilillä ei ole pääsyä tähän Jirassa.",
+    "JIRA_NOT_FOUND": "Ei löytynyt Jirasta, tai yhteyden valtuuttanut tili ei näe sitä.",
+    "JIRA_BUSY": "Jira on varattu ja pyytää odottamaan. Yritä hetken kuluttua uudelleen.",
+    "JIRA_UNREACHABLE": "Jiraan ei saatu yhteyttä. Yritä hetken kuluttua uudelleen.",
+    "JIRA_ERROR": "Jira vastasi virheellä. Yritä hetken kuluttua uudelleen.",
+    "JIRA_NO_SITE": "Valtuutus ei kata yhtään Jira-sivustoa, jota alusta voisi käyttää. Valtuuta uudelleen ja valitse sivusto, jolla on Jira.",
+    "JIRA_CHOOSE_SITE": "Yrityksen ylläpitäjän on ensin valittava Jira-sivusto yrityksen asetuksissa.",
+    "JIRA_SITE_IN_USE": "Osa projekteista on vielä kohdistettu tähän asti käytettyyn Jira-sivustoon. Poista ensin nämä kohdistukset tai valtuuta kyseinen sivusto uudelleen.",
+    "JIRA_STATE_INVALID": "Et ole aloittanut yhteyttä täällä, tai olet vaihtanut yritystä sillä välin. Aloita uudelleen.",
+    "JIRA_STATE_EXPIRED": "Valtuutus kesti liian kauan. Aloita uudelleen."
+  },
+  "shell": {
+    "company": "Yritys",
+    "language": "Kieli",
+    "signIn": "Kirjaudu sisään",
+    "signOut": "Kirjaudu ulos",
+    "sections": "Osiot",
+    "projects": "Projektit",
+    "settings": "Yrityksen asetukset",
+    "audit": "Tapahtumaloki",
+    "people": "Henkilöt",
+    "approvalRules": "Hyväksymissäännöt",
+    "myWork": "Omat työt",
+    "search": "Haku",
+    "help": "Ohje"
+  },
+  "welcome": {
+    "title": "Tervetuloa",
+    "body": "Kirjaudu sisään yritystililläsi nähdäksesi projektisi.",
+    "unavailable": "Kirjautumispalveluun ei juuri nyt saada yhteyttä. Yritä uudelleen muutaman minuutin kuluttua.",
+    "workTitle": "Tai kirjaudu sisään työtililläsi",
+    "workEmail": "Työsähköposti",
+    "workContinue": "Jatka",
+    "workUnknown": "Yrityksesi ei käytä Microsoft-kirjautumista täällä. Käytä yllä olevaa Kirjaudu sisään -painiketta."
+  },
+  "home": {
+    "projectsTitle": "Projektit: {{company}}",
+    "noProjects": "Ei vielä projekteja. Yrityksesi ylläpitäjä voi luoda ensimmäisen.",
+    "chooseCompany": "Valitse yritys sivun yläosasta nähdäksesi sen projektit.",
+    "noCompanyTitle": "Et kuulu vielä mihinkään yritykseen",
+    "noCompanyBody": "Pyydä yrityksesi ylläpitäjää kutsumaan sinut ja kirjaudu sitten uudelleen sisään.",
+    "noProjectsAdmin": "Ei vielä projekteja. Luo ensimmäinen.",
+    "supportAccess": "Tukikäyttö: vain luku, ja jokainen avaamasi sivu kirjataan yrityksen tapahtumalokiin.",
+    "notMember": "Ei jäsen (näkyy, koska olet yrityksen ylläpitäjä)"
+  },
+  "projects": {
+    "back": "Kaikki projektit",
+    "new": {
+      "button": "Uusi projekti",
+      "title": "Uusi projekti",
+      "name": "Projektin nimi",
+      "key": "Avain",
+      "keyHint": "2–10 isoa kirjainta tai numeroa, ensimmäisenä kirjain, esimerkiksi MOB",
+      "projectAdmin": "Projektin ylläpitäjä",
+      "projectAdminHint": "Hallitsee projektin jäseniä ja heidän roolejaan",
+      "create": "Luo projekti"
+    },
+    "language": "Vientikieli",
+    "languageAuto": "Jokaisen oma kieli",
+    "languageSaved": "Tallennettu",
+    "languageHint": "Asiakirjat viedään tällä kielellä, ellei henkilö valitse toista."
+  },
+  "members": {
+    "title": "Jäsenet",
+    "add": "Lisää jäsen",
+    "addTitle": "Lisää jäsen",
+    "editTitle": "Roolit: {{name}}",
+    "person": "Henkilö",
+    "roles": "Roolit",
+    "projectAdmin": "Projektin ylläpitäjä",
+    "projectAdminHint": "Voi lisätä ja poistaa jäseniä ja muuttaa heidän roolejaan. Ei anna oikeuksia itse kohteisiin.",
+    "noRole": "Ei vielä roolia",
+    "actions": "Toiminnot",
+    "edit": "Muuta rooleja",
+    "remove": "Poista"
+  },
+  "roles": {
+    "requester": {
+      "name": "Tilaaja",
+      "help": "Lähettää liiketoimintatarpeita ja seuraa niitä"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Tulokset, prioriteetit, laajuus ja hyväksyntä"
+    },
+    "sponsor": {
+      "name": "Sponsori",
+      "help": "Rahoittaa työn; vastaa liiketoimintaperusteesta"
+    },
+    "business_analyst": {
+      "name": "Liiketoiminta-analyytikko",
+      "help": "Toiminnalliset vaatimukset, liiketoimintasäännöt, käyttäjätarinat"
+    },
+    "solution_architect": {
+      "name": "Ratkaisuarkkitehti",
+      "help": "Arkkitehtuuri, integraatiot, rajoitteet"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Toimituspäällikkö",
+      "help": "Ohjaa prosessia ja seuraa esteitä"
+    },
+    "ux_designer": {
+      "name": "UX/UI-suunnittelija",
+      "help": "Käyttäjäpolut, rautalankamallit, suunnittelu"
+    },
+    "tech_lead": {
+      "name": "Tekninen vetäjä",
+      "help": "Toteutustapa ja standardit"
+    },
+    "developer": {
+      "name": "Kehittäjä",
+      "help": "Toteuttaa ja kirjaa näytöt"
+    },
+    "qa_engineer": {
+      "name": "QA-insinööri",
+      "help": "Testausstrategia, testitapaukset, tulokset"
+    },
+    "devops_engineer": {
+      "name": "DevOps-insinööri",
+      "help": "Ympäristöt, putket, ylläpito"
+    },
+    "stakeholder": {
+      "name": "Sidosryhmän edustaja / Katselmoija",
+      "help": "Antaa palautetta ja kirjaa päätöksiä"
+    },
+    "release_owner": {
+      "name": "Julkaisupäällikkö",
+      "help": "Julkaisun valmistelu ja päättäminen"
+    }
+  },
+  "languages": {
+    "en": "Englanti (Britannia)",
+    "en_US": "Englanti (USA)",
+    "zh_Hans": "Kiina (yksinkertaistettu)",
+    "zh_Hant": "Kiina (perinteinen)",
+    "cs": "Tšekki",
+    "da": "Tanska",
+    "nl": "Hollanti",
+    "fi": "Suomi",
+    "fr": "Ranska",
+    "de": "Saksa",
+    "hu": "Unkari",
+    "it": "Italia",
+    "ja": "Japani",
+    "ko": "Korea",
+    "nb": "Norja",
+    "pl": "Puola",
+    "pt_BR": "Portugali (Brasilia)",
+    "ru": "Venäjä",
+    "es": "Espanja",
+    "sv": "Ruotsi",
+    "tr": "Turkki",
+    "ar": "Arabia"
+  },
+  "settings": {
+    "title": "Yrityksen asetukset",
+    "productName": "Tuotteen nimi",
+    "productNameHint": "Näkyy sivun yläosassa ja selaimen välilehdessä kaikille yrityksessäsi",
+    "logoUrl": "Logon linkki",
+    "logoUrlHint": "https-linkki logonne kuvaan. Jätä tyhjäksi, jos logoa ei ole.",
+    "defaultLanguage": "Oletuskieli",
+    "defaultLanguageHint": "Käytetään henkilöille, jotka eivät ole vielä valinneet kieltä",
+    "saved": "Asetukset tallennettu."
+  },
+  "audit": {
+    "title": "Tapahtumaloki",
+    "intro": "Jokainen muutos ja jokainen estetty yritys yrityksessäsi. Tapahtumia ei voi koskaan muuttaa eikä poistaa.",
+    "person": "Henkilö",
+    "anyone": "Kuka tahansa",
+    "recordType": "Tietue",
+    "anything": "Mikä tahansa tietue",
+    "from": "Alkaen",
+    "to": "Päättyen",
+    "apply": "Käytä suodattimia",
+    "when": "Milloin",
+    "what": "Mitä tapahtui",
+    "record": "Tietue",
+    "system": "Alusta (käyttöönottokomentosarja)",
+    "empty": "Suodattimia vastaavia tapahtumia ei ole.",
+    "more": "Näytä lisää",
+    "outcomes": {
+      "denied": "estetty",
+      "failure": "epäonnistui",
+      "success": "valmis"
+    },
+    "actions": {
+      "tenant_created": "Yritys luotu",
+      "tenant_settings_changed": "Yrityksen asetuksia muutettu",
+      "project_created": "Projekti luotu",
+      "project_member_added": "Jäsen lisätty projektiin",
+      "project_member_changed": "Jäsenen rooleja muutettu",
+      "project_member_removed": "Jäsen poistettu projektista",
+      "permission_denied": "Toiminto estetty",
+      "support_access_opened": "Tukikäyttö avattu",
+      "support_access_closed": "Tukikäyttö suljettu",
+      "support_view": "Tuki katseli sivua",
+      "person_invited": "Henkilö kutsuttu",
+      "person_invitation_resent": "Kutsu lähetetty uudelleen",
+      "person_joined": "Henkilö hyväksyi kutsun",
+      "person_deactivated": "Henkilö poistettu käytöstä",
+      "person_reactivated": "Henkilö otettu takaisin käyttöön",
+      "sso_saved": "Microsoft-kirjautuminen tallennettu",
+      "sso_removed": "Microsoft-kirjautumisen yhteys katkaistu",
+      "person_joined_via_sso": "Henkilö liittyi Microsoft-kirjautumisella",
+      "item_created": "Kohde luotu",
+      "item_draft_saved": "Luonnos tallennettu",
+      "list_changed": "Yrityksen luetteloa muutettu",
+      "file_uploaded": "Tiedosto ladattu",
+      "file_opened": "Tiedosto avattu",
+      "item_submitted": "Kohde lähetetty",
+      "item_withdrawn": "Kohde vedetty pois katselmoinnista",
+      "item_approved": "Kohde hyväksytty",
+      "item_changes_requested": "Muutoksia pyydetty",
+      "item_rejected": "Kohde hylätty",
+      "item_reopened": "Kohde avattu uudelleen",
+      "item_superseded": "Versio korvattu",
+      "item_blocked": "Kohde merkitty estyneeksi",
+      "item_unblocked": "Este poistettu",
+      "comment_added": "Kommentti lisätty",
+      "comment_resolved": "Kommentti ratkaistu",
+      "comment_reopened": "Kommentti avattu uudelleen",
+      "approval_rules_draft_started": "Hyväksymissääntöjen muokkaus aloitettu",
+      "approval_rules_stage_saved": "Hyväksymissääntöjen vaihetta muutettu",
+      "approval_rules_stage_reset": "Hyväksymissääntöjen vaihe palautettu oletukseen",
+      "approval_rules_stages_added": "Uudet elinkaaren vaiheet lisätty hyväksymissääntöjen luonnokseen",
+      "approval_rules_published": "Uudet hyväksymissäännöt julkaistu",
+      "approval_rules_draft_discarded": "Julkaisemattomat hyväksymissäännöt hylätty",
+      "review_decided": "Katselmointipäätös tehty",
+      "review_reviewer_invited": "Katselmoija kutsuttu",
+      "record_created": "Riski, riippuvuus tai päätös kirjattu",
+      "record_updated": "Riskiä, riippuvuutta tai päätöstä muutettu",
+      "record_closed": "Riski, riippuvuus tai päätös suljettu",
+      "record_linked": "Riski, riippuvuus tai päätös linkitetty kohteeseen",
+      "record_unlinked": "Riskin, riippuvuuden tai päätöksen linkitys kohteeseen poistettu",
+      "item_link_added": "Kaksi kohdetta linkitetty",
+      "item_link_removed": "Kahden kohteen välinen linkki poistettu",
+      "export_created": "Kohde tai vaihe viety Markdown-muodossa",
+      "project_settings_changed": "Projektin asetuksia muutettu",
+      "tenant_ai_switched": "Tekoäly otettu käyttöön tai pois käytöstä yrityksessä",
+      "project_ai_switched": "Tekoäly otettu käyttöön tai pois käytöstä projektissa",
+      "tenant_ai_limit_changed": "Tekoälyn kuukausirajaa muutettu",
+      "tenant_ai_style_changed": "Tekoälyn kirjoitustyyliä muutettu",
+      "ai_suggestion_decided": "Tekoälyehdotuksesta päätetty",
+      "ai_finding_dismissed": "Tekoälyn huomio ohitettu",
+      "agent_handoff_created": "Luovutuspaketti luotu",
+      "tenant_handoff_roles_changed": "Luovutusrooleja muutettu",
+      "integration_connected": "{{tool}} yhdistetty",
+      "integration_updated": "Yhteyttä muutettu: {{tool}}",
+      "integration_tested": "Yhteys testattu: {{tool}}",
+      "integration_disconnected": "Yhteys katkaistu: {{tool}}",
+      "project_ado_mapped": "Projekti kohdistettu Azure DevOpsiin",
+      "project_ado_unmapped": "Kohdistus Azure DevOpsiin poistettu",
+      "sync_job_failed": "Synkronointi epäonnistui",
+      "sync_job_retried": "Synkronointia yritetty uudelleen",
+      "sync_job_resolved": "Synkronointivirhe ratkaistu käsin",
+      "item_sent_to_ado": "Lähetetty Azure DevOpsiin",
+      "item_updated_in_ado": "Päivitetty Azure DevOpsissa",
+      "project_ado_backfill": "Hyväksytyt kohteet lähetetty Azure DevOpsiin",
+      "ado_proposal_opened": "Hyväksyttyä sisältöä muokattu Azure DevOpsissa",
+      "ado_proposal_applied": "Uusi versio aloitettu Azure DevOpsissa tehdystä muokkauksesta",
+      "ado_proposal_kept_approved": "Hyväksytty teksti säilytetty Azure DevOpsin muokkauksesta huolimatta",
+      "item_linked_to_ado": "Linkitetty työkohteeseen Azure DevOpsissa",
+      "integration_repositories_chosen": "Repositoriot valittu",
+      "project_github_mapped": "Projektin GitHub-kansio asetettu",
+      "project_github_unmapped": "Projektin GitHub-kansio poistettu",
+      "integration_publish_method_changed": "GitHub-julkaisutapaa muutettu",
+      "item_published_to_github": "Julkaistu GitHubissa",
+      "project_prompts_published_to_github": "Tekoälyohjeet julkaistu GitHubissa",
+      "project_github_publish_all": "Hyväksytyt kohteet asetettu jonoon GitHubia varten",
+      "item_code_linked": "Koodia linkitetty kohteeseen",
+      "item_code_unlinked": "Koodilinkki poistettu kohteesta",
+      "project_code_repositories_changed": "Koodirepositorioita muutettu",
+      "project_read_from_ado": "Taulu luettu Azure DevOpsista",
+      "tenant_branch_pattern_changed": "Haaran nimen mallia muutettu",
+      "ado_task_removed": "Tehtävä merkitty poistetuksi Azure DevOpsissa",
+      "plan_tasks_sent_to_ado": "Kehityssuunnitelman tehtävät lähetetty Azure DevOpsiin",
+      "qa_validation_defects_sent_to_ado": "QA-virheet lähetetty Azure DevOpsiin",
+      "release_items_marked": "Kohteet merkitty julkaistuiksi",
+      "release_github_draft_created": "Julkaisuluonnos luotu GitHubiin",
+      "release_tagged_in_ado": "Julkaistut kohteet merkitty tunnisteella Azure DevOpsissa",
+      "project_tool_chosen": "Projektityökalua vaihdettu",
+      "item_sent_to_tool": "Lähetetty työkaluun {{tool}}",
+      "item_updated_in_tool": "Päivitetty työkalussa {{tool}}",
+      "item_linked_to_ticket": "Linkitetty työkohteeseen työkalussa {{tool}}",
+      "project_tool_mapped": "Projekti kohdistettu työkaluun {{tool}}",
+      "project_tool_unmapped": "Kohdistus työkaluun {{tool}} poistettu",
+      "project_tool_backfill": "Hyväksytyt kohteet lähetetty työkaluun {{tool}}",
+      "project_read_from_tool": "Taulu luettu työkalusta {{tool}}",
+      "ticket_proposal_opened": "Hyväksyttyä sisältöä muokattu työkalussa {{tool}}",
+      "ticket_proposal_applied": "Uusi versio aloitettu työkalussa {{tool}} tehdystä muokkauksesta",
+      "ticket_proposal_kept_approved": "Hyväksytty teksti säilytetty työkalun {{tool}} muokkauksesta huolimatta",
+      "task_ticket_removed": "Tehtävä merkitty poistetuksi työkalussa {{tool}}",
+      "plan_tasks_sent_to_tool": "Kehityssuunnitelman tehtävät lähetetty työkaluun {{tool}}",
+      "qa_validation_defects_sent_to_tool": "QA-virheet lähetetty työkaluun {{tool}}",
+      "release_tagged_in_tool": "Julkaistut kohteet merkitty tunnisteella työkalussa {{tool}}",
+      "integration_approval_needed": "{{tool}} tarvitsee uuden valtuutuksen"
+    },
+    "recordTypes": {
+      "Tenant": "Yritys",
+      "TenantSettings": "Yrityksen asetukset",
+      "Project": "Projekti",
+      "ProjectMembership": "Projektin jäsenyys",
+      "SupportAccessGrant": "Tukikäyttö",
+      "Route": "Sivu",
+      "TenantMembership": "Yrityksen jäsenyys",
+      "SsoConnection": "Microsoft-kirjautuminen",
+      "Item": "Kohde",
+      "TenantList": "Yrityksen luettelo",
+      "ItemFile": "Tiedosto",
+      "Comment": "Kommentti",
+      "ApprovalRuleSet": "Hyväksymissäännöt",
+      "ProjectRecord": "Riski, riippuvuus tai päätös",
+      "Export": "Vienti",
+      "AiSuggestion": "Tekoälyehdotus",
+      "AiFinding": "Tekoälyn huomio",
+      "AgentHandoff": "Luovutuspaketti",
+      "IntegrationConnection": "Integraatioyhteys",
+      "SyncJob": "Synkronointityö"
+    }
+  },
+  "people": {
+    "title": "Henkilöt",
+    "intro": "Kaikki, jotka voivat käyttää alustaa yrityksessäsi. Käytöstä poistetut henkilöt menettävät pääsyn heti.",
+    "status": "Tila",
+    "tenantAdmin": "Yrityksen ylläpitäjä",
+    "statuses": {
+      "invited": "Kutsuttu",
+      "active": "Aktiivinen",
+      "deactivated": "Poistettu käytöstä"
+    },
+    "resend": "Lähetä sähköposti uudelleen",
+    "deactivate": "Poista käytöstä",
+    "reactivate": "Ota takaisin käyttöön",
+    "resent": "Kutsu lähetetty uudelleen.",
+    "deactivated": "Poistettu käytöstä. Henkilö ei voi enää käyttää yrityksesi projekteja.",
+    "reactivated": "Otettu takaisin käyttöön.",
+    "invite": {
+      "button": "Kutsu henkilö",
+      "title": "Kutsu henkilö",
+      "intro": "Henkilö saa sähköpostin, jossa on linkki salasanan valitsemiseen. Linkki toimii 7 päivää.",
+      "email": "Työsähköposti",
+      "emailInvalid": "Anna kelvollinen sähköpostiosoite.",
+      "name": "Koko nimi",
+      "language": "Sähköpostin kieli",
+      "languageHint": "Myös henkilön ensimmäinen kieli alustalla",
+      "tenantAdminHint": "Yrityksen ylläpitäjät hallitsevat henkilöitä, projekteja, asetuksia ja tapahtumalokia.",
+      "send": "Lähetä kutsu",
+      "sent": "Kutsu lähetetty."
+    }
+  },
+  "sso": {
+    "title": "Microsoft-kirjautuminen (Entra ID)",
+    "intro": "Anna henkilöstön kirjautua Microsoft-työtilillään. Kaikki, joiden sähköpostiosoite on toimialueillanne, liittyvät yritykseen jäseninä ilman projektirooleja, kunnes projektin ylläpitäjä lisää heidät.",
+    "status": "Tila",
+    "connected": "yhdistetty: {{domains}}",
+    "notConnected": "ei yhdistetty",
+    "step1": "Rekisteröi sovellus Microsoft Entra -hallintakeskuksessa (yksi vuokraaja).",
+    "step2": "Lisää sovellukseen tämä verkon uudelleenohjaus-URI:",
+    "step3": "Luo asiakassalaisuus ja kopioi sitten hakemistotunnus, sovellustunnus ja salaisuus alle.",
+    "directoryId": "Hakemistotunnus (vuokraaja)",
+    "directoryIdHint": "Sovelluksen yleiskatsaussivulla Entrassa",
+    "clientId": "Sovellustunnus (asiakas)",
+    "clientIdHint": "Sovelluksen yleiskatsaussivulla Entrassa",
+    "clientSecret": "Asiakassalaisuus",
+    "clientSecretHint": "Salaisuuden arvo Entrasta. Sitä ei näytetä täällä enää koskaan.",
+    "clientSecretKeep": "Jätä tyhjäksi, jos haluat säilyttää nykyisen salaisuuden.",
+    "domains": "Sähköpostitoimialueet",
+    "domainsHint": "Yrityksen sähköpostitoimialueet pilkuilla eroteltuina. Julkiset toimialueet, kuten gmail.com, hylätään.",
+    "connect": "Yhdistä",
+    "update": "Tallenna muutokset",
+    "remove": "Katkaise yhteys",
+    "saved": "Microsoft-kirjautuminen tallennettu.",
+    "removed": "Microsoft-kirjautumisen yhteys katkaistu. Henkilöstö käyttää nyt alustan salasanaa."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Liiketoimintatarve",
+      "fields": {
+        "description": {
+          "label": "Kuvaus",
+          "help": "Mitä pyydetään, muutamalla virkkeellä.",
+          "example": "Antaa uusien asiakkaiden avata käyttötili mobiilisovelluksessa käymättä konttorissa."
+        },
+        "problem": {
+          "label": "Liiketoimintaongelma tai mahdollisuus",
+          "help": "Miksi tämä on tärkeää nyt. Vähintään 50 merkkiä: ”katso liite” ei riitä.",
+          "example": "Asiakkaat odottavat konttoriaikaa keskimäärin 9 päivää; 30 % luopuu ennen tilin avaamista."
+        },
+        "current_situation": {
+          "label": "Nykytilanne",
+          "help": "Miten asia toimii tänään ja mitä se maksaa.",
+          "example": "Tilit avataan konttorissa paperilomakkeilla; jokainen avaus vie 45 minuuttia neuvojan aikaa."
+        },
+        "desired_outcome": {
+          "label": "Tavoiteltu tulos",
+          "help": "Mikä on totta, kun tämä on tehty. Luku auttaa katselmoijia.",
+          "example": "80 % uusista tileistä avataan sovelluksessa alle 10 minuutissa ensi vuoden loppuun mennessä."
+        },
+        "success_measures": {
+          "label": "Onnistumisen mittarit",
+          "help": "Yksi rivi mittaria kohden.",
+          "columns": {
+            "measure": "Mittari",
+            "today": "Tänään",
+            "target": "Tavoite",
+            "by_when": "Mihin mennessä"
+          },
+          "example": "Sovelluksessa avatut tilit | 0 % | 80 % | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Liiketoiminta-arvo ja hyödyt",
+          "help": "Mitä yritys saa: rahaa, aikaa, vähemmän riskiä, asiakastyytyväisyyttä.",
+          "example": "Noin 20 000 säästettyä neuvojan työtuntia vuodessa ja vähemmän menetettyjä asiakkaita."
+        },
+        "benefit_types": {
+          "label": "Hyödyn tyyppi",
+          "help": "Valitse kaikki soveltuvat hyödyn tyypit."
+        },
+        "impacted_groups": {
+          "label": "Kohdekäyttäjät tai ryhmät, joihin tämä vaikuttaa",
+          "help": "Vähintään yksi ryhmä.",
+          "columns": {
+            "group": "Ryhmä",
+            "how_affected": "Miten tämä vaikuttaa heihin",
+            "rough_size": "Arvioitu koko"
+          },
+          "example": "Uudet yksityisasiakkaat | Avaavat tilin itse | 40 000 vuodessa"
+        },
+        "in_scope": {
+          "label": "Laajuuteen kuuluu",
+          "help": "Vähintään yksi kohta.",
+          "example": "Ranskassa asuvien aikuisten käyttötilit"
+        },
+        "out_of_scope": {
+          "label": "Laajuuteen ei kuulu",
+          "help": "Mitä tarve ei kata, jotta myöhemmin ei tule yllätyksiä.",
+          "example": "Yritystilit"
+        },
+        "constraints": {
+          "label": "Rajoitteet",
+          "help": "Rajat, joita ratkaisun on noudatettava: laki, budjetti, päivämäärät, järjestelmät.",
+          "example": "Henkilöllisyyden tarkistuksissa on noudatettava rahanpesun vastaisia sääntöjä"
+        },
+        "assumptions": {
+          "label": "Oletukset",
+          "help": "Mitä pidät totena mutta et ole vielä tarkistanut.",
+          "example": "Useimmilla asiakkailla on voimassa oleva henkilötodistus ja kamerapuhelin"
+        },
+        "urgency": {
+          "label": "Kiireellisyys",
+          "help": "Kuinka pian tätä tarvitaan. Korkea tai kriittinen vaatii perustelun."
+        },
+        "urgency_reason": {
+          "label": "Kiireellisyyden perustelu",
+          "help": "Tarvitaan, kun kiireellisyys on korkea tai kriittinen.",
+          "example": "Kilpailija julkaisee saman palvelun maaliskuussa."
+        },
+        "requested_by": {
+          "label": "Toivottu määräaika",
+          "help": "Päivä, johon mennessä liiketoiminta haluaisi tuloksen."
+        },
+        "requester": {
+          "label": "Pyytävä sidosryhmän edustaja",
+          "help": "Henkilö, joka pyytää työtä."
+        },
+        "business_owner": {
+          "label": "Liiketoiminnan omistaja",
+          "help": "Henkilö, joka vastaa tuloksesta liiketoiminnassa."
+        },
+        "sponsor": {
+          "label": "Sponsori",
+          "help": "Vapaaehtoinen täällä; pakollinen epicissä."
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Liiketoimintatarve kertoo, mitä liiketoiminta tarvitsee ja miksi, ennen kuin kukaan päättää, miten se rakennetaan.",
+        "writer": "Tilaaja tai Product Owner kirjoittaa sen.",
+        "approver": "Product Owner hyväksyy sen oletussääntöjen mukaan; yrityksesi voi määrittää muita.",
+        "tips": "Kuvaa ongelma, älä ratkaisua. Anna lukuja: kuinka monta ihmistä, kuinka paljon aikaa tai rahaa. Kerro, mikä ei kuulu laajuuteen.",
+        "next": "Kun se on hyväksytty, Product Owner tekee siitä epicin."
+      }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Lähtökohtana olevat liiketoimintatarpeet",
+          "help": "Vähintään yksi hyväksytty liiketoimintatarve."
+        },
+        "objective": {
+          "label": "Tarkoitus",
+          "help": "Mitä epicin pitää saavuttaa.",
+          "example": "Tarjota täysin digitaalinen tilin avaus mobiilisovelluksessa."
+        },
+        "business_outcome": {
+          "label": "Liiketoimintatulos",
+          "help": "Muutos, jonka liiketoiminta näkee.",
+          "example": "Useimmat uudet asiakkaat aloittavat ilman konttorikäyntiä."
+        },
+        "strategic_goals": {
+          "label": "Strateginen yhteys",
+          "help": "Vähintään yksi yrityksen tavoitteista."
+        },
+        "alignment_note": {
+          "label": "Miten se edistää tavoitteita",
+          "help": "Yksi tai kaksi virkettä siitä, miten epic tukee valittuja tavoitteita.",
+          "example": "Edistää tavoitetta ”Digitaalisuus ensin” siirtämällä tärkeimmän myyntipolkumme sovellukseen."
+        },
+        "in_scope": {
+          "label": "Laajuuteen kuuluu",
+          "help": "Vähintään yksi kohta.",
+          "example": "Henkilöllisyyden tarkistus, tilin määritys, ensimmäisen kortin tilaus"
+        },
+        "out_of_scope": {
+          "label": "Laajuuteen ei kuulu",
+          "help": "Mitä epic ei kata.",
+          "example": "Lainat ja säästötuotteet"
+        },
+        "expected_value": {
+          "label": "Odotettu arvo",
+          "help": "Sanallisesti; lisää summa, jos sellainen on.",
+          "example": "Pienemmät kustannukset uutta tiliä kohden ja vähemmän keskeytyneitä avauksia."
+        },
+        "expected_amount": {
+          "label": "Odotettu summa",
+          "help": "Arvio riittää; jätä tyhjäksi, jos ei tiedossa.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Valuutta",
+          "help": "Odotetun summan valuutta."
+        },
+        "success_measures": {
+          "label": "Onnistumisen mittarit",
+          "help": "Yksi rivi mittaria kohden.",
+          "columns": {
+            "measure": "Mittari",
+            "baseline": "Lähtötaso",
+            "target": "Tavoite",
+            "by_when": "Mihin mennessä"
+          },
+          "example": "Kustannus uutta tiliä kohden | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Tärkeimmät kyvykkyydet",
+          "help": "Jokaisesta kyvykkyydestä tulee yleensä yksi ominaisuus.",
+          "example": "Henkilöllisyyden tarkistus"
+        },
+        "assumptions": {
+          "label": "Oletukset",
+          "help": "Mitä pidät totena mutta et ole vielä tarkistanut.",
+          "example": "Compliance on hyväksynyt henkilöllisyyden tarkistuksen tarjoajan"
+        },
+        "stakeholders": {
+          "label": "Sidosryhmät",
+          "help": "Henkilöt tai ryhmät, joita tulos kiinnostaa, ja miksi.",
+          "columns": {
+            "who": "Henkilö tai nimi",
+            "role": "Rooli epicissä",
+            "interest": "Kiinnostuksen kohde"
+          },
+          "example": "Compliance-tiimi | Katselmoija | Rahanpesun vastaiset säännöt"
+        },
+        "sponsor": {
+          "label": "Sponsori",
+          "help": "Pakollinen. Oletuksena sponsori hyväksyy epicin."
+        },
+        "priority": {
+          "label": "Prioriteetti",
+          "help": "1 on kiireellisin, 4 vähiten kiireellinen."
+        },
+        "value_score": {
+          "label": "Arvopisteet",
+          "help": "1–100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Aloituspäivä",
+          "help": "Milloin työn odotetaan alkavan."
+        },
+        "target_date": {
+          "label": "Tavoitepäivä",
+          "help": "Milloin tuloksen pitää olla toimitettu."
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Epic on suuri työkokonaisuus, joka tuottaa yhden liiketoimintatuloksen. Se kokoaa yhteen siihen tarvittavat ominaisuudet.",
+        "writer": "Product Owner kirjoittaa sen yhden tai useamman hyväksytyn liiketoimintatarpeen pohjalta.",
+        "approver": "Sponsori hyväksyy sen oletussääntöjen mukaan.",
+        "tips": "Yhdistä se yrityksen strategisiin tavoitteisiin. Luettele kyvykkyydet: jokaisesta tulee yleensä yksi ominaisuus. Lisää onnistumisen mittarit lähtötasoineen ja tavoitteineen.",
+        "next": "Kun se on hyväksytty, sen kyvykkyydet jaetaan ominaisuuksiksi."
+      }
+    },
+    "feature": {
+      "title": "Ominaisuus",
+      "fields": {
+        "parent_epic": {
+          "label": "Yläepic",
+          "help": "Hyväksytty epic."
+        },
+        "capability": {
+          "label": "Toteutettava kyvykkyys",
+          "help": "Yksi yläepicin kyvykkyyksistä tai uusi.",
+          "example": "Henkilöllisyyden tarkistus"
+        },
+        "description": {
+          "label": "Kuvaus",
+          "help": "Mitä ominaisuus tekee, selkeästi sanottuna.",
+          "example": "Asiakas kuvaa henkilötodistuksensa ja ottaa selfien; sovellus tarkistaa, että ne vastaavat toisiaan."
+        },
+        "user_value": {
+          "label": "Arvo käyttäjille",
+          "help": "Mikä muuttuu ominaisuutta käyttäville.",
+          "example": "Henkilöllisyyden todistaminen vie kaksi minuuttia konttorikäynnin sijaan."
+        },
+        "in_scope": {
+          "label": "Laajuuteen kuuluu",
+          "help": "Vähintään yksi kohta.",
+          "example": "Ranskalaiset henkilökortit ja passit"
+        },
+        "out_of_scope": {
+          "label": "Laajuuteen ei kuulu",
+          "help": "Mitä ominaisuus ei kata.",
+          "example": "Oleskeluluvat"
+        },
+        "business_rules": {
+          "label": "Liiketoimintasäännöt",
+          "help": "Säännöt, joita ominaisuuden on noudatettava, yksi kohtaa kohden.",
+          "example": "Vanhentunut henkilötodistus hylätään"
+        },
+        "acceptance_conditions": {
+          "label": "Hyväksymisehdot",
+          "help": "Vähintään yksi: miten liiketoiminta hyväksyy ominaisuuden.",
+          "example": "9 testiasiakasta 10:stä suorittaa tarkistuksen ensimmäisellä yrittämällä"
+        },
+        "open_questions": {
+          "label": "Avoimet kysymykset",
+          "help": "Estävään kysymykseen on vastattava tai se on suljettava ennen hyväksyntää.",
+          "columns": {
+            "question": "Kysymys",
+            "asked_of": "Keneltä kysytty",
+            "answer": "Vastaus",
+            "state": "Tilanne",
+            "blocking": "Estää hyväksynnän"
+          },
+          "example": "Hyväksymmekö vahingoittuneet henkilötodistukset? | Compliance | Ei, jos kuvaa ei voi lukea | Vastattu | Ei"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Päättää laajuudesta ja hyväksyy ominaisuuden."
+        },
+        "business_analyst": {
+          "label": "Liiketoiminta-analyytikko",
+          "help": "Kirjoittaa määrittelyn ja tarinat."
+        },
+        "priority": {
+          "label": "Prioriteetti",
+          "help": "1 on kiireellisin, 4 vähiten kiireellinen."
+        },
+        "size": {
+          "label": "Koko",
+          "help": "Karkea koko: S, M, L tai XL."
+        },
+        "target_release": {
+          "label": "Kohdejulkaisu",
+          "help": "Julkaisu, johon ominaisuus on suunniteltu.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Ominaisuus on yksi käyttäjille näkyvä kyvykkyys, joka on tarpeeksi pieni toimitettavaksi yhdessä julkaisussa.",
+        "writer": "Product Owner tai liiketoiminta-analyytikko kirjoittaa sen hyväksytyn epicin pohjalta.",
+        "approver": "Product Owner hyväksyy sen oletussääntöjen mukaan (sponsori, jos Product Owner on kirjoittanut sen).",
+        "tips": "Kerro, mikä muuttuu käyttäjille. Kirjoita hyväksymisehdot, jotka liiketoiminta voi tarkistaa. Sulje estävät kysymykset ennen lähettämistä.",
+        "next": "Kun se on hyväksytty, liiketoiminta-analyytikko kirjoittaa sen toiminnallisen määrittelyn ja käyttäjätarinat."
+      }
+    },
+    "functional_spec": {
+      "title": "Toiminnallinen määrittely",
+      "fields": {
+        "features": {
+          "label": "Katettavat ominaisuudet",
+          "help": "Yksi tai useampi hyväksytty ominaisuus."
+        },
+        "context": {
+          "label": "Tausta ja tarkoitus",
+          "help": "Miksi määrittely on olemassa ja mitä se kattaa.",
+          "example": "Kuvaa henkilöllisyyden tarkistuksen tilin mobiiliavauksessa ominaisuudelle FE-0001."
+        },
+        "actors": {
+          "label": "Toimijat",
+          "help": "Kaikki osallistuvat henkilöt ja järjestelmät.",
+          "columns": {
+            "actor": "Toimija",
+            "description": "Kuvaus",
+            "kind": "Tyyppi"
+          },
+          "example": "Uusi asiakas | Avaa tilin sovelluksessa | Henkilö"
+        },
+        "requirements": {
+          "label": "Toiminnalliset vaatimukset",
+          "help": "Numerot (FR-01, FR-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "text": "Vaatimus",
+            "priority": "Prioriteetti",
+            "source": "Lähde"
+          },
+          "example": "FR-01 | Sovellus lukee nimen ja syntymäajan henkilötodistuksesta | Pakollinen | Compliance"
+        },
+        "rules": {
+          "label": "Liiketoimintasäännöt",
+          "help": "Numerot (RULE-01…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "rule": "Sääntö",
+            "example": "Esimerkki"
+          },
+          "example": "RULE-01 | 30 päivän kuluessa vanhentuva henkilötodistus hylätään | Kortti voimassa ensi viikkoon: hylätään"
+        },
+        "data_items": {
+          "label": "Tiedot",
+          "help": "Tiedot, joita ratkaisu lukee tai tallentaa.",
+          "columns": {
+            "item": "Tieto",
+            "meaning": "Merkitys",
+            "format": "Muoto",
+            "mandatory": "Pakollinen",
+            "source": "Lähde",
+            "personal": "Henkilötieto"
+          },
+          "example": "Syntymäaika | Henkilötodistuksen syntymäaika | VVVV-KK-PP | Kyllä | Henkilötodistus | Kyllä"
+        },
+        "process": {
+          "label": "Prosessi ja näytöt",
+          "help": "Vaiheet, jotka ihmiset käyvät läpi, ja näytöt, jotka he näkevät.",
+          "example": "1. Asiakas skannaa todistuksen. 2. Sovellus näyttää luetut tiedot. 3. Asiakas ottaa selfien. 4. Sovellus näyttää tuloksen."
+        },
+        "use_cases": {
+          "label": "Käyttötapaukset",
+          "help": "Miten henkilö saavuttaa yhden tavoitteen vaihe vaiheelta. Numerot (UC-01, UC-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "goal": "Tavoite",
+            "actor": "Toimija",
+            "steps": "Vaiheet",
+            "result": "Lopputulos"
+          },
+          "example": "UC-01 | Todistaa henkilöllisyyteni | Uusi asiakas | 1. Skannaa todistus. 2. Tarkista luetut tiedot. 3. Ota selfie. | Henkilöllisyys on vahvistettu"
+        },
+        "exceptions": {
+          "label": "Poikkeukset ja virhetapaukset",
+          "help": "Mikä voi mennä vikaan ja mitä silloin pitää tapahtua.",
+          "columns": {
+            "scenario": "Tilanne",
+            "expected": "Odotettu toiminta"
+          },
+          "example": "Kuva on epätarkka | Pyydä asiakasta yrittämään uudelleen, enintään 3 kertaa"
+        },
+        "permissions": {
+          "label": "Oikeudet",
+          "help": "Kuka saa tehdä mitä ja milloin.",
+          "columns": {
+            "actor": "Toimija",
+            "action": "Toiminto",
+            "allowed_when": "Sallittu, kun"
+          },
+          "example": "Konttorin neuvoja | Näkee tarkistuksen tuloksen | Asiakas on pyytänyt apua"
+        },
+        "nfrs": {
+          "label": "Ei-toiminnalliset vaatimukset",
+          "help": "Nopeus, tietoturva, saavutettavuus ja muut laatuominaisuudet.",
+          "columns": {
+            "category": "Luokka",
+            "requirement": "Vaatimus",
+            "target": "Tavoite",
+            "consulted": "Kuultu"
+          },
+          "example": "Suorituskyky | Tarkistus vastaa nopeasti | Alle 5 sekuntia | Kyllä"
+        },
+        "assumptions": {
+          "label": "Oletukset",
+          "help": "Mitä pidät totena mutta et ole vielä tarkistanut.",
+          "example": "Tarjoaja palauttaa tuloksen 99 %:lle tarkistuksista"
+        },
+        "open_questions": {
+          "label": "Avoimet kysymykset",
+          "help": "Estävään kysymykseen on vastattava tai se on suljettava ennen hyväksyntää.",
+          "columns": {
+            "question": "Kysymys",
+            "asked_of": "Keneltä kysytty",
+            "answer": "Vastaus",
+            "state": "Tilanne",
+            "blocking": "Estää hyväksynnän"
+          },
+          "example": "Millainen selfien laatu riittää? | Tarjoaja | Heidän oletusrajansa | Vastattu | Ei"
+        },
+        "business_analyst": {
+          "label": "Liiketoiminta-analyytikko",
+          "help": "Määrittelyn kirjoittaja."
+        },
+        "solution_architect": {
+          "label": "Ratkaisuarkkitehti",
+          "help": "Tarkistaa, että ratkaisu sopii järjestelmiin."
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Toiminnallinen määrittely kuvaa tarkasti, mitä ratkaisun on tehtävä: toimijat, vaatimukset, säännöt, tiedot ja virhetapaukset.",
+        "writer": "Liiketoiminta-analyytikko kirjoittaa sen yhdelle tai useammalle hyväksytylle ominaisuudelle.",
+        "approver": "Product Owner ja ratkaisuarkkitehti hyväksyvät sen yhdessä oletussääntöjen mukaan.",
+        "tips": "Yksi vaatimus riviä kohden; alusta numeroi ne FR-01, FR-02… Anna esimerkki jokaisesta liiketoimintasäännöstä. Kuvaa käyttötapauksina (UC-01, UC-02…), kuka tekee mitäkin. Mieti, mikä voi mennä vikaan.",
+        "next": "Käyttäjätarinat viittaavat sitten vaatimuksiin ja käyttötapauksiin, ja alusta näyttää ne, joita mikään tarina ei vielä kata."
+      }
+    },
+    "user_story": {
+      "title": "Käyttäjätarina",
+      "fields": {
+        "parent_feature": {
+          "label": "Yläominaisuus",
+          "help": "Hyväksytty ominaisuus."
+        },
+        "requirements": {
+          "label": "Katettavat vaatimukset",
+          "help": "Yläominaisuuden hyväksytyistä määrittelyistä."
+        },
+        "use_cases": {
+          "label": "Katettavat käyttötapaukset",
+          "help": "Yläominaisuuden hyväksytyistä määrittelyistä."
+        },
+        "persona": {
+          "label": "Kuka",
+          "help": "Määrittelyn toimija tai joku muu.",
+          "example": "uusi asiakas"
+        },
+        "need": {
+          "label": "Haluan",
+          "help": "Mitä henkilö haluaa tehdä, hänen näkökulmastaan.",
+          "example": "skannata henkilötodistukseni puhelimella"
+        },
+        "benefit": {
+          "label": "Jotta",
+          "help": "Miksi se on henkilölle tärkeää.",
+          "example": "minun ei tarvitse kirjoittaa tietojani"
+        },
+        "statement": {
+          "label": "Tarina",
+          "help": "Muodostuu yllä olevista kolmesta kentästä."
+        },
+        "description": {
+          "label": "Kuvaus",
+          "help": "Kaikki, mitä tiimi tarvitsee itse tarinan lisäksi.",
+          "example": "Skannausnäyttö avaa takakameran ja näyttää kehyksen todistukselle."
+        },
+        "acceptance_criteria": {
+          "label": "Hyväksymiskriteerit",
+          "help": "Oletetaan, Kun ja Niin yhdessä, tai vapaa teksti.",
+          "columns": {
+            "given": "Oletetaan",
+            "when": "Kun",
+            "then": "Niin",
+            "text": "Tai omin sanoin"
+          },
+          "example": "voimassa oleva henkilötodistus | skannaan sen | nimeni ja syntymäaikani täytetään"
+        },
+        "rules": {
+          "label": "Sovellettavat liiketoimintasäännöt",
+          "help": "Määrittelyn säännöt, jotka koskevat tarinaa.",
+          "example": "FS-0001/RULE-01 (tai kirjoita sääntö omin sanoin: ”Vanhentunut henkilötodistus hylätään”)"
+        },
+        "priority": {
+          "label": "Prioriteetti",
+          "help": "1 on kiireellisin, 4 vähiten kiireellinen."
+        },
+        "story_points": {
+          "label": "Tarinapisteet",
+          "help": "Tiimin arvio työmäärästä."
+        },
+        "ready_checklist": {
+          "label": "Valmis aloitettavaksi -määritelmä",
+          "help": "Jokaisen kohdan on oltava valittuna ennen lähettämistä."
+        },
+        "business_analyst": {
+          "label": "Liiketoiminta-analyytikko",
+          "help": "Kirjoittaa tarinan ja vastaa sitä koskeviin kysymyksiin."
+        },
+        "design_links": {
+          "label": "Suunnittelulinkit",
+          "help": "Linkit malleihin tai suunnittelutiedostoihin.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteraatio",
+          "help": "Sprintti, johon tarina on suunniteltu.",
+          "example": "Sprintti 14"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Käyttäjätarina on pieni pala arvoa, jonka tiimi voi rakentaa yhdessä sprintissä, kerrottuna käyttäjän näkökulmasta.",
+        "writer": "Product Owner tai liiketoiminta-analyytikko kirjoittaa sen hyväksytyn ominaisuuden pohjalta.",
+        "approver": "Product Owner hyväksyy sen oletussääntöjen mukaan.",
+        "tips": "Kerro, kuka haluaa mitä ja miksi. Kirjoita hyväksymiskriteerit muodossa Oletetaan, Kun, Niin. Käy valmis aloitettavaksi -määritelmä läpi ennen lähettämistä.",
+        "next": "Kun tarina on hyväksytty, se menee tiimin taululle projektityökaluun, jos sellainen on, valmiina sprinttiin."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI-suunnitelma",
+      "fields": {
+        "feature": {
+          "label": "Ominaisuus",
+          "help": "Hyväksytty ominaisuus, johon suunnitelma kuuluu."
+        },
+        "covered_stories": {
+          "label": "Katettavat käyttäjätarinat",
+          "help": "Ominaisuuden hyväksytyt tarinat, jotka suunnitelma näyttää. Jokainen tarvitsee vähintään yhden näytön."
+        },
+        "personas": {
+          "label": "Persoonat",
+          "help": "Ketkä näyttöjä käyttävät ja mitä he niiltä tarvitsevat.",
+          "columns": {
+            "persona": "Persoona",
+            "need": "Mitä he tarvitsevat"
+          },
+          "example": "Uusi asiakas | Avata tili puhelimella alle 10 minuutissa"
+        },
+        "user_journeys": {
+          "label": "Käyttäjäpolut",
+          "help": "Vaiheet alusta loppuun, mukaan lukien tärkeimmät virhepolut.",
+          "example": "Tervetuloa, skannaa todistus, ota selfie, tarkista tiedot, vahvista. Jos skannaus epäonnistuu kahdesti, tarjoa konttorikäyntiä."
+        },
+        "navigation": {
+          "label": "Navigointi",
+          "help": "Miten näytöt liittyvät toisiinsa: valikot, takaisin-painikkeet, mistä kukin polku alkaa.",
+          "example": "Avataan tervetulonäytöstä; Takaisin palaa edelliseen vaiheeseen niin, ettei kirjoitettu katoa."
+        },
+        "screens": {
+          "label": "Näytöt",
+          "help": "Yksi rivi näyttöä kohden. Numerot (SCR-01, SCR-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "screen": "Näyttö",
+            "purpose": "Tarkoitus",
+            "stories": "Näytettävät tarinat"
+          },
+          "example": "SCR-01 | Todistuksen skannaus | Opastaa skannaamaan henkilötodistuksen etupuolen | US-0004"
+        },
+        "design_links": {
+          "label": "Suunnittelulinkit",
+          "help": "Linkit suunnittelutiedostoihin (Figma, Adobe XD, Miro tai muu työkalu), vain https. Alusta voi tarkistaa, että jokainen linkki vastaa; se ei koskaan avaa tiedostoa.",
+          "columns": {
+            "url": "Linkki (https)",
+            "kind": "Tyyppi",
+            "screen": "Näyttö (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototyyppi | SCR-01"
+        },
+        "interaction": {
+          "label": "Vuorovaikutus ja tilat",
+          "help": "Lataus-, tyhjä-, virhe- ja onnistumistilat; tärkeät animaatiot ja eleet.",
+          "example": "Skannauksen aikana näkyy edistymisrengas; jos tulosta ei tule 20 sekunnissa, virhetila tarjoaa uutta yritystä."
+        },
+        "responsive": {
+          "label": "Näyttökoot",
+          "help": "Näyttökoot, jotka suunnitelma kattaa."
+        },
+        "accessibility_target": {
+          "label": "Saavutettavuustavoite",
+          "help": "Taso, joka näyttöjen on täytettävä."
+        },
+        "accessibility_notes": {
+          "label": "Saavutettavuushuomiot",
+          "help": "Miten suunnitelma saavuttaa tavoitteen: kontrasti, kohdistusjärjestys, tekstivastineet, kosketusalueiden koko.",
+          "example": "Kaiken tekstin kontrasti on vähintään 4,5:1; kameranäyttö antaa puhuttua opastusta niille, jotka eivät näe kehystä."
+        },
+        "design_system": {
+          "label": "Suunnittelujärjestelmä",
+          "help": "Käytetyt komponentit ja tyylit sekä suunnitelman mahdollisesti lisäämät uudet komponentit.",
+          "example": "Käyttää pankin suunnittelujärjestelmää 3.2; lisää yhden uuden komponentin: asiakirjan skannauskehyksen."
+        },
+        "ux_feedback": {
+          "label": "Palaute käyttäjiltä",
+          "help": "Mitä testit tai haastattelut osoittivat ja mitä päätettiin.",
+          "columns": {
+            "source": "Lähde",
+            "finding": "Havainto",
+            "decision": "Päätös"
+          },
+          "example": "Pikatesti, 5 henkilöä | 3 henkilöä 5:stä ei huomannut ”Yritä uudelleen” -painiketta | Painike siirrettiin kuvan yläpuolelle"
+        },
+        "open_questions": {
+          "label": "Avoimet kysymykset",
+          "help": "Estävään kysymykseen on vastattava tai se on suljettava ennen hyväksyntää.",
+          "columns": {
+            "question": "Kysymys",
+            "asked_of": "Keneltä kysytty",
+            "answer": "Vastaus",
+            "state": "Tilanne",
+            "blocking": "Estää hyväksynnän"
+          },
+          "example": "Hyväksymmekö vahingoittuneet henkilötodistukset? | Compliance | Ei, jos kuvaa ei voi lukea | Vastattu | Ei"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "UX/UI-suunnitelma näyttää, miten ihmiset käyttävät ominaisuutta: keitä he ovat, heidän polkunsa, näytöt ja miten ne täyttävät saavutettavuustarpeet.",
+        "writer": "UX-suunnittelija kirjoittaa sen hyväksytylle ominaisuudelle, kun sen käyttäjätarinat on hyväksytty.",
+        "approver": "Product Owner hyväksyy sen oletussääntöjen mukaan.",
+        "tips": "Pidä varsinainen suunnitelma suunnittelutyökalussanne ja liitä linkit tähän. Merkitse jokaiselle näytölle sen näyttämät tarinat, jotta katselmoijat näkevät, että jokaisella tarinalla on näyttö.",
+        "next": "Tekninen määrittely ja testausstrategia rakentuvat sitten hyväksytyn suunnitelman pohjalle."
+      }
+    },
+    "technical_spec": {
+      "title": "Tekninen määrittely",
+      "fields": {
+        "feature": {
+          "label": "Ominaisuus",
+          "help": "Hyväksytty ominaisuus, jonka määrittely toteuttaa. Se tarvitsee hyväksytyn toiminnallisen määrittelyn."
+        },
+        "context": {
+          "label": "Tausta ja laajuus",
+          "help": "Mitä määrittely kattaa ja mitä se jättää pois.",
+          "example": "Kattaa henkilöllisyyden tarkistuksen tilin mobiiliavauksessa (FE-0001); kortin tilaus ei kuulu laajuuteen."
+        },
+        "architecture": {
+          "label": "Arkkitehtuurin yleiskuva",
+          "help": "Miten osat sopivat yhteen. Liitä kaavio tai lisää linkki kohtaan ”Liitteet”.",
+          "example": "Sovellus kutsuu uutta henkilöllisyyden tarkistuspalvelua, joka kutsuu tunnistuksen tarjoajaa ja tallentaa tuloksen asiakastietoihin."
+        },
+        "components": {
+          "label": "Komponentit",
+          "help": "Yksi rivi komponenttia kohden. Numerot (CMP-01, CMP-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu. Valitse kunkin kattamat toiminnalliset vaatimukset: jokainen vaatimus tarvitsee vähintään yhden komponentin.",
+          "columns": {
+            "id": "Nro",
+            "component": "Komponentti",
+            "responsibility": "Vastuu",
+            "requirements": "Katettavat vaatimukset"
+          },
+          "example": "CMP-01 | Henkilöllisyyden tarkistuspalvelu | Lähettää skannauksen tarjoajalle ja säilyttää tuloksen | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "Rajapinnat ja integraatiosopimukset",
+          "help": "Rajapinnat, joita komponentit tarjoavat (saapuva) tai kutsuvat (lähtevä), ja kuka ne omistaa.",
+          "columns": {
+            "name": "Nimi",
+            "direction": "Suunta",
+            "protocol": "Protokolla",
+            "owner": "Omistaja"
+          },
+          "example": "Tunnistuksen tarjoajan rajapinta | Lähtevä | REST HTTPS:n kautta | Kumppanitiimi"
+        },
+        "data_model": {
+          "label": "Tietomalli ja tietovirrat",
+          "help": "Tallennettavat tai siirrettävät tiedot ja minne ne menevät.",
+          "example": "Tallentaa tarkistuksen tuloksen (hyväksytty, hylätty, syy) 5 vuodeksi; ei koskaan tallenna todistuksen kuvaa."
+        },
+        "security": {
+          "label": "Tietoturva",
+          "help": "Tunnistautuminen, oikeudet, salaus, henkilötiedot ja huomioidut uhat.",
+          "example": "Tarjoajan kutsut käyttävät molemminpuolista TLS:ää; tulokset salataan levossa; vain asiakkuuden avauspalvelu voi lukea ne."
+        },
+        "performance": {
+          "label": "Suorituskykytavoitteet",
+          "help": "Mitattavat tavoitteet, jotka ratkaisun on saavutettava.",
+          "columns": {
+            "measure": "Mittari",
+            "target": "Tavoite"
+          },
+          "example": "Aika tulokseen | Alle 10 sekuntia 95 %:ssa tarkistuksista"
+        },
+        "observability": {
+          "label": "Lokitus ja valvonta",
+          "help": "Mitä kirjataan, mitataan ja mistä hälytetään.",
+          "example": "Jokainen tarkistus kirjaa kestonsa ja tuloskoodinsa; hälytys laukeaa, kun yli 5 % epäonnistuu 10 minuutin aikana."
+        },
+        "constraints": {
+          "label": "Tekniset rajoitteet",
+          "help": "Rajat, joita ratkaisun on noudatettava: alustat, versiot, ylläpito, budjetti.",
+          "example": "Toimittava pankin Azure-alueella EU:ssa; tarjoaja sallii 20 kutsua sekunnissa."
+        },
+        "decisions": {
+          "label": "Tekniset päätökset",
+          "help": "Numerot (DEC-01, DEC-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "decision": "Päätös",
+            "reason": "Perustelu",
+            "alternatives": "Harkitut vaihtoehdot"
+          },
+          "example": "DEC-01 | Tarjoajaa kutsutaan palvelimelta, ei sovelluksesta | Pitää API-avaimen poissa puhelimista | Suorat kutsut sovelluksesta"
+        },
+        "risks": {
+          "label": "Tekniset riskit",
+          "help": "Suuren vaikutuksen riski tarvitsee lieventämistoimen.",
+          "columns": {
+            "risk": "Riski",
+            "impact": "Vaikutus",
+            "mitigation": "Lieventäminen"
+          },
+          "example": "Tarjoajan käyttökatko | Suuri | Asetetaan tarkistukset jonoon ja kerrotaan asiakkaalle, että tulos tulee sähköpostilla"
+        },
+        "open_questions": {
+          "label": "Avoimet kysymykset",
+          "help": "Estävään kysymykseen on vastattava tai se on suljettava ennen hyväksyntää.",
+          "columns": {
+            "question": "Kysymys",
+            "asked_of": "Keneltä kysytty",
+            "answer": "Vastaus",
+            "state": "Tilanne",
+            "blocking": "Estää hyväksynnän"
+          },
+          "example": "Hyväksymmekö vahingoittuneet henkilötodistukset? | Compliance | Ei, jos kuvaa ei voi lukea | Vastattu | Ei"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Tekninen määrittely kuvaa, miten ominaisuus rakennetaan: komponentit, rajapinnat, tiedot, tietoturva ja laatutavoitteet sekä kirjatut päätökset ja riskit.",
+        "writer": "Ratkaisuarkkitehti tai tekninen vetäjä kirjoittaa sen hyväksytylle ominaisuudelle, kun sen toiminnallinen määrittely on hyväksytty.",
+        "approver": "Ratkaisuarkkitehti hyväksyy sen, tai tekninen vetäjä, jos arkkitehti on kirjoittanut sen, oletussääntöjen mukaan.",
+        "tips": "Aloita toiminnallisista vaatimuksista: anna jokaiselle vaatimukselle vähintään yksi komponentti. Kirjoita, miksi valitsit ratkaisun, älä vain sitä, minkä valitsit.",
+        "next": "Kehityssuunnitelma jakaa sitten työn tehtäviksi jokaiselle käyttäjätarinalle."
+      }
+    },
+    "development_preparation": {
+      "title": "Kehityssuunnitelma",
+      "fields": {
+        "story": {
+          "label": "Käyttäjätarina",
+          "help": "Hyväksytty käyttäjätarina, jonka suunnitelma toteuttaa. Sen ominaisuus tarvitsee hyväksytyn teknisen määrittelyn."
+        },
+        "approach": {
+          "label": "Toteutustapa",
+          "help": "Miten tiimi aikoo rakentaa tarinan, muutamalla virkkeellä.",
+          "example": "Lisätään sovellukseen latausnäyttö ja henkilöllisyyden tarkistuspalveluun uusi päätepiste; käytetään nykyistä kuvien pakkausta uudelleen."
+        },
+        "tasks": {
+          "label": "Tekniset tehtävät",
+          "help": "Yksi rivi tehtävää kohden. Numerot (TSK-01, TSK-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu. Valitse teknisen määrittelyn komponentti, johon tehtävä liittyy, ja anna arvio tunteina: jaa yli 40 tunnin tehtävät.",
+          "columns": {
+            "id": "Nro",
+            "task": "Tehtävä",
+            "kind": "Tyyppi",
+            "component": "Komponentti",
+            "estimate": "Arvio (tuntia)"
+          },
+          "example": "TSK-01 | Rakenna latausnäyttö | Kehitys | TS-0001/CMP-01 | 12",
+          "total": "Yhteensä: {{hours}} tuntia"
+        },
+        "branch": {
+          "label": "Haaran nimi",
+          "help": "Tarinan Git-haara. Nimeä ehdotetaan tarinan koodin perusteella; yrityksen malli on Asetuksissa.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Tarvittavat asetukset ja salaisuudet",
+          "help": "Asetukset ja salaisuudet, joita työ tarvitsee. Anna niiden nimet; älä koskaan kirjoita tähän salaisuuden arvoa.",
+          "example": "Uusi avainholvin merkintä tunnistuksen tarjoajan API-avaimelle; 10 sekunnin aikakatkaisu."
+        },
+        "environments": {
+          "label": "Ympäristöt",
+          "help": "Minne työ asennetaan ennen julkaisua."
+        },
+        "feature_flags": {
+          "label": "Ominaisuuskytkimet",
+          "help": "Kytkimet, joilla uusi toiminta otetaan käyttöön tai pois käytöstä.",
+          "columns": {
+            "flag": "Kytkin",
+            "purpose": "Tarkoitus",
+            "default": "Oletuksena päällä"
+          },
+          "example": "id-upload | Antaa asiakkaiden ladata kuvan todistuksestaan | Ei"
+        },
+        "quality": {
+          "label": "Laatuodotukset",
+          "help": "Koodin laatu, testikattavuus tai suorituskyky, josta tiimi sopii tarinalle.",
+          "example": "Yksikkötestit kattavat uuden päätepisteen; näyttö läpäisee saavutettavuustarkistukset."
+        },
+        "definition_of_done": {
+          "label": "Valmiin määritelmä",
+          "help": "Valitse jokainen kohta, jonka tiimi sitoutuu täyttämään. Valitsematon kohta tarvitsee perustelun alle."
+        },
+        "dod_exceptions": {
+          "label": "Valmiin määritelmän valitsemattomat kohdat",
+          "help": "Kerro jokaisesta valitsemattomasta kohdasta, miksi se ei koske tätä tarinaa.",
+          "columns": {
+            "item": "Kohde",
+            "reason": "Perustelu"
+          },
+          "example": "Dokumentaatio päivitetty | Ei käyttäjälle näkyvää muutosta"
+        },
+        "dod_additions": {
+          "label": "Tarinan omat valmiuskohdat",
+          "help": "Kohdat, jotka tiimi lisää vain tätä tarinaa varten.",
+          "example": "Tietoturvatiimi on tarkistanut latausrajat"
+        },
+        "dependencies": {
+          "label": "Riippuvuudet ja järjestys",
+          "help": "Mitä pitää tapahtua ensin, tiimissä tai sen ulkopuolella.",
+          "example": "Tarjoajan testitilin on oltava valmis ennen tehtävää TSK-02."
+        },
+        "open_questions": {
+          "label": "Avoimet kysymykset",
+          "help": "Estävään kysymykseen on vastattava tai se on suljettava ennen hyväksyntää.",
+          "columns": {
+            "question": "Kysymys",
+            "asked_of": "Keneltä kysytty",
+            "answer": "Vastaus",
+            "state": "Tilanne",
+            "blocking": "Estää hyväksynnän"
+          },
+          "example": "Hyväksymmekö vahingoittuneet henkilötodistukset? | Compliance | Ei, jos kuvaa ei voi lukea | Vastattu | Ei"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Kehityssuunnitelma jakaa yhden hyväksytyn käyttäjätarinan arvioiduiksi teknisiksi tehtäviksi ja kirjaa tiimin sopiman valmiin määritelmän.",
+        "writer": "Tekninen vetäjä kirjoittaa sen hyväksytylle käyttäjätarinalle, kun ominaisuuden tekninen määrittely on hyväksytty.",
+        "approver": "Ratkaisuarkkitehti tai toinen tekninen vetäjä hyväksyy sen oletussääntöjen mukaan.",
+        "tips": "Anna jokaiselle teknisen määrittelyn komponentille vähintään yksi tehtävä. Pidä tehtävät pieninä: jaa kaikki yli 40 tunnin tehtävät.",
+        "next": "Kun suunnitelma on hyväksytty, sen tehtävät näkyvät projektityökalun taululla tarinan alla."
+      }
+    },
+    "test_strategy": {
+      "title": "Testausstrategia",
+      "fields": {
+        "feature": {
+          "label": "Ominaisuus",
+          "help": "Hyväksytty ominaisuus, jonka testit kattavat. Sen testitapaukset kirjoitetaan hyväksyttyjen käyttäjätarinoiden hyväksymiskriteerejä vasten."
+        },
+        "objectives": {
+          "label": "Testauksen tavoitteet",
+          "help": "Mitä testien on osoitettava, muutamalla virkkeellä.",
+          "example": "Osoittaa, että asiakas voi avata tilin voimassa olevalla henkilötodistuksella ja että vanhentuneet tai lukukelvottomat todistukset hylätään."
+        },
+        "levels": {
+          "label": "Testaustasot",
+          "help": "Testien tyypit, joita ominaisuus tarvitsee."
+        },
+        "environments": {
+          "label": "Testiympäristöt",
+          "help": "Missä testit ajetaan. Luettelo on yrityksen oma, Asetuksissa."
+        },
+        "test_data": {
+          "label": "Testidata",
+          "help": "Testien tarvitsemat tiedot ja mistä ne tulevat. Kuvaa ne; älä koskaan käytä oikeita henkilötietoja.",
+          "example": "Keksittyjä henkilötodistuksia tarjoajan testiympäristöstä: 5 voimassa olevaa, 3 vanhentunutta, 2 lukukelvotonta."
+        },
+        "test_cases": {
+          "label": "Testitapaukset",
+          "help": "Yksi rivi testitapausta kohden. Numerot (TC-01, TC-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu. Valitse tarina ja hyväksymiskriteeri, jonka testitapaus tarkistaa: jokainen kriteeri tarvitsee vähintään yhden testitapauksen.",
+          "columns": {
+            "id": "Nro",
+            "title": "Otsikko",
+            "story": "Käyttäjätarina",
+            "criterion": "Hyväksymiskriteeri",
+            "kind": "Tyyppi",
+            "steps": "Vaiheet",
+            "expected": "Odotettu tulos",
+            "priority": "Prioriteetti",
+            "automate": "Automatisoidaan"
+          },
+          "example": "TC-01 | Vanhentunut todistus | US-0001 | US-0001/AC-2 | Negatiivinen | Lataa vanhentunut henkilötodistus | Todistus hylätään selkeällä viestillä | 2 Korkea | Kyllä"
+        },
+        "regression": {
+          "label": "Regression laajuus",
+          "help": "Mikä jo toimii ja on testattava uudelleen.",
+          "example": "Kirjautuminen ja nykyinen tilien yleisnäyttö."
+        },
+        "non_functional": {
+          "label": "Ei-toiminnalliset testit",
+          "help": "Miten kukin teknisen määrittelyn suorituskykytavoite testataan.",
+          "columns": {
+            "measure": "Mittari",
+            "target": "Tavoite",
+            "how": "Miten testataan"
+          },
+          "example": "TS-0001: Latausaika | 2 sekuntia | Kuormitustesti 200 käyttäjällä"
+        },
+        "entry_criteria": {
+          "label": "Aloituskriteerit",
+          "help": "Minkä on oltava totta ennen testauksen alkua.",
+          "example": "Koontiversio on asennettu testiympäristöön ja testidata on ladattu."
+        },
+        "exit_criteria": {
+          "label": "Lopetuskriteerit",
+          "help": "Minkä on oltava totta ennen testauksen päättymistä.",
+          "example": "Kaikki prioriteettien 1 ja 2 testitapaukset läpäisty; ei avoimia kriittisiä virheitä."
+        },
+        "risks": {
+          "label": "Testauksen riskit",
+          "help": "Mikä voi pysäyttää tai heikentää testauksen ja miten se hoidetaan.",
+          "columns": {
+            "risk": "Riski",
+            "mitigation": "Lieventäminen"
+          },
+          "example": "Tarjoajan testiympäristö ei toimi | Pidetään tallennettuja vastauksia toistettavaksi"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "copy": {
+        "button": "Kopioi testitapauksia toisesta ominaisuudesta",
+        "title": "Kopioi testitapauksia",
+        "intro": "Valitse projektin testausstrategia. Sen testitapaukset lisätään omiesi loppuun uusina riveinä: ne saavat uudet numerot tallennettaessa, ja valitset niiden tarinan ja kriteerin uudelleen.",
+        "none": "Millään muulla projektin testausstrategialla ei ole vielä testitapauksia.",
+        "cases": "Testitapauksia: {{count}}",
+        "copy": "Kopioi",
+        "cancel": "Peruuta",
+        "done": "Kopioituja testitapauksia: {{count}}. Yhdistä jokainen tarinaan ja kriteeriin."
+      },
+      "guide": {
+        "purpose": "Testausstrategia kertoo, miten hyväksytty ominaisuus testataan, ja luettelee testitapaukset, jotka tarkistavat sen tarinoiden hyväksymiskriteerit.",
+        "writer": "QA-insinööri kirjoittaa sen hyväksytylle ominaisuudelle.",
+        "approver": "Product Owner ja tekninen vetäjä hyväksyvät sen oletussääntöjen mukaan.",
+        "tips": "Anna jokaiselle hyväksymiskriteerille vähintään yksi testitapaus ja lisää negatiivisia testitapauksia (mikä on hylättävä) vähintään puolelle tarinoista.",
+        "next": "Kun strategia on hyväksytty, tiimi ajaa sen testitapaukset testiympäristöissä, korkein prioriteetti ensin."
+      }
+    },
+    "implementation": {
+      "title": "Toteutusraportti",
+      "fields": {
+        "plan": {
+          "label": "Kehityssuunnitelma",
+          "help": "Hyväksytty kehityssuunnitelma, jota raportti seuraa. Sen tarina on se, mikä rakennettiin."
+        },
+        "pull_requests": {
+          "label": "Pull requestit",
+          "help": "Pull requestit, jotka toteuttavat tarinan. Ne tulevat GitHubista: tarinaan, suunnitelmaan tai tähän raporttiin linkitettyjä ehdotetaan, ja avoimet tai yhdistetyt täytetään, kun raportti aloitetaan. Jos haluat lisätä toisen, linkitä se ensin Koodi-paneelissa. Vähintään yhden on oltava yhdistetty.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Huomautus"
+          },
+          "example": "acme-bank/mobile-app#42 Henkilötodistuksen lataus (yhdistetty) | Päämuutos"
+        },
+        "branch": {
+          "label": "Haara",
+          "help": "Git-haara, jossa työ tehtiin, suunnitelmasta.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Mitä rakennettiin",
+          "help": "Mitä koodi nyt tekee, muutamalla virkkeellä QA-insinöörille ja Product Ownerille.",
+          "example": "Asiakas voi ottaa tai valita kuvan henkilötodistuksestaan; sovellus pakkaa sen ja lähettää sen henkilöllisyyden tarkistuspalveluun, joka vastaa 10 sekunnissa."
+        },
+        "open_tasks": {
+          "label": "Taululla keskeneräiset tehtävät",
+          "help": "Tarkistukset luettelevat suunnitelman tehtävät, joiden tila taululla ei ole ”Closed” tai ”Done”. Selitä jokainen tässä.",
+          "columns": {
+            "task": "Tehtävä",
+            "reason": "Miksi se ei ole valmis"
+          },
+          "example": "TSK-04 | Siirretty seuraavaan tarinaan, sovittu Product Ownerin kanssa"
+        },
+        "deviations": {
+          "label": "Poikkeamat teknisestä määrittelystä",
+          "help": "Kaikki, mikä rakennettiin toisin kuin hyväksytyssä teknisessä määrittelyssä: komponentti, mikä muuttui ja miksi.",
+          "columns": {
+            "component": "Komponentti",
+            "change": "Mikä muuttui",
+            "reason": "Miksi"
+          },
+          "example": "TS-0001/CMP-02 | Kuvat pakataan puhelimessa, ei palvelimella | Nopeampi lataus hitaissa verkoissa"
+        },
+        "tests_added": {
+          "label": "Lisätyt automaattitestit",
+          "help": "Tarinaa varten lisätyt tai muutetut yksikkö-, integraatio- tai päästä päähän -testit.",
+          "example": "Yksikkötestit pakkaukselle ja latauksen päätepisteelle; yksi päästä päähän -testi tavalliselle kululle."
+        },
+        "coverage_report": {
+          "label": "Kattavuusraportti",
+          "help": "Vapaaehtoinen linkki testikattavuusraporttiin.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Valmiin määritelmä",
+          "help": "Alkaa suunnitelmasta. Valitse jokainen täyttynyt kohta; valitsematon kohta tarvitsee perustelun alle."
+        },
+        "dod_exceptions": {
+          "label": "Valmiin määritelmän valitsemattomat kohdat",
+          "help": "Kerro jokaisesta valitsemattomasta kohdasta miksi.",
+          "columns": {
+            "item": "Kohde",
+            "reason": "Perustelu"
+          },
+          "example": "Dokumentaatio päivitetty | Ei käyttäjälle näkyvää muutosta"
+        },
+        "known_issues": {
+          "label": "Tunnetut ongelmat",
+          "help": "Ongelmat, jotka tiimi tuntee ja aikoo ratkaista myöhemmin, vaikutuksineen.",
+          "columns": {
+            "issue": "Ongelma",
+            "impact": "Vaikutus",
+            "follow_up": "Jatkotoimi"
+          },
+          "example": "Hyvin suuret kuvat kestävät 15 sekuntia | Pieni | Tarina US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Julkaisutiedotteeseen",
+          "help": "Yksi virke siitä, minkä käyttäjä huomaa.",
+          "example": "Voit nyt ladata kuvan henkilötodistuksestasi sovelluksessa."
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Toteutusraportti kertoo, miten hyväksytty kehityssuunnitelma rakennettiin: sen pull requestit, poikkeamat teknisestä määrittelystä, lisätyt testit ja valmiin määritelmän.",
+        "writer": "Kehittäjä tai tekninen vetäjä kirjoittaa sen, kun kehityssuunnitelma on hyväksytty.",
+        "approver": "Tekninen vetäjä hyväksyy sen, tai ratkaisuarkkitehti, jos tekninen vetäjä on kirjoittanut sen, oletussääntöjen mukaan.",
+        "tips": "Linkitä pull requestit GitHubissa lisäämällä tarinan koodi otsikkoon tai haaran nimeen, niin niitä ehdotetaan tässä. Selitä jokainen keskeneräinen tehtävä ja valitsematon valmiuskohta.",
+        "next": "Kun raportti on hyväksytty, tarina on valmis QA-validointiin."
+      }
+    },
+    "qa_validation": {
+      "title": "QA-validointi",
+      "fields": {
+        "strategy": {
+          "label": "Testausstrategia",
+          "help": "Hyväksytty testausstrategia, jota ajo seuraa. Sen testitapaukset luetellaan alla, kun ajo aloitetaan."
+        },
+        "environment": {
+          "label": "Ympäristö",
+          "help": "Missä testitapaukset ajettiin."
+        },
+        "build": {
+          "label": "Testattu koontiversio tai versio",
+          "help": "Tunniste, versionumero tai commit, jotta kuka tahansa löytää täsmälleen sen, mitä testattiin.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Testitulokset",
+          "help": "Yksi rivi strategian testitapausta kohden: läpäisty, hylätty, estynyt tai ajamatta, sekä linkki näyttöön. Automatisoitujen testitapausten tulokset voi tuoda JUnit XML -raportista. Hylätylle testitapaukselle on kirjattava virhe.",
+          "columns": {
+            "case": "Testitapaus",
+            "result": "Lopputulos",
+            "evidence": "Näyttö",
+            "notes": "Huomautukset"
+          },
+          "example": "TC-03 Vanhentunut todistus | Hylätty | https://ci.example.com/run/88 | Todistus hyväksyttiin"
+        },
+        "defects": {
+          "label": "Virheet",
+          "help": "Mikä ei toimi niin kuin hyväksymiskriteeri sanoo. Numerot (DEF-01, DEF-02…) annetaan tallennettaessa, eivätkä ne koskaan muutu.",
+          "columns": {
+            "id": "Nro",
+            "title": "Virhe",
+            "severity": "Vakavuus",
+            "case": "Testitapaus",
+            "status": "Tila",
+            "board_link": "Taululla"
+          },
+          "example": "DEF-01 | Vanhentunut henkilötodistus hyväksytään | Vakava | TC-03 | Avoin"
+        },
+        "non_functional": {
+          "label": "Ei-toiminnalliset tulokset",
+          "help": "Strategian mittarit, mitattu arvo ja saavutettiinko tavoite.",
+          "columns": {
+            "measure": "Mittari",
+            "measured": "Mitattu",
+            "met": "Tavoite saavutettu"
+          },
+          "example": "TS-0001: Henkilöllisyyden tarkistuksen vastausaika (alle 10 s) | 6,2 s | Kyllä"
+        },
+        "exit_criteria_met": {
+          "label": "Lopetuskriteerit täyttyneet",
+          "help": "Valitse, kun testausstrategian lopetuskriteerit täyttyvät."
+        },
+        "exit_criteria": {
+          "label": "Huomautukset lopetuskriteereistä",
+          "help": "Miten ajo täyttää kunkin strategian lopetuskriteerin.",
+          "example": "Kaikki pakolliset testitapaukset läpäisty; Product Owner on hyväksynyt yhden vähäisen virheen."
+        },
+        "recommendation": {
+          "label": "Suositus",
+          "help": "Voiko ominaisuus edetä julkaisuun. ”Valmis” ei ole mahdollinen, kun kriittinen tai vakava virhe on avoinna."
+        },
+        "summary": {
+          "label": "Yhteenveto",
+          "help": "Mitä testattiin, mitä löytyi ja mitä on jäljellä, Product Ownerille.",
+          "example": "36 testitapausta 38:sta läpäisty. DEF-01 korjattiin versiossa rc.2 ja testattiin uudelleen; DEF-02 on vähäinen ja hyväksytty."
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "QA-validointi kirjaa ominaisuuden hyväksytyn testausstrategian yhden ajon: kunkin testitapauksen tuloksen, löydetyt virheet ja onko ominaisuus valmis.",
+        "writer": "QA-insinööri kirjoittaa sen, kun jollakin ominaisuuden tarinoista on hyväksytty toteutusraportti.",
+        "approver": "Product Owner tai sponsori hyväksyy sen oletussääntöjen mukaan.",
+        "tips": "Tuo automatisoitujen testitapausten tulokset CI:nne JUnit XML -raportista. Kirjaa virhe jokaiselle hylätylle testitapaukselle. Aloita uusi ajo toista ympäristöä tai koontiversiota varten.",
+        "next": "Kun ajo on hyväksytty suosituksella ”Valmis”, ominaisuus voi mennä julkaisuun."
+      },
+      "tools": {
+        "import": "Tuo JUnit XML",
+        "imported": "{{cases}} testitapausta täytetty {{tests}} testistä.",
+        "importFailed": "Tiedostoa ei voitu lukea JUnit XML -raporttina.",
+        "unmatched": "Testejä, jotka eivät mainitse mitään strategian testitapausta: {{count}}",
+        "raiseIntro": "Hylätyt testitapaukset ilman virhettä:",
+        "raiseLabel": "Kirjaa virhe",
+        "raise": "Kirjaa virhe testitapaukselle {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Hyväksyntä ja julkaisu",
+      "fields": {
+        "version": {
+          "label": "Julkaisun nimi tai versio",
+          "help": "Millä nimellä tiimi ja käyttäjät kutsuvat julkaisua.",
+          "example": "Mobile Onboarding 1.0"
+        },
+        "features": {
+          "label": "Julkaisun ominaisuudet",
+          "help": "Vain ominaisuuksia, joiden viimeisin QA-validointi on hyväksytty, ehdotetaan."
+        },
+        "acceptance": {
+          "label": "Hyväksyntä",
+          "help": "Yksi rivi ominaisuutta kohden: hyväksytty tai ei, huomautuksineen. Ominaisuuden, jota ei hyväksytä, on poistuttava julkaisusta. Kun Product Owner hyväksyy julkaisun, kirjataan, kuka hyväksyi.",
+          "columns": {
+            "feature": "Ominaisuus",
+            "accepted": "Hyväksytty",
+            "notes": "Huomautukset"
+          },
+          "example": "FE-0001 Henkilöllisyyden tarkistus | Kyllä | Hyväksytty esittelyssä 12. tammikuuta"
+        },
+        "known_issues": {
+          "label": "Tunnetut ongelmat",
+          "help": "Ominaisuuksien QA-validoinneissa hyväksytyt virheet, joista jokaiselle on kiertotapa käyttäjille ja tuelle.",
+          "columns": {
+            "defect": "Virhe",
+            "workaround": "Kiertotapa"
+          },
+          "example": "QA-0001/DEF-02 Kirjoitusvirhe tulossivulla | Ei tarvita; korjattu versiossa 1.0.1"
+        },
+        "release_notes": {
+          "label": "Julkaisutiedote",
+          "help": "Mikä muuttuu käyttäjille, heidän sanoillaan.",
+          "example": "Voit nyt avata tilin puhelimella lataamalla kuvan henkilötodistuksestasi."
+        },
+        "planned_at": {
+          "label": "Suunniteltu päivä",
+          "help": "Päivä, jona julkaisu otetaan tuotantoon."
+        },
+        "planned_window": {
+          "label": "Aikaikkuna",
+          "help": "Mihin aikaan päivästä, aikavyöhykkeineen.",
+          "example": "22.00–23.00 CET"
+        },
+        "environment": {
+          "label": "Kohdeympäristö",
+          "help": "Minne julkaisu menee."
+        },
+        "deployment_steps": {
+          "label": "Käyttöönottosuunnitelma",
+          "help": "Vaiheet järjestyksessä ja kuka tekee kunkin.",
+          "example": "1. Jäädytä yhdistämiset (Tom). 2. Asenna tunniste 1.0.0 putkella (Dana). 3. Pikatesti (Quinn)."
+        },
+        "rollback": {
+          "label": "Palautussuunnitelma",
+          "help": "Miten palataan takaisin, jos julkaisu epäonnistuu, ja kuka siitä päättää.",
+          "example": "Asenna tunniste 0.9.4 uudelleen putkella; julkaisupäällikkö päättää 30 minuutin kuluessa."
+        },
+        "communication": {
+          "label": "Kenelle kerrotaan",
+          "help": "Henkilöt, joiden on saatava tieto, miten ja milloin.",
+          "columns": {
+            "audience": "Kohderyhmä",
+            "channel": "Kanava",
+            "when": "Milloin"
+          },
+          "example": "Konttorin henkilöstö | Sähköposti | Päivää ennen"
+        },
+        "checklist": {
+          "label": "Käyttöönoton tarkistuslista",
+          "help": "Valitse jokainen yrityksen käyttöönoton tarkistuslistan kohta tai selitä alla, miksi sitä ei ole tehty."
+        },
+        "checklist_exceptions": {
+          "label": "Tarkistuslistan tekemättömät kohdat",
+          "help": "Valitsematon kohta tarvitsee perustelun.",
+          "columns": {
+            "item": "Kohta",
+            "reason": "Perustelu"
+          },
+          "example": "Tietojen varmuuskopio | Tässä julkaisussa ei muutu tietoja"
+        },
+        "attachments": {
+          "label": "Liitteet",
+          "help": "Lataa tiedostoja tai lisää linkkejä muualla oleviin asiakirjoihin."
+        }
+      },
+      "guide": {
+        "purpose": "Julkaisu kokoaa valmiit ominaisuudet, kirjaa niiden hyväksynnän ja suunnittelee käyttöönoton sekä tien takaisin.",
+        "writer": "Julkaisupäällikkö tai Product Owner kirjoittaa sen.",
+        "approver": "Product Owner ja sponsori hyväksyvät sen oletussääntöjen mukaan.",
+        "tips": "Valitse vain ominaisuuksia, joiden testiajot on hyväksytty. Luettele jokainen hyväksytty virhe kiertotapoineen. Kirjoita palautussuunnitelma ennen käyttöönottosuunnitelmaa.",
+        "next": "Kun julkaisu on hyväksytty, sen asiakirjat menevät GitHubiin ja sen kattamat kohteet merkitään siinä julkaistuiksi."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Pieni",
+      "medium": "Keskitaso",
+      "high": "Suuri",
+      "critical": "Kriittinen"
+    },
+    "benefit_type": {
+      "revenue": "Tuotot",
+      "cost_saving": "Kustannussäästö",
+      "risk_compliance": "Riski tai vaatimustenmukaisuus",
+      "customer_experience": "Asiakaskokemus",
+      "employee_efficiency": "Henkilöstön tehokkuus",
+      "other": "Muu"
+    },
+    "priority": {
+      "1": "1 Kriittinen",
+      "2": "2 Korkea",
+      "3": "3 Keskitaso",
+      "4": "4 Matala"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Pakollinen",
+      "should": "Tärkeä",
+      "could": "Toivottava"
+    },
+    "actor_kind": {
+      "internal": "Sisäinen",
+      "external": "Ulkoinen"
+    },
+    "nfr_category": {
+      "performance": "Suorituskyky",
+      "security": "Tietoturva",
+      "privacy": "Tietosuoja",
+      "availability": "Käytettävyysaika",
+      "accessibility": "Saavutettavuus",
+      "usability": "Helppokäyttöisyys",
+      "other": "Muu"
+    },
+    "question_state": {
+      "open": "Avoin",
+      "closed": "Suljettu"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Rautalankamalli",
+      "mockup": "Visuaalinen malli",
+      "prototype": "Prototyyppi",
+      "other": "Muu"
+    },
+    "screen_size": {
+      "phone": "Mobiili",
+      "tablet": "Tabletti",
+      "desktop": "Tietokone"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 taso AA",
+      "wcag22_aaa": "WCAG 2.2 taso AAA",
+      "other": "Muu (kerro huomautuksissa)"
+    },
+    "interface_direction": {
+      "in": "Saapuva (tarjotaan)",
+      "out": "Lähtevä (kutsutaan)"
+    },
+    "risk_impact": {
+      "low": "Pieni",
+      "medium": "Keskitaso",
+      "high": "Suuri"
+    },
+    "task_kind": {
+      "development": "Kehitys",
+      "test": "Testaus",
+      "devops": "DevOps",
+      "documentation": "Dokumentaatio"
+    },
+    "test_level": {
+      "unit": "Yksikkö",
+      "integration": "Integraatio",
+      "end_to_end": "Päästä päähän",
+      "performance": "Suorituskyky",
+      "security": "Tietoturva",
+      "accessibility": "Saavutettavuus",
+      "user_acceptance": "Käyttäjähyväksyntä"
+    },
+    "test_case_kind": {
+      "functional": "Toiminnallinen",
+      "negative": "Negatiivinen",
+      "edge": "Reunatapaus"
+    },
+    "test_result": {
+      "passed": "Läpäisty",
+      "failed": "Hylätty",
+      "blocked": "Estynyt",
+      "not_run": "Ajamatta"
+    },
+    "defect_severity": {
+      "critical": "Kriittinen",
+      "major": "Vakava",
+      "minor": "Vähäinen"
+    },
+    "defect_status": {
+      "open": "Avoin",
+      "fixed": "Korjattu",
+      "accepted": "Hyväksytty"
+    },
+    "qa_recommendation": {
+      "ready": "Valmis",
+      "ready_with_known_issues": "Valmis, tunnettuja ongelmia",
+      "not_ready": "Ei valmis"
+    }
+  },
+  "lists": {
+    "title": "Yrityksen luettelot",
+    "intro": "Luettelot, joita lomakkeenne käyttävät. Muutokset koskevat luonnoksia; lähetetyt ja hyväksytyt versiot säilyttävät luettelon, jolla ne kirjoitettiin.",
+    "strategic_goals": {
+      "name": "Strategiset tavoitteet",
+      "help": "Epicit yhdistetään yhteen tai useampaan näistä tavoitteista.",
+      "empty": "Ei vielä tavoitteita. Lisää yrityksen tavoitteet."
+    },
+    "definition_of_ready": {
+      "name": "Valmis aloitettavaksi -määritelmä",
+      "help": "Tarkistuslista, joka käyttäjätarinan on läpäistävä ennen työn alkua.",
+      "clear_user_benefit": "Tarinalla on selkeä käyttäjä ja hyöty",
+      "testable_criteria": "Hyväksymiskriteerit voi testata",
+      "dependencies_known": "Riippuvuudet ovat tiedossa",
+      "design_ready": "Suunnitelma on liitetty tai sitä ei tarvita",
+      "estimated": "Tiimi on arvioinut sen",
+      "fits_sprint": "Se mahtuu yhteen sprinttiin"
+    },
+    "entry": "Kohta",
+    "add": "Lisää kohta",
+    "remove": "Poista",
+    "moveUp": "Siirrä ylös",
+    "saved": "Luettelo tallennettu.",
+    "definition_of_done": {
+      "name": "Valmiin määritelmä",
+      "help": "Mitä tarinan työn on täytettävä, jotta se on valmis. Kehityssuunnitelmissa valitaan tämän luettelon kohdat.",
+      "code_reviewed": "Toinen kehittäjä on katselmoinut koodin",
+      "unit_tests_pass": "Yksikkötestit kirjoitettu ja läpäisty",
+      "acceptance_met": "Hyväksymiskriteerit täyttyvät",
+      "docs_updated": "Dokumentaatio päivitetty",
+      "deployed_test": "Asennettu testiympäristöön"
+    },
+    "environments": {
+      "name": "Ympäristöt",
+      "help": "Minne työ asennetaan, tuotantoon asti. Kehityssuunnitelmat, testiajot ja julkaisut valitsevat tästä luettelosta.",
+      "dev": "Kehitys",
+      "test": "Testaus",
+      "staging": "Esituotanto",
+      "production": "Tuotanto"
+    },
+    "branchPattern": {
+      "name": "Haaran nimen malli",
+      "help": "Kehityssuunnitelma varoittaa, kun haaran nimi ei noudata mallia. Kirjoita {code} tarinan koodin kohdalle ja * väliviivoilla yhdistettyjen pienaakkosin kirjoitettujen sanojen kohdalle.",
+      "label": "Malli",
+      "example": "Esimerkki: {{example}}",
+      "invalid": "Käytä kirjaimia, numeroita, merkkejä / _ . - sekä osia {code} ja *, enintään 100 merkkiä."
+    },
+    "go_live_checklist": {
+      "name": "Käyttöönoton tarkistuslista",
+      "help": "Mitä on tehtävä ennen julkaisun käyttöönottoa. Julkaisulomakkeissa valitaan tämän luettelon kohdat.",
+      "notes_ready": "Julkaisutiedote kirjoitettu ja tarkistettu",
+      "rollback_tested": "Palautussuunnitelma harjoiteltu",
+      "backup_done": "Tiedot varmuuskopioitu",
+      "monitoring_ready": "Valvonta ja hälytykset valmiina",
+      "support_informed": "Tukitiimille kerrottu"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Kenttä ei kuulu lomakkeeseen.",
+    "WRONG_TYPE": "Arvon muoto on väärä.",
+    "TOO_LONG": "Se on liian pitkä.",
+    "TOO_MANY": "Kohtia on liikaa.",
+    "NOT_A_CHOICE": "Valitse yksi vaihtoehdoista.",
+    "NOT_A_MEMBER": "Valitse projektin jäsen.",
+    "NOT_A_DATE": "Anna oikea päivämäärä.",
+    "OUT_OF_RANGE": "Luku on sallitun alueen ulkopuolella.",
+    "NOT_A_WHOLE_NUMBER": "Anna kokonaisluku.",
+    "NOT_LINKABLE": "Valitse projektin kohde.",
+    "NOT_A_LINK": "Anna verkko-osoite, joka alkaa https://",
+    "ROLE_CANNOT_OWN": "Henkilön roolit eivät anna oikeutta omistaa tämän tyyppistä kohdetta."
+  },
+  "items": {
+    "title": "Kohteet",
+    "none": "Ei vielä kohteita.",
+    "titleField": "Otsikko",
+    "titleHint": "Ainoa, mitä ensimmäisen luonnoksen tallentamiseen tarvitaan",
+    "create": "Luo",
+    "code": "Tunnus",
+    "stage": "Tyyppi",
+    "status": "Tila",
+    "owner": "Omistaja",
+    "updated": "Viimeksi muutettu",
+    "back": "Takaisin projektiin",
+    "header": {
+      "title": "Otsikko",
+      "owner": "Omistaja",
+      "contributors": "Osallistujat",
+      "contributorsHint": "Henkilöt, jotka voivat muokata luonnosta",
+      "contentLanguage": "Sisällön kieli",
+      "tags": "Tunnisteet",
+      "tagsHint": "Paina Enter jokaisen tunnisteen jälkeen",
+      "version": "Versio {{number}}"
+    },
+    "save": "Tallenna luonnos",
+    "saved": "Luonnos tallennettu.",
+    "readOnly": "Voit lukea kohteen mutta et muuttaa sitä.",
+    "required": "Pakollinen lähetettäessä",
+    "addRow": "Lisää rivi",
+    "removeRow": "Poista rivi",
+    "addEntry": "Lisää",
+    "linkLabel": "Tunniste",
+    "linkUrl": "Linkki",
+    "choose": "Ei mitään",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "statuses": {
+      "not_started": "Ei aloitettu",
+      "draft": "Luonnos",
+      "in_review": "Katselmoinnissa",
+      "changes_requested": "Muutoksia pyydetty",
+      "approved": "Hyväksytty",
+      "rejected": "Hylätty",
+      "superseded": "Korvattu"
+    },
+    "stages": {
+      "business_request": "Liiketoimintatarve",
+      "epic": "Epic",
+      "feature": "Ominaisuus",
+      "functional_spec": "Toiminnallinen määrittely",
+      "user_story": "Käyttäjätarina",
+      "ux_ui_design": "UX/UI-suunnitelma",
+      "technical_spec": "Tekninen määrittely",
+      "development_preparation": "Kehitysvalmius",
+      "test_strategy": "Testausstrategia ja testitapaukset",
+      "implementation": "Toteutus",
+      "qa_validation": "QA-validointi",
+      "acceptance_release": "Hyväksyntä ja julkaisu"
+    },
+    "autosave": {
+      "saving": "Tallennetaan…",
+      "saved": "Tallennettu {{time}}",
+      "failed": "Tallennus ei onnistunut. Yritetään uudelleen muutaman sekunnin kuluttua…",
+      "unsaved": "Ei vielä tallennettu"
+    },
+    "conflict": "{{name}} tallensi luonnoksen {{time}}. Lataa uudelleen nähdäksesi muutokset; sen jälkeen kirjoittamaasi ei ole tallennettu.",
+    "conflictSomeone": "Joku toinen tallensi luonnoksen {{time}}. Lataa uudelleen nähdäksesi muutokset; sen jälkeen kirjoittamaasi ei ole tallennettu.",
+    "upload": "Lataa tiedosto",
+    "uploading": "Ladataan {{name}}…",
+    "uploadHint": "Enintään 25 Mt. Tiedostot tarkistetaan haittaohjelmien varalta ennen kuin kukaan voi avata ne.",
+    "open": "Avaa",
+    "scan": {
+      "pending": "Tarkistetaan haittaohjelmien varalta",
+      "clean": "Tarkistettu",
+      "malicious": "Estetty: haittaohjelma löytyi",
+      "failed": "Ei voitu tarkistaa"
+    },
+    "check": {
+      "run": "Tarkista",
+      "hint": "Suorita lähettämisen yhteydessä tehtävät tarkistukset",
+      "running": "Tarkistetaan…",
+      "passed": "Ongelmia ei löytynyt. Kohde on valmis lähetettäväksi.",
+      "errors": "{{count}} korjattavaa ennen lähettämistä",
+      "warnings": "{{count}} harkittavaa (ei estä lähettämistä)",
+      "close": "Sulje",
+      "stale": "Luonnos on muuttunut tarkistuksen jälkeen. Tarkista uudelleen päivittääksesi luettelon.",
+      "failed": "Tarkistuksia ei voitu suorittaa. Yritä uudelleen.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Kommentti (vapaaehtoinen)",
+      "reason": "Perustelu",
+      "submit": {
+        "button": "Lähetä",
+        "title": "Lähetä katselmoitavaksi",
+        "text": "Tarkistukset suoritetaan ensin. Lähettämisen jälkeen versio on lukittu katselmoinnin ajan.",
+        "confirm": "Lähetä",
+        "anyway": "Lähetä silti"
+      },
+      "withdraw": {
+        "button": "Vedä pois",
+        "title": "Vedä pois katselmoinnista",
+        "text": "Versiosta tulee taas luonnos, jotta voit muuttaa sitä. Lähetä se uudelleen, kun se on valmis.",
+        "confirm": "Vedä pois"
+      },
+      "reopen": {
+        "button": "Avaa uudelleen",
+        "title": "Avaa kohde uudelleen",
+        "text": "Uusi luonnos alkaa hyväksytystä versiosta. Hyväksytty versio on voimassa, kunnes uusi on hyväksytty.",
+        "confirm": "Avaa uudelleen"
+      },
+      "block": {
+        "button": "Merkitse estyneeksi",
+        "title": "Merkitse estyneeksi",
+        "text": "Kerro, mikä estää kohdetta, jotta kaikki projektissa näkevät sen.",
+        "confirm": "Merkitse estyneeksi"
+      },
+      "approve": {
+        "button": "Hyväksy",
+        "title": "Hyväksy versio",
+        "text": "Hyväksyntäsi kirjataan versioon. Kohde on hyväksytty, kun jokaisella vaiheella on tarpeeksi hyväksyntöjä.",
+        "confirm": "Hyväksy"
+      },
+      "request_changes": {
+        "button": "Pyydä muutoksia",
+        "title": "Pyydä muutoksia",
+        "text": "Kohde palaa kirjoittajille. Kerro, mitä on muutettava; kaikki vaiheet katselmoivat uudelleen seuraavan lähettämisen jälkeen.",
+        "confirm": "Pyydä muutoksia"
+      },
+      "reject": {
+        "button": "Hylkää",
+        "title": "Hylkää kohde",
+        "text": "Hylkäys on lopullinen: kohdetta ei voi lähettää uudelleen. Kerro miksi.",
+        "confirm": "Hylkää"
+      }
+    },
+    "blocked": {
+      "flag": "Estynyt",
+      "reason": "Estynyt: {{reason}}",
+      "clear": "Poista este"
+    },
+    "versions": {
+      "title": "Versiot",
+      "compare": "Vertaa versioita",
+      "compareTitle": "Vertaa versioita",
+      "back": "Takaisin kohteeseen",
+      "from": "Vanhempi versio",
+      "to": "Uudempi versio",
+      "onlyChanged": "Vain muuttuneet kentät",
+      "changed": "Muuttunut",
+      "changedCount": "Muuttuneita kenttiä: {{count}}"
+    },
+    "history": {
+      "title": "Historia",
+      "none": "Ei vielä tilamuutoksia.",
+      "someone": "Joku",
+      "submitted": "{{name}} lähetti version {{number}}",
+      "withdrawn": "{{name}} veti version {{number}} pois katselmoinnista",
+      "approved": "{{name}} hyväksyi version {{number}}",
+      "changes_requested": "{{name}} pyysi muutoksia versioon {{number}}",
+      "rejected": "{{name}} hylkäsi version {{number}}",
+      "reopened": "{{name}} avasi kohteen uudelleen versiona {{number}}",
+      "superseded": "Uudempi hyväksytty versio korvasi version {{number}}",
+      "blocked": "{{name}} merkitsi kohteen estyneeksi",
+      "unblocked": "{{name}} poisti esteen"
+    },
+    "newMenu": "Uusi kohde",
+    "newStage": {
+      "business_request": "Uusi liiketoimintatarve",
+      "epic": "Uusi epic",
+      "feature": "Uusi ominaisuus",
+      "functional_spec": "Uusi toiminnallinen määrittely",
+      "user_story": "Uusi käyttäjätarina",
+      "ux_ui_design": "Uusi UX/UI-suunnitelma",
+      "technical_spec": "Uusi tekninen määrittely",
+      "development_preparation": "Uusi kehityssuunnitelma",
+      "test_strategy": "Uusi testausstrategia",
+      "implementation": "Uusi toteutusraportti",
+      "qa_validation": "Uusi QA-validointi",
+      "acceptance_release": "Uusi julkaisu"
+    },
+    "start": {
+      "label": "Aloita tästä kohteesta",
+      "epic": "Uusi epic tarpeesta",
+      "feature": "Uusi ominaisuus epicistä",
+      "functional_spec": "Uusi määrittely ominaisuudelle",
+      "user_story": "Uusi käyttäjätarina ominaisuudelle",
+      "ux_ui_design": "Uusi suunnitelma ominaisuudelle",
+      "technical_spec": "Uusi tekninen määrittely ominaisuudelle",
+      "development_preparation": "Uusi kehityssuunnitelma tarinalle",
+      "test_strategy": "Uusi testausstrategia ominaisuudelle",
+      "implementation": "Uusi toteutusraportti suunnitelmalle",
+      "qa_validation": "Uusi testiajo strategialle"
+    },
+    "derived": {
+      "gone": "(ei enää tarjolla)",
+      "other": "Tai kirjoita toinen arvo",
+      "others": "Muut, jotka eivät ole luettelossa",
+      "none": {
+        "epic_capabilities": "Valitse ensin hyväksytty yläepic nähdäksesi sen kyvykkyydet.",
+        "spec_requirements": "Mikään hyväksytty määrittely ei vielä kata yläominaisuutta.",
+        "spec_use_cases": "Missään yläominaisuuden hyväksytyssä määrittelyssä ei ole vielä käyttötapauksia.",
+        "spec_actors": "Mikään hyväksytty määrittely ei vielä kata yläominaisuutta.",
+        "spec_rules": "Mikään hyväksytty määrittely ei vielä kata yläominaisuutta.",
+        "feature_stories": "Valitse ensin hyväksytty ominaisuus nähdäksesi sen hyväksytyt käyttäjätarinat."
+      }
+    },
+    "statement": "{{persona}}: haluan {{need}}, jotta {{benefit}}.",
+    "statementEmpty": "Täytä ”Kuka”, ”Haluan” ja ”Jotta” nähdäksesi tarinan.",
+    "linkCheck": {
+      "column": "Linkin tarkistus",
+      "check": "Tarkista linkki",
+      "checking": "Tarkistetaan…",
+      "ok": "Vastasi",
+      "reasons": {
+        "NOT_HTTPS": "Ei https-linkki",
+        "PRIVATE_ADDRESS": "Ei julkinen osoite",
+        "NOT_FOUND": "Osoitetta ei löytynyt",
+        "TIMEOUT": "Ei vastausta 5 sekunnissa",
+        "NO_ANSWER": "Ei vastausta",
+        "HTTP": "Vastasi virheellä {{status}}"
+      }
+    },
+    "releasedIn": "Julkaistu versiossa"
+  },
+  "checks": {
+    "required": "Pakollinen: täytä tämä ennen lähettämistä.",
+    "business_request": {
+      "problem_too_short": "Kuvaa ongelma vähintään 50 merkillä, jotta katselmoijat ymmärtävät sen ilman liitteitä.",
+      "business_owner_inactive": "Liiketoiminnan omistaja ei ole enää projektin aktiivinen jäsen. Valitse toinen henkilö.",
+      "no_measurable_outcome": "Onnistumisen mittaria ei ole, eikä tavoitellussa tuloksessa ole lukua. Katselmoijat voivat kysyä, miten onnistumista mitataan.",
+      "date_soon": "Toivottuun päivään on alle 30 päivää."
+    },
+    "epic": {
+      "source_not_approved": "Jokaisen lähtökohtana olevan liiketoimintatarpeen on oltava hyväksytty.",
+      "sponsor_is_owner": "Sponsori omistaa epicin. Oletuksena sponsori hyväksyy epicin ja hyväksyisi siis oman työnsä.",
+      "measure_without_date": "Onnistumisen mittarilta puuttuu päivämäärä.",
+      "too_many_capabilities": "Yli 10 kyvykkyyttä. Tämä tarkoittaa usein, että epic pitäisi jakaa."
+    },
+    "feature": {
+      "parent_not_approved": "Yläepicin on oltava hyväksytty.",
+      "blocking_question_open": "Estävä kysymys on vielä avoinna. Vastaa siihen tai sulje se ensin.",
+      "no_business_analyst": "Liiketoiminta-analyytikkoa ei ole nimetty. Jonkun on kirjoitettava määrittely.",
+      "size_xl": "Ominaisuuden koko on XL. Tämä tarkoittaa usein, että se pitäisi jakaa."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Jokaisen katettavan ominaisuuden on oltava hyväksytty.",
+      "unknown_actor": "Oikeudessa mainitaan toimija, jota ei ole Toimijat-taulukossa.",
+      "blocking_question_open": "Estävä kysymys on vielä avoinna. Vastaa siihen tai sulje se ensin.",
+      "personal_data_no_privacy": "Henkilötietoja on, mutta tietosuojavaatimusta ei. Katselmoijat voivat kysyä siitä.",
+      "requirement_without_source": "Vaatimukselta puuttuu lähde.",
+      "use_case_unknown_actor": "Käyttötapauksessa mainitaan toimija, jota ei ole Toimijat-taulukossa.",
+      "use_case_incomplete": "Käyttötapaukselta puuttuu tavoite, toimija, vaiheet tai lopputulos."
+    },
+    "user_story": {
+      "parent_not_approved": "Yläominaisuuden on oltava hyväksytty.",
+      "requirement_not_in_spec": "Vaatimusta ei ole enää missään yläominaisuuden hyväksytyssä määrittelyssä. Valitse uudelleen.",
+      "criterion_incomplete": "Hyväksymiskriteerissä on osa Oletetaan-, Kun- ja Niin-osista, mutta ei kaikkia kolmea.",
+      "not_ready": "Kaikkia valmis aloitettavaksi -määritelmän kohtia ei ole valittu.",
+      "too_many_criteria": "Yli 8 hyväksymiskriteeriä. Tämä tarkoittaa usein, että tarina pitäisi jakaa.",
+      "points_13": "13 pistettä on paljon yhdelle tarinalle. Harkitse sen jakamista.",
+      "use_case_not_in_spec": "Käyttötapausta ei ole enää missään yläominaisuuden hyväksytyssä määrittelyssä. Valitse uudelleen."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Ominaisuuden on oltava hyväksytty.",
+      "story_not_in_feature": "Katettava tarina ei ole ominaisuuden hyväksytty käyttäjätarina.",
+      "story_without_screen": "Katettavalla tarinalla ei ole näyttöä. Anna jokaiselle tarinalle vähintään yksi näyttö.",
+      "screen_story_not_covered": "Näyttö näyttää tarinan, joka ei ole katettavien käyttäjätarinoiden joukossa.",
+      "link_not_https": "Suunnittelulinkki ei ala https://-alkuosalla.",
+      "link_unreachable": "Suunnittelulinkki ei vastannut viimeisimmässä tarkistuksessa. Varmista, että se on jaettu katselmoijille.",
+      "screen_without_story": "Näyttö ei näytä yhtään tarinaa."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Ominaisuuden on oltava hyväksytty.",
+      "spec_not_approved": "Ominaisuudella ei ole vielä hyväksyttyä toiminnallista määrittelyä, joten katettavia vaatimuksia ei ole.",
+      "requirement_without_component": "Mikään komponentti ei kata toiminnallista vaatimusta. Anna jokaiselle vaatimukselle vähintään yksi komponentti.",
+      "requirement_not_in_spec": "Komponentti kattaa vaatimuksen, jota ei ole enää hyväksytyssä toiminnallisessa määrittelyssä.",
+      "high_risk_no_mitigation": "Suuren vaikutuksen riskiltä puuttuu lieventämistoimi.",
+      "blocking_question_open": "Estävä kysymys on vielä avoinna. Vastaa siihen tai sulje se ensin.",
+      "security_too_short": "Tietoturvaosiossa on alle 20 sanaa. Katselmoijat voivat pyytää lisää.",
+      "interface_without_owner": "Rajapinnalta puuttuu omistaja."
+    },
+    "development_preparation": {
+      "story_not_approved": "Käyttäjätarinan on oltava hyväksytty.",
+      "tech_spec_not_approved": "Tarinan ominaisuudella ei ole vielä hyväksyttyä teknistä määrittelyä, joten suunniteltavia komponentteja ei ole.",
+      "task_estimate": "Tehtävällä ei ole arviota, tai arvio on yli 40 tuntia. Jaa suuret tehtävät.",
+      "component_not_in_spec": "Tehtävä koskee komponenttia, jota ei ole enää hyväksytyssä teknisessä määrittelyssä.",
+      "done_unexplained": "Valmiin määritelmän kohtaa ei ole valittu eikä perusteltu.",
+      "blocking_question_open": "Estävä kysymys on vielä avoinna. Vastaa siihen tai sulje se ensin.",
+      "component_without_task": "Teknisen määrittelyn komponentilta puuttuu tehtävä.",
+      "branch_pattern": "Haaran nimi ei noudata yrityksen mallia."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Ominaisuuden on oltava hyväksytty.",
+      "no_approved_story": "Ominaisuudella ei ole vielä hyväksyttyä käyttäjätarinaa, jossa olisi hyväksymiskriteerejä, joten testattavaa ei ole.",
+      "criterion_without_case": "Hyväksytyn tarinan hyväksymiskriteeriltä puuttuu testitapaus.",
+      "criterion_not_offered": "Testitapaus viittaa kriteeriin, jota ei ole enää hyväksytyissä tarinoissa.",
+      "criterion_other_story": "Testitapaus viittaa toisen kuin oman tarinansa kriteeriin.",
+      "case_incomplete": "Testitapaukselta puuttuvat vaiheet tai odotettu tulos.",
+      "few_negative_cases": "Negatiiviset testitapaukset kattavat alle puolet tarinoista.",
+      "target_untested": "Teknisen määrittelyn suorituskykytavoitteelta puuttuu ei-toiminnallinen testi."
+    },
+    "implementation": {
+      "plan_not_approved": "Kehityssuunnitelman on oltava hyväksytty.",
+      "no_merged_pull_request": "Luettelossa ei ole vielä yhdistettyä pull requestia.",
+      "pull_request_unlinked": "Pull requestia ei ole enää linkitetty tarinaan, suunnitelmaan tai raporttiin.",
+      "task_not_done": "Suunnitelman tehtävä ei ole valmis taululla, eikä sitä ole selitetty.",
+      "task_reason_missing": "Keskeneräinen tehtävä tarvitsee perustelun.",
+      "done_unexplained": "Valmiin määritelmän kohtaa ei ole valittu eikä perusteltu.",
+      "component_not_in_spec": "Poikkeamassa mainitaan komponentti, jota ei ole enää hyväksytyssä teknisessä määrittelyssä.",
+      "deviation_without_component": "Poikkeamassa teknisestä määrittelystä ei mainita komponenttia.",
+      "ci_not_passed": "Luettelossa olevan yhdistetyn pull requestin CI on epäonnistunut, vielä käynnissä tai tuntematon."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Testausstrategian on oltava hyväksytty.",
+      "case_missing": "Strategian testitapaukselta puuttuu rivi tuloksista.",
+      "result_missing": "Testitapaukselta puuttuu tulos.",
+      "case_not_in_strategy": "Tuloksessa mainitaan testitapaus, jota ei ole enää hyväksytyssä strategiassa.",
+      "failed_without_defect": "Hylätyltä testitapaukselta puuttuu virhe.",
+      "defect_incomplete": "Virhe tarvitsee otsikon, vakavuuden ja tilan.",
+      "ready_with_open_defect": "Suositus on ”Valmis”, vaikka kriittinen tai vakava virhe on avoinna.",
+      "measure_missing": "Strategian ei-toiminnalliselta mittarilta puuttuu tulos.",
+      "many_not_run": "Yli 10 % testitapauksista on ajamatta.",
+      "target_missed": "Ei-toiminnallista tavoitetta ei saavutettu."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Valitun ominaisuuden viimeisin QA-validointi ei ole enää hyväksytty.",
+      "acceptance_missing": "Julkaisun ominaisuudelta puuttuu hyväksyntärivi.",
+      "feature_not_accepted": "Ominaisuus on merkitty hyväksymättömäksi, mutta se on yhä julkaisussa.",
+      "feature_open_defect": "Julkaisun ominaisuudella on avoin kriittinen tai vakava virhe.",
+      "workaround_missing": "Tunnettu ongelma tarvitsee virheen ja kiertotavan.",
+      "checklist_unexplained": "Käyttöönoton tarkistuslistan kohtaa ei ole valittu eikä selitetty.",
+      "accepted_defect_not_listed": "Ominaisuuksissa hyväksytty virhe ei ole tunnettujen ongelmien joukossa.",
+      "story_without_implementation": "Julkaisun ominaisuuden hyväksytyltä tarinalta puuttuu hyväksytty toteutusraportti.",
+      "planned_soon": "Suunniteltu päivä on tänään tai jo mennyt."
+    }
+  },
+  "comments": {
+    "count": "Kommentteja: {{count}}, avoinna {{open}}",
+    "add": "Kommentoi",
+    "addItem": "Kommentoi koko kohdetta",
+    "itemTitle": "Kommentit koko kohteesta",
+    "none": "Ei vielä kommentteja.",
+    "reply": "Vastaa",
+    "resolve": "Ratkaise",
+    "reopen": "Avaa uudelleen",
+    "resolvedBy": "Ratkaisija: {{name}}",
+    "hide": "Piilota kommentit",
+    "label": "Kommenttisi",
+    "replyLabel": "Vastauksesi",
+    "post": "Julkaise",
+    "mentionHint": "Mainitse kollega kirjoittamalla @ ja nimi; hän saa ilmoituksen.",
+    "mentionList": "Henkilöt, jotka voit mainita",
+    "failed": "Kommenttia ei voitu julkaista. Tekstisi on tallessa; yritä uudelleen."
+  },
+  "notifications": {
+    "title": "Ilmoitukset",
+    "open": "Lukemattomia ilmoituksia: {{count}}",
+    "readAll": "Merkitse kaikki luetuiksi",
+    "none": "Ei mitään uutta.",
+    "mention": "{{name}} mainitsi sinut kohteessa {{code}}",
+    "review_requested": "{{name}} pyytää sinua hyväksymään kohteen {{code}}",
+    "review_invited": "{{name}} kutsuu sinut katselmoimaan kohteen {{code}}",
+    "review_reminder": "Muistutus: {{code}} odottaa hyväksyntääsi",
+    "item_approved": "{{name}} hyväksyi kohteen {{code}}",
+    "item_changes_requested": "{{name}} pyysi muutoksia kohteeseen {{code}}",
+    "item_rejected": "{{name}} hylkäsi kohteen {{code}}",
+    "settingsLink": "Sähköpostiasetukset",
+    "unread": "lukematon",
+    "ado_edit": "Kohdetta {{code}} muutettiin työkalussa {{tool}}",
+    "requirement_uncovered": "Kohteesta {{code}} puuttuu uusi vaatimus",
+    "criterion_changed": "Kohteessa {{code}} on tarkistettavia testitapauksia",
+    "tool_approval_needed": "{{tool}} tarvitsee uuden valtuutuksen"
+  },
+  "approvals": {
+    "askedTitle": "Keneltä on pyydetty hyväksyntä",
+    "wouldAskTitle": "Keneltä pyydetään hyväksyntä",
+    "blocked": "Kohdetta ei voi vielä lähettää: kukaan ei voi hyväksyä sitä.",
+    "needed": "Tarvittavia hyväksyntöjä: {{count}}",
+    "after": "edellisen vaiheen jälkeen",
+    "parallel": "samaan aikaan edellisen vaiheen kanssa",
+    "standIn": "varahenkilö",
+    "nobody": "Ei vielä ketään",
+    "namedPerson": "Nimetty henkilö",
+    "ownWork": "Kukaan ei hyväksy omaa työtään: kohteen omistajalta ja versiota muokanneilta ei koskaan pyydetä hyväksyntää.",
+    "ask": "Pyydä, että {{names}} lisää oikean henkilön projektiin.",
+    "askAdmin": "Pyydä yrityksesi ylläpitäjää lisäämään oikea henkilö projektiin.",
+    "gapsTitle": "Joitakin projektin kohteita ei voi vielä hyväksyä",
+    "gapsHint": "Projektin ylläpitäjä voi lisätä henkilöitä näihin rooleihin; yrityksen ylläpitäjä voi muuttaa hyväksymissääntöjä.",
+    "problems": {
+      "NOBODY": "Kenelläkään projektissa ei ole roolia {{role}}.",
+      "NOBODYPerson": "Hyväksymissäännöissä nimetty henkilö ei ole projektissa.",
+      "ONLY_AUTHORS": "Kaikki, joilla on projektissa rooli {{role}}, ovat kirjoittaneet tai muokanneet versiota, eikä varahenkilöä ole saatavilla.",
+      "ONLY_AUTHORSPerson": "Hyväksymissäännöissä nimetty henkilö on kirjoittanut tai muokannut versiota.",
+      "NOT_ENOUGH": "Vaihe tarvitsee {{needed}} hyväksyntää roolilta {{role}}, mutta vain {{found}} voi antaa sen.",
+      "NOT_ENOUGHPerson": "Vaihe tarvitsee {{needed}} hyväksyntää, mutta vain {{found}} voi antaa sen."
+    }
+  },
+  "rulesEditor": {
+    "title": "Hyväksymissäännöt",
+    "intro": "Kenen on hyväksyttävä kunkin tyyppinen kohde, ennen kuin se on hyväksytty. Muutoksesi tallennetaan luonnoksena, ja ne ovat voimassa seuraavasta lähettämisestä alkaen, kun olet julkaissut ne. Jo katselmoitavat kohteet säilyttävät säännöt, joilla ne lähetettiin.",
+    "inForce": "Voimassa olevat säännöt: versio {{version}}",
+    "draftBanner": "Sinulla on julkaisemattomia muutoksia (luonnos versioksi {{version}}). Ne tulevat voimaan vasta, kun julkaiset ne.",
+    "publishNote": "Mikä muuttui ja miksi",
+    "publishHint": "Näkyy historiassa, esimerkiksi ”Sponsorit hyväksyvät myös ominaisuudet”.",
+    "publish": "Julkaise",
+    "discard": "Hylkää muutokset",
+    "published": "Versio {{version}} on nyt voimassa.",
+    "discarded": "Julkaisemattomat muutokset hylätty.",
+    "saved": "Tallennettu luonnokseen. Julkaise, jotta se tulee voimaan.",
+    "resetDone": "{{stage}} on palautettu oletukseen luonnoksessa. Julkaise, jotta se tulee voimaan.",
+    "stage": "Vaihe",
+    "rule": "Sääntö",
+    "showing": "Näytetään luonnos",
+    "default": "Oletus",
+    "customised": "Mukautettu",
+    "edit": "Muokkaa",
+    "reset": "Palauta oletus",
+    "locked": {
+      "title": "Kiinteät säännöt",
+      "hint": "Rakennettu alustaan jokaiselle yritykselle. Niitä ei voi poistaa käytöstä.",
+      "ownWork": "Kukaan ei hyväksy omaa työtään: kohteen omistajalta ja katselmoitavaa versiota muokanneilta ei koskaan pyydetä hyväksyntää, eikä heitä lasketa tarvittavaan määrään.",
+      "oneApprover": "Jokaisella vaiheella on oltava vähintään yksi hyväksyjä, ja jokainen askel pyytää hyväksyntää vähintään yhdeltä henkilöltä."
+    },
+    "editor": {
+      "title": "Muokkaa: {{stage}}",
+      "step": "Askel {{n}}",
+      "kind": "Kuka",
+      "kindRole": "Rooli",
+      "kindPerson": "Nimetty henkilö",
+      "role": "Rooli",
+      "person": "Henkilö",
+      "howMany": "Kuinka moni",
+      "atLeast": "Vähintään tietty määrä heistä",
+      "everyone": "Kaikki, joilla on rooli",
+      "count": "Hyväksyntöjen määrä",
+      "order": "Järjestys",
+      "parallel": "Samaan aikaan edellisen askeleen kanssa",
+      "after": "Kun edellinen askel on hyväksynyt",
+      "standIn": "Varahenkilö, jos he kirjoittivat kohteen",
+      "standInNone": "Ei ketään",
+      "standInRole": "Rooli: {{role}}",
+      "moveUp": "Siirrä askelta ylös",
+      "moveDown": "Siirrä askelta alas",
+      "remove": "Poista askel",
+      "addStep": "Lisää askel",
+      "reasonToReject": "Hylkääminen vaatii perustelun",
+      "reasonForChanges": "Muutospyyntö vaatii perustelun",
+      "reasonToApprove": "Hyväksyminen vaatii perustelun",
+      "reviewDays": "Työpäiviä katselmointiin ennen muistutusta",
+      "preview": "Selkeästi sanottuna",
+      "save": "Tallenna luonnokseen",
+      "needOne": "Jokaisella vaiheella on oltava vähintään yksi askel."
+    },
+    "try": {
+      "title": "Kokeile",
+      "hint": "Valitse projekti ja kirjoittaja nähdäksesi ennen julkaisemista, keneltä hyväksyntää pyydettäisiin ja missä järjestyksessä.",
+      "project": "Projekti",
+      "author": "Kirjoittaja",
+      "rules": "Säännöt",
+      "rulesDraft": "Luonnos",
+      "rulesPublished": "Voimassa olevat säännöt",
+      "run": "Kokeile",
+      "result": "Versio {{version}} projektissa {{project}}, kirjoittaja {{author}}",
+      "standIn": "varahenkilö",
+      "first": "Ensin",
+      "parallel": "Samaan aikaan",
+      "after": "Sitten",
+      "ok": "Voidaan hyväksyä",
+      "cannot": "Ei voida hyväksyä projektissa"
+    },
+    "history": {
+      "title": "Historia",
+      "version": "Versio {{version}}",
+      "by": "Julkaissut {{name}} {{date}}",
+      "byUnknown": "Julkaistu {{date}}",
+      "changed": "Muuttunut: {{stages}}",
+      "first": "Ensimmäinen versio"
+    },
+    "sentence": {
+      "first": "{{stage}}: hyväksyjä {{who}}.",
+      "parallel": "Samaan aikaan: {{who}}.",
+      "after": "Sitten: {{who}}.",
+      "standIn": "Jos he ovat kirjoittajia, heidän sijastaan hyväksyy {{standIn}}.",
+      "count": "{{count}} henkilöä roolissa {{role}}",
+      "everyone": "kaikki roolissa {{role}}",
+      "someone": "yrityksestä lähtenyt henkilö",
+      "none": "{{stage}}: ei vielä hyväksyjää."
+    },
+    "missing": "Uusi",
+    "missingBanner": "Uusilla vaiheilla ei ole vielä hyväksymissääntöjä: {{stages}}. Aloita muokkaus, niin ne saavat oletussäännöt luonnokseen. Julkaise sitten luonnos ottaaksesi ne käyttöön.",
+    "startDraft": "Aloita muokkaus"
+  },
+  "reviews": {
+    "title": "Katselmoinnit",
+    "yourTurn": "Päätöstäsi tarvitaan.",
+    "dueBy": "Määräaika {{date}}",
+    "overdue": "Myöhässä {{date}} alkaen",
+    "round": "Versio {{version}}, lähetys {{round}}, hyväksymissääntöjen versio {{rules}}",
+    "step": "Askel {{n}}",
+    "progress": "Hyväksyntöjä {{approved}}/{{needed}}",
+    "statuses": {
+      "waiting": "Odottaa edellistä askelta",
+      "pending": "Pyydetty",
+      "approved": "Hyväksytty",
+      "changes_requested": "Pyysi muutoksia",
+      "rejected": "Hylätty",
+      "not_needed": "Ei tarvita",
+      "cancelled": "Vedetty pois"
+    },
+    "reviewersTitle": "Kutsutut katselmoijat",
+    "reviewersHint": "Kollegat, joilta omistaja on pyytänyt palautetta. He kommentoivat mutta eivät hyväksy.",
+    "noReviewers": "Ketään ei ole kutsuttu.",
+    "invitedBy": "kutsuja: {{name}}",
+    "invite": "Kutsu katselmoija",
+    "inviteButton": "Kutsu",
+    "mineTitle": "Odottaa katselmointiani",
+    "asApprover": "hyväksyttäväksi",
+    "asReviewer": "kommentoitavaksi"
+  },
+  "emailSettings": {
+    "title": "Sähköposti-ilmoitukset",
+    "intro": "Valitse, mitkä ilmoitukset tulevat myös sähköpostilla ({{company}}). Näet ne aina Ilmoitukset-valikossa.",
+    "saved": "Tallennettu.",
+    "kinds": {
+      "review_requested": "Sinua pyydetään hyväksymään kohde",
+      "review_reminder": "Muistutus, kun katselmointi on myöhässä",
+      "review_invited": "Sinut kutsutaan katselmoimaan kohde",
+      "item_approved": "Kirjoittamasi kohde hyväksytään",
+      "item_changes_requested": "Kirjoittamaasi kohteeseen pyydetään muutoksia",
+      "item_rejected": "Kirjoittamasi kohde hylätään",
+      "mention": "Joku mainitsee sinut kommentissa",
+      "ado_edit": "Omistamaasi kohdetta muutetaan projektityökalussa",
+      "requirement_uncovered": "Uutta hyväksyttyä vaatimusta ei kata tekninen määrittely, jonka omistat tai joka perustuu toiminnalliseen määrittelyysi",
+      "criterion_changed": "Käyttäjätarina muuttaa hyväksymiskriteeriä, jonka omistamasi strategian testitapaukset tarkistavat",
+      "tool_approval_needed": "Projektityökalu tarvitsee uuden valtuutuksen (yrityksen ylläpitäjät)"
+    }
+  },
+  "records": {
+    "title": "Riskit, riippuvuudet ja päätökset",
+    "intro": "Jaettu projektissa: tähän kirjattu näkyy myös tähän perustuvissa kohteissa.",
+    "none": "Mitään ei ole vielä linkitetty.",
+    "inheritedTitle": "Yläkohteista",
+    "via": "Lähde: {{codes}}",
+    "kinds": {
+      "risk": "Riski",
+      "dependency": "Riippuvuus",
+      "decision": "Päätös"
+    },
+    "add": {
+      "risk": "Lisää riski",
+      "dependency": "Lisää riippuvuus",
+      "decision": "Kirjaa päätös"
+    },
+    "linkExisting": "Linkitä olemassa oleva",
+    "chooseExisting": "Valitse projektin tietue",
+    "link": "Linkitä",
+    "unlink": "Poista linkitys",
+    "edit": "Muokkaa",
+    "close": "Sulje",
+    "reopen": "Avaa uudelleen",
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "statuses": {
+      "open": "Avoin",
+      "closed": "Suljettu"
+    },
+    "levels": {
+      "low": "Pieni",
+      "medium": "Keskitaso",
+      "high": "Suuri"
+    },
+    "fields": {
+      "title": "Otsikko",
+      "description": "Kuvaus",
+      "owner": "Omistaja",
+      "likelihood": "Todennäköisyys",
+      "impact": "Vaikutus",
+      "mitigation": "Lieventäminen",
+      "dueDate": {
+        "dependency": "Tarvitaan viimeistään",
+        "decision": "Päätetty",
+        "risk": "Tarkastellaan uudelleen viimeistään"
+      }
+    },
+    "riskLine": "Todennäköisyys {{likelihood}}, vaikutus {{impact}}",
+    "owner": "Omistaja: {{name}}",
+    "due": {
+      "dependency": "Tarvitaan viimeistään {{date}}",
+      "decision": "Päätetty {{date}}",
+      "risk": "Tarkastellaan uudelleen viimeistään {{date}}"
+    },
+    "loadFailed": "Riskejä, riippuvuuksia ja päätöksiä ei voitu ladata.",
+    "mitigationLine": "Lieventäminen: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Liiketoimintatarve",
+    "epic": "Epic",
+    "feature": "Ominaisuus",
+    "functional_spec": "Toiminnallinen määrittely",
+    "user_story": "Käyttäjätarinat",
+    "ux_ui_design": "UX/UI-suunnitelma",
+    "technical_spec": "Tekninen määrittely",
+    "development_preparation": "Kehitysvalmius",
+    "test_strategy": "Testausstrategia ja testitapaukset",
+    "implementation": "Toteutus",
+    "qa_validation": "QA-validointi",
+    "acceptance_release": "Hyväksyntä ja julkaisu"
+  },
+  "dashboard": {
+    "title": "Missä projekti on menossa",
+    "totals": {
+      "items": "Kohteet",
+      "inReview": "Katselmoinnissa",
+      "approved": "Hyväksytyt",
+      "blocked": "Estyneet",
+      "overdueReviews": "Myöhässä olevat katselmoinnit",
+      "syncFailures": "Synkronointivirheet",
+      "featuresReleased": "Julkaistut ominaisuudet",
+      "featuresInNoRelease": "Ominaisuudet ilman julkaisua",
+      "inTool": "Työkalussa {{tool}}"
+    },
+    "navigator": {
+      "title": "12 vaihetta",
+      "later": "Myöhempi julkaisu",
+      "none": "Ei vielä mitään",
+      "approved": "Hyväksytty {{approved}}/{{total}}",
+      "filledIn": "Täytetty {{count}}/{{total}}",
+      "open": "Käynnissä: {{count}}",
+      "blocked": "Estynyt: {{count}}",
+      "done": "Vaihe on valmis"
+    },
+    "blocked": {
+      "title": "Estyneet",
+      "reason": "Perustelu: {{reason}}",
+      "none": "Mikään ei ole estynyt."
+    },
+    "overdue": {
+      "title": "Myöhässä olevat katselmoinnit",
+      "line": "{{name}}, määräaika {{date}}",
+      "none": "Mikään katselmointi ei ole myöhässä."
+    },
+    "recent": {
+      "title": "Viimeisimmät muutokset",
+      "none": "Ei vielä muutoksia."
+    },
+    "board": "Taululla työkalussa {{tool}}",
+    "connections": {
+      "title": "Yhdistetyt työkalut",
+      "github": "GitHub",
+      "disconnected": "ei yhdistetty",
+      "lastRead": "Taulu luettu: {{when}}",
+      "published": "Julkaistuja asiakirjoja: {{count}}",
+      "toMerge": "Yhdistämistä odottavia pull requesteja: {{count}}",
+      "code": "Koodi: avoimia pull requesteja {{open}}, yhdistettyjä {{merged}}, haaroja {{branches}}",
+      "sync": "Synkronoinnin tila",
+      "failed": "Epäonnistuneita synkronointeja: {{count}}. Katso syy",
+      "healthy": "Kaikki synkronoinnit toimivat.",
+      "waiting": "Odottaa: {{count}}",
+      "lastOk": "Viimeksi onnistunut: {{when}}",
+      "file": "GitHub-tiedosto",
+      "toolItems": "Kohteita työkalussa {{tool}}: {{count}}"
+    },
+    "withoutDesign": {
+      "title": "Hyväksytyt tarinat ilman hyväksyttyä suunnitelmaa ({{count}})",
+      "feature": "Ominaisuus {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Hyväksymiskriteerit, joita mikään testitapaus ei tarkista ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Hyväksytyt vaatimukset, joita mikään komponentti ei kata ({{count}})"
+    },
+    "openDefects": {
+      "title": "Avoimet virheet ({{count}})",
+      "counts": "Kriittisiä {{critical}}, vakavia {{major}}, vähäisiä {{minor}}"
+    },
+    "releases": {
+      "title": "Julkaisut",
+      "items": "Kohteita {{count}}, hyväksytty {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Hyväksytyt tarinat ilman hyväksyttyä toteutusraporttia ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Testitapaukset ilman tulosta viimeisimmässä ajossa ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Hyväksytyt ominaisuudet, jotka eivät ole vielä missään julkaisussa ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Omat työt",
+    "intro": "Luonnoksesi, sinua odottavat katselmoinnit ja maininnat tässä yrityksessä. Kiireisimmät ovat ylimpänä.",
+    "none": "Mikään ei odota sinua. Hyvää työtä.",
+    "counts": "Katselmointeja {{reviews}}, luonnoksia {{drafts}}, mainintoja {{mentions}}",
+    "types": {
+      "approve": "Hyväksyttävä",
+      "review": "Katselmoitava",
+      "draft": "Luonnos",
+      "rework": "Muutoksia pyydetty",
+      "mention": "Maininta"
+    },
+    "mentionedBy": "{{name}} mainitsi sinut",
+    "dueBy": "määräaika {{date}}",
+    "overdue": "myöhässä {{date}} alkaen"
+  },
+  "search": {
+    "title": "Haku",
+    "words": "Sanoja otsikosta tai koodi",
+    "wordsHint": "Esimerkiksi ”onboarding” tai ”FE-0003”",
+    "project": "Projekti",
+    "type": "Tyyppi",
+    "status": "Tila",
+    "owner": "Omistaja",
+    "ownerHint": "Valitse projekti, jos haluat valita muita henkilöitä",
+    "anyone": "Kuka tahansa",
+    "me": "Minä",
+    "tag": "Tunniste",
+    "blocked": "Vain estyneet",
+    "all": "Mikä tahansa",
+    "go": "Hae",
+    "clear": "Tyhjennä",
+    "count": "Löytyi {{count}} kohdetta",
+    "pages": "Tulossivut",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "pageOf": "Sivu {{page}}/{{pages}}",
+    "pageSize": "Sivua kohden"
+  },
+  "trace": {
+    "title": "Jäljitettävyys",
+    "up": "Mistä se on peräisin",
+    "down": "Mitä siitä syntyi",
+    "noUp": "Ei mitään yläpuolella: ketju alkaa tästä kohteesta.",
+    "noDown": "Ei vielä mitään alapuolella.",
+    "uncovered": {
+      "title": "Vaatimuksia ilman käyttäjätarinaa: {{count}}",
+      "hint": "Kirjoita jokaiselle tarina tai poista vaatimus, jos sitä ei enää tarvita."
+    },
+    "uncoveredUseCases": {
+      "title": "Käyttötapauksia ilman käyttäjätarinaa: {{count}}",
+      "hint": "Kirjoita jokaiselle tarina tai poista käyttötapaus, jos sitä ei enää tarvita."
+    },
+    "links": {
+      "title": "Muut linkit",
+      "none": "Ei muita linkkejä.",
+      "start": "Lisää linkki",
+      "type": "Linkki",
+      "item": "Kohde",
+      "add": "Lisää",
+      "remove": "Poista"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Liittyy kohteeseen",
+        "in": "Liittyy kohteeseen"
+      },
+      "depends_on": {
+        "out": "Riippuu kohteesta",
+        "in": "Edellytys kohteelle"
+      },
+      "duplicates": {
+        "out": "Kahdentaa kohteen",
+        "in": "Kahdennettu kohteessa"
+      },
+      "replaces": {
+        "out": "Korvaa kohteen",
+        "in": "Korvattu kohteella"
+      }
+    },
+    "code": {
+      "title": "Koodi",
+      "none": "Kohteeseen ei ole linkitetty koodia.",
+      "pull": "PR #{{number}}",
+      "branch": "Haara"
+    },
+    "designs": {
+      "title": "Näytöt ja suunnittelutiedostot",
+      "none": "Mikään suunnitelma ei vielä kata tarinaa.",
+      "noScreen": "Mikään näyttö ei vielä näytä tarinaa.",
+      "file": "Suunnittelutiedosto"
+    },
+    "withoutDesign": {
+      "title": "Hyväksyttyjä tarinoita ilman hyväksyttyä suunnitelmaa: {{count}}",
+      "hint": "UX/UI-suunnittelija voi aloittaa suunnitelman ominaisuudesta ja kattaa ne."
+    },
+    "coverage": {
+      "title": "Vaatimusten kattavuus",
+      "requirement": "Vaatimus",
+      "components": "Komponentit, jotka kattavat sen",
+      "none": "Ei vielä komponenttia"
+    },
+    "notCovered": {
+      "title": "Hyväksyttyjä vaatimuksia, joita mikään komponentti ei kata: {{count}}",
+      "hint": "Lisää komponentti tai anna vaatimukset olemassa olevalle ja lähetä sitten uusi versio."
+    },
+    "testCoverage": {
+      "title": "Testikattavuus",
+      "criterion": "Hyväksymiskriteeri",
+      "cases": "Testitapaukset, jotka tarkistavat sen",
+      "none": "Ei vielä testitapausta",
+      "toReview": "tarkistettava",
+      "dropped": "ei enää hyväksytyssä tarinassa"
+    },
+    "casesToReview": {
+      "title": "Tarkistettavia testitapauksia: {{count}}",
+      "hint": "Tarinan hyväksytty versio muutti testitapausten tarkistamaa kriteeriä tai poisti sen. Päivitä ne ja lähetä sitten strategiasta uusi versio."
+    },
+    "parts": {
+      "screens": "näyttöjä: {{count}}",
+      "components": "komponentteja: {{count}}",
+      "tasks": "tehtäviä: {{count}}",
+      "test_cases": "testitapauksia: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Hyväksymiskriteerejä, joita mikään testitapaus ei tarkista: {{count}}",
+      "hint": "Lisää niille testitapaukset ominaisuuden testausstrategiaan."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Hyväksyttyjä vaatimuksia, joita mikään komponentti ei kata: {{count}}",
+      "hint": "Kata ne ominaisuuden teknisen määrittelyn komponentilla."
+    },
+    "implementations": {
+      "title": "Toteutus",
+      "plan": "lähde: {{code}}",
+      "noPull": "Luettelossa ei ole vielä pull requestia.",
+      "none": "Tarinalla ei ole vielä toteutusraporttia."
+    },
+    "openDefects": {
+      "title": "Avoimet virheet ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Hyväksyttyjä tarinoita ilman hyväksyttyä toteutusraporttia: {{count}}",
+      "hint": "Kehittäjä kirjaa työn tarinan hyväksytyn kehityssuunnitelman pohjalta."
+    },
+    "casesWithoutResult": {
+      "title": "Testitapauksia ilman tulosta viimeisimmässä ajossa: {{count}}",
+      "hint": "QA-tiimi täyttää tulokset testiajoon."
+    },
+    "inNoRelease": "Mikään hyväksytty julkaisu ei vielä sisällä ominaisuutta."
+  },
+  "exports": {
+    "button": "Vie",
+    "titleItem": "Vie {{code}} Markdown-muodossa",
+    "titleStage": "Vie koko vaihe Markdown-muodossa",
+    "intro": "Tiedostossa kerrotaan projekti, kohde, versio, kieli, päivämäärä ja hyväksynnän tila. Jokainen vienti säilytetään, ja sen voi ladata uudelleen täsmälleen sellaisena kuin se oli.",
+    "stage": "Vaihe",
+    "language": "Asiakirjan kieli",
+    "languageAuto": "Automaattinen",
+    "languageProject": "Projektin kieli ({{language}})",
+    "languageHint": "Automaattinen: projektin kieli, sitten sinun, sitten yrityksen ja lopuksi englanti.",
+    "approvedOnly": "Vain hyväksytyt versiot",
+    "download": "Vie ja lataa",
+    "working": "Viedään…",
+    "earlier": "Aiemmat viennit",
+    "none": "Ei vielä vientejä.",
+    "again": "Lataa uudelleen",
+    "template": "malli {{version}}"
+  },
+  "help": {
+    "title": "Ohje",
+    "nav": "Ohje",
+    "intro": "Miten alusta toimii, mitä kukin vaihe vaatii ja kuka tekee mitäkin. Jokainen lomake näyttää myös ohjeen jokaisen kentän vieressä ja esimerkin niille kentille, joihin kirjoitat.",
+    "lifecycleTitle": "Kaksitoista vaihetta",
+    "lifecycle": "Työ etenee liiketoimintatarpeesta epiciin, sen ominaisuuksiin, niiden toiminnallisiin määrittelyihin ja sitten käyttäjätarinoihin. Jokainen ominaisuus saa sen jälkeen UX/UI-suunnitelmansa, teknisen määrittelynsä ja testausstrategiansa, ja jokainen käyttäjätarina kehityssuunnitelmansa. Jokainen hyväksytty suunnitelma saa toteutusraportin; jokainen hyväksytty testausstrategia saa ajonsa (QA-validointi), ja ominaisuudet, joiden ajot on hyväksytty, otetaan käyttöön yhdessä julkaisussa. Jokaisella kohteella on oma lomake, versiot, katselmoinnit ja hyväksyntä. Kohde voi perustua vain hyväksyttyyn yläkohteeseen.",
+    "guideTitle": "Opas: {{stage}}",
+    "purpose": "Mikä se on",
+    "writer": "Kuka sen kirjoittaa",
+    "approver": "Kuka sen hyväksyy",
+    "tips": "Vinkkejä",
+    "next": "Mitä sen jälkeen tapahtuu",
+    "showGuide": "Näytä vaiheen opas",
+    "hideGuide": "Piilota opas",
+    "example": "Esimerkki",
+    "showExample": "Näytä esimerkki",
+    "exampleFor": "Esimerkki kenttään {{field}}",
+    "rolesTitle": "Roolit",
+    "statusesTitle": "Tilat",
+    "statuses": {
+      "draft": "Kirjoitetaan parhaillaan. Vain omistaja ja osallistujat voivat muuttaa sitä.",
+      "in_review": "Lähetetty: hyväksyjät ja katselmoijat tarkastelevat sitä. Sitä ei voi muuttaa.",
+      "changes_requested": "Hyväksyjä pyysi muutoksia. Omistaja muokkaa sitä ja lähettää sen uudelleen.",
+      "approved": "Sovittu ja lukittu. Avaa se uudelleen tehdäksesi uuden version.",
+      "rejected": "Lopullisesti hylätty.",
+      "superseded": "Vanhempi hyväksytty versio, jonka uudempi hyväksytty versio on korvannut."
+    },
+    "faqTitle": "Usein kysyttyä",
+    "faq": {
+      "q1": "Menetänkö työni, jos suljen sivun?",
+      "a1": "Et. Luonnokset tallentuvat itsestään pian sen jälkeen, kun lopetat kirjoittamisen; sivulla näkyy ”Tallennettu”.",
+      "q2": "Miksi en voi hyväksyä omaa kohdettani?",
+      "a2": "Kukaan ei hyväksy työtä, jota on itse kirjoittanut tai muokannut. Alusta pyytää tarvittaessa varahenkilöä.",
+      "q3": "Mitä tarkistetaan, kun lähetän?",
+      "a3": "Pakolliset kentät ja vaiheen tarkistukset. Virheet on korjattava; varoitukset voi hyväksyä valitsemalla ”Lähetä silti”.",
+      "q4": "Miten muutan jotain, mikä on jo hyväksytty?",
+      "a4": "Omistaja avaa sen uudelleen. Siitä syntyy uusi luonnos; hyväksytty versio säilyy.",
+      "q5": "Voinko kirjoittaa ranskaksi ja jakaa englanniksi?",
+      "a5": "Jokainen kohde muistaa kielen, jolla se on kirjoitettu. Viennissä otsikot kirjoitetaan valitsemallasi kielellä; itse tekstiä ei käännetä.",
+      "q6": "Kuka näkee yritykseni tiedot?",
+      "a6": "Vain yrityksesi henkilöt niissä projekteissa, joihin he kuuluvat. Alustan tuki voi katsoa vain aikarajoitetulla lukuoikeudella, joka kirjataan tapahtumalokiinne."
+    },
+    "tools": {
+      "title": "Yhdistetyt työkalut",
+      "intro": "Tekoälyavustaja, projektityökalu, jossa tiiminne suunnittelevat työnsä, sekä GitHub asiakirjoille ja koodille. Yrityksen ylläpitäjä ottaa kunkin käyttöön yrityksessä ja projektin ylläpitäjä projektissa.",
+      "ai": {
+        "title": "Tekoälyavustaja",
+        "p1": "Avustaja ehdottaa kenttään tekstiä, parantaa tai täydentää kirjoittamaasi, kääntää ja osoittaa, mikä puuttuu, on epämääräistä tai on ristiriidassa itsensä kanssa. Se ei koskaan muuta lomaketta itse: sinä hyväksyt, muokkaat tai torjut jokaisen ehdotuksen.",
+        "p2": "Se lukee vain sitä, mitä sinulla on oikeus lukea: kohteen, sen hyväksytyt yläkohteet ja projektin tietokeskuksen.",
+        "p3": "Jokainen pyyntö kirjataan (kuka, milloin, mikä ohjeen versio, hinta), ja yrityksellä on kuukausittainen kulutusraja. Kun raja täyttyy, avustaja pysähtyy seuraavaan kuukauteen tai kunnes ylläpitäjä nostaa sitä.",
+        "p4": "Ylläpitäjä voi poistaa avustajan käytöstä yrityksessä tai yksittäisessä projektissa.",
+        "p5": "Esimerkki: pyydä ominaisuudelle hyväksymiskriteerejä. Avustaja ehdottaa: ”Oletetaan asiakas, jolla on voimassa oleva todistus, kun hän skannaa sen, niin kentät täytetään”. Pidät sen, kirjoitat sen uudelleen tai hylkäät sen."
+      },
+      "projectTool": {
+        "title": "Projektityökalut: mitä yhteistä niillä on",
+        "p1": "Yritys voi yhdistää Azure DevOpsin, Jira Cloudin ja GitHub Issuesin. Jokainen projekti lähettää sitten yhteen niistä. Käyttöönotto: yrityksen ylläpitäjä yhdistää työkalun yrityksen asetuksissa, projektin ylläpitäjä valitsee sen Projektityökalu-sivulla ja kertoo sitten, minne kohteet siellä päätyvät.",
+        "p2": "Mitä lähetetään: hyväksytyt epicit, ominaisuudet ja käyttäjätarinat, hyväksyttyjen kehityssuunnitelmien tehtävät ja QA-virheet. Tarinan työkohde näyttää myös sen kattamat vaatimukset ja käyttötapaukset. Luonnoksia ei koskaan lähetetä.",
+        "p3": "Mitä palautuu muutaman minuutin välein: tila, vastuuhenkilö ja, jos työkalussa ne ovat, sprintti ja työmäärä. Ne näkyvät kohteessa ja yleisnäkymässä.",
+        "p4": "Jos joku muuttaa hyväksyttyä tekstiä työkalussa, kohteen omistaja saa ehdotuksen: käytä sitä uutena versiona, joka on hyväksyttävä, tai pidä hyväksytty teksti, joka lähetetään silloin uudelleen.",
+        "p5": "Ennen projektin kohdistamista hyväksytyt kohteet eivät lähde itsestään: projektin ylläpitäjä esikatselee ja lähettää ne synkronoinnin tilan sivulta. Tiimillä jo olevan työkohteen voi linkittää kohteeseen sen sijaan, että loisi toisen.",
+        "p6": "Jos lähetys epäonnistuu, synkronoinnin tilan sivu kertoo syyn ja miten se korjataan, ja projektin ylläpitäjillä on ”Yritä uudelleen” -painike. Kun työkalu on varattu, alusta yrittää itse uudelleen.",
+        "p7": "Työkalun yhteyden katkaiseminen tai vaihtaminen toiseen ei poista sieltä mitään: työkohteet jäävät mutta eivät enää päivity."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Yhdistä: yrityksen ylläpitäjä antaa yrityksen asetuksissa organisaation osoitteen ja alustaa varten luodun käyttöoikeuden ja testaa sen. Salaisuus säilytetään avainholvissa, eikä sitä näytetä enää koskaan.",
+        "p2": "Kohdista: valitse Azure DevOps -projekti, sen alue ja työkohteen tyyppi kullekin vaiheelle. Agile- ja Scrum-prosesseille tämä on valmiiksi täytetty.",
+        "p3": "Hyväksytystä kohteesta tulee työkohde yläkohteensa työkohteen alle. Uusi hyväksyntä päivittää samaa työkohdetta. Suunnitelman tehtävistä tulee Taskeja tarinan alle ja QA-virheistä Bugeja.",
+        "p4": "Alusta päättää hyväksytystä sisällöstä (otsikko, kuvaus, hyväksymiskriteerit, prioriteetti). Azure DevOps päättää työstä: tila taululla, sprintti, vastuuhenkilö, työmäärä.",
+        "p5": "Pois jätetty tehtävä tai virhe merkitään Azure DevOpsissa, sitä ei koskaan poisteta.",
+        "p6": "Esimerkki: ominaisuus ”Skannaa henkilötodistus” hyväksytään, ja siitä tulee työkohde 1234. Tiimi siirtää sen Active-tilaan sprintissä 12: kohteen sivulla näkyy Active, sprintti 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Yhdistä: yrityksen ylläpitäjä valitsee yrityksen asetuksissa ”Yhdistä Jira” ja valtuuttaa alustan Atlassianin omalla sivulla. Salasanaa ei kirjoiteta tänne. Käytä tätä varten luotua Jira-tiliä: alusta voi tehdä Jirassa sen, minkä tilikin.",
+        "p2": "Kohdista: valitse Jira-projekti. Ominaisuudesta tulee Jirassa Epic ja käyttäjätarinasta Story sen alle. Alustan epic on tunniste ominaisuuksissaan tai oma työkohteensa, jos Jirassanne on taso Epicin yläpuolella.",
+        "p3": "Suunnitelman tehtävistä tulee tarinan alitehtäviä. QA-virheistä tulee tarinaan linkitettyjä bugeja, koska Jira pitää bugit tarinoiden rinnalla. Hyväksymiskriteerit ovat kuvauksessa.",
+        "p4": "Jos Jira vaatii kentän, jota alusta ei voi täyttää, kohdistussivu kertoo sen. Jira-ylläpitäjänne tekee siitä valinnaisen tai antaa sille oletusarvon.",
+        "p5": "Jos Jira pyytää uutta valtuutusta, yrityksen ylläpitäjät saavat ilmoituksen. Valtuuta uudelleen yrityksen asetuksissa: odottanut lähtee silloin.",
+        "p6": "Esimerkki: ominaisuudesta ”Skannaa henkilötodistus” tulee Jira-Epic MOB-12 ja sen tarinasta ”Lataa todistukseni” Story MOB-13 sen alle. Kun tiimi siirtää kohteen MOB-13 tilaan Done, tarina näyttää täällä Done."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Yhdistä: yritys yhdistää ensin GitHubin. Sitten GitHub-organisaation omistaja hyväksyy lisäoikeudet GitHubissa, ja yrityksen ylläpitäjä valitsee yrityksen asetuksissa ”Tarkista ja ota käyttöön”. Asiakirjojen julkaiseminen toimii ilman tätä.",
+        "p2": "Kohdista: valitse yksi yrityksen sallimista repositorioista ja, jos käytätte sellaista, projektitaulu. Kuka tahansa internetissä voi lukea julkisen repositorion issueita: käytä yksityistä.",
+        "p3": "Hyväksytystä kohteesta tulee issue, joka linkitetään alaissueksi yläkohteen issueen. Se saa organisaationne issuetyypin tai tunnisteen, jos tyyppiä ei ole. Prioriteetti ja hyväksymiskriteerit ovat tekstissä.",
+        "p4": "Suunnitelman tehtävät ja QA-virheet ovat tarinansa alaissueita. Suunnitelmasta poistettu tehtävä suljetaan ei-suunniteltuna, sitä ei koskaan poisteta.",
+        "p5": "Kohde näyttää taulun tilan, tai ilman taulua ”Avoin” ja ”Suljettu”. Sen Koodi-paneeli näyttää myös issueen linkitetyt pull requestit.",
+        "p6": "Esimerkki: tarinasta ”Lataa todistukseni” tulee issue 57 taululle. Kehittäjä kirjoittaa pull requestiin ”Closes #57”: se näkyy tarinan Koodi-paneelissa, ja kun se on yhdistetty, issue on suljettu."
+      },
+      "github": {
+        "title": "GitHub: asiakirjat ja koodi",
+        "p1": "Jokainen hyväksytty versio kirjoitetaan Markdown-tiedostona projektin repositorioon, yksi tiedosto kohdetta kohden, pull requestin kautta tai suoraan, yrityksen valinnan mukaan. Aiemmat versiot säilyvät Git-historiassa.",
+        "p2": "Halutessanne julkaistaan myös tekoälyn pääohjeet ja koodaustyökalujen tiedostot (GitHub Copilotille).",
+        "p3": "Haarat ja pull requestit, joissa mainitaan kohteen koodi, kuten feature/us-0012-sign-in, linkitetään kohteeseen. Kohde ja jäljitettävyysnäkymä näyttävät, onko pull request avoin, yhdistetty vai suljettu.",
+        "p4": "Kehittäjä voi myös linkittää pull requestin liittämällä sen osoitteen tai poistaa väärän linkin.",
+        "p5": "Esimerkki: kehittäjä avaa pull requestin ”FE-0001: card limits screen”. Muutaman minuutin kuluttua FE-0001 näyttää sen avoimena. Kun se on yhdistetty, se näkyy yhdistettynä."
+      }
+    },
+    "link": "Ohje",
+    "linkLabel": "Ohje: {{topic}}"
+  },
+  "ai": {
+    "title": "Tekoälyapu",
+    "intro": "Tekoäly voi ehdottaa luonnoksia, parannuksia, tarkistuksia ja käännöksiä. Ehdotukset on aina merkitty tekoälyn tekemiksi, ja vain ihmiset päättävät, mikä jää. Tekoäly on pois käytöstä, kunnes otat sen käyttöön.",
+    "notConfigured": "Alustalle ei ole vielä määritetty tekoälyn tarjoajaa, joten tekoäly pysyy pois käytöstä. Alustatiimi määrittää tarjoajan.",
+    "provider": "Tarjoaja",
+    "region": "Missä tiedot käsitellään",
+    "dataTerms": "Tietojenkäsittelyehdot",
+    "dataTermsLink": "Lue tietojenkäsittelyehdot (versio {{version}})",
+    "dataTermsVersion": "Versio {{version}}",
+    "status": "Tila",
+    "on": "Käytössä",
+    "off": "Pois käytöstä",
+    "acceptedOn": "(tietojenkäsittelyehtojen versio {{version}} hyväksytty {{date}})",
+    "termsChanged": "Tarjoajan tietojenkäsittelyehdot ovat muuttuneet. Lue ne ja hyväksy uusi versio, jotta tekoäly pysyy käytössä.",
+    "termsRead": "Olen lukenut tietojenkäsittelyehdot ({{provider}}, versio {{version}}) ja hyväksyn, että kohteidemme teksti lähetetään tarjoajalle, kun joku pyytää tekoälyapua.",
+    "switchOn": "Ota tekoäly käyttöön",
+    "switchOff": "Poista tekoäly käytöstä",
+    "switchedOn": "Tekoäly on käytössä yrityksessä.",
+    "switchedOff": "Tekoäly on pois käytöstä yrityksessä.",
+    "test": "Testaa yhteys",
+    "testHint": "Testi lähettää lyhyen tarkistusviestin ilman yrityksen tietoja.",
+    "testOk": "Tekoälyn tarjoaja vastasi.",
+    "testEmpty": "Tekoälyn tarjoaja vastasi, mutta ilman mitään käyttökelpoista. Pyydä alustatiimiä tarkistamaan asetukset.",
+    "projectSwitch": "Salli tekoälyapu projektissa",
+    "projectHintOn": "Tekoäly on käytössä yrityksessä. Poista valinta, jos et halua sitä projektiin.",
+    "projectHintOff": "Tekoäly on pois käytöstä yrityksessä, joten asetus ei vaikuta ennen kuin yrityksen ylläpitäjä ottaa sen käyttöön Asetuksissa.",
+    "projectSaved": "Tallennettu.",
+    "budgetTitle": "Kuukausibudjetti",
+    "budgetIntro": "Tekoäly sisältyy yrityksen kuukausirajaan asti. 80 %:n kohdalla ihmiset saavat varoituksen, ja 100 %:n kohdalla tekoäly on tauolla ensi kuun 1. päivään asti tai kunnes nostat rajaa.",
+    "spent": "Tässä kuussa: {{spent}} / {{limit}}",
+    "nearLimit": "Yritys on käyttänyt yli 80 % kuukauden tekoälybudjetista.",
+    "paused": "Kuukauden tekoälybudjetti on käytetty, joten tekoäly on tauolla. Nosta rajaa jatkaaksesi nyt.",
+    "limit": "Kuukausiraja",
+    "limitHint": "Euroina. 0 pysäyttää tekoälyn.",
+    "limitInvalid": "Anna summa, joka on 0 tai enemmän.",
+    "limitSaved": "Raja tallennettu.",
+    "reportLink": "Katso, kuka on käyttänyt tekoälyä ja mihin",
+    "reportTitle": "Tekoälyn käyttö",
+    "backToSettings": "Yrityksen asetukset",
+    "month": "Kuukausi",
+    "requests": "Pyynnöt",
+    "cost": "Hinta",
+    "tokens": "Tokenit",
+    "noRequests": "Ei tekoälypyyntöjä tässä kuussa.",
+    "byPerson": "Henkilöittäin",
+    "byProject": "Projekteittain",
+    "byPurpose": "Käyttötarkoituksittain",
+    "requestList": "Pyynnöt",
+    "person": "Henkilö",
+    "project": "Projekti",
+    "item": "Kohde",
+    "purpose": "Käyttötarkoitus",
+    "prompt": "Ohje",
+    "model": "Tarjoaja ja malli",
+    "when": "Milloin",
+    "outcome": "Tulos",
+    "formerMember": "Entinen jäsen",
+    "noProject": "Ei projektia (yrityksen asetukset)",
+    "purposes": {
+      "connection_test": "Yhteystesti",
+      "blind_test": "Tarjoajien sokkotesti",
+      "explain": "Vaiheen tai kentän selitys",
+      "draft": "Luonnostelu",
+      "improve": "Tekstin parantaminen",
+      "quality_review": "Laaduntarkistus",
+      "complete": "Ehdotetut kriteerit ja kysymykset",
+      "compare_parent": "Vertailu yläkohteeseen",
+      "summarise_comments": "Kommenttien yhteenveto",
+      "explain_checks": "Tulosten selitys",
+      "translate": "Käännös",
+      "propose_test_cases": "Ehdotetut testitapaukset"
+    },
+    "outcomes": {
+      "ok": "Vastattu",
+      "refused": "Tarjoaja hylkäsi",
+      "truncated": "Keskeytetty",
+      "failed": "Epäonnistui"
+    },
+    "style": {
+      "title": "Kirjoitustyyli",
+      "intro": "Tekoälyn luonnokset ja uudelleenkirjoitukset noudattavat tätä tyyliä. Sanaston termit säilyvät täsmälleen kirjoitetussa muodossa.",
+      "tone": "Sävy",
+      "tones": {
+        "plain": "Selkeä ja suora",
+        "formal": "Muodollinen",
+        "friendly": "Lämmin"
+      },
+      "detail": "Yksityiskohtaisuus",
+      "details": {
+        "brief": "Lyhyt",
+        "standard": "Tavallinen",
+        "detailed": "Yksityiskohtainen"
+      },
+      "glossary": "Sanasto",
+      "glossaryHint": "Yrityksen termit ja niiden merkitykset (enintään 100).",
+      "term": "Termi",
+      "meaning": "Merkitys (vapaaehtoinen)",
+      "addTerm": "Lisää termi",
+      "removeTerm": "Poista {{term}}",
+      "save": "Tallenna tyyli",
+      "saved": "Tyyli tallennettu.",
+      "duplicate": "Jokainen termi voi esiintyä vain kerran.",
+      "noTerms": "Ei vielä termejä.",
+      "translation": "Hyväksytty käännös (vapaaehtoinen)"
+    }
+  },
+  "aiHelp": {
+    "title": "Tekoälyapu",
+    "badge": "Tekoäly",
+    "intro": "Tekoäly ehdottaa, sinä päätät. Lomakkeessa ei muutu mitään, ennen kuin hyväksyt ehdotuksen, ja voit muokata sitä ensin.",
+    "working": "Työskennellään…",
+    "close": "Sulje",
+    "paused": "Tekoälyapu on tauolla: kuukauden budjetti on käytetty. Yrityksen ylläpitäjä voi nostaa rajaa Asetuksissa.",
+    "explain": {
+      "title": "Kysy, mitä tässä tarvitaan",
+      "about": "Aihe",
+      "wholeStage": "Koko vaihe ”{{stage}}”",
+      "question": "Kysymyksesi (vapaaehtoinen)",
+      "button": "Kysy",
+      "source": "Tietokeskuksen ohjeista"
+    },
+    "draft": {
+      "title": "Luonnostele tekoälyllä",
+      "what": "Mitä luonnostellaan",
+      "allEmpty": "Kaikki tyhjät tekstikentät ({{count}})",
+      "hint": "Käyttää vain hyväksyttyjä yläkohteita ja tähän mennessä kirjoittamaasi.",
+      "button": "Luonnostele"
+    },
+    "improve": {
+      "title": "Paranna tekstiä",
+      "field": "Kenttä",
+      "mode": "Tee tekstistä",
+      "noText": "Kirjoita ensin jotakin",
+      "button": "Paranna"
+    },
+    "modes": {
+      "clearer": "Selkeämpi",
+      "shorter": "Lyhyempi",
+      "more_precise": "Täsmällisempi"
+    },
+    "suggestion": {
+      "label": "Tekoälyehdotus",
+      "draft": "Ehdotettu luonnos",
+      "improve": "Ehdotettu uudelleenkirjoitus: {{mode}}",
+      "sources": "Lähteet:",
+      "ownText": "oma tekstisi",
+      "check": "Tekoälyn kirjoittama. Vertaa lähteisiin ennen käyttöä.",
+      "now": "Nyt",
+      "suggested": "Ehdotettu",
+      "empty": "Tyhjä",
+      "edit": "Ehdotettu teksti (voit muokata sitä)",
+      "editLines": "Yksi kohta riviä kohden (voit muokata niitä)",
+      "nothing": "Tekoäly ei löytänyt materiaalista ehdotettavaa. Katso sen avoimet kysymykset.",
+      "openQuestions": "Tekoälyn avoimet kysymykset",
+      "reject": "Torju",
+      "again": "Kysy uudelleen",
+      "acceptSelected": "Hyväksy valitut ({{count}})",
+      "acceptAll": "Hyväksy kaikki",
+      "accept": "Hyväksy",
+      "complete": "Ehdotetut lisäykset",
+      "translate": "Käännös: {{to}}",
+      "test_cases": "Ehdotetut testitapaukset"
+    },
+    "check": {
+      "title": "Tarkista tekoälyllä",
+      "review": "Tarkista laatu",
+      "complete": "Ehdota kriteerejä ja kysymyksiä",
+      "compare": "Vertaa yläkohteeseen",
+      "summary": "Tiivistä kommentit"
+    },
+    "findings": {
+      "title": "Laatuhuomiot ({{count}})",
+      "none": "Tekoäly ei löytänyt huomautettavaa.",
+      "wholeItem": "Koko kohde",
+      "fix": "Korjaus: {{fix}}",
+      "reason": "Miksi ohitat sen?",
+      "confirm": "Ohita",
+      "dismiss": "Ohita…",
+      "kinds": {
+        "missing": "Puuttuu",
+        "vague": "Epämääräinen",
+        "contradictory": "Ristiriitainen",
+        "duplicate": "Kaksoiskappale",
+        "glossary": "Sanasto"
+      }
+    },
+    "compare": {
+      "title": "Verrattuna hyväksyttyihin yläkohteisiin",
+      "notCovered": "Yläkohteessa, ei katettu täällä",
+      "notInParent": "Täällä, ei yläkohteessa",
+      "nothing": "Mitään ei löytynyt.",
+      "decide": "Erot voivat olla oikein: katselmoija päättää."
+    },
+    "summary": {
+      "title": "Mitä avoimet kommentit pyytävät ({{count}} kommenttia)",
+      "comment": "kommentti {{n}}",
+      "unchanged": "Itse kommentteja ei muuteta."
+    },
+    "plain": {
+      "button": "Selitä selkeästi"
+    },
+    "translate": {
+      "title": "Käännä",
+      "into": "Käännä kielelle",
+      "hint": "Alkuperäinen pysyy ennallaan, kunnes päätät käyttää käännöstä.",
+      "button": "Käännä",
+      "titleField": "Otsikko",
+      "check": "Tekoälyn kääntämä. Tarkista merkitys ennen käyttöä: koko kohteen kieli vaihtuu.",
+      "terms": "Termit ilman hyväksyttyä käännöstä: ihmisen pitäisi päättää",
+      "use": "Käytä käännöstä",
+      "newVersion": "Tallenna uutena luonnoksena",
+      "reopenComment": "Avattu uudelleen tekoälykäännöksen tallentamiseksi.",
+      "notTranslated": "Nämä kentät palautuivat käyttökelvottomina ja säilyttävät alkuperäisen tekstin; käännä ne itse tai kysy uudelleen:"
+    },
+    "cases": {
+      "title": "Ehdota testitapauksia",
+      "story": "Kriteerien lähde",
+      "allStories": "Kaikki ominaisuuden hyväksytyt tarinat",
+      "hint": "Tekoäly kirjoittaa testitapaukset hyväksyttyjen tarinoiden hyväksymiskriteereille. Mitään ei lisätä, ennen kuin valitset testitapauksen ja lisäät sen.",
+      "button": "Ehdota testitapauksia",
+      "pick": "Valitse lisättävät testitapaukset",
+      "priority": "prioriteetti {{n}}",
+      "expected": "Odotettu: {{text}}",
+      "add": "Lisää valitut testitapaukset ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Julkaisutiedote",
+      "hint": "Tekoäly kirjoittaa tiedotteen valittujen ominaisuuksien hyväksyttyjen tarinoiden, toteutusraporttien ja testiajojen pohjalta. Mikään ei muutu, ennen kuin hyväksyt.",
+      "button": "Kirjoita julkaisutiedote"
+    },
+    "runSummary": {
+      "button": "Tiivistä testiajo",
+      "title": "Testiajon yhteenveto",
+      "failed": "Mikä hylättiin",
+      "atRisk": "Vaarassa olevat tarinat",
+      "retest": "Mitä pitäisi testata uudelleen",
+      "unchanged": "Yhteenveto ei muuta tuloksia. Vertaa sitä ajoon ennen kuin luotat siihen."
+    }
+  },
+  "handoff": {
+    "button": "Luovutuspaketti",
+    "title": "Luovutuspaketti: {{code}}",
+    "intro": "Yksi Markdown-tiedosto, jossa on hyväksytty yhteenveto, tausta, vaatimukset, tiedot, hyväksymiskriteerit ja avoimet kysymykset koodausagentin tai ihmisen lähtökohdaksi. Agentin käynnistää aina ihminen; paketti ei koskaan julkaise, yhdistä eikä asenna mitään.",
+    "fromVersion": "Tehty hyväksytystä versiosta {{number}}. Myöhemmät luonnokset eivät ole mukana.",
+    "noApproved": "Kohteella ei ole vielä hyväksyttyä versiota. Luovutuspaketti tehdään vain hyväksytystä sisällöstä.",
+    "noMode": "Roolisi projektissa ei anna oikeutta luoda luovutuspaketteja. Yrityksesi ylläpitäjä valitsee roolit yrityksen asetuksissa.",
+    "download": "Lataa paketti",
+    "earlier": "Jo luodut paketit",
+    "none": "Ei vielä yhtään.",
+    "modes": {
+      "export": "Vain vienti",
+      "prepare": "Valmistele haara"
+    },
+    "prepare": {
+      "title": "Valmistele haara",
+      "hint": "Lisää paketin uuteen haaraan projektin repositoriossa. Pull requestia ei avata.",
+      "notReady": "Käytettävissä, kun projektilla on GitHub-repositorio.",
+      "button": "Valmistele haara",
+      "done": "Haara {{branch}} luotiin repositorioon {{repository}}.",
+      "open": "Avaa GitHubissa"
+    },
+    "settings": {
+      "title": "Luovutus agenteille",
+      "intro": "Kuka voi luovuttaa hyväksyttyä työtä koodausagentille, tapa kerrallaan. Roolin on oltava myös projektissa.",
+      "exportHint": "Ladata hyväksytyn kohteen luovutuspaketin.",
+      "prepareHint": "Lisätä paketin uuteen haaraan projektin GitHub-repositoriossa.",
+      "separate": "Nämä ovat erillisiä oikeuksia: mikään tavoista ei anna kenenkään julkaista, yhdistää tai asentaa.",
+      "saved": "Luovutusroolit tallennettu."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Yhdistä yrityksen Azure DevOps -organisaatio, jotta hyväksytyt epicit, ominaisuudet ja käyttäjätarinat näkyvät tiimienne tauluilla. Salaisuus säilytetään yrityksen avainholvissa, eikä sitä näytetä enää koskaan.",
+      "status": {
+        "active": "Yhdistetty",
+        "disconnected": "Yhteys katkaistu"
+      },
+      "lastTestOk": "viimeisin testi onnistui: {{when}}",
+      "lastTestFailed": "viimeisin testi epäonnistui: {{when}}",
+      "notTested": "ei vielä testattu",
+      "organizationUrl": "Organisaation osoite",
+      "method": "Miten alusta kirjautuu",
+      "methods": {
+        "service_principal": "Microsoft Entra -sovellus (suositeltu)",
+        "pat": "Henkilökohtainen käyttöoikeustunnus"
+      },
+      "methodHints": {
+        "service_principal": "Sovellusrekisteröinti Microsoft Entra -vuokraajassanne, lisättynä organisaation käyttäjäksi Basic-käyttöoikeudella ja oikeudella luoda työkohteita kohdistetuissa projekteissa.",
+        "pat": "Vain jos Entra-sovellus ei ole mahdollinen: tähän organisaatioon rajattu tunnus, jolla on Work Items (luku ja kirjoitus). Microsoft rajoittaa tunnusten käyttöä, joten suunnitelkaa siirtymistä Entra-sovellukseen."
+      },
+      "entraTenantId": "Hakemistotunnus (vuokraaja)",
+      "clientId": "Sovellustunnus (asiakas)",
+      "clientSecret": "Asiakassalaisuus",
+      "token": "Henkilökohtainen käyttöoikeustunnus",
+      "secretHint": "Säilytetään avainholvissa; ei näytetä enää koskaan.",
+      "secretKept": "Salaisuus on tallennettu. Jätä tyhjäksi, jos haluat säilyttää sen.",
+      "save": "Tallenna yhteys",
+      "test": "Testaa yhteys",
+      "testOk": "Yhteys toimii: näkyviä projekteja {{count}}.",
+      "disconnect": "Katkaise yhteys",
+      "saved": "Yhteys tallennettu. Testaa se tarkistaaksesi kirjautumisen.",
+      "disconnected": "Yhteys katkaistu. Salaisuus on poistettu; projektien kohdistukset säilyvät."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Minne kohteet päätyvät työkalussa {{tool}}",
+      "intro": "Valitse, minne projektin hyväksytyt epicit, ominaisuudet ja käyttäjätarinat päätyvät työkalussa {{tool}} ja mitkä sen kentät ja prioriteetit sisältävät kunkin arvon.",
+      "notConnected": "Yrityksesi ei ole vielä yhdistänyt työkalua {{tool}}. Yrityksen ylläpitäjä tekee sen yrityksen asetuksissa.",
+      "organization": "Osoite: {{url}}",
+      "current": "Kohdistettu projektiin {{project}}.",
+      "area": "Alue",
+      "process": "Prosessi: {{name}}.",
+      "processHints": {
+        "agile": "Valmis Agile-kohdistus on täytetty: tarinoista tulee User Stories.",
+        "scrum": "Valmis Scrum-kohdistus on täytetty: tarinoista tulee Product Backlog Items.",
+        "custom": "Tämä on mukautettu prosessi: tarkista jokainen tyyppi ja kenttä ennen tallentamista."
+      },
+      "caption": "Työkohteen tyyppi kullekin vaiheelle ja työkalun {{tool}} kenttä kullekin arvolle",
+      "field": "Arvo",
+      "owner": "Kumpi päättää",
+      "notSynced": "Ei synkronoida",
+      "ownershipNote": "Jokaisesta arvosta päättää yksi puoli. Alusta ei koskaan muuta arvoja, joista {{tool}} päättää; jos työkalussa {{tool}} muutetaan arvoa, josta alusta päättää, muutos palautuu ehdotuksena uudeksi, hyväksyttäväksi versioksi.",
+      "save": "Tallenna kohdistus",
+      "remove": "Poista kohdistus",
+      "saved": "Kohdistus tallennettu.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Projektissa ei ole tätä työkohteen tyyppiä.",
+        "FIELD_NOT_FOUND": "Ei ole tällä työkohteen tyypillä: ei synkronoida.",
+        "FIELD_REQUIRED": "Tarvitaan synkronointiin.",
+        "FIELD_TWICE": "Käytössä jo toiselle arvolle.",
+        "NOT_MAPPED": "Ei synkronoida.",
+        "PRIORITY_NOT_FOUND": "Valitse yksi projektin prioriteeteista.",
+        "AREA_NOT_FOUND": "Aluetta ei ole projektissa.",
+        "WRONG_LEVEL": "Tyyppi ei ole oikealla tasolla: ominaisuus on yhtä tasoa epicin alapuolella, tarina ominaisuuden alapuolella, tehtävä tarinansa alapuolella ja virhe tarinan tasolla.",
+        "FIELDS_UNFILLED": "Tyyppi vaatii kenttiä, joita alusta ei voi täyttää: {{names}}. Pyydä ylläpitäjäänne ({{tool}}) tekemään niistä valinnaisia tai antamaan oletusarvo, tai valitse toinen tyyppi.",
+        "BOARD_NOT_FOUND": "Taulu on suljettu tai sitä ei enää ole. Valitse toinen tai ei mitään."
+      },
+      "taskType": "Kehityssuunnitelman tehtävistä tulee",
+      "noTasks": "Ei lähetetä",
+      "taskTypeHint": "Kun kehityssuunnitelma on hyväksytty, sen jokainen tehtävä menee taululle tarinansa alle.",
+      "bugType": "QA-virheistä tulee",
+      "noBugs": "Ei lähetetä",
+      "bugTypeHint": "Kun QA-validointi tallennetaan, sen jokainen virhe menee taululle testitapauksensa tarinan alle tai siihen linkitettynä.",
+      "noTool": "Projektilla ei ole vielä työkalua, eikä yrityksesi ole yhdistänyt sellaista.",
+      "currentProcess": "Kohdistettu projektiin {{project}}, alue {{area}} (prosessi {{process}}).",
+      "toolProject": "Projekti: {{tool}}",
+      "toolField": "Kenttä: {{tool}}",
+      "gone": "{{name}} (ei projektissa)",
+      "priorities": "Prioriteetit",
+      "prioritiesHint": "Miksi prioriteetiksi alustan neljä prioriteettia muuttuvat työkalussa {{tool}}.",
+      "checking": "Tarkistetaan kohdistusta…",
+      "problemCount": "Ratkaistavia ongelmia ennen tallentamista: {{count}}. Ne on merkitty yllä.",
+      "noProblems": "Ongelmia ei löytynyt: voit tallentaa.",
+      "asLabel": "Tunniste sen ominaisuuksissa",
+      "noType": "Valitse työkohteen tyyppi",
+      "inDescription": "Kuvauksessa",
+      "repository": "Repositorio",
+      "board": "Projektitaulu (vapaaehtoinen)",
+      "noBoard": "Ei taulua",
+      "boardHint": "Työkohteet lisätään myös taululle, jos valitset sellaisen.",
+      "noBoards": "Organisaatiollanne ei ole avointa projektitaulua. Tämä toimii ilmankin.",
+      "boardsUnreadable": "Projektitauluja ei voi lukea: oikeus puuttuu tai kyseessä on henkilökohtainen tili. Tämä toimii ilman taulua.",
+      "currentBoard": "Kohdistettu projektiin {{project}}, taululla {{board}}.",
+      "public": "Repositorio on julkinen: kuka tahansa internetissä voi lukea sinne lähetetyt issuet. Valitse yksityinen, ellet halua juuri tätä."
+    },
+    "owners": {
+      "platform": "Alusta"
+    },
+    "fields": {
+      "title": "Otsikko",
+      "description": "Kuvaus",
+      "acceptance_criteria": "Hyväksymiskriteerit",
+      "priority": "Prioriteetti",
+      "business_value": "Liiketoiminta-arvo",
+      "state": "Tila taululla",
+      "sprint": "Sprintti",
+      "assignee": "Vastuuhenkilö",
+      "effort": "Työmäärä",
+      "remaining_work": "Jäljellä oleva työ"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Lähetetään työkaluun {{tool}}…",
+      "failed": "Ei lähetetty työkaluun {{tool}}: katso synkronoinnin tila"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Mitä tiimin taulu kertoo. {{tool}} päättää näistä tiedoista; yllä oleva alustan tila koskee hyväksyntää.",
+      "state": "Tila taululla",
+      "sprint": "Sprintti",
+      "assignee": "Vastuuhenkilö",
+      "effort": "Työmäärä",
+      "remaining": "Jäljellä oleva työ",
+      "sent": "Versio {{version}} lähetetty",
+      "read": "luettu: {{when}}",
+      "missing": "Työkohdetta {{id}} ei enää löydy työkalusta {{tool}} (poistettu tai siirretty).",
+      "notSent": "Ei vielä työkalussa {{tool}}: kohde lähtee sinne, kun se on hyväksytty.",
+      "linkIntro": "Onko työ jo aloitettu työkalussa {{tool}}? Linkitä sen työkohde sen sijaan, että loisit toisen. Hyväksytty sisältö korvaa silloin otsikon ja kuvauksen; {{tool}} säilyttää vanhan tekstin historiassaan.",
+      "link": "Linkitä",
+      "proposalTitle": "Muutettu työkalussa {{tool}}",
+      "proposalIntro": "{{name}} muutti version {{version}} hyväksyttyä tekstiä työkalussa {{tool}}. Hyväksytty versio ei ole muuttunut.",
+      "field": "Kenttä",
+      "approvedValue": "Hyväksytty",
+      "applyNote": "Aloita uusi versio: otsikko, prioriteetti ja liiketoiminta-arvo kopioidaan uuteen luonnokseen, joka on hyväksyttävä; kopioi mahdolliset tekstimuutokset itse oikeisiin kenttiin. Tai pidä hyväksytty teksti: se palautetaan työkaluun {{tool}}.",
+      "apply": "Aloita uusi versio muutoksesta",
+      "keep": "Pidä hyväksytty teksti",
+      "ownerDecides": "Kohteen omistaja päättää, mitä tehdään.",
+      "ticketId": "Työkohteen numero tai avain",
+      "toolValue": "Nyt työkalussa {{tool}}",
+      "asLabel": "Tässä projektissa epicillä ei ole omaa työkohdetta työkalussa {{tool}}: sen koodi on tunniste sen ominaisuuksien työkohteissa."
+    },
+    "tasks": {
+      "intro": "Suunnitelman tehtävät työkalun {{tool}} taululla. {{tool}} päättää niiden tilasta, vastuuhenkilöstä ja jäljellä olevasta työstä.",
+      "task": "Tehtävä",
+      "removed": "Poistettu",
+      "missing": "Ei löytynyt",
+      "none": "Tehtävät menevät taululle, kun suunnitelma on hyväksytty.",
+      "sending": "Lähetetään tehtäviä työkaluun {{tool}}…",
+      "failed": "Tehtäviä ei voitu lähettää.",
+      "planIntro": "Kehityssuunnitelman {{code}} tehtävät työkalun {{tool}} taululla. {{tool}} päättää niiden tilasta, vastuuhenkilöstä ja jäljellä olevasta työstä.",
+      "ticket": "Työkohde"
+    },
+    "defects": {
+      "intro": "Ajon virheet bugeina työkalun {{tool}} taululla, kunkin testitapauksen tarinan alla. {{tool}} päättää niiden tilasta ja vastuuhenkilöstä; siellä suljettu bugi lasketaan korjatuksi.",
+      "defect": "Virhe",
+      "fixed": "Korjattu taululla",
+      "none": "Jokainen virhe menee taululle bugina, kun sillä on otsikko ja se on tallennettu.",
+      "sending": "Lähetetään virheitä työkaluun {{tool}}…",
+      "failed": "Virheitä ei voitu lähettää."
+    }
+  },
+  "sync": {
+    "link": "Synkronoinnin tila",
+    "title": "Synkronointi projektityökalun ja GitHubin kanssa",
+    "back": "Takaisin projektityökaluun",
+    "intro": "Jokainen lähetys projektityökaluun tai GitHubiin ja jokainen luku projektityökalusta tapahtuu taustalla ja toistuu itsestään, kun palvelu on varattu tai siihen ei saada yhteyttä. Tässä näkyy se, mikä tarvitsee sinua.",
+    "filter": "Näytä",
+    "all": "Kaikki",
+    "none": "Ei mitään näytettävää.",
+    "refresh": "Päivitä",
+    "counts": "Epäonnistunut {{failed}}, odottaa {{waiting}}, valmis {{done}}",
+    "status": {
+      "queued": "Odottaa",
+      "running": "Käynnissä",
+      "succeeded": "Valmis",
+      "failed": "Hylätty",
+      "resolved": "Ratkaistu käsin"
+    },
+    "kind": {
+      "push_item": "Lähetä työkaluun {{tool}}",
+      "pull_changes": "Lue työkalusta {{tool}}",
+      "link_item": "Linkitä työkohteeseen",
+      "publish_github": "Julkaise GitHubissa",
+      "publish_prompts": "Julkaise tekoälyohjeet GitHubissa",
+      "scan_code": "Etsi koodia GitHubista",
+      "push_tasks": "Lähetä kehityssuunnitelman tehtävät työkaluun {{tool}}",
+      "push_defects": "Lähetä QA-virheet työkaluun {{tool}}",
+      "tag_release": "Merkitse julkaistut kohteet tunnisteella työkalussa {{tool}}"
+    },
+    "whole": "Koko projekti",
+    "attempts": "Yritys {{n}}/{{max}}",
+    "nextTry": "Seuraava yritys: {{when}}",
+    "startedBy": "Käynnistäjä: {{name}}",
+    "what": "Mikä epäonnistui",
+    "fix": "Miten se korjataan",
+    "retry": "Yritä uudelleen",
+    "markFixed": "Merkitse ratkaistuksi",
+    "note": "Mitä teit",
+    "notePlaceholder": "Esimerkiksi: loin työkohteen 1234 käsin",
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "resolvedBy": "Ratkaisija: {{name}}: {{note}}",
+    "retried": "Takaisin jonossa.",
+    "resolved": "Merkitty ratkaistuksi.",
+    "code": {
+      "NOT_CONNECTED": "Yritystä ei ole yhdistetty työkaluun {{tool}}.",
+      "SECRET_MISSING": "Salaisuus puuttuu: {{tool}}.",
+      "SECRET_STORE_NOT_CONFIGURED": "Salaisuuksien säilöä ei ole määritetty.",
+      "NOT_MAPPED": "Projektia ei ole kohdistettu mihinkään työkalunsa projektiin.",
+      "MAPPING_INVALID": "Kohdistus ei enää vastaa työkalua {{tool}}.",
+      "NO_HANDLER": "Tällainen synkronointi ei ole vielä käytettävissä.",
+      "INTERNAL": "Alustalla meni jokin vikaan.",
+      "other": "Synkronointi epäonnistui.",
+      "PARENT_NOT_SENT": "Yläkohde ei ole vielä saapunut työkaluun {{tool}}.",
+      "NO_ITEM": "Kohdetta ei enää lähetetä työkaluun {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub ei hyväksynyt alustan sovellusta.",
+      "GITHUB_NO_ACCESS": "GitHub-sovellus ei saa kirjoittaa tähän repositorioon tai haaraan.",
+      "GITHUB_NOT_FOUND": "GitHub ei löytänyt repositoriota, haaraa tai issueta.",
+      "GITHUB_UNREACHABLE": "GitHubiin ei saatu yhteyttä.",
+      "GITHUB_ERROR": "GitHub oli varattu tai siinä oli ongelma.",
+      "GITHUB_REJECTED": "GitHub hylkäsi muutoksen.",
+      "GITHUB_NOT_CONNECTED": "Yritystä ei ole yhdistetty GitHubiin.",
+      "GITHUB_NOT_CONFIGURED": "GitHub-sovellusta ei ole määritetty alustalle.",
+      "GITHUB_NOT_MAPPED": "Projektilla ei ole GitHub-repositoriota.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Projektin repositorio ei ole enää yksi yrityksen valitsemista.",
+      "TASKS_NOT_MAPPED": "Projekti ei lähetä kehityssuunnitelman tehtäviä.",
+      "BUGS_NOT_MAPPED": "Projekti ei lähetä QA-virheitä.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} ei hyväksynyt alustan kirjautumista.",
+      "TOOL_NO_ACCESS": "Alustan tili ei saa tehdä tätä työkalussa {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} ei löytänyt projektia tai työkohdetta.",
+      "TOOL_UNREACHABLE": "Yhteyttä ei saatu: {{tool}}.",
+      "TOOL_ERROR": "{{tool}} oli varattu tai siinä oli ongelma.",
+      "TOOL_REJECTED": "{{tool}} hylkäsi muutoksen.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} tarvitsee uuden valtuutuksen yrityksen ylläpitäjältä.",
+      "JIRA_CHOOSE_SITE": "Sivustoa ei ole vielä valittu: {{tool}}."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Anna alustan tilille Contributor-rooli projektissa Azure DevOpsissa (tai alueen oikeus ”Edit work items”) ja valitse sitten ”Yritä uudelleen”.",
+      "NOT_CONNECTED": "Pyydä yrityksen ylläpitäjää yhdistämään {{tool}} yrityksen asetuksissa ja valitse sitten ”Yritä uudelleen”.",
+      "SECRET_MISSING": "Pyydä yrityksen ylläpitäjää syöttämään salaisuus uudelleen yrityksen asetuksissa ({{tool}}) ja valitse sitten ”Yritä uudelleen”.",
+      "SECRET_STORE_NOT_CONFIGURED": "Pyydä alustatiimiä määrittämään avainholvi ja valitse sitten ”Yritä uudelleen”.",
+      "NOT_MAPPED": "Kerro Projektityökalu-sivulla, minne projektin kohteiden pitää mennä, ja valitse sitten ”Yritä uudelleen”.",
+      "MAPPING_INVALID": "Avaa Projektityökalu-sivulla kohteiden kohdistus, korjaa merkityt kohdat, tallenna ja valitse ”Yritä uudelleen”.",
+      "NO_HANDLER": "Mitään ei tarvitse vielä tehdä: merkitse ratkaistuksi.",
+      "INTERNAL": "Valitse ”Yritä uudelleen”. Jos se epäonnistuu taas, kerro alustatiimille tapahtuma-aika.",
+      "other": "Valitse ”Yritä uudelleen”. Jos se epäonnistuu taas, tee muutos käsin työkalussa {{tool}} ja merkitse ratkaistuksi.",
+      "PARENT_NOT_SENT": "Katso alta yläkohteen synkronointi ja ratkaise se ensin; valitse sitten tälle ”Yritä uudelleen”.",
+      "NO_ITEM": "Mitään ei tarvitse tehdä: merkitse ratkaistuksi.",
+      "GITHUB_SIGN_IN_FAILED": "Pyydä alustatiimiä tarkistamaan GitHub-sovelluksen asetukset ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_NO_ACCESS": "Pyydä GitHub-ylläpitäjäänne hyväksymään oikeudet, joita alustan sovellus pyytää repositoriolle, ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_NOT_FOUND": "Jos issue on poistettu tai siirretty, linkitä kohde toiseen sen sivulta. Muussa tapauksessa tarkista repositorio ja haara projektin GitHub-sivulla: jompikumpi on voitu nimetä uudelleen tai poistaa. Korjaa se ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_UNREACHABLE": "Yrittää itse uudelleen. Jos se epäonnistuu jatkuvasti, katso GitHubin tilasivua ja valitse ”Yritä uudelleen”.",
+      "GITHUB_ERROR": "Yrittää itse uudelleen. Jos se epäonnistuu jatkuvasti, valitse myöhemmin ”Yritä uudelleen”.",
+      "GITHUB_REJECTED": "Lue viesti. Asiakirjan kohdalla syynä on usein suojattu haara: salli alustan sovelluksen kirjoittaa haaraan GitHubissa tai julkaise pull requestien kautta. Issuen kohdalla tarkista projektin issuetyypit kohdistussivulla. Valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_NOT_CONNECTED": "Pyydä yrityksen ylläpitäjää yhdistämään GitHub yrityksen asetuksissa ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_NOT_CONFIGURED": "Pyydä alustatiimiä määrittämään GitHub-sovellus ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_NOT_MAPPED": "Valitse repositorio projektin GitHub-sivulla ja valitse sitten ”Yritä uudelleen”.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Pyydä yrityksen ylläpitäjää valitsemaan repositorio uudelleen yrityksen asetuksissa tai valitse toinen projektin GitHub-sivulla ja valitse sitten ”Yritä uudelleen”.",
+      "TASKS_NOT_MAPPED": "Avaa Projektityökalu-sivulla kohteiden kohdistus, valitse työkohteen tyyppi kehityssuunnitelman tehtäville ja valitse sitten ”Yritä uudelleen”.",
+      "TOOL_SIGN_IN_FAILED": "Pyydä yrityksen ylläpitäjää uusimaan kirjautuminen yrityksen asetuksissa ({{tool}}) ja valitse sitten ”Testaa” ja ”Yritä uudelleen”.",
+      "TOOL_NOT_FOUND": "Tarkista, minne kohteet päätyvät työkalussa {{tool}}: projekti on voitu nimetä uudelleen tai työkohde poistaa. Korjaa se ja valitse sitten ”Yritä uudelleen”.",
+      "TOOL_UNREACHABLE": "Yrittää itse uudelleen. Jos se epäonnistuu jatkuvasti, tarkista, että {{tool}} toimii, ja valitse ”Yritä uudelleen”.",
+      "TOOL_ERROR": "Yrittää itse uudelleen. Jos se epäonnistuu jatkuvasti, valitse myöhemmin ”Yritä uudelleen”.",
+      "TOOL_REJECTED": "Lue viesti: usein syynä on pakollinen kenttä tai arvo, jota {{tool}} ei salli. Korjaa kohdistus tai kohde ja valitse ”Yritä uudelleen”, tai tee muutos käsin työkalussa {{tool}} ja merkitse ratkaistuksi.",
+      "TOOL_NO_ACCESS": "Salli alustan tilin luoda ja muokata työkohteita projektissa työkalussa {{tool}} ja valitse sitten ”Yritä uudelleen”.",
+      "BUGS_NOT_MAPPED": "Avaa Projektityökalu-sivulla kohteiden kohdistus, valitse työkohteen tyyppi QA-virheille ja valitse sitten ”Yritä uudelleen”.",
+      "JIRA_APPROVAL_NEEDED": "Pyydä yrityksen ylläpitäjää valtuuttamaan {{tool}} uudelleen yrityksen asetuksissa. Sen jälkeen tämä lähtee itsestään.",
+      "JIRA_CHOOSE_SITE": "Pyydä yrityksen ylläpitäjää valitsemaan sivusto ({{tool}}) yrityksen asetuksissa. Sen jälkeen tämä lähtee itsestään."
+    },
+    "jobs": "Synkronointihistoria",
+    "backfill": {
+      "title": "Lähetä ennen kohdistusta hyväksytyt kohteet",
+      "intro": "Ennen projektin kohdistamista hyväksytyt epicit, ominaisuudet ja tarinat eivät ole saapuneet sen työkaluun. Esikatsele, mitä lähetettäisiin: jo siellä oleviin ajantasaisiin kohteisiin ei kosketa, joten tämän suorittaminen kahdesti ei luo mitään kaksinkertaisesti.",
+      "preview": "Esikatsele",
+      "summary": "Projektissa {{project}}: luodaan {{create}}, päivitetään {{update}}, ajan tasalla {{upToDate}}, odottaa jo {{waiting}}.",
+      "item": "Kohde",
+      "version": "Hyväksytty versio",
+      "action": "Mitä tapahtuu",
+      "send": "Lähetä {{count}} kohdetta",
+      "queued": "Jonossa. Ne lähetetään taustalla, epicit ensin.",
+      "actions": {
+        "create": "Luodaan",
+        "update": "Päivitetään",
+        "up_to_date": "Ajan tasalla",
+        "waiting": "Odottaa jo"
+      }
+    },
+    "toolChanged": "projekti vaihtoi toiseen työkaluun"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Asenna alustan GitHub-sovellus organisaatioonne, jotta hyväksytyt asiakirjat voidaan julkaista repositorioissanne. Anna sovellukselle GitHubissa vain sen tarvitsemat repositoriot; valitse täällä, mitä niistä alusta voi käyttää.",
+      "notConfigured": "GitHub-sovellusta ei ole vielä määritetty alustalle. Kysy alustatiimiltä.",
+      "status": {
+        "active": "Yhdistetty",
+        "disconnected": "Yhteys katkaistu"
+      },
+      "account": "Organisaatio: {{account}}",
+      "selection": {
+        "all": "Sovellus pääsee organisaation kaikkiin repositorioihin. Harkitse tämän rajoittamista GitHubissa.",
+        "selected": "Sovellus pääsee vain GitHubissa valittuihin repositorioihin."
+      },
+      "lastTestOk": "viimeisin testi onnistui: {{when}}",
+      "lastTestFailed": "viimeisin testi epäonnistui: {{when}}",
+      "notTested": "ei vielä testattu",
+      "install": "Asenna GitHubissa",
+      "reinstall": "Asenna uudelleen tai vaihda organisaatiota",
+      "manage": "Hallitse sovellusta GitHubissa",
+      "repositories": "Repositoriot, joita alusta voi käyttää",
+      "repositoriesHint": "Projektin ylläpitäjät näkevät vain nämä. Muut pysyvät alustalle näkymättöminä.",
+      "noRepositories": "Sovelluksella ei ole vielä pääsyä mihinkään repositorioon. Lisää niitä GitHubissa ja lataa sitten uudelleen.",
+      "missing": "Aiemmin valitut, joihin ei enää pääse: {{names}}",
+      "private": "yksityinen",
+      "saveRepositories": "Tallenna repositoriot",
+      "repositoriesSaved": "Repositoriot tallennettu.",
+      "test": "Testaa yhteys",
+      "testOk": "Yhteys toimii: näkyviä repositorioita {{visible}}, valittuja {{chosen}}.",
+      "disconnect": "Katkaise yhteys",
+      "disconnected": "Yhteys katkaistu. Projektien kansiot säilyvät. Poista sovellus organisaatiostanne valitsemalla ”Hallitse sovellusta GitHubissa”.",
+      "installing": "Viimeistellään GitHub-asennusta…",
+      "installed": "GitHub on yhdistetty. Valitse nyt repositoriot, joita alusta voi käyttää.",
+      "requested": "Asennus on lähetetty organisaation omistajan valtuutettavaksi. Palaa, kun hän on valtuuttanut sen.",
+      "back": "Takaisin asetuksiin",
+      "method": "Miten hyväksytyt tiedostot päätyvät repositorioon",
+      "methods": {
+        "pull_request": "Pull requestin kautta (suositeltu)",
+        "direct": "Suoraan projektin haaraan"
+      },
+      "methodHints": {
+        "pull_request": "Jokainen hyväksytty versio avaa pull requestin tai päivittää sen; ihminen yhdistää sen, joten repositorion säännöt ja katselmoinnit ovat voimassa.",
+        "direct": "Jokainen hyväksytty versio viedään commitina suoraan projektin haaraan. Käytä vain, jos sovellus saa kirjoittaa haaraan."
+      },
+      "methodSaved": "Julkaisutapa tallennettu."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Käytä GitHubia työkaluna, jossa tiiminne suunnittelevat työnsä: hyväksytyistä epiceistä, ominaisuuksista ja käyttäjätarinoista tulee issueita yllä valittuihin repositorioihin. Tämä on erillään asiakirjojen julkaisemisesta.",
+      "connectFirst": "Yhdistä ensin GitHub yllä olevassa osiossa.",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "withBoards": "issuet ja projektitaulut valtuutettu",
+      "withoutBoards": "issuet valtuutettu, projektitaulut eivät käytettävissä",
+      "takenBack": "GitHubin mukaan issueiden oikeus ei ole enää valtuutettu. Mitään ei ole menetetty: hyväksy se uudelleen ja tarkista sitten.",
+      "how": "Käyttöönotto",
+      "step1": "GitHubissa organisaationne omistaja hyväksyy uudet oikeudet: Issues sekä Projects tauluja varten. GitHub ilmoittaa omistajille ja näyttää pyynnön sovelluksen sivulla.",
+      "step2": "Palaa tänne ja tarkista.",
+      "nothingElse": "Kunnes ne on hyväksytty, asiakirjojen julkaiseminen ja koodilinkit jatkuvat kuten ennen. Tauluja voi käyttää vain organisaation kanssa, ei henkilökohtaisella tilillä.",
+      "open": "Avaa sovellus GitHubissa",
+      "turnOn": "Tarkista ja ota käyttöön",
+      "check": "Tarkista oikeudet",
+      "turnOff": "Poista käytöstä",
+      "turnedOn": "GitHub Issues on käytössä. Jokainen projekti voi nyt valita sen työkalukseen.",
+      "checked": "Oikeudet ovat kunnossa.",
+      "turnedOff": "GitHub Issues on pois käytöstä. Projektien asetukset säilyvät.",
+      "notApproved": "Issueiden oikeutta ei ole vielä valtuutettu GitHubissa. Pyydä organisaationne omistajaa hyväksymään se ja tarkista sitten uudelleen."
+    },
+    "mapping": {
+      "link": "GitHub-repositorio",
+      "back": "Takaisin projektiin",
+      "title": "GitHub-repositorio",
+      "intro": "Valitse, missä projektin hyväksytyt asiakirjat julkaistaan: repositorio ja kansio, jossa on alikansio kullekin vaiheelle.",
+      "notConnected": "GitHubia ei ole vielä yhdistetty. Yrityksen ylläpitäjä yhdistää sen Asetuksissa.",
+      "noRepositories": "Repositorioita ei ole vielä käytettävissä. Yrityksen ylläpitäjä valitsee ne Asetuksissa.",
+      "current": "Asiakirjat menevät repositorioon {{repository}}, haaraan {{branch}}, kansioon {{folder}}.",
+      "open": "Avaa GitHubissa",
+      "repository": "Repositorio",
+      "branch": "Haara",
+      "branchHint": "Tyhjä: repositorion oletushaara.",
+      "folder": "Kansio",
+      "folderHint": "Tyhjä: {{folder}}",
+      "stages": "Vaiheiden kansiot",
+      "save": "Tallenna",
+      "saved": "Tallennettu.",
+      "remove": "Poista",
+      "publishPrompts": "Julkaise myös tekoälyohjeet",
+      "publishPromptsHint": "Alustan pääohjeet menevät projektin kansioon (ai-prompts) ja niistä tehdyt koodaustyökalujen tiedostot kansioon .github, josta GitHub Copilot lukee ne.",
+      "publishing": "Julkaiseminen",
+      "publishingIntro": "Jokainen hyväksytty versio julkaistaan, kun se hyväksytään. Ennen projektin repositorion määrittämistä hyväksytyt kohteet voi julkaista nyt.",
+      "publishAll": "Julkaise hyväksytyt kohteet",
+      "publishAllDone": "Julkaisujonossa kohteita {{queued}}; jo ajan tasalla {{upToDate}}.",
+      "publishPromptsNow": "Julkaise tekoälyohjeet nyt",
+      "promptsQueued": "Tekoälyohjeet ovat julkaisujonossa.",
+      "promptsPublishedAt": "Tekoälyohjeet julkaistu viimeksi: {{when}}.",
+      "syncStatus": "Synkronoinnin tila"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Hyväksytty versio {{version}} on julkaistu nimellä {{path}}.",
+      "openFile": "Avaa tiedosto",
+      "pull": {
+        "open": "Odottaa yhdistämistä pull requestissa #{{number}}.",
+        "merged": "Yhdistetty pull requestilla #{{number}}.",
+        "closed": "Pull request #{{number}} suljettiin yhdistämättä."
+      },
+      "openPull": "Avaa pull request",
+      "direct": "Viety commitina suoraan projektin haaraan.",
+      "when": "Julkaistu: {{when}}.",
+      "notApproved": "Menee repositorioon {{repository}}, kun versio hyväksytään. Luonnoksia ei koskaan julkaista.",
+      "notYet": "Ei vielä julkaistu repositoriossa {{repository}}.",
+      "failed": "Julkaiseminen epäonnistui.",
+      "askAdmin": "Projektin ylläpitäjä voi yrittää uudelleen.",
+      "retrying": "Julkaiseminen yrittää itse uudelleen.",
+      "queued": "Julkaistaan…",
+      "release": "Julkaisuluonnos {{tag}} odottaa GitHubissa, että joku julkaisee sen.",
+      "openRelease": "Avaa julkaisuluonnos"
+    },
+    "code": {
+      "title": "Koodirepositoriot",
+      "intro": "Muutaman minuutin välein alusta etsii repositoriosta {{repository}} ja tässä valituista repositorioista haaroja ja pull requesteja, joissa mainitaan kohteen koodi.",
+      "legend": "Repositoriot, joissa on projektin koodia",
+      "save": "Tallenna koodirepositoriot",
+      "saved": "Koodirepositoriot tallennettu. Alusta etsii koodia nyt.",
+      "scanned": "Haku GitHubista: uusia linkkejä {{linked}}, muuttuneita {{updated}}."
+    }
+  },
+  "code": {
+    "title": "Koodi",
+    "intro": "Haarat ja pull requestit, joiden nimessä tai otsikossa on {{code}}, linkitetään tähän repositorioista {{repositories}}.",
+    "pulls": "Pull requestit",
+    "branches": "Haarat",
+    "state": {
+      "open": "Avoin",
+      "merged": "Yhdistetty",
+      "closed": "Suljettu",
+      "active": "Aktiivinen",
+      "deleted": "Poistettu"
+    },
+    "source": {
+      "auto": "Löytyi koodinsa perusteella",
+      "manual": "Linkitetty käsin",
+      "issue": "Linkitetty issueen GitHubissa"
+    },
+    "since": "{{when}} alkaen",
+    "none": "Koodia ei ole vielä linkitetty. Lisää kohteen koodi haaran nimeen tai pull requestin otsikkoon, esimerkiksi feature/{{code}}-sign-up.",
+    "scan": "Etsi GitHubista nyt",
+    "scannedAt": "Viimeisin haku: {{when}}",
+    "found": "Uusia koodilinkkejä löytyi.",
+    "nothingNew": "Mitään uutta ei löytynyt.",
+    "linkIntro": "Tai liitä pull requestin tai haaran osoite:",
+    "url": "Pull requestin tai haaran osoite",
+    "link": "Linkitä",
+    "remove": "Poista",
+    "removeLabel": "Poista linkki: {{name}}",
+    "ci": {
+      "passed": "CI läpäisty",
+      "failed": "CI epäonnistui",
+      "running": "CI käynnissä",
+      "none": "Ei CI-tarkistuksia",
+      "unknown": "CI:tä ei ole vielä luettu"
+    }
+  },
+  "tools": {
+    "title": "Projektityökalut",
+    "intro": "Hyväksytyt kohteet menevät työkaluun, jossa tiiminne työskentelevät. Yhdistä se täällä; jokainen projekti valitsee sitten yhden yhdistetyn työkalun.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "projektityökalu",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Yhdistetty",
+      "needs_attention": "Vaatii huomiota",
+      "not_connected": "Ei yhdistetty"
+    },
+    "notAvailable": "Ei vielä saatavilla",
+    "connect": "Yhdistä {{tool}}",
+    "manage": "Hallitse: {{tool}}",
+    "project": {
+      "link": "Projektityökalu",
+      "back": "Takaisin projektiin",
+      "backToTool": "Takaisin projektityökaluun",
+      "title": "Projektityökalu",
+      "intro": "Valitse, minne projektin hyväksytyt kohteet menevät. Projekti lähettää yhteen työkaluun.",
+      "choices": "Projektin työkalu",
+      "none": "Ei mitään: hyväksytyt kohteet pysyvät alustalla",
+      "notConnected": "Yrityksesi ei ole vielä yhdistänyt tätä työkalua. Yrityksen ylläpitäjä tekee sen yrityksen asetuksissa.",
+      "needsAttention": "Yhteydessä on ongelma. Yrityksen ylläpitäjä voi testata sen yrityksen asetuksissa.",
+      "noTools": "Yrityksesi ei ole vielä yhdistänyt projektityökalua. Yrityksen ylläpitäjä tekee sen yrityksen asetuksissa.",
+      "tickets": "Työkohteita siellä: {{count}}",
+      "save": "Tallenna",
+      "saved": "Projektityökalu tallennettu.",
+      "setup": "Määritä {{tool}}",
+      "needsSetup": "Mitään ei vielä lähetetä: kerro, minne kohteet päätyvät työkalussa {{tool}}.",
+      "manage": "Muuta, minne kohteet päätyvät työkalussa {{tool}}",
+      "sync": "Synkronoinnin tila",
+      "confirmTitle": "Lopetetaanko lähettäminen työkaluun {{tool}}?",
+      "confirm": "Projektin työkohteita työkalussa {{tool}}: {{count}}. Ne jäävät sinne, ja linkit niihin näkyvät täällä edelleen. Alusta lakkaa päivittämästä niitä ja lukemasta niiden edistymistä, ja lähettämistä odottavat pysäytetään.",
+      "confirmYes": "Vaihda työkalua",
+      "confirmNo": "Säilytä {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Yhdistä yrityksen Jira Cloud -sivusto, jotta hyväksytyt kohteet voivat mennä projekteihin, joissa tiiminne työskentelevät. Valtuutat alustan sovelluksen Atlassianin omalla sivulla: salasanaa tai tunnusta ei kirjoiteta tänne.",
+      "account": "Alusta toimii Jirassa valtuuttavan henkilön oikeuksilla. Käytä tätä varten luotua tiliä, joka voi luoda työkohteita kohdistettavissa projekteissa.",
+      "notConfigured": "Jira-sovellusta ei ole vielä määritetty alustalle. Kysy alustatiimiltä.",
+      "status": {
+        "active": "Yhdistetty",
+        "disconnected": "Yhteys katkaistu",
+        "attention": "Vaatii huomiota"
+      },
+      "site": "Sivusto: {{name}} ({{url}})",
+      "approvalNeeded": "Jira ei enää hyväksy yrityksesi antamaa valtuutusta. Valtuuta yhteys uudelleen: lähettämistä odottavat ovat tallessa ja lähtevät sen jälkeen itsestään.",
+      "chooseSite": "Valtuutuksesi kattaa useita Jira-sivustoja. Valitse se, jossa tiiminne työskentelevät.",
+      "siteLabel": "Jira-sivusto",
+      "saveSite": "Käytä tätä sivustoa",
+      "siteSaved": "Jira-sivusto tallennettu.",
+      "connect": "Yhdistä Jira",
+      "approveAgain": "Valtuuta uudelleen",
+      "finishing": "Viimeistellään yhteyttä…",
+      "connected": "Jira on yhdistetty. Projektin ylläpitäjä voi nyt kohdistaa projektin Jira-projektiin.",
+      "lastTestOk": "viimeisin testi onnistui: {{when}}",
+      "lastTestFailed": "viimeisin testi epäonnistui: {{when}}",
+      "test": "Testaa yhteys",
+      "testOk": "Yhteys toimii: näkyviä projekteja {{count}}.",
+      "disconnect": "Katkaise yhteys",
+      "disconnected": "Yhteys katkaistu. Avaimet on poistettu; projektien kohdistukset ja linkit säilyvät. Jos haluat perua myös valtuutuksen, poista sovellus sen valtuuttaneen Atlassian-tilin yhdistetyistä sovelluksista.",
+      "usage": "Kutsuja Jiraan: {{hour}} tämän tunnin aikana ({{points}} pistettä Jiran tuntikiintiöstä), {{day}} viimeisten 24 tunnin aikana.",
+      "usageRefused": "Kuinka monta kertaa Jira pyysi alustaa odottamaan viimeisten 24 tunnin aikana: {{count}}. Lähetykset lähtevät sen jälkeen itsestään."
+    }
+  }
+}

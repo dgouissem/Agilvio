@@ -37,10 +37,14 @@ export type AppLanguage = keyof typeof LANGUAGES;
 export const LANGUAGE_CODES = Object.keys(LANGUAGES) as AppLanguage[];
 /**
  * What the screens, emails and exports can be read in: the languages whose
- * texts are translated. A language joins this list with its translation file;
- * i18n.spec.ts checks that nothing is missing in it.
+ * texts are translated, in the order of the menus. A language joins this list
+ * with its translation file; the API's translations.spec.ts checks that
+ * nothing is missing in it.
  */
-export const INTERFACE_LANGUAGES: readonly AppLanguage[] = ['en', 'en_US', 'fr', 'de'];
+export const INTERFACE_LANGUAGES: readonly AppLanguage[] = [
+  'cs', 'da', 'de', 'en', 'en_US', 'es', 'fr', 'it', 'hu', 'nl', 'nb',
+  'pl', 'pt_BR', 'fi', 'sv', 'tr', 'ru', 'ja', 'ko', 'zh_Hans', 'zh_Hant', 'ar',
+];
 
 /** Right-to-left languages turn the whole page around. */
 export const directionOf = (language: string): 'ltr' | 'rtl' => (language === 'ar' ? 'rtl' : 'ltr');

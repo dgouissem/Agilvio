@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Laster inn",
+    "cancel": "Avbryt",
+    "save": "Lagre",
+    "reload": "Last inn på nytt",
+    "close": "Lukk"
+  },
+  "errors": {
+    "loadFailed": "Noe gikk galt da bedriftens data skulle lastes inn. Prøv igjen, eller bytt bedrift.",
+    "NETWORK": "Serveren kan ikke nås. Kontroller tilkoblingen din og prøv igjen.",
+    "UNKNOWN": "Noe gikk galt. Prøv igjen.",
+    "NOT_FOUND": "Prosjektet finnes ikke, eller du er ikke medlem av det.",
+    "FORBIDDEN": "Du har ikke tillatelse til å gjøre dette.",
+    "TENANT_FORBIDDEN": "Du har ikke tilgang til denne bedriften.",
+    "VALIDATION_FAILED": "Noen felter er ikke gyldige. Kontroller dem og prøv igjen.",
+    "PROJECT_KEY_TAKEN": "Et annet prosjekt bruker allerede denne nøkkelen.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Prosjektadministratoren må være et aktivt medlem av bedriften.",
+    "NOT_IN_COMPANY": "Personen er ikke et aktivt medlem av bedriften.",
+    "LAST_PROJECT_ADMIN": "Et prosjekt trenger minst én administrator. Utnevn noen andre først.",
+    "ALREADY_IN_COMPANY": "Personen er allerede i bedriften din (invitert, aktiv eller deaktivert).",
+    "SIGN_IN_SERVICE_FAILED": "Påloggingstjenesten svarte ikke. Ingenting er lagret. Prøv igjen om noen minutter.",
+    "INVITATION_EMAIL_FAILED": "Personen er lagt til, men e-posten kunne ikke sendes. Bruk «Send e-posten på nytt».",
+    "CANNOT_CHANGE_SELF": "Du kan ikke deaktivere deg selv. Spør en annen bedriftsadministrator.",
+    "STILL_INVITED": "Personen har ikke godtatt invitasjonen ennå.",
+    "NOT_INVITED": "Personen har allerede godtatt invitasjonen.",
+    "ACCOUNT_MISMATCH": "E-postadressen tilhører en annen påloggingskonto. Kontakt plattformens support.",
+    "SSO_DOMAIN_NOT_ALLOWED": "E-postdomenet til jobbkontoen din er ikke tillatt for bedriftens Microsoft-pålogging. Spør bedriftsadministratoren din.",
+    "DOMAIN_TAKEN": "Domenet {{domain}} brukes allerede av en annen bedrift. Kontakt plattformens support hvis det er deres.",
+    "ENTRA_SETUP_FAILED": "Påloggingstjenesten kunne ikke konfigurere Microsoft-pålogging. Kontroller katalog-ID-en og prøv igjen. Ingenting er lagret.",
+    "ACCOUNT_LINK_REFUSED": "E-postadressen er allerede knyttet til en annen påloggingskonto. Kontakt plattformens support.",
+    "DRAFT_CHANGED": "Noen andre har lagret dette utkastet etter at du åpnet det. Last inn på nytt for å se endringene; dine egne ulagrede endringer går tapt.",
+    "NOT_AN_EDITOR": "Bare eieren og bidragsyterne kan endre utkastet.",
+    "NOT_EDITABLE": "Denne versjonen kan ikke lenger endres.",
+    "FORM_NOT_AVAILABLE": "Denne typen element kan ikke opprettes ennå.",
+    "UNKNOWN_LIST": "Listen finnes ikke.",
+    "FILE_TOO_LARGE": "Filen er større enn 25 MB. Del en lenke i stedet.",
+    "FILE_MISSING": "Velg en fil som skal lastes opp.",
+    "FILE_STORE_FAILED": "Filen kunne ikke lagres. Prøv igjen om noen minutter.",
+    "FILE_NOT_CLEAN": "Filen kan ikke åpnes ennå: den har ikke bestått skanningen etter skadelig programvare.",
+    "MOVE_NOT_ALLOWED": "Trinnet er ikke mulig i elementets nåværende status. Last inn på nytt for å se hvor det er.",
+    "OWNER_ONLY": "Bare elementets eier kan gjøre dette.",
+    "CHECKS_FAILED": "Rett problemene i listen før du sender inn.",
+    "CHECKS_WARNINGS": "Les advarslene, og send deretter inn likevel hvis du vil.",
+    "RESOLVE_THREAD_START": "Løs den første kommentaren i tråden.",
+    "NO_ELIGIBLE_APPROVER": "Ingen kan godkjenne elementet ennå. Se «Hvem som blir bedt om å godkjenne» nedenfor.",
+    "NO_APPROVAL_RULES": "Bedriften din har ingen godkjenningsregler ennå. Kontakt support.",
+    "STAGE_NEEDS_APPROVER": "Hver fase må ha minst én godkjenner.",
+    "NOTHING_TO_PUBLISH": "Utkastet er likt reglene som gjelder: det er ingenting å publisere.",
+    "NO_DRAFT": "Det finnes ingen upubliserte endringer.",
+    "NOT_A_MEMBER": "Personen er ikke et aktivt medlem av bedriften.",
+    "NOT_AN_APPROVER": "Du er ikke bedt om å godkjenne denne versjonen.",
+    "REASON_REQUIRED": "Bedriften din krever en begrunnelse for denne beslutningen.",
+    "NOT_OPEN_FOR_INPUT": "Gjennomgåere kan bare inviteres mens elementet skrives eller er til gjennomgang.",
+    "CANNOT_INVITE_SELF": "Du kan ikke invitere deg selv.",
+    "CANNOT_COMMENT": "Rollen til personen gir ikke rett til å kommentere i denne fasen.",
+    "ALREADY_INVITED": "Personen er allerede invitert.",
+    "NO_PARENT_STAGE": "Denne typen element bygger ikke på et annet.",
+    "WRONG_PARENT_STAGE": "Elementet kan ikke bygge på det elementet.",
+    "ALREADY_LINKED": "Elementet er allerede koblet til en sak.",
+    "RISK_ONLY": "Sannsynlighet, konsekvens og tiltak gjelder bare risikoer.",
+    "SAME_ITEM": "Et element kan ikke kobles til seg selv.",
+    "NO_APPROVED_VERSION": "Elementet har ingen godkjent versjon ennå. Fjern avmerkingen for «Bare godkjente versjoner» for å eksportere den siste versjonen.",
+    "AI_OFF": "AI er slått av for bedriften. En bedriftsadministrator kan slå det på i Innstillinger.",
+    "AI_OFF_FOR_PROJECT": "AI er slått av for prosjektet.",
+    "AI_NOT_CONFIGURED": "Ingen AI-leverandør er konfigurert for plattformen ennå.",
+    "AI_TERMS_NOT_ACCEPTED": "Les og godta først leverandørens gjeldende datavilkår.",
+    "AI_REJECTED_KEY": "AI-leverandøren godtok ikke plattformens nøkkel. Be plattformteamet om å kontrollere den.",
+    "AI_RATE_LIMITED": "AI-leverandøren er opptatt. Prøv igjen om et minutt.",
+    "AI_TIMEOUT": "AI-leverandøren svarte ikke i tide. Prøv igjen.",
+    "AI_UNREACHABLE": "AI-leverandøren kunne ikke nås. Prøv igjen senere.",
+    "AI_PROVIDER_ERROR": "AI-leverandøren kunne ikke svare. Prøv igjen senere.",
+    "AI_LIMIT_REACHED": "Bedriftens AI-budsjett for denne måneden er brukt opp, så AI er satt på pause til den 1. i neste måned. En bedriftsadministrator kan heve grensen i Innstillinger.",
+    "AI_SERVICE_REFUSED": "AI-tjenesten kan ikke utføre handlinger i plattformen.",
+    "NO_APPROVED_PARENT": "AI skriver bare utkast ut fra godkjente overordnede elementer. Koble til et godkjent overordnet element først.",
+    "NOTHING_TO_DRAFT": "Alle tekstfeltene inneholder allerede tekst. Velg et felt som skal skrives på nytt.",
+    "NOT_DRAFTABLE": "AI kan bare skrive utkast til tekstfelter.",
+    "NOT_IMPROVABLE": "AI kan bare forbedre et tekstfelt.",
+    "AI_UNREADABLE_ANSWER": "AI svarte i en form som plattformen ikke kunne bruke. Prøv igjen.",
+    "AI_REFUSED": "AI-leverandøren avviste denne forespørselen.",
+    "ALREADY_DECIDED": "Forslaget er allerede avgjort.",
+    "SUGGESTION_OUTDATED": "Elementet har fått en ny versjon siden forslaget. Spør igjen.",
+    "NOT_IN_SUGGESTION": "Feltet er ikke en del av forslaget.",
+    "UNKNOWN_FIELD": "Feltet finnes ikke i dette skjemaet.",
+    "NO_OPEN_COMMENTS": "Det finnes ingen åpne kommentarer å oppsummere.",
+    "FINDING_CLOSED": "Merknaden er allerede avvist eller erstattet av en nyere kontroll.",
+    "SAME_LANGUAGE": "Elementet er allerede på det språket.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Rollen din kan ikke bruke denne overleveringsmåten.",
+    "GITHUB_NOT_CONNECTED": "Bedriften din har ikke koblet til GitHub ennå.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps godtok ikke påloggingen. Kontroller ID-ene og hemmeligheten, og at appen er bruker i organisasjonen.",
+    "ADO_NO_ACCESS": "Tilkoblingen har ikke tilgang til dette i Azure DevOps. Be Azure DevOps-administratoren om å gi den.",
+    "ADO_NOT_FOUND": "Ikke funnet i Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps kunne ikke nås. Prøv igjen om litt.",
+    "ADO_ERROR": "Azure DevOps svarte med en feil. Prøv igjen om litt.",
+    "NOT_CONNECTED": "Prosjektverktøyet er ikke tilkoblet.",
+    "SECRET_MISSING": "Den lagrede hemmeligheten ble ikke funnet. Skriv den inn på nytt i bedriftsinnstillingene.",
+    "SECRET_STORE_NOT_CONFIGURED": "Nøkkelhvelvet er ikke konfigurert i denne installasjonen.",
+    "MAPPING_REQUIRED": "Prosessen er tilpasset: tilordne hver type og hvert felt først.",
+    "MAPPING_INVALID": "Tilordningen har problemer: se markeringene i tabellen.",
+    "SYNC_NOT_FAILED": "Bare en mislykket synkronisering kan prøves på nytt eller markeres som løst.",
+    "SYNC_ALREADY_WAITING": "Den samme synkroniseringen venter allerede på å kjøre.",
+    "PROPOSAL_CLOSED": "Endringen er allerede håndtert.",
+    "NOT_A_DRAFT": "Gjenåpne elementet først: endringen kommer da i et nytt utkast.",
+    "STAGE_NOT_SYNCED": "Elementer i denne fasen sendes ikke til prosjektverktøyet.",
+    "GITHUB_NOT_CONFIGURED": "GitHub-appen er ikke konfigurert for plattformen ennå.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub godtok ikke påloggingen. Prøv å installere på nytt.",
+    "GITHUB_NO_ACCESS": "GitHub-appen har ikke tilgang til dette.",
+    "GITHUB_NOT_FOUND": "Ikke funnet på GitHub, eller appen kan ikke se det.",
+    "GITHUB_UNREACHABLE": "GitHub kunne ikke nås. Prøv igjen senere.",
+    "GITHUB_ERROR": "GitHub svarte med en feil. Prøv igjen senere.",
+    "GITHUB_BUSY": "GitHub er opptatt og ber om å vente. Prøv igjen om litt.",
+    "GITHUB_STATE_INVALID": "Denne GitHub-installasjonen ble ikke startet her av deg. Start den på nytt fra Innstillinger.",
+    "GITHUB_STATE_EXPIRED": "Installasjonen tok for lang tid. Start den på nytt fra Innstillinger.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "GitHub-kontoen din har ikke tilgang til denne installasjonen.",
+    "GITHUB_INSTALLATION_IN_USE": "Installasjonen brukes allerede av en annen bedrift. Installer appen i deres egen organisasjon.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Appen kan ikke nå et av de valgte repositoriene.",
+    "GITHUB_REPOSITORY_IN_USE": "Et prosjekt bruker fortsatt dette repositoriet. Flytt prosjektet først.",
+    "GITHUB_REPOSITORY_MISSING": "Appen kan ikke lenger nå et av de valgte repositoriene. Legg det til igjen på GitHub, eller fjern det her.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Repositoriet er ikke et av dem bedriften har valgt.",
+    "GITHUB_ISSUES_OFF": "Det kan ikke opprettes issues i dette repositoriet. Slå dem på i innstillingene på GitHub, eller velg et annet repositorium.",
+    "GITHUB_FOLDER_IN_USE": "Mappen, eller en i eller over den, brukes allerede av et annet prosjekt.",
+    "GITHUB_NOT_MAPPED": "Prosjektet har ikke noe GitHub-repositorium ennå.",
+    "GITHUB_PROMPTS_OFF": "Publisering av AI-instruksjonene er slått av for prosjektet.",
+    "GITHUB_REJECTED": "GitHub avviste endringen.",
+    "CODE_LINK_URL_INVALID": "Dette er ikke adressen til en pull request eller branch på GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub har ikke den pull requesten eller branchen (eller appen kan ikke se den).",
+    "CODE_LINK_EXISTS": "Dette er allerede koblet til elementet.",
+    "APPROVAL_RULES_MISSING_STAGE": "Fasen har ingen godkjenningsregler ennå. Be en bedriftsadministrator om å publisere godkjenningsreglene.",
+    "LINK_NOT_SAVED": "Lagre lenken i skjemaet før du kontrollerer den.",
+    "NOT_A_TEST_STRATEGY": "Testtilfeller kan bare foreslås for en teststrategi.",
+    "STORY_NOT_IN_FEATURE": "Historien er ikke en godkjent brukerhistorie i funksjonen.",
+    "NO_CRITERIA": "De godkjente historiene har ingen akseptansekriterier å skrive testtilfeller for ennå.",
+    "NOT_A_TEST_RUN": "Bare en QA-validering kan oppsummeres på denne måten.",
+    "NO_RESULTS": "Testkjøringen har ingen resultater ennå.",
+    "TOOL_NOT_AVAILABLE": "Verktøyet kan ikke kobles til ennå.",
+    "TOOL_NOT_CONNECTED": "Bedriften din har ikke koblet til dette verktøyet.",
+    "OTHER_TOOL_CHOSEN": "Prosjektet bruker et annet verktøy. Bytt prosjektverktøy først.",
+    "CONFIRM_TOOL_CHANGE": "Prosjektet har saker i det nåværende verktøyet. Bekreft byttet først.",
+    "TICKET_LINKED": "Saken er allerede koblet til et annet element.",
+    "TICKET_NOT_FOUND": "Fant ingen sak med det nummeret.",
+    "TICKET_WRONG_TYPE": "Saken er ikke av typen som er tilordnet denne fasen.",
+    "TICKET_OTHER_PROJECT": "Saken ligger i et annet prosjekt i verktøyet.",
+    "TOOL_PROJECT_NOT_FOUND": "Tilkoblingen kan ikke se det prosjektet.",
+    "JIRA_NOT_CONFIGURED": "Jira-appen er ikke konfigurert for plattformen ennå.",
+    "JIRA_APPROVAL_NEEDED": "Jira trenger en ny autorisering. En bedriftsadministrator gir den i bedriftsinnstillingene.",
+    "JIRA_APPROVAL_REFUSED": "Autoriseringen ble ikke gitt på Atlassians side. Start på nytt når du er klar.",
+    "JIRA_SIGN_IN_FAILED": "Jira godtok ikke påloggingen. Koble til på nytt.",
+    "JIRA_NO_ACCESS": "Kontoen som autoriserte tilkoblingen, har ikke tilgang til dette i Jira.",
+    "JIRA_NOT_FOUND": "Ikke funnet i Jira, eller kontoen som autoriserte tilkoblingen, kan ikke se det.",
+    "JIRA_BUSY": "Jira er opptatt og ber om å vente. Prøv igjen om litt.",
+    "JIRA_UNREACHABLE": "Jira kunne ikke nås. Prøv igjen om litt.",
+    "JIRA_ERROR": "Jira svarte med en feil. Prøv igjen om litt.",
+    "JIRA_NO_SITE": "Autoriseringen omfatter ikke noe Jira-nettsted som plattformen kan bruke. Autoriser på nytt og velg et nettsted med Jira.",
+    "JIRA_CHOOSE_SITE": "En bedriftsadministrator må først velge Jira-nettstedet i bedriftsinnstillingene.",
+    "JIRA_SITE_IN_USE": "Det finnes fortsatt prosjekter som er tilordnet Jira-nettstedet som er brukt til nå. Fjern de tilordningene først, eller autoriser det nettstedet på nytt.",
+    "JIRA_STATE_INVALID": "Tilkoblingen ble ikke startet her av deg, eller du har byttet bedrift i mellomtiden. Start på nytt.",
+    "JIRA_STATE_EXPIRED": "Autoriseringen tok for lang tid. Start på nytt."
+  },
+  "shell": {
+    "company": "Bedrift",
+    "language": "Språk",
+    "signIn": "Logg inn",
+    "signOut": "Logg ut",
+    "sections": "Seksjoner",
+    "projects": "Prosjekter",
+    "settings": "Bedriftsinnstillinger",
+    "audit": "Revisjonslogg",
+    "people": "Personer",
+    "approvalRules": "Godkjenningsregler",
+    "myWork": "Mitt arbeid",
+    "search": "Søk",
+    "help": "Hjelp"
+  },
+  "welcome": {
+    "title": "Velkommen",
+    "body": "Logg inn med bedriftskontoen din for å se prosjektene dine.",
+    "unavailable": "Påloggingstjenesten kan ikke nås akkurat nå. Prøv igjen om noen minutter.",
+    "workTitle": "Eller logg inn med jobbkontoen din",
+    "workEmail": "Jobb-e-post",
+    "workContinue": "Fortsett",
+    "workUnknown": "Bedriften din bruker ikke Microsoft-pålogging her. Bruk knappen «Logg inn» ovenfor."
+  },
+  "home": {
+    "projectsTitle": "Prosjekter for {{company}}",
+    "noProjects": "Ingen prosjekter ennå. Bedriftsadministratoren din kan opprette det første.",
+    "chooseCompany": "Velg en bedrift øverst på siden for å se prosjektene.",
+    "noCompanyTitle": "Du tilhører ingen bedrift ennå",
+    "noCompanyBody": "Be bedriftsadministratoren din om å invitere deg, og logg deretter inn på nytt.",
+    "noProjectsAdmin": "Ingen prosjekter ennå. Opprett det første.",
+    "supportAccess": "Supporttilgang: skrivebeskyttet, og hver side du åpner, registreres i bedriftens revisjonslogg.",
+    "notMember": "Ikke medlem (vises fordi du er bedriftsadministrator)"
+  },
+  "projects": {
+    "back": "Alle prosjekter",
+    "new": {
+      "button": "Nytt prosjekt",
+      "title": "Nytt prosjekt",
+      "name": "Prosjektnavn",
+      "key": "Nøkkel",
+      "keyHint": "2 til 10 store bokstaver eller sifre som starter med en bokstav, for eksempel MOB",
+      "projectAdmin": "Prosjektadministrator",
+      "projectAdminHint": "Administrerer prosjektets medlemmer og rollene deres",
+      "create": "Opprett prosjekt"
+    },
+    "language": "Eksportspråk",
+    "languageAuto": "Hver persons eget språk",
+    "languageSaved": "Lagret",
+    "languageHint": "Dokumenter eksporteres på dette språket med mindre personen velger et annet."
+  },
+  "members": {
+    "title": "Medlemmer",
+    "add": "Legg til medlem",
+    "addTitle": "Legg til et medlem",
+    "editTitle": "Roller for {{name}}",
+    "person": "Person",
+    "roles": "Roller",
+    "projectAdmin": "Prosjektadministrator",
+    "projectAdminHint": "Kan legge til og fjerne medlemmer og endre rollene deres. Gir ingen rettigheter til selve elementene.",
+    "noRole": "Ingen rolle ennå",
+    "actions": "Handlinger",
+    "edit": "Endre roller",
+    "remove": "Fjern"
+  },
+  "roles": {
+    "requester": {
+      "name": "Bestiller",
+      "help": "Sender inn forretningsbehov og følger dem"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Resultater, prioriteringer, omfang og aksept"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Finansierer arbeidet; ansvarlig for forretningscaset"
+    },
+    "business_analyst": {
+      "name": "Forretningsanalytiker",
+      "help": "Funksjonelle krav, forretningsregler, brukerhistorier"
+    },
+    "solution_architect": {
+      "name": "Løsningsarkitekt",
+      "help": "Arkitektur, integrasjoner, begrensninger"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Leveranseansvarlig",
+      "help": "Leder prosessen og følger med på hindringer"
+    },
+    "ux_designer": {
+      "name": "UX/UI-designer",
+      "help": "Brukerreiser, wireframes, design"
+    },
+    "tech_lead": {
+      "name": "Teknisk leder",
+      "help": "Implementeringstilnærming og standarder"
+    },
+    "developer": {
+      "name": "Utvikler",
+      "help": "Implementerer og registrerer dokumentasjon"
+    },
+    "qa_engineer": {
+      "name": "QA-ingeniør",
+      "help": "Teststrategi, testtilfeller, resultater"
+    },
+    "devops_engineer": {
+      "name": "DevOps-ingeniør",
+      "help": "Miljøer, pipelines, drift"
+    },
+    "stakeholder": {
+      "name": "Interessent / Gjennomgåer",
+      "help": "Gir tilbakemelding og registrerer beslutninger"
+    },
+    "release_owner": {
+      "name": "Releaseansvarlig",
+      "help": "Klargjøring og avslutning av releasen"
+    }
+  },
+  "languages": {
+    "en": "Engelsk (Storbritannia)",
+    "en_US": "Engelsk (USA)",
+    "zh_Hans": "Kinesisk (forenklet)",
+    "zh_Hant": "Kinesisk (tradisjonell)",
+    "cs": "Tsjekkisk",
+    "da": "Dansk",
+    "nl": "Nederlandsk",
+    "fi": "Finsk",
+    "fr": "Fransk",
+    "de": "Tysk",
+    "hu": "Ungarsk",
+    "it": "Italiensk",
+    "ja": "Japansk",
+    "ko": "Koreansk",
+    "nb": "Norsk",
+    "pl": "Polsk",
+    "pt_BR": "Portugisisk (Brasil)",
+    "ru": "Russisk",
+    "es": "Spansk",
+    "sv": "Svensk",
+    "tr": "Tyrkisk",
+    "ar": "Arabisk"
+  },
+  "settings": {
+    "title": "Bedriftsinnstillinger",
+    "productName": "Produktnavn",
+    "productNameHint": "Vises øverst på siden og i nettleserfanen for alle i bedriften din",
+    "logoUrl": "Logolenke",
+    "logoUrlHint": "En https-lenke til bildet av logoen deres. La stå tomt for ingen logo.",
+    "defaultLanguage": "Standardspråk",
+    "defaultLanguageHint": "Brukes for personer som ikke har valgt språk ennå",
+    "saved": "Innstillingene er lagret."
+  },
+  "audit": {
+    "title": "Revisjonslogg",
+    "intro": "Hver endring og hvert avviste forsøk i bedriften din. Hendelser kan aldri endres eller slettes.",
+    "person": "Person",
+    "anyone": "Alle",
+    "recordType": "Registrering",
+    "anything": "Alle registreringer",
+    "from": "Fra",
+    "to": "Til",
+    "apply": "Bruk filtre",
+    "when": "Når",
+    "what": "Hva som skjedde",
+    "record": "Registrering",
+    "system": "Plattformen (oppsettsskript)",
+    "empty": "Ingen hendelser passer til filtrene.",
+    "more": "Vis flere",
+    "outcomes": {
+      "denied": "avvist",
+      "failure": "mislykket",
+      "success": "utført"
+    },
+    "actions": {
+      "tenant_created": "Bedrift opprettet",
+      "tenant_settings_changed": "Bedriftsinnstillinger endret",
+      "project_created": "Prosjekt opprettet",
+      "project_member_added": "Medlem lagt til i et prosjekt",
+      "project_member_changed": "Et medlems roller endret",
+      "project_member_removed": "Medlem fjernet fra et prosjekt",
+      "permission_denied": "Handling avvist",
+      "support_access_opened": "Supporttilgang åpnet",
+      "support_access_closed": "Supporttilgang lukket",
+      "support_view": "Side sett av support",
+      "person_invited": "Person invitert",
+      "person_invitation_resent": "Invitasjon sendt på nytt",
+      "person_joined": "Personen godtok invitasjonen",
+      "person_deactivated": "Person deaktivert",
+      "person_reactivated": "Person reaktivert",
+      "sso_saved": "Microsoft-pålogging lagret",
+      "sso_removed": "Microsoft-pålogging koblet fra",
+      "person_joined_via_sso": "Person ble med via Microsoft-pålogging",
+      "item_created": "Element opprettet",
+      "item_draft_saved": "Utkast lagret",
+      "list_changed": "Bedriftsliste endret",
+      "file_uploaded": "Fil lastet opp",
+      "file_opened": "Fil åpnet",
+      "item_submitted": "Element sendt inn",
+      "item_withdrawn": "Element trukket tilbake fra gjennomgang",
+      "item_approved": "Element godkjent",
+      "item_changes_requested": "Endringer etterspurt",
+      "item_rejected": "Element avvist",
+      "item_reopened": "Element gjenåpnet",
+      "item_superseded": "Versjon erstattet",
+      "item_blocked": "Element markert som blokkert",
+      "item_unblocked": "Blokkering fjernet",
+      "comment_added": "Kommentar lagt til",
+      "comment_resolved": "Kommentar løst",
+      "comment_reopened": "Kommentar gjenåpnet",
+      "approval_rules_draft_started": "Endring av godkjenningsregler påbegynt",
+      "approval_rules_stage_saved": "En fase i godkjenningsreglene endret",
+      "approval_rules_stage_reset": "En fase i godkjenningsreglene tilbakestilt til standard",
+      "approval_rules_stages_added": "Nye livssyklusfaser lagt til i utkastet til godkjenningsregler",
+      "approval_rules_published": "Nye godkjenningsregler publisert",
+      "approval_rules_draft_discarded": "Upubliserte godkjenningsregler forkastet",
+      "review_decided": "Beslutning tatt i gjennomgang",
+      "review_reviewer_invited": "Gjennomgåer invitert",
+      "record_created": "Risiko, avhengighet eller beslutning registrert",
+      "record_updated": "Risiko, avhengighet eller beslutning endret",
+      "record_closed": "Risiko, avhengighet eller beslutning lukket",
+      "record_linked": "Risiko, avhengighet eller beslutning koblet til et element",
+      "record_unlinked": "Risiko, avhengighet eller beslutning koblet fra et element",
+      "item_link_added": "To elementer koblet",
+      "item_link_removed": "Kobling mellom to elementer fjernet",
+      "export_created": "Element eller fase eksportert som Markdown",
+      "project_settings_changed": "Prosjektinnstillinger endret",
+      "tenant_ai_switched": "AI slått på eller av for bedriften",
+      "project_ai_switched": "AI slått på eller av for et prosjekt",
+      "tenant_ai_limit_changed": "Månedlig AI-grense endret",
+      "tenant_ai_style_changed": "AI-skrivestil endret",
+      "ai_suggestion_decided": "AI-forslag avgjort",
+      "ai_finding_dismissed": "AI-merknad avvist",
+      "agent_handoff_created": "Overleveringspakke opprettet",
+      "tenant_handoff_roles_changed": "Overleveringsroller endret",
+      "integration_connected": "{{tool}} koblet til",
+      "integration_updated": "Tilkoblingen til {{tool}} endret",
+      "integration_tested": "Tilkoblingen til {{tool}} testet",
+      "integration_disconnected": "{{tool}} koblet fra",
+      "project_ado_mapped": "Prosjekt tilordnet Azure DevOps",
+      "project_ado_unmapped": "Tilordning til Azure DevOps fjernet",
+      "sync_job_failed": "Synkronisering mislyktes",
+      "sync_job_retried": "Synkronisering prøvd på nytt",
+      "sync_job_resolved": "Synkroniseringsfeil løst manuelt",
+      "item_sent_to_ado": "Sendt til Azure DevOps",
+      "item_updated_in_ado": "Oppdatert i Azure DevOps",
+      "project_ado_backfill": "Godkjente elementer sendt til Azure DevOps",
+      "ado_proposal_opened": "Godkjent innhold redigert i Azure DevOps",
+      "ado_proposal_applied": "Ny versjon påbegynt fra en redigering i Azure DevOps",
+      "ado_proposal_kept_approved": "Godkjent tekst beholdt til tross for en redigering i Azure DevOps",
+      "item_linked_to_ado": "Koblet til et arbeidselement i Azure DevOps",
+      "integration_repositories_chosen": "Repositorier valgt",
+      "project_github_mapped": "Prosjektets GitHub-mappe angitt",
+      "project_github_unmapped": "Prosjektets GitHub-mappe fjernet",
+      "integration_publish_method_changed": "Publiseringsmåte på GitHub endret",
+      "item_published_to_github": "Publisert på GitHub",
+      "project_prompts_published_to_github": "AI-instruksjoner publisert på GitHub",
+      "project_github_publish_all": "Godkjente elementer satt i kø til GitHub",
+      "item_code_linked": "Kode koblet til et element",
+      "item_code_unlinked": "Kodekobling fjernet fra et element",
+      "project_code_repositories_changed": "Koderepositorier endret",
+      "project_read_from_ado": "Tavle lest fra Azure DevOps",
+      "tenant_branch_pattern_changed": "Mønster for branchnavn endret",
+      "ado_task_removed": "Oppgave markert som fjernet i Azure DevOps",
+      "plan_tasks_sent_to_ado": "Utviklingsplanens oppgaver sendt til Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "QA-feil sendt til Azure DevOps",
+      "release_items_marked": "Elementer markert som lansert",
+      "release_github_draft_created": "Releaseutkast opprettet på GitHub",
+      "release_tagged_in_ado": "Lanserte elementer merket i Azure DevOps",
+      "project_tool_chosen": "Prosjektverktøy byttet",
+      "item_sent_to_tool": "Sendt til {{tool}}",
+      "item_updated_in_tool": "Oppdatert i {{tool}}",
+      "item_linked_to_ticket": "Koblet til en sak i {{tool}}",
+      "project_tool_mapped": "Prosjekt tilordnet {{tool}}",
+      "project_tool_unmapped": "Tilordning til {{tool}} fjernet",
+      "project_tool_backfill": "Godkjente elementer sendt til {{tool}}",
+      "project_read_from_tool": "Tavle lest fra {{tool}}",
+      "ticket_proposal_opened": "Godkjent innhold redigert i {{tool}}",
+      "ticket_proposal_applied": "Ny versjon påbegynt fra en redigering i {{tool}}",
+      "ticket_proposal_kept_approved": "Godkjent tekst beholdt til tross for en redigering i {{tool}}",
+      "task_ticket_removed": "Oppgave markert som fjernet i {{tool}}",
+      "plan_tasks_sent_to_tool": "Utviklingsplanens oppgaver sendt til {{tool}}",
+      "qa_validation_defects_sent_to_tool": "QA-feil sendt til {{tool}}",
+      "release_tagged_in_tool": "Lanserte elementer merket i {{tool}}",
+      "integration_approval_needed": "{{tool}} trenger en ny autorisering"
+    },
+    "recordTypes": {
+      "Tenant": "Bedrift",
+      "TenantSettings": "Bedriftsinnstillinger",
+      "Project": "Prosjekt",
+      "ProjectMembership": "Prosjektmedlemskap",
+      "SupportAccessGrant": "Supporttilgang",
+      "Route": "Side",
+      "TenantMembership": "Bedriftsmedlemskap",
+      "SsoConnection": "Microsoft-pålogging",
+      "Item": "Element",
+      "TenantList": "Bedriftsliste",
+      "ItemFile": "Fil",
+      "Comment": "Kommentar",
+      "ApprovalRuleSet": "Godkjenningsregler",
+      "ProjectRecord": "Risiko, avhengighet eller beslutning",
+      "Export": "Eksport",
+      "AiSuggestion": "AI-forslag",
+      "AiFinding": "AI-merknad",
+      "AgentHandoff": "Overleveringspakke",
+      "IntegrationConnection": "Integrasjonstilkobling",
+      "SyncJob": "Synkroniseringsjobb"
+    }
+  },
+  "people": {
+    "title": "Personer",
+    "intro": "Alle som kan bruke plattformen i bedriften din. Deaktiverte personer mister tilgangen umiddelbart.",
+    "status": "Status",
+    "tenantAdmin": "Bedriftsadministrator",
+    "statuses": {
+      "invited": "Invitert",
+      "active": "Aktiv",
+      "deactivated": "Deaktivert"
+    },
+    "resend": "Send e-posten på nytt",
+    "deactivate": "Deaktiver",
+    "reactivate": "Reaktiver",
+    "resent": "Invitasjonen er sendt på nytt.",
+    "deactivated": "Deaktivert. Personen kan ikke lenger bruke bedriftens prosjekter.",
+    "reactivated": "Reaktivert.",
+    "invite": {
+      "button": "Inviter en person",
+      "title": "Inviter en person",
+      "intro": "Personen får en e-post med en lenke for å velge passord. Lenken virker i 7 dager.",
+      "email": "Jobb-e-post",
+      "emailInvalid": "Skriv inn en gyldig e-postadresse.",
+      "name": "Fullt navn",
+      "language": "Språk i e-posten",
+      "languageHint": "Også personens første språk i plattformen",
+      "tenantAdminHint": "Bedriftsadministratorer administrerer personer, prosjekter, innstillinger og revisjonsloggen.",
+      "send": "Send invitasjon",
+      "sent": "Invitasjonen er sendt."
+    }
+  },
+  "sso": {
+    "title": "Microsoft-pålogging (Entra ID)",
+    "intro": "La de ansatte logge inn med Microsoft-jobbkontoen sin. Alle med en e-postadresse i domenene deres blir medlem av bedriften, uten prosjektroller før en prosjektadministrator legger dem til.",
+    "status": "Status",
+    "connected": "tilkoblet for {{domains}}",
+    "notConnected": "ikke tilkoblet",
+    "step1": "Registrer en app i administrasjonssenteret for Microsoft Entra (én enkelt leier).",
+    "step2": "Legg til denne omadresserings-URI-en for web i appen:",
+    "step3": "Opprett en klienthemmelighet, og kopier deretter katalog-ID-en, program-ID-en og hemmeligheten nedenfor.",
+    "directoryId": "Katalog-ID (leier)",
+    "directoryIdHint": "På appens oversiktsside i Entra",
+    "clientId": "Program-ID (klient)",
+    "clientIdHint": "På appens oversiktsside i Entra",
+    "clientSecret": "Klienthemmelighet",
+    "clientSecretHint": "Hemmelighetens verdi fra Entra. Den vises aldri igjen her.",
+    "clientSecretKeep": "La stå tomt for å beholde den nåværende hemmeligheten.",
+    "domains": "E-postdomener",
+    "domainsHint": "Bedriftens e-postdomener, atskilt med komma. Offentlige domener som gmail.com avvises.",
+    "connect": "Koble til",
+    "update": "Lagre endringer",
+    "remove": "Koble fra",
+    "saved": "Microsoft-pålogging er lagret.",
+    "removed": "Microsoft-pålogging er koblet fra. De ansatte bruker nå plattformens passord."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Forretningsbehov",
+      "fields": {
+        "description": {
+          "label": "Beskrivelse",
+          "help": "Hva som ønskes, i noen få setninger.",
+          "example": "La nye kunder åpne en lønnskonto i mobilappen uten å besøke en filial."
+        },
+        "problem": {
+          "label": "Forretningsproblem eller mulighet",
+          "help": "Hvorfor det er viktig nå. Minst 50 tegn: «se vedlegg» er ikke nok.",
+          "example": "Kundene venter i snitt 9 dager på en time i filialen; 30 % gir opp før kontoen er åpnet."
+        },
+        "current_situation": {
+          "label": "Nåsituasjon",
+          "help": "Hvordan det fungerer i dag, og hva det koster.",
+          "example": "Kontoer åpnes i filialen med papirskjemaer; hver åpning tar 45 minutter av en rådgivers tid."
+        },
+        "desired_outcome": {
+          "label": "Ønsket resultat",
+          "help": "Hva som er sant når dette er gjort. Et tall hjelper gjennomgåerne.",
+          "example": "80 % av nye kontoer åpnes i appen på under 10 minutter innen utgangen av neste år."
+        },
+        "success_measures": {
+          "label": "Suksessmål",
+          "help": "Én rad per mål.",
+          "columns": {
+            "measure": "Måling",
+            "today": "I dag",
+            "target": "Mål",
+            "by_when": "Innen"
+          },
+          "example": "Kontoer åpnet i appen | 0 % | 80 % | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Forretningsverdi og gevinster",
+          "help": "Hva bedriften får igjen: penger, tid, risiko, kundetilfredshet.",
+          "example": "Rundt 20 000 sparte rådgivertimer i året og færre tapte kunder."
+        },
+        "benefit_types": {
+          "label": "Type gevinst",
+          "help": "Velg alle gevinsttypene som gjelder."
+        },
+        "impacted_groups": {
+          "label": "Målbrukere eller berørte grupper",
+          "help": "Minst én gruppe.",
+          "columns": {
+            "group": "Gruppe",
+            "how_affected": "Hvordan de berøres",
+            "rough_size": "Omtrentlig størrelse"
+          },
+          "example": "Nye privatkunder | Åpner konto selv | 40 000 i året"
+        },
+        "in_scope": {
+          "label": "Innenfor omfanget",
+          "help": "Minst én oppføring.",
+          "example": "Lønnskontoer for voksne som bor i Frankrike"
+        },
+        "out_of_scope": {
+          "label": "Utenfor omfanget",
+          "help": "Hva behovet ikke dekker, for å unngå overraskelser senere.",
+          "example": "Bedriftskontoer"
+        },
+        "constraints": {
+          "label": "Begrensninger",
+          "help": "Grenser løsningen må holde seg innenfor: lovverk, budsjett, datoer, systemer.",
+          "example": "Identitetskontroller må følge hvitvaskingsreglene"
+        },
+        "assumptions": {
+          "label": "Antakelser",
+          "help": "Det du går ut fra er sant, men ikke har kontrollert ennå.",
+          "example": "De fleste kunder har gyldig legitimasjon og en telefon med kamera"
+        },
+        "urgency": {
+          "label": "Hastegrad",
+          "help": "Hvor raskt det trengs. Høy eller kritisk krever en begrunnelse."
+        },
+        "urgency_reason": {
+          "label": "Begrunnelse for hastegraden",
+          "help": "Nødvendig når hastegraden er høy eller kritisk.",
+          "example": "En konkurrent lanserer den samme tjenesten i mars."
+        },
+        "requested_by": {
+          "label": "Ønsket frist",
+          "help": "Datoen forretningen ønsker et resultat."
+        },
+        "requester": {
+          "label": "Bestillende interessent",
+          "help": "Personen som ber om arbeidet."
+        },
+        "business_owner": {
+          "label": "Forretningsansvarlig",
+          "help": "Personen som er ansvarlig for resultatet i forretningen."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Valgfritt her; obligatorisk på epicen."
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "Et forretningsbehov sier hva forretningen trenger og hvorfor, før noen bestemmer hvordan det skal bygges.",
+        "writer": "En bestiller eller en Product Owner skriver det.",
+        "approver": "Product Owner godkjenner det etter standardreglene; bedriften din kan angi andre.",
+        "tips": "Beskriv problemet, ikke løsningen. Oppgi tall: hvor mange personer, hvor mye tid eller penger. Si hva som er utenfor omfanget.",
+        "next": "Når det er godkjent, gjør Product Owner det om til en epic."
+      }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Bakenforliggende forretningsbehov",
+          "help": "Minst ett godkjent forretningsbehov."
+        },
+        "objective": {
+          "label": "Formål",
+          "help": "Hva epicen skal oppnå.",
+          "example": "Tilby en heldigital kontoåpning i mobilappen."
+        },
+        "business_outcome": {
+          "label": "Forretningsresultat",
+          "help": "Endringen forretningen vil se.",
+          "example": "De fleste nye kunder kommer i gang uten filialbesøk."
+        },
+        "strategic_goals": {
+          "label": "Strategisk forankring",
+          "help": "Minst ett av bedriftens mål."
+        },
+        "alignment_note": {
+          "label": "Hvordan den bidrar til målene",
+          "help": "En eller to setninger om hvordan epicen støtter de valgte målene.",
+          "example": "Bidrar til «Digitalt først» ved å flytte den viktigste salgsprosessen vår til appen."
+        },
+        "in_scope": {
+          "label": "Innenfor omfanget",
+          "help": "Minst én oppføring.",
+          "example": "Identitetskontroll, kontooppsett, bestilling av første kort"
+        },
+        "out_of_scope": {
+          "label": "Utenfor omfanget",
+          "help": "Hva epicen ikke dekker.",
+          "example": "Lån og spareprodukter"
+        },
+        "expected_value": {
+          "label": "Forventet verdi",
+          "help": "Med ord; legg til et beløp hvis du har et.",
+          "example": "Lavere kostnad per ny konto og færre avbrutte åpninger."
+        },
+        "expected_amount": {
+          "label": "Forventet beløp",
+          "help": "Et anslag er nok; la stå tomt hvis det er ukjent.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Valuta",
+          "help": "Valutaen for det forventede beløpet."
+        },
+        "success_measures": {
+          "label": "Suksessmål",
+          "help": "Én rad per mål.",
+          "columns": {
+            "measure": "Måling",
+            "baseline": "Utgangspunkt",
+            "target": "Mål",
+            "by_when": "Innen"
+          },
+          "example": "Kostnad per ny konto | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Viktigste kapabiliteter",
+          "help": "Hver kapabilitet blir som regel én funksjon.",
+          "example": "Identitetskontroll"
+        },
+        "assumptions": {
+          "label": "Antakelser",
+          "help": "Det du går ut fra er sant, men ikke har kontrollert ennå.",
+          "example": "Leverandøren av identitetskontroll er godkjent av Compliance"
+        },
+        "stakeholders": {
+          "label": "Interessenter",
+          "help": "Personer eller grupper som bryr seg om resultatet, og hvorfor.",
+          "columns": {
+            "who": "Person eller navn",
+            "role": "Rolle i epicen",
+            "interest": "Interesse"
+          },
+          "example": "Compliance-teamet | Gjennomgåer | Hvitvaskingsregler"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Obligatorisk. Som standard godkjenner sponsoren epicen."
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 haster mest, 4 haster minst."
+        },
+        "value_score": {
+          "label": "Verdipoeng",
+          "help": "Fra 1 til 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Startdato",
+          "help": "Når arbeidet forventes å starte."
+        },
+        "target_date": {
+          "label": "Måldato",
+          "help": "Når resultatet skal være levert."
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En epic er et stort stykke arbeid som gir ett forretningsresultat. Den samler funksjonene som trengs for å komme dit.",
+        "writer": "Product Owner skriver den ut fra ett eller flere godkjente forretningsbehov.",
+        "approver": "Sponsoren godkjenner den etter standardreglene.",
+        "tips": "Knytt den til bedriftens strategiske mål. List opp kapabilitetene: hver av dem blir som regel én funksjon. Legg til suksessmål med et utgangspunkt og et mål.",
+        "next": "Når den er godkjent, deles kapabilitetene opp i funksjoner."
+      }
+    },
+    "feature": {
+      "title": "Funksjon",
+      "fields": {
+        "parent_epic": {
+          "label": "Overordnet epic",
+          "help": "En godkjent epic."
+        },
+        "capability": {
+          "label": "Levert kapabilitet",
+          "help": "En av kapabilitetene i den overordnede epicen, eller en ny.",
+          "example": "Identitetskontroll"
+        },
+        "description": {
+          "label": "Beskrivelse",
+          "help": "Hva funksjonen gjør, med enkle ord.",
+          "example": "Kunden fotograferer legitimasjonen sin og tar en selfie; appen kontrollerer at de stemmer overens."
+        },
+        "user_value": {
+          "label": "Verdi for brukerne",
+          "help": "Hva som endrer seg for dem som bruker den.",
+          "example": "Det tar to minutter å bevise hvem du er, i stedet for et filialbesøk."
+        },
+        "in_scope": {
+          "label": "Innenfor omfanget",
+          "help": "Minst én oppføring.",
+          "example": "Franske identitetskort og pass"
+        },
+        "out_of_scope": {
+          "label": "Utenfor omfanget",
+          "help": "Hva funksjonen ikke dekker.",
+          "example": "Oppholdstillatelser"
+        },
+        "business_rules": {
+          "label": "Forretningsregler",
+          "help": "Regler funksjonen må følge, én per oppføring.",
+          "example": "Utløpt legitimasjon avvises"
+        },
+        "acceptance_conditions": {
+          "label": "Akseptansebetingelser",
+          "help": "Minst én: hvordan forretningen vil akseptere funksjonen.",
+          "example": "9 av 10 testkunder fullfører kontrollen på første forsøk"
+        },
+        "open_questions": {
+          "label": "Åpne spørsmål",
+          "help": "Et blokkerende spørsmål må besvares eller lukkes før godkjenning.",
+          "columns": {
+            "question": "Spørsmål",
+            "asked_of": "Stilt til",
+            "answer": "Svar",
+            "state": "Tilstand",
+            "blocking": "Blokkerer godkjenningen"
+          },
+          "example": "Godtar vi skadet legitimasjon? | Compliance | Nei, hvis bildet er uleselig | Besvart | Nei"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Bestemmer omfanget og aksepterer funksjonen."
+        },
+        "business_analyst": {
+          "label": "Forretningsanalytiker",
+          "help": "Skriver spesifikasjonen og historiene."
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 haster mest, 4 haster minst."
+        },
+        "size": {
+          "label": "Størrelse",
+          "help": "En omtrentlig størrelse: S, M, L eller XL."
+        },
+        "target_release": {
+          "label": "Planlagt release",
+          "help": "Releasen funksjonen er planlagt for.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En funksjon er én kapabilitet som brukerne kan se, liten nok til å leveres i en release.",
+        "writer": "Product Owner eller en forretningsanalytiker skriver den, ut fra en godkjent epic.",
+        "approver": "Product Owner godkjenner den etter standardreglene (sponsoren hvis Product Owner har skrevet den).",
+        "tips": "Si hva som endrer seg for brukerne. Skriv akseptansebetingelser forretningen kan kontrollere. Lukk blokkerende spørsmål før du sender inn.",
+        "next": "Når den er godkjent, skriver forretningsanalytikeren funksjonsspesifikasjonen og brukerhistoriene."
+      }
+    },
+    "functional_spec": {
+      "title": "Funksjonsspesifikasjon",
+      "fields": {
+        "features": {
+          "label": "Funksjoner som dekkes",
+          "help": "Én eller flere godkjente funksjoner."
+        },
+        "context": {
+          "label": "Bakgrunn og formål",
+          "help": "Hvorfor spesifikasjonen finnes, og hva den dekker.",
+          "example": "Beskriver identitetskontrollen ved mobil kontoåpning, for funksjonen FE-0001."
+        },
+        "actors": {
+          "label": "Aktører",
+          "help": "Alle og alt som deltar.",
+          "columns": {
+            "actor": "Aktør",
+            "description": "Beskrivelse",
+            "kind": "Type"
+          },
+          "example": "Ny kunde | Åpner kontoen i appen | Person"
+        },
+        "requirements": {
+          "label": "Funksjonelle krav",
+          "help": "Numre (FR-01, FR-02…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "text": "Krav",
+            "priority": "Prioritet",
+            "source": "Kilde"
+          },
+          "example": "FR-01 | Appen leser navn og fødselsdato fra legitimasjonen | Må | Compliance"
+        },
+        "rules": {
+          "label": "Forretningsregler",
+          "help": "Numre (RULE-01…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "rule": "Regel",
+            "example": "Eksempel"
+          },
+          "example": "RULE-01 | Legitimasjon som utløper innen 30 dager, avvises | Kort gyldig til neste uke: avvist"
+        },
+        "data_items": {
+          "label": "Data",
+          "help": "Informasjonen løsningen leser eller lagrer.",
+          "columns": {
+            "item": "Opplysning",
+            "meaning": "Betydning",
+            "format": "Format",
+            "mandatory": "Obligatorisk",
+            "source": "Kilde",
+            "personal": "Personopplysninger"
+          },
+          "example": "Fødselsdato | Fødselsdatoen på legitimasjonen | ÅÅÅÅ-MM-DD | Ja | Legitimasjon | Ja"
+        },
+        "process": {
+          "label": "Prosess og skjermbilder",
+          "help": "Trinnene folk følger, og skjermbildene de ser.",
+          "example": "1. Kunden skanner legitimasjonen. 2. Appen viser de leste opplysningene. 3. Kunden tar en selfie. 4. Appen viser resultatet."
+        },
+        "use_cases": {
+          "label": "Brukstilfeller",
+          "help": "Hvordan en person når ett mål, trinn for trinn. Numre (UC-01, UC-02…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "goal": "Mål",
+            "actor": "Aktør",
+            "steps": "Trinn",
+            "result": "Utfall"
+          },
+          "example": "UC-01 | Bevise identiteten min | Ny kunde | 1. Skann legitimasjonen. 2. Kontroller de leste opplysningene. 3. Ta en selfie. | Identiteten er bekreftet"
+        },
+        "exceptions": {
+          "label": "Unntak og feiltilfeller",
+          "help": "Hva som kan gå galt, og hva som da skal skje.",
+          "columns": {
+            "scenario": "Scenario",
+            "expected": "Forventet oppførsel"
+          },
+          "example": "Bildet er uklart | Be kunden prøve igjen, opptil 3 ganger"
+        },
+        "permissions": {
+          "label": "Tillatelser",
+          "help": "Hvem som kan gjøre hva, og når.",
+          "columns": {
+            "actor": "Aktør",
+            "action": "Handling",
+            "allowed_when": "Tillatt når"
+          },
+          "example": "Filialrådgiver | Se resultatet av kontrollen | Kunden har bedt om hjelp"
+        },
+        "nfrs": {
+          "label": "Ikke-funksjonelle krav",
+          "help": "Hastighet, sikkerhet, tilgjengelighet og andre egenskaper.",
+          "columns": {
+            "category": "Kategori",
+            "requirement": "Krav",
+            "target": "Mål",
+            "consulted": "Konsultert"
+          },
+          "example": "Ytelse | Kontrollen svarer raskt | Under 5 sekunder | Ja"
+        },
+        "assumptions": {
+          "label": "Antakelser",
+          "help": "Det du går ut fra er sant, men ikke har kontrollert ennå.",
+          "example": "Leverandøren gir et resultat for 99 % av kontrollene"
+        },
+        "open_questions": {
+          "label": "Åpne spørsmål",
+          "help": "Et blokkerende spørsmål må besvares eller lukkes før godkjenning.",
+          "columns": {
+            "question": "Spørsmål",
+            "asked_of": "Stilt til",
+            "answer": "Svar",
+            "state": "Tilstand",
+            "blocking": "Blokkerer godkjenningen"
+          },
+          "example": "Hvilken selfiekvalitet er god nok? | Leverandør | Standardgrensen deres | Besvart | Nei"
+        },
+        "business_analyst": {
+          "label": "Forretningsanalytiker",
+          "help": "Forfatteren av spesifikasjonen."
+        },
+        "solution_architect": {
+          "label": "Løsningsarkitekt",
+          "help": "Kontrollerer at løsningen passer til systemene."
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En funksjonsspesifikasjon beskriver nøyaktig hva løsningen må gjøre: aktører, krav, regler, data og feiltilfeller.",
+        "writer": "En forretningsanalytiker skriver den for én eller flere godkjente funksjoner.",
+        "approver": "Product Owner og løsningsarkitekten godkjenner den sammen, etter standardreglene.",
+        "tips": "Ett krav per rad; plattformen nummererer dem FR-01, FR-02… Gi et eksempel for hver forretningsregel. Beskriv hvem som gjør hva som brukstilfeller (UC-01, UC-02…). Tenk på hva som kan gå galt.",
+        "next": "Brukerhistorier viser deretter til kravene og brukstilfellene, og plattformen viser dem som ingen historie dekker ennå."
+      }
+    },
+    "user_story": {
+      "title": "Brukerhistorie",
+      "fields": {
+        "parent_feature": {
+          "label": "Overordnet funksjon",
+          "help": "En godkjent funksjon."
+        },
+        "requirements": {
+          "label": "Krav som dekkes",
+          "help": "Fra de godkjente spesifikasjonene for den overordnede funksjonen."
+        },
+        "use_cases": {
+          "label": "Brukstilfeller som dekkes",
+          "help": "Fra de godkjente spesifikasjonene for den overordnede funksjonen."
+        },
+        "persona": {
+          "label": "Som",
+          "help": "En aktør fra spesifikasjonen, eller en annen person.",
+          "example": "ny kunde"
+        },
+        "need": {
+          "label": "Vil jeg",
+          "help": "Hva personen vil gjøre, sett fra personens side.",
+          "example": "skanne legitimasjonen min med telefonen"
+        },
+        "benefit": {
+          "label": "Slik at",
+          "help": "Hvorfor det er viktig for personen.",
+          "example": "jeg slipper å skrive inn opplysningene mine"
+        },
+        "statement": {
+          "label": "Historie",
+          "help": "Bygget av de tre feltene ovenfor."
+        },
+        "description": {
+          "label": "Beskrivelse",
+          "help": "Alt teamet trenger utover selve historien.",
+          "example": "Skanneskjermen åpner kameraet på baksiden og viser en ramme for legitimasjonen."
+        },
+        "acceptance_criteria": {
+          "label": "Akseptansekriterier",
+          "help": "Gitt, Når og Så sammen, eller fritekst.",
+          "columns": {
+            "given": "Gitt",
+            "when": "Når",
+            "then": "Så",
+            "text": "Eller med egne ord"
+          },
+          "example": "gyldig legitimasjon | jeg skanner den | fylles navnet og fødselsdatoen min inn"
+        },
+        "rules": {
+          "label": "Forretningsregler som gjelder",
+          "help": "Regler fra spesifikasjonen som gjelder for historien.",
+          "example": "FS-0001/RULE-01 (eller skriv en regel med egne ord: «Utløpt legitimasjon avvises»)"
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 haster mest, 4 haster minst."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "Teamets anslag over innsatsen."
+        },
+        "ready_checklist": {
+          "label": "Definition of ready",
+          "help": "Alle punktene må være krysset av før du sender inn."
+        },
+        "business_analyst": {
+          "label": "Forretningsanalytiker",
+          "help": "Skriver og svarer på spørsmål om historien."
+        },
+        "design_links": {
+          "label": "Designlenker",
+          "help": "Lenker til skisser eller designfiler.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iterasjon",
+          "help": "Sprinten historien er planlagt for.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En brukerhistorie er en liten bit verdi som teamet kan bygge i én sprint, fortalt fra brukerens side.",
+        "writer": "Product Owner eller en forretningsanalytiker skriver den, ut fra en godkjent funksjon.",
+        "approver": "Product Owner godkjenner den etter standardreglene.",
+        "tips": "Bruk «Som…, vil jeg…, slik at…». Skriv akseptansekriterier som Gitt, Når, Så. Kryss av definition of ready før du sender inn.",
+        "next": "Når historien er godkjent, havner den på teamets tavle i prosjektverktøyet, hvis det finnes et, klar for en sprint."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI-design",
+      "fields": {
+        "feature": {
+          "label": "Funksjon",
+          "help": "Den godkjente funksjonen designet hører til."
+        },
+        "covered_stories": {
+          "label": "Brukerhistorier som dekkes",
+          "help": "De godkjente historiene i funksjonen som designet viser. Hver av dem trenger minst ett skjermbilde."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Hvem som bruker skjermbildene, og hva de trenger fra dem.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Hva de trenger"
+          },
+          "example": "Førstegangskunde | Åpne en konto på under 10 minutter på telefonen"
+        },
+        "user_journeys": {
+          "label": "Brukerreiser",
+          "help": "Trinnene en person går gjennom, fra start til slutt, inkludert de viktigste feilveiene.",
+          "example": "Velkommen, skann legitimasjon, ta selfie, kontroller opplysninger, bekreft. Hvis skanningen mislykkes to ganger: tilby et filialbesøk."
+        },
+        "navigation": {
+          "label": "Navigasjon",
+          "help": "Hvordan skjermbildene henger sammen: menyer, tilbakeknapper, hvor hver reise starter.",
+          "example": "Åpnes fra velkomstskjermen; Tilbake går til forrige trinn uten at det som er skrevet, går tapt."
+        },
+        "screens": {
+          "label": "Skjermbilder",
+          "help": "Én rad per skjermbilde. Numre (SCR-01, SCR-02…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "screen": "Skjermbilde",
+            "purpose": "Formål",
+            "stories": "Historier som vises"
+          },
+          "example": "SCR-01 | Skanning av legitimasjon | Veilede personen i å skanne forsiden av legitimasjonen | US-0004"
+        },
+        "design_links": {
+          "label": "Designlenker",
+          "help": "Lenker til designfilene (Figma, Adobe XD, Miro eller et annet verktøy), kun https. Plattformen kan kontrollere at hver lenke svarer; den åpner aldri filen.",
+          "columns": {
+            "url": "Lenke (https)",
+            "kind": "Type",
+            "screen": "Skjermbilde (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01"
+        },
+        "interaction": {
+          "label": "Interaksjon og tilstander",
+          "help": "Tilstander for innlasting, tomt, feil og vellykket; viktige animasjoner og bevegelser.",
+          "example": "Under skanningen vises en fremdriftsring; etter 20 sekunder uten resultat tilbyr feiltilstanden å prøve igjen."
+        },
+        "responsive": {
+          "label": "Skjermstørrelser",
+          "help": "Skjermstørrelsene designet dekker."
+        },
+        "accessibility_target": {
+          "label": "Tilgjengelighetsmål",
+          "help": "Nivået skjermbildene må oppfylle."
+        },
+        "accessibility_notes": {
+          "label": "Merknader om tilgjengelighet",
+          "help": "Hvordan designet når målet: kontrast, fokusrekkefølge, tekstalternativer, størrelse på trykkflater.",
+          "example": "All tekst har en kontrast på minst 4,5:1; kameraskjermen gir talt veiledning til dem som ikke kan se rammen."
+        },
+        "design_system": {
+          "label": "Designsystem",
+          "help": "Komponentene og stilene som brukes, og eventuelle nye komponenter designet legger til.",
+          "example": "Bruker bankens designsystem 3.2; legger til én ny komponent: rammen for dokumentskanning."
+        },
+        "ux_feedback": {
+          "label": "Tilbakemeldinger fra brukere",
+          "help": "Hva tester eller intervjuer viste, og hva som ble bestemt.",
+          "columns": {
+            "source": "Kilde",
+            "finding": "Funn",
+            "decision": "Beslutning"
+          },
+          "example": "Rask test, 5 personer | 3 av 5 overså knappen «Prøv igjen» | Knappen flyttet over bildet"
+        },
+        "open_questions": {
+          "label": "Åpne spørsmål",
+          "help": "Et blokkerende spørsmål må besvares eller lukkes før godkjenning.",
+          "columns": {
+            "question": "Spørsmål",
+            "asked_of": "Stilt til",
+            "answer": "Svar",
+            "state": "Tilstand",
+            "blocking": "Blokkerer godkjenningen"
+          },
+          "example": "Godtar vi skadet legitimasjon? | Compliance | Nei, hvis bildet er uleselig | Besvart | Nei"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "Et UX/UI-design viser hvordan folk vil bruke en funksjon: hvem de er, reisene deres, skjermbildene, og hvordan de oppfyller behovene for tilgjengelighet.",
+        "writer": "En UX-designer skriver det for en godkjent funksjon når brukerhistoriene er godkjent.",
+        "approver": "Product Owner godkjenner det etter standardreglene.",
+        "tips": "Behold selve designet i designverktøyet deres, og lim inn lenkene her. Oppgi for hvert skjermbilde hvilke historier det viser, så gjennomgåerne kan se at alle historier har et skjermbilde.",
+        "next": "Den tekniske spesifikasjonen og teststrategien bygger deretter på det godkjente designet."
+      }
+    },
+    "technical_spec": {
+      "title": "Teknisk spesifikasjon",
+      "fields": {
+        "feature": {
+          "label": "Funksjon",
+          "help": "Den godkjente funksjonen spesifikasjonen bygger. Den trenger en godkjent funksjonsspesifikasjon."
+        },
+        "context": {
+          "label": "Bakgrunn og omfang",
+          "help": "Hva spesifikasjonen dekker, og hva den utelater.",
+          "example": "Dekker identitetskontrollen ved mobil kontoåpning (FE-0001); kortbestilling er utenfor omfanget."
+        },
+        "architecture": {
+          "label": "Arkitekturoversikt",
+          "help": "Hvordan delene passer sammen. Legg ved et diagram eller legg til en lenke under «Vedlegg».",
+          "example": "Appen kaller en ny tjeneste for identitetskontroll, som kaller identitetsleverandøren og lagrer resultatet i kunderegisteret."
+        },
+        "components": {
+          "label": "Komponenter",
+          "help": "Én rad per komponent. Numre (CMP-01, CMP-02…) tildeles når du lagrer, og endres aldri. Velg de funksjonelle kravene hver av dem dekker: hvert krav trenger minst én komponent.",
+          "columns": {
+            "id": "Nr.",
+            "component": "Komponent",
+            "responsibility": "Ansvar",
+            "requirements": "Krav som dekkes"
+          },
+          "example": "CMP-01 | Tjeneste for identitetskontroll | Sender skanningen til leverandøren og beholder resultatet | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API-er og integrasjonskontrakter",
+          "help": "Grensesnittene komponentene tilbyr (innkommende) eller kaller (utgående), og hvem som eier dem.",
+          "columns": {
+            "name": "Navn",
+            "direction": "Retning",
+            "protocol": "Protokoll",
+            "owner": "Eier"
+          },
+          "example": "Identitetsleverandørens API | Utgående | REST over HTTPS | Partnerteam"
+        },
+        "data_model": {
+          "label": "Datamodell og dataflyt",
+          "help": "Dataene som lagres eller sendes videre, og hvor de går.",
+          "example": "Lagrer resultatet av kontrollen (bestått, ikke bestått, årsak) i 5 år; lagrer aldri bildet av legitimasjonen."
+        },
+        "security": {
+          "label": "Sikkerhet",
+          "help": "Autentisering, tillatelser, kryptering, personopplysninger og truslene som er vurdert.",
+          "example": "Kall til leverandøren bruker gjensidig TLS; resultatene er kryptert i hvile; bare onboardingtjenesten kan lese dem."
+        },
+        "performance": {
+          "label": "Ytelsesmål",
+          "help": "Målbare mål løsningen må nå.",
+          "columns": {
+            "measure": "Måling",
+            "target": "Mål"
+          },
+          "example": "Tid til resultat | Under 10 sekunder for 95 % av kontrollene"
+        },
+        "observability": {
+          "label": "Logging og overvåking",
+          "help": "Hva som logges, måles og utløser varsler.",
+          "example": "Hver kontroll logger varigheten og resultatkoden; et varsel utløses når mer enn 5 % mislykkes i løpet av 10 minutter."
+        },
+        "constraints": {
+          "label": "Tekniske begrensninger",
+          "help": "Grenser løsningen må holde seg innenfor: plattformer, versjoner, drift, budsjett.",
+          "example": "Må kjøre i bankens Azure-region i EU; leverandøren tillater 20 kall i sekundet."
+        },
+        "decisions": {
+          "label": "Tekniske beslutninger",
+          "help": "Numre (DEC-01, DEC-02…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "decision": "Beslutning",
+            "reason": "Begrunnelse",
+            "alternatives": "Vurderte alternativer"
+          },
+          "example": "DEC-01 | Kalle leverandøren fra serveren, ikke fra appen | Holder API-nøkkelen borte fra telefonene | Direkte kall fra appen"
+        },
+        "risks": {
+          "label": "Tekniske risikoer",
+          "help": "En risiko med høy konsekvens trenger et tiltak.",
+          "columns": {
+            "risk": "Risiko",
+            "impact": "Konsekvens",
+            "mitigation": "Tiltak"
+          },
+          "example": "Nedetid hos leverandøren | Høy | Sette kontrollene i kø og fortelle kunden at resultatet kommer på e-post"
+        },
+        "open_questions": {
+          "label": "Åpne spørsmål",
+          "help": "Et blokkerende spørsmål må besvares eller lukkes før godkjenning.",
+          "columns": {
+            "question": "Spørsmål",
+            "asked_of": "Stilt til",
+            "answer": "Svar",
+            "state": "Tilstand",
+            "blocking": "Blokkerer godkjenningen"
+          },
+          "example": "Godtar vi skadet legitimasjon? | Compliance | Nei, hvis bildet er uleselig | Besvart | Nei"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En teknisk spesifikasjon beskriver hvordan en funksjon bygges: komponenter, grensesnitt, data, sikkerhet og kvalitetsmål, med beslutninger og risikoer skrevet ned.",
+        "writer": "En løsningsarkitekt eller en teknisk leder skriver den for en godkjent funksjon når funksjonsspesifikasjonen er godkjent.",
+        "approver": "Løsningsarkitekten godkjenner den, eller en teknisk leder hvis arkitekten har skrevet den, etter standardreglene.",
+        "tips": "Begynn med de funksjonelle kravene: gi hvert krav minst én komponent. Skriv hvorfor du valgte en løsning, ikke bare hvilken.",
+        "next": "Utviklingsplanen deler deretter arbeidet inn i oppgaver for hver brukerhistorie."
+      }
+    },
+    "development_preparation": {
+      "title": "Utviklingsplan",
+      "fields": {
+        "story": {
+          "label": "Brukerhistorie",
+          "help": "Den godkjente brukerhistorien planen bygger. Funksjonen trenger en godkjent teknisk spesifikasjon."
+        },
+        "approach": {
+          "label": "Implementeringstilnærming",
+          "help": "Hvordan teamet skal bygge historien, i noen få setninger.",
+          "example": "Legge til en opplastingsskjerm i appen og et nytt endepunkt i tjenesten for identitetskontroll; gjenbruke den eksisterende bildekomprimeringen."
+        },
+        "tasks": {
+          "label": "Tekniske oppgaver",
+          "help": "Én rad per oppgave. Numre (TSK-01, TSK-02…) tildeles når du lagrer, og endres aldri. Velg komponenten i den tekniske spesifikasjonen som hver oppgave arbeider med, og oppgi et anslag i timer: del opp oppgaver på over 40 timer.",
+          "columns": {
+            "id": "Nr.",
+            "task": "Oppgave",
+            "kind": "Type",
+            "component": "Komponent",
+            "estimate": "Anslag (timer)"
+          },
+          "example": "TSK-01 | Bygge opplastingsskjermen | Utvikling | TS-0001/CMP-01 | 12",
+          "total": "Totalt: {{hours}} timer"
+        },
+        "branch": {
+          "label": "Branchnavn",
+          "help": "Git-branchen for historien. Et navn foreslås ut fra historiens kode; bedriftens mønster ligger i Innstillinger.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Nødvendig konfigurasjon og hemmeligheter",
+          "help": "Innstillinger og hemmeligheter arbeidet trenger. Oppgi navnene; skriv aldri inn verdien av en hemmelighet her.",
+          "example": "En ny oppføring i nøkkelhvelvet for identitetsleverandørens API-nøkkel; en tidsgrense på 10 sekunder."
+        },
+        "environments": {
+          "label": "Miljøer",
+          "help": "Hvor arbeidet settes opp før releasen."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Brytere som slår den nye oppførselen på eller av.",
+          "columns": {
+            "flag": "Flagg",
+            "purpose": "Formål",
+            "default": "På som standard"
+          },
+          "example": "id-upload | Lar kunder laste opp et bilde av legitimasjonen | Nei"
+        },
+        "quality": {
+          "label": "Kvalitetsforventninger",
+          "help": "Kodekvaliteten, testdekningen eller ytelsen teamet blir enige om for historien.",
+          "example": "Enhetstester dekker det nye endepunktet; skjermen består tilgjengelighetskontrollene."
+        },
+        "definition_of_done": {
+          "label": "Definition of done",
+          "help": "Kryss av hvert punkt teamet er enige om å oppfylle. Et punkt uten avkryssing trenger en begrunnelse nedenfor."
+        },
+        "dod_exceptions": {
+          "label": "Punkter i definition of done uten avkryssing",
+          "help": "Si for hvert punkt uten avkryssing hvorfor det ikke gjelder for denne historien.",
+          "columns": {
+            "item": "Element",
+            "reason": "Begrunnelse"
+          },
+          "example": "Dokumentasjon oppdatert | Ingen synlig endring for brukeren"
+        },
+        "dod_additions": {
+          "label": "Ekstra done-punkter for historien",
+          "help": "Punkter teamet legger til bare for denne historien.",
+          "example": "Sikkerhetsteamet har gått gjennom opplastingsgrensene"
+        },
+        "dependencies": {
+          "label": "Avhengigheter og rekkefølge",
+          "help": "Hva som må skje først, i eller utenfor teamet.",
+          "example": "Leverandørens testkonto må være klar før TSK-02."
+        },
+        "open_questions": {
+          "label": "Åpne spørsmål",
+          "help": "Et blokkerende spørsmål må besvares eller lukkes før godkjenning.",
+          "columns": {
+            "question": "Spørsmål",
+            "asked_of": "Stilt til",
+            "answer": "Svar",
+            "state": "Tilstand",
+            "blocking": "Blokkerer godkjenningen"
+          },
+          "example": "Godtar vi skadet legitimasjon? | Compliance | Nei, hvis bildet er uleselig | Besvart | Nei"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En utviklingsplan deler én godkjent brukerhistorie inn i tekniske oppgaver med anslag, og registrerer den definition of done teamet er enige om.",
+        "writer": "En teknisk leder skriver den for en godkjent brukerhistorie når funksjonens tekniske spesifikasjon er godkjent.",
+        "approver": "Løsningsarkitekten, eller en annen teknisk leder, godkjenner den etter standardreglene.",
+        "tips": "Gi hver komponent i den tekniske spesifikasjonen minst én oppgave. Hold oppgavene små: del opp alt over 40 timer.",
+        "next": "Når planen er godkjent, vises oppgavene på prosjektverktøyets tavle, under historien."
+      }
+    },
+    "test_strategy": {
+      "title": "Teststrategi",
+      "fields": {
+        "feature": {
+          "label": "Funksjon",
+          "help": "Den godkjente funksjonen testene dekker. Testtilfellene skrives mot akseptansekriteriene i de godkjente brukerhistoriene."
+        },
+        "objectives": {
+          "label": "Testmål",
+          "help": "Hva testene må vise, i noen få setninger.",
+          "example": "Vise at kunder kan åpne en konto med gyldig legitimasjon, og at utløpt eller uleselig legitimasjon avvises."
+        },
+        "levels": {
+          "label": "Testnivåer",
+          "help": "Testtypene funksjonen trenger."
+        },
+        "environments": {
+          "label": "Testmiljøer",
+          "help": "Hvor testene kjøres. Listen er bedriftens, i Innstillinger."
+        },
+        "test_data": {
+          "label": "Testdata",
+          "help": "Dataene testene trenger, og hvor de kommer fra. Beskriv dem; bruk aldri ekte personopplysninger.",
+          "example": "Oppdiktet legitimasjon fra leverandørens sandkasse: 5 gyldige, 3 utløpte, 2 uleselige."
+        },
+        "test_cases": {
+          "label": "Testtilfeller",
+          "help": "Én rad per testtilfelle. Numre (TC-01, TC-02…) tildeles når du lagrer, og endres aldri. Velg historien og akseptansekriteriet hvert testtilfelle kontrollerer: hvert kriterium trenger minst ett testtilfelle.",
+          "columns": {
+            "id": "Nr.",
+            "title": "Tittel",
+            "story": "Brukerhistorie",
+            "criterion": "Akseptansekriterium",
+            "kind": "Type",
+            "steps": "Trinn",
+            "expected": "Forventet resultat",
+            "priority": "Prioritet",
+            "automate": "Skal automatiseres"
+          },
+          "example": "TC-01 | Utløpt legitimasjon | US-0001 | US-0001/AC-2 | Negativt | Last opp utløpt legitimasjon | Legitimasjonen avvises med en tydelig melding | 2 Høy | Ja"
+        },
+        "regression": {
+          "label": "Regresjonsomfang",
+          "help": "Det som allerede fungerer og må testes på nytt.",
+          "example": "Pålogging og den nåværende oversiktsskjermen for kontoer."
+        },
+        "non_functional": {
+          "label": "Ikke-funksjonelle tester",
+          "help": "Hvordan hvert ytelsesmål i den tekniske spesifikasjonen testes.",
+          "columns": {
+            "measure": "Måling",
+            "target": "Mål",
+            "how": "Hvordan det testes"
+          },
+          "example": "TS-0001: Opplastingstid | 2 sekunder | Belastningstest med 200 brukere"
+        },
+        "entry_criteria": {
+          "label": "Startkriterier",
+          "help": "Hva som må være oppfylt før testingen starter.",
+          "example": "Bygget er satt opp i testmiljøet, og testdataene er lastet inn."
+        },
+        "exit_criteria": {
+          "label": "Sluttkriterier",
+          "help": "Hva som må være oppfylt før testingen avsluttes.",
+          "example": "Alle testtilfeller med prioritet 1 og 2 bestått; ingen kritisk feil åpen."
+        },
+        "risks": {
+          "label": "Testrisikoer",
+          "help": "Hva som kan stoppe eller svekke testingen, og hvordan du håndterer det.",
+          "columns": {
+            "risk": "Risiko",
+            "mitigation": "Tiltak"
+          },
+          "example": "Leverandørens sandkasse er nede | Ha innspilte svar å spille av"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "copy": {
+        "button": "Kopier testtilfeller fra en annen funksjon",
+        "title": "Kopier testtilfeller",
+        "intro": "Velg en teststrategi i prosjektet. Testtilfellene legges til sist blant dine som nye rader: de får nye numre når du lagrer, og du velger historie og kriterium på nytt.",
+        "none": "Ingen annen teststrategi i prosjektet har testtilfeller ennå.",
+        "cases": "Testtilfeller: {{count}}",
+        "copy": "Kopier",
+        "cancel": "Avbryt",
+        "done": "Kopierte testtilfeller: {{count}}. Koble hvert av dem til en historie og et kriterium."
+      },
+      "guide": {
+        "purpose": "En teststrategi sier hvordan en godkjent funksjon testes, og lister opp testtilfellene som kontrollerer akseptansekriteriene i historiene.",
+        "writer": "En QA-ingeniør skriver den for en godkjent funksjon.",
+        "approver": "Product Owner og en teknisk leder godkjenner den, etter standardreglene.",
+        "tips": "Gi hvert akseptansekriterium minst ett testtilfelle, og legg til negative testtilfeller (det som skal avvises) for minst halvparten av historiene.",
+        "next": "Når strategien er godkjent, kjører teamet testtilfellene i testmiljøene, med høyeste prioritet først."
+      }
+    },
+    "implementation": {
+      "title": "Implementeringsrapport",
+      "fields": {
+        "plan": {
+          "label": "Utviklingsplan",
+          "help": "Den godkjente utviklingsplanen rapporten følger. Historien i den er det som ble bygget."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "Pull requestene som implementerer historien. De kommer fra GitHub: de som er koblet til historien, planen eller denne rapporten, foreslås, og de åpne eller mergede fylles inn når rapporten påbegynnes. Vil du legge til en til, kobler du den først i panelet «Kode». Minst én må være merget.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Merknad"
+          },
+          "example": "acme-bank/mobile-app#42 Opplasting av legitimasjon (merget) | Hovedendring"
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "Git-branchen arbeidet ble gjort på, fra planen.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Hva som ble bygget",
+          "help": "Hva koden gjør nå, i noen få setninger, for QA-ingeniøren og Product Owner.",
+          "example": "Kunder kan ta eller velge et bilde av legitimasjonen; appen komprimerer det og sender det til tjenesten for identitetskontroll, som svarer innen 10 sekunder."
+        },
+        "open_tasks": {
+          "label": "Oppgaver som ikke er ferdige på tavlen",
+          "help": "Kontrollene lister opp oppgavene i planen som ikke er «Closed» eller «Done» på tavlen. Forklar hver av dem her.",
+          "columns": {
+            "task": "Oppgave",
+            "reason": "Hvorfor den ikke er ferdig"
+          },
+          "example": "TSK-04 | Flyttet til neste historie etter avtale med Product Owner"
+        },
+        "deviations": {
+          "label": "Avvik fra den tekniske spesifikasjonen",
+          "help": "Alt som er bygget annerledes enn i den godkjente tekniske spesifikasjonen: komponenten, hva som ble endret, og hvorfor.",
+          "columns": {
+            "component": "Komponent",
+            "change": "Hva som ble endret",
+            "reason": "Hvorfor"
+          },
+          "example": "TS-0001/CMP-02 | Bilder komprimeres på telefonen, ikke på serveren | Raskere opplasting på trege nettverk"
+        },
+        "tests_added": {
+          "label": "Automatiserte tester lagt til",
+          "help": "Enhets-, integrasjons- eller ende-til-ende-testene som er lagt til eller endret for historien.",
+          "example": "Enhetstester for komprimeringen og opplastingsendepunktet; én ende-til-ende-test av normalforløpet."
+        },
+        "coverage_report": {
+          "label": "Dekningsrapport",
+          "help": "En valgfri lenke til testdekningsrapporten.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of done",
+          "help": "Starter fra planen. Kryss av hvert oppfylte punkt; et punkt uten avkryssing trenger en begrunnelse nedenfor."
+        },
+        "dod_exceptions": {
+          "label": "Punkter i definition of done uten avkryssing",
+          "help": "Si hvorfor for hvert punkt uten avkryssing.",
+          "columns": {
+            "item": "Element",
+            "reason": "Begrunnelse"
+          },
+          "example": "Dokumentasjon oppdatert | Ingen synlig endring for brukeren"
+        },
+        "known_issues": {
+          "label": "Kjente problemer",
+          "help": "Problemer teamet vet om og vil løse senere, med konsekvensen av dem.",
+          "columns": {
+            "issue": "Problem",
+            "impact": "Konsekvens",
+            "follow_up": "Oppfølging"
+          },
+          "example": "Svært store bilder tar 15 sekunder | Lav | Historie US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Til versjonsmerknadene",
+          "help": "Én setning om hva en bruker vil legge merke til.",
+          "example": "Nå kan du laste opp et bilde av legitimasjonen din i appen."
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En implementeringsrapport forteller hvordan en godkjent utviklingsplan ble bygget: pull requestene, avvikene fra den tekniske spesifikasjonen, testene som er lagt til, og definition of done.",
+        "writer": "En utvikler eller teknisk leder skriver den når utviklingsplanen er godkjent.",
+        "approver": "Den tekniske lederen godkjenner den, eller løsningsarkitekten hvis en teknisk leder har skrevet den, etter standardreglene.",
+        "tips": "Koble pull requestene på GitHub ved å ha historiens kode i tittelen eller branchen, så de foreslås her. Forklar hver oppgave som ikke er ferdig, og hvert done-punkt uten avkryssing.",
+        "next": "Når rapporten er godkjent, er historien klar for QA-validering."
+      }
+    },
+    "qa_validation": {
+      "title": "QA-validering",
+      "fields": {
+        "strategy": {
+          "label": "Teststrategi",
+          "help": "Den godkjente teststrategien kjøringen følger. Testtilfellene listes opp nedenfor når kjøringen påbegynnes."
+        },
+        "environment": {
+          "label": "Miljø",
+          "help": "Hvor testtilfellene ble kjørt."
+        },
+        "build": {
+          "label": "Testet bygg eller versjon",
+          "help": "En tag, et versjonsnummer eller en commit, så alle kan finne nøyaktig det som ble testet.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Testresultater",
+          "help": "Én rad per testtilfelle i strategien: bestått, ikke bestått, blokkert eller ikke kjørt, med en lenke til dokumentasjonen. Resultater for automatiserte testtilfeller kan importeres fra en JUnit XML-rapport. Et testtilfelle som ikke er bestått, må ha en feil registrert.",
+          "columns": {
+            "case": "Testtilfelle",
+            "result": "Utfall",
+            "evidence": "Dokumentasjon",
+            "notes": "Merknader"
+          },
+          "example": "TC-03 Utløpt legitimasjon | Ikke bestått | https://ci.example.com/run/88 | Legitimasjonen ble godtatt"
+        },
+        "defects": {
+          "label": "Feil",
+          "help": "Det som ikke fungerer slik akseptansekriteriet sier. Numre (DEF-01, DEF-02…) tildeles når du lagrer, og endres aldri.",
+          "columns": {
+            "id": "Nr.",
+            "title": "Feil",
+            "severity": "Alvorlighetsgrad",
+            "case": "Testtilfelle",
+            "status": "Status",
+            "board_link": "På tavlen"
+          },
+          "example": "DEF-01 | Utløpt legitimasjon godtas | Alvorlig | TC-03 | Åpen"
+        },
+        "non_functional": {
+          "label": "Ikke-funksjonelle resultater",
+          "help": "Målingene i strategien, med den målte verdien og om målet ble nådd.",
+          "columns": {
+            "measure": "Måling",
+            "measured": "Målt",
+            "met": "Målet nådd"
+          },
+          "example": "TS-0001: Svartid for identitetskontrollen (under 10 s) | 6,2 s | Ja"
+        },
+        "exit_criteria_met": {
+          "label": "Sluttkriterier oppfylt",
+          "help": "Kryss av når teststrategiens sluttkriterier er oppfylt."
+        },
+        "exit_criteria": {
+          "label": "Merknader om sluttkriteriene",
+          "help": "Hvordan kjøringen oppfyller hvert sluttkriterium i strategien.",
+          "example": "Alle må-testtilfeller bestått; én mindre feil er akseptert av Product Owner."
+        },
+        "recommendation": {
+          "label": "Anbefaling",
+          "help": "Om funksjonen kan gå videre til release. «Klar» er ikke mulig så lenge en kritisk eller alvorlig feil er åpen."
+        },
+        "summary": {
+          "label": "Sammendrag",
+          "help": "Hva som ble testet, hva som ble funnet, og hva som gjenstår, for Product Owner.",
+          "example": "36 av 38 testtilfeller bestått. DEF-01 ble rettet i rc.2 og testet på nytt; DEF-02 er mindre og akseptert."
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En QA-validering registrerer én kjøring av en funksjons godkjente teststrategi: resultatet av hvert testtilfelle, feilene som ble funnet, og om funksjonen er klar.",
+        "writer": "En QA-ingeniør skriver den når en av funksjonens historier har en godkjent implementeringsrapport.",
+        "approver": "Product Owner, eller sponsoren, godkjenner den etter standardreglene.",
+        "tips": "Importer resultatene for automatiserte testtilfeller fra JUnit XML-rapporten i CI-løsningen deres. Registrer en feil for hvert testtilfelle som ikke er bestått. Start en ny kjøring for et annet miljø eller et annet bygg.",
+        "next": "Når kjøringen er godkjent med «Klar», kan funksjonen være med i en release."
+      },
+      "tools": {
+        "import": "Importer JUnit XML",
+        "imported": "{{cases}} testtilfeller fylt ut fra {{tests}} tester.",
+        "importFailed": "Filen kunne ikke leses som en JUnit XML-rapport.",
+        "unmatched": "Tester som ikke nevner noen av strategiens testtilfeller: {{count}}",
+        "raiseIntro": "Testtilfeller ikke bestått, uten registrert feil:",
+        "raiseLabel": "Registrer en feil",
+        "raise": "Registrer en feil for {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Aksept og release",
+      "fields": {
+        "version": {
+          "label": "Releasens navn eller versjon",
+          "help": "Hva teamet og brukerne vil kalle releasen.",
+          "example": "Mobil onboarding 1.0"
+        },
+        "features": {
+          "label": "Funksjoner i releasen",
+          "help": "Bare funksjoner der den siste QA-valideringen er godkjent, foreslås."
+        },
+        "acceptance": {
+          "label": "Aksept",
+          "help": "Én rad per funksjon: akseptert eller ikke, med merknader. En funksjon som ikke er akseptert, må ut av releasen. Når Product Owner godkjenner releasen, registreres hvem som aksepterte.",
+          "columns": {
+            "feature": "Funksjon",
+            "accepted": "Akseptert",
+            "notes": "Merknader"
+          },
+          "example": "FE-0001 Identitetskontroll | Ja | Akseptert på demoen 12. januar"
+        },
+        "known_issues": {
+          "label": "Kjente problemer",
+          "help": "Feilene som er akseptert i funksjonenes QA-valideringer, hver med en midlertidig løsning for brukere og support.",
+          "columns": {
+            "defect": "Feil",
+            "workaround": "Midlertidig løsning"
+          },
+          "example": "QA-0001/DEF-02 Skrivefeil på resultatsiden | Ikke nødvendig; rettet i 1.0.1"
+        },
+        "release_notes": {
+          "label": "Versjonsmerknader",
+          "help": "Hva som endrer seg for brukerne, med deres ord.",
+          "example": "Nå kan du åpne en konto på telefonen ved å laste opp legitimasjonen din."
+        },
+        "planned_at": {
+          "label": "Planlagt dato",
+          "help": "Dagen releasen settes i produksjon."
+        },
+        "planned_window": {
+          "label": "Tidsrom",
+          "help": "Når på dagen, med tidssone.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Målmiljø",
+          "help": "Hvor releasen skal."
+        },
+        "deployment_steps": {
+          "label": "Plan for produksjonssetting",
+          "help": "Trinnene, i rekkefølge, og hvem som gjør hvert av dem.",
+          "example": "1. Stans merging (Tom). 2. Produksjonssett taggen 1.0.0 med pipelinen (Dana). 3. Rask test (Quinn)."
+        },
+        "rollback": {
+          "label": "Tilbakerullingsplan",
+          "help": "Hvordan dere går tilbake hvis releasen går galt, og hvem som bestemmer det.",
+          "example": "Produksjonssett taggen 0.9.4 på nytt med pipelinen; den releaseansvarlige bestemmer innen 30 minutter."
+        },
+        "communication": {
+          "label": "Hvem som får beskjed",
+          "help": "Personene som må få beskjed, hvordan og når.",
+          "columns": {
+            "audience": "Målgruppe",
+            "channel": "Kanal",
+            "when": "Når"
+          },
+          "example": "Filialansatte | E-post | Dagen før"
+        },
+        "checklist": {
+          "label": "Sjekkliste før lansering",
+          "help": "Kryss av hvert punkt i bedriftens sjekkliste før lansering, eller forklar nedenfor hvorfor det ikke er gjort."
+        },
+        "checklist_exceptions": {
+          "label": "Punkter i sjekklisten som ikke er gjort",
+          "help": "Et punkt uten avkryssing trenger en begrunnelse.",
+          "columns": {
+            "item": "Punkt",
+            "reason": "Begrunnelse"
+          },
+          "example": "Sikkerhetskopi av data | Ingen data endres i denne releasen"
+        },
+        "attachments": {
+          "label": "Vedlegg",
+          "help": "Last opp filer eller legg til lenker til dokumenter andre steder."
+        }
+      },
+      "guide": {
+        "purpose": "En release samler funksjoner som er klare, registrerer aksepten av dem og planlegger lanseringen, med en vei tilbake.",
+        "writer": "Den releaseansvarlige eller Product Owner skriver den.",
+        "approver": "Product Owner og sponsoren godkjenner den, etter standardreglene.",
+        "tips": "Velg bare funksjoner med godkjente testkjøringer. List opp hver aksepterte feil med en midlertidig løsning. Skriv tilbakerullingsplanen før planen for produksjonssetting.",
+        "next": "Når releasen er godkjent, havner dokumentene på GitHub, og elementene den dekker, markeres som lansert i den."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Lav",
+      "medium": "Middels",
+      "high": "Høy",
+      "critical": "Kritisk"
+    },
+    "benefit_type": {
+      "revenue": "Inntekter",
+      "cost_saving": "Kostnadsbesparelse",
+      "risk_compliance": "Risiko eller etterlevelse",
+      "customer_experience": "Kundeopplevelse",
+      "employee_efficiency": "Ansattes effektivitet",
+      "other": "Annet"
+    },
+    "priority": {
+      "1": "1 Kritisk",
+      "2": "2 Høy",
+      "3": "3 Middels",
+      "4": "4 Lav"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Må",
+      "should": "Bør",
+      "could": "Kan"
+    },
+    "actor_kind": {
+      "internal": "Intern",
+      "external": "Ekstern"
+    },
+    "nfr_category": {
+      "performance": "Ytelse",
+      "security": "Sikkerhet",
+      "privacy": "Personvern",
+      "availability": "Oppetid",
+      "accessibility": "Universell utforming",
+      "usability": "Brukervennlighet",
+      "other": "Annet"
+    },
+    "question_state": {
+      "open": "Åpen",
+      "closed": "Lukket"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Skisse",
+      "prototype": "Prototype",
+      "other": "Annet"
+    },
+    "screen_size": {
+      "phone": "Mobil",
+      "tablet": "Nettbrett",
+      "desktop": "Datamaskin"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 nivå AA",
+      "wcag22_aaa": "WCAG 2.2 nivå AAA",
+      "other": "Annet (skriv det i merknadene)"
+    },
+    "interface_direction": {
+      "in": "Innkommende (tilbys)",
+      "out": "Utgående (kalles)"
+    },
+    "risk_impact": {
+      "low": "Lav",
+      "medium": "Middels",
+      "high": "Høy"
+    },
+    "task_kind": {
+      "development": "Utvikling",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Dokumentasjon"
+    },
+    "test_level": {
+      "unit": "Enhet",
+      "integration": "Integrasjon",
+      "end_to_end": "Ende-til-ende",
+      "performance": "Ytelse",
+      "security": "Sikkerhet",
+      "accessibility": "Universell utforming",
+      "user_acceptance": "Brukerakseptanse"
+    },
+    "test_case_kind": {
+      "functional": "Funksjonelt",
+      "negative": "Negativt",
+      "edge": "Grensetilfelle"
+    },
+    "test_result": {
+      "passed": "Bestått",
+      "failed": "Ikke bestått",
+      "blocked": "Blokkert",
+      "not_run": "Ikke kjørt"
+    },
+    "defect_severity": {
+      "critical": "Kritisk",
+      "major": "Alvorlig",
+      "minor": "Mindre"
+    },
+    "defect_status": {
+      "open": "Åpen",
+      "fixed": "Rettet",
+      "accepted": "Akseptert"
+    },
+    "qa_recommendation": {
+      "ready": "Klar",
+      "ready_with_known_issues": "Klar med kjente problemer",
+      "not_ready": "Ikke klar"
+    }
+  },
+  "lists": {
+    "title": "Bedriftslister",
+    "intro": "Lister som skjemaene deres bruker. Endringer gjelder utkast; innsendte og godkjente versjoner beholder listen de ble skrevet med.",
+    "strategic_goals": {
+      "name": "Strategiske mål",
+      "help": "Epicer knyttes til ett eller flere av disse målene.",
+      "empty": "Ingen mål ennå. Legg til bedriftens mål."
+    },
+    "definition_of_ready": {
+      "name": "Definition of ready",
+      "help": "Sjekklisten en brukerhistorie må bestå før arbeidet starter.",
+      "clear_user_benefit": "Historien har en tydelig bruker og gevinst",
+      "testable_criteria": "Akseptansekriteriene kan testes",
+      "dependencies_known": "Avhengighetene er kjent",
+      "design_ready": "Designet er lagt ved eller ikke nødvendig",
+      "estimated": "Teamet har estimert den",
+      "fits_sprint": "Den får plass i én sprint"
+    },
+    "entry": "Oppføring",
+    "add": "Legg til en oppføring",
+    "remove": "Fjern",
+    "moveUp": "Flytt opp",
+    "saved": "Listen er lagret.",
+    "definition_of_done": {
+      "name": "Definition of done",
+      "help": "Hva arbeidet med en historie må oppfylle for å være ferdig. Utviklingsplaner krysser av punktene i denne listen.",
+      "code_reviewed": "Koden er gjennomgått av en annen utvikler",
+      "unit_tests_pass": "Enhetstester er skrevet og bestått",
+      "acceptance_met": "Akseptansekriteriene er oppfylt",
+      "docs_updated": "Dokumentasjon oppdatert",
+      "deployed_test": "Satt opp i testmiljøet"
+    },
+    "environments": {
+      "name": "Miljøer",
+      "help": "Hvor arbeidet settes opp, helt frem til produksjon. Utviklingsplaner, testkjøringer og releaser velger fra denne listen.",
+      "dev": "Utvikling",
+      "test": "Test",
+      "staging": "Staging",
+      "production": "Produksjon"
+    },
+    "branchPattern": {
+      "name": "Mønster for branchnavn",
+      "help": "Utviklingsplaner advarer når et branchnavn ikke følger mønsteret. Skriv {code} for historiens kode og * for ord med små bokstaver bundet sammen med bindestreker.",
+      "label": "Mønster",
+      "example": "Eksempel: {{example}}",
+      "invalid": "Bruk bokstaver, sifre, / _ . - og delene {code} og *, opptil 100 tegn."
+    },
+    "go_live_checklist": {
+      "name": "Sjekkliste før lansering",
+      "help": "Hva som må være gjort før en release lanseres. Releaseskjemaer krysser av punktene i denne listen.",
+      "notes_ready": "Versjonsmerknader skrevet og kontrollert",
+      "rollback_tested": "Tilbakerullingsplan øvd inn",
+      "backup_done": "Sikkerhetskopi av data tatt",
+      "monitoring_ready": "Overvåking og varsler klare",
+      "support_informed": "Supportteamet har fått beskjed"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Feltet er ikke en del av skjemaet.",
+    "WRONG_TYPE": "Verdien har feil format.",
+    "TOO_LONG": "Det er for langt.",
+    "TOO_MANY": "Det er for mange oppføringer.",
+    "NOT_A_CHOICE": "Velg ett av alternativene.",
+    "NOT_A_MEMBER": "Velg et medlem av prosjektet.",
+    "NOT_A_DATE": "Skriv inn en ekte dato.",
+    "OUT_OF_RANGE": "Tallet er utenfor det tillatte området.",
+    "NOT_A_WHOLE_NUMBER": "Skriv inn et heltall.",
+    "NOT_LINKABLE": "Velg et element i prosjektet.",
+    "NOT_A_LINK": "Skriv inn en nettadresse som starter med https://",
+    "ROLE_CANNOT_OWN": "Rollene til personen gir ikke rett til å eie denne typen element."
+  },
+  "items": {
+    "title": "Elementer",
+    "none": "Ingen elementer ennå.",
+    "titleField": "Tittel",
+    "titleHint": "Det eneste som trengs for å lagre et første utkast",
+    "create": "Opprett",
+    "code": "ID",
+    "stage": "Type",
+    "status": "Status",
+    "owner": "Eier",
+    "updated": "Sist endret",
+    "back": "Tilbake til prosjektet",
+    "header": {
+      "title": "Tittel",
+      "owner": "Eier",
+      "contributors": "Bidragsytere",
+      "contributorsHint": "Personer som kan redigere utkastet",
+      "contentLanguage": "Språk i innholdet",
+      "tags": "Etiketter",
+      "tagsHint": "Trykk på Enter etter hver etikett",
+      "version": "Versjon {{number}}"
+    },
+    "save": "Lagre utkast",
+    "saved": "Utkastet er lagret.",
+    "readOnly": "Du kan lese elementet, men ikke endre det.",
+    "required": "Obligatorisk for å sende inn",
+    "addRow": "Legg til en rad",
+    "removeRow": "Fjern rad",
+    "addEntry": "Legg til",
+    "linkLabel": "Etikett",
+    "linkUrl": "Lenke",
+    "choose": "Ingen",
+    "yes": "Ja",
+    "no": "Nei",
+    "statuses": {
+      "not_started": "Ikke påbegynt",
+      "draft": "Utkast",
+      "in_review": "Til gjennomgang",
+      "changes_requested": "Endringer etterspurt",
+      "approved": "Godkjent",
+      "rejected": "Avvist",
+      "superseded": "Erstattet"
+    },
+    "stages": {
+      "business_request": "Forretningsbehov",
+      "epic": "Epic",
+      "feature": "Funksjon",
+      "functional_spec": "Funksjonsspesifikasjon",
+      "user_story": "Brukerhistorie",
+      "ux_ui_design": "UX/UI-design",
+      "technical_spec": "Teknisk spesifikasjon",
+      "development_preparation": "Klargjøring for utvikling",
+      "test_strategy": "Teststrategi og testtilfeller",
+      "implementation": "Implementering",
+      "qa_validation": "QA-validering",
+      "acceptance_release": "Aksept og release"
+    },
+    "autosave": {
+      "saving": "Lagrer…",
+      "saved": "Lagret kl. {{time}}",
+      "failed": "Kunne ikke lagre. Prøver igjen om noen sekunder…",
+      "unsaved": "Ikke lagret ennå"
+    },
+    "conflict": "{{name}} lagret utkastet kl. {{time}}. Last inn på nytt for å se endringene; det du har skrevet siden da, er ikke lagret.",
+    "conflictSomeone": "Noen andre lagret utkastet kl. {{time}}. Last inn på nytt for å se endringene; det du har skrevet siden da, er ikke lagret.",
+    "upload": "Last opp en fil",
+    "uploading": "Laster opp {{name}}…",
+    "uploadHint": "Opptil 25 MB. Filer skannes for skadelig programvare før noen kan åpne dem.",
+    "open": "Åpne",
+    "scan": {
+      "pending": "Skanner etter skadelig programvare",
+      "clean": "Skannet",
+      "malicious": "Blokkert: skadelig programvare funnet",
+      "failed": "Kunne ikke skannes"
+    },
+    "check": {
+      "run": "Kontroller",
+      "hint": "Kjør kontrollene som utføres ved innsending",
+      "running": "Kontrollerer…",
+      "passed": "Ingen problemer funnet. Elementet er klart til å sendes inn.",
+      "errors": "{{count}} å rette før innsending",
+      "warnings": "{{count}} å vurdere (hindrer ikke innsending)",
+      "close": "Lukk",
+      "stale": "Utkastet er endret siden denne kontrollen. Kontroller på nytt for å oppdatere listen.",
+      "failed": "Kontrollene kunne ikke kjøres. Prøv igjen.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Kommentar (valgfri)",
+      "reason": "Begrunnelse",
+      "submit": {
+        "button": "Send inn",
+        "title": "Send inn til gjennomgang",
+        "text": "Kontrollene kjøres først. Når versjonen er sendt inn, er den låst mens den er til gjennomgang.",
+        "confirm": "Send inn",
+        "anyway": "Send inn likevel"
+      },
+      "withdraw": {
+        "button": "Trekk tilbake",
+        "title": "Trekk tilbake fra gjennomgang",
+        "text": "Versjonen blir et utkast igjen, så du kan endre den. Send den inn på nytt når den er klar.",
+        "confirm": "Trekk tilbake"
+      },
+      "reopen": {
+        "button": "Gjenåpne",
+        "title": "Gjenåpne elementet",
+        "text": "Et nytt utkast starter fra den godkjente versjonen. Den godkjente versjonen gjelder til den nye er godkjent.",
+        "confirm": "Gjenåpne"
+      },
+      "block": {
+        "button": "Marker som blokkert",
+        "title": "Marker som blokkert",
+        "text": "Si hva som blokkerer elementet, så alle i prosjektet ser det.",
+        "confirm": "Marker som blokkert"
+      },
+      "approve": {
+        "button": "Godkjenn",
+        "title": "Godkjenn versjonen",
+        "text": "Godkjenningen din registreres sammen med versjonen. Elementet er godkjent når hvert trinn har nok godkjenninger.",
+        "confirm": "Godkjenn"
+      },
+      "request_changes": {
+        "button": "Be om endringer",
+        "title": "Be om endringer",
+        "text": "Elementet går tilbake til forfatterne. Si hva som må endres; alle trinn går gjennom det på nytt etter neste innsending.",
+        "confirm": "Be om endringer"
+      },
+      "reject": {
+        "button": "Avvis",
+        "title": "Avvis elementet",
+        "text": "En avvisning er endelig: elementet kan ikke sendes inn på nytt. Si hvorfor.",
+        "confirm": "Avvis"
+      }
+    },
+    "blocked": {
+      "flag": "Blokkert",
+      "reason": "Blokkert: {{reason}}",
+      "clear": "Fjern blokkeringen"
+    },
+    "versions": {
+      "title": "Versjoner",
+      "compare": "Sammenlign versjoner",
+      "compareTitle": "Sammenlign versjoner",
+      "back": "Tilbake til elementet",
+      "from": "Eldre versjon",
+      "to": "Nyere versjon",
+      "onlyChanged": "Bare endrede felter",
+      "changed": "Endret",
+      "changedCount": "{{count}} felt(er) endret"
+    },
+    "history": {
+      "title": "Historikk",
+      "none": "Ingen statusendringer ennå.",
+      "someone": "Noen",
+      "submitted": "{{name}} sendte inn versjon {{number}}",
+      "withdrawn": "{{name}} trakk versjon {{number}} tilbake fra gjennomgang",
+      "approved": "{{name}} godkjente versjon {{number}}",
+      "changes_requested": "{{name}} ba om endringer i versjon {{number}}",
+      "rejected": "{{name}} avviste versjon {{number}}",
+      "reopened": "{{name}} gjenåpnet elementet som versjon {{number}}",
+      "superseded": "En nyere godkjent versjon erstattet versjon {{number}}",
+      "blocked": "{{name}} markerte elementet som blokkert",
+      "unblocked": "{{name}} fjernet blokkeringen"
+    },
+    "newMenu": "Nytt element",
+    "newStage": {
+      "business_request": "Nytt forretningsbehov",
+      "epic": "Ny epic",
+      "feature": "Ny funksjon",
+      "functional_spec": "Ny funksjonsspesifikasjon",
+      "user_story": "Ny brukerhistorie",
+      "ux_ui_design": "Nytt UX/UI-design",
+      "technical_spec": "Ny teknisk spesifikasjon",
+      "development_preparation": "Ny utviklingsplan",
+      "test_strategy": "Ny teststrategi",
+      "implementation": "Ny implementeringsrapport",
+      "qa_validation": "Ny QA-validering",
+      "acceptance_release": "Ny release"
+    },
+    "start": {
+      "label": "Start fra dette elementet",
+      "epic": "Ny epic fra behovet",
+      "feature": "Ny funksjon fra epicen",
+      "functional_spec": "Ny spesifikasjon for funksjonen",
+      "user_story": "Ny brukerhistorie for funksjonen",
+      "ux_ui_design": "Nytt design for funksjonen",
+      "technical_spec": "Ny teknisk spesifikasjon for funksjonen",
+      "development_preparation": "Ny utviklingsplan for historien",
+      "test_strategy": "Ny teststrategi for funksjonen",
+      "implementation": "Ny implementeringsrapport for planen",
+      "qa_validation": "Ny testkjøring for strategien"
+    },
+    "derived": {
+      "gone": "(tilbys ikke lenger)",
+      "other": "Eller skriv en annen verdi",
+      "others": "Andre, som ikke er i listen",
+      "none": {
+        "epic_capabilities": "Velg en godkjent overordnet epic først for å se kapabilitetene.",
+        "spec_requirements": "Ingen godkjent spesifikasjon dekker den overordnede funksjonen ennå.",
+        "spec_use_cases": "Ingen godkjent spesifikasjon for den overordnede funksjonen har brukstilfeller ennå.",
+        "spec_actors": "Ingen godkjent spesifikasjon dekker den overordnede funksjonen ennå.",
+        "spec_rules": "Ingen godkjent spesifikasjon dekker den overordnede funksjonen ennå.",
+        "feature_stories": "Velg en godkjent funksjon først for å se de godkjente brukerhistoriene."
+      }
+    },
+    "statement": "Som {{persona}} vil jeg {{need}} slik at {{benefit}}.",
+    "statementEmpty": "Fyll ut «Som», «Vil jeg» og «Slik at» for å se historien.",
+    "linkCheck": {
+      "column": "Lenkekontroll",
+      "check": "Kontroller lenke",
+      "checking": "Kontrollerer…",
+      "ok": "Svarte",
+      "reasons": {
+        "NOT_HTTPS": "Ikke en https-lenke",
+        "PRIVATE_ADDRESS": "Ikke en offentlig adresse",
+        "NOT_FOUND": "Adressen ble ikke funnet",
+        "TIMEOUT": "Ikke noe svar innen 5 sekunder",
+        "NO_ANSWER": "Ikke noe svar",
+        "HTTP": "Svarte med feil {{status}}"
+      }
+    },
+    "releasedIn": "Lansert i"
+  },
+  "checks": {
+    "required": "Obligatorisk: fyll ut dette før du sender inn.",
+    "business_request": {
+      "problem_too_short": "Beskriv problemet med minst 50 tegn, så gjennomgåerne forstår det uten vedleggene.",
+      "business_owner_inactive": "Den forretningsansvarlige er ikke lenger et aktivt medlem av prosjektet. Velg en annen.",
+      "no_measurable_outcome": "Det finnes ikke noe suksessmål, og det ønskede resultatet har ikke noe tall. Gjennomgåerne kan spørre hvordan suksess skal måles.",
+      "date_soon": "Det er under 30 dager til den ønskede datoen."
+    },
+    "epic": {
+      "source_not_approved": "Hvert bakenforliggende forretningsbehov må være godkjent.",
+      "sponsor_is_owner": "Sponsoren eier epicen. Som standard godkjenner sponsoren epicen, og ville da godkjent sitt eget arbeid.",
+      "measure_without_date": "Et suksessmål mangler dato.",
+      "too_many_capabilities": "Mer enn 10 kapabiliteter. Det betyr ofte at epicen bør deles opp."
+    },
+    "feature": {
+      "parent_not_approved": "Den overordnede epicen må være godkjent.",
+      "blocking_question_open": "Et blokkerende spørsmål er fortsatt åpent. Besvar eller lukk det først.",
+      "no_business_analyst": "Ingen forretningsanalytiker er oppgitt. Noen må skrive spesifikasjonen.",
+      "size_xl": "Funksjonen har størrelse XL. Det betyr ofte at den bør deles opp."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Hver funksjon som dekkes, må være godkjent.",
+      "unknown_actor": "En tillatelse nevner en aktør som ikke er i tabellen Aktører.",
+      "blocking_question_open": "Et blokkerende spørsmål er fortsatt åpent. Besvar eller lukk det først.",
+      "personal_data_no_privacy": "Det finnes personopplysninger, men ikke noe personvernkrav. Gjennomgåerne kan spørre om det.",
+      "requirement_without_source": "Et krav mangler kilde.",
+      "use_case_unknown_actor": "Et brukstilfelle nevner en aktør som ikke er i tabellen Aktører.",
+      "use_case_incomplete": "Et brukstilfelle mangler mål, aktør, trinn eller utfall."
+    },
+    "user_story": {
+      "parent_not_approved": "Den overordnede funksjonen må være godkjent.",
+      "requirement_not_in_spec": "Et krav finnes ikke lenger i noen godkjent spesifikasjon for den overordnede funksjonen. Velg på nytt.",
+      "criterion_incomplete": "Et akseptansekriterium har en del av Gitt, Når og Så, men ikke alle tre.",
+      "not_ready": "Ikke alle punktene i definition of ready er krysset av.",
+      "too_many_criteria": "Mer enn 8 akseptansekriterier. Det betyr ofte at historien bør deles opp.",
+      "points_13": "13 poeng er mye for én historie. Vurder å dele den opp.",
+      "use_case_not_in_spec": "Et brukstilfelle finnes ikke lenger i noen godkjent spesifikasjon for den overordnede funksjonen. Velg på nytt."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Funksjonen må være godkjent.",
+      "story_not_in_feature": "En historie som dekkes, er ikke en godkjent brukerhistorie i funksjonen.",
+      "story_without_screen": "En historie som dekkes, har ikke noe skjermbilde. Gi hver historie minst ett skjermbilde.",
+      "screen_story_not_covered": "Et skjermbilde viser en historie som ikke er blant brukerhistoriene som dekkes.",
+      "link_not_https": "En designlenke starter ikke med https://.",
+      "link_unreachable": "En designlenke svarte ikke ved siste kontroll. Kontroller at den er delt med gjennomgåerne.",
+      "screen_without_story": "Et skjermbilde viser ingen historie."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Funksjonen må være godkjent.",
+      "spec_not_approved": "Funksjonen har ingen godkjent funksjonsspesifikasjon ennå, så det finnes ingen krav å dekke.",
+      "requirement_without_component": "Et funksjonelt krav dekkes ikke av noen komponent. Gi hvert krav minst én komponent.",
+      "requirement_not_in_spec": "En komponent dekker et krav som ikke lenger er i den godkjente funksjonsspesifikasjonen.",
+      "high_risk_no_mitigation": "En risiko med høy konsekvens mangler tiltak.",
+      "blocking_question_open": "Et blokkerende spørsmål er fortsatt åpent. Besvar eller lukk det først.",
+      "security_too_short": "Delen om sikkerhet er på under 20 ord. Gjennomgåerne kan be om mer.",
+      "interface_without_owner": "Et grensesnitt mangler eier."
+    },
+    "development_preparation": {
+      "story_not_approved": "Brukerhistorien må være godkjent.",
+      "tech_spec_not_approved": "Historiens funksjon har ingen godkjent teknisk spesifikasjon ennå, så det finnes ingen komponenter å planlegge for.",
+      "task_estimate": "En oppgave mangler anslag, eller anslaget er over 40 timer. Del opp store oppgaver.",
+      "component_not_in_spec": "En oppgave gjelder en komponent som ikke lenger er i den godkjente tekniske spesifikasjonen.",
+      "done_unexplained": "Et punkt i definition of done er verken krysset av eller begrunnet.",
+      "blocking_question_open": "Et blokkerende spørsmål er fortsatt åpent. Besvar eller lukk det først.",
+      "component_without_task": "En komponent i den tekniske spesifikasjonen mangler oppgave.",
+      "branch_pattern": "Branchnavnet følger ikke bedriftens mønster."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Funksjonen må være godkjent.",
+      "no_approved_story": "Funksjonen har ingen godkjent brukerhistorie med akseptansekriterier ennå, så det er ingenting å teste.",
+      "criterion_without_case": "Et akseptansekriterium i en godkjent historie mangler testtilfelle.",
+      "criterion_not_offered": "Et testtilfelle peker på et kriterium som ikke lenger er i de godkjente historiene.",
+      "criterion_other_story": "Et testtilfelle peker på et kriterium i en annen historie enn sin egen.",
+      "case_incomplete": "Et testtilfelle mangler trinn eller forventet resultat.",
+      "few_negative_cases": "Negative testtilfeller dekker under halvparten av historiene.",
+      "target_untested": "Et ytelsesmål i den tekniske spesifikasjonen mangler ikke-funksjonell test."
+    },
+    "implementation": {
+      "plan_not_approved": "Utviklingsplanen må være godkjent.",
+      "no_merged_pull_request": "Ingen merget pull request er i listen ennå.",
+      "pull_request_unlinked": "En pull request er ikke lenger koblet til historien, planen eller rapporten.",
+      "task_not_done": "En av planens oppgaver er verken ferdig på tavlen eller forklart.",
+      "task_reason_missing": "En oppgave som ikke er ferdig, trenger en begrunnelse.",
+      "done_unexplained": "Et punkt i definition of done er verken krysset av eller begrunnet.",
+      "component_not_in_spec": "Et avvik nevner en komponent som ikke lenger er i den godkjente tekniske spesifikasjonen.",
+      "deviation_without_component": "Et avvik fra den tekniske spesifikasjonen nevner ingen komponent.",
+      "ci_not_passed": "CI for en merget pull request i listen har mislyktes, kjører fortsatt eller er ukjent."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Teststrategien må være godkjent.",
+      "case_missing": "Et av strategiens testtilfeller mangler rad i resultatene.",
+      "result_missing": "Et testtilfelle mangler resultat.",
+      "case_not_in_strategy": "Et resultat nevner et testtilfelle som ikke lenger er i den godkjente strategien.",
+      "failed_without_defect": "Et testtilfelle som ikke er bestått, mangler registrert feil.",
+      "defect_incomplete": "En feil trenger tittel, alvorlighetsgrad og status.",
+      "ready_with_open_defect": "Anbefalingen er «Klar» selv om en kritisk eller alvorlig feil er åpen.",
+      "measure_missing": "En ikke-funksjonell måling i strategien mangler resultat.",
+      "many_not_run": "Mer enn 10 % av testtilfellene er ikke kjørt.",
+      "target_missed": "Et ikke-funksjonelt mål ble ikke nådd."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Den siste QA-valideringen av en valgt funksjon er ikke lenger godkjent.",
+      "acceptance_missing": "En funksjon i releasen mangler akseptrad.",
+      "feature_not_accepted": "En funksjon er markert som ikke akseptert, men er fortsatt i releasen.",
+      "feature_open_defect": "En funksjon i releasen har en åpen kritisk eller alvorlig feil.",
+      "workaround_missing": "Et kjent problem trenger en feil og en midlertidig løsning.",
+      "checklist_unexplained": "Et punkt i sjekklisten før lansering er verken krysset av eller forklart.",
+      "accepted_defect_not_listed": "En akseptert feil i funksjonene står ikke under kjente problemer.",
+      "story_without_implementation": "En godkjent historie i en av releasens funksjoner mangler godkjent implementeringsrapport.",
+      "planned_soon": "Den planlagte datoen er i dag eller allerede passert."
+    }
+  },
+  "comments": {
+    "count": "{{count}} kommentar(er), {{open}} åpne",
+    "add": "Kommenter",
+    "addItem": "Kommenter hele elementet",
+    "itemTitle": "Kommentarer til hele elementet",
+    "none": "Ingen kommentarer ennå.",
+    "reply": "Svar",
+    "resolve": "Løs",
+    "reopen": "Gjenåpne",
+    "resolvedBy": "Løst av {{name}}",
+    "hide": "Skjul kommentarer",
+    "label": "Kommentaren din",
+    "replyLabel": "Svaret ditt",
+    "post": "Publiser",
+    "mentionHint": "Skriv @ og et navn for å nevne en kollega; personen får et varsel.",
+    "mentionList": "Personer du kan nevne",
+    "failed": "Kommentaren kunne ikke publiseres. Teksten er beholdt; prøv igjen."
+  },
+  "notifications": {
+    "title": "Varsler",
+    "open": "{{count}} uleste varsler",
+    "readAll": "Marker alle som lest",
+    "none": "Ingenting nytt.",
+    "mention": "{{name}} nevnte deg i {{code}}",
+    "review_requested": "{{name}} ber deg godkjenne {{code}}",
+    "review_invited": "{{name}} inviterer deg til å gå gjennom {{code}}",
+    "review_reminder": "Påminnelse: {{code}} venter på godkjenningen din",
+    "item_approved": "{{name}} godkjente {{code}}",
+    "item_changes_requested": "{{name}} ba om endringer i {{code}}",
+    "item_rejected": "{{name}} avviste {{code}}",
+    "settingsLink": "E-postinnstillinger",
+    "unread": "ulest",
+    "ado_edit": "{{code}} ble endret i {{tool}}",
+    "requirement_uncovered": "{{code}} mangler et nytt krav",
+    "criterion_changed": "{{code}} har testtilfeller som må kontrolleres",
+    "tool_approval_needed": "{{tool}} trenger en ny autorisering"
+  },
+  "approvals": {
+    "askedTitle": "Hvem som er bedt om å godkjenne",
+    "wouldAskTitle": "Hvem som blir bedt om å godkjenne",
+    "blocked": "Elementet kan ikke sendes inn ennå: ingen kan godkjenne det.",
+    "needed": "{{count}} godkjenning(er) nødvendig",
+    "after": "etter forrige trinn",
+    "parallel": "samtidig med forrige trinn",
+    "standIn": "stedfortreder",
+    "nobody": "Ingen ennå",
+    "namedPerson": "Navngitt person",
+    "ownWork": "Ingen godkjenner sitt eget arbeid: elementets eier og alle som har redigert versjonen, blir aldri spurt.",
+    "ask": "Be {{names}} om å legge til riktig person i prosjektet.",
+    "askAdmin": "Be bedriftsadministratoren om å legge til riktig person i prosjektet.",
+    "gapsTitle": "Noen elementer i prosjektet kan ikke godkjennes ennå",
+    "gapsHint": "En prosjektadministrator kan legge til personer med disse rollene; en bedriftsadministrator kan endre godkjenningsreglene.",
+    "problems": {
+      "NOBODY": "Ingen har rollen {{role}} i prosjektet.",
+      "NOBODYPerson": "Personen som er navngitt i godkjenningsreglene, er ikke med i prosjektet.",
+      "ONLY_AUTHORS": "Alle med rollen {{role}} i prosjektet har skrevet eller redigert versjonen, og ingen stedfortreder er tilgjengelig.",
+      "ONLY_AUTHORSPerson": "Personen som er navngitt i godkjenningsreglene, har skrevet eller redigert versjonen.",
+      "NOT_ENOUGH": "Trinnet trenger {{needed}} godkjenninger fra rollen {{role}}, men bare {{found}} person(er) kan gi dem.",
+      "NOT_ENOUGHPerson": "Trinnet trenger {{needed}} godkjenninger, men bare {{found}} person(er) kan gi dem."
+    }
+  },
+  "rulesEditor": {
+    "title": "Godkjenningsregler",
+    "intro": "Hvem som må godkjenne hver type element før det regnes som godkjent. Endringene dine lagres som et utkast og gjelder fra neste innsending når du har publisert dem. Elementer som allerede er til gjennomgang, beholder reglene de ble sendt inn med.",
+    "inForce": "Gjeldende regler: versjon {{version}}",
+    "draftBanner": "Du har upubliserte endringer (utkast til versjon {{version}}). De gjelder først når du publiserer dem.",
+    "publishNote": "Hva som ble endret, og hvorfor",
+    "publishHint": "Vises i historikken, for eksempel «Sponsorer godkjenner også funksjoner».",
+    "publish": "Publiser",
+    "discard": "Forkast endringer",
+    "published": "Versjon {{version}} gjelder nå.",
+    "discarded": "Upubliserte endringer er forkastet.",
+    "saved": "Lagret i utkastet. Publiser for at det skal gjelde.",
+    "resetDone": "{{stage}} er tilbake til standard i utkastet. Publiser for at det skal gjelde.",
+    "stage": "Fase",
+    "rule": "Regel",
+    "showing": "Utkastet vises",
+    "default": "Standard",
+    "customised": "Tilpasset",
+    "edit": "Rediger",
+    "reset": "Tilbakestill til standard",
+    "locked": {
+      "title": "Faste regler",
+      "hint": "Innebygd i plattformen for alle bedrifter. De kan ikke slås av.",
+      "ownWork": "Ingen godkjenner sitt eget arbeid: elementets eier og alle som har redigert versjonen til gjennomgang, blir aldri spurt, og de teller ikke med i antallet som trengs.",
+      "oneApprover": "Hver fase trenger minst én godkjenner, og hvert trinn spør minst én person."
+    },
+    "editor": {
+      "title": "Rediger: {{stage}}",
+      "step": "Trinn {{n}}",
+      "kind": "Hvem",
+      "kindRole": "En rolle",
+      "kindPerson": "En navngitt person",
+      "role": "Rolle",
+      "person": "Person",
+      "howMany": "Hvor mange",
+      "atLeast": "Minst et visst antall av dem",
+      "everyone": "Alle med rollen",
+      "count": "Antall godkjenninger",
+      "order": "Rekkefølge",
+      "parallel": "Samtidig med forrige trinn",
+      "after": "Når forrige trinn har godkjent",
+      "standIn": "Stedfortreder hvis de har skrevet elementet",
+      "standInNone": "Ingen",
+      "standInRole": "Rolle: {{role}}",
+      "moveUp": "Flytt trinn opp",
+      "moveDown": "Flytt trinn ned",
+      "remove": "Fjern trinn",
+      "addStep": "Legg til et trinn",
+      "reasonToReject": "En begrunnelse kreves for å avvise",
+      "reasonForChanges": "En begrunnelse kreves for å be om endringer",
+      "reasonToApprove": "En begrunnelse kreves for å godkjenne",
+      "reviewDays": "Arbeidsdager til gjennomgang før en påminnelse",
+      "preview": "Med enkle ord",
+      "save": "Lagre i utkastet",
+      "needOne": "Hver fase trenger minst ett trinn."
+    },
+    "try": {
+      "title": "Prøv det",
+      "hint": "Velg et prosjekt og en forfatter for å se hvem som ville blitt spurt, og i hvilken rekkefølge, før du publiserer.",
+      "project": "Prosjekt",
+      "author": "Skrevet av",
+      "rules": "Regler",
+      "rulesDraft": "Utkast",
+      "rulesPublished": "Gjeldende regler",
+      "run": "Prøv det",
+      "result": "Versjon {{version}} på {{project}}, skrevet av {{author}}",
+      "standIn": "stedfortreder",
+      "first": "Først",
+      "parallel": "Samtidig",
+      "after": "Deretter",
+      "ok": "Kan godkjennes",
+      "cannot": "Kan ikke godkjennes i prosjektet"
+    },
+    "history": {
+      "title": "Historikk",
+      "version": "Versjon {{version}}",
+      "by": "Publisert av {{name}} den {{date}}",
+      "byUnknown": "Publisert den {{date}}",
+      "changed": "Endret: {{stages}}",
+      "first": "Første versjon"
+    },
+    "sentence": {
+      "first": "{{stage}}: godkjennes av {{who}}.",
+      "parallel": "Samtidig: {{who}}.",
+      "after": "Deretter: {{who}}.",
+      "standIn": "Hvis de er forfatterne, godkjenner {{standIn}} i stedet.",
+      "count": "{{count}} personer med rollen {{role}}",
+      "everyone": "alle med rollen {{role}}",
+      "someone": "en person som har sluttet i bedriften",
+      "none": "{{stage}}: ingen godkjenner ennå."
+    },
+    "missing": "Ny",
+    "missingBanner": "Nye faser har ingen godkjenningsregler ennå: {{stages}}. Begynn å redigere, så får de standardreglene i utkastet. Publiser deretter utkastet for å bruke dem.",
+    "startDraft": "Begynn å redigere"
+  },
+  "reviews": {
+    "title": "Gjennomganger",
+    "yourTurn": "Beslutningen din trengs.",
+    "dueBy": "Innen {{date}}",
+    "overdue": "Forsinket siden {{date}}",
+    "round": "Versjon {{version}}, innsending {{round}}, godkjenningsregler versjon {{rules}}",
+    "step": "Trinn {{n}}",
+    "progress": "{{approved}} av {{needed}} godkjenning(er)",
+    "statuses": {
+      "waiting": "Venter på forrige trinn",
+      "pending": "Spurt",
+      "approved": "Godkjent",
+      "changes_requested": "Ba om endringer",
+      "rejected": "Avvist",
+      "not_needed": "Ikke nødvendig",
+      "cancelled": "Trukket tilbake"
+    },
+    "reviewersTitle": "Inviterte gjennomgåere",
+    "reviewersHint": "Kolleger eieren har bedt om tilbakemelding fra. De kommenterer, men godkjenner ikke.",
+    "noReviewers": "Ingen invitert.",
+    "invitedBy": "invitert av {{name}}",
+    "invite": "Inviter en gjennomgåer",
+    "inviteButton": "Inviter",
+    "mineTitle": "Venter på min gjennomgang",
+    "asApprover": "til godkjenning",
+    "asReviewer": "for kommentarer"
+  },
+  "emailSettings": {
+    "title": "E-postvarsler",
+    "intro": "Velg hvilke varsler som også kommer på e-post for {{company}}. Du ser dem alltid i menyen Varsler.",
+    "saved": "Lagret.",
+    "kinds": {
+      "review_requested": "Du blir bedt om å godkjenne et element",
+      "review_reminder": "Påminnelse når en gjennomgang er forsinket",
+      "review_invited": "Du blir invitert til å gå gjennom et element",
+      "item_approved": "Et element du har skrevet, blir godkjent",
+      "item_changes_requested": "Det bes om endringer i et element du har skrevet",
+      "item_rejected": "Et element du har skrevet, blir avvist",
+      "mention": "Noen nevner deg i en kommentar",
+      "ado_edit": "Et element du eier, blir endret i prosjektverktøyet",
+      "requirement_uncovered": "Et nytt godkjent krav dekkes ikke av en teknisk spesifikasjon som du eier, eller som bygger på funksjonsspesifikasjonen din",
+      "criterion_changed": "En brukerhistorie endrer et akseptansekriterium som testtilfeller i en strategi du eier, kontrollerer",
+      "tool_approval_needed": "Et prosjektverktøy trenger en ny autorisering (bedriftsadministratorer)"
+    }
+  },
+  "records": {
+    "title": "Risikoer, avhengigheter og beslutninger",
+    "intro": "Delt i prosjektet: det som registreres her, vises også på elementene som bygger på dette.",
+    "none": "Ingenting koblet ennå.",
+    "inheritedTitle": "Fra overordnede elementer",
+    "via": "Fra {{codes}}",
+    "kinds": {
+      "risk": "Risiko",
+      "dependency": "Avhengighet",
+      "decision": "Beslutning"
+    },
+    "add": {
+      "risk": "Legg til en risiko",
+      "dependency": "Legg til en avhengighet",
+      "decision": "Registrer en beslutning"
+    },
+    "linkExisting": "Koble til en eksisterende",
+    "chooseExisting": "Velg en registrering i prosjektet",
+    "link": "Koble til",
+    "unlink": "Koble fra",
+    "edit": "Rediger",
+    "close": "Lukk",
+    "reopen": "Gjenåpne",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "statuses": {
+      "open": "Åpen",
+      "closed": "Lukket"
+    },
+    "levels": {
+      "low": "Lav",
+      "medium": "Middels",
+      "high": "Høy"
+    },
+    "fields": {
+      "title": "Tittel",
+      "description": "Beskrivelse",
+      "owner": "Eier",
+      "likelihood": "Sannsynlighet",
+      "impact": "Konsekvens",
+      "mitigation": "Tiltak",
+      "dueDate": {
+        "dependency": "Trengs innen",
+        "decision": "Besluttet den",
+        "risk": "Tas opp igjen innen"
+      }
+    },
+    "riskLine": "Sannsynlighet {{likelihood}}, konsekvens {{impact}}",
+    "owner": "Eier: {{name}}",
+    "due": {
+      "dependency": "Trengs innen {{date}}",
+      "decision": "Besluttet den {{date}}",
+      "risk": "Tas opp igjen innen {{date}}"
+    },
+    "loadFailed": "Risikoene, avhengighetene og beslutningene kunne ikke lastes inn.",
+    "mitigationLine": "Tiltak: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Forretningsbehov",
+    "epic": "Epic",
+    "feature": "Funksjon",
+    "functional_spec": "Funksjonsspesifikasjon",
+    "user_story": "Brukerhistorier",
+    "ux_ui_design": "UX/UI-design",
+    "technical_spec": "Teknisk spesifikasjon",
+    "development_preparation": "Klargjøring for utvikling",
+    "test_strategy": "Teststrategi og testtilfeller",
+    "implementation": "Implementering",
+    "qa_validation": "QA-validering",
+    "acceptance_release": "Aksept og release"
+  },
+  "dashboard": {
+    "title": "Hvor prosjektet står",
+    "totals": {
+      "items": "Elementer",
+      "inReview": "Til gjennomgang",
+      "approved": "Godkjente",
+      "blocked": "Blokkerte",
+      "overdueReviews": "Forsinkede gjennomganger",
+      "syncFailures": "Synkroniseringsfeil",
+      "featuresReleased": "Lanserte funksjoner",
+      "featuresInNoRelease": "Funksjoner uten release",
+      "inTool": "I {{tool}}"
+    },
+    "navigator": {
+      "title": "De 12 fasene",
+      "later": "Senere release",
+      "none": "Ingenting ennå",
+      "approved": "{{approved}} av {{total}} godkjent",
+      "filledIn": "{{count}} av {{total}} fylt ut",
+      "open": "{{count}} pågår",
+      "blocked": "{{count}} blokkert",
+      "done": "Fasen er fullført"
+    },
+    "blocked": {
+      "title": "Blokkerte",
+      "reason": "Begrunnelse: {{reason}}",
+      "none": "Ingenting er blokkert."
+    },
+    "overdue": {
+      "title": "Forsinkede gjennomganger",
+      "line": "{{name}}, innen {{date}}",
+      "none": "Ingen gjennomgang er forsinket."
+    },
+    "recent": {
+      "title": "Siste endringer",
+      "none": "Ingen endringer ennå."
+    },
+    "board": "På tavlen i {{tool}}",
+    "connections": {
+      "title": "Tilkoblede verktøy",
+      "github": "GitHub",
+      "disconnected": "ikke tilkoblet",
+      "lastRead": "Tavle lest: {{when}}",
+      "published": "{{count}} dokumenter publisert",
+      "toMerge": "{{count}} pull requests som skal merges",
+      "code": "Kode: {{open}} åpne pull requests, {{merged}} merget, {{branches}} brancher",
+      "sync": "Synkroniseringsstatus",
+      "failed": "{{count}} mislykkede synkroniseringer: se hvorfor",
+      "healthy": "Alle synkroniseringer fungerer.",
+      "waiting": "{{count}} venter",
+      "lastOk": "Sist vellykket: {{when}}",
+      "file": "GitHub-fil",
+      "toolItems": "{{count}} elementer i {{tool}}"
+    },
+    "withoutDesign": {
+      "title": "Godkjente historier uten godkjent design ({{count}})",
+      "feature": "Funksjon {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Akseptansekriterier som ingen testtilfeller kontrollerer ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Godkjente krav som ingen komponent dekker ({{count}})"
+    },
+    "openDefects": {
+      "title": "Åpne feil ({{count}})",
+      "counts": "{{critical}} kritiske, {{major}} alvorlige, {{minor}} mindre"
+    },
+    "releases": {
+      "title": "Releaser",
+      "items": "{{count}} elementer, godkjent den {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Godkjente historier uten godkjent implementeringsrapport ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Testtilfeller uten resultat i siste kjøring ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Godkjente funksjoner som ikke er med i noen release ennå ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Mitt arbeid",
+    "intro": "Utkastene dine, gjennomgangene som venter på deg, og omtaler, i denne bedriften. Det som har kortest frist, står øverst.",
+    "none": "Ingenting venter på deg. Godt jobbet.",
+    "counts": "{{reviews}} gjennomganger, {{drafts}} utkast, {{mentions}} omtaler",
+    "types": {
+      "approve": "Til godkjenning",
+      "review": "Til gjennomgang",
+      "draft": "Utkast",
+      "rework": "Endringer etterspurt",
+      "mention": "Omtale"
+    },
+    "mentionedBy": "{{name}} nevnte deg",
+    "dueBy": "innen {{date}}",
+    "overdue": "forsinket siden {{date}}"
+  },
+  "search": {
+    "title": "Søk",
+    "words": "Ord fra tittelen eller koden",
+    "wordsHint": "For eksempel «onboarding» eller «FE-0003»",
+    "project": "Prosjekt",
+    "type": "Type",
+    "status": "Status",
+    "owner": "Eier",
+    "ownerHint": "Velg et prosjekt for å velge andre personer",
+    "anyone": "Alle",
+    "me": "Meg",
+    "tag": "Etikett",
+    "blocked": "Bare blokkerte",
+    "all": "Alle",
+    "go": "Søk",
+    "clear": "Tøm",
+    "count": "{{count}} elementer funnet",
+    "pages": "Resultatsider",
+    "previous": "Forrige",
+    "next": "Neste",
+    "pageOf": "Side {{page}} av {{pages}}",
+    "pageSize": "Per side"
+  },
+  "trace": {
+    "title": "Sporbarhet",
+    "up": "Hvor det kommer fra",
+    "down": "Hva som kom ut av det",
+    "noUp": "Ingenting ovenfor: kjeden starter med dette elementet.",
+    "noDown": "Ingenting nedenfor ennå.",
+    "uncovered": {
+      "title": "Krav uten brukerhistorie ennå: {{count}}",
+      "hint": "Skriv en historie for hvert av dem, eller fjern kravet hvis det ikke lenger trengs."
+    },
+    "uncoveredUseCases": {
+      "title": "Brukstilfeller uten brukerhistorie ennå: {{count}}",
+      "hint": "Skriv en historie for hvert av dem, eller fjern brukstilfellet hvis det ikke lenger trengs."
+    },
+    "links": {
+      "title": "Andre koblinger",
+      "none": "Ingen andre koblinger.",
+      "start": "Legg til en kobling",
+      "type": "Lenke",
+      "item": "Element",
+      "add": "Legg til",
+      "remove": "Fjern"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Relatert til",
+        "in": "Relatert til"
+      },
+      "depends_on": {
+        "out": "Avhenger av",
+        "in": "Trengs av"
+      },
+      "duplicates": {
+        "out": "Dupliserer",
+        "in": "Duplisert av"
+      },
+      "replaces": {
+        "out": "Erstatter",
+        "in": "Erstattet av"
+      }
+    },
+    "code": {
+      "title": "Kode",
+      "none": "Ingen kode er koblet til elementet.",
+      "pull": "PR #{{number}}",
+      "branch": "Branch"
+    },
+    "designs": {
+      "title": "Skjermbilder og designfiler",
+      "none": "Ikke noe design dekker historien ennå.",
+      "noScreen": "Ikke noe skjermbilde viser historien ennå.",
+      "file": "Designfil"
+    },
+    "withoutDesign": {
+      "title": "Godkjente historier uten godkjent design ennå: {{count}}",
+      "hint": "En UX/UI-designer kan starte et design fra funksjonen og dekke dem."
+    },
+    "coverage": {
+      "title": "Kravdekning",
+      "requirement": "Krav",
+      "components": "Komponenter som dekker det",
+      "none": "Ingen komponent ennå"
+    },
+    "notCovered": {
+      "title": "Godkjente krav som ingen komponent dekker: {{count}}",
+      "hint": "Legg til en komponent, eller gi kravene til en eksisterende, og send deretter inn en ny versjon."
+    },
+    "testCoverage": {
+      "title": "Testdekning",
+      "criterion": "Akseptansekriterium",
+      "cases": "Testtilfeller som kontrollerer det",
+      "none": "Ikke noe testtilfelle ennå",
+      "toReview": "må kontrolleres",
+      "dropped": "ikke lenger i den godkjente historien"
+    },
+    "casesToReview": {
+      "title": "Testtilfeller som må kontrolleres: {{count}}",
+      "hint": "En godkjent versjon av historien har endret eller fjernet kriteriet testtilfellene kontrollerer. Oppdater dem, og send deretter inn en ny versjon av strategien."
+    },
+    "parts": {
+      "screens": "skjermbilder: {{count}}",
+      "components": "komponenter: {{count}}",
+      "tasks": "oppgaver: {{count}}",
+      "test_cases": "testtilfeller: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Akseptansekriterier som ingen testtilfeller kontrollerer: {{count}}",
+      "hint": "Legg til testtilfeller for dem i en teststrategi for funksjonen."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Godkjente krav som ingen komponent dekker: {{count}}",
+      "hint": "Dekk dem med en komponent i en teknisk spesifikasjon for funksjonen."
+    },
+    "implementations": {
+      "title": "Implementering",
+      "plan": "fra {{code}}",
+      "noPull": "Ingen pull request i listen ennå.",
+      "none": "Ingen implementeringsrapport for historien ennå."
+    },
+    "openDefects": {
+      "title": "Åpne feil ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Godkjente historier uten godkjent implementeringsrapport: {{count}}",
+      "hint": "En utvikler registrerer arbeidet ut fra historiens godkjente utviklingsplan."
+    },
+    "casesWithoutResult": {
+      "title": "Testtilfeller uten resultat i siste kjøring: {{count}}",
+      "hint": "QA-teamet fyller ut resultatene i testkjøringen."
+    },
+    "inNoRelease": "Ingen godkjent release inneholder funksjonen ennå."
+  },
+  "exports": {
+    "button": "Eksporter",
+    "titleItem": "Eksporter {{code}} som Markdown",
+    "titleStage": "Eksporter en hel fase som Markdown",
+    "intro": "Filen oppgir prosjekt, element, versjon, språk, dato og godkjenningsstatus. Hver eksport lagres og kan lastes ned igjen nøyaktig slik den var.",
+    "stage": "Fase",
+    "language": "Dokumentets språk",
+    "languageAuto": "Automatisk",
+    "languageProject": "Prosjektets språk ({{language}})",
+    "languageHint": "Automatisk: prosjektets språk, deretter ditt, deretter bedriftens og til slutt engelsk.",
+    "approvedOnly": "Bare godkjente versjoner",
+    "download": "Eksporter og last ned",
+    "working": "Eksporterer…",
+    "earlier": "Tidligere eksporter",
+    "none": "Ingen eksporter ennå.",
+    "again": "Last ned igjen",
+    "template": "mal {{version}}"
+  },
+  "help": {
+    "title": "Hjelp",
+    "nav": "Hjelp",
+    "intro": "Hvordan plattformen fungerer, hva hver fase krever, og hvem som gjør hva. Hvert skjema viser også hjelp ved siden av hvert felt, og et eksempel for feltene du skriver i.",
+    "lifecycleTitle": "De tolv fasene",
+    "lifecycle": "Arbeidet går fra et forretningsbehov til en epic, funksjonene i den, funksjonsspesifikasjonene og deretter brukerhistorier. Hver funksjon får så sitt UX/UI-design, sin tekniske spesifikasjon og sin teststrategi, og hver brukerhistorie sin utviklingsplan. Hver godkjent plan får en implementeringsrapport; hver godkjent teststrategi får sine kjøringer (QA-validering), og funksjoner med godkjente kjøringer lanseres sammen i en release. Hvert element har sitt eget skjema, egne versjoner, gjennomganger og godkjenning. Et element kan bare bygge på et godkjent overordnet element.",
+    "guideTitle": "Veiledning: {{stage}}",
+    "purpose": "Hva det er",
+    "writer": "Hvem som skriver det",
+    "approver": "Hvem som godkjenner det",
+    "tips": "Tips",
+    "next": "Hva som skjer etterpå",
+    "showGuide": "Vis veiledningen for fasen",
+    "hideGuide": "Skjul veiledningen",
+    "example": "Eksempel",
+    "showExample": "Vis et eksempel",
+    "exampleFor": "Eksempel for {{field}}",
+    "rolesTitle": "Roller",
+    "statusesTitle": "Statuser",
+    "statuses": {
+      "draft": "Holder på å bli skrevet. Bare eieren og bidragsyterne kan endre det.",
+      "in_review": "Sendt inn: godkjennere og gjennomgåere ser på det. Det kan ikke endres.",
+      "changes_requested": "En godkjenner ba om endringer. Eieren redigerer og sender det inn på nytt.",
+      "approved": "Avtalt og låst. Gjenåpne det for å lage en ny versjon.",
+      "rejected": "Endelig avvist.",
+      "superseded": "En eldre godkjent versjon, erstattet av en nyere godkjent versjon."
+    },
+    "faqTitle": "Vanlige spørsmål",
+    "faq": {
+      "q1": "Mister jeg arbeidet mitt hvis jeg lukker siden?",
+      "a1": "Nei. Utkast lagres av seg selv kort tid etter at du slutter å skrive; siden viser «Lagret».",
+      "q2": "Hvorfor kan jeg ikke godkjenne mitt eget element?",
+      "a2": "Ingen godkjenner arbeid de selv har skrevet eller redigert. Plattformen spør en stedfortreder når det trengs.",
+      "q3": "Hva kontrolleres når jeg sender inn?",
+      "a3": "De obligatoriske feltene og kontrollene for fasen. Feil må rettes; advarsler kan godtas med «Send inn likevel».",
+      "q4": "Hvordan endrer jeg noe som allerede er godkjent?",
+      "a4": "Eieren gjenåpner det. Et nytt utkast opprettes; den godkjente versjonen beholdes.",
+      "q5": "Kan jeg skrive på fransk og dele på engelsk?",
+      "a5": "Hvert element registrerer hvilket språk det er skrevet på. Eksporter skriver overskriftene på språket du velger; selve teksten oversettes ikke.",
+      "q6": "Hvem kan se bedriftens data?",
+      "a6": "Bare personer i bedriften din, i prosjektene de tilhører. Plattformens support kan bare se via en tidsbegrenset, skrivebeskyttet tilgang som registreres i revisjonsloggen deres."
+    },
+    "tools": {
+      "title": "Tilkoblede verktøy",
+      "intro": "AI-assistenten, prosjektverktøyet der teamene deres planlegger arbeidet, og GitHub for dokumenter og kode. En bedriftsadministrator slår på hver av dem for bedriften, en prosjektadministrator for prosjektet.",
+      "ai": {
+        "title": "AI-assistent",
+        "p1": "Assistenten foreslår tekst til et felt, forbedrer eller fullfører det du har skrevet, oversetter og peker på det som mangler, er vagt eller motsier seg selv. Den endrer aldri et skjema på egen hånd: du godtar, redigerer eller avslår hvert forslag.",
+        "p2": "Den leser bare det du har lov til å lese: elementet, de godkjente overordnede elementene og prosjektets kunnskapssenter.",
+        "p3": "Hver forespørsel registreres (hvem, når, hvilken versjon av instruksjonen, kostnad), og bedriften har en månedlig forbruksgrense. Når den er nådd, stopper assistenten til neste måned eller til en administrator hever den.",
+        "p4": "En administrator kan slå av assistenten for bedriften eller for et enkelt prosjekt.",
+        "p5": "Eksempel: be om akseptansekriterier for en funksjon. Assistenten foreslår «Gitt en kunde med gyldig legitimasjon, når kunden skanner den, så fylles feltene inn». Du beholder det, skriver det om eller forkaster det."
+      },
+      "projectTool": {
+        "title": "Prosjektverktøy: hva de har til felles",
+        "p1": "Bedriften kan koble til Azure DevOps, Jira Cloud og GitHub Issues. Hvert prosjekt sender deretter til ett av dem. Slik settes det opp: en bedriftsadministrator kobler til verktøyet i bedriftsinnstillingene, en prosjektadministrator velger det på siden «Prosjektverktøy» og angir deretter hvor elementene havner der.",
+        "p2": "Det som sendes ut: godkjente epicer, funksjoner og brukerhistorier, oppgavene i godkjente utviklingsplaner og QA-feil. Saken til en historie viser også kravene og brukstilfellene den dekker. Utkast sendes aldri.",
+        "p3": "Det som kommer tilbake med noen minutters mellomrom: statusen, den tildelte personen og, hvis verktøyet har dem, sprinten og innsatsen. De vises på elementet og på oversikten.",
+        "p4": "Hvis noen endrer en godkjent tekst i verktøyet, får elementets eier et forslag: bruk den som en ny versjon, som må godkjennes, eller behold den godkjente teksten, som da sendes på nytt.",
+        "p5": "Elementer som ble godkjent før prosjektet ble tilordnet, sendes ikke av seg selv: en prosjektadministrator forhåndsviser og sender dem fra siden for synkroniseringsstatus. En sak teamet allerede har, kan kobles til et element i stedet for å opprette en til.",
+        "p6": "Hvis en sending mislykkes, sier siden for synkroniseringsstatus hvorfor og hvordan det løses, med knappen «Prøv igjen» for prosjektadministratorer. Når et verktøy er opptatt, prøver plattformen igjen av seg selv.",
+        "p7": "Å koble fra et verktøy, eller bytte til et annet, sletter ingenting der: sakene blir liggende, men oppdateres ikke lenger."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Koble til: en bedriftsadministrator oppgir organisasjonens adresse og en tilgang som er opprettet for plattformen, i bedriftsinnstillingene, og tester den deretter. Hemmeligheten oppbevares i et nøkkelhvelv og vises aldri igjen.",
+        "p2": "Tilordne: velg Azure DevOps-prosjektet, området i det og typen arbeidselement for hver fase. For prosessene Agile og Scrum er det allerede fylt ut.",
+        "p3": "Et godkjent element blir et arbeidselement under det overordnede elementets. En ny godkjenning oppdaterer det samme arbeidselementet. Planens oppgaver blir Tasks under historien, og QA-feil blir Bugs.",
+        "p4": "Plattformen bestemmer over det godkjente innholdet (tittel, beskrivelse, akseptansekriterier, prioritet). Azure DevOps bestemmer over arbeidet: status på tavlen, sprint, tildelt person, innsats.",
+        "p5": "En oppgave eller feil som tas ut, markeres i Azure DevOps og slettes aldri.",
+        "p6": "Eksempel: funksjonen «Skann legitimasjon» godkjennes og blir arbeidselement 1234. Teamet flytter det til Active i sprint 12: siden for elementet viser Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Koble til: en bedriftsadministrator klikker på «Koble til Jira» i bedriftsinnstillingene og autoriserer plattformen på Atlassians egen side. Ikke noe passord skrives inn her. Bruk en Jira-konto som er opprettet for dette: plattformen kan gjøre det den kontoen kan i Jira.",
+        "p2": "Tilordne: velg Jira-prosjektet. En funksjon blir en Epic i Jira, og en brukerhistorie en Story under den. Plattformens epic er en etikett på funksjonene, eller en egen sak hvis Jira hos dere har et nivå over Epic.",
+        "p3": "Planens oppgaver blir deloppgaver av historien. QA-feil blir bugs som er koblet til historien, fordi Jira plasserer bugs ved siden av historier. Akseptansekriteriene står i beskrivelsen.",
+        "p4": "Hvis Jira krever et felt som plattformen ikke kan fylle ut, sier tilordningssiden det. Jira-administratoren deres gjør det valgfritt eller gir det en standardverdi.",
+        "p5": "Hvis Jira ber om en ny autorisering, får bedriftsadministratorene et varsel. Autoriser på nytt i bedriftsinnstillingene: det som ventet, sendes da.",
+        "p6": "Eksempel: funksjonen «Skann legitimasjon» blir Jira-Epic MOB-12, og historien «Last opp legitimasjonen min» blir Story MOB-13 under den. Når teamet flytter MOB-13 til Done, viser historien Done her."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Koble til: bedriften kobler først til GitHub. Deretter godtar en eier av GitHub-organisasjonen de ekstra tillatelsene på GitHub, og en bedriftsadministrator klikker på «Kontroller og slå på» i bedriftsinnstillingene. Publisering av dokumenter fungerer uten dette.",
+        "p2": "Tilordne: velg et av repositoriene bedriften tillater, og, hvis dere bruker en, en prosjekttavle. Alle på internett kan lese issues i et offentlig repositorium: bruk et privat.",
+        "p3": "Et godkjent element blir en issue, koblet som underissue til det overordnede elementets. Den får issuetypen fra organisasjonen deres, eller en etikett hvis det ikke finnes noen. Prioritet og akseptansekriterier står i teksten.",
+        "p4": "Planens oppgaver og QA-feil er underissues til historien sin. En oppgave som tas ut av planen, lukkes som ikke planlagt og slettes aldri.",
+        "p5": "Elementet viser statusen på tavlen, eller «Åpen» og «Lukket» uten tavle. Panelet «Kode» viser også pull requestene som er koblet til issuen.",
+        "p6": "Eksempel: historien «Last opp legitimasjonen min» blir issue 57 på tavlen. En utvikler skriver «Closes #57» i en pull request: den vises i historiens panel «Kode», og når den er merget, er issuen lukket."
+      },
+      "github": {
+        "title": "GitHub: dokumenter og kode",
+        "p1": "Hver godkjent versjon skrives som en Markdown-fil i prosjektets repositorium, én fil per element, gjennom en pull request eller direkte, slik bedriften har valgt. Tidligere versjoner beholdes i Git-historikken.",
+        "p2": "Hvis dere ønsker det, publiseres også AI-hovedinstruksjonene og filene for kodeverktøy (for GitHub Copilot).",
+        "p3": "Brancher og pull requests som nevner koden til et element, som feature/us-0012-sign-in, kobles til elementet. Elementet og sporbarhetsvisningen viser om hver pull request er åpen, merget eller lukket.",
+        "p4": "Utviklere kan også koble til en pull request ved å lime inn adressen, eller fjerne en feil kobling.",
+        "p5": "Eksempel: en utvikler åpner pull requesten «FE-0001: card limits screen». Noen minutter senere viser FE-0001 den som åpen. Når den er merget, vises den som merget."
+      }
+    },
+    "link": "Hjelp",
+    "linkLabel": "Hjelp om {{topic}}"
+  },
+  "ai": {
+    "title": "AI-hjelp",
+    "intro": "AI kan foreslå utkast, forbedringer, kontroller og oversettelser. Forslag er alltid merket som AI, og bare mennesker bestemmer hva som blir værende. AI er slått av til du slår det på.",
+    "notConfigured": "Ingen AI-leverandør er konfigurert for plattformen ennå, så AI forblir slått av. Plattformteamet konfigurerer leverandøren.",
+    "provider": "Leverandør",
+    "region": "Hvor data behandles",
+    "dataTerms": "Datavilkår",
+    "dataTermsLink": "Les datavilkårene (versjon {{version}})",
+    "dataTermsVersion": "Versjon {{version}}",
+    "status": "Status",
+    "on": "På",
+    "off": "Av",
+    "acceptedOn": "(datavilkår versjon {{version}} godtatt den {{date}})",
+    "termsChanged": "Leverandørens datavilkår er endret. Les dem og godta den nye versjonen for å beholde AI slått på.",
+    "termsRead": "Jeg har lest datavilkårene for {{provider}} (versjon {{version}}) og godtar at teksten i elementene våre sendes til leverandøren når noen ber om AI-hjelp.",
+    "switchOn": "Slå på AI",
+    "switchOff": "Slå av AI",
+    "switchedOn": "AI er slått på for bedriften.",
+    "switchedOff": "AI er slått av for bedriften.",
+    "test": "Test tilkoblingen",
+    "testHint": "Testen sender en kort kontrollmelding uten bedriftsdata.",
+    "testOk": "AI-leverandøren svarte.",
+    "testEmpty": "AI-leverandøren svarte, men uten noe brukbart. Be plattformteamet om å kontrollere konfigurasjonen.",
+    "projectSwitch": "Tillat AI-hjelp i prosjektet",
+    "projectHintOn": "AI er slått på for bedriften. Fjern avkryssingen for å holde det utenfor prosjektet.",
+    "projectHintOff": "AI er slått av for bedriften, så innstillingen har ingen virkning før en bedriftsadministrator slår det på i Innstillinger.",
+    "projectSaved": "Lagret.",
+    "budgetTitle": "Månedsbudsjett",
+    "budgetIntro": "AI er inkludert opp til en månedlig grense for bedriften. Ved 80 % får folk en advarsel, og ved 100 % settes AI på pause til den 1. i neste måned eller til du hever grensen.",
+    "spent": "Denne måneden: {{spent}} av {{limit}}",
+    "nearLimit": "Bedriften har brukt mer enn 80 % av månedens AI-budsjett.",
+    "paused": "Månedens AI-budsjett er brukt opp, så AI er satt på pause. Hev grensen for å fortsette nå.",
+    "limit": "Månedlig grense",
+    "limitHint": "I euro. 0 setter AI på pause.",
+    "limitInvalid": "Skriv inn et beløp på 0 eller mer.",
+    "limitSaved": "Grensen er lagret.",
+    "reportLink": "Se hvem som har brukt AI, og til hva",
+    "reportTitle": "AI-bruk",
+    "backToSettings": "Bedriftsinnstillinger",
+    "month": "Måned",
+    "requests": "Forespørsler",
+    "cost": "Kostnad",
+    "tokens": "Token",
+    "noRequests": "Ingen AI-forespørsler denne måneden.",
+    "byPerson": "Per person",
+    "byProject": "Per prosjekt",
+    "byPurpose": "Per formål",
+    "requestList": "Forespørsler",
+    "person": "Person",
+    "project": "Prosjekt",
+    "item": "Element",
+    "purpose": "Formål",
+    "prompt": "Instruksjon",
+    "model": "Leverandør og modell",
+    "when": "Når",
+    "outcome": "Resultat",
+    "formerMember": "Tidligere medlem",
+    "noProject": "Ikke noe prosjekt (bedriftsinnstillinger)",
+    "purposes": {
+      "connection_test": "Tilkoblingstest",
+      "blind_test": "Blindtest av leverandører",
+      "explain": "Forklaring av en fase eller et felt",
+      "draft": "Skriving av utkast",
+      "improve": "Forbedring av en tekst",
+      "quality_review": "Kvalitetskontroll",
+      "complete": "Foreslåtte kriterier og spørsmål",
+      "compare_parent": "Sammenligning med det overordnede elementet",
+      "summarise_comments": "Oppsummering av kommentarer",
+      "explain_checks": "Forklaring av resultater",
+      "translate": "Oversettelse",
+      "propose_test_cases": "Foreslåtte testtilfeller"
+    },
+    "outcomes": {
+      "ok": "Besvart",
+      "refused": "Avvist av leverandøren",
+      "truncated": "Avbrutt",
+      "failed": "Mislykket"
+    },
+    "style": {
+      "title": "Skrivestil",
+      "intro": "AI-utkast og omskrivinger følger denne stilen. Termer i ordlisten beholdes nøyaktig slik de er skrevet.",
+      "tone": "Tone",
+      "tones": {
+        "plain": "Enkel og direkte",
+        "formal": "Formell",
+        "friendly": "Varm"
+      },
+      "detail": "Detaljnivå",
+      "details": {
+        "brief": "Kort",
+        "standard": "Normal",
+        "detailed": "Detaljert"
+      },
+      "glossary": "Ordliste",
+      "glossaryHint": "Bedriftens termer og hva de betyr (opptil 100).",
+      "term": "Term",
+      "meaning": "Betydning (valgfri)",
+      "addTerm": "Legg til en term",
+      "removeTerm": "Fjern {{term}}",
+      "save": "Lagre stil",
+      "saved": "Stilen er lagret.",
+      "duplicate": "Hver term kan bare forekomme én gang.",
+      "noTerms": "Ingen termer ennå.",
+      "translation": "Godkjent oversettelse (valgfri)"
+    }
+  },
+  "aiHelp": {
+    "title": "AI-hjelp",
+    "badge": "AI",
+    "intro": "AI foreslår, du bestemmer. Ingenting endres i skjemaet før du godtar et forslag, og du kan redigere det først.",
+    "working": "Arbeider…",
+    "close": "Lukk",
+    "paused": "AI-hjelpen er satt på pause: månedens budsjett er brukt opp. En bedriftsadministrator kan heve grensen i Innstillinger.",
+    "explain": {
+      "title": "Spør hva som trengs her",
+      "about": "Om",
+      "wholeStage": "Hele fasen «{{stage}}»",
+      "question": "Spørsmålet ditt (valgfritt)",
+      "button": "Spør",
+      "source": "Fra kunnskapssenterets veiledning"
+    },
+    "draft": {
+      "title": "Skriv utkast med AI",
+      "what": "Hva det skal skrives utkast til",
+      "allEmpty": "Alle tomme tekstfelter ({{count}})",
+      "hint": "Bruker bare de godkjente overordnede elementene og det du har skrevet til nå.",
+      "button": "Skriv utkast"
+    },
+    "improve": {
+      "title": "Forbedre en tekst",
+      "field": "Felt",
+      "mode": "Gjør teksten",
+      "noText": "Skriv litt tekst først",
+      "button": "Forbedre"
+    },
+    "modes": {
+      "clearer": "Tydeligere",
+      "shorter": "Kortere",
+      "more_precise": "Mer presis"
+    },
+    "suggestion": {
+      "label": "AI-forslag",
+      "draft": "Foreslått utkast",
+      "improve": "Foreslått omskriving: {{mode}}",
+      "sources": "Kilder:",
+      "ownText": "din egen tekst",
+      "check": "Skrevet av AI. Kontroller mot kildene før du bruker det.",
+      "now": "Nå",
+      "suggested": "Foreslått",
+      "empty": "Tomt",
+      "edit": "Foreslått tekst (du kan redigere den)",
+      "editLines": "Én oppføring per linje (du kan redigere dem)",
+      "nothing": "AI fant ingenting å foreslå ut fra materialet. Se de åpne spørsmålene.",
+      "openQuestions": "Åpne spørsmål fra AI",
+      "reject": "Avslå",
+      "again": "Spør igjen",
+      "acceptSelected": "Godta avkryssede ({{count}})",
+      "acceptAll": "Godta alle",
+      "accept": "Godta",
+      "complete": "Foreslåtte tillegg",
+      "translate": "Oversettelse: {{to}}",
+      "test_cases": "Foreslåtte testtilfeller"
+    },
+    "check": {
+      "title": "Kontroller med AI",
+      "review": "Kontroller kvaliteten",
+      "complete": "Foreslå kriterier og spørsmål",
+      "compare": "Sammenlign med det overordnede elementet",
+      "summary": "Oppsummer kommentarene"
+    },
+    "findings": {
+      "title": "Kvalitetsmerknader ({{count}})",
+      "none": "AI fant ingenting å bemerke.",
+      "wholeItem": "Hele elementet",
+      "fix": "Løsning: {{fix}}",
+      "reason": "Hvorfor avvise den?",
+      "confirm": "Avvis",
+      "dismiss": "Avvis…",
+      "kinds": {
+        "missing": "Mangler",
+        "vague": "Vagt",
+        "contradictory": "Motstridende",
+        "duplicate": "Duplikat",
+        "glossary": "Ordliste"
+      }
+    },
+    "compare": {
+      "title": "Sammenlignet med de godkjente overordnede elementene",
+      "notCovered": "I det overordnede elementet, ikke dekket her",
+      "notInParent": "Her, ikke i det overordnede elementet",
+      "nothing": "Ingenting funnet.",
+      "decide": "Forskjeller kan være riktige: gjennomgåeren avgjør."
+    },
+    "summary": {
+      "title": "Hva de åpne kommentarene ber om ({{count}} kommentarer)",
+      "comment": "kommentar {{n}}",
+      "unchanged": "Selve kommentarene endres ikke."
+    },
+    "plain": {
+      "button": "Forklar med enkle ord"
+    },
+    "translate": {
+      "title": "Oversett",
+      "into": "Oversett til",
+      "hint": "Originalen forblir som den er til du velger å bruke oversettelsen.",
+      "button": "Oversett",
+      "titleField": "Tittel",
+      "check": "Oversatt av AI. Kontroller betydningen før du bruker den: hele elementet bytter språk.",
+      "terms": "Termer uten godkjent oversettelse: et menneske bør bestemme",
+      "use": "Bruk oversettelsen",
+      "newVersion": "Lagre som nytt utkast",
+      "reopenComment": "Gjenåpnet for å lagre en AI-oversettelse.",
+      "notTranslated": "Disse feltene kom ubrukelige tilbake og beholder originalteksten; oversett dem selv eller spør igjen:"
+    },
+    "cases": {
+      "title": "Foreslå testtilfeller",
+      "story": "Fra kriteriene i",
+      "allStories": "Alle godkjente historier i funksjonen",
+      "hint": "AI skriver testtilfeller for akseptansekriteriene i de godkjente historiene. Ingenting legges til før du krysser av et testtilfelle og legger det til.",
+      "button": "Foreslå testtilfeller",
+      "pick": "Kryss av testtilfellene du vil legge til",
+      "priority": "prioritet {{n}}",
+      "expected": "Forventet: {{text}}",
+      "add": "Legg til avkryssede testtilfeller ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Versjonsmerknader",
+      "hint": "AI skriver merknadene ut fra de godkjente historiene, implementeringsrapportene og testkjøringene for de valgte funksjonene. Ingenting endres før du godtar.",
+      "button": "Skriv versjonsmerknadene"
+    },
+    "runSummary": {
+      "button": "Oppsummer denne testkjøringen",
+      "title": "Sammendrag av testkjøringen",
+      "failed": "Hva som ikke besto",
+      "atRisk": "Historier i faresonen",
+      "retest": "Hva som bør testes på nytt",
+      "unchanged": "Sammendraget endrer ikke noe resultat. Kontroller det mot kjøringen før du stoler på det."
+    }
+  },
+  "handoff": {
+    "button": "Overleveringspakke",
+    "title": "Overleveringspakke for {{code}}",
+    "intro": "Én Markdown-fil med godkjent sammendrag, bakgrunn, krav, data, akseptansekriterier og åpne spørsmål, som en kodeagent eller en person kan starte fra. Det er alltid et menneske som starter agenten; pakken publiserer, merger eller produksjonssetter aldri noe.",
+    "fromVersion": "Laget fra den godkjente versjonen {{number}}. Senere utkast er ikke med.",
+    "noApproved": "Elementet har ingen godkjent versjon ennå. En overleveringspakke lages bare fra godkjent innhold.",
+    "noMode": "Rollen din i prosjektet gir ikke rett til å opprette overleveringspakker. Bedriftsadministratoren velger rollene i bedriftsinnstillingene.",
+    "download": "Last ned pakken",
+    "earlier": "Pakker som allerede er opprettet",
+    "none": "Ingen ennå.",
+    "modes": {
+      "export": "Bare eksport",
+      "prepare": "Klargjør en branch"
+    },
+    "prepare": {
+      "title": "Klargjør en branch",
+      "hint": "Legger pakken på en ny branch i prosjektets repositorium. Ingen pull request åpnes.",
+      "notReady": "Tilgjengelig når prosjektet har et GitHub-repositorium.",
+      "button": "Klargjør branchen",
+      "done": "Branchen {{branch}} er opprettet i {{repository}}.",
+      "open": "Åpne på GitHub"
+    },
+    "settings": {
+      "title": "Overlevering til agenter",
+      "intro": "Hvem som kan overlevere godkjent arbeid til en kodeagent, måte for måte. Rollen må også finnes i prosjektet.",
+      "exportHint": "Laste ned overleveringspakken for et godkjent element.",
+      "prepareHint": "Legge pakken på en ny branch i prosjektets GitHub-repositorium.",
+      "separate": "Dette er egne rettigheter: ingen av måtene lar noen publisere, merge eller produksjonssette.",
+      "saved": "Overleveringsrollene er lagret."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Koble til bedriftens Azure DevOps-organisasjon, så godkjente epicer, funksjoner og brukerhistorier vises på tavlene til teamene deres. Hemmeligheten oppbevares i bedriftens nøkkelhvelv og vises aldri igjen.",
+      "status": {
+        "active": "Tilkoblet",
+        "disconnected": "Ikke tilkoblet"
+      },
+      "lastTestOk": "siste test var vellykket: {{when}}",
+      "lastTestFailed": "siste test mislyktes: {{when}}",
+      "notTested": "ikke testet ennå",
+      "organizationUrl": "Organisasjonens adresse",
+      "method": "Hvordan plattformen logger inn",
+      "methods": {
+        "service_principal": "Microsoft Entra-app (anbefales)",
+        "pat": "Personlig tilgangstoken"
+      },
+      "methodHints": {
+        "service_principal": "En appregistrering i Microsoft Entra-leieren deres, lagt til som bruker i organisasjonen med Basic-tilgang og tillatelse til å opprette arbeidselementer i de tilordnede prosjektene.",
+        "pat": "Bare hvis en Entra-app ikke er mulig: et token begrenset til denne organisasjonen med Work Items (lese og skrive). Microsoft begrenser bruken av tokener, så planlegg å gå over til en Entra-app."
+      },
+      "entraTenantId": "Katalog-ID (leier)",
+      "clientId": "Program-ID (klient)",
+      "clientSecret": "Klienthemmelighet",
+      "token": "Personlig tilgangstoken",
+      "secretHint": "Oppbevares i nøkkelhvelvet; vises aldri igjen.",
+      "secretKept": "En hemmelighet er lagret. La stå tomt for å beholde den.",
+      "save": "Lagre tilkoblingen",
+      "test": "Test tilkoblingen",
+      "testOk": "Tilkoblingen fungerer: {{count}} prosjekt(er) synlige.",
+      "disconnect": "Koble fra",
+      "saved": "Tilkoblingen er lagret. Test den for å kontrollere påloggingen.",
+      "disconnected": "Koblet fra. Hemmeligheten er slettet; prosjekttilordningene beholdes."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Hvor elementene havner i {{tool}}",
+      "intro": "Velg hvor prosjektets godkjente epicer, funksjoner og brukerhistorier havner i {{tool}}, og hvilke av verktøyets felter og prioriteter som inneholder hver verdi.",
+      "notConnected": "Bedriften din har ikke koblet til {{tool}} ennå. En bedriftsadministrator gjør det i bedriftsinnstillingene.",
+      "organization": "Adresse: {{url}}",
+      "current": "Tilordnet {{project}}.",
+      "area": "Område",
+      "process": "Prosess: {{name}}.",
+      "processHints": {
+        "agile": "Den ferdige Agile-tilordningen er fylt ut: historier blir User Stories.",
+        "scrum": "Den ferdige Scrum-tilordningen er fylt ut: historier blir Product Backlog Items.",
+        "custom": "Dette er en tilpasset prosess: kontroller hver type og hvert felt før du lagrer."
+      },
+      "caption": "Sakstype for hver fase og felt i {{tool}} for hver verdi",
+      "field": "Verdi",
+      "owner": "Hvem som bestemmer",
+      "notSynced": "Synkroniseres ikke",
+      "ownershipNote": "For hver verdi er det én side som bestemmer. Plattformen endrer aldri verdier som {{tool}} bestemmer over; en endring i {{tool}} av en verdi plattformen bestemmer over, kommer tilbake som et forslag til en ny versjon for godkjenning.",
+      "save": "Lagre tilordning",
+      "remove": "Fjern tilordning",
+      "saved": "Tilordningen er lagret.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Sakstypen finnes ikke i prosjektet.",
+        "FIELD_NOT_FOUND": "Finnes ikke på denne sakstypen: synkroniseres ikke.",
+        "FIELD_REQUIRED": "Nødvendig for synkroniseringen.",
+        "FIELD_TWICE": "Allerede brukt for en annen verdi.",
+        "NOT_MAPPED": "Synkroniseres ikke.",
+        "PRIORITY_NOT_FOUND": "Velg en av prosjektets prioriteter.",
+        "AREA_NOT_FOUND": "Området finnes ikke i prosjektet.",
+        "WRONG_LEVEL": "Typen er ikke på riktig nivå: en funksjon hører hjemme ett nivå under epicen, en historie ett under funksjonen, en oppgave ett under historien sin og en feil på historiens nivå.",
+        "FIELDS_UNFILLED": "Typen krever felter plattformen ikke kan fylle ut: {{names}}. Be {{tool}}-administratoren deres om å gjøre dem valgfrie eller gi dem en standardverdi, eller velg en annen type.",
+        "BOARD_NOT_FOUND": "Tavlen er lukket eller finnes ikke lenger. Velg en annen, eller ingen."
+      },
+      "taskType": "Utviklingsplanens oppgaver blir",
+      "noTasks": "Sendes ikke",
+      "taskTypeHint": "Når en utviklingsplan er godkjent, havner hver oppgave på tavlen under historien sin.",
+      "bugType": "QA-feil blir",
+      "noBugs": "Sendes ikke",
+      "bugTypeHint": "Når en QA-validering lagres, havner hver feil på tavlen, under historien til testtilfellet eller koblet til den.",
+      "noTool": "Prosjektet har ikke noe verktøy ennå, og bedriften din har ikke koblet til noe.",
+      "currentProcess": "Tilordnet {{project}}, område {{area}} (prosess {{process}}).",
+      "toolProject": "{{tool}}-prosjekt",
+      "toolField": "{{tool}}-felt",
+      "gone": "{{name}} (ikke i prosjektet)",
+      "priorities": "Prioriteter",
+      "prioritiesHint": "Hvilken prioritet i {{tool}} hver av plattformens fire prioriteter blir.",
+      "checking": "Kontrollerer tilordningen…",
+      "problemCount": "{{count}} problem(er) å løse før du lagrer. De er markert ovenfor.",
+      "noProblems": "Ingen problemer funnet: du kan lagre.",
+      "asLabel": "En etikett på funksjonene",
+      "noType": "Velg en sakstype",
+      "inDescription": "I beskrivelsen",
+      "repository": "Repositorium",
+      "board": "Prosjekttavle (valgfri)",
+      "noBoard": "Ingen tavle",
+      "boardHint": "Sakene legges også på tavlen hvis du velger en.",
+      "noBoards": "Organisasjonen deres har ingen åpen prosjekttavle. Det fungerer uten.",
+      "boardsUnreadable": "Prosjekttavler kan ikke leses: tillatelsen mangler, eller det er en personlig konto. Det fungerer uten tavle.",
+      "currentBoard": "Tilordnet {{project}}, på tavlen {{board}}.",
+      "public": "Repositoriet er offentlig: alle på internett kan lese issues som sendes dit. Velg et privat, med mindre det er dette du ønsker."
+    },
+    "owners": {
+      "platform": "Plattform"
+    },
+    "fields": {
+      "title": "Tittel",
+      "description": "Beskrivelse",
+      "acceptance_criteria": "Akseptansekriterier",
+      "priority": "Prioritet",
+      "business_value": "Forretningsverdi",
+      "state": "Status på tavlen",
+      "sprint": "Sprint",
+      "assignee": "Tildelt",
+      "effort": "Innsats",
+      "remaining_work": "Gjenstående arbeid"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Sender til {{tool}}…",
+      "failed": "Ikke sendt til {{tool}}: se synkroniseringsstatus"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Hva teamets tavle sier. {{tool}} bestemmer over disse dataene; plattformens status ovenfor handler om godkjenning.",
+      "state": "Status på tavlen",
+      "sprint": "Sprint",
+      "assignee": "Tildelt",
+      "effort": "Innsats",
+      "remaining": "Gjenstående arbeid",
+      "sent": "Versjon {{version}} sendt",
+      "read": "lest: {{when}}",
+      "missing": "Saken {{id}} finnes ikke lenger i {{tool}} (slettet eller flyttet).",
+      "notSent": "Ikke i {{tool}} ennå: det sendes dit når det er godkjent.",
+      "linkIntro": "Har arbeidet allerede startet i {{tool}}? Koble til saken i stedet for å opprette en til. Det godkjente innholdet erstatter da tittelen og beskrivelsen; {{tool}} beholder den gamle teksten i historikken.",
+      "link": "Koble til",
+      "proposalTitle": "Endret i {{tool}}",
+      "proposalIntro": "{{name}} endret godkjent tekst i versjon {{version}} i {{tool}}. Den godkjente versjonen er ikke endret.",
+      "field": "Felt",
+      "approvedValue": "Godkjent",
+      "applyNote": "Start en ny versjon: tittel, prioritet og forretningsverdi kopieres til et nytt utkast, som må godkjennes; kopier selv eventuelle tekstendringer til riktige felter. Eller behold den godkjente teksten: den gjenopprettes i {{tool}}.",
+      "apply": "Start en ny versjon fra endringen",
+      "keep": "Behold den godkjente teksten",
+      "ownerDecides": "Elementets eier bestemmer hva som skal gjøres.",
+      "ticketId": "Sakens nummer eller nøkkel",
+      "toolValue": "Nå i {{tool}}",
+      "asLabel": "I dette prosjektet har en epic ingen egen sak i {{tool}}: koden er en etikett på sakene til funksjonene."
+    },
+    "tasks": {
+      "intro": "Planens oppgaver på tavlen i {{tool}}. {{tool}} bestemmer over status, tildelt person og gjenstående arbeid.",
+      "task": "Oppgave",
+      "removed": "Fjernet",
+      "missing": "Ikke funnet",
+      "none": "Oppgavene havner på tavlen når planen er godkjent.",
+      "sending": "Sender oppgavene til {{tool}}…",
+      "failed": "Oppgavene kunne ikke sendes.",
+      "planIntro": "Oppgavene i utviklingsplanen {{code}} på tavlen i {{tool}}. {{tool}} bestemmer over status, tildelt person og gjenstående arbeid.",
+      "ticket": "Sak"
+    },
+    "defects": {
+      "intro": "Kjøringens feil som bugs på tavlen i {{tool}}, under historien til hvert testtilfelle. {{tool}} bestemmer over status og tildelt person; en bug som lukkes der, regnes som rettet.",
+      "defect": "Feil",
+      "fixed": "Rettet på tavlen",
+      "none": "Hver feil havner på tavlen som en bug når den har en tittel og er lagret.",
+      "sending": "Sender feilene til {{tool}}…",
+      "failed": "Feilene kunne ikke sendes."
+    }
+  },
+  "sync": {
+    "link": "Synkroniseringsstatus",
+    "title": "Synkronisering med prosjektverktøyet og GitHub",
+    "back": "Tilbake til prosjektverktøyet",
+    "intro": "Hver sending til prosjektverktøyet eller GitHub, og hver lesing fra prosjektverktøyet, kjører i bakgrunnen og gjentas av seg selv når tjenesten er opptatt eller ikke kan nås. Det som trenger deg, vises her.",
+    "filter": "Vis",
+    "all": "Alt",
+    "none": "Ingenting å vise.",
+    "refresh": "Oppdater",
+    "counts": "{{failed}} mislykket, {{waiting}} venter, {{done}} utført",
+    "status": {
+      "queued": "Venter",
+      "running": "Kjører",
+      "succeeded": "Utført",
+      "failed": "Ikke bestått",
+      "resolved": "Løst manuelt"
+    },
+    "kind": {
+      "push_item": "Send til {{tool}}",
+      "pull_changes": "Les fra {{tool}}",
+      "link_item": "Koble til en sak",
+      "publish_github": "Publiser på GitHub",
+      "publish_prompts": "Publiser AI-instruksjonene på GitHub",
+      "scan_code": "Søk etter kode på GitHub",
+      "push_tasks": "Send utviklingsplanens oppgaver til {{tool}}",
+      "push_defects": "Send QA-feilene til {{tool}}",
+      "tag_release": "Merk de lanserte elementene i {{tool}}"
+    },
+    "whole": "Hele prosjektet",
+    "attempts": "Forsøk {{n}} av {{max}}",
+    "nextTry": "Neste forsøk: {{when}}",
+    "startedBy": "Startet av {{name}}",
+    "what": "Hva som mislyktes",
+    "fix": "Hvordan det løses",
+    "retry": "Prøv igjen",
+    "markFixed": "Marker som løst",
+    "note": "Hva du gjorde",
+    "notePlaceholder": "For eksempel: jeg opprettet sak 1234 manuelt",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "resolvedBy": "Løst av {{name}}: {{note}}",
+    "retried": "Tilbake i køen.",
+    "resolved": "Markert som løst.",
+    "code": {
+      "NOT_CONNECTED": "Bedriften er ikke koblet til {{tool}}.",
+      "SECRET_MISSING": "Hemmeligheten for {{tool}} mangler.",
+      "SECRET_STORE_NOT_CONFIGURED": "Lageret for hemmeligheter er ikke konfigurert.",
+      "NOT_MAPPED": "Prosjektet er ikke tilordnet noe prosjekt i verktøyet sitt.",
+      "MAPPING_INVALID": "Tilordningen passer ikke lenger med {{tool}}.",
+      "NO_HANDLER": "Denne typen synkronisering er ikke tilgjengelig ennå.",
+      "INTERNAL": "Noe gikk galt i plattformen.",
+      "other": "Synkroniseringen mislyktes.",
+      "PARENT_NOT_SENT": "Det overordnede elementet har ikke nådd {{tool}} ennå.",
+      "NO_ITEM": "Elementet sendes ikke lenger til {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub godtok ikke plattformens app.",
+      "GITHUB_NO_ACCESS": "GitHub-appen har ikke lov til å skrive til repositoriet eller branchen.",
+      "GITHUB_NOT_FOUND": "GitHub fant ikke repositoriet, branchen eller issuen.",
+      "GITHUB_UNREACHABLE": "GitHub kunne ikke nås.",
+      "GITHUB_ERROR": "GitHub var opptatt eller hadde et problem.",
+      "GITHUB_REJECTED": "GitHub avviste endringen.",
+      "GITHUB_NOT_CONNECTED": "Bedriften er ikke koblet til GitHub.",
+      "GITHUB_NOT_CONFIGURED": "GitHub-appen er ikke konfigurert for plattformen.",
+      "GITHUB_NOT_MAPPED": "Prosjektet har ikke noe GitHub-repositorium.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Prosjektets repositorium er ikke lenger et av dem bedriften har valgt.",
+      "TASKS_NOT_MAPPED": "Prosjektet sender ikke utviklingsplanens oppgaver.",
+      "BUGS_NOT_MAPPED": "Prosjektet sender ikke QA-feil.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} godtok ikke plattformens pålogging.",
+      "TOOL_NO_ACCESS": "Plattformens konto har ikke lov til å gjøre dette i {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} fant ikke prosjektet eller saken.",
+      "TOOL_UNREACHABLE": "{{tool}} kunne ikke nås.",
+      "TOOL_ERROR": "{{tool}} var opptatt eller hadde et problem.",
+      "TOOL_REJECTED": "{{tool}} avviste endringen.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} trenger en ny autorisering fra en bedriftsadministrator.",
+      "JIRA_CHOOSE_SITE": "Nettstedet i {{tool}} er ikke valgt ennå."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Gi plattformens konto rollen Contributor i prosjektet i Azure DevOps (eller «Edit work items» for området), og klikk deretter på «Prøv igjen».",
+      "NOT_CONNECTED": "Be en bedriftsadministrator om å koble til {{tool}} i bedriftsinnstillingene, og klikk deretter på «Prøv igjen».",
+      "SECRET_MISSING": "Be en bedriftsadministrator om å skrive inn hemmeligheten på nytt i bedriftsinnstillingene, {{tool}}, og klikk deretter på «Prøv igjen».",
+      "SECRET_STORE_NOT_CONFIGURED": "Be plattformteamet om å konfigurere nøkkelhvelvet, og klikk deretter på «Prøv igjen».",
+      "NOT_MAPPED": "Angi på siden «Prosjektverktøy» hvor prosjektets elementer skal, og klikk deretter på «Prøv igjen».",
+      "MAPPING_INVALID": "Åpne hvor elementene havner på siden «Prosjektverktøy», rett det som er markert, lagre og klikk på «Prøv igjen».",
+      "NO_HANDLER": "Ingenting å gjøre ennå: marker som løst.",
+      "INTERNAL": "Klikk på «Prøv igjen». Hvis det mislykkes på nytt, forteller du plattformteamet når det skjedde.",
+      "other": "Klikk på «Prøv igjen». Hvis det mislykkes på nytt, gjør du endringen manuelt i {{tool}} og markerer som løst.",
+      "PARENT_NOT_SENT": "Se på synkroniseringen av det overordnede elementet nedenfor, og løs den først; klikk deretter på «Prøv igjen» på denne.",
+      "NO_ITEM": "Ingenting å gjøre: marker som løst.",
+      "GITHUB_SIGN_IN_FAILED": "Be plattformteamet om å kontrollere innstillingene for GitHub-appen, og klikk deretter på «Prøv igjen».",
+      "GITHUB_NO_ACCESS": "Be GitHub-administratoren deres om å godta tillatelsene plattformens app ber om for repositoriet, og klikk deretter på «Prøv igjen».",
+      "GITHUB_NOT_FOUND": "Hvis issuen er slettet eller flyttet, kobler du elementet til en annen fra siden for elementet. Ellers kontrollerer du repositoriet og branchen på prosjektets GitHub-side: en av dem kan ha fått nytt navn eller være slettet. Rett det, og klikk deretter på «Prøv igjen».",
+      "GITHUB_UNREACHABLE": "Prøver igjen av seg selv. Hvis det fortsetter å mislykkes, ser du på statussiden til GitHub og klikker på «Prøv igjen».",
+      "GITHUB_ERROR": "Prøver igjen av seg selv. Hvis det fortsetter å mislykkes, klikker du på «Prøv igjen» senere.",
+      "GITHUB_REJECTED": "Les meldingen. For et dokument er det ofte en beskyttet branch: la plattformens app skrive til branchen på GitHub, eller publiser gjennom pull requests. For en issue kontrollerer du prosjektets issuetyper på tilordningssiden. Klikk deretter på «Prøv igjen».",
+      "GITHUB_NOT_CONNECTED": "Be en bedriftsadministrator om å koble til GitHub i bedriftsinnstillingene, og klikk deretter på «Prøv igjen».",
+      "GITHUB_NOT_CONFIGURED": "Be plattformteamet om å konfigurere GitHub-appen, og klikk deretter på «Prøv igjen».",
+      "GITHUB_NOT_MAPPED": "Velg repositoriet på prosjektets GitHub-side, og klikk deretter på «Prøv igjen».",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Be en bedriftsadministrator om å velge repositoriet på nytt i bedriftsinnstillingene, eller velg et annet på prosjektets GitHub-side, og klikk deretter på «Prøv igjen».",
+      "TASKS_NOT_MAPPED": "Åpne hvor elementene havner på siden «Prosjektverktøy», velg en sakstype for utviklingsplanens oppgaver, og klikk deretter på «Prøv igjen».",
+      "TOOL_SIGN_IN_FAILED": "Be en bedriftsadministrator om å fornye påloggingen i bedriftsinnstillingene, {{tool}}, og klikk deretter på «Test» og «Prøv igjen».",
+      "TOOL_NOT_FOUND": "Kontroller hvor elementene havner i {{tool}}: prosjektet kan ha fått nytt navn, eller saken kan være slettet. Rett det, og klikk deretter på «Prøv igjen».",
+      "TOOL_UNREACHABLE": "Prøver igjen av seg selv. Hvis det fortsetter å mislykkes, kontrollerer du at {{tool}} er i drift, og klikker på «Prøv igjen».",
+      "TOOL_ERROR": "Prøver igjen av seg selv. Hvis det fortsetter å mislykkes, klikker du på «Prøv igjen» senere.",
+      "TOOL_REJECTED": "Les meldingen: ofte er det et obligatorisk felt eller en verdi {{tool}} ikke tillater. Rett tilordningen eller elementet og klikk på «Prøv igjen», eller gjør endringen manuelt i {{tool}} og marker som løst.",
+      "TOOL_NO_ACCESS": "La plattformens konto opprette og redigere saker i prosjektet i {{tool}}, og klikk deretter på «Prøv igjen».",
+      "BUGS_NOT_MAPPED": "Åpne hvor elementene havner på siden «Prosjektverktøy», velg en sakstype for QA-feilene, og klikk deretter på «Prøv igjen».",
+      "JIRA_APPROVAL_NEEDED": "Be en bedriftsadministrator om å autorisere {{tool}} på nytt i bedriftsinnstillingene. Etterpå sendes dette av seg selv.",
+      "JIRA_CHOOSE_SITE": "Be en bedriftsadministrator om å velge nettstedet i {{tool}} i bedriftsinnstillingene. Etterpå sendes dette av seg selv."
+    },
+    "jobs": "Synkroniseringshistorikk",
+    "backfill": {
+      "title": "Send elementer som ble godkjent før tilordningen",
+      "intro": "Epicer, funksjoner og historier som ble godkjent før prosjektet ble tilordnet, har ikke nådd verktøyet. Forhåndsvis hva som ville blitt sendt: elementer som allerede er der og er oppdatert, røres ikke, så å kjøre dette to ganger oppretter ingenting dobbelt.",
+      "preview": "Forhåndsvis",
+      "summary": "I {{project}}: {{create}} opprettes, {{update}} oppdateres, {{upToDate}} er oppdatert, {{waiting}} venter allerede.",
+      "item": "Element",
+      "version": "Godkjent versjon",
+      "action": "Hva som skjer",
+      "send": "Send {{count}} elementer",
+      "queued": "I kø. De sendes i bakgrunnen, epicer først.",
+      "actions": {
+        "create": "Opprettes",
+        "update": "Oppdateres",
+        "up_to_date": "Oppdatert",
+        "waiting": "Venter allerede"
+      }
+    },
+    "toolChanged": "prosjektet byttet til et annet verktøy"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Installer plattformens GitHub-app i organisasjonen deres, så godkjente dokumenter kan publiseres i repositoriene deres. Gi appen bare repositoriene den trenger på GitHub; velg her hvilke av dem plattformen kan bruke.",
+      "notConfigured": "GitHub-appen er ikke konfigurert for plattformen ennå. Spør plattformteamet.",
+      "status": {
+        "active": "Tilkoblet",
+        "disconnected": "Ikke tilkoblet"
+      },
+      "account": "Organisasjon: {{account}}",
+      "selection": {
+        "all": "Appen kan nå alle repositoriene i organisasjonen. Vurder å begrense dette på GitHub.",
+        "selected": "Appen kan bare nå repositoriene som er valgt på GitHub."
+      },
+      "lastTestOk": "siste test var vellykket: {{when}}",
+      "lastTestFailed": "siste test mislyktes: {{when}}",
+      "notTested": "ikke testet ennå",
+      "install": "Installer på GitHub",
+      "reinstall": "Installer på nytt eller bytt organisasjon",
+      "manage": "Administrer appen på GitHub",
+      "repositories": "Repositorier plattformen kan bruke",
+      "repositoriesHint": "Prosjektadministratorer ser bare disse. De andre forblir usynlige for plattformen.",
+      "noRepositories": "Appen har ikke tilgang til noe repositorium ennå. Legg til noen på GitHub, og last deretter inn på nytt.",
+      "missing": "Valgt tidligere, men kan ikke lenger nås: {{names}}",
+      "private": "privat",
+      "saveRepositories": "Lagre repositorier",
+      "repositoriesSaved": "Repositoriene er lagret.",
+      "test": "Test tilkoblingen",
+      "testOk": "Tilkoblingen fungerer: {{visible}} repositorium(er) synlige, {{chosen}} valgt.",
+      "disconnect": "Koble fra",
+      "disconnected": "Koblet fra. Prosjektmappene beholdes. Bruk «Administrer appen på GitHub» for å fjerne appen fra organisasjonen deres.",
+      "installing": "Fullfører GitHub-installasjonen…",
+      "installed": "GitHub er koblet til. Velg nå repositoriene plattformen kan bruke.",
+      "requested": "Installasjonen er sendt til en eier av organisasjonen for autorisering. Kom tilbake når eieren har autorisert den.",
+      "back": "Tilbake til innstillingene",
+      "method": "Hvordan godkjente filer kommer inn i repositoriet",
+      "methods": {
+        "pull_request": "Gjennom en pull request (anbefales)",
+        "direct": "Direkte på prosjektets branch"
+      },
+      "methodHints": {
+        "pull_request": "Hver godkjent versjon åpner eller oppdaterer en pull request; en person merger den, så reglene og gjennomgangene i repositoriet gjelder.",
+        "direct": "Hver godkjent versjon committes direkte på prosjektets branch. Bruk det bare der appen har lov til å skrive til branchen."
+      },
+      "methodSaved": "Publiseringsmåten er lagret."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Bruk GitHub som verktøyet der teamene deres planlegger arbeidet: godkjente epicer, funksjoner og brukerhistorier blir issues i repositoriene som er valgt ovenfor. Det er adskilt fra publiseringen av dokumenter.",
+      "connectFirst": "Koble til GitHub først, i delen ovenfor.",
+      "on": "På",
+      "off": "Av",
+      "withBoards": "issues og prosjekttavler autorisert",
+      "withoutBoards": "issues autorisert, prosjekttavler ikke tilgjengelige",
+      "takenBack": "GitHub melder at tillatelsen for issues ikke lenger er autorisert. Ingenting er gått tapt: godta den på nytt, og kontroller deretter.",
+      "how": "Slik slår du det på",
+      "step1": "På GitHub godtar en eier av organisasjonen deres de nye tillatelsene: Issues, og Projects for tavlene. GitHub varsler eierne og viser forespørselen på siden til appen.",
+      "step2": "Kom tilbake hit og kontroller.",
+      "nothingElse": "Til de er godtatt, fortsetter publiseringen av dokumenter og kodekoblingene som før. Tavler kan bare brukes med en organisasjon, ikke med en personlig konto.",
+      "open": "Åpne appen på GitHub",
+      "turnOn": "Kontroller og slå på",
+      "check": "Kontroller tillatelsene",
+      "turnOff": "Slå av",
+      "turnedOn": "GitHub Issues er slått på. Hvert prosjekt kan nå velge det som verktøyet sitt.",
+      "checked": "Tillatelsene er på plass.",
+      "turnedOff": "GitHub Issues er slått av. Prosjektenes innstillinger beholdes.",
+      "notApproved": "Tillatelsen for issues er ikke autorisert på GitHub ennå. Be en eier av organisasjonen deres om å godta den, og kontroller deretter på nytt."
+    },
+    "mapping": {
+      "link": "GitHub-repositorium",
+      "back": "Tilbake til prosjektet",
+      "title": "GitHub-repositorium",
+      "intro": "Velg hvor prosjektets godkjente dokumenter publiseres: et repositorium og en mappe, med en undermappe per fase.",
+      "notConnected": "GitHub er ikke koblet til ennå. En bedriftsadministrator kobler det til i Innstillinger.",
+      "noRepositories": "Ingen repositorier er tilgjengelige ennå. En bedriftsadministrator velger dem i Innstillinger.",
+      "current": "Dokumentene havner i {{repository}}, branch {{branch}}, mappe {{folder}}.",
+      "open": "Åpne på GitHub",
+      "repository": "Repositorium",
+      "branch": "Branch",
+      "branchHint": "Tom: standardbranchen i repositoriet.",
+      "folder": "Mappe",
+      "folderHint": "Tom: {{folder}}",
+      "stages": "Mappene til fasene",
+      "save": "Lagre",
+      "saved": "Lagret.",
+      "remove": "Fjern",
+      "publishPrompts": "Publiser også AI-instruksjonene",
+      "publishPromptsHint": "Plattformens hovedinstruksjoner havner i prosjektmappen (ai-prompts), og filene for kodeverktøy som lages fra dem, havner i .github, der GitHub Copilot leser dem.",
+      "publishing": "Publisering",
+      "publishingIntro": "Hver godkjent versjon publiseres når den godkjennes. Elementer som ble godkjent før prosjektet hadde et repositorium, kan publiseres nå.",
+      "publishAll": "Publiser de godkjente elementene",
+      "publishAllDone": "{{queued}} element(er) i kø for publisering; {{upToDate}} allerede oppdatert.",
+      "publishPromptsNow": "Publiser AI-instruksjonene nå",
+      "promptsQueued": "AI-instruksjonene er satt i kø for publisering.",
+      "promptsPublishedAt": "AI-instruksjonene ble sist publisert: {{when}}.",
+      "syncStatus": "Synkroniseringsstatus"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Den godkjente versjonen {{version}} er publisert som {{path}}.",
+      "openFile": "Åpne filen",
+      "pull": {
+        "open": "Venter på merge i pull request #{{number}}.",
+        "merged": "Merget med pull request #{{number}}.",
+        "closed": "Pull request #{{number}} ble lukket uten merge."
+      },
+      "openPull": "Åpne pull requesten",
+      "direct": "Committet direkte på prosjektets branch.",
+      "when": "Publisert: {{when}}.",
+      "notApproved": "Havner i {{repository}} når en versjon godkjennes. Utkast publiseres aldri.",
+      "notYet": "Ikke publisert i {{repository}} ennå.",
+      "failed": "Publiseringen mislyktes.",
+      "askAdmin": "En prosjektadministrator kan prøve igjen.",
+      "retrying": "Publiseringen prøver igjen av seg selv.",
+      "queued": "Publiserer…",
+      "release": "Releaseutkastet {{tag}} venter på GitHub på at en person skal publisere det.",
+      "openRelease": "Åpne releaseutkastet"
+    },
+    "code": {
+      "title": "Koderepositorier",
+      "intro": "Med noen minutters mellomrom leter plattformen i {{repository}} og i repositoriene som er krysset av her, etter brancher og pull requests som nevner koden til et element.",
+      "legend": "Repositorier med prosjektets kode",
+      "save": "Lagre koderepositorier",
+      "saved": "Koderepositoriene er lagret. Plattformen leter etter kode nå.",
+      "scanned": "Søk på GitHub: {{linked}} nye koblinger, {{updated}} endret."
+    }
+  },
+  "code": {
+    "title": "Kode",
+    "intro": "Brancher og pull requests med {{code}} i navnet eller tittelen kobles her, fra {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Brancher",
+    "state": {
+      "open": "Åpen",
+      "merged": "Merget",
+      "closed": "Lukket",
+      "active": "Aktiv",
+      "deleted": "Slettet"
+    },
+    "source": {
+      "auto": "Funnet via koden",
+      "manual": "Koblet manuelt",
+      "issue": "Koblet til issuen på GitHub"
+    },
+    "since": "siden {{when}}",
+    "none": "Ingen kode koblet ennå. Ha elementets kode i et branchnavn eller i tittelen på en pull request, for eksempel feature/{{code}}-sign-up.",
+    "scan": "Søk på GitHub nå",
+    "scannedAt": "Siste søk: {{when}}",
+    "found": "Nye kodekoblinger funnet.",
+    "nothingNew": "Ingenting nytt funnet.",
+    "linkIntro": "Eller lim inn adressen til en pull request eller branch:",
+    "url": "Adresse til pull request eller branch",
+    "link": "Koble til",
+    "remove": "Fjern",
+    "removeLabel": "Fjern koblingen til {{name}}",
+    "ci": {
+      "passed": "CI bestått",
+      "failed": "CI mislykket",
+      "running": "CI kjører",
+      "none": "Ingen CI-kontroller",
+      "unknown": "CI ikke lest ennå"
+    }
+  },
+  "tools": {
+    "title": "Prosjektverktøy",
+    "intro": "Godkjente elementer havner i verktøyet teamene deres arbeider i. Koble det til her; hvert prosjekt velger deretter ett tilkoblet verktøy.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "prosjektverktøyet",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Tilkoblet",
+      "needs_attention": "Trenger oppmerksomhet",
+      "not_connected": "Ikke tilkoblet"
+    },
+    "notAvailable": "Ikke tilgjengelig ennå",
+    "connect": "Koble til {{tool}}",
+    "manage": "Administrer {{tool}}",
+    "project": {
+      "link": "Prosjektverktøy",
+      "back": "Tilbake til prosjektet",
+      "backToTool": "Tilbake til prosjektverktøyet",
+      "title": "Prosjektverktøy",
+      "intro": "Velg hvor prosjektets godkjente elementer skal. Et prosjekt sender til ett verktøy.",
+      "choices": "Verktøy for prosjektet",
+      "none": "Ingen: godkjente elementer blir i plattformen",
+      "notConnected": "Bedriften din har ikke koblet til dette verktøyet ennå. En bedriftsadministrator gjør det i bedriftsinnstillingene.",
+      "needsAttention": "Tilkoblingen har et problem. En bedriftsadministrator kan teste den i bedriftsinnstillingene.",
+      "noTools": "Bedriften din har ikke koblet til noe prosjektverktøy ennå. En bedriftsadministrator gjør det i bedriftsinnstillingene.",
+      "tickets": "Saker der: {{count}}",
+      "save": "Lagre",
+      "saved": "Prosjektverktøyet er lagret.",
+      "setup": "Konfigurer {{tool}}",
+      "needsSetup": "Ingenting sendes ennå: angi hvor elementene havner i {{tool}}.",
+      "manage": "Endre hvor elementene havner i {{tool}}",
+      "sync": "Synkroniseringsstatus",
+      "confirmTitle": "Slutte å sende til {{tool}}?",
+      "confirm": "Prosjektet har {{count}} sak(er) i {{tool}}. De blir værende der, og lenkene til dem er fortsatt synlige her. Plattformen slutter å oppdatere dem og å lese fremdriften, og det som venter på å bli sendt, stoppes.",
+      "confirmYes": "Bytt verktøy",
+      "confirmNo": "Behold {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Koble til bedriftens Jira Cloud-nettsted, så godkjente elementer kan havne i prosjektene teamene deres arbeider i. Du autoriserer plattformens app på Atlassians egen side: ikke noe passord eller token skrives inn her.",
+      "account": "Plattformen handler i Jira med rettighetene til personen som autoriserer. Bruk en konto som er opprettet for dette, og som kan opprette saker i prosjektene du vil tilordne.",
+      "notConfigured": "Jira-appen er ikke konfigurert for plattformen ennå. Spør plattformteamet.",
+      "status": {
+        "active": "Tilkoblet",
+        "disconnected": "Ikke tilkoblet",
+        "attention": "Trenger oppmerksomhet"
+      },
+      "site": "Nettsted: {{name}} ({{url}})",
+      "approvalNeeded": "Jira godtar ikke lenger autoriseringen bedriften din ga. Autoriser tilkoblingen på nytt: det som venter på å bli sendt, er beholdt og sendes av seg selv etterpå.",
+      "chooseSite": "Autoriseringen din omfatter flere Jira-nettsteder. Velg det teamene deres arbeider i.",
+      "siteLabel": "Jira-nettsted",
+      "saveSite": "Bruk dette nettstedet",
+      "siteSaved": "Jira-nettstedet er lagret.",
+      "connect": "Koble til Jira",
+      "approveAgain": "Autoriser på nytt",
+      "finishing": "Fullfører tilkoblingen…",
+      "connected": "Jira er koblet til. En prosjektadministrator kan nå tilordne et prosjekt til et Jira-prosjekt.",
+      "lastTestOk": "siste test var vellykket: {{when}}",
+      "lastTestFailed": "siste test mislyktes: {{when}}",
+      "test": "Test tilkoblingen",
+      "testOk": "Tilkoblingen fungerer: {{count}} prosjekt(er) synlige.",
+      "disconnect": "Koble fra",
+      "disconnected": "Koblet fra. Nøklene er slettet; prosjekttilordninger og koblinger beholdes. Vil du også trekke tilbake autoriseringen, fjerner du appen blant de tilkoblede appene for Atlassian-kontoen som autoriserte den.",
+      "usage": "Kall til Jira: {{hour}} denne timen ({{points}} poeng av Jiras timekvote), {{day}} de siste 24 timene.",
+      "usageRefused": "Antall ganger Jira ba plattformen vente de siste 24 timene: {{count}}. Sendingene fortsetter av seg selv etterpå."
+    }
+  }
+}

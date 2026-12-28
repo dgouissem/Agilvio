@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Läser in",
+    "cancel": "Avbryt",
+    "save": "Spara",
+    "reload": "Läs in igen",
+    "close": "Stäng"
+  },
+  "errors": {
+    "loadFailed": "Något gick fel när företagets data skulle läsas in. Försök igen eller byt företag.",
+    "NETWORK": "Det går inte att nå servern. Kontrollera din anslutning och försök igen.",
+    "UNKNOWN": "Något gick fel. Försök igen.",
+    "NOT_FOUND": "Projektet finns inte, eller så är du inte medlem i det.",
+    "FORBIDDEN": "Du har inte behörighet att göra detta.",
+    "TENANT_FORBIDDEN": "Du har inte åtkomst till det här företaget.",
+    "VALIDATION_FAILED": "Vissa fält är inte giltiga. Kontrollera dem och försök igen.",
+    "PROJECT_KEY_TAKEN": "Ett annat projekt använder redan den här nyckeln.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Projektadministratören måste vara en aktiv medlem i företaget.",
+    "NOT_IN_COMPANY": "Personen är inte en aktiv medlem i företaget.",
+    "LAST_PROJECT_ADMIN": "Ett projekt behöver minst en administratör. Utse någon annan först.",
+    "ALREADY_IN_COMPANY": "Personen finns redan i ditt företag (inbjuden, aktiv eller inaktiverad).",
+    "SIGN_IN_SERVICE_FAILED": "Inloggningstjänsten svarade inte. Inget har sparats. Försök igen om några minuter.",
+    "INVITATION_EMAIL_FAILED": "Personen har lagts till, men e-postmeddelandet kunde inte skickas. Använd ”Skicka e-posten igen”.",
+    "CANNOT_CHANGE_SELF": "Du kan inte inaktivera dig själv. Be en annan företagsadministratör.",
+    "STILL_INVITED": "Personen har inte accepterat inbjudan än.",
+    "NOT_INVITED": "Personen har redan accepterat inbjudan.",
+    "ACCOUNT_MISMATCH": "E-postadressen tillhör ett annat inloggningskonto. Kontakta plattformens support.",
+    "SSO_DOMAIN_NOT_ALLOWED": "E-postdomänen för ditt arbetskonto är inte tillåten för företagets Microsoft-inloggning. Fråga din företagsadministratör.",
+    "DOMAIN_TAKEN": "Domänen {{domain}} används redan av ett annat företag. Kontakta plattformens support om den är din.",
+    "ENTRA_SETUP_FAILED": "Inloggningstjänsten kunde inte konfigurera Microsoft-inloggningen. Kontrollera katalog-ID:t och försök igen. Inget har sparats.",
+    "ACCOUNT_LINK_REFUSED": "E-postadressen är redan kopplad till ett annat inloggningskonto. Kontakta plattformens support.",
+    "DRAFT_CHANGED": "Någon annan har sparat utkastet efter att du öppnade det. Läs in igen för att se ändringarna; dina egna osparade ändringar går förlorade.",
+    "NOT_AN_EDITOR": "Bara ägaren och medarbetarna kan ändra utkastet.",
+    "NOT_EDITABLE": "Den här versionen kan inte längre ändras.",
+    "FORM_NOT_AVAILABLE": "Den här typen av objekt kan inte skapas än.",
+    "UNKNOWN_LIST": "Listan finns inte.",
+    "FILE_TOO_LARGE": "Filen är större än 25 MB. Dela en länk i stället.",
+    "FILE_MISSING": "Välj en fil att ladda upp.",
+    "FILE_STORE_FAILED": "Filen kunde inte lagras. Försök igen om några minuter.",
+    "FILE_NOT_CLEAN": "Filen kan inte öppnas än: den har inte klarat genomsökningen efter skadlig kod.",
+    "MOVE_NOT_ALLOWED": "Steget är inte möjligt i objektets nuvarande status. Läs in igen för att se var det befinner sig.",
+    "OWNER_ONLY": "Bara objektets ägare kan göra detta.",
+    "CHECKS_FAILED": "Åtgärda de listade problemen innan du skickar in.",
+    "CHECKS_WARNINGS": "Läs varningarna och skicka sedan in ändå om du vill.",
+    "RESOLVE_THREAD_START": "Lös den första kommentaren i tråden.",
+    "NO_ELIGIBLE_APPROVER": "Ingen kan godkänna objektet än. Se ”Vilka som ombeds godkänna” nedan.",
+    "NO_APPROVAL_RULES": "Ditt företag har inga godkännanderegler än. Kontakta supporten.",
+    "STAGE_NEEDS_APPROVER": "Varje fas behöver minst en godkännare.",
+    "NOTHING_TO_PUBLISH": "Utkastet är likadant som reglerna som gäller: det finns inget att publicera.",
+    "NO_DRAFT": "Det finns inga opublicerade ändringar.",
+    "NOT_A_MEMBER": "Personen är inte en aktiv medlem i företaget.",
+    "NOT_AN_APPROVER": "Du har inte ombetts att godkänna den här versionen.",
+    "REASON_REQUIRED": "Ditt företag kräver ett skäl för det här beslutet.",
+    "NOT_OPEN_FOR_INPUT": "Granskare kan bara bjudas in medan objektet skrivs eller granskas.",
+    "CANNOT_INVITE_SELF": "Du kan inte bjuda in dig själv.",
+    "CANNOT_COMMENT": "Personens roll ger inte rätt att kommentera i den här fasen.",
+    "ALREADY_INVITED": "Personen är redan inbjuden.",
+    "NO_PARENT_STAGE": "Den här typen av objekt utgår inte från ett annat.",
+    "WRONG_PARENT_STAGE": "Objektet kan inte utgå från det objektet.",
+    "ALREADY_LINKED": "Objektet är redan kopplat till ett ärende.",
+    "RISK_ONLY": "Sannolikhet, konsekvens och åtgärd gäller bara risker.",
+    "SAME_ITEM": "Ett objekt kan inte kopplas till sig självt.",
+    "NO_APPROVED_VERSION": "Objektet har ingen godkänd version än. Avmarkera ”Endast godkända versioner” för att exportera den senaste versionen.",
+    "AI_OFF": "AI är avstängt för företaget. En företagsadministratör kan slå på det i Inställningar.",
+    "AI_OFF_FOR_PROJECT": "AI är avstängt för projektet.",
+    "AI_NOT_CONFIGURED": "Ingen AI-leverantör har konfigurerats för plattformen än.",
+    "AI_TERMS_NOT_ACCEPTED": "Läs och godta leverantörens gällande datavillkor först.",
+    "AI_REJECTED_KEY": "AI-leverantören godtog inte plattformens nyckel. Be plattformsteamet kontrollera den.",
+    "AI_RATE_LIMITED": "AI-leverantören är upptagen. Försök igen om en minut.",
+    "AI_TIMEOUT": "AI-leverantören svarade inte i tid. Försök igen.",
+    "AI_UNREACHABLE": "AI-leverantören kunde inte nås. Försök igen senare.",
+    "AI_PROVIDER_ERROR": "AI-leverantören kunde inte svara. Försök igen senare.",
+    "AI_LIMIT_REACHED": "Företagets AI-budget för månaden är slut, så AI är pausat till den 1:a nästa månad. En företagsadministratör kan höja gränsen i Inställningar.",
+    "AI_SERVICE_REFUSED": "AI-tjänsten kan inte utföra åtgärder i plattformen.",
+    "NO_APPROVED_PARENT": "AI skriver bara utkast utifrån godkända överordnade objekt. Koppla ett godkänt överordnat objekt först.",
+    "NOTHING_TO_DRAFT": "Alla textfält innehåller redan text. Välj ett fält som ska skrivas på nytt.",
+    "NOT_DRAFTABLE": "AI kan bara skriva utkast till textfält.",
+    "NOT_IMPROVABLE": "AI kan bara förbättra ett textfält.",
+    "AI_UNREADABLE_ANSWER": "AI svarade i en form som plattformen inte kunde använda. Försök igen.",
+    "AI_REFUSED": "AI-leverantören nekade den här förfrågan.",
+    "ALREADY_DECIDED": "Förslaget har redan avgjorts.",
+    "SUGGESTION_OUTDATED": "Objektet har fått en ny version sedan förslaget. Fråga igen.",
+    "NOT_IN_SUGGESTION": "Fältet ingår inte i det här förslaget.",
+    "UNKNOWN_FIELD": "Fältet finns inte i det här formuläret.",
+    "NO_OPEN_COMMENTS": "Det finns inga öppna kommentarer att sammanfatta.",
+    "FINDING_CLOSED": "Anmärkningen har redan avfärdats eller ersatts av en nyare kontroll.",
+    "SAME_LANGUAGE": "Objektet är redan på det språket.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Din roll kan inte använda det här överlämningssättet.",
+    "GITHUB_NOT_CONNECTED": "Ditt företag har inte anslutit GitHub än.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps godtog inte inloggningen. Kontrollera ID:n och hemligheten, och att appen är användare i organisationen.",
+    "ADO_NO_ACCESS": "Anslutningen har inte åtkomst till detta i Azure DevOps. Be din Azure DevOps-administratör att ge den.",
+    "ADO_NOT_FOUND": "Hittades inte i Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps kunde inte nås. Försök igen om en stund.",
+    "ADO_ERROR": "Azure DevOps svarade med ett fel. Försök igen om en stund.",
+    "NOT_CONNECTED": "Projektverktyget är inte anslutet.",
+    "SECRET_MISSING": "Den lagrade hemligheten hittades inte. Ange den på nytt i företagsinställningarna.",
+    "SECRET_STORE_NOT_CONFIGURED": "Nyckelvalvet är inte konfigurerat i den här installationen.",
+    "MAPPING_REQUIRED": "Processen är anpassad: mappa varje typ och varje fält först.",
+    "MAPPING_INVALID": "Mappningen har problem: se markeringarna i tabellen.",
+    "SYNC_NOT_FAILED": "Bara en misslyckad synkronisering kan köras om eller markeras som åtgärdad.",
+    "SYNC_ALREADY_WAITING": "Samma synkronisering väntar redan på att köras.",
+    "PROPOSAL_CLOSED": "Ändringen har redan hanterats.",
+    "NOT_A_DRAFT": "Öppna objektet på nytt först: ändringen hamnar då i ett nytt utkast.",
+    "STAGE_NOT_SYNCED": "Objekt i den här fasen skickas inte till projektverktyget.",
+    "GITHUB_NOT_CONFIGURED": "GitHub-appen har inte konfigurerats för plattformen än.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub godtog inte inloggningen. Försök installera igen.",
+    "GITHUB_NO_ACCESS": "GitHub-appen har inte åtkomst till detta.",
+    "GITHUB_NOT_FOUND": "Hittades inte på GitHub, eller så kan appen inte se det.",
+    "GITHUB_UNREACHABLE": "GitHub kunde inte nås. Försök igen senare.",
+    "GITHUB_ERROR": "GitHub svarade med ett fel. Försök igen senare.",
+    "GITHUB_BUSY": "GitHub är upptaget och ber om att få vänta. Försök igen om en stund.",
+    "GITHUB_STATE_INVALID": "Den här GitHub-installationen startades inte här av dig. Starta den på nytt från Inställningar.",
+    "GITHUB_STATE_EXPIRED": "Installationen tog för lång tid. Starta den på nytt från Inställningar.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Ditt GitHub-konto har inte åtkomst till den här installationen.",
+    "GITHUB_INSTALLATION_IN_USE": "Installationen används redan av ett annat företag. Installera appen i din egen organisation.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Appen kan inte nå ett av de valda repositoryna.",
+    "GITHUB_REPOSITORY_IN_USE": "Ett projekt använder fortfarande det här repositoryt. Flytta projektet först.",
+    "GITHUB_REPOSITORY_MISSING": "Appen kan inte längre nå ett av de valda repositoryna. Lägg till det igen på GitHub eller ta bort det här.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Repositoryt är inte ett av dem som företaget har valt.",
+    "GITHUB_ISSUES_OFF": "Det går inte att skapa issues i det här repositoryt. Slå på dem i dess inställningar på GitHub eller välj ett annat repository.",
+    "GITHUB_FOLDER_IN_USE": "Mappen, eller en mapp i eller ovanför den, används redan av ett annat projekt.",
+    "GITHUB_NOT_MAPPED": "Projektet har inget GitHub-repository än.",
+    "GITHUB_PROMPTS_OFF": "Publicering av AI-instruktionerna är avstängd för projektet.",
+    "GITHUB_REJECTED": "GitHub nekade ändringen.",
+    "CODE_LINK_URL_INVALID": "Detta är inte adressen till en pull request eller branch på GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub har inte den pull requesten eller branchen (eller så kan appen inte se den).",
+    "CODE_LINK_EXISTS": "Detta är redan kopplat till objektet.",
+    "APPROVAL_RULES_MISSING_STAGE": "Fasen har inga godkännanderegler än. Be en företagsadministratör att publicera godkännandereglerna.",
+    "LINK_NOT_SAVED": "Spara länken i formuläret innan du kontrollerar den.",
+    "NOT_A_TEST_STRATEGY": "Testfall kan bara föreslås för en teststrategi.",
+    "STORY_NOT_IN_FEATURE": "Berättelsen är inte en godkänd användarberättelse i funktionen.",
+    "NO_CRITERIA": "De godkända berättelserna har inga acceptanskriterier att skriva testfall för än.",
+    "NOT_A_TEST_RUN": "Bara en QA-validering kan sammanfattas på det här sättet.",
+    "NO_RESULTS": "Testkörningen har inga resultat än.",
+    "TOOL_NOT_AVAILABLE": "Verktyget kan inte anslutas än.",
+    "TOOL_NOT_CONNECTED": "Ditt företag har inte anslutit det här verktyget.",
+    "OTHER_TOOL_CHOSEN": "Projektet använder ett annat verktyg. Byt projektverktyg först.",
+    "CONFIRM_TOOL_CHANGE": "Projektet har ärenden i sitt nuvarande verktyg. Bekräfta bytet först.",
+    "TICKET_LINKED": "Ärendet är redan kopplat till ett annat objekt.",
+    "TICKET_NOT_FOUND": "Inget ärende hittades med det numret.",
+    "TICKET_WRONG_TYPE": "Ärendet är inte av den typ som är mappad till den här fasen.",
+    "TICKET_OTHER_PROJECT": "Ärendet finns i ett annat projekt i verktyget.",
+    "TOOL_PROJECT_NOT_FOUND": "Anslutningen kan inte se det projektet.",
+    "JIRA_NOT_CONFIGURED": "Jira-appen har inte konfigurerats för plattformen än.",
+    "JIRA_APPROVAL_NEEDED": "Jira behöver en ny auktorisering. En företagsadministratör ger den i företagsinställningarna.",
+    "JIRA_APPROVAL_REFUSED": "Auktoriseringen gavs inte på Atlassians sida. Börja om när du är redo.",
+    "JIRA_SIGN_IN_FAILED": "Jira godtog inte inloggningen. Anslut igen.",
+    "JIRA_NO_ACCESS": "Kontot som auktoriserade anslutningen har inte åtkomst till detta i Jira.",
+    "JIRA_NOT_FOUND": "Hittades inte i Jira, eller så kan kontot som auktoriserade anslutningen inte se det.",
+    "JIRA_BUSY": "Jira är upptaget och ber om att få vänta. Försök igen om en stund.",
+    "JIRA_UNREACHABLE": "Jira kunde inte nås. Försök igen om en stund.",
+    "JIRA_ERROR": "Jira svarade med ett fel. Försök igen om en stund.",
+    "JIRA_NO_SITE": "Auktoriseringen omfattar ingen Jira-plats som plattformen kan använda. Auktorisera igen och välj en plats med Jira.",
+    "JIRA_CHOOSE_SITE": "En företagsadministratör måste först välja Jira-platsen i företagsinställningarna.",
+    "JIRA_SITE_IN_USE": "Det finns fortfarande projekt som är mappade till Jira-platsen som har använts hittills. Ta bort de mappningarna först eller auktorisera den platsen igen.",
+    "JIRA_STATE_INVALID": "Anslutningen startades inte här av dig, eller så har du bytt företag under tiden. Börja om.",
+    "JIRA_STATE_EXPIRED": "Auktoriseringen tog för lång tid. Börja om."
+  },
+  "shell": {
+    "company": "Företag",
+    "language": "Språk",
+    "signIn": "Logga in",
+    "signOut": "Logga ut",
+    "sections": "Avsnitt",
+    "projects": "Projekt",
+    "settings": "Företagsinställningar",
+    "audit": "Granskningslogg",
+    "people": "Personer",
+    "approvalRules": "Godkännanderegler",
+    "myWork": "Mitt arbete",
+    "search": "Sök",
+    "help": "Hjälp"
+  },
+  "welcome": {
+    "title": "Välkommen",
+    "body": "Logga in med ditt företagskonto för att se dina projekt.",
+    "unavailable": "Inloggningstjänsten kan inte nås just nu. Försök igen om några minuter.",
+    "workTitle": "Eller logga in med ditt arbetskonto",
+    "workEmail": "E-post på arbetet",
+    "workContinue": "Fortsätt",
+    "workUnknown": "Ditt företag använder inte Microsoft-inloggning här. Använd knappen ”Logga in” ovan."
+  },
+  "home": {
+    "projectsTitle": "Projekt för {{company}}",
+    "noProjects": "Inga projekt än. Din företagsadministratör kan skapa det första.",
+    "chooseCompany": "Välj ett företag i sidhuvudet för att se dess projekt.",
+    "noCompanyTitle": "Du tillhör inget företag än",
+    "noCompanyBody": "Be din företagsadministratör att bjuda in dig och logga sedan in igen.",
+    "noProjectsAdmin": "Inga projekt än. Skapa det första.",
+    "supportAccess": "Supportåtkomst: endast läsning, och varje sida du öppnar registreras i företagets granskningslogg.",
+    "notMember": "Inte medlem (visas eftersom du är företagsadministratör)"
+  },
+  "projects": {
+    "back": "Alla projekt",
+    "new": {
+      "button": "Nytt projekt",
+      "title": "Nytt projekt",
+      "name": "Projektnamn",
+      "key": "Nyckel",
+      "keyHint": "2 till 10 versaler eller siffror som börjar med en bokstav, till exempel MOB",
+      "projectAdmin": "Projektadministratör",
+      "projectAdminHint": "Hanterar projektets medlemmar och deras roller",
+      "create": "Skapa projekt"
+    },
+    "language": "Exportspråk",
+    "languageAuto": "Varje persons eget språk",
+    "languageSaved": "Sparat",
+    "languageHint": "Dokument exporteras på det här språket om inte personen väljer ett annat."
+  },
+  "members": {
+    "title": "Medlemmar",
+    "add": "Lägg till medlem",
+    "addTitle": "Lägg till en medlem",
+    "editTitle": "Roller för {{name}}",
+    "person": "Person",
+    "roles": "Roller",
+    "projectAdmin": "Projektadministratör",
+    "projectAdminHint": "Kan lägga till och ta bort medlemmar och ändra deras roller. Ger inga rättigheter till själva objekten.",
+    "noRole": "Ingen roll än",
+    "actions": "Åtgärder",
+    "edit": "Ändra roller",
+    "remove": "Ta bort"
+  },
+  "roles": {
+    "requester": {
+      "name": "Beställare",
+      "help": "Lämnar in verksamhetsbehov och följer dem"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Resultat, prioriteringar, omfattning och acceptans"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Finansierar arbetet; ansvarar för business caset"
+    },
+    "business_analyst": {
+      "name": "Verksamhetsanalytiker",
+      "help": "Funktionella krav, verksamhetsregler, användarberättelser"
+    },
+    "solution_architect": {
+      "name": "Lösningsarkitekt",
+      "help": "Arkitektur, integrationer, begränsningar"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Leveransansvarig",
+      "help": "Leder processen och bevakar hinder"
+    },
+    "ux_designer": {
+      "name": "UX/UI-designer",
+      "help": "Användarresor, wireframes, design"
+    },
+    "tech_lead": {
+      "name": "Teknisk ledare",
+      "help": "Implementeringssätt och standarder"
+    },
+    "developer": {
+      "name": "Utvecklare",
+      "help": "Implementerar och dokumenterar underlag"
+    },
+    "qa_engineer": {
+      "name": "QA-ingenjör",
+      "help": "Teststrategi, testfall, resultat"
+    },
+    "devops_engineer": {
+      "name": "DevOps-ingenjör",
+      "help": "Miljöer, pipelines, drift"
+    },
+    "stakeholder": {
+      "name": "Intressent / Granskare",
+      "help": "Ger återkoppling och dokumenterar beslut"
+    },
+    "release_owner": {
+      "name": "Releaseansvarig",
+      "help": "Förberedelse och avslut av releasen"
+    }
+  },
+  "languages": {
+    "en": "Engelska (Storbritannien)",
+    "en_US": "Engelska (USA)",
+    "zh_Hans": "Kinesiska (förenklad)",
+    "zh_Hant": "Kinesiska (traditionell)",
+    "cs": "Tjeckiska",
+    "da": "Danska",
+    "nl": "Nederländska",
+    "fi": "Finska",
+    "fr": "Franska",
+    "de": "Tyska",
+    "hu": "Ungerska",
+    "it": "Italienska",
+    "ja": "Japanska",
+    "ko": "Koreanska",
+    "nb": "Norska",
+    "pl": "Polska",
+    "pt_BR": "Portugisiska (Brasilien)",
+    "ru": "Ryska",
+    "es": "Spanska",
+    "sv": "Svenska",
+    "tr": "Turkiska",
+    "ar": "Arabiska"
+  },
+  "settings": {
+    "title": "Företagsinställningar",
+    "productName": "Produktnamn",
+    "productNameHint": "Visas i sidhuvudet och på webbläsarfliken för alla i ditt företag",
+    "logoUrl": "Logotyplänk",
+    "logoUrlHint": "En https-länk till bilden med er logotyp. Lämna tomt för ingen logotyp.",
+    "defaultLanguage": "Standardspråk",
+    "defaultLanguageHint": "Används för personer som inte har valt språk än",
+    "saved": "Inställningarna har sparats."
+  },
+  "audit": {
+    "title": "Granskningslogg",
+    "intro": "Varje ändring och varje nekat försök i ditt företag. Händelser kan aldrig ändras eller raderas.",
+    "person": "Person",
+    "anyone": "Vem som helst",
+    "recordType": "Post",
+    "anything": "Vilken post som helst",
+    "from": "Från",
+    "to": "Till",
+    "apply": "Använd filter",
+    "when": "När",
+    "what": "Vad som hände",
+    "record": "Post",
+    "system": "Plattformen (installationsskript)",
+    "empty": "Inga händelser matchar filtren.",
+    "more": "Visa fler",
+    "outcomes": {
+      "denied": "nekad",
+      "failure": "misslyckad",
+      "success": "klar"
+    },
+    "actions": {
+      "tenant_created": "Företag skapat",
+      "tenant_settings_changed": "Företagsinställningar ändrade",
+      "project_created": "Projekt skapat",
+      "project_member_added": "Medlem tillagd i ett projekt",
+      "project_member_changed": "En medlems roller ändrade",
+      "project_member_removed": "Medlem borttagen från ett projekt",
+      "permission_denied": "Åtgärd nekad",
+      "support_access_opened": "Supportåtkomst öppnad",
+      "support_access_closed": "Supportåtkomst stängd",
+      "support_view": "Sida visad av supporten",
+      "person_invited": "Person inbjuden",
+      "person_invitation_resent": "Inbjudan skickad igen",
+      "person_joined": "Personen accepterade inbjudan",
+      "person_deactivated": "Person inaktiverad",
+      "person_reactivated": "Person återaktiverad",
+      "sso_saved": "Microsoft-inloggning sparad",
+      "sso_removed": "Microsoft-inloggning frånkopplad",
+      "person_joined_via_sso": "Person gick med via Microsoft-inloggning",
+      "item_created": "Objekt skapat",
+      "item_draft_saved": "Utkast sparat",
+      "list_changed": "Företagslista ändrad",
+      "file_uploaded": "Fil uppladdad",
+      "file_opened": "Fil öppnad",
+      "item_submitted": "Objekt inskickat",
+      "item_withdrawn": "Objekt återkallat från granskning",
+      "item_approved": "Objekt godkänt",
+      "item_changes_requested": "Ändringar begärda",
+      "item_rejected": "Objekt avvisat",
+      "item_reopened": "Objekt öppnat på nytt",
+      "item_superseded": "Version ersatt",
+      "item_blocked": "Objekt markerat som blockerat",
+      "item_unblocked": "Blockering borttagen",
+      "comment_added": "Kommentar tillagd",
+      "comment_resolved": "Kommentar löst",
+      "comment_reopened": "Kommentar öppnad på nytt",
+      "approval_rules_draft_started": "Ändring av godkännanderegler påbörjad",
+      "approval_rules_stage_saved": "En fas i godkännandereglerna ändrad",
+      "approval_rules_stage_reset": "En fas i godkännandereglerna återställd till standard",
+      "approval_rules_stages_added": "Nya livscykelfaser tillagda i utkastet till godkännanderegler",
+      "approval_rules_published": "Nya godkännanderegler publicerade",
+      "approval_rules_draft_discarded": "Opublicerade godkännanderegler borttagna",
+      "review_decided": "Granskningsbeslut fattat",
+      "review_reviewer_invited": "Granskare inbjuden",
+      "record_created": "Risk, beroende eller beslut registrerat",
+      "record_updated": "Risk, beroende eller beslut ändrat",
+      "record_closed": "Risk, beroende eller beslut stängt",
+      "record_linked": "Risk, beroende eller beslut kopplat till ett objekt",
+      "record_unlinked": "Risk, beroende eller beslut bortkopplat från ett objekt",
+      "item_link_added": "Två objekt kopplade",
+      "item_link_removed": "Koppling mellan två objekt borttagen",
+      "export_created": "Objekt eller fas exporterad som Markdown",
+      "project_settings_changed": "Projektinställningar ändrade",
+      "tenant_ai_switched": "AI på- eller avslaget för företaget",
+      "project_ai_switched": "AI på- eller avslaget för ett projekt",
+      "tenant_ai_limit_changed": "Månadsgräns för AI ändrad",
+      "tenant_ai_style_changed": "Skrivstil för AI ändrad",
+      "ai_suggestion_decided": "AI-förslag avgjort",
+      "ai_finding_dismissed": "AI-anmärkning avfärdad",
+      "agent_handoff_created": "Överlämningspaket skapat",
+      "tenant_handoff_roles_changed": "Överlämningsroller ändrade",
+      "integration_connected": "{{tool}} anslutet",
+      "integration_updated": "Anslutningen till {{tool}} ändrad",
+      "integration_tested": "Anslutningen till {{tool}} testad",
+      "integration_disconnected": "{{tool}} frånkopplat",
+      "project_ado_mapped": "Projekt mappat till Azure DevOps",
+      "project_ado_unmapped": "Mappning till Azure DevOps borttagen",
+      "sync_job_failed": "Synkronisering misslyckades",
+      "sync_job_retried": "Synkronisering kördes om",
+      "sync_job_resolved": "Synkroniseringsfel åtgärdat för hand",
+      "item_sent_to_ado": "Skickat till Azure DevOps",
+      "item_updated_in_ado": "Uppdaterat i Azure DevOps",
+      "project_ado_backfill": "Godkända objekt skickade till Azure DevOps",
+      "ado_proposal_opened": "Godkänt innehåll redigerat i Azure DevOps",
+      "ado_proposal_applied": "Ny version påbörjad från en redigering i Azure DevOps",
+      "ado_proposal_kept_approved": "Godkänd text behållen trots en redigering i Azure DevOps",
+      "item_linked_to_ado": "Kopplat till ett arbetsobjekt i Azure DevOps",
+      "integration_repositories_chosen": "Repositoryn valda",
+      "project_github_mapped": "Projektets GitHub-mapp angiven",
+      "project_github_unmapped": "Projektets GitHub-mapp borttagen",
+      "integration_publish_method_changed": "Publiceringssätt på GitHub ändrat",
+      "item_published_to_github": "Publicerat på GitHub",
+      "project_prompts_published_to_github": "AI-instruktioner publicerade på GitHub",
+      "project_github_publish_all": "Godkända objekt köade till GitHub",
+      "item_code_linked": "Kod kopplad till ett objekt",
+      "item_code_unlinked": "Kodkoppling borttagen från ett objekt",
+      "project_code_repositories_changed": "Kodrepositoryn ändrade",
+      "project_read_from_ado": "Tavla läst från Azure DevOps",
+      "tenant_branch_pattern_changed": "Mönster för branchnamn ändrat",
+      "ado_task_removed": "Uppgift markerad som borttagen i Azure DevOps",
+      "plan_tasks_sent_to_ado": "Utvecklingsplanens uppgifter skickade till Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "QA-defekter skickade till Azure DevOps",
+      "release_items_marked": "Objekt markerade som släppta",
+      "release_github_draft_created": "Releaseutkast skapat på GitHub",
+      "release_tagged_in_ado": "Släppta objekt taggade i Azure DevOps",
+      "project_tool_chosen": "Projektverktyg ändrat",
+      "item_sent_to_tool": "Skickat till {{tool}}",
+      "item_updated_in_tool": "Uppdaterat i {{tool}}",
+      "item_linked_to_ticket": "Kopplat till ett ärende i {{tool}}",
+      "project_tool_mapped": "Projekt mappat till {{tool}}",
+      "project_tool_unmapped": "Mappning till {{tool}} borttagen",
+      "project_tool_backfill": "Godkända objekt skickade till {{tool}}",
+      "project_read_from_tool": "Tavla läst från {{tool}}",
+      "ticket_proposal_opened": "Godkänt innehåll redigerat i {{tool}}",
+      "ticket_proposal_applied": "Ny version påbörjad från en redigering i {{tool}}",
+      "ticket_proposal_kept_approved": "Godkänd text behållen trots en redigering i {{tool}}",
+      "task_ticket_removed": "Uppgift markerad som borttagen i {{tool}}",
+      "plan_tasks_sent_to_tool": "Utvecklingsplanens uppgifter skickade till {{tool}}",
+      "qa_validation_defects_sent_to_tool": "QA-defekter skickade till {{tool}}",
+      "release_tagged_in_tool": "Släppta objekt taggade i {{tool}}",
+      "integration_approval_needed": "{{tool}} behöver en ny auktorisering"
+    },
+    "recordTypes": {
+      "Tenant": "Företag",
+      "TenantSettings": "Företagsinställningar",
+      "Project": "Projekt",
+      "ProjectMembership": "Projektmedlemskap",
+      "SupportAccessGrant": "Supportåtkomst",
+      "Route": "Sida",
+      "TenantMembership": "Företagsmedlemskap",
+      "SsoConnection": "Microsoft-inloggning",
+      "Item": "Objekt",
+      "TenantList": "Företagslista",
+      "ItemFile": "Fil",
+      "Comment": "Kommentar",
+      "ApprovalRuleSet": "Godkännanderegler",
+      "ProjectRecord": "Risk, beroende eller beslut",
+      "Export": "Export",
+      "AiSuggestion": "AI-förslag",
+      "AiFinding": "AI-anmärkning",
+      "AgentHandoff": "Överlämningspaket",
+      "IntegrationConnection": "Integrationsanslutning",
+      "SyncJob": "Synkroniseringsjobb"
+    }
+  },
+  "people": {
+    "title": "Personer",
+    "intro": "Alla som kan använda plattformen i ditt företag. Inaktiverade personer förlorar åtkomsten direkt.",
+    "status": "Status",
+    "tenantAdmin": "Företagsadministratör",
+    "statuses": {
+      "invited": "Inbjuden",
+      "active": "Aktiv",
+      "deactivated": "Inaktiverad"
+    },
+    "resend": "Skicka e-posten igen",
+    "deactivate": "Inaktivera",
+    "reactivate": "Återaktivera",
+    "resent": "Inbjudan har skickats igen.",
+    "deactivated": "Inaktiverad. Personen kan inte längre använda ditt företags projekt.",
+    "reactivated": "Återaktiverad.",
+    "invite": {
+      "button": "Bjud in en person",
+      "title": "Bjud in en person",
+      "intro": "Personen får ett e-postmeddelande med en länk för att välja lösenord. Länken gäller i 7 dagar.",
+      "email": "E-post på arbetet",
+      "emailInvalid": "Ange en giltig e-postadress.",
+      "name": "Fullständigt namn",
+      "language": "E-postens språk",
+      "languageHint": "Också personens första språk i plattformen",
+      "tenantAdminHint": "Företagsadministratörer hanterar personer, projekt, inställningar och granskningsloggen.",
+      "send": "Skicka inbjudan",
+      "sent": "Inbjudan har skickats."
+    }
+  },
+  "sso": {
+    "title": "Microsoft-inloggning (Entra ID)",
+    "intro": "Låt personalen logga in med sitt Microsoft-arbetskonto. Alla med en e-postadress i era domäner går med i företaget som medlemmar, utan projektroller tills en projektadministratör lägger till dem.",
+    "status": "Status",
+    "connected": "anslutet för {{domains}}",
+    "notConnected": "inte anslutet",
+    "step1": "Registrera ett program i administrationscentret för Microsoft Entra (en enda klientorganisation).",
+    "step2": "Lägg till den här omdirigerings-URI:n för webben i programmet:",
+    "step3": "Skapa en klienthemlighet och kopiera sedan katalog-ID, program-ID och hemligheten nedan.",
+    "directoryId": "Katalog-ID (klientorganisation)",
+    "directoryIdHint": "På programmets översiktssida i Entra",
+    "clientId": "Program-ID (klient)",
+    "clientIdHint": "På programmets översiktssida i Entra",
+    "clientSecret": "Klienthemlighet",
+    "clientSecretHint": "Hemlighetens värde från Entra. Det visas aldrig igen här.",
+    "clientSecretKeep": "Lämna tomt för att behålla den nuvarande hemligheten.",
+    "domains": "E-postdomäner",
+    "domainsHint": "Företagets e-postdomäner, åtskilda med kommatecken. Allmänna domäner som gmail.com nekas.",
+    "connect": "Anslut",
+    "update": "Spara ändringar",
+    "remove": "Koppla från",
+    "saved": "Microsoft-inloggningen har sparats.",
+    "removed": "Microsoft-inloggningen är frånkopplad. Personalen använder nu plattformens lösenord."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Verksamhetsbehov",
+      "fields": {
+        "description": {
+          "label": "Beskrivning",
+          "help": "Vad som efterfrågas, i några meningar.",
+          "example": "Låta nya kunder öppna ett lönekonto i mobilappen, utan att besöka ett kontor."
+        },
+        "problem": {
+          "label": "Verksamhetsproblem eller möjlighet",
+          "help": "Varför det är viktigt nu. Minst 50 tecken: ”se bilaga” räcker inte.",
+          "example": "Kunder väntar i snitt 9 dagar på ett kontorsbesök; 30 % ger upp innan kontot är öppnat."
+        },
+        "current_situation": {
+          "label": "Nuläge",
+          "help": "Hur det fungerar i dag och vad det kostar.",
+          "example": "Konton öppnas på kontoret med pappersblanketter; varje öppning tar 45 minuter av en rådgivares tid."
+        },
+        "desired_outcome": {
+          "label": "Önskat resultat",
+          "help": "Vad som är sant när detta är klart. En siffra hjälper granskarna.",
+          "example": "80 % av de nya kontona öppnas i appen på under 10 minuter, före slutet av nästa år."
+        },
+        "success_measures": {
+          "label": "Framgångsmått",
+          "help": "En rad per mått.",
+          "columns": {
+            "measure": "Mått",
+            "today": "I dag",
+            "target": "Mål",
+            "by_when": "Senast"
+          },
+          "example": "Konton öppnade i appen | 0 % | 80 % | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Verksamhetsvärde och nytta",
+          "help": "Vad företaget vinner: pengar, tid, risk, kundnöjdhet.",
+          "example": "Cirka 20 000 sparade rådgivartimmar per år och färre förlorade kunder."
+        },
+        "benefit_types": {
+          "label": "Typ av nytta",
+          "help": "Välj alla typer av nytta som gäller."
+        },
+        "impacted_groups": {
+          "label": "Målanvändare eller berörda grupper",
+          "help": "Minst en grupp.",
+          "columns": {
+            "group": "Grupp",
+            "how_affected": "Hur de berörs",
+            "rough_size": "Ungefärlig storlek"
+          },
+          "example": "Nya privatkunder | Öppnar konto på egen hand | 40 000 per år"
+        },
+        "in_scope": {
+          "label": "Ingår",
+          "help": "Minst en post.",
+          "example": "Lönekonton för vuxna som bor i Frankrike"
+        },
+        "out_of_scope": {
+          "label": "Ingår inte",
+          "help": "Vad behovet inte omfattar, för att undvika överraskningar senare.",
+          "example": "Företagskonton"
+        },
+        "constraints": {
+          "label": "Begränsningar",
+          "help": "Gränser som lösningen måste hålla sig till: lag, budget, datum, system.",
+          "example": "Identitetskontroller måste följa reglerna mot penningtvätt"
+        },
+        "assumptions": {
+          "label": "Antaganden",
+          "help": "Vad du tar för givet men inte har kontrollerat än.",
+          "example": "De flesta kunder har en giltig id-handling och en telefon med kamera"
+        },
+        "urgency": {
+          "label": "Angelägenhet",
+          "help": "Hur snart det behövs. Hög eller kritisk kräver ett skäl."
+        },
+        "urgency_reason": {
+          "label": "Skäl till angelägenheten",
+          "help": "Behövs när angelägenheten är hög eller kritisk.",
+          "example": "En konkurrent lanserar samma tjänst i mars."
+        },
+        "requested_by": {
+          "label": "Önskad tidsgräns",
+          "help": "Datumet då verksamheten vill ha ett resultat."
+        },
+        "requester": {
+          "label": "Beställande intressent",
+          "help": "Personen som ber om arbetet."
+        },
+        "business_owner": {
+          "label": "Verksamhetsansvarig",
+          "help": "Personen som ansvarar för resultatet i verksamheten."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Valfritt här; obligatoriskt på epicen."
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "Ett verksamhetsbehov säger vad verksamheten behöver och varför, innan någon bestämmer hur det ska byggas.",
+        "writer": "En beställare eller en Product Owner skriver det.",
+        "approver": "Product Owner godkänner det enligt standardreglerna; ditt företag kan ange andra.",
+        "tips": "Beskriv problemet, inte lösningen. Ange siffror: hur många personer, hur mycket tid eller pengar. Säg vad som inte ingår.",
+        "next": "När det är godkänt gör Product Owner om det till en epic."
+      }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Bakomliggande verksamhetsbehov",
+          "help": "Minst ett godkänt verksamhetsbehov."
+        },
+        "objective": {
+          "label": "Syfte",
+          "help": "Vad epicen ska uppnå.",
+          "example": "Erbjuda en helt digital kontoöppning i mobilappen."
+        },
+        "business_outcome": {
+          "label": "Verksamhetsresultat",
+          "help": "Förändringen som verksamheten kommer att se.",
+          "example": "De flesta nya kunder börjar utan kontorsbesök."
+        },
+        "strategic_goals": {
+          "label": "Strategisk koppling",
+          "help": "Minst ett av företagets mål."
+        },
+        "alignment_note": {
+          "label": "Hur den bidrar till målen",
+          "help": "En eller två meningar om hur epicen stöder de valda målen.",
+          "example": "Bidrar till ”Digitalt först” genom att flytta vårt viktigaste säljflöde till appen."
+        },
+        "in_scope": {
+          "label": "Ingår",
+          "help": "Minst en post.",
+          "example": "Identitetskontroll, kontouppsättning, beställning av första kortet"
+        },
+        "out_of_scope": {
+          "label": "Ingår inte",
+          "help": "Vad epicen inte omfattar.",
+          "example": "Lån och sparprodukter"
+        },
+        "expected_value": {
+          "label": "Förväntat värde",
+          "help": "Med ord; lägg till ett belopp om du har ett.",
+          "example": "Lägre kostnad per nytt konto och färre avbrutna öppningar."
+        },
+        "expected_amount": {
+          "label": "Förväntat belopp",
+          "help": "En uppskattning räcker; lämna tomt om det är okänt.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Valuta",
+          "help": "Valutan för det förväntade beloppet."
+        },
+        "success_measures": {
+          "label": "Framgångsmått",
+          "help": "En rad per mått.",
+          "columns": {
+            "measure": "Mått",
+            "baseline": "Utgångsvärde",
+            "target": "Mål",
+            "by_when": "Senast"
+          },
+          "example": "Kostnad per nytt konto | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Viktiga förmågor",
+          "help": "Varje förmåga blir oftast en funktion.",
+          "example": "Identitetskontroll"
+        },
+        "assumptions": {
+          "label": "Antaganden",
+          "help": "Vad du tar för givet men inte har kontrollerat än.",
+          "example": "Leverantören av identitetskontroll är godkänd av Compliance"
+        },
+        "stakeholders": {
+          "label": "Intressenter",
+          "help": "Personer eller grupper som bryr sig om resultatet, och varför.",
+          "columns": {
+            "who": "Person eller namn",
+            "role": "Roll i epicen",
+            "interest": "Intresse"
+          },
+          "example": "Compliance-teamet | Granskare | Regler mot penningtvätt"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Obligatorisk. Som standard godkänner sponsorn epicen."
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 är mest brådskande, 4 minst brådskande."
+        },
+        "value_score": {
+          "label": "Värdepoäng",
+          "help": "Från 1 till 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Startdatum",
+          "help": "När arbetet väntas börja."
+        },
+        "target_date": {
+          "label": "Måldatum",
+          "help": "När resultatet ska vara levererat."
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En epic är ett stort arbete som ger ett verksamhetsresultat. Den samlar funktionerna som behövs för att nå dit.",
+        "writer": "Product Owner skriver den utifrån ett eller flera godkända verksamhetsbehov.",
+        "approver": "Sponsorn godkänner den enligt standardreglerna.",
+        "tips": "Koppla den till företagets strategiska mål. Lista förmågorna: varje förmåga blir oftast en funktion. Lägg till framgångsmått med utgångsvärde och mål.",
+        "next": "När den är godkänd delas dess förmågor upp i funktioner."
+      }
+    },
+    "feature": {
+      "title": "Funktion",
+      "fields": {
+        "parent_epic": {
+          "label": "Överordnad epic",
+          "help": "En godkänd epic."
+        },
+        "capability": {
+          "label": "Förmåga som levereras",
+          "help": "En av den överordnade epicens förmågor, eller en ny.",
+          "example": "Identitetskontroll"
+        },
+        "description": {
+          "label": "Beskrivning",
+          "help": "Vad funktionen gör, med enkla ord.",
+          "example": "Kunden fotograferar sin id-handling och tar en selfie; appen kontrollerar att de stämmer överens."
+        },
+        "user_value": {
+          "label": "Värde för användarna",
+          "help": "Vad som ändras för dem som använder den.",
+          "example": "Att visa vem man är tar två minuter i stället för ett kontorsbesök."
+        },
+        "in_scope": {
+          "label": "Ingår",
+          "help": "Minst en post.",
+          "example": "Franska id-kort och pass"
+        },
+        "out_of_scope": {
+          "label": "Ingår inte",
+          "help": "Vad funktionen inte omfattar.",
+          "example": "Uppehållstillstånd"
+        },
+        "business_rules": {
+          "label": "Verksamhetsregler",
+          "help": "Regler som funktionen måste följa, en per post.",
+          "example": "En utgången id-handling nekas"
+        },
+        "acceptance_conditions": {
+          "label": "Acceptansvillkor",
+          "help": "Minst ett: hur verksamheten kommer att acceptera funktionen.",
+          "example": "9 av 10 testkunder klarar kontrollen på första försöket"
+        },
+        "open_questions": {
+          "label": "Öppna frågor",
+          "help": "En blockerande fråga måste besvaras eller stängas före godkännandet.",
+          "columns": {
+            "question": "Fråga",
+            "asked_of": "Ställd till",
+            "answer": "Svar",
+            "state": "Läge",
+            "blocking": "Blockerar godkännandet"
+          },
+          "example": "Godtar vi skadade handlingar? | Compliance | Nej, om fotot är oläsligt | Besvarad | Nej"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Bestämmer omfattningen och accepterar funktionen."
+        },
+        "business_analyst": {
+          "label": "Verksamhetsanalytiker",
+          "help": "Skriver specifikationen och berättelserna."
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 är mest brådskande, 4 minst brådskande."
+        },
+        "size": {
+          "label": "Storlek",
+          "help": "En ungefärlig storlek: S, M, L eller XL."
+        },
+        "target_release": {
+          "label": "Målrelease",
+          "help": "Releasen som funktionen är planerad för.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En funktion är en förmåga som användarna kan se, tillräckligt liten för att levereras i en release.",
+        "writer": "Product Owner eller en verksamhetsanalytiker skriver den, utifrån en godkänd epic.",
+        "approver": "Product Owner godkänner den enligt standardreglerna (sponsorn, om Product Owner har skrivit den).",
+        "tips": "Säg vad som ändras för användarna. Skriv acceptansvillkor som verksamheten kan kontrollera. Stäng blockerande frågor innan du skickar in.",
+        "next": "När den är godkänd skriver verksamhetsanalytikern dess funktionsspecifikation och användarberättelser."
+      }
+    },
+    "functional_spec": {
+      "title": "Funktionsspecifikation",
+      "fields": {
+        "features": {
+          "label": "Funktioner som omfattas",
+          "help": "En eller flera godkända funktioner."
+        },
+        "context": {
+          "label": "Bakgrund och syfte",
+          "help": "Varför specifikationen finns och vad den omfattar.",
+          "example": "Beskriver identitetskontrollen för kontoöppning i mobilen, för funktionen FE-0001."
+        },
+        "actors": {
+          "label": "Aktörer",
+          "help": "Alla och allt som deltar.",
+          "columns": {
+            "actor": "Aktör",
+            "description": "Beskrivning",
+            "kind": "Typ"
+          },
+          "example": "Ny kund | Öppnar kontot i appen | Person"
+        },
+        "requirements": {
+          "label": "Funktionella krav",
+          "help": "Nummer (FR-01, FR-02…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "text": "Krav",
+            "priority": "Prioritet",
+            "source": "Källa"
+          },
+          "example": "FR-01 | Appen läser namn och födelsedatum från id-handlingen | Måste | Compliance"
+        },
+        "rules": {
+          "label": "Verksamhetsregler",
+          "help": "Nummer (RULE-01…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "rule": "Regel",
+            "example": "Exempel"
+          },
+          "example": "RULE-01 | En handling som går ut inom 30 dagar nekas | Id-kort giltigt till nästa vecka: nekas"
+        },
+        "data_items": {
+          "label": "Data",
+          "help": "Informationen som lösningen läser eller lagrar.",
+          "columns": {
+            "item": "Uppgift",
+            "meaning": "Betydelse",
+            "format": "Format",
+            "mandatory": "Obligatoriskt",
+            "source": "Källa",
+            "personal": "Personuppgifter"
+          },
+          "example": "Födelsedatum | Födelsedatum på handlingen | ÅÅÅÅ-MM-DD | Ja | Id-handling | Ja"
+        },
+        "process": {
+          "label": "Process och skärmar",
+          "help": "Stegen som människor följer och skärmarna de ser.",
+          "example": "1. Kunden skannar handlingen. 2. Appen visar de lästa uppgifterna. 3. Kunden tar en selfie. 4. Appen visar resultatet."
+        },
+        "use_cases": {
+          "label": "Användningsfall",
+          "help": "Hur en person når ett mål, steg för steg. Nummer (UC-01, UC-02…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "goal": "Mål",
+            "actor": "Aktör",
+            "steps": "Steg",
+            "result": "Utfall"
+          },
+          "example": "UC-01 | Styrka min identitet | Ny kund | 1. Skanna handlingen. 2. Kontrollera de lästa uppgifterna. 3. Ta en selfie. | Identiteten är bekräftad"
+        },
+        "exceptions": {
+          "label": "Undantag och felfall",
+          "help": "Vad som kan gå fel och vad som då ska hända.",
+          "columns": {
+            "scenario": "Scenario",
+            "expected": "Förväntat beteende"
+          },
+          "example": "Fotot är suddigt | Be kunden försöka igen, upp till 3 gånger"
+        },
+        "permissions": {
+          "label": "Behörigheter",
+          "help": "Vem som får göra vad, och när.",
+          "columns": {
+            "actor": "Aktör",
+            "action": "Åtgärd",
+            "allowed_when": "Tillåtet när"
+          },
+          "example": "Kontorsrådgivare | Se kontrollens resultat | Kunden har bett om hjälp"
+        },
+        "nfrs": {
+          "label": "Icke-funktionella krav",
+          "help": "Snabbhet, säkerhet, tillgänglighet och andra egenskaper.",
+          "columns": {
+            "category": "Kategori",
+            "requirement": "Krav",
+            "target": "Mål",
+            "consulted": "Rådfrågade"
+          },
+          "example": "Prestanda | Kontrollen svarar snabbt | Under 5 sekunder | Ja"
+        },
+        "assumptions": {
+          "label": "Antaganden",
+          "help": "Vad du tar för givet men inte har kontrollerat än.",
+          "example": "Leverantören ger ett resultat för 99 % av kontrollerna"
+        },
+        "open_questions": {
+          "label": "Öppna frågor",
+          "help": "En blockerande fråga måste besvaras eller stängas före godkännandet.",
+          "columns": {
+            "question": "Fråga",
+            "asked_of": "Ställd till",
+            "answer": "Svar",
+            "state": "Läge",
+            "blocking": "Blockerar godkännandet"
+          },
+          "example": "Vilken selfiekvalitet är tillräcklig? | Leverantör | Deras standardgräns | Besvarad | Nej"
+        },
+        "business_analyst": {
+          "label": "Verksamhetsanalytiker",
+          "help": "Specifikationens författare."
+        },
+        "solution_architect": {
+          "label": "Lösningsarkitekt",
+          "help": "Kontrollerar att lösningen passar systemen."
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En funktionsspecifikation beskriver exakt vad lösningen måste göra: aktörer, krav, regler, data och felfall.",
+        "writer": "En verksamhetsanalytiker skriver den för en eller flera godkända funktioner.",
+        "approver": "Product Owner och lösningsarkitekten godkänner den tillsammans enligt standardreglerna.",
+        "tips": "Ett krav per rad; plattformen numrerar dem FR-01, FR-02… Ge ett exempel för varje verksamhetsregel. Beskriv vem som gör vad som användningsfall (UC-01, UC-02…). Tänk på vad som kan gå fel.",
+        "next": "Användarberättelser hänvisar sedan till kraven och användningsfallen, och plattformen visar vilka som ingen berättelse täcker än."
+      }
+    },
+    "user_story": {
+      "title": "Användarberättelse",
+      "fields": {
+        "parent_feature": {
+          "label": "Överordnad funktion",
+          "help": "En godkänd funktion."
+        },
+        "requirements": {
+          "label": "Krav som täcks",
+          "help": "Från den överordnade funktionens godkända specifikationer."
+        },
+        "use_cases": {
+          "label": "Användningsfall som täcks",
+          "help": "Från den överordnade funktionens godkända specifikationer."
+        },
+        "persona": {
+          "label": "Som",
+          "help": "En aktör från specifikationen, eller någon annan.",
+          "example": "ny kund"
+        },
+        "need": {
+          "label": "Vill jag",
+          "help": "Vad personen vill göra, ur personens synvinkel.",
+          "example": "skanna min id-handling med telefonen"
+        },
+        "benefit": {
+          "label": "Så att",
+          "help": "Varför det är viktigt för personen.",
+          "example": "jag slipper skriva in mina uppgifter"
+        },
+        "statement": {
+          "label": "Berättelse",
+          "help": "Byggs av de tre fälten ovan."
+        },
+        "description": {
+          "label": "Beskrivning",
+          "help": "Allt som teamet behöver utöver själva berättelsen.",
+          "example": "Skannerskärmen öppnar kameran på baksidan och visar en ram för handlingen."
+        },
+        "acceptance_criteria": {
+          "label": "Acceptanskriterier",
+          "help": "Givet, När och Då tillsammans, eller fri text.",
+          "columns": {
+            "given": "Givet",
+            "when": "När",
+            "then": "Då",
+            "text": "Eller med egna ord"
+          },
+          "example": "en giltig id-handling | jag skannar den | fylls mitt namn och födelsedatum i"
+        },
+        "rules": {
+          "label": "Verksamhetsregler som tillämpas",
+          "help": "Regler från specifikationen som gäller för berättelsen.",
+          "example": "FS-0001/RULE-01 (eller skriv en regel med egna ord: ”En utgången id-handling nekas”)"
+        },
+        "priority": {
+          "label": "Prioritet",
+          "help": "1 är mest brådskande, 4 minst brådskande."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "Teamets uppskattning av arbetsinsatsen."
+        },
+        "ready_checklist": {
+          "label": "Definition av redo",
+          "help": "Varje punkt måste vara markerad innan du skickar in."
+        },
+        "business_analyst": {
+          "label": "Verksamhetsanalytiker",
+          "help": "Skriver och besvarar frågor om berättelsen."
+        },
+        "design_links": {
+          "label": "Designlänkar",
+          "help": "Länkar till skisser eller designfiler.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteration",
+          "help": "Sprinten som är planerad för berättelsen.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En användarberättelse är en liten bit värde som teamet kan bygga i en sprint, berättad ur användarens synvinkel.",
+        "writer": "Product Owner eller en verksamhetsanalytiker skriver den, utifrån en godkänd funktion.",
+        "approver": "Product Owner godkänner den enligt standardreglerna.",
+        "tips": "Använd ”Som…, vill jag…, så att…”. Skriv acceptanskriterier som Givet, När, Då. Markera definitionen av redo innan du skickar in.",
+        "next": "När berättelsen är godkänd hamnar den på teamets tavla i projektverktyget, om det finns ett, redo för en sprint."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI-design",
+      "fields": {
+        "feature": {
+          "label": "Funktion",
+          "help": "Den godkända funktion som designen tillhör."
+        },
+        "covered_stories": {
+          "label": "Användarberättelser som täcks",
+          "help": "De godkända berättelser i funktionen som designen visar. Varje berättelse behöver minst en skärm."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Vilka som använder skärmarna och vad de behöver av dem.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Vad de behöver"
+          },
+          "example": "Förstagångskund | Öppna ett konto på under 10 minuter i telefonen"
+        },
+        "user_journeys": {
+          "label": "Användarresor",
+          "help": "Stegen en person tar, från början till slut, inklusive de viktigaste felvägarna.",
+          "example": "Välkommen, skanna handling, ta selfie, kontrollera uppgifter, bekräfta. Om skanningen misslyckas två gånger: erbjud ett kontorsbesök."
+        },
+        "navigation": {
+          "label": "Navigering",
+          "help": "Hur skärmarna hänger ihop: menyer, bakåtknappar, var varje resa börjar.",
+          "example": "Öppnas från välkomstskärmen; Tillbaka går till föregående steg utan att det inskrivna försvinner."
+        },
+        "screens": {
+          "label": "Skärmar",
+          "help": "En rad per skärm. Nummer (SCR-01, SCR-02…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "screen": "Skärm",
+            "purpose": "Syfte",
+            "stories": "Berättelser som visas"
+          },
+          "example": "SCR-01 | Skanning av handling | Vägleda personen att skanna id-handlingens framsida | US-0004"
+        },
+        "design_links": {
+          "label": "Designlänkar",
+          "help": "Länkar till designfilerna (Figma, Adobe XD, Miro eller något annat verktyg), endast https. Plattformen kan kontrollera att varje länk svarar; den öppnar aldrig filen.",
+          "columns": {
+            "url": "Länk (https)",
+            "kind": "Typ",
+            "screen": "Skärm (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototyp | SCR-01"
+        },
+        "interaction": {
+          "label": "Interaktion och tillstånd",
+          "help": "Tillstånd för inläsning, tomt, fel och klart; viktiga animationer och gester.",
+          "example": "Under skanningen visas en förloppsring; efter 20 sekunder utan resultat erbjuder feltillståndet att försöka igen."
+        },
+        "responsive": {
+          "label": "Skärmstorlekar",
+          "help": "Skärmstorlekarna som designen täcker."
+        },
+        "accessibility_target": {
+          "label": "Tillgänglighetsmål",
+          "help": "Nivån som skärmarna måste nå."
+        },
+        "accessibility_notes": {
+          "label": "Anteckningar om tillgänglighet",
+          "help": "Hur designen når målet: kontrast, fokusordning, textalternativ, tryckytornas storlek.",
+          "example": "All text har en kontrast på minst 4,5:1; kameraskärmen ger talad vägledning till dem som inte kan se ramen."
+        },
+        "design_system": {
+          "label": "Designsystem",
+          "help": "Komponenterna och stilarna som används, och eventuella nya komponenter som designen tillför.",
+          "example": "Använder bankens designsystem 3.2; tillför en ny komponent: ramen för skanning av handlingar."
+        },
+        "ux_feedback": {
+          "label": "Återkoppling från användare",
+          "help": "Vad tester eller intervjuer visade och vad som beslutades.",
+          "columns": {
+            "source": "Källa",
+            "finding": "Iakttagelse",
+            "decision": "Beslut"
+          },
+          "example": "Snabbtest, 5 personer | 3 av 5 missade knappen ”Försök igen” | Knappen flyttad ovanför fotot"
+        },
+        "open_questions": {
+          "label": "Öppna frågor",
+          "help": "En blockerande fråga måste besvaras eller stängas före godkännandet.",
+          "columns": {
+            "question": "Fråga",
+            "asked_of": "Ställd till",
+            "answer": "Svar",
+            "state": "Läge",
+            "blocking": "Blockerar godkännandet"
+          },
+          "example": "Godtar vi skadade handlingar? | Compliance | Nej, om fotot är oläsligt | Besvarad | Nej"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En UX/UI-design visar hur människor kommer att använda en funktion: vilka de är, deras resor, skärmarna och hur de uppfyller tillgänglighetsbehoven.",
+        "writer": "En UX-designer skriver den för en godkänd funktion när dess användarberättelser är godkända.",
+        "approver": "Product Owner godkänner den enligt standardreglerna.",
+        "tips": "Ha den egentliga designen kvar i ert designverktyg och klistra in länkarna här. Ange för varje skärm vilka berättelser den visar, så att granskarna ser att varje berättelse har en skärm.",
+        "next": "Den tekniska specifikationen och teststrategin bygger sedan på den godkända designen."
+      }
+    },
+    "technical_spec": {
+      "title": "Teknisk specifikation",
+      "fields": {
+        "feature": {
+          "label": "Funktion",
+          "help": "Den godkända funktion som specifikationen bygger. Den behöver en godkänd funktionsspecifikation."
+        },
+        "context": {
+          "label": "Bakgrund och omfattning",
+          "help": "Vad specifikationen omfattar och vad den utelämnar.",
+          "example": "Omfattar identitetskontrollen för kontoöppning i mobilen (FE-0001); kortbeställning ingår inte."
+        },
+        "architecture": {
+          "label": "Arkitekturöversikt",
+          "help": "Hur delarna hänger ihop. Bifoga ett diagram eller lägg till en länk under ”Bilagor”.",
+          "example": "Appen anropar en ny tjänst för identitetskontroll, som anropar identitetsleverantören och sparar resultatet i kundregistret."
+        },
+        "components": {
+          "label": "Komponenter",
+          "help": "En rad per komponent. Nummer (CMP-01, CMP-02…) tilldelas när du sparar och ändras aldrig. Välj de funktionella krav som var och en täcker: varje krav behöver minst en komponent.",
+          "columns": {
+            "id": "Nr",
+            "component": "Komponent",
+            "responsibility": "Ansvar",
+            "requirements": "Krav som täcks"
+          },
+          "example": "CMP-01 | Tjänst för identitetskontroll | Skickar skanningen till leverantören och behåller resultatet | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API:er och integrationskontrakt",
+          "help": "Gränssnitten som komponenterna erbjuder (inkommande) eller anropar (utgående), och vem som äger dem.",
+          "columns": {
+            "name": "Namn",
+            "direction": "Riktning",
+            "protocol": "Protokoll",
+            "owner": "Ägare"
+          },
+          "example": "Identitetsleverantörens API | Utgående | REST över HTTPS | Partnerteam"
+        },
+        "data_model": {
+          "label": "Datamodell och flöden",
+          "help": "Data som lagras eller skickas vidare, och vart de går.",
+          "example": "Lagrar kontrollens resultat (godkänd, underkänd, orsak) i 5 år; lagrar aldrig fotot av handlingen."
+        },
+        "security": {
+          "label": "Säkerhet",
+          "help": "Autentisering, behörigheter, kryptering, personuppgifter och de hot som har beaktats.",
+          "example": "Anropen till leverantören använder ömsesidig TLS; resultaten krypteras i vila; bara onboardingtjänsten kan läsa dem."
+        },
+        "performance": {
+          "label": "Prestandamål",
+          "help": "Mätbara mål som lösningen måste nå.",
+          "columns": {
+            "measure": "Mått",
+            "target": "Mål"
+          },
+          "example": "Tid till resultat | Under 10 sekunder för 95 % av kontrollerna"
+        },
+        "observability": {
+          "label": "Loggning och övervakning",
+          "help": "Vad som loggas, mäts och larmas om.",
+          "example": "Varje kontroll loggar sin tid och sin resultatkod; ett larm går när mer än 5 % misslyckas inom 10 minuter."
+        },
+        "constraints": {
+          "label": "Tekniska begränsningar",
+          "help": "Gränser som lösningen måste hålla sig till: plattformar, versioner, drift, budget.",
+          "example": "Måste köras i bankens Azure-region i EU; leverantören tillåter 20 anrop per sekund."
+        },
+        "decisions": {
+          "label": "Tekniska beslut",
+          "help": "Nummer (DEC-01, DEC-02…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "decision": "Beslut",
+            "reason": "Skäl",
+            "alternatives": "Övervägda alternativ"
+          },
+          "example": "DEC-01 | Anropa leverantören från servern, inte från appen | Håller API-nyckeln borta från telefonerna | Direktanrop från appen"
+        },
+        "risks": {
+          "label": "Tekniska risker",
+          "help": "En risk med hög konsekvens behöver en åtgärd.",
+          "columns": {
+            "risk": "Risk",
+            "impact": "Konsekvens",
+            "mitigation": "Åtgärd"
+          },
+          "example": "Avbrott hos leverantören | Hög | Köa kontrollerna och meddela kunden att resultatet kommer med e-post"
+        },
+        "open_questions": {
+          "label": "Öppna frågor",
+          "help": "En blockerande fråga måste besvaras eller stängas före godkännandet.",
+          "columns": {
+            "question": "Fråga",
+            "asked_of": "Ställd till",
+            "answer": "Svar",
+            "state": "Läge",
+            "blocking": "Blockerar godkännandet"
+          },
+          "example": "Godtar vi skadade handlingar? | Compliance | Nej, om fotot är oläsligt | Besvarad | Nej"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En teknisk specifikation beskriver hur en funktion byggs: komponenter, gränssnitt, data, säkerhet och kvalitetsmål, med beslut och risker nedskrivna.",
+        "writer": "En lösningsarkitekt eller teknisk ledare skriver den för en godkänd funktion när dess funktionsspecifikation är godkänd.",
+        "approver": "Lösningsarkitekten godkänner den, eller en teknisk ledare om arkitekten har skrivit den, enligt standardreglerna.",
+        "tips": "Börja med de funktionella kraven: ge varje krav minst en komponent. Skriv varför du valde en lösning, inte bara vilken.",
+        "next": "Utvecklingsplanen delar sedan upp arbetet i uppgifter för varje användarberättelse."
+      }
+    },
+    "development_preparation": {
+      "title": "Utvecklingsplan",
+      "fields": {
+        "story": {
+          "label": "Användarberättelse",
+          "help": "Den godkända användarberättelse som planen bygger. Dess funktion behöver en godkänd teknisk specifikation."
+        },
+        "approach": {
+          "label": "Implementeringssätt",
+          "help": "Hur teamet ska bygga berättelsen, i några meningar.",
+          "example": "Lägga till en uppladdningsskärm i appen och en ny endpoint i tjänsten för identitetskontroll; återanvända den befintliga bildkomprimeringen."
+        },
+        "tasks": {
+          "label": "Tekniska uppgifter",
+          "help": "En rad per uppgift. Nummer (TSK-01, TSK-02…) tilldelas när du sparar och ändras aldrig. Välj den komponent i den tekniska specifikationen som varje uppgift arbetar med och ange en uppskattning i timmar: dela upp uppgifter över 40 timmar.",
+          "columns": {
+            "id": "Nr",
+            "task": "Uppgift",
+            "kind": "Typ",
+            "component": "Komponent",
+            "estimate": "Uppskattning (timmar)"
+          },
+          "example": "TSK-01 | Bygga uppladdningsskärmen | Utveckling | TS-0001/CMP-01 | 12",
+          "total": "Totalt: {{hours}} timmar"
+        },
+        "branch": {
+          "label": "Branchnamn",
+          "help": "Git-branchen för berättelsen. Ett namn föreslås utifrån berättelsens kod; företagets mönster finns i Inställningar.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Konfiguration och hemligheter som behövs",
+          "help": "Inställningar och hemligheter som arbetet behöver. Ange deras namn; skriv aldrig in en hemlighets värde här.",
+          "example": "En ny post i nyckelvalvet för identitetsleverantörens API-nyckel; en tidsgräns på 10 sekunder."
+        },
+        "environments": {
+          "label": "Miljöer",
+          "help": "Var arbetet driftsätts före releasen."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Brytare som slår på eller av det nya beteendet.",
+          "columns": {
+            "flag": "Flagga",
+            "purpose": "Syfte",
+            "default": "På som standard"
+          },
+          "example": "id-upload | Låter kunder ladda upp ett foto av sin handling | Nej"
+        },
+        "quality": {
+          "label": "Kvalitetsförväntningar",
+          "help": "Kodkvalitet, testtäckning eller prestanda som teamet kommer överens om för berättelsen.",
+          "example": "Enhetstester täcker den nya endpointen; skärmen klarar tillgänglighetskontrollerna."
+        },
+        "definition_of_done": {
+          "label": "Definition av klart",
+          "help": "Markera varje punkt som teamet lovar att uppfylla. En omarkerad punkt behöver ett skäl nedan."
+        },
+        "dod_exceptions": {
+          "label": "Omarkerade punkter i definitionen av klart",
+          "help": "Säg för varje omarkerad punkt varför den inte gäller den här berättelsen.",
+          "columns": {
+            "item": "Objekt",
+            "reason": "Skäl"
+          },
+          "example": "Dokumentation uppdaterad | Ingen synlig ändring för användaren"
+        },
+        "dod_additions": {
+          "label": "Extra klart-punkter för berättelsen",
+          "help": "Punkter som teamet lägger till bara för den här berättelsen.",
+          "example": "Säkerhetsteamet har granskat uppladdningsgränserna"
+        },
+        "dependencies": {
+          "label": "Beroenden och ordning",
+          "help": "Vad som måste ske först, i eller utanför teamet.",
+          "example": "Leverantörens testkonto måste vara klart före TSK-02."
+        },
+        "open_questions": {
+          "label": "Öppna frågor",
+          "help": "En blockerande fråga måste besvaras eller stängas före godkännandet.",
+          "columns": {
+            "question": "Fråga",
+            "asked_of": "Ställd till",
+            "answer": "Svar",
+            "state": "Läge",
+            "blocking": "Blockerar godkännandet"
+          },
+          "example": "Godtar vi skadade handlingar? | Compliance | Nej, om fotot är oläsligt | Besvarad | Nej"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En utvecklingsplan delar upp en godkänd användarberättelse i tekniska uppgifter med uppskattningar och registrerar den definition av klart som teamet kommer överens om.",
+        "writer": "En teknisk ledare skriver den för en godkänd användarberättelse när funktionens tekniska specifikation är godkänd.",
+        "approver": "Lösningsarkitekten, eller en annan teknisk ledare, godkänner den enligt standardreglerna.",
+        "tips": "Ge varje komponent i den tekniska specifikationen minst en uppgift. Håll uppgifterna små: dela upp allt över 40 timmar.",
+        "next": "När planen är godkänd visas uppgifterna på projektverktygets tavla, under berättelsen."
+      }
+    },
+    "test_strategy": {
+      "title": "Teststrategi",
+      "fields": {
+        "feature": {
+          "label": "Funktion",
+          "help": "Den godkända funktion som testerna täcker. Testfallen skrivs mot acceptanskriterierna i dess godkända användarberättelser."
+        },
+        "objectives": {
+          "label": "Testmål",
+          "help": "Vad testerna måste visa, i några meningar.",
+          "example": "Visa att kunder kan öppna ett konto med en giltig id-handling, och att utgångna eller oläsliga handlingar nekas."
+        },
+        "levels": {
+          "label": "Testnivåer",
+          "help": "De typer av test som funktionen behöver."
+        },
+        "environments": {
+          "label": "Testmiljöer",
+          "help": "Var testerna körs. Listan är företagets, i Inställningar."
+        },
+        "test_data": {
+          "label": "Testdata",
+          "help": "Data som testerna behöver och var de kommer ifrån. Beskriv dem; använd aldrig verkliga personuppgifter.",
+          "example": "Påhittade id-handlingar från leverantörens sandlåda: 5 giltiga, 3 utgångna, 2 oläsliga."
+        },
+        "test_cases": {
+          "label": "Testfall",
+          "help": "En rad per testfall. Nummer (TC-01, TC-02…) tilldelas när du sparar och ändras aldrig. Välj den berättelse och det acceptanskriterium som varje testfall kontrollerar: varje kriterium behöver minst ett testfall.",
+          "columns": {
+            "id": "Nr",
+            "title": "Titel",
+            "story": "Användarberättelse",
+            "criterion": "Acceptanskriterium",
+            "kind": "Typ",
+            "steps": "Steg",
+            "expected": "Förväntat resultat",
+            "priority": "Prioritet",
+            "automate": "Ska automatiseras"
+          },
+          "example": "TC-01 | Utgången handling | US-0001 | US-0001/AC-2 | Negativt | Ladda upp en utgången handling | Handlingen nekas med ett tydligt meddelande | 2 Hög | Ja"
+        },
+        "regression": {
+          "label": "Regressionsomfattning",
+          "help": "Vad som redan fungerar och måste testas igen.",
+          "example": "Inloggningen och den nuvarande översiktsskärmen för konton."
+        },
+        "non_functional": {
+          "label": "Icke-funktionella tester",
+          "help": "Hur varje prestandamål i den tekniska specifikationen testas.",
+          "columns": {
+            "measure": "Mått",
+            "target": "Mål",
+            "how": "Hur det testas"
+          },
+          "example": "TS-0001: Uppladdningstid | 2 sekunder | Lasttest med 200 användare"
+        },
+        "entry_criteria": {
+          "label": "Startkriterier",
+          "help": "Vad som måste vara sant innan testningen börjar.",
+          "example": "Bygget är driftsatt i testmiljön och testdata är inläst."
+        },
+        "exit_criteria": {
+          "label": "Slutkriterier",
+          "help": "Vad som måste vara sant innan testningen avslutas.",
+          "example": "Alla testfall med prioritet 1 och 2 godkända; ingen kritisk defekt öppen."
+        },
+        "risks": {
+          "label": "Testrisker",
+          "help": "Vad som kan stoppa eller försvaga testningen, och hur du hanterar det.",
+          "columns": {
+            "risk": "Risk",
+            "mitigation": "Åtgärd"
+          },
+          "example": "Leverantörens sandlåda ligger nere | Ha inspelade svar att spela upp"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "copy": {
+        "button": "Kopiera testfall från en annan funktion",
+        "title": "Kopiera testfall",
+        "intro": "Välj en teststrategi i projektet. Dess testfall läggs till sist bland dina som nya rader: de får nya nummer när du sparar, och du väljer berättelse och kriterium på nytt.",
+        "none": "Ingen annan teststrategi i projektet har testfall än.",
+        "cases": "Testfall: {{count}}",
+        "copy": "Kopiera",
+        "cancel": "Avbryt",
+        "done": "Kopierade testfall: {{count}}. Koppla vart och ett till en berättelse och ett kriterium."
+      },
+      "guide": {
+        "purpose": "En teststrategi säger hur en godkänd funktion testas och listar testfallen som kontrollerar acceptanskriterierna i dess berättelser.",
+        "writer": "En QA-ingenjör skriver den för en godkänd funktion.",
+        "approver": "Product Owner och en teknisk ledare godkänner den, enligt standardreglerna.",
+        "tips": "Ge varje acceptanskriterium minst ett testfall och lägg till negativa testfall (vad som ska nekas) för minst hälften av berättelserna.",
+        "next": "När strategin är godkänd kör teamet testfallen i testmiljöerna, med högsta prioritet först."
+      }
+    },
+    "implementation": {
+      "title": "Implementeringsrapport",
+      "fields": {
+        "plan": {
+          "label": "Utvecklingsplan",
+          "help": "Den godkända utvecklingsplan som rapporten följer. Dess berättelse är det som byggdes."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "De pull requests som implementerar berättelsen. De kommer från GitHub: de som är kopplade till berättelsen, planen eller den här rapporten föreslås, och öppna eller mergade fylls i när rapporten påbörjas. Om du vill lägga till en till kopplar du den först i panelen ”Kod”. Minst en måste vara mergad.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Anteckning"
+          },
+          "example": "acme-bank/mobile-app#42 Uppladdning av id-handling (mergad) | Huvudändring"
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "Git-branchen där arbetet gjordes, från planen.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Vad som byggdes",
+          "help": "Vad koden gör nu, i några meningar, för QA-ingenjören och Product Owner.",
+          "example": "Kunder kan ta eller välja ett foto av sin id-handling; appen komprimerar det och skickar det till tjänsten för identitetskontroll, som svarar inom 10 sekunder."
+        },
+        "open_tasks": {
+          "label": "Uppgifter som inte är klara på tavlan",
+          "help": "Kontrollerna listar planens uppgifter som inte är ”Closed” eller ”Done” på tavlan. Förklara var och en här.",
+          "columns": {
+            "task": "Uppgift",
+            "reason": "Varför den inte är klar"
+          },
+          "example": "TSK-04 | Flyttad till nästa berättelse i samråd med Product Owner"
+        },
+        "deviations": {
+          "label": "Avvikelser från den tekniska specifikationen",
+          "help": "Allt som byggdes annorlunda än i den godkända tekniska specifikationen: komponenten, vad som ändrades och varför.",
+          "columns": {
+            "component": "Komponent",
+            "change": "Vad som ändrades",
+            "reason": "Varför"
+          },
+          "example": "TS-0001/CMP-02 | Bilder komprimeras i telefonen, inte på servern | Snabbare uppladdning i långsamma nät"
+        },
+        "tests_added": {
+          "label": "Tillagda automatiserade tester",
+          "help": "De enhets-, integrations- eller end-to-end-tester som har lagts till eller ändrats för berättelsen.",
+          "example": "Enhetstester för komprimeringen och uppladdningsendpointen; ett end-to-end-test av normalflödet."
+        },
+        "coverage_report": {
+          "label": "Täckningsrapport",
+          "help": "En valfri länk till testtäckningsrapporten.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition av klart",
+          "help": "Utgår från planen. Markera varje uppfylld punkt; en omarkerad punkt behöver ett skäl nedan."
+        },
+        "dod_exceptions": {
+          "label": "Omarkerade punkter i definitionen av klart",
+          "help": "Säg varför för varje omarkerad punkt.",
+          "columns": {
+            "item": "Objekt",
+            "reason": "Skäl"
+          },
+          "example": "Dokumentation uppdaterad | Ingen synlig ändring för användaren"
+        },
+        "known_issues": {
+          "label": "Kända problem",
+          "help": "Problem som teamet känner till och ska åtgärda senare, med deras konsekvens.",
+          "columns": {
+            "issue": "Problem",
+            "impact": "Konsekvens",
+            "follow_up": "Uppföljning"
+          },
+          "example": "Mycket stora foton tar 15 sekunder | Låg | Berättelse US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Till versionsinformationen",
+          "help": "En mening om vad användaren kommer att märka.",
+          "example": "Nu kan du ladda upp ett foto av din id-handling i appen."
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En implementeringsrapport berättar hur en godkänd utvecklingsplan byggdes: dess pull requests, avvikelserna från den tekniska specifikationen, de tillagda testerna och definitionen av klart.",
+        "writer": "En utvecklare eller teknisk ledare skriver den när utvecklingsplanen är godkänd.",
+        "approver": "Den tekniska ledaren godkänner den, eller lösningsarkitekten om en teknisk ledare har skrivit den, enligt standardreglerna.",
+        "tips": "Koppla pull requesterna på GitHub genom att ha berättelsens kod i titeln eller branchen, så att de föreslås här. Förklara varje uppgift som inte är klar och varje omarkerad klart-punkt.",
+        "next": "När rapporten är godkänd är berättelsen redo för QA-validering."
+      }
+    },
+    "qa_validation": {
+      "title": "QA-validering",
+      "fields": {
+        "strategy": {
+          "label": "Teststrategi",
+          "help": "Den godkända teststrategi som körningen följer. Dess testfall listas nedan när körningen påbörjas."
+        },
+        "environment": {
+          "label": "Miljö",
+          "help": "Var testfallen kördes."
+        },
+        "build": {
+          "label": "Testat bygge eller version",
+          "help": "En tagg, ett versionsnummer eller en commit, så att vem som helst kan hitta exakt det som testades.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Testresultat",
+          "help": "En rad per testfall i strategin: godkänt, underkänt, blockerat eller inte kört, med en länk till underlaget. Resultat för automatiserade testfall kan importeras från en JUnit XML-rapport. Ett underkänt testfall behöver en defekt.",
+          "columns": {
+            "case": "Testfall",
+            "result": "Utfall",
+            "evidence": "Underlag",
+            "notes": "Anteckningar"
+          },
+          "example": "TC-03 Utgången handling | Underkänt | https://ci.example.com/run/88 | Handlingen godtogs"
+        },
+        "defects": {
+          "label": "Defekter",
+          "help": "Vad som inte fungerar som acceptanskriteriet säger. Nummer (DEF-01, DEF-02…) tilldelas när du sparar och ändras aldrig.",
+          "columns": {
+            "id": "Nr",
+            "title": "Defekt",
+            "severity": "Allvarlighetsgrad",
+            "case": "Testfall",
+            "status": "Status",
+            "board_link": "På tavlan"
+          },
+          "example": "DEF-01 | En utgången id-handling godtas | Allvarlig | TC-03 | Öppen"
+        },
+        "non_functional": {
+          "label": "Icke-funktionella resultat",
+          "help": "Strategins mått, med det uppmätta värdet och om målet nåddes.",
+          "columns": {
+            "measure": "Mått",
+            "measured": "Uppmätt",
+            "met": "Målet nått"
+          },
+          "example": "TS-0001: Svarstid för identitetskontrollen (under 10 s) | 6,2 s | Ja"
+        },
+        "exit_criteria_met": {
+          "label": "Slutkriterier uppfyllda",
+          "help": "Markera när teststrategins slutkriterier är uppfyllda."
+        },
+        "exit_criteria": {
+          "label": "Anteckningar om slutkriterierna",
+          "help": "Hur körningen uppfyller varje slutkriterium i strategin.",
+          "example": "Alla måste-testfall godkända; en lindrig defekt har accepterats av Product Owner."
+        },
+        "recommendation": {
+          "label": "Rekommendation",
+          "help": "Om funktionen kan gå vidare till release. ”Redo” är inte möjligt så länge en kritisk eller allvarlig defekt är öppen."
+        },
+        "summary": {
+          "label": "Sammanfattning",
+          "help": "Vad som testades, vad som hittades och vad som återstår, för Product Owner.",
+          "example": "36 av 38 testfall godkända. DEF-01 rättades i rc.2 och testades om; DEF-02 är lindrig och accepterad."
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En QA-validering dokumenterar en körning av en funktions godkända teststrategi: resultatet av varje testfall, de defekter som hittades och om funktionen är redo.",
+        "writer": "En QA-ingenjör skriver den när en av funktionens berättelser har en godkänd implementeringsrapport.",
+        "approver": "Product Owner, eller sponsorn, godkänner den enligt standardreglerna.",
+        "tips": "Importera resultaten för automatiserade testfall från er CI:s JUnit XML-rapport. Registrera en defekt för varje underkänt testfall. Starta en ny körning för en annan miljö eller ett annat bygge.",
+        "next": "När körningen godkänns med ”Redo” kan funktionen ingå i en release."
+      },
+      "tools": {
+        "import": "Importera JUnit XML",
+        "imported": "{{cases}} testfall ifyllda från {{tests}} tester.",
+        "importFailed": "Filen kunde inte läsas som en JUnit XML-rapport.",
+        "unmatched": "Tester som inte nämner något av strategins testfall: {{count}}",
+        "raiseIntro": "Underkända testfall utan defekt:",
+        "raiseLabel": "Registrera en defekt",
+        "raise": "Registrera en defekt för {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Acceptans och release",
+      "fields": {
+        "version": {
+          "label": "Releasens namn eller version",
+          "help": "Vad teamet och användarna kommer att kalla releasen.",
+          "example": "Mobil onboarding 1.0"
+        },
+        "features": {
+          "label": "Funktioner i releasen",
+          "help": "Bara funktioner vars senaste QA-validering är godkänd föreslås."
+        },
+        "acceptance": {
+          "label": "Acceptans",
+          "help": "En rad per funktion: accepterad eller inte, med anteckningar. En funktion som inte är accepterad måste lämna releasen. När Product Owner godkänner releasen registreras vem som accepterade.",
+          "columns": {
+            "feature": "Funktion",
+            "accepted": "Accepterad",
+            "notes": "Anteckningar"
+          },
+          "example": "FE-0001 Identitetskontroll | Ja | Accepterad vid demon den 12 januari"
+        },
+        "known_issues": {
+          "label": "Kända problem",
+          "help": "Defekterna som accepterats i funktionernas QA-valideringar, var och en med en tillfällig lösning för användare och support.",
+          "columns": {
+            "defect": "Defekt",
+            "workaround": "Tillfällig lösning"
+          },
+          "example": "QA-0001/DEF-02 Stavfel på resultatsidan | Behövs inte; rättat i 1.0.1"
+        },
+        "release_notes": {
+          "label": "Versionsinformation",
+          "help": "Vad som ändras för användarna, med deras ord.",
+          "example": "Nu kan du öppna ett konto i telefonen genom att ladda upp din id-handling."
+        },
+        "planned_at": {
+          "label": "Planerat datum",
+          "help": "Dagen då releasen tas i drift."
+        },
+        "planned_window": {
+          "label": "Tidsfönster",
+          "help": "Vilken tid den dagen, med tidszon.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Målmiljö",
+          "help": "Vart releasen ska."
+        },
+        "deployment_steps": {
+          "label": "Driftsättningsplan",
+          "help": "Stegen, i ordning, och vem som gör vad.",
+          "example": "1. Frys merge (Tom). 2. Driftsätt taggen 1.0.0 med pipelinen (Dana). 3. Snabbtest (Quinn)."
+        },
+        "rollback": {
+          "label": "Återställningsplan",
+          "help": "Hur ni går tillbaka om releasen går fel, och vem som bestämmer det.",
+          "example": "Driftsätt taggen 0.9.4 igen med pipelinen; den releaseansvariga beslutar inom 30 minuter."
+        },
+        "communication": {
+          "label": "Vilka som informeras",
+          "help": "De personer som måste få veta, hur och när.",
+          "columns": {
+            "audience": "Målgrupp",
+            "channel": "Kanal",
+            "when": "När"
+          },
+          "example": "Kontorspersonal | E-post | Dagen innan"
+        },
+        "checklist": {
+          "label": "Checklista för driftstart",
+          "help": "Markera varje punkt i företagets checklista för driftstart, eller förklara nedan varför den inte är gjord."
+        },
+        "checklist_exceptions": {
+          "label": "Punkter i checklistan som inte är gjorda",
+          "help": "En omarkerad punkt behöver ett skäl.",
+          "columns": {
+            "item": "Punkt",
+            "reason": "Skäl"
+          },
+          "example": "Säkerhetskopia av data | Inga data ändras i den här releasen"
+        },
+        "attachments": {
+          "label": "Bilagor",
+          "help": "Ladda upp filer eller lägg till länkar till dokument på andra platser."
+        }
+      },
+      "guide": {
+        "purpose": "En release samlar funktioner som är redo, dokumenterar deras acceptans och planerar driftstarten, med en väg tillbaka.",
+        "writer": "Den releaseansvariga eller Product Owner skriver den.",
+        "approver": "Product Owner och sponsorn godkänner den, enligt standardreglerna.",
+        "tips": "Välj bara funktioner vars testkörningar är godkända. Lista varje accepterad defekt med en tillfällig lösning. Skriv återställningsplanen före driftsättningsplanen.",
+        "next": "När releasen är godkänd går dokumenten till GitHub och de objekt som den omfattar markeras som släppta i den."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög",
+      "critical": "Kritisk"
+    },
+    "benefit_type": {
+      "revenue": "Intäkter",
+      "cost_saving": "Kostnadsbesparing",
+      "risk_compliance": "Risk eller regelefterlevnad",
+      "customer_experience": "Kundupplevelse",
+      "employee_efficiency": "Personalens effektivitet",
+      "other": "Annat"
+    },
+    "priority": {
+      "1": "1 Kritisk",
+      "2": "2 Hög",
+      "3": "3 Medel",
+      "4": "4 Låg"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Måste",
+      "should": "Bör",
+      "could": "Kan"
+    },
+    "actor_kind": {
+      "internal": "Intern",
+      "external": "Extern"
+    },
+    "nfr_category": {
+      "performance": "Prestanda",
+      "security": "Säkerhet",
+      "privacy": "Integritet",
+      "availability": "Tillgänglighet i drift",
+      "accessibility": "Tillgänglighet för alla",
+      "usability": "Användbarhet",
+      "other": "Annat"
+    },
+    "question_state": {
+      "open": "Öppen",
+      "closed": "Stängd"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Skiss",
+      "prototype": "Prototyp",
+      "other": "Annat"
+    },
+    "screen_size": {
+      "phone": "Mobil",
+      "tablet": "Surfplatta",
+      "desktop": "Dator"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 nivå AA",
+      "wcag22_aaa": "WCAG 2.2 nivå AAA",
+      "other": "Annat (ange i anteckningarna)"
+    },
+    "interface_direction": {
+      "in": "Inkommande (erbjuds)",
+      "out": "Utgående (anropas)"
+    },
+    "risk_impact": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög"
+    },
+    "task_kind": {
+      "development": "Utveckling",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Dokumentation"
+    },
+    "test_level": {
+      "unit": "Enhet",
+      "integration": "Integration",
+      "end_to_end": "End-to-end",
+      "performance": "Prestanda",
+      "security": "Säkerhet",
+      "accessibility": "Tillgänglighet för alla",
+      "user_acceptance": "Användaracceptans"
+    },
+    "test_case_kind": {
+      "functional": "Funktionellt",
+      "negative": "Negativt",
+      "edge": "Gränsfall"
+    },
+    "test_result": {
+      "passed": "Godkänt",
+      "failed": "Underkänt",
+      "blocked": "Blockerat",
+      "not_run": "Inte kört"
+    },
+    "defect_severity": {
+      "critical": "Kritisk",
+      "major": "Allvarlig",
+      "minor": "Lindrig"
+    },
+    "defect_status": {
+      "open": "Öppen",
+      "fixed": "Rättad",
+      "accepted": "Accepterad"
+    },
+    "qa_recommendation": {
+      "ready": "Redo",
+      "ready_with_known_issues": "Redo med kända problem",
+      "not_ready": "Inte redo"
+    }
+  },
+  "lists": {
+    "title": "Företagslistor",
+    "intro": "Listor som era formulär använder. Ändringar gäller utkast; inskickade och godkända versioner behåller listan de skrevs med.",
+    "strategic_goals": {
+      "name": "Strategiska mål",
+      "help": "Epics kopplas till ett eller flera av dessa mål.",
+      "empty": "Inga mål än. Lägg till företagets mål."
+    },
+    "definition_of_ready": {
+      "name": "Definition av redo",
+      "help": "Checklistan som en användarberättelse måste klara innan arbetet börjar.",
+      "clear_user_benefit": "Berättelsen har en tydlig användare och nytta",
+      "testable_criteria": "Acceptanskriterierna går att testa",
+      "dependencies_known": "Beroendena är kända",
+      "design_ready": "Designen är bifogad eller behövs inte",
+      "estimated": "Teamet har uppskattat den",
+      "fits_sprint": "Den ryms i en sprint"
+    },
+    "entry": "Post",
+    "add": "Lägg till en post",
+    "remove": "Ta bort",
+    "moveUp": "Flytta upp",
+    "saved": "Listan har sparats.",
+    "definition_of_done": {
+      "name": "Definition av klart",
+      "help": "Vad arbetet med en berättelse måste uppfylla för att räknas som klart. Utvecklingsplaner bockar av punkterna i listan.",
+      "code_reviewed": "Koden granskad av en annan utvecklare",
+      "unit_tests_pass": "Enhetstester skrivna och godkända",
+      "acceptance_met": "Acceptanskriterierna uppfyllda",
+      "docs_updated": "Dokumentation uppdaterad",
+      "deployed_test": "Driftsatt i testmiljön"
+    },
+    "environments": {
+      "name": "Miljöer",
+      "help": "Var arbetet driftsätts, hela vägen till produktion. Utvecklingsplaner, testkörningar och releaser väljer från den här listan.",
+      "dev": "Utveckling",
+      "test": "Test",
+      "staging": "Staging",
+      "production": "Produktion"
+    },
+    "branchPattern": {
+      "name": "Mönster för branchnamn",
+      "help": "Utvecklingsplaner varnar när ett branchnamn inte följer mönstret. Skriv {code} för berättelsens kod och * för ord i gemener som binds ihop med bindestreck.",
+      "label": "Mönster",
+      "example": "Exempel: {{example}}",
+      "invalid": "Använd bokstäver, siffror, / _ . - och delarna {code} och *, upp till 100 tecken."
+    },
+    "go_live_checklist": {
+      "name": "Checklista för driftstart",
+      "help": "Vad som måste vara gjort innan en release tas i drift. Releaseformulär bockar av punkterna i listan.",
+      "notes_ready": "Versionsinformation skriven och kontrollerad",
+      "rollback_tested": "Återställningsplan övad",
+      "backup_done": "Säkerhetskopia av data tagen",
+      "monitoring_ready": "Övervakning och larm redo",
+      "support_informed": "Supportteamet informerat"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Fältet ingår inte i formuläret.",
+    "WRONG_TYPE": "Värdet har fel format.",
+    "TOO_LONG": "Det är för långt.",
+    "TOO_MANY": "Det finns för många poster.",
+    "NOT_A_CHOICE": "Välj ett av alternativen.",
+    "NOT_A_MEMBER": "Välj en medlem i projektet.",
+    "NOT_A_DATE": "Ange ett riktigt datum.",
+    "OUT_OF_RANGE": "Talet ligger utanför det tillåtna intervallet.",
+    "NOT_A_WHOLE_NUMBER": "Ange ett heltal.",
+    "NOT_LINKABLE": "Välj ett objekt i projektet.",
+    "NOT_A_LINK": "Ange en webbadress som börjar med https://",
+    "ROLE_CANNOT_OWN": "Personens roller ger inte rätt att äga den här typen av objekt."
+  },
+  "items": {
+    "title": "Objekt",
+    "none": "Inga objekt än.",
+    "titleField": "Titel",
+    "titleHint": "Det enda som behövs för att spara ett första utkast",
+    "create": "Skapa",
+    "code": "ID",
+    "stage": "Typ",
+    "status": "Status",
+    "owner": "Ägare",
+    "updated": "Senast ändrat",
+    "back": "Tillbaka till projektet",
+    "header": {
+      "title": "Titel",
+      "owner": "Ägare",
+      "contributors": "Medarbetare",
+      "contributorsHint": "Personer som kan redigera utkastet",
+      "contentLanguage": "Innehållets språk",
+      "tags": "Etiketter",
+      "tagsHint": "Tryck på Enter efter varje etikett",
+      "version": "Version {{number}}"
+    },
+    "save": "Spara utkast",
+    "saved": "Utkastet har sparats.",
+    "readOnly": "Du kan läsa objektet men inte ändra det.",
+    "required": "Obligatoriskt vid inskickning",
+    "addRow": "Lägg till en rad",
+    "removeRow": "Ta bort rad",
+    "addEntry": "Lägg till",
+    "linkLabel": "Etikett",
+    "linkUrl": "Länk",
+    "choose": "Ingen",
+    "yes": "Ja",
+    "no": "Nej",
+    "statuses": {
+      "not_started": "Inte påbörjat",
+      "draft": "Utkast",
+      "in_review": "Under granskning",
+      "changes_requested": "Ändringar begärda",
+      "approved": "Godkänt",
+      "rejected": "Avvisat",
+      "superseded": "Ersatt"
+    },
+    "stages": {
+      "business_request": "Verksamhetsbehov",
+      "epic": "Epic",
+      "feature": "Funktion",
+      "functional_spec": "Funktionsspecifikation",
+      "user_story": "Användarberättelse",
+      "ux_ui_design": "UX/UI-design",
+      "technical_spec": "Teknisk specifikation",
+      "development_preparation": "Utvecklingsberedskap",
+      "test_strategy": "Teststrategi och testfall",
+      "implementation": "Implementering",
+      "qa_validation": "QA-validering",
+      "acceptance_release": "Acceptans och release"
+    },
+    "autosave": {
+      "saving": "Sparar…",
+      "saved": "Sparat {{time}}",
+      "failed": "Kunde inte spara. Försöker igen om några sekunder…",
+      "unsaved": "Inte sparat än"
+    },
+    "conflict": "{{name}} sparade utkastet {{time}}. Läs in igen för att se ändringarna; det du har skrivit sedan dess är inte sparat.",
+    "conflictSomeone": "Någon annan sparade utkastet {{time}}. Läs in igen för att se ändringarna; det du har skrivit sedan dess är inte sparat.",
+    "upload": "Ladda upp en fil",
+    "uploading": "Laddar upp {{name}}…",
+    "uploadHint": "Upp till 25 MB. Filer genomsöks efter skadlig kod innan någon kan öppna dem.",
+    "open": "Öppna",
+    "scan": {
+      "pending": "Söker efter skadlig kod",
+      "clean": "Genomsökt",
+      "malicious": "Blockerad: skadlig kod hittades",
+      "failed": "Kunde inte genomsökas"
+    },
+    "check": {
+      "run": "Kontrollera",
+      "hint": "Kör kontrollerna som görs när du skickar in",
+      "running": "Kontrollerar…",
+      "passed": "Inga problem hittades. Objektet är redo att skickas in.",
+      "errors": "{{count}} att åtgärda innan du skickar in",
+      "warnings": "{{count}} att överväga (hindrar inte inskickning)",
+      "close": "Stäng",
+      "stale": "Utkastet har ändrats sedan kontrollen. Kontrollera igen för att uppdatera listan.",
+      "failed": "Kontrollerna kunde inte köras. Försök igen.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Kommentar (valfri)",
+      "reason": "Skäl",
+      "submit": {
+        "button": "Skicka in",
+        "title": "Skicka in för granskning",
+        "text": "Kontrollerna körs först. När versionen är inskickad är den låst medan den granskas.",
+        "confirm": "Skicka in",
+        "anyway": "Skicka in ändå"
+      },
+      "withdraw": {
+        "button": "Återkalla",
+        "title": "Återkalla från granskning",
+        "text": "Versionen blir ett utkast igen så att du kan ändra den. Skicka in den igen när den är klar.",
+        "confirm": "Återkalla"
+      },
+      "reopen": {
+        "button": "Öppna på nytt",
+        "title": "Öppna objektet på nytt",
+        "text": "Ett nytt utkast börjar från den godkända versionen. Den godkända versionen gäller tills den nya är godkänd.",
+        "confirm": "Öppna på nytt"
+      },
+      "block": {
+        "button": "Markera som blockerat",
+        "title": "Markera som blockerat",
+        "text": "Säg vad som blockerar objektet, så att alla i projektet ser det.",
+        "confirm": "Markera som blockerat"
+      },
+      "approve": {
+        "button": "Godkänn",
+        "title": "Godkänn versionen",
+        "text": "Ditt godkännande registreras med versionen. Objektet är godkänt när varje steg har tillräckligt många godkännanden.",
+        "confirm": "Godkänn"
+      },
+      "request_changes": {
+        "button": "Begär ändringar",
+        "title": "Begär ändringar",
+        "text": "Objektet går tillbaka till författarna. Säg vad som måste ändras; alla steg granskar igen efter nästa inskickning.",
+        "confirm": "Begär ändringar"
+      },
+      "reject": {
+        "button": "Avvisa",
+        "title": "Avvisa objektet",
+        "text": "Ett avvisande är slutgiltigt: objektet kan inte skickas in igen. Säg varför.",
+        "confirm": "Avvisa"
+      }
+    },
+    "blocked": {
+      "flag": "Blockerat",
+      "reason": "Blockerat: {{reason}}",
+      "clear": "Ta bort blockeringen"
+    },
+    "versions": {
+      "title": "Versioner",
+      "compare": "Jämför versioner",
+      "compareTitle": "Jämför versioner",
+      "back": "Tillbaka till objektet",
+      "from": "Äldre version",
+      "to": "Nyare version",
+      "onlyChanged": "Endast ändrade fält",
+      "changed": "Ändrat",
+      "changedCount": "{{count}} fält ändrade"
+    },
+    "history": {
+      "title": "Historik",
+      "none": "Inga statusändringar än.",
+      "someone": "Någon",
+      "submitted": "{{name}} skickade in version {{number}}",
+      "withdrawn": "{{name}} återkallade version {{number}} från granskning",
+      "approved": "{{name}} godkände version {{number}}",
+      "changes_requested": "{{name}} begärde ändringar i version {{number}}",
+      "rejected": "{{name}} avvisade version {{number}}",
+      "reopened": "{{name}} öppnade objektet på nytt som version {{number}}",
+      "superseded": "En nyare godkänd version ersatte version {{number}}",
+      "blocked": "{{name}} markerade objektet som blockerat",
+      "unblocked": "{{name}} tog bort blockeringen"
+    },
+    "newMenu": "Nytt objekt",
+    "newStage": {
+      "business_request": "Nytt verksamhetsbehov",
+      "epic": "Ny epic",
+      "feature": "Ny funktion",
+      "functional_spec": "Ny funktionsspecifikation",
+      "user_story": "Ny användarberättelse",
+      "ux_ui_design": "Ny UX/UI-design",
+      "technical_spec": "Ny teknisk specifikation",
+      "development_preparation": "Ny utvecklingsplan",
+      "test_strategy": "Ny teststrategi",
+      "implementation": "Ny implementeringsrapport",
+      "qa_validation": "Ny QA-validering",
+      "acceptance_release": "Ny release"
+    },
+    "start": {
+      "label": "Börja från det här objektet",
+      "epic": "Ny epic från behovet",
+      "feature": "Ny funktion från epicen",
+      "functional_spec": "Ny specifikation för funktionen",
+      "user_story": "Ny användarberättelse för funktionen",
+      "ux_ui_design": "Ny design för funktionen",
+      "technical_spec": "Ny teknisk specifikation för funktionen",
+      "development_preparation": "Ny utvecklingsplan för berättelsen",
+      "test_strategy": "Ny teststrategi för funktionen",
+      "implementation": "Ny implementeringsrapport för planen",
+      "qa_validation": "Ny testkörning för strategin"
+    },
+    "derived": {
+      "gone": "(erbjuds inte längre)",
+      "other": "Eller skriv ett annat värde",
+      "others": "Andra, som inte finns i listan",
+      "none": {
+        "epic_capabilities": "Välj en godkänd överordnad epic först för att se dess förmågor.",
+        "spec_requirements": "Ingen godkänd specifikation omfattar den överordnade funktionen än.",
+        "spec_use_cases": "Ingen godkänd specifikation för den överordnade funktionen har användningsfall än.",
+        "spec_actors": "Ingen godkänd specifikation omfattar den överordnade funktionen än.",
+        "spec_rules": "Ingen godkänd specifikation omfattar den överordnade funktionen än.",
+        "feature_stories": "Välj en godkänd funktion först för att se dess godkända användarberättelser."
+      }
+    },
+    "statement": "Som {{persona}} vill jag {{need}} så att {{benefit}}.",
+    "statementEmpty": "Fyll i ”Som”, ”Vill jag” och ”Så att” för att se berättelsen.",
+    "linkCheck": {
+      "column": "Länkkontroll",
+      "check": "Kontrollera länk",
+      "checking": "Kontrollerar…",
+      "ok": "Svarade",
+      "reasons": {
+        "NOT_HTTPS": "Inte en https-länk",
+        "PRIVATE_ADDRESS": "Inte en offentlig adress",
+        "NOT_FOUND": "Adressen hittades inte",
+        "TIMEOUT": "Inget svar inom 5 sekunder",
+        "NO_ANSWER": "Inget svar",
+        "HTTP": "Svarade med fel {{status}}"
+      }
+    },
+    "releasedIn": "Släppt i"
+  },
+  "checks": {
+    "required": "Obligatoriskt: fyll i detta innan du skickar in.",
+    "business_request": {
+      "problem_too_short": "Beskriv problemet med minst 50 tecken, så att granskarna förstår det utan bilagorna.",
+      "business_owner_inactive": "Den verksamhetsansvariga är inte längre en aktiv medlem i projektet. Välj någon annan.",
+      "no_measurable_outcome": "Det finns inget framgångsmått, och det önskade resultatet innehåller ingen siffra. Granskarna kan fråga hur framgång ska mätas.",
+      "date_soon": "Det är mindre än 30 dagar till det önskade datumet."
+    },
+    "epic": {
+      "source_not_approved": "Varje bakomliggande verksamhetsbehov måste vara godkänt.",
+      "sponsor_is_owner": "Sponsorn äger epicen. Som standard godkänner sponsorn epicen och skulle då godkänna sitt eget arbete.",
+      "measure_without_date": "Ett framgångsmått saknar datum.",
+      "too_many_capabilities": "Fler än 10 förmågor. Det betyder ofta att epicen bör delas upp."
+    },
+    "feature": {
+      "parent_not_approved": "Den överordnade epicen måste vara godkänd.",
+      "blocking_question_open": "En blockerande fråga är fortfarande öppen. Besvara eller stäng den först.",
+      "no_business_analyst": "Ingen verksamhetsanalytiker är angiven. Någon måste skriva specifikationen.",
+      "size_xl": "Funktionen har storleken XL. Det betyder ofta att den bör delas upp."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Varje funktion som omfattas måste vara godkänd.",
+      "unknown_actor": "En behörighet nämner en aktör som inte finns i tabellen Aktörer.",
+      "blocking_question_open": "En blockerande fråga är fortfarande öppen. Besvara eller stäng den först.",
+      "personal_data_no_privacy": "Det finns personuppgifter men inget integritetskrav. Granskarna kan fråga om det.",
+      "requirement_without_source": "Ett krav saknar källa.",
+      "use_case_unknown_actor": "Ett användningsfall nämner en aktör som inte finns i tabellen Aktörer.",
+      "use_case_incomplete": "Ett användningsfall saknar mål, aktör, steg eller utfall."
+    },
+    "user_story": {
+      "parent_not_approved": "Den överordnade funktionen måste vara godkänd.",
+      "requirement_not_in_spec": "Ett krav finns inte längre i någon godkänd specifikation för den överordnade funktionen. Välj igen.",
+      "criterion_incomplete": "Ett acceptanskriterium har en del av Givet, När och Då, men inte alla tre.",
+      "not_ready": "Alla punkter i definitionen av redo är inte markerade.",
+      "too_many_criteria": "Fler än 8 acceptanskriterier. Det betyder ofta att berättelsen bör delas upp.",
+      "points_13": "13 poäng är mycket för en berättelse. Överväg att dela upp den.",
+      "use_case_not_in_spec": "Ett användningsfall finns inte längre i någon godkänd specifikation för den överordnade funktionen. Välj igen."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Funktionen måste vara godkänd.",
+      "story_not_in_feature": "En berättelse som täcks är inte en godkänd användarberättelse i funktionen.",
+      "story_without_screen": "En berättelse som täcks saknar skärm. Ge varje berättelse minst en skärm.",
+      "screen_story_not_covered": "En skärm visar en berättelse som inte hör till de användarberättelser som täcks.",
+      "link_not_https": "En designlänk börjar inte med https://.",
+      "link_unreachable": "En designlänk svarade inte vid den senaste kontrollen. Kontrollera att den är delad med granskarna.",
+      "screen_without_story": "En skärm visar ingen berättelse."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Funktionen måste vara godkänd.",
+      "spec_not_approved": "Funktionen har ingen godkänd funktionsspecifikation än, så det finns inga krav att täcka.",
+      "requirement_without_component": "Ett funktionellt krav täcks inte av någon komponent. Ge varje krav minst en komponent.",
+      "requirement_not_in_spec": "En komponent täcker ett krav som inte längre finns i den godkända funktionsspecifikationen.",
+      "high_risk_no_mitigation": "En risk med hög konsekvens saknar åtgärd.",
+      "blocking_question_open": "En blockerande fråga är fortfarande öppen. Besvara eller stäng den först.",
+      "security_too_short": "Avsnittet om säkerhet har färre än 20 ord. Granskarna kan be om mer.",
+      "interface_without_owner": "Ett gränssnitt saknar ägare."
+    },
+    "development_preparation": {
+      "story_not_approved": "Användarberättelsen måste vara godkänd.",
+      "tech_spec_not_approved": "Berättelsens funktion har ingen godkänd teknisk specifikation än, så det finns inga komponenter att planera för.",
+      "task_estimate": "En uppgift saknar uppskattning, eller så är den över 40 timmar. Dela upp stora uppgifter.",
+      "component_not_in_spec": "En uppgift gäller en komponent som inte längre finns i den godkända tekniska specifikationen.",
+      "done_unexplained": "En punkt i definitionen av klart är varken markerad eller motiverad.",
+      "blocking_question_open": "En blockerande fråga är fortfarande öppen. Besvara eller stäng den först.",
+      "component_without_task": "En komponent i den tekniska specifikationen saknar uppgift.",
+      "branch_pattern": "Branchnamnet följer inte företagets mönster."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Funktionen måste vara godkänd.",
+      "no_approved_story": "Funktionen har ingen godkänd användarberättelse med acceptanskriterier än, så det finns inget att testa.",
+      "criterion_without_case": "Ett acceptanskriterium i en godkänd berättelse saknar testfall.",
+      "criterion_not_offered": "Ett testfall pekar på ett kriterium som inte längre finns i de godkända berättelserna.",
+      "criterion_other_story": "Ett testfall pekar på ett kriterium i en annan berättelse än sin egen.",
+      "case_incomplete": "Ett testfall saknar steg eller förväntat resultat.",
+      "few_negative_cases": "Negativa testfall täcker färre än hälften av berättelserna.",
+      "target_untested": "Ett prestandamål i den tekniska specifikationen saknar icke-funktionellt test."
+    },
+    "implementation": {
+      "plan_not_approved": "Utvecklingsplanen måste vara godkänd.",
+      "no_merged_pull_request": "Ingen mergad pull request finns i listan än.",
+      "pull_request_unlinked": "En pull request är inte längre kopplad till berättelsen, planen eller rapporten.",
+      "task_not_done": "En av planens uppgifter är varken klar på tavlan eller förklarad.",
+      "task_reason_missing": "En uppgift som inte är klar behöver ett skäl.",
+      "done_unexplained": "En punkt i definitionen av klart är varken markerad eller motiverad.",
+      "component_not_in_spec": "En avvikelse nämner en komponent som inte längre finns i den godkända tekniska specifikationen.",
+      "deviation_without_component": "En avvikelse från den tekniska specifikationen nämner ingen komponent.",
+      "ci_not_passed": "CI för en mergad pull request i listan har misslyckats, pågår fortfarande eller är okänd."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Teststrategin måste vara godkänd.",
+      "case_missing": "Ett av strategins testfall saknar rad i resultaten.",
+      "result_missing": "Ett testfall saknar resultat.",
+      "case_not_in_strategy": "Ett resultat nämner ett testfall som inte längre finns i den godkända strategin.",
+      "failed_without_defect": "Ett underkänt testfall saknar defekt.",
+      "defect_incomplete": "En defekt behöver en titel, en allvarlighetsgrad och en status.",
+      "ready_with_open_defect": "Rekommendationen är ”Redo” trots att en kritisk eller allvarlig defekt är öppen.",
+      "measure_missing": "Ett icke-funktionellt mått i strategin saknar resultat.",
+      "many_not_run": "Mer än 10 % av testfallen har inte körts.",
+      "target_missed": "Ett icke-funktionellt mål nåddes inte."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Den senaste QA-valideringen av en vald funktion är inte längre godkänd.",
+      "acceptance_missing": "En funktion i releasen saknar acceptansrad.",
+      "feature_not_accepted": "En funktion är markerad som inte accepterad men finns kvar i releasen.",
+      "feature_open_defect": "En funktion i releasen har en öppen kritisk eller allvarlig defekt.",
+      "workaround_missing": "Ett känt problem behöver en defekt och en tillfällig lösning.",
+      "checklist_unexplained": "En punkt i checklistan för driftstart är varken markerad eller förklarad.",
+      "accepted_defect_not_listed": "En accepterad defekt i funktionerna finns inte bland de kända problemen.",
+      "story_without_implementation": "En godkänd berättelse i en av releasens funktioner saknar godkänd implementeringsrapport.",
+      "planned_soon": "Det planerade datumet är i dag eller har redan passerat."
+    }
+  },
+  "comments": {
+    "count": "{{count}} kommentar(er), {{open}} öppna",
+    "add": "Kommentera",
+    "addItem": "Kommentera hela objektet",
+    "itemTitle": "Kommentarer om hela objektet",
+    "none": "Inga kommentarer än.",
+    "reply": "Svara",
+    "resolve": "Lös",
+    "reopen": "Öppna på nytt",
+    "resolvedBy": "Löst av {{name}}",
+    "hide": "Dölj kommentarer",
+    "label": "Din kommentar",
+    "replyLabel": "Ditt svar",
+    "post": "Publicera",
+    "mentionHint": "Skriv @ och ett namn för att nämna en kollega; personen får en avisering.",
+    "mentionList": "Personer du kan nämna",
+    "failed": "Kommentaren kunde inte publiceras. Texten är kvar; försök igen."
+  },
+  "notifications": {
+    "title": "Aviseringar",
+    "open": "{{count}} olästa aviseringar",
+    "readAll": "Markera alla som lästa",
+    "none": "Inget nytt.",
+    "mention": "{{name}} nämnde dig i {{code}}",
+    "review_requested": "{{name}} ber dig godkänna {{code}}",
+    "review_invited": "{{name}} bjuder in dig att granska {{code}}",
+    "review_reminder": "Påminnelse: {{code}} väntar på ditt godkännande",
+    "item_approved": "{{name}} godkände {{code}}",
+    "item_changes_requested": "{{name}} begärde ändringar i {{code}}",
+    "item_rejected": "{{name}} avvisade {{code}}",
+    "settingsLink": "E-postinställningar",
+    "unread": "oläst",
+    "ado_edit": "{{code}} ändrades i {{tool}}",
+    "requirement_uncovered": "{{code}} saknar ett nytt krav",
+    "criterion_changed": "{{code}} har testfall att kontrollera",
+    "tool_approval_needed": "{{tool}} behöver en ny auktorisering"
+  },
+  "approvals": {
+    "askedTitle": "Vilka som har ombetts godkänna",
+    "wouldAskTitle": "Vilka som ombeds godkänna",
+    "blocked": "Objektet kan inte skickas in än: ingen kan godkänna det.",
+    "needed": "{{count}} godkännande(n) behövs",
+    "after": "efter föregående steg",
+    "parallel": "samtidigt som föregående steg",
+    "standIn": "ersättare",
+    "nobody": "Ingen än",
+    "namedPerson": "Utsedd person",
+    "ownWork": "Ingen godkänner sitt eget arbete: objektets ägare och alla som har redigerat versionen tillfrågas aldrig.",
+    "ask": "Be {{names}} att lägga till rätt person i projektet.",
+    "askAdmin": "Be din företagsadministratör att lägga till rätt person i projektet.",
+    "gapsTitle": "Vissa objekt i projektet kan inte godkännas än",
+    "gapsHint": "En projektadministratör kan lägga till personer med dessa roller; en företagsadministratör kan ändra godkännandereglerna.",
+    "problems": {
+      "NOBODY": "Ingen har rollen {{role}} i projektet.",
+      "NOBODYPerson": "Personen som är utsedd i godkännandereglerna finns inte i projektet.",
+      "ONLY_AUTHORS": "Alla med rollen {{role}} i projektet har skrivit eller redigerat versionen, och ingen ersättare finns tillgänglig.",
+      "ONLY_AUTHORSPerson": "Personen som är utsedd i godkännandereglerna har skrivit eller redigerat versionen.",
+      "NOT_ENOUGH": "Steget behöver {{needed}} godkännanden från rollen {{role}}, men bara {{found}} person(er) kan ge dem.",
+      "NOT_ENOUGHPerson": "Steget behöver {{needed}} godkännanden, men bara {{found}} person(er) kan ge dem."
+    }
+  },
+  "rulesEditor": {
+    "title": "Godkännanderegler",
+    "intro": "Vilka som måste godkänna varje typ av objekt innan det räknas som godkänt. Dina ändringar sparas som utkast och gäller från nästa inskickning när du har publicerat dem. Objekt som redan granskas behåller reglerna de skickades in med.",
+    "inForce": "Regler som gäller: version {{version}}",
+    "draftBanner": "Du har opublicerade ändringar (utkast till version {{version}}). De gäller först när du publicerar dem.",
+    "publishNote": "Vad som ändrades och varför",
+    "publishHint": "Visas i historiken, till exempel ”Sponsorer godkänner även funktioner”.",
+    "publish": "Publicera",
+    "discard": "Ta bort ändringar",
+    "published": "Version {{version}} gäller nu.",
+    "discarded": "Opublicerade ändringar borttagna.",
+    "saved": "Sparat i utkastet. Publicera för att det ska gälla.",
+    "resetDone": "{{stage}} är tillbaka till standard i utkastet. Publicera för att det ska gälla.",
+    "stage": "Fas",
+    "rule": "Regel",
+    "showing": "Utkastet visas",
+    "default": "Standard",
+    "customised": "Anpassad",
+    "edit": "Redigera",
+    "reset": "Återställ standard",
+    "locked": {
+      "title": "Fasta regler",
+      "hint": "Inbyggda i plattformen för alla företag. De kan inte stängas av.",
+      "ownWork": "Ingen godkänner sitt eget arbete: objektets ägare och alla som har redigerat versionen som granskas tillfrågas aldrig, och de räknas inte in i antalet som behövs.",
+      "oneApprover": "Varje fas behöver minst en godkännare, och varje steg frågar minst en person."
+    },
+    "editor": {
+      "title": "Redigera: {{stage}}",
+      "step": "Steg {{n}}",
+      "kind": "Vem",
+      "kindRole": "En roll",
+      "kindPerson": "En utsedd person",
+      "role": "Roll",
+      "person": "Person",
+      "howMany": "Hur många",
+      "atLeast": "Minst ett visst antal av dem",
+      "everyone": "Alla med rollen",
+      "count": "Antal godkännanden",
+      "order": "Ordning",
+      "parallel": "Samtidigt som föregående steg",
+      "after": "När föregående steg har godkänt",
+      "standIn": "Ersättare om de skrev objektet",
+      "standInNone": "Ingen",
+      "standInRole": "Roll: {{role}}",
+      "moveUp": "Flytta upp steget",
+      "moveDown": "Flytta ner steget",
+      "remove": "Ta bort steget",
+      "addStep": "Lägg till ett steg",
+      "reasonToReject": "Ett skäl krävs för att avvisa",
+      "reasonForChanges": "Ett skäl krävs för att begära ändringar",
+      "reasonToApprove": "Ett skäl krävs för att godkänna",
+      "reviewDays": "Arbetsdagar för granskning innan en påminnelse",
+      "preview": "Med enkla ord",
+      "save": "Spara i utkastet",
+      "needOne": "Varje fas behöver minst ett steg."
+    },
+    "try": {
+      "title": "Prova",
+      "hint": "Välj ett projekt och en författare för att se vilka som skulle tillfrågas, och i vilken ordning, innan du publicerar.",
+      "project": "Projekt",
+      "author": "Skrivet av",
+      "rules": "Regler",
+      "rulesDraft": "Utkast",
+      "rulesPublished": "Regler som gäller",
+      "run": "Prova",
+      "result": "Version {{version}} på {{project}}, skriven av {{author}}",
+      "standIn": "ersättare",
+      "first": "Först",
+      "parallel": "Samtidigt",
+      "after": "Sedan",
+      "ok": "Kan godkännas",
+      "cannot": "Kan inte godkännas i projektet"
+    },
+    "history": {
+      "title": "Historik",
+      "version": "Version {{version}}",
+      "by": "Publicerad av {{name}} den {{date}}",
+      "byUnknown": "Publicerad den {{date}}",
+      "changed": "Ändrat: {{stages}}",
+      "first": "Första versionen"
+    },
+    "sentence": {
+      "first": "{{stage}}: godkänns av {{who}}.",
+      "parallel": "Samtidigt: {{who}}.",
+      "after": "Sedan: {{who}}.",
+      "standIn": "Om de är författare godkänner {{standIn}} i stället.",
+      "count": "{{count}} personer med rollen {{role}}",
+      "everyone": "alla med rollen {{role}}",
+      "someone": "en person som har lämnat företaget",
+      "none": "{{stage}}: ingen godkännare än."
+    },
+    "missing": "Nytt",
+    "missingBanner": "Nya faser har inga godkännanderegler än: {{stages}}. Börja redigera så får de standardreglerna i utkastet. Publicera sedan utkastet för att använda dem.",
+    "startDraft": "Börja redigera"
+  },
+  "reviews": {
+    "title": "Granskningar",
+    "yourTurn": "Ditt beslut behövs.",
+    "dueBy": "Senast {{date}}",
+    "overdue": "Försenad sedan {{date}}",
+    "round": "Version {{version}}, inskickning {{round}}, godkännanderegler version {{rules}}",
+    "step": "Steg {{n}}",
+    "progress": "{{approved}} av {{needed}} godkännande(n)",
+    "statuses": {
+      "waiting": "Väntar på föregående steg",
+      "pending": "Tillfrågad",
+      "approved": "Godkänt",
+      "changes_requested": "Begärde ändringar",
+      "rejected": "Avvisat",
+      "not_needed": "Behövs inte",
+      "cancelled": "Återkallad"
+    },
+    "reviewersTitle": "Inbjudna granskare",
+    "reviewersHint": "Kollegor som ägaren har bett om återkoppling. De kommenterar men godkänner inte.",
+    "noReviewers": "Ingen inbjuden.",
+    "invitedBy": "inbjuden av {{name}}",
+    "invite": "Bjud in en granskare",
+    "inviteButton": "Bjud in",
+    "mineTitle": "Väntar på min granskning",
+    "asApprover": "att godkänna",
+    "asReviewer": "för kommentarer"
+  },
+  "emailSettings": {
+    "title": "E-postaviseringar",
+    "intro": "Välj vilka aviseringar som också kommer med e-post för {{company}}. Du ser dem alltid i menyn Aviseringar.",
+    "saved": "Sparat.",
+    "kinds": {
+      "review_requested": "Du ombeds att godkänna ett objekt",
+      "review_reminder": "Påminnelse när en granskning är försenad",
+      "review_invited": "Du bjuds in att granska ett objekt",
+      "item_approved": "Ett objekt som du har skrivit godkänns",
+      "item_changes_requested": "Ändringar begärs i ett objekt som du har skrivit",
+      "item_rejected": "Ett objekt som du har skrivit avvisas",
+      "mention": "Någon nämner dig i en kommentar",
+      "ado_edit": "Ett objekt som du äger ändras i projektverktyget",
+      "requirement_uncovered": "Ett nytt godkänt krav täcks inte av en teknisk specifikation som du äger eller som bygger på din funktionsspecifikation",
+      "criterion_changed": "En användarberättelse ändrar ett acceptanskriterium som kontrolleras av testfall i en strategi som du äger",
+      "tool_approval_needed": "Ett projektverktyg behöver en ny auktorisering (företagsadministratörer)"
+    }
+  },
+  "records": {
+    "title": "Risker, beroenden och beslut",
+    "intro": "Delas i projektet: det som registreras här visas också på objekten som utgår från det här.",
+    "none": "Inget kopplat än.",
+    "inheritedTitle": "Från överordnade objekt",
+    "via": "Från {{codes}}",
+    "kinds": {
+      "risk": "Risk",
+      "dependency": "Beroende",
+      "decision": "Beslut"
+    },
+    "add": {
+      "risk": "Lägg till en risk",
+      "dependency": "Lägg till ett beroende",
+      "decision": "Registrera ett beslut"
+    },
+    "linkExisting": "Koppla en befintlig",
+    "chooseExisting": "Välj en post i projektet",
+    "link": "Koppla",
+    "unlink": "Koppla bort",
+    "edit": "Redigera",
+    "close": "Stäng",
+    "reopen": "Öppna på nytt",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "statuses": {
+      "open": "Öppen",
+      "closed": "Stängd"
+    },
+    "levels": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivning",
+      "owner": "Ägare",
+      "likelihood": "Sannolikhet",
+      "impact": "Konsekvens",
+      "mitigation": "Åtgärd",
+      "dueDate": {
+        "dependency": "Behövs senast",
+        "decision": "Beslutat den",
+        "risk": "Ses över senast"
+      }
+    },
+    "riskLine": "Sannolikhet {{likelihood}}, konsekvens {{impact}}",
+    "owner": "Ägare: {{name}}",
+    "due": {
+      "dependency": "Behövs senast {{date}}",
+      "decision": "Beslutat den {{date}}",
+      "risk": "Ses över senast {{date}}"
+    },
+    "loadFailed": "Riskerna, beroendena och besluten kunde inte läsas in.",
+    "mitigationLine": "Åtgärd: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Verksamhetsbehov",
+    "epic": "Epic",
+    "feature": "Funktion",
+    "functional_spec": "Funktionsspecifikation",
+    "user_story": "Användarberättelser",
+    "ux_ui_design": "UX/UI-design",
+    "technical_spec": "Teknisk specifikation",
+    "development_preparation": "Utvecklingsberedskap",
+    "test_strategy": "Teststrategi och testfall",
+    "implementation": "Implementering",
+    "qa_validation": "QA-validering",
+    "acceptance_release": "Acceptans och release"
+  },
+  "dashboard": {
+    "title": "Var projektet står",
+    "totals": {
+      "items": "Objekt",
+      "inReview": "Under granskning",
+      "approved": "Godkända",
+      "blocked": "Blockerade",
+      "overdueReviews": "Försenade granskningar",
+      "syncFailures": "Synkroniseringsfel",
+      "featuresReleased": "Släppta funktioner",
+      "featuresInNoRelease": "Funktioner utan release",
+      "inTool": "I {{tool}}"
+    },
+    "navigator": {
+      "title": "De 12 faserna",
+      "later": "Senare release",
+      "none": "Inget än",
+      "approved": "{{approved}} av {{total}} godkända",
+      "filledIn": "{{count}} av {{total}} ifyllda",
+      "open": "{{count}} pågår",
+      "blocked": "{{count}} blockerade",
+      "done": "Fasen är klar"
+    },
+    "blocked": {
+      "title": "Blockerade",
+      "reason": "Skäl: {{reason}}",
+      "none": "Inget är blockerat."
+    },
+    "overdue": {
+      "title": "Försenade granskningar",
+      "line": "{{name}}, senast {{date}}",
+      "none": "Ingen granskning är försenad."
+    },
+    "recent": {
+      "title": "Senaste ändringar",
+      "none": "Inga ändringar än."
+    },
+    "board": "På tavlan i {{tool}}",
+    "connections": {
+      "title": "Anslutna verktyg",
+      "github": "GitHub",
+      "disconnected": "frånkopplat",
+      "lastRead": "Tavlan läst: {{when}}",
+      "published": "{{count}} dokument publicerade",
+      "toMerge": "{{count}} pull requests att merga",
+      "code": "Kod: {{open}} öppna pull requests, {{merged}} mergade, {{branches}} brancher",
+      "sync": "Synkroniseringsstatus",
+      "failed": "{{count}} misslyckade synkroniseringar: se varför",
+      "healthy": "Alla synkroniseringar fungerar.",
+      "waiting": "{{count}} väntar",
+      "lastOk": "Senast lyckad: {{when}}",
+      "file": "GitHub-fil",
+      "toolItems": "{{count}} objekt i {{tool}}"
+    },
+    "withoutDesign": {
+      "title": "Godkända berättelser utan godkänd design ({{count}})",
+      "feature": "Funktion {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptanskriterier som inget testfall kontrollerar ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Godkända krav som ingen komponent täcker ({{count}})"
+    },
+    "openDefects": {
+      "title": "Öppna defekter ({{count}})",
+      "counts": "{{critical}} kritiska, {{major}} allvarliga, {{minor}} lindriga"
+    },
+    "releases": {
+      "title": "Releaser",
+      "items": "{{count}} objekt, godkänd den {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Godkända berättelser utan godkänd implementeringsrapport ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Testfall utan resultat i den senaste körningen ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Godkända funktioner som inte är med i någon release än ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Mitt arbete",
+    "intro": "Dina utkast, granskningarna som väntar på dig och omnämnanden, i det här företaget. Det som ska vara klart först visas överst.",
+    "none": "Inget väntar på dig. Bra jobbat.",
+    "counts": "{{reviews}} granskningar, {{drafts}} utkast, {{mentions}} omnämnanden",
+    "types": {
+      "approve": "Att godkänna",
+      "review": "Att granska",
+      "draft": "Utkast",
+      "rework": "Ändringar begärda",
+      "mention": "Omnämnande"
+    },
+    "mentionedBy": "{{name}} nämnde dig",
+    "dueBy": "senast {{date}}",
+    "overdue": "försenat sedan {{date}}"
+  },
+  "search": {
+    "title": "Sök",
+    "words": "Ord från titeln eller koden",
+    "wordsHint": "Till exempel ”onboarding” eller ”FE-0003”",
+    "project": "Projekt",
+    "type": "Typ",
+    "status": "Status",
+    "owner": "Ägare",
+    "ownerHint": "Välj ett projekt för att välja andra personer",
+    "anyone": "Vem som helst",
+    "me": "Jag",
+    "tag": "Etikett",
+    "blocked": "Endast blockerade",
+    "all": "Alla",
+    "go": "Sök",
+    "clear": "Rensa",
+    "count": "{{count}} objekt hittades",
+    "pages": "Resultatsidor",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "pageOf": "Sida {{page}} av {{pages}}",
+    "pageSize": "Per sida"
+  },
+  "trace": {
+    "title": "Spårbarhet",
+    "up": "Var det kommer ifrån",
+    "down": "Vad som kom av det",
+    "noUp": "Inget ovanför: kedjan börjar med det här objektet.",
+    "noDown": "Inget under än.",
+    "uncovered": {
+      "title": "Krav utan användarberättelse än: {{count}}",
+      "hint": "Skriv en berättelse för varje, eller ta bort kravet om det inte längre behövs."
+    },
+    "uncoveredUseCases": {
+      "title": "Användningsfall utan användarberättelse än: {{count}}",
+      "hint": "Skriv en berättelse för varje, eller ta bort användningsfallet om det inte längre behövs."
+    },
+    "links": {
+      "title": "Andra kopplingar",
+      "none": "Inga andra kopplingar.",
+      "start": "Lägg till en koppling",
+      "type": "Länk",
+      "item": "Objekt",
+      "add": "Lägg till",
+      "remove": "Ta bort"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Relaterat till",
+        "in": "Relaterat till"
+      },
+      "depends_on": {
+        "out": "Beror på",
+        "in": "Behövs av"
+      },
+      "duplicates": {
+        "out": "Dubblerar",
+        "in": "Dubbleras av"
+      },
+      "replaces": {
+        "out": "Ersätter",
+        "in": "Ersatt av"
+      }
+    },
+    "code": {
+      "title": "Kod",
+      "none": "Ingen kod är kopplad till objektet.",
+      "pull": "PR #{{number}}",
+      "branch": "Branch"
+    },
+    "designs": {
+      "title": "Skärmar och designfiler",
+      "none": "Ingen design täcker berättelsen än.",
+      "noScreen": "Ingen skärm visar berättelsen än.",
+      "file": "Designfil"
+    },
+    "withoutDesign": {
+      "title": "Godkända berättelser utan godkänd design än: {{count}}",
+      "hint": "En UX/UI-designer kan påbörja en design från funktionen och täcka dem."
+    },
+    "coverage": {
+      "title": "Kravtäckning",
+      "requirement": "Krav",
+      "components": "Komponenter som täcker det",
+      "none": "Ingen komponent än"
+    },
+    "notCovered": {
+      "title": "Godkända krav som ingen komponent täcker: {{count}}",
+      "hint": "Lägg till en komponent, eller tilldela kraven till en befintlig, och skicka sedan in en ny version."
+    },
+    "testCoverage": {
+      "title": "Testtäckning",
+      "criterion": "Acceptanskriterium",
+      "cases": "Testfall som kontrollerar det",
+      "none": "Inget testfall än",
+      "toReview": "att kontrollera",
+      "dropped": "finns inte längre i den godkända berättelsen"
+    },
+    "casesToReview": {
+      "title": "Testfall att kontrollera: {{count}}",
+      "hint": "En godkänd version av berättelsen har ändrat eller tagit bort kriteriet som testfallen kontrollerar. Uppdatera dem och skicka sedan in en ny version av strategin."
+    },
+    "parts": {
+      "screens": "skärmar: {{count}}",
+      "components": "komponenter: {{count}}",
+      "tasks": "uppgifter: {{count}}",
+      "test_cases": "testfall: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptanskriterier som inget testfall kontrollerar: {{count}}",
+      "hint": "Lägg till testfall för dem i en teststrategi för funktionen."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Godkända krav som ingen komponent täcker: {{count}}",
+      "hint": "Täck dem med en komponent i en teknisk specifikation för funktionen."
+    },
+    "implementations": {
+      "title": "Implementering",
+      "plan": "från {{code}}",
+      "noPull": "Ingen pull request i listan än.",
+      "none": "Ingen implementeringsrapport för berättelsen än."
+    },
+    "openDefects": {
+      "title": "Öppna defekter ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Godkända berättelser utan godkänd implementeringsrapport: {{count}}",
+      "hint": "En utvecklare dokumenterar arbetet från berättelsens godkända utvecklingsplan."
+    },
+    "casesWithoutResult": {
+      "title": "Testfall utan resultat i den senaste körningen: {{count}}",
+      "hint": "QA-teamet fyller i resultaten i testkörningen."
+    },
+    "inNoRelease": "Ingen godkänd release innehåller funktionen än."
+  },
+  "exports": {
+    "button": "Exportera",
+    "titleItem": "Exportera {{code}} som Markdown",
+    "titleStage": "Exportera en hel fas som Markdown",
+    "intro": "Filen anger projekt, objekt, version, språk, datum och godkännandestatus. Varje export sparas och kan laddas ner igen precis som den var.",
+    "stage": "Fas",
+    "language": "Dokumentets språk",
+    "languageAuto": "Automatiskt",
+    "languageProject": "Projektets språk ({{language}})",
+    "languageHint": "Automatiskt: projektets språk, sedan ditt, sedan företagets och till sist engelska.",
+    "approvedOnly": "Endast godkända versioner",
+    "download": "Exportera och ladda ner",
+    "working": "Exporterar…",
+    "earlier": "Tidigare exporter",
+    "none": "Inga exporter än.",
+    "again": "Ladda ner igen",
+    "template": "mall {{version}}"
+  },
+  "help": {
+    "title": "Hjälp",
+    "nav": "Hjälp",
+    "intro": "Hur plattformen fungerar, vad varje fas kräver och vem som gör vad. Varje formulär visar också hjälp bredvid varje fält, och ett exempel för de fält du skriver i.",
+    "lifecycleTitle": "De tolv faserna",
+    "lifecycle": "Arbetet går från ett verksamhetsbehov till en epic, dess funktioner, deras funktionsspecifikationer och sedan användarberättelser. Varje funktion får därefter sin UX/UI-design, sin tekniska specifikation och sin teststrategi, och varje användarberättelse sin utvecklingsplan. Varje godkänd plan får en implementeringsrapport; varje godkänd teststrategi får sina körningar (QA-validering), och funktioner med godkända körningar tas i drift tillsammans i en release. Varje objekt har sitt eget formulär, egna versioner, granskningar och godkännande. Ett objekt kan bara utgå från ett godkänt överordnat objekt.",
+    "guideTitle": "Vägledning: {{stage}}",
+    "purpose": "Vad det är",
+    "writer": "Vem som skriver det",
+    "approver": "Vem som godkänner det",
+    "tips": "Tips",
+    "next": "Vad som händer sedan",
+    "showGuide": "Visa vägledningen för fasen",
+    "hideGuide": "Dölj vägledningen",
+    "example": "Exempel",
+    "showExample": "Visa ett exempel",
+    "exampleFor": "Exempel för {{field}}",
+    "rolesTitle": "Roller",
+    "statusesTitle": "Statusar",
+    "statuses": {
+      "draft": "Håller på att skrivas. Bara ägaren och medarbetarna kan ändra det.",
+      "in_review": "Inskickat: godkännare och granskare tittar på det. Det kan inte ändras.",
+      "changes_requested": "En godkännare bad om ändringar. Ägaren redigerar och skickar in det igen.",
+      "approved": "Överenskommet och låst. Öppna det på nytt för att göra en ny version.",
+      "rejected": "Slutgiltigt nekat.",
+      "superseded": "En äldre godkänd version, ersatt av en nyare godkänd version."
+    },
+    "faqTitle": "Vanliga frågor",
+    "faq": {
+      "q1": "Förlorar jag mitt arbete om jag stänger sidan?",
+      "a1": "Nej. Utkast sparas av sig själva strax efter att du slutat skriva; sidan visar ”Sparat”.",
+      "q2": "Varför kan jag inte godkänna mitt eget objekt?",
+      "a2": "Ingen godkänner arbete som de har skrivit eller redigerat. Plattformen frågar en ersättare när det behövs.",
+      "q3": "Vad kontrolleras när jag skickar in?",
+      "a3": "De obligatoriska fälten och fasens kontroller. Fel måste åtgärdas; varningar kan godtas med ”Skicka in ändå”.",
+      "q4": "Hur ändrar jag något som redan är godkänt?",
+      "a4": "Ägaren öppnar det på nytt. Ett nytt utkast skapas; den godkända versionen finns kvar.",
+      "q5": "Kan jag skriva på franska och dela på engelska?",
+      "a5": "Varje objekt registrerar vilket språk det är skrivet på. Exporter skriver ut rubrikerna på språket du väljer; själva texten översätts inte.",
+      "q6": "Vem kan se mitt företags data?",
+      "a6": "Bara personer i ditt företag, i de projekt de tillhör. Plattformens support kan bara titta genom en tidsbegränsad åtkomst med endast läsning, som registreras i er granskningslogg."
+    },
+    "tools": {
+      "title": "Anslutna verktyg",
+      "intro": "AI-assistenten, projektverktyget där era team planerar sitt arbete, och GitHub för dokument och kod. En företagsadministratör slår på var och en för företaget, en projektadministratör för projektet.",
+      "ai": {
+        "title": "AI-assistent",
+        "p1": "Assistenten föreslår text till ett fält, förbättrar eller kompletterar det du har skrivit, översätter och pekar ut vad som saknas, är vagt eller säger emot sig självt. Den ändrar aldrig ett formulär på egen hand: du godtar, redigerar eller avböjer varje förslag.",
+        "p2": "Den läser bara det du får läsa: objektet, dess godkända överordnade objekt och projektets kunskapscenter.",
+        "p3": "Varje förfrågan registreras (vem, när, vilken version av instruktionen, kostnad), och företaget har en månadsgräns för utgifterna. När den nås stannar assistenten till nästa månad eller tills en administratör höjer den.",
+        "p4": "En administratör kan stänga av assistenten för företaget eller för ett enskilt projekt.",
+        "p5": "Exempel: be om acceptanskriterier på en funktion. Assistenten föreslår ”Givet en kund med en giltig handling, när kunden skannar den, då fylls fälten i”. Du behåller det, skriver om det eller slänger det."
+      },
+      "projectTool": {
+        "title": "Projektverktyg: vad de har gemensamt",
+        "p1": "Företaget kan ansluta Azure DevOps, Jira Cloud och GitHub Issues. Varje projekt skickar sedan till ett av dem. Så här konfigurerar du det: en företagsadministratör ansluter verktyget i företagsinställningarna, en projektadministratör väljer det på sidan ”Projektverktyg” och anger sedan var objekten hamnar där.",
+        "p2": "Det som skickas ut: godkända epics, funktioner och användarberättelser, uppgifterna i godkända utvecklingsplaner och QA-defekter. En berättelses ärende visar också kraven och användningsfallen den täcker. Utkast skickas aldrig.",
+        "p3": "Det som kommer tillbaka med några minuters mellanrum: statusen, den tilldelade personen och, om verktyget har dem, sprinten och arbetsinsatsen. De visas på objektet och på översiktspanelen.",
+        "p4": "Om någon ändrar en godkänd text i verktyget får objektets ägare ett förslag: använd den som en ny version, som behöver godkännas, eller behåll den godkända texten, som skickas igen.",
+        "p5": "Objekt som godkändes innan projektet mappades skickas inte av sig själva: en projektadministratör förhandsgranskar och skickar dem från sidan för synkroniseringsstatus. Ett ärende som teamet redan har kan kopplas till ett objekt i stället för att skapa ett till.",
+        "p6": "Om det inte går att skicka säger sidan för synkroniseringsstatus varför och hur det åtgärdas, med knappen ”Försök igen” för projektadministratörer. När ett verktyg är upptaget försöker plattformen igen av sig själv.",
+        "p7": "Att koppla från ett verktyg, eller byta till ett annat, raderar inget där: ärendena finns kvar men uppdateras inte längre."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Anslut: en företagsadministratör anger organisationens adress och en åtkomst som skapats för plattformen i företagsinställningarna och testar den sedan. Hemligheten förvaras i ett nyckelvalv och visas aldrig igen.",
+        "p2": "Mappa: välj Azure DevOps-projektet, dess område och typen av arbetsobjekt för varje fas. För processerna Agile och Scrum är det redan ifyllt.",
+        "p3": "Ett godkänt objekt blir ett arbetsobjekt under sitt överordnade objekts. Ett nytt godkännande uppdaterar samma arbetsobjekt. Planens uppgifter blir Tasks under berättelsen och QA-defekter blir Bugs.",
+        "p4": "Plattformen bestämmer över det godkända innehållet (titel, beskrivning, acceptanskriterier, prioritet). Azure DevOps bestämmer över arbetet: status på tavlan, sprint, tilldelad person, arbetsinsats.",
+        "p5": "En uppgift eller defekt som tas bort markeras i Azure DevOps men raderas aldrig.",
+        "p6": "Exempel: funktionen ”Skanna id-handling” godkänns och blir arbetsobjekt 1234. Teamet flyttar det till Active i sprint 12: objektets sida visar Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Anslut: en företagsadministratör klickar på ”Anslut Jira” i företagsinställningarna och auktoriserar plattformen på Atlassians egen sida. Inget lösenord skrivs in här. Använd ett Jira-konto som skapats för detta: plattformen kan göra det kontot kan göra i Jira.",
+        "p2": "Mappa: välj Jira-projektet. En funktion blir en Epic i Jira och en användarberättelse en Story under den. Plattformens epic är en etikett på dess funktioner, eller ett eget ärende om er Jira har en nivå ovanför Epic.",
+        "p3": "Planens uppgifter blir underuppgifter till berättelsen. QA-defekter blir buggar som är kopplade till berättelsen, eftersom Jira placerar buggar bredvid berättelser. Acceptanskriterierna finns i beskrivningen.",
+        "p4": "Om Jira kräver ett fält som plattformen inte kan fylla i säger mappningssidan det. Er Jira-administratör gör det valfritt eller ger det ett standardvärde.",
+        "p5": "Om Jira ber om en ny auktorisering får företagsadministratörerna en avisering. Auktorisera igen i företagsinställningarna: det som väntade skickas då.",
+        "p6": "Exempel: funktionen ”Skanna id-handling” blir Jira-Epic MOB-12 och dess berättelse ”Ladda upp min handling” Story MOB-13 under den. När teamet flyttar MOB-13 till Done visar berättelsen Done här."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Anslut: företaget ansluter först GitHub. Sedan godtar en ägare av GitHub-organisationen de extra behörigheterna på GitHub, och en företagsadministratör klickar på ”Kontrollera och slå på” i företagsinställningarna. Publicering av dokument fungerar utan detta.",
+        "p2": "Mappa: välj ett av de repositoryn som företaget tillåter och, om ni använder en, en projekttavla. Vem som helst på internet kan läsa issues i ett offentligt repository: använd ett privat.",
+        "p3": "Ett godkänt objekt blir en issue, kopplad som underissue till sitt överordnade objekts. Den får er organisations issuetyp, eller en etikett om det inte finns någon. Prioritet och acceptanskriterier finns i texten.",
+        "p4": "Planens uppgifter och QA-defekter är underissues till sin berättelse. En uppgift som tas bort ur planen stängs som inte planerad men raderas aldrig.",
+        "p5": "Objektet visar tavlans status, eller ”Öppen” och ”Stängd” utan tavla. Dess panel ”Kod” visar också pull requests som är kopplade till dess issue.",
+        "p6": "Exempel: berättelsen ”Ladda upp min handling” blir issue 57 på tavlan. En utvecklare skriver ”Closes #57” i en pull request: den visas i berättelsens panel ”Kod”, och när den är mergad är issuen stängd."
+      },
+      "github": {
+        "title": "GitHub: dokument och kod",
+        "p1": "Varje godkänd version skrivs som en Markdown-fil i projektets repository, en fil per objekt, genom en pull request eller direkt, beroende på vad företaget har valt. Tidigare versioner finns kvar i Git-historiken.",
+        "p2": "Om ni vill publiceras även AI-huvudinstruktionerna och filerna för kodverktyg (för GitHub Copilot).",
+        "p3": "Brancher och pull requests som nämner ett objekts kod, till exempel feature/us-0012-sign-in, kopplas till objektet. Objektet och spårbarhetsvyn visar om varje pull request är öppen, mergad eller stängd.",
+        "p4": "Utvecklare kan också koppla en pull request genom att klistra in dess adress, eller ta bort en felaktig koppling.",
+        "p5": "Exempel: en utvecklare öppnar pull requesten ”FE-0001: card limits screen”. Några minuter senare visar FE-0001 den som öppen. När den är mergad visas den som mergad."
+      }
+    },
+    "link": "Hjälp",
+    "linkLabel": "Hjälp om {{topic}}"
+  },
+  "ai": {
+    "title": "AI-hjälp",
+    "intro": "AI kan föreslå utkast, förbättringar, kontroller och översättningar. Förslag är alltid märkta som AI, och bara människor bestämmer vad som blir kvar. AI är avstängt tills du slår på det.",
+    "notConfigured": "Ingen AI-leverantör har konfigurerats för plattformen än, så AI förblir avstängt. Plattformsteamet konfigurerar leverantören.",
+    "provider": "Leverantör",
+    "region": "Var data behandlas",
+    "dataTerms": "Datavillkor",
+    "dataTermsLink": "Läs datavillkoren (version {{version}})",
+    "dataTermsVersion": "Version {{version}}",
+    "status": "Status",
+    "on": "På",
+    "off": "Av",
+    "acceptedOn": "(datavillkor version {{version}} godtagna den {{date}})",
+    "termsChanged": "Leverantörens datavillkor har ändrats. Läs dem och godta den nya versionen för att ha AI påslaget.",
+    "termsRead": "Jag har läst datavillkoren för {{provider}} (version {{version}}) och godtar att texten i våra objekt skickas till leverantören när någon ber om AI-hjälp.",
+    "switchOn": "Slå på AI",
+    "switchOff": "Stäng av AI",
+    "switchedOn": "AI är på för företaget.",
+    "switchedOff": "AI är avstängt för företaget.",
+    "test": "Testa anslutningen",
+    "testHint": "Testet skickar ett kort kontrollmeddelande utan företagsdata.",
+    "testOk": "AI-leverantören svarade.",
+    "testEmpty": "AI-leverantören svarade, men utan något användbart. Be plattformsteamet kontrollera konfigurationen.",
+    "projectSwitch": "Tillåt AI-hjälp i projektet",
+    "projectHintOn": "AI är på för företaget. Avmarkera för att hålla det borta från projektet.",
+    "projectHintOff": "AI är avstängt för företaget, så inställningen har ingen verkan förrän en företagsadministratör slår på det i Inställningar.",
+    "projectSaved": "Sparat.",
+    "budgetTitle": "Månadsbudget",
+    "budgetIntro": "AI ingår upp till en månadsgräns för företaget. Vid 80 % får användarna en varning, och vid 100 % pausas AI till den 1:a nästa månad eller tills du höjer gränsen.",
+    "spent": "Den här månaden: {{spent}} av {{limit}}",
+    "nearLimit": "Företaget har använt mer än 80 % av månadens AI-budget.",
+    "paused": "Månadens AI-budget är slut, så AI är pausat. Höj gränsen för att fortsätta nu.",
+    "limit": "Månadsgräns",
+    "limitHint": "I euro. 0 pausar AI.",
+    "limitInvalid": "Ange ett belopp på 0 eller mer.",
+    "limitSaved": "Gränsen har sparats.",
+    "reportLink": "Se vem som har använt AI och till vad",
+    "reportTitle": "AI-användning",
+    "backToSettings": "Företagsinställningar",
+    "month": "Månad",
+    "requests": "Förfrågningar",
+    "cost": "Kostnad",
+    "tokens": "Token",
+    "noRequests": "Inga AI-förfrågningar den här månaden.",
+    "byPerson": "Per person",
+    "byProject": "Per projekt",
+    "byPurpose": "Per ändamål",
+    "requestList": "Förfrågningar",
+    "person": "Person",
+    "project": "Projekt",
+    "item": "Objekt",
+    "purpose": "Ändamål",
+    "prompt": "Instruktion",
+    "model": "Leverantör och modell",
+    "when": "När",
+    "outcome": "Resultat",
+    "formerMember": "Tidigare medlem",
+    "noProject": "Inget projekt (företagsinställningar)",
+    "purposes": {
+      "connection_test": "Anslutningstest",
+      "blind_test": "Blindtest av leverantörer",
+      "explain": "Förklaring av en fas eller ett fält",
+      "draft": "Skriva utkast",
+      "improve": "Förbättring av text",
+      "quality_review": "Kvalitetskontroll",
+      "complete": "Föreslagna kriterier och frågor",
+      "compare_parent": "Jämförelse med det överordnade objektet",
+      "summarise_comments": "Sammanfattning av kommentarer",
+      "explain_checks": "Förklaring av resultat",
+      "translate": "Översättning",
+      "propose_test_cases": "Föreslagna testfall"
+    },
+    "outcomes": {
+      "ok": "Besvarad",
+      "refused": "Nekad av leverantören",
+      "truncated": "Avbruten",
+      "failed": "Misslyckad"
+    },
+    "style": {
+      "title": "Skrivstil",
+      "intro": "AI-utkast och omskrivningar följer den här stilen. Termer i ordlistan behålls exakt som de är skrivna.",
+      "tone": "Ton",
+      "tones": {
+        "plain": "Enkel och direkt",
+        "formal": "Formell",
+        "friendly": "Varm"
+      },
+      "detail": "Detaljnivå",
+      "details": {
+        "brief": "Kort",
+        "standard": "Normal",
+        "detailed": "Detaljerad"
+      },
+      "glossary": "Ordlista",
+      "glossaryHint": "Företagets termer och vad de betyder (upp till 100).",
+      "term": "Term",
+      "meaning": "Betydelse (valfri)",
+      "addTerm": "Lägg till en term",
+      "removeTerm": "Ta bort {{term}}",
+      "save": "Spara stil",
+      "saved": "Stilen har sparats.",
+      "duplicate": "Varje term får bara förekomma en gång.",
+      "noTerms": "Inga termer än.",
+      "translation": "Godkänd översättning (valfri)"
+    }
+  },
+  "aiHelp": {
+    "title": "AI-hjälp",
+    "badge": "AI",
+    "intro": "AI föreslår, du bestämmer. Inget ändras i formuläret förrän du godtar ett förslag, och du kan redigera det först.",
+    "working": "Arbetar…",
+    "close": "Stäng",
+    "paused": "AI-hjälpen är pausad: månadens budget är slut. En företagsadministratör kan höja gränsen i Inställningar.",
+    "explain": {
+      "title": "Fråga vad som behövs här",
+      "about": "Om",
+      "wholeStage": "Hela fasen ”{{stage}}”",
+      "question": "Din fråga (valfri)",
+      "button": "Fråga",
+      "source": "Från kunskapscentrets vägledning"
+    },
+    "draft": {
+      "title": "Skriv utkast med AI",
+      "what": "Vad utkastet ska gälla",
+      "allEmpty": "Alla tomma textfält ({{count}})",
+      "hint": "Använder bara de godkända överordnade objekten och det du har skrivit hittills.",
+      "button": "Skriv utkast"
+    },
+    "improve": {
+      "title": "Förbättra en text",
+      "field": "Fält",
+      "mode": "Gör texten",
+      "noText": "Skriv lite text först",
+      "button": "Förbättra"
+    },
+    "modes": {
+      "clearer": "Tydligare",
+      "shorter": "Kortare",
+      "more_precise": "Mer exakt"
+    },
+    "suggestion": {
+      "label": "AI-förslag",
+      "draft": "Föreslaget utkast",
+      "improve": "Föreslagen omskrivning: {{mode}}",
+      "sources": "Källor:",
+      "ownText": "din egen text",
+      "check": "Skriven av AI. Kontrollera mot källorna innan du använder den.",
+      "now": "Nu",
+      "suggested": "Föreslaget",
+      "empty": "Tomt",
+      "edit": "Föreslagen text (du kan redigera den)",
+      "editLines": "En post per rad (du kan redigera dem)",
+      "nothing": "AI hittade inget att föreslå utifrån materialet. Se dess öppna frågor.",
+      "openQuestions": "Öppna frågor från AI",
+      "reject": "Avböj",
+      "again": "Fråga igen",
+      "acceptSelected": "Godta markerade ({{count}})",
+      "acceptAll": "Godta alla",
+      "accept": "Godta",
+      "complete": "Föreslagna tillägg",
+      "translate": "Översättning: {{to}}",
+      "test_cases": "Föreslagna testfall"
+    },
+    "check": {
+      "title": "Kontrollera med AI",
+      "review": "Kontrollera kvaliteten",
+      "complete": "Föreslå kriterier och frågor",
+      "compare": "Jämför med det överordnade objektet",
+      "summary": "Sammanfatta kommentarerna"
+    },
+    "findings": {
+      "title": "Kvalitetsanmärkningar ({{count}})",
+      "none": "AI hittade inget att anmärka på.",
+      "wholeItem": "Hela objektet",
+      "fix": "Åtgärd: {{fix}}",
+      "reason": "Varför avfärda den?",
+      "confirm": "Avfärda",
+      "dismiss": "Avfärda…",
+      "kinds": {
+        "missing": "Saknas",
+        "vague": "Vagt",
+        "contradictory": "Motsägelsefullt",
+        "duplicate": "Dubblett",
+        "glossary": "Ordlista"
+      }
+    },
+    "compare": {
+      "title": "Jämfört med de godkända överordnade objekten",
+      "notCovered": "I det överordnade objektet, täcks inte här",
+      "notInParent": "Här, inte i det överordnade objektet",
+      "nothing": "Inget hittades.",
+      "decide": "Skillnader kan vara riktiga: granskaren avgör."
+    },
+    "summary": {
+      "title": "Vad de öppna kommentarerna ber om ({{count}} kommentarer)",
+      "comment": "kommentar {{n}}",
+      "unchanged": "Själva kommentarerna ändras inte."
+    },
+    "plain": {
+      "button": "Förklara med enkla ord"
+    },
+    "translate": {
+      "title": "Översätt",
+      "into": "Översätt till",
+      "hint": "Originalet förblir som det är tills du väljer att använda översättningen.",
+      "button": "Översätt",
+      "titleField": "Titel",
+      "check": "Översatt av AI. Kontrollera innebörden innan du använder den: hela objektet byter språk.",
+      "terms": "Termer utan godkänd översättning: en människa bör bestämma",
+      "use": "Använd översättningen",
+      "newVersion": "Spara som nytt utkast",
+      "reopenComment": "Öppnat på nytt för att spara en AI-översättning.",
+      "notTranslated": "De här fälten kom tillbaka oanvändbara och behåller sin originaltext; översätt dem själv eller fråga igen:"
+    },
+    "cases": {
+      "title": "Föreslå testfall",
+      "story": "Från kriterierna i",
+      "allStories": "Alla godkända berättelser i funktionen",
+      "hint": "AI skriver testfall för de godkända berättelsernas acceptanskriterier. Inget läggs till förrän du markerar ett testfall och lägger till det.",
+      "button": "Föreslå testfall",
+      "pick": "Markera testfallen som du vill lägga till",
+      "priority": "prioritet {{n}}",
+      "expected": "Förväntat: {{text}}",
+      "add": "Lägg till markerade testfall ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Versionsinformation",
+      "hint": "AI skriver informationen utifrån de valda funktionernas godkända berättelser, implementeringsrapporter och testkörningar. Inget ändras förrän du godtar.",
+      "button": "Skriv versionsinformation"
+    },
+    "runSummary": {
+      "button": "Sammanfatta testkörningen",
+      "title": "Sammanfattning av testkörningen",
+      "failed": "Vad som underkändes",
+      "atRisk": "Berättelser i riskzonen",
+      "retest": "Vad som bör testas igen",
+      "unchanged": "Sammanfattningen ändrar inget resultat. Kontrollera den mot körningen innan du förlitar dig på den."
+    }
+  },
+  "handoff": {
+    "button": "Överlämningspaket",
+    "title": "Överlämningspaket för {{code}}",
+    "intro": "En Markdown-fil med godkänd sammanfattning, bakgrund, krav, data, acceptanskriterier och öppna frågor, som en kodagent eller en person kan börja från. Det är alltid en människa som startar agenten; paketet publicerar, mergar eller driftsätter aldrig något.",
+    "fromVersion": "Skapat från den godkända versionen {{number}}. Senare utkast ingår inte.",
+    "noApproved": "Objektet har ingen godkänd version än. Ett överlämningspaket skapas bara från godkänt innehåll.",
+    "noMode": "Din roll i projektet ger inte rätt att skapa överlämningspaket. Din företagsadministratör väljer rollerna i företagsinställningarna.",
+    "download": "Ladda ner paketet",
+    "earlier": "Redan skapade paket",
+    "none": "Inga än.",
+    "modes": {
+      "export": "Endast export",
+      "prepare": "Förbered en branch"
+    },
+    "prepare": {
+      "title": "Förbered en branch",
+      "hint": "Lägger paketet på en ny branch i projektets repository. Ingen pull request öppnas.",
+      "notReady": "Tillgängligt när projektet har ett GitHub-repository.",
+      "button": "Förbered branchen",
+      "done": "Branchen {{branch}} har skapats i {{repository}}.",
+      "open": "Öppna på GitHub"
+    },
+    "settings": {
+      "title": "Överlämning till agenter",
+      "intro": "Vem som får lämna över godkänt arbete till en kodagent, sätt för sätt. Rollen måste också finnas i projektet.",
+      "exportHint": "Ladda ner överlämningspaketet för ett godkänt objekt.",
+      "prepareHint": "Lägga paketet på en ny branch i projektets GitHub-repository.",
+      "separate": "Det här är separata rättigheter: inget av sätten låter någon publicera, merga eller driftsätta.",
+      "saved": "Överlämningsrollerna har sparats."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Anslut företagets Azure DevOps-organisation så att godkända epics, funktioner och användarberättelser visas på teamens tavlor. Hemligheten förvaras i företagets nyckelvalv och visas aldrig igen.",
+      "status": {
+        "active": "Ansluten",
+        "disconnected": "Frånkopplad"
+      },
+      "lastTestOk": "senaste testet lyckades: {{when}}",
+      "lastTestFailed": "senaste testet misslyckades: {{when}}",
+      "notTested": "inte testad än",
+      "organizationUrl": "Organisationens adress",
+      "method": "Hur plattformen loggar in",
+      "methods": {
+        "service_principal": "Microsoft Entra-app (rekommenderas)",
+        "pat": "Personlig åtkomsttoken"
+      },
+      "methodHints": {
+        "service_principal": "En appregistrering i er Microsoft Entra-klientorganisation, tillagd som användare i organisationen med Basic-åtkomst och behörighet att skapa arbetsobjekt i de mappade projekten.",
+        "pat": "Bara om en Entra-app inte är möjlig: en token som är begränsad till den här organisationen med Work Items (läsa och skriva). Microsoft begränsar användningen av token, så planera för att byta till en Entra-app."
+      },
+      "entraTenantId": "Katalog-ID (klientorganisation)",
+      "clientId": "Program-ID (klient)",
+      "clientSecret": "Klienthemlighet",
+      "token": "Personlig åtkomsttoken",
+      "secretHint": "Förvaras i nyckelvalvet; visas aldrig igen.",
+      "secretKept": "En hemlighet är lagrad. Lämna tomt för att behålla den.",
+      "save": "Spara anslutningen",
+      "test": "Testa anslutningen",
+      "testOk": "Anslutningen fungerar: {{count}} projekt synliga.",
+      "disconnect": "Koppla från",
+      "saved": "Anslutningen har sparats. Testa den för att kontrollera inloggningen.",
+      "disconnected": "Frånkopplat. Hemligheten är raderad; projektmappningarna finns kvar."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Var objekten hamnar i {{tool}}",
+      "intro": "Välj var projektets godkända epics, funktioner och användarberättelser hamnar i {{tool}}, och vilka av verktygets fält och prioriteter som innehåller varje värde.",
+      "notConnected": "Ditt företag har inte anslutit {{tool}} än. En företagsadministratör gör det i företagsinställningarna.",
+      "organization": "Adress: {{url}}",
+      "current": "Mappat till {{project}}.",
+      "area": "Område",
+      "process": "Process: {{name}}.",
+      "processHints": {
+        "agile": "Den färdiga Agile-mappningen är ifylld: berättelser blir User Stories.",
+        "scrum": "Den färdiga Scrum-mappningen är ifylld: berättelser blir Product Backlog Items.",
+        "custom": "Det här är en anpassad process: kontrollera varje typ och varje fält innan du sparar."
+      },
+      "caption": "Ärendetyp för varje fas, och fält i {{tool}} för varje värde",
+      "field": "Värde",
+      "owner": "Vem som bestämmer",
+      "notSynced": "Synkroniseras inte",
+      "ownershipNote": "För varje värde är det en sida som bestämmer. Plattformen ändrar aldrig värden som {{tool}} bestämmer över; en ändring i {{tool}} av ett värde som plattformen bestämmer över kommer tillbaka som ett förslag till ny version för godkännande.",
+      "save": "Spara mappningen",
+      "remove": "Ta bort mappningen",
+      "saved": "Mappningen har sparats.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Ärendetypen finns inte i projektet.",
+        "FIELD_NOT_FOUND": "Finns inte på den här ärendetypen: synkroniseras inte.",
+        "FIELD_REQUIRED": "Behövs för synkroniseringen.",
+        "FIELD_TWICE": "Används redan för ett annat värde.",
+        "NOT_MAPPED": "Synkroniseras inte.",
+        "PRIORITY_NOT_FOUND": "Välj en av projektets prioriteter.",
+        "AREA_NOT_FOUND": "Området finns inte i projektet.",
+        "WRONG_LEVEL": "Typen är inte på rätt nivå: en funktion hör en nivå under epicen, en berättelse en nivå under funktionen, en uppgift en nivå under sin berättelse och en defekt på berättelsens nivå.",
+        "FIELDS_UNFILLED": "Typen kräver fält som plattformen inte kan fylla i: {{names}}. Be er {{tool}}-administratör att göra dem valfria eller ge dem ett standardvärde, eller välj en annan typ.",
+        "BOARD_NOT_FOUND": "Tavlan är stängd eller finns inte längre. Välj en annan, eller ingen."
+      },
+      "taskType": "Utvecklingsplanens uppgifter blir",
+      "noTasks": "Skickas inte",
+      "taskTypeHint": "När en utvecklingsplan är godkänd går varje uppgift till tavlan under sin berättelse.",
+      "bugType": "QA-defekter blir",
+      "noBugs": "Skickas inte",
+      "bugTypeHint": "När en QA-validering sparas går varje defekt till tavlan, under sitt testfalls berättelse eller kopplad till den.",
+      "noTool": "Projektet har inget verktyg än, och ditt företag har inte anslutit något.",
+      "currentProcess": "Mappat till {{project}}, område {{area}} (process {{process}}).",
+      "toolProject": "{{tool}}-projekt",
+      "toolField": "{{tool}}-fält",
+      "gone": "{{name}} (finns inte i projektet)",
+      "priorities": "Prioriteter",
+      "prioritiesHint": "Vilken prioritet i {{tool}} som plattformens fyra prioriteter blir.",
+      "checking": "Kontrollerar mappningen…",
+      "problemCount": "{{count}} problem att åtgärda innan du sparar. De är markerade ovan.",
+      "noProblems": "Inga problem hittades: du kan spara.",
+      "asLabel": "En etikett på dess funktioner",
+      "noType": "Välj en ärendetyp",
+      "inDescription": "I beskrivningen",
+      "repository": "Repository",
+      "board": "Projekttavla (valfri)",
+      "noBoard": "Ingen tavla",
+      "boardHint": "Ärendena läggs också på tavlan om du väljer en.",
+      "noBoards": "Er organisation har ingen öppen projekttavla. Det fungerar utan.",
+      "boardsUnreadable": "Projekttavlor kan inte läsas: behörigheten saknas, eller så är det ett personligt konto. Det fungerar utan tavla.",
+      "currentBoard": "Mappat till {{project}}, på tavlan {{board}}.",
+      "public": "Repositoryt är offentligt: vem som helst på internet kan läsa de issues som skickas dit. Välj ett privat, om detta inte är vad du vill."
+    },
+    "owners": {
+      "platform": "Plattform"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivning",
+      "acceptance_criteria": "Acceptanskriterier",
+      "priority": "Prioritet",
+      "business_value": "Verksamhetsvärde",
+      "state": "Status på tavlan",
+      "sprint": "Sprint",
+      "assignee": "Tilldelad",
+      "effort": "Arbetsinsats",
+      "remaining_work": "Återstående arbete"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Skickar till {{tool}}…",
+      "failed": "Inte skickat till {{tool}}: se synkroniseringsstatus"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Vad teamets tavla säger. {{tool}} bestämmer över dessa data; plattformens status ovan gäller godkännandet.",
+      "state": "Status på tavlan",
+      "sprint": "Sprint",
+      "assignee": "Tilldelad",
+      "effort": "Arbetsinsats",
+      "remaining": "Återstående arbete",
+      "sent": "Version {{version}} skickad",
+      "read": "läst: {{when}}",
+      "missing": "Ärendet {{id}} finns inte längre i {{tool}} (raderat eller flyttat).",
+      "notSent": "Inte i {{tool}} än: det skickas dit när det är godkänt.",
+      "linkIntro": "Har arbetet redan börjat i {{tool}}? Koppla ärendet i stället för att skapa ett till. Det godkända innehållet ersätter då titeln och beskrivningen; {{tool}} behåller den gamla texten i sin historik.",
+      "link": "Koppla",
+      "proposalTitle": "Ändrat i {{tool}}",
+      "proposalIntro": "{{name}} ändrade godkänd text i version {{version}} i {{tool}}. Den godkända versionen har inte ändrats.",
+      "field": "Fält",
+      "approvedValue": "Godkänt",
+      "applyNote": "Påbörja en ny version: titel, prioritet och verksamhetsvärde kopieras till ett nytt utkast, som behöver godkännas; kopiera själv eventuella textändringar till rätt fält. Eller behåll den godkända texten: den återställs i {{tool}}.",
+      "apply": "Påbörja en ny version från ändringen",
+      "keep": "Behåll den godkända texten",
+      "ownerDecides": "Objektets ägare bestämmer vad som ska göras.",
+      "ticketId": "Ärendets nummer eller nyckel",
+      "toolValue": "Nu i {{tool}}",
+      "asLabel": "I det här projektet har en epic inget eget ärende i {{tool}}: dess kod är en etikett på funktionernas ärenden."
+    },
+    "tasks": {
+      "intro": "Planens uppgifter på tavlan i {{tool}}. {{tool}} bestämmer över deras status, tilldelade person och återstående arbete.",
+      "task": "Uppgift",
+      "removed": "Borttagen",
+      "missing": "Hittades inte",
+      "none": "Uppgifterna går till tavlan när planen är godkänd.",
+      "sending": "Skickar uppgifterna till {{tool}}…",
+      "failed": "Uppgifterna kunde inte skickas.",
+      "planIntro": "Uppgifterna i utvecklingsplanen {{code}} på tavlan i {{tool}}. {{tool}} bestämmer över deras status, tilldelade person och återstående arbete.",
+      "ticket": "Ärende"
+    },
+    "defects": {
+      "intro": "Körningens defekter som buggar på tavlan i {{tool}}, under varje testfalls berättelse. {{tool}} bestämmer över deras status och tilldelade person; en bugg som stängs där räknas som rättad.",
+      "defect": "Defekt",
+      "fixed": "Rättad på tavlan",
+      "none": "Varje defekt går till tavlan som en bugg när den har en titel och är sparad.",
+      "sending": "Skickar defekterna till {{tool}}…",
+      "failed": "Defekterna kunde inte skickas."
+    }
+  },
+  "sync": {
+    "link": "Synkroniseringsstatus",
+    "title": "Synkronisering med projektverktyget och GitHub",
+    "back": "Tillbaka till projektverktyget",
+    "intro": "Varje gång något skickas till projektverktyget eller GitHub, eller läses från projektverktyget, sker det i bakgrunden och upprepas av sig självt när tjänsten är upptagen eller inte går att nå. Det som behöver dig visas här.",
+    "filter": "Visa",
+    "all": "Allt",
+    "none": "Inget att visa.",
+    "refresh": "Uppdatera",
+    "counts": "{{failed}} misslyckade, {{waiting}} väntar, {{done}} klara",
+    "status": {
+      "queued": "Väntar",
+      "running": "Körs",
+      "succeeded": "Klar",
+      "failed": "Underkänt",
+      "resolved": "Åtgärdad för hand"
+    },
+    "kind": {
+      "push_item": "Skicka till {{tool}}",
+      "pull_changes": "Läs från {{tool}}",
+      "link_item": "Koppla till ett ärende",
+      "publish_github": "Publicera på GitHub",
+      "publish_prompts": "Publicera AI-instruktionerna på GitHub",
+      "scan_code": "Sök efter kod på GitHub",
+      "push_tasks": "Skicka utvecklingsplanens uppgifter till {{tool}}",
+      "push_defects": "Skicka QA-defekterna till {{tool}}",
+      "tag_release": "Tagga de släppta objekten i {{tool}}"
+    },
+    "whole": "Hela projektet",
+    "attempts": "Försök {{n}} av {{max}}",
+    "nextTry": "Nästa försök: {{when}}",
+    "startedBy": "Startad av {{name}}",
+    "what": "Vad som misslyckades",
+    "fix": "Hur det åtgärdas",
+    "retry": "Försök igen",
+    "markFixed": "Markera som åtgärdad",
+    "note": "Vad du gjorde",
+    "notePlaceholder": "Till exempel: jag skapade ärende 1234 för hand",
+    "save": "Spara",
+    "cancel": "Avbryt",
+    "resolvedBy": "Åtgärdad av {{name}}: {{note}}",
+    "retried": "Tillbaka i kön.",
+    "resolved": "Markerad som åtgärdad.",
+    "code": {
+      "NOT_CONNECTED": "Företaget är inte anslutet till {{tool}}.",
+      "SECRET_MISSING": "Hemligheten för {{tool}} saknas.",
+      "SECRET_STORE_NOT_CONFIGURED": "Lagringen för hemligheter är inte konfigurerad.",
+      "NOT_MAPPED": "Projektet är inte mappat till något projekt i sitt verktyg.",
+      "MAPPING_INVALID": "Mappningen stämmer inte längre med {{tool}}.",
+      "NO_HANDLER": "Den här typen av synkronisering är inte tillgänglig än.",
+      "INTERNAL": "Något gick fel i plattformen.",
+      "other": "Synkroniseringen misslyckades.",
+      "PARENT_NOT_SENT": "Det överordnade objektet har inte nått {{tool}} än.",
+      "NO_ITEM": "Objektet skickas inte längre till {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub godtog inte plattformens app.",
+      "GITHUB_NO_ACCESS": "GitHub-appen får inte skriva till repositoryt eller branchen.",
+      "GITHUB_NOT_FOUND": "GitHub kunde inte hitta repositoryt, branchen eller issuen.",
+      "GITHUB_UNREACHABLE": "GitHub kunde inte nås.",
+      "GITHUB_ERROR": "GitHub var upptaget eller hade ett problem.",
+      "GITHUB_REJECTED": "GitHub nekade ändringen.",
+      "GITHUB_NOT_CONNECTED": "Företaget är inte anslutet till GitHub.",
+      "GITHUB_NOT_CONFIGURED": "GitHub-appen är inte konfigurerad för plattformen.",
+      "GITHUB_NOT_MAPPED": "Projektet har inget GitHub-repository.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Projektets repository är inte längre ett av dem som företaget har valt.",
+      "TASKS_NOT_MAPPED": "Projektet skickar inte utvecklingsplanens uppgifter.",
+      "BUGS_NOT_MAPPED": "Projektet skickar inte QA-defekter.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} godtog inte plattformens inloggning.",
+      "TOOL_NO_ACCESS": "Plattformens konto får inte göra detta i {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} kunde inte hitta projektet eller ärendet.",
+      "TOOL_UNREACHABLE": "{{tool}} kunde inte nås.",
+      "TOOL_ERROR": "{{tool}} var upptaget eller hade ett problem.",
+      "TOOL_REJECTED": "{{tool}} nekade ändringen.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} behöver en ny auktorisering av en företagsadministratör.",
+      "JIRA_CHOOSE_SITE": "Platsen i {{tool}} är inte vald än."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Ge plattformens konto rollen Contributor i projektet i Azure DevOps (eller ”Edit work items” för området) och klicka sedan på ”Försök igen”.",
+      "NOT_CONNECTED": "Be en företagsadministratör att ansluta {{tool}} i företagsinställningarna och klicka sedan på ”Försök igen”.",
+      "SECRET_MISSING": "Be en företagsadministratör att ange hemligheten på nytt i företagsinställningarna, {{tool}}, och klicka sedan på ”Försök igen”.",
+      "SECRET_STORE_NOT_CONFIGURED": "Be plattformsteamet att konfigurera nyckelvalvet och klicka sedan på ”Försök igen”.",
+      "NOT_MAPPED": "Ange på sidan ”Projektverktyg” var projektets objekt ska hamna och klicka sedan på ”Försök igen”.",
+      "MAPPING_INVALID": "Öppna var objekten hamnar på sidan ”Projektverktyg”, åtgärda det som är markerat, spara och klicka på ”Försök igen”.",
+      "NO_HANDLER": "Inget att göra än: markera som åtgärdad.",
+      "INTERNAL": "Klicka på ”Försök igen”. Om det misslyckas igen, tala om för plattformsteamet vilken tid det hände.",
+      "other": "Klicka på ”Försök igen”. Om det misslyckas igen, gör ändringen för hand i {{tool}} och markera som åtgärdad.",
+      "PARENT_NOT_SENT": "Titta på det överordnade objektets synkronisering nedan och åtgärda den först; klicka sedan på ”Försök igen” på den här.",
+      "NO_ITEM": "Inget att göra: markera som åtgärdad.",
+      "GITHUB_SIGN_IN_FAILED": "Be plattformsteamet att kontrollera GitHub-appens inställningar och klicka sedan på ”Försök igen”.",
+      "GITHUB_NO_ACCESS": "Be er GitHub-administratör att godta de behörigheter som plattformens app begär för repositoryt och klicka sedan på ”Försök igen”.",
+      "GITHUB_NOT_FOUND": "Om issuen har raderats eller flyttats kopplar du objektet till en annan från objektets sida. Annars kontrollerar du repositoryt och branchen på projektets GitHub-sida: något av dem kan ha bytt namn eller raderats. Åtgärda det och klicka sedan på ”Försök igen”.",
+      "GITHUB_UNREACHABLE": "Försöker igen av sig själv. Om det fortsätter att misslyckas, titta på GitHubs statussida och klicka på ”Försök igen”.",
+      "GITHUB_ERROR": "Försöker igen av sig själv. Om det fortsätter att misslyckas, klicka på ”Försök igen” senare.",
+      "GITHUB_REJECTED": "Läs meddelandet. För ett dokument är det ofta en skyddad branch: tillåt plattformens app att skriva till branchen på GitHub, eller publicera genom pull requests. För en issue kontrollerar du projektets issuetyper på mappningssidan. Klicka sedan på ”Försök igen”.",
+      "GITHUB_NOT_CONNECTED": "Be en företagsadministratör att ansluta GitHub i företagsinställningarna och klicka sedan på ”Försök igen”.",
+      "GITHUB_NOT_CONFIGURED": "Be plattformsteamet att konfigurera GitHub-appen och klicka sedan på ”Försök igen”.",
+      "GITHUB_NOT_MAPPED": "Välj repository på projektets GitHub-sida och klicka sedan på ”Försök igen”.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Be en företagsadministratör att välja repositoryt igen i företagsinställningarna, eller välj ett annat på projektets GitHub-sida, och klicka sedan på ”Försök igen”.",
+      "TASKS_NOT_MAPPED": "Öppna var objekten hamnar på sidan ”Projektverktyg”, välj en ärendetyp för utvecklingsplanens uppgifter och klicka sedan på ”Försök igen”.",
+      "TOOL_SIGN_IN_FAILED": "Be en företagsadministratör att förnya inloggningen i företagsinställningarna, {{tool}}, och klicka sedan på ”Testa” och ”Försök igen”.",
+      "TOOL_NOT_FOUND": "Kontrollera var objekten hamnar i {{tool}}: projektet kan ha bytt namn eller ärendet raderats. Åtgärda det och klicka sedan på ”Försök igen”.",
+      "TOOL_UNREACHABLE": "Försöker igen av sig själv. Om det fortsätter att misslyckas, kontrollera att {{tool}} är igång och klicka på ”Försök igen”.",
+      "TOOL_ERROR": "Försöker igen av sig själv. Om det fortsätter att misslyckas, klicka på ”Försök igen” senare.",
+      "TOOL_REJECTED": "Läs meddelandet: ofta är det ett obligatoriskt fält eller ett värde som {{tool}} inte tillåter. Rätta mappningen eller objektet och klicka på ”Försök igen”, eller gör ändringen för hand i {{tool}} och markera som åtgärdad.",
+      "TOOL_NO_ACCESS": "Tillåt plattformens konto att skapa och redigera ärenden i projektet i {{tool}} och klicka sedan på ”Försök igen”.",
+      "BUGS_NOT_MAPPED": "Öppna var objekten hamnar på sidan ”Projektverktyg”, välj en ärendetyp för QA-defekterna och klicka sedan på ”Försök igen”.",
+      "JIRA_APPROVAL_NEEDED": "Be en företagsadministratör att auktorisera {{tool}} igen i företagsinställningarna. Därefter skickas detta av sig självt.",
+      "JIRA_CHOOSE_SITE": "Be en företagsadministratör att välja platsen i {{tool}} i företagsinställningarna. Därefter skickas detta av sig självt."
+    },
+    "jobs": "Synkroniseringshistorik",
+    "backfill": {
+      "title": "Skicka objekt som godkändes före mappningen",
+      "intro": "Epics, funktioner och berättelser som godkändes innan projektet mappades har inte nått dess verktyg. Förhandsgranska vad som skulle skickas: objekt som redan finns där och är aktuella rörs inte, så att köra detta två gånger skapar inget dubbelt.",
+      "preview": "Förhandsgranska",
+      "summary": "I {{project}}: {{create}} att skapa, {{update}} att uppdatera, {{upToDate}} aktuella, {{waiting}} väntar redan.",
+      "item": "Objekt",
+      "version": "Godkänd version",
+      "action": "Vad som händer",
+      "send": "Skicka {{count}} objekt",
+      "queued": "I kön. De skickas i bakgrunden, epics först.",
+      "actions": {
+        "create": "Skapas",
+        "update": "Uppdateras",
+        "up_to_date": "Aktuellt",
+        "waiting": "Väntar redan"
+      }
+    },
+    "toolChanged": "projektet bytte till ett annat verktyg"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Installera plattformens GitHub-app i er organisation så att godkända dokument kan publiceras i era repositoryn. Ge appen bara de repositoryn den behöver på GitHub; välj här vilka av dem som plattformen får använda.",
+      "notConfigured": "GitHub-appen har inte konfigurerats för plattformen än. Fråga plattformsteamet.",
+      "status": {
+        "active": "Ansluten",
+        "disconnected": "Frånkopplad"
+      },
+      "account": "Organisation: {{account}}",
+      "selection": {
+        "all": "Appen kan nå alla organisationens repositoryn. Överväg att begränsa detta på GitHub.",
+        "selected": "Appen kan bara nå de repositoryn som har valts på GitHub."
+      },
+      "lastTestOk": "senaste testet lyckades: {{when}}",
+      "lastTestFailed": "senaste testet misslyckades: {{when}}",
+      "notTested": "inte testad än",
+      "install": "Installera på GitHub",
+      "reinstall": "Installera igen eller byt organisation",
+      "manage": "Hantera appen på GitHub",
+      "repositories": "Repositoryn som plattformen får använda",
+      "repositoriesHint": "Projektadministratörer ser bara dessa. De andra förblir osynliga för plattformen.",
+      "noRepositories": "Appen har inte åtkomst till något repository än. Lägg till några på GitHub och läs sedan in igen.",
+      "missing": "Valda tidigare men går inte längre att nå: {{names}}",
+      "private": "privat",
+      "saveRepositories": "Spara repositoryn",
+      "repositoriesSaved": "Repositoryna har sparats.",
+      "test": "Testa anslutningen",
+      "testOk": "Anslutningen fungerar: {{visible}} repository(n) synliga, {{chosen}} valda.",
+      "disconnect": "Koppla från",
+      "disconnected": "Frånkopplat. Projektens mappar finns kvar. Använd ”Hantera appen på GitHub” för att ta bort appen från er organisation.",
+      "installing": "Slutför GitHub-installationen…",
+      "installed": "GitHub är anslutet. Välj nu de repositoryn som plattformen får använda.",
+      "requested": "Installationen har skickats till en av organisationens ägare för auktorisering. Kom tillbaka när ägaren har auktoriserat den.",
+      "back": "Tillbaka till inställningarna",
+      "method": "Hur godkända filer hamnar i repositoryt",
+      "methods": {
+        "pull_request": "Genom en pull request (rekommenderas)",
+        "direct": "Direkt på projektets branch"
+      },
+      "methodHints": {
+        "pull_request": "Varje godkänd version öppnar eller uppdaterar en pull request; en person mergar den, så repositoryts regler och granskningar gäller.",
+        "direct": "Varje godkänd version committas direkt på projektets branch. Använd det bara där appen får skriva till branchen."
+      },
+      "methodSaved": "Publiceringssättet har sparats."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Använd GitHub som verktyget där era team planerar sitt arbete: godkända epics, funktioner och användarberättelser blir issues i de repositoryn som valts ovan. Det är skilt från publiceringen av dokument.",
+      "connectFirst": "Anslut GitHub först, i avsnittet ovan.",
+      "on": "På",
+      "off": "Av",
+      "withBoards": "issues och projekttavlor auktoriserade",
+      "withoutBoards": "issues auktoriserade, projekttavlor inte tillgängliga",
+      "takenBack": "GitHub meddelar att behörigheten för issues inte längre är auktoriserad. Inget har gått förlorat: godta den igen och kontrollera sedan.",
+      "how": "Så slår du på det",
+      "step1": "På GitHub godtar en ägare av er organisation de nya behörigheterna: Issues, och Projects för tavlorna. GitHub meddelar ägarna och visar begäran på appens sida.",
+      "step2": "Kom tillbaka hit och kontrollera.",
+      "nothingElse": "Tills de är godtagna fortsätter publiceringen av dokument och kodkopplingarna som tidigare. Tavlor kan bara användas med en organisation, inte med ett personligt konto.",
+      "open": "Öppna appen på GitHub",
+      "turnOn": "Kontrollera och slå på",
+      "check": "Kontrollera behörigheterna",
+      "turnOff": "Stäng av",
+      "turnedOn": "GitHub Issues är på. Varje projekt kan nu välja det som sitt verktyg.",
+      "checked": "Behörigheterna finns på plats.",
+      "turnedOff": "GitHub Issues är avstängt. Projektens inställningar finns kvar.",
+      "notApproved": "Behörigheten för issues är inte auktoriserad på GitHub än. Be en ägare av er organisation att godta den och kontrollera sedan igen."
+    },
+    "mapping": {
+      "link": "GitHub-repository",
+      "back": "Tillbaka till projektet",
+      "title": "GitHub-repository",
+      "intro": "Välj var projektets godkända dokument publiceras: ett repository och en mapp, med en undermapp per fas.",
+      "notConnected": "GitHub är inte anslutet än. En företagsadministratör ansluter det i Inställningar.",
+      "noRepositories": "Inga repositoryn är tillgängliga än. En företagsadministratör väljer dem i Inställningar.",
+      "current": "Dokumenten hamnar i {{repository}}, branchen {{branch}}, mappen {{folder}}.",
+      "open": "Öppna på GitHub",
+      "repository": "Repository",
+      "branch": "Branch",
+      "branchHint": "Tomt: repositoryts standardbranch.",
+      "folder": "Mapp",
+      "folderHint": "Tomt: {{folder}}",
+      "stages": "Fasernas mappar",
+      "save": "Spara",
+      "saved": "Sparat.",
+      "remove": "Ta bort",
+      "publishPrompts": "Publicera även AI-instruktionerna",
+      "publishPromptsHint": "Plattformens huvudinstruktioner hamnar i projektmappen (ai-prompts), och filerna för kodverktyg som skapas från dem hamnar i .github, där GitHub Copilot läser dem.",
+      "publishing": "Publicering",
+      "publishingIntro": "Varje godkänd version publiceras när den godkänns. Objekt som godkändes innan projektet hade ett repository kan publiceras nu.",
+      "publishAll": "Publicera de godkända objekten",
+      "publishAllDone": "{{queued}} objekt i kön för publicering; {{upToDate}} redan aktuella.",
+      "publishPromptsNow": "Publicera AI-instruktionerna nu",
+      "promptsQueued": "AI-instruktionerna står i kö för publicering.",
+      "promptsPublishedAt": "AI-instruktionerna publicerades senast: {{when}}.",
+      "syncStatus": "Synkroniseringsstatus"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Den godkända versionen {{version}} är publicerad som {{path}}.",
+      "openFile": "Öppna filen",
+      "pull": {
+        "open": "Väntar på merge i pull request #{{number}}.",
+        "merged": "Mergad med pull request #{{number}}.",
+        "closed": "Pull request #{{number}} stängdes utan merge."
+      },
+      "openPull": "Öppna pull requesten",
+      "direct": "Committad direkt på projektets branch.",
+      "when": "Publicerat: {{when}}.",
+      "notApproved": "Hamnar i {{repository}} när en version godkänns. Utkast publiceras aldrig.",
+      "notYet": "Inte publicerat i {{repository}} än.",
+      "failed": "Publiceringen misslyckades.",
+      "askAdmin": "En projektadministratör kan försöka igen.",
+      "retrying": "Publiceringen försöker igen av sig själv.",
+      "queued": "Publicerar…",
+      "release": "Releaseutkastet {{tag}} väntar på GitHub på att någon ska publicera det.",
+      "openRelease": "Öppna releaseutkastet"
+    },
+    "code": {
+      "title": "Kodrepositoryn",
+      "intro": "Med några minuters mellanrum söker plattformen i {{repository}} och i de repositoryn som är markerade här efter brancher och pull requests som nämner ett objekts kod.",
+      "legend": "Repositoryn med projektets kod",
+      "save": "Spara kodrepositoryn",
+      "saved": "Kodrepositoryna har sparats. Plattformen söker efter kod nu.",
+      "scanned": "Sökning på GitHub: {{linked}} nya kopplingar, {{updated}} ändrade."
+    }
+  },
+  "code": {
+    "title": "Kod",
+    "intro": "Brancher och pull requests med {{code}} i namnet eller titeln kopplas här, från {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Brancher",
+    "state": {
+      "open": "Öppen",
+      "merged": "Mergad",
+      "closed": "Stängd",
+      "active": "Aktiv",
+      "deleted": "Raderad"
+    },
+    "source": {
+      "auto": "Hittad via sin kod",
+      "manual": "Kopplad för hand",
+      "issue": "Kopplad till sin issue på GitHub"
+    },
+    "since": "sedan {{when}}",
+    "none": "Ingen kod kopplad än. Ha objektets kod i ett branchnamn eller i titeln på en pull request, till exempel feature/{{code}}-sign-up.",
+    "scan": "Sök på GitHub nu",
+    "scannedAt": "Senaste sökning: {{when}}",
+    "found": "Nya kodkopplingar hittades.",
+    "nothingNew": "Inget nytt hittades.",
+    "linkIntro": "Eller klistra in adressen till en pull request eller branch:",
+    "url": "Adress till pull request eller branch",
+    "link": "Koppla",
+    "remove": "Ta bort",
+    "removeLabel": "Ta bort kopplingen till {{name}}",
+    "ci": {
+      "passed": "CI godkänd",
+      "failed": "CI misslyckades",
+      "running": "CI pågår",
+      "none": "Inga CI-kontroller",
+      "unknown": "CI inte läst än"
+    }
+  },
+  "tools": {
+    "title": "Projektverktyg",
+    "intro": "Godkända objekt går till verktyget som era team arbetar i. Anslut det här; varje projekt väljer sedan ett anslutet verktyg.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "projektverktyget",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Ansluten",
+      "needs_attention": "Behöver åtgärdas",
+      "not_connected": "Inte anslutet"
+    },
+    "notAvailable": "Inte tillgängligt än",
+    "connect": "Anslut {{tool}}",
+    "manage": "Hantera {{tool}}",
+    "project": {
+      "link": "Projektverktyg",
+      "back": "Tillbaka till projektet",
+      "backToTool": "Tillbaka till projektverktyget",
+      "title": "Projektverktyg",
+      "intro": "Välj vart projektets godkända objekt ska gå. Ett projekt skickar till ett enda verktyg.",
+      "choices": "Verktyg för projektet",
+      "none": "Inget: godkända objekt stannar i plattformen",
+      "notConnected": "Ditt företag har inte anslutit verktyget än. En företagsadministratör gör det i företagsinställningarna.",
+      "needsAttention": "Anslutningen har ett problem. En företagsadministratör kan testa den i företagsinställningarna.",
+      "noTools": "Ditt företag har inte anslutit något projektverktyg än. En företagsadministratör gör det i företagsinställningarna.",
+      "tickets": "Ärenden där: {{count}}",
+      "save": "Spara",
+      "saved": "Projektverktyget har sparats.",
+      "setup": "Konfigurera {{tool}}",
+      "needsSetup": "Inget skickas än: ange var objekten hamnar i {{tool}}.",
+      "manage": "Ändra var objekten hamnar i {{tool}}",
+      "sync": "Synkroniseringsstatus",
+      "confirmTitle": "Sluta skicka till {{tool}}?",
+      "confirm": "Projektet har {{count}} ärende(n) i {{tool}}. De finns kvar där, och länkarna till dem syns fortfarande här. Plattformen slutar uppdatera dem och läsa hur de fortskrider, och det som väntar på att skickas stoppas.",
+      "confirmYes": "Byt verktyg",
+      "confirmNo": "Behåll {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Anslut företagets Jira Cloud-plats så att godkända objekt kan gå till projekten som era team arbetar i. Du auktoriserar plattformens app på Atlassians egen sida: inget lösenord och ingen token skrivs in här.",
+      "account": "Plattformen agerar i Jira med rättigheterna hos den som auktoriserar. Använd ett konto som skapats för detta och som kan skapa ärenden i de projekt du vill mappa.",
+      "notConfigured": "Jira-appen har inte konfigurerats för plattformen än. Fråga plattformsteamet.",
+      "status": {
+        "active": "Ansluten",
+        "disconnected": "Frånkopplad",
+        "attention": "Behöver åtgärdas"
+      },
+      "site": "Plats: {{name}} ({{url}})",
+      "approvalNeeded": "Jira godtar inte längre auktoriseringen som ditt företag gav. Auktorisera anslutningen igen: det som väntar på att skickas finns kvar och skickas av sig självt efteråt.",
+      "chooseSite": "Din auktorisering omfattar flera Jira-platser. Välj den som era team arbetar i.",
+      "siteLabel": "Jira-plats",
+      "saveSite": "Använd platsen",
+      "siteSaved": "Jira-platsen har sparats.",
+      "connect": "Anslut Jira",
+      "approveAgain": "Auktorisera igen",
+      "finishing": "Slutför anslutningen…",
+      "connected": "Jira är anslutet. En projektadministratör kan nu mappa ett projekt till ett Jira-projekt.",
+      "lastTestOk": "senaste testet lyckades: {{when}}",
+      "lastTestFailed": "senaste testet misslyckades: {{when}}",
+      "test": "Testa anslutningen",
+      "testOk": "Anslutningen fungerar: {{count}} projekt synliga.",
+      "disconnect": "Koppla från",
+      "disconnected": "Frånkopplat. Nycklarna är raderade; projektmappningar och kopplingar finns kvar. Om du även vill återkalla auktoriseringen tar du bort appen bland de anslutna apparna för Atlassian-kontot som auktoriserade den.",
+      "usage": "Anrop till Jira: {{hour}} den här timmen ({{points}} poäng av Jiras timkvot), {{day}} de senaste 24 timmarna.",
+      "usageRefused": "Gånger som Jira bad plattformen att vänta de senaste 24 timmarna: {{count}}. Det som ska skickas går iväg av sig självt efteråt."
+    }
+  }
+}

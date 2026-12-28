@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "読み込み中",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "reload": "再読み込み",
+    "close": "閉じる"
+  },
+  "errors": {
+    "loadFailed": "この会社のデータの読み込み中に問題が発生しました。もう一度試すか、会社を切り替えてください。",
+    "NETWORK": "サーバーに接続できません。接続を確認して、もう一度お試しください。",
+    "UNKNOWN": "問題が発生しました。もう一度お試しください。",
+    "NOT_FOUND": "このプロジェクトは存在しないか、あなたはメンバーではありません。",
+    "FORBIDDEN": "この操作を行う権限がありません。",
+    "TENANT_FORBIDDEN": "この会社へのアクセス権がありません。",
+    "VALIDATION_FAILED": "正しくない項目があります。確認して、もう一度お試しください。",
+    "PROJECT_KEY_TAKEN": "このキーは別のプロジェクトですでに使われています。",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "プロジェクト管理者は、会社の有効なメンバーである必要があります。",
+    "NOT_IN_COMPANY": "この人は会社の有効なメンバーではありません。",
+    "LAST_PROJECT_ADMIN": "プロジェクトには少なくとも1人のプロジェクト管理者が必要です。先に別の人を指定してください。",
+    "ALREADY_IN_COMPANY": "この人はすでに会社に登録されています（招待済み、有効、または無効）。",
+    "SIGN_IN_SERVICE_FAILED": "サインインサービスが応答しませんでした。何も保存されていません。数分後にもう一度お試しください。",
+    "INVITATION_EMAIL_FAILED": "人を追加しましたが、メールを送信できませんでした。「メールを再送信」を使ってください。",
+    "CANNOT_CHANGE_SELF": "自分自身を無効にすることはできません。別の会社管理者に依頼してください。",
+    "STILL_INVITED": "この人はまだ招待を承諾していません。",
+    "NOT_INVITED": "この人はすでに招待を承諾しています。",
+    "ACCOUNT_MISMATCH": "このメールアドレスは別のサインインアカウントのものです。プラットフォームのサポートに連絡してください。",
+    "SSO_DOMAIN_NOT_ALLOWED": "お使いの職場アカウントのメールドメインは、この会社のMicrosoftサインインでは許可されていません。会社管理者に確認してください。",
+    "DOMAIN_TAKEN": "ドメイン{{domain}}は別の会社がすでに使っています。自社のドメインである場合は、プラットフォームのサポートに連絡してください。",
+    "ENTRA_SETUP_FAILED": "サインインサービスがMicrosoftサインインを設定できませんでした。ディレクトリIDを確認して、もう一度お試しください。何も保存されていません。",
+    "ACCOUNT_LINK_REFUSED": "このメールアドレスはすでに別のサインインアカウントに紐付いています。プラットフォームのサポートに連絡してください。",
+    "DRAFT_CHANGED": "あなたが開いた後に、ほかの人がこの下書きを保存しました。変更を見るには再読み込みしてください。保存していない変更は失われます。",
+    "NOT_AN_EDITOR": "この下書きを変更できるのは、オーナーと共同編集者だけです。",
+    "NOT_EDITABLE": "このバージョンはもう変更できません。",
+    "FORM_NOT_AVAILABLE": "この種類のアイテムはまだ作成できません。",
+    "UNKNOWN_LIST": "このリストは存在しません。",
+    "FILE_TOO_LARGE": "ファイルが25 MBを超えています。代わりにリンクを共有してください。",
+    "FILE_MISSING": "アップロードするファイルを選んでください。",
+    "FILE_STORE_FAILED": "ファイルを保存できませんでした。数分後にもう一度お試しください。",
+    "FILE_NOT_CLEAN": "このファイルはまだ開けません。マルウェアスキャンに合格していません。",
+    "MOVE_NOT_ALLOWED": "アイテムの現在のステータスでは、この操作はできません。再読み込みして状況を確認してください。",
+    "OWNER_ONLY": "この操作はアイテムのオーナーだけができます。",
+    "CHECKS_FAILED": "提出する前に、一覧の問題を修正してください。",
+    "CHECKS_WARNINGS": "警告を読み、問題なければそのまま提出してください。",
+    "RESOLVE_THREAD_START": "スレッドの最初のコメントを解決済みにしてください。",
+    "NO_ELIGIBLE_APPROVER": "このアイテムを承認できる人がまだいません。下の「承認を依頼する相手」を確認してください。",
+    "NO_APPROVAL_RULES": "会社にはまだ承認ルールがありません。サポートに連絡してください。",
+    "STAGE_NEEDS_APPROVER": "どのステージにも少なくとも1人の承認者が必要です。",
+    "NOTHING_TO_PUBLISH": "この下書きは適用中のルールと同じです。公開するものはありません。",
+    "NO_DRAFT": "未公開の変更はありません。",
+    "NOT_A_MEMBER": "この人は会社の有効なメンバーではありません。",
+    "NOT_AN_APPROVER": "あなたはこのバージョンの承認を依頼されていません。",
+    "REASON_REQUIRED": "会社の決まりにより、この決定には理由が必要です。",
+    "NOT_OPEN_FOR_INPUT": "レビュー担当者を招待できるのは、アイテムの作成中またはレビュー中だけです。",
+    "CANNOT_INVITE_SELF": "自分自身を招待することはできません。",
+    "CANNOT_COMMENT": "この人のロールでは、このステージにコメントできません。",
+    "ALREADY_INVITED": "この人はすでに招待されています。",
+    "NO_PARENT_STAGE": "この種類のアイテムは、ほかのアイテムから作成しません。",
+    "WRONG_PARENT_STAGE": "このアイテムは、そのアイテムからは作成できません。",
+    "ALREADY_LINKED": "このアイテムはすでにチケットにリンクされています。",
+    "RISK_ONLY": "可能性、影響、軽減策はリスクだけの項目です。",
+    "SAME_ITEM": "アイテムを自分自身にリンクすることはできません。",
+    "NO_APPROVED_VERSION": "このアイテムにはまだ承認済みのバージョンがありません。最新バージョンをエクスポートするには「承認済みバージョンのみ」のチェックを外してください。",
+    "AI_OFF": "この会社ではAIがオフになっています。会社管理者が設定でオンにできます。",
+    "AI_OFF_FOR_PROJECT": "このプロジェクトではAIがオフになっています。",
+    "AI_NOT_CONFIGURED": "このプラットフォームにはまだAIプロバイダーが設定されていません。",
+    "AI_TERMS_NOT_ACCEPTED": "先に、プロバイダーの現在のデータ条件を読んで同意してください。",
+    "AI_REJECTED_KEY": "AIプロバイダーがプラットフォームのキーを受け付けませんでした。プラットフォームチームに確認を依頼してください。",
+    "AI_RATE_LIMITED": "AIプロバイダーが混み合っています。1分後にもう一度お試しください。",
+    "AI_TIMEOUT": "AIプロバイダーが時間内に応答しませんでした。もう一度お試しください。",
+    "AI_UNREACHABLE": "AIプロバイダーに接続できませんでした。後でもう一度お試しください。",
+    "AI_PROVIDER_ERROR": "AIプロバイダーが応答できませんでした。後でもう一度お試しください。",
+    "AI_LIMIT_REACHED": "会社の今月のAI予算を使い切ったため、AIは来月1日まで一時停止しています。会社管理者が設定で上限を引き上げられます。",
+    "AI_SERVICE_REFUSED": "AIサービスはプラットフォーム上で操作できません。",
+    "NO_APPROVED_PARENT": "AIは承認済みの親アイテムだけをもとに下書きします。先に承認済みの親をリンクしてください。",
+    "NOTHING_TO_DRAFT": "すべてのテキスト項目に入力済みです。書き直す項目を1つ選んでください。",
+    "NOT_DRAFTABLE": "AIが下書きできるのはテキスト項目だけです。",
+    "NOT_IMPROVABLE": "AIが改善できるのはテキスト項目だけです。",
+    "AI_UNREADABLE_ANSWER": "AIの回答はプラットフォームで使えない形式でした。もう一度お試しください。",
+    "AI_REFUSED": "AIプロバイダーがこのリクエストを拒否しました。",
+    "ALREADY_DECIDED": "この提案はすでに決定済みです。",
+    "SUGGESTION_OUTDATED": "この提案の後に、アイテムの新しいバージョンができました。もう一度依頼してください。",
+    "NOT_IN_SUGGESTION": "その項目はこの提案に含まれていません。",
+    "UNKNOWN_FIELD": "その項目はこのフォームにありません。",
+    "NO_OPEN_COMMENTS": "要約する未解決のコメントはありません。",
+    "FINDING_CLOSED": "この指摘はすでに対応不要とされたか、新しいチェックに置き換えられました。",
+    "SAME_LANGUAGE": "このアイテムはすでにその言語です。",
+    "HANDOFF_MODE_NOT_ALLOWED": "あなたのロールでは、この引き継ぎ方法を使えません。",
+    "GITHUB_NOT_CONNECTED": "会社はまだGitHubに接続していません。",
+    "ADO_SIGN_IN_FAILED": "Azure DevOpsがサインインを受け付けませんでした。IDとシークレット、およびアプリが組織のユーザーであることを確認してください。",
+    "ADO_NO_ACCESS": "この接続にはAzure DevOpsでのアクセス権がありません。Azure DevOpsの管理者に付与を依頼してください。",
+    "ADO_NOT_FOUND": "Azure DevOpsで見つかりませんでした。",
+    "ADO_UNREACHABLE": "Azure DevOpsに接続できませんでした。しばらくしてからもう一度お試しください。",
+    "ADO_ERROR": "Azure DevOpsがエラーを返しました。しばらくしてからもう一度お試しください。",
+    "NOT_CONNECTED": "このプロジェクトツールは接続されていません。",
+    "SECRET_MISSING": "保存されたシークレットが見つかりません。会社の設定でもう一度入力してください。",
+    "SECRET_STORE_NOT_CONFIGURED": "この環境ではキーコンテナーが設定されていません。",
+    "MAPPING_REQUIRED": "このプロセスはカスタマイズされています。先にすべての種類と項目を対応付けてください。",
+    "MAPPING_INVALID": "対応付けに問題があります。表の印を確認してください。",
+    "SYNC_NOT_FAILED": "再試行または修正済みにできるのは、失敗した同期だけです。",
+    "SYNC_ALREADY_WAITING": "同じ同期がすでに実行待ちです。",
+    "PROPOSAL_CLOSED": "この変更はすでに対応済みです。",
+    "NOT_A_DRAFT": "先にアイテムを再開してください。変更は新しい下書きに入ります。",
+    "STAGE_NOT_SYNCED": "このステージのアイテムはプロジェクトツールに送信されません。",
+    "GITHUB_NOT_CONFIGURED": "このプラットフォームにはまだGitHubアプリが設定されていません。",
+    "GITHUB_SIGN_IN_FAILED": "GitHubがサインインを受け付けませんでした。もう一度インストールしてください。",
+    "GITHUB_NO_ACCESS": "GitHubアプリにはこれへのアクセス権がありません。",
+    "GITHUB_NOT_FOUND": "GitHubで見つからないか、アプリから見えません。",
+    "GITHUB_UNREACHABLE": "GitHubに接続できませんでした。後でもう一度お試しください。",
+    "GITHUB_ERROR": "GitHubがエラーを返しました。後でもう一度お試しください。",
+    "GITHUB_BUSY": "GitHubが混み合っており、待つよう求めています。しばらくしてからもう一度お試しください。",
+    "GITHUB_STATE_INVALID": "このGitHubのインストールは、あなたがここから開始したものではありません。設定からもう一度開始してください。",
+    "GITHUB_STATE_EXPIRED": "インストールに時間がかかりすぎました。設定からもう一度開始してください。",
+    "GITHUB_INSTALLATION_NOT_YOURS": "あなたのGitHubアカウントはこのインストールにアクセスできません。",
+    "GITHUB_INSTALLATION_IN_USE": "このインストールは別の会社がすでに使っています。自社の組織にアプリをインストールしてください。",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "選択したリポジトリにアプリがアクセスできません。",
+    "GITHUB_REPOSITORY_IN_USE": "このリポジトリをまだ使っているプロジェクトがあります。先にプロジェクトを移してください。",
+    "GITHUB_REPOSITORY_MISSING": "選択したリポジトリにアプリがアクセスできなくなりました。GitHubで追加し直すか、ここで外してください。",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "このリポジトリは会社が選んだものではありません。",
+    "GITHUB_ISSUES_OFF": "このリポジトリではIssueを作成できません。GitHubのリポジトリ設定でオンにするか、別のリポジトリを選んでください。",
+    "GITHUB_FOLDER_IN_USE": "このフォルダー、またはその中か上のフォルダーを、別のプロジェクトがすでに使っています。",
+    "GITHUB_NOT_MAPPED": "このプロジェクトにはまだGitHubリポジトリがありません。",
+    "GITHUB_PROMPTS_OFF": "このプロジェクトではAI指示の公開がオフになっています。",
+    "GITHUB_REJECTED": "GitHubが変更を拒否しました。",
+    "CODE_LINK_URL_INVALID": "これはGitHubのプルリクエストまたはブランチのアドレスではありません。",
+    "CODE_LINK_NOT_FOUND": "そのプルリクエストまたはブランチはGitHubにありません（またはアプリから見えません）。",
+    "CODE_LINK_EXISTS": "すでにアイテムにリンクされています。",
+    "APPROVAL_RULES_MISSING_STAGE": "このステージにはまだ承認ルールがありません。会社管理者に承認ルールの公開を依頼してください。",
+    "LINK_NOT_SAVED": "確認する前に、リンクをフォームに保存してください。",
+    "NOT_A_TEST_STRATEGY": "テストケースを提案できるのはテスト戦略だけです。",
+    "STORY_NOT_IN_FEATURE": "このストーリーは、このフィーチャーの承認済みストーリーではありません。",
+    "NO_CRITERIA": "承認済みストーリーに、ケースを書くための受け入れ基準がまだありません。",
+    "NOT_A_TEST_RUN": "この方法で要約できるのはQA検証だけです。",
+    "NO_RESULTS": "このテスト実行にはまだ結果がありません。",
+    "TOOL_NOT_AVAILABLE": "このツールはまだ接続できません。",
+    "TOOL_NOT_CONNECTED": "会社はこのツールに接続していません。",
+    "OTHER_TOOL_CHOSEN": "このプロジェクトは別のツールを使っています。先にプロジェクトツールを変更してください。",
+    "CONFIRM_TOOL_CHANGE": "このプロジェクトには現在のツールにチケットがあります。先に変更を確認してください。",
+    "TICKET_LINKED": "そのチケットはすでに別のアイテムにリンクされています。",
+    "TICKET_NOT_FOUND": "その番号のチケットは見つかりませんでした。",
+    "TICKET_WRONG_TYPE": "そのチケットの種類は、このステージに対応付けられた種類と異なります。",
+    "TICKET_OTHER_PROJECT": "そのチケットはツールの別のプロジェクトにあります。",
+    "TOOL_PROJECT_NOT_FOUND": "そのプロジェクトはこの接続から見えません。",
+    "JIRA_NOT_CONFIGURED": "このプラットフォームにはまだJiraアプリが設定されていません。",
+    "JIRA_APPROVAL_NEEDED": "Jiraの再許可が必要です。会社管理者が会社の設定で行います。",
+    "JIRA_APPROVAL_REFUSED": "Atlassianのページで許可されませんでした。準備ができたらもう一度開始してください。",
+    "JIRA_SIGN_IN_FAILED": "Jiraがサインインを受け付けませんでした。もう一度接続してください。",
+    "JIRA_NO_ACCESS": "接続を許可したアカウントには、Jiraでのアクセス権がありません。",
+    "JIRA_NOT_FOUND": "Jiraで見つからないか、接続を許可したアカウントから見えません。",
+    "JIRA_BUSY": "Jiraが混み合っており、待つよう求めています。しばらくしてからもう一度お試しください。",
+    "JIRA_UNREACHABLE": "Jiraに接続できませんでした。しばらくしてからもう一度お試しください。",
+    "JIRA_ERROR": "Jiraがエラーを返しました。しばらくしてからもう一度お試しください。",
+    "JIRA_NO_SITE": "この許可には、プラットフォームが使えるJiraサイトが含まれていません。もう一度許可し、Jiraのあるサイトを選んでください。",
+    "JIRA_CHOOSE_SITE": "先に会社管理者が会社の設定でJiraサイトを選ぶ必要があります。",
+    "JIRA_SITE_IN_USE": "これまで使っていたJiraサイトに対応付けられたプロジェクトが残っています。先にその対応付けを削除するか、そのサイトをもう一度許可してください。",
+    "JIRA_STATE_INVALID": "この接続は、あなたがここから開始したものではないか、途中で会社を切り替えました。もう一度開始してください。",
+    "JIRA_STATE_EXPIRED": "許可に時間がかかりすぎました。もう一度開始してください。"
+  },
+  "shell": {
+    "company": "会社",
+    "language": "言語",
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "sections": "セクション",
+    "projects": "プロジェクト",
+    "settings": "会社の設定",
+    "audit": "監査ログ",
+    "people": "ユーザー",
+    "approvalRules": "承認ルール",
+    "myWork": "自分の作業",
+    "search": "検索",
+    "help": "ヘルプ"
+  },
+  "welcome": {
+    "title": "ようこそ",
+    "body": "会社のアカウントでサインインすると、プロジェクトが表示されます。",
+    "unavailable": "現在、サインインサービスに接続できません。数分後にもう一度お試しください。",
+    "workTitle": "または、職場アカウントでサインイン",
+    "workEmail": "職場のメールアドレス",
+    "workContinue": "続ける",
+    "workUnknown": "会社はここでMicrosoftサインインを使っていません。上の「サインイン」ボタンを使ってください。"
+  },
+  "home": {
+    "projectsTitle": "{{company}}のプロジェクト",
+    "noProjects": "プロジェクトはまだありません。最初のプロジェクトは会社管理者が作成できます。",
+    "chooseCompany": "プロジェクトを見るには、画面上部で会社を選んでください。",
+    "noCompanyTitle": "まだどの会社にも所属していません",
+    "noCompanyBody": "会社管理者に招待を依頼してから、もう一度サインインしてください。",
+    "noProjectsAdmin": "プロジェクトはまだありません。最初のプロジェクトを作成しましょう。",
+    "supportAccess": "サポートアクセス：閲覧のみです。開いたページはすべて、この会社の監査ログに記録されます。",
+    "notMember": "メンバーではありません（会社管理者として表示されています）"
+  },
+  "projects": {
+    "back": "すべてのプロジェクト",
+    "new": {
+      "button": "新しいプロジェクト",
+      "title": "新しいプロジェクト",
+      "name": "プロジェクト名",
+      "key": "キー",
+      "keyHint": "英字で始まる2～10文字の大文字英字または数字。例：MOB",
+      "projectAdmin": "プロジェクト管理者",
+      "projectAdminHint": "プロジェクトのメンバーとロールを管理します",
+      "create": "プロジェクトを作成"
+    },
+    "language": "エクスポートの言語",
+    "languageAuto": "各自の言語",
+    "languageSaved": "保存しました",
+    "languageHint": "本人が別の言語を選ばない限り、文書はこの言語でエクスポートされます。"
+  },
+  "members": {
+    "title": "メンバー",
+    "add": "メンバーを追加",
+    "addTitle": "メンバーの追加",
+    "editTitle": "{{name}}のロール",
+    "person": "ユーザー",
+    "roles": "ロール",
+    "projectAdmin": "プロジェクト管理者",
+    "projectAdminHint": "メンバーの追加と削除、ロールの変更ができます。アイテム自体への権限は付きません。",
+    "noRole": "ロールなし",
+    "actions": "操作",
+    "edit": "ロールを変更",
+    "remove": "削除"
+  },
+  "roles": {
+    "requester": {
+      "name": "依頼者",
+      "help": "ビジネス要望を出し、その進み具合を追います"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "成果、優先度、範囲、受け入れ"
+    },
+    "sponsor": {
+      "name": "スポンサー",
+      "help": "作業に資金を出し、投資の妥当性に責任を持ちます"
+    },
+    "business_analyst": {
+      "name": "ビジネスアナリスト",
+      "help": "機能要件、ビジネスルール、ユーザーストーリー"
+    },
+    "solution_architect": {
+      "name": "ソリューションアーキテクト",
+      "help": "アーキテクチャ、連携、制約"
+    },
+    "scrum_master": {
+      "name": "Scrum Master／デリバリーリード",
+      "help": "プロセスを進め、障害に目を配ります"
+    },
+    "ux_designer": {
+      "name": "UX/UIデザイナー",
+      "help": "ユーザージャーニー、ワイヤーフレーム、画面デザイン"
+    },
+    "tech_lead": {
+      "name": "テックリード",
+      "help": "実装の進め方と標準"
+    },
+    "developer": {
+      "name": "開発者",
+      "help": "実装し、証跡を記録します"
+    },
+    "qa_engineer": {
+      "name": "QAエンジニア",
+      "help": "テスト戦略、テストケース、結果"
+    },
+    "devops_engineer": {
+      "name": "DevOpsエンジニア",
+      "help": "環境、パイプライン、運用"
+    },
+    "stakeholder": {
+      "name": "関係者／レビュー担当者",
+      "help": "意見を伝え、決定を記録します"
+    },
+    "release_owner": {
+      "name": "リリース責任者",
+      "help": "リリースの準備と完了"
+    }
+  },
+  "languages": {
+    "en": "英語 (英国)",
+    "en_US": "英語 (アメリカ)",
+    "zh_Hans": "中国語 (簡体字)",
+    "zh_Hant": "中国語 (繁体字)",
+    "cs": "チェコ語",
+    "da": "デンマーク語",
+    "nl": "オランダ語",
+    "fi": "フィンランド語",
+    "fr": "フランス語",
+    "de": "ドイツ語",
+    "hu": "ハンガリー語",
+    "it": "イタリア語",
+    "ja": "日本語",
+    "ko": "韓国語",
+    "nb": "ノルウェー語",
+    "pl": "ポーランド語",
+    "pt_BR": "ポルトガル語 (ブラジル)",
+    "ru": "ロシア語",
+    "es": "スペイン語",
+    "sv": "スウェーデン語",
+    "tr": "トルコ語",
+    "ar": "アラビア語"
+  },
+  "settings": {
+    "title": "会社の設定",
+    "productName": "製品名",
+    "productNameHint": "会社の全員に、画面上部とブラウザーのタブで表示されます",
+    "logoUrl": "ロゴのリンク",
+    "logoUrlHint": "ロゴ画像へのhttpsリンク。ロゴを使わない場合は空のままにします。",
+    "defaultLanguage": "既定の言語",
+    "defaultLanguageHint": "まだ言語を選んでいない人に使われます",
+    "saved": "設定を保存しました。"
+  },
+  "audit": {
+    "title": "監査ログ",
+    "intro": "会社で行われたすべての変更と、拒否されたすべての操作です。記録の変更や削除はできません。",
+    "person": "ユーザー",
+    "anyone": "全員",
+    "recordType": "記録",
+    "anything": "すべての記録",
+    "from": "開始日",
+    "to": "終了日",
+    "apply": "フィルターを適用",
+    "when": "日時",
+    "what": "内容",
+    "record": "記録",
+    "system": "プラットフォーム（セットアップスクリプト）",
+    "empty": "このフィルターに一致する記録はありません。",
+    "more": "さらに表示",
+    "outcomes": {
+      "denied": "拒否",
+      "failure": "失敗",
+      "success": "完了"
+    },
+    "actions": {
+      "tenant_created": "会社を作成",
+      "tenant_settings_changed": "会社の設定を変更",
+      "project_created": "プロジェクトを作成",
+      "project_member_added": "プロジェクトにメンバーを追加",
+      "project_member_changed": "メンバーのロールを変更",
+      "project_member_removed": "プロジェクトからメンバーを削除",
+      "permission_denied": "操作を拒否",
+      "support_access_opened": "サポートアクセスを開始",
+      "support_access_closed": "サポートアクセスを終了",
+      "support_view": "サポートがページを閲覧",
+      "person_invited": "ユーザーを招待",
+      "person_invitation_resent": "招待を再送信",
+      "person_joined": "ユーザーが招待を承諾",
+      "person_deactivated": "ユーザーを無効化",
+      "person_reactivated": "ユーザーを再有効化",
+      "sso_saved": "Microsoftサインインを保存",
+      "sso_removed": "Microsoftサインインを切断",
+      "person_joined_via_sso": "ユーザーがMicrosoftサインインで参加",
+      "item_created": "アイテムを作成",
+      "item_draft_saved": "下書きを保存",
+      "list_changed": "会社のリストを変更",
+      "file_uploaded": "ファイルをアップロード",
+      "file_opened": "ファイルを開く",
+      "item_submitted": "アイテムを提出",
+      "item_withdrawn": "アイテムのレビューを取り下げ",
+      "item_approved": "アイテムを承認",
+      "item_changes_requested": "変更を依頼",
+      "item_rejected": "アイテムを却下",
+      "item_reopened": "アイテムを再開",
+      "item_superseded": "バージョンを置き換え",
+      "item_blocked": "アイテムをブロック中に設定",
+      "item_unblocked": "ブロックを解除",
+      "comment_added": "コメントを追加",
+      "comment_resolved": "コメントを解決",
+      "comment_reopened": "コメントを再開",
+      "approval_rules_draft_started": "承認ルールの変更を開始",
+      "approval_rules_stage_saved": "承認ルールのステージを変更",
+      "approval_rules_stage_reset": "承認ルールのステージを既定に戻す",
+      "approval_rules_stages_added": "新しいライフサイクルステージを承認ルールの下書きに追加",
+      "approval_rules_published": "新しい承認ルールを公開",
+      "approval_rules_draft_discarded": "未公開の承認ルールを破棄",
+      "review_decided": "レビューの決定を記録",
+      "review_reviewer_invited": "レビュー担当者を招待",
+      "record_created": "リスク、依存関係または決定を登録",
+      "record_updated": "リスク、依存関係または決定を変更",
+      "record_closed": "リスク、依存関係または決定を完了",
+      "record_linked": "リスク、依存関係または決定をアイテムにリンク",
+      "record_unlinked": "リスク、依存関係または決定のリンクをアイテムから解除",
+      "item_link_added": "2つのアイテムをリンク",
+      "item_link_removed": "2つのアイテムのリンクを削除",
+      "export_created": "アイテムまたはステージをMarkdownでエクスポート",
+      "project_settings_changed": "プロジェクトの設定を変更",
+      "tenant_ai_switched": "会社のAIをオンまたはオフに変更",
+      "project_ai_switched": "プロジェクトのAIをオンまたはオフに変更",
+      "tenant_ai_limit_changed": "月間のAI上限を変更",
+      "tenant_ai_style_changed": "AIの文体を変更",
+      "ai_suggestion_decided": "AIの提案を決定",
+      "ai_finding_dismissed": "AIの指摘を対応不要に設定",
+      "agent_handoff_created": "引き継ぎパッケージを作成",
+      "tenant_handoff_roles_changed": "引き継ぎロールを変更",
+      "integration_connected": "{{tool}}に接続",
+      "integration_updated": "{{tool}}の接続を変更",
+      "integration_tested": "{{tool}}の接続をテスト",
+      "integration_disconnected": "{{tool}}を切断",
+      "project_ado_mapped": "プロジェクトをAzure DevOpsに対応付け",
+      "project_ado_unmapped": "Azure DevOpsの対応付けを削除",
+      "sync_job_failed": "同期に失敗",
+      "sync_job_retried": "同期を再試行",
+      "sync_job_resolved": "同期の失敗を手作業で修正",
+      "item_sent_to_ado": "Azure DevOpsに送信",
+      "item_updated_in_ado": "Azure DevOpsで更新",
+      "project_ado_backfill": "承認済みアイテムをAzure DevOpsに送信",
+      "ado_proposal_opened": "承認済みの内容がAzure DevOpsで変更",
+      "ado_proposal_applied": "Azure DevOpsの変更から新しいバージョンを開始",
+      "ado_proposal_kept_approved": "Azure DevOpsの変更より承認済みの文章を優先",
+      "item_linked_to_ado": "Azure DevOpsの作業項目にリンク",
+      "integration_repositories_chosen": "リポジトリを選択",
+      "project_github_mapped": "プロジェクトのGitHubフォルダーを設定",
+      "project_github_unmapped": "プロジェクトのGitHubフォルダーを削除",
+      "integration_publish_method_changed": "GitHubへの公開方法を変更",
+      "item_published_to_github": "GitHubに公開",
+      "project_prompts_published_to_github": "AI指示をGitHubに公開",
+      "project_github_publish_all": "承認済みアイテムをGitHubの公開待ちに追加",
+      "item_code_linked": "コードをアイテムにリンク",
+      "item_code_unlinked": "コードのリンクをアイテムから削除",
+      "project_code_repositories_changed": "コードリポジトリを変更",
+      "project_read_from_ado": "Azure DevOpsからボードを読み込み",
+      "tenant_branch_pattern_changed": "ブランチ名のパターンを変更",
+      "ado_task_removed": "Azure DevOpsでタスクを削除済みに設定",
+      "plan_tasks_sent_to_ado": "開発計画のタスクをAzure DevOpsに送信",
+      "qa_validation_defects_sent_to_ado": "QAの不具合をAzure DevOpsに送信",
+      "release_items_marked": "アイテムをリリース済みに設定",
+      "release_github_draft_created": "GitHubリリースの下書きを作成",
+      "release_tagged_in_ado": "リリースしたアイテムにAzure DevOpsでタグ付け",
+      "project_tool_chosen": "プロジェクトツールを変更",
+      "item_sent_to_tool": "{{tool}}に送信",
+      "item_updated_in_tool": "{{tool}}で更新",
+      "item_linked_to_ticket": "{{tool}}のチケットにリンク",
+      "project_tool_mapped": "プロジェクトを{{tool}}に対応付け",
+      "project_tool_unmapped": "{{tool}}の対応付けを削除",
+      "project_tool_backfill": "承認済みアイテムを{{tool}}に送信",
+      "project_read_from_tool": "{{tool}}からボードを読み込み",
+      "ticket_proposal_opened": "承認済みの内容が{{tool}}で変更",
+      "ticket_proposal_applied": "{{tool}}の変更から新しいバージョンを開始",
+      "ticket_proposal_kept_approved": "{{tool}}の変更より承認済みの文章を優先",
+      "task_ticket_removed": "{{tool}}でタスクを削除済みに設定",
+      "plan_tasks_sent_to_tool": "開発計画のタスクを{{tool}}に送信",
+      "qa_validation_defects_sent_to_tool": "QAの不具合を{{tool}}に送信",
+      "release_tagged_in_tool": "リリースしたアイテムに{{tool}}でタグ付け",
+      "integration_approval_needed": "{{tool}}の再許可が必要"
+    },
+    "recordTypes": {
+      "Tenant": "会社",
+      "TenantSettings": "会社の設定",
+      "Project": "プロジェクト",
+      "ProjectMembership": "プロジェクトのメンバー",
+      "SupportAccessGrant": "サポートアクセス",
+      "Route": "ページ",
+      "TenantMembership": "会社のメンバー",
+      "SsoConnection": "Microsoftサインイン",
+      "Item": "アイテム",
+      "TenantList": "会社のリスト",
+      "ItemFile": "ファイル",
+      "Comment": "コメント",
+      "ApprovalRuleSet": "承認ルール",
+      "ProjectRecord": "リスク、依存関係または決定",
+      "Export": "エクスポート",
+      "AiSuggestion": "AIの提案",
+      "AiFinding": "AIの指摘",
+      "AgentHandoff": "引き継ぎパッケージ",
+      "IntegrationConnection": "連携の接続",
+      "SyncJob": "同期ジョブ"
+    }
+  },
+  "people": {
+    "title": "ユーザー",
+    "intro": "会社でプラットフォームを使えるすべての人です。無効にした人は、すぐにアクセスできなくなります。",
+    "status": "ステータス",
+    "tenantAdmin": "会社管理者",
+    "statuses": {
+      "invited": "招待済み",
+      "active": "有効",
+      "deactivated": "無効"
+    },
+    "resend": "メールを再送信",
+    "deactivate": "無効にする",
+    "reactivate": "再び有効にする",
+    "resent": "招待を再送信しました。",
+    "deactivated": "無効にしました。この人は会社のプロジェクトを使えなくなりました。",
+    "reactivated": "再び有効にしました。",
+    "invite": {
+      "button": "ユーザーを招待",
+      "title": "ユーザーを招待",
+      "intro": "パスワードを設定するためのリンクがメールで届きます。リンクは7日間有効です。",
+      "email": "職場のメールアドレス",
+      "emailInvalid": "有効なメールアドレスを入力してください。",
+      "name": "氏名",
+      "language": "メールの言語",
+      "languageHint": "プラットフォームの最初の表示言語にもなります",
+      "tenantAdminHint": "会社管理者は、ユーザー、プロジェクト、設定、監査ログを管理します。",
+      "send": "招待を送信",
+      "sent": "招待を送信しました。"
+    }
+  },
+  "sso": {
+    "title": "Microsoftサインイン（Entra ID）",
+    "intro": "社員がMicrosoftの職場アカウントでサインインできるようにします。自社ドメインのメールアドレスを持つ人は、会社のメンバーとして参加します。プロジェクト管理者が追加するまで、プロジェクトのロールはありません。",
+    "status": "ステータス",
+    "connected": "{{domains}}で接続済み",
+    "notConnected": "未接続",
+    "step1": "Microsoft Entra管理センターでアプリケーションを登録します（シングルテナント）。",
+    "step2": "次のリダイレクトURI（Web）をアプリケーションに追加します：",
+    "step3": "クライアントシークレットを作成し、ディレクトリID、アプリケーションID、シークレットを下にコピーします。",
+    "directoryId": "ディレクトリ（テナント）ID",
+    "directoryIdHint": "Entraのアプリケーション概要に表示されます",
+    "clientId": "アプリケーション（クライアント）ID",
+    "clientIdHint": "Entraのアプリケーション概要に表示されます",
+    "clientSecret": "クライアントシークレット",
+    "clientSecretHint": "Entraのシークレットの値です。ここに再び表示されることはありません。",
+    "clientSecretKeep": "現在のシークレットを使い続ける場合は空のままにします。",
+    "domains": "メールドメイン",
+    "domainsHint": "会社のメールドメインをコンマで区切って入力します。gmail.comなどの公開ドメインは使えません。",
+    "connect": "接続",
+    "update": "変更を保存",
+    "remove": "切断",
+    "saved": "Microsoftサインインを保存しました。",
+    "removed": "Microsoftサインインを切断しました。社員は今後プラットフォームのパスワードを使います。"
+  },
+  "forms": {
+    "business_request": {
+      "title": "ビジネス要望",
+      "fields": {
+        "description": {
+          "label": "説明",
+          "help": "何を求めているかを、数文で書きます。",
+          "example": "新規のお客様が、来店せずにモバイルアプリから普通口座を開設できるようにする。"
+        },
+        "problem": {
+          "label": "ビジネス上の課題または機会",
+          "help": "なぜ今重要なのか。50文字以上で書きます。「添付参照」だけでは不十分です。",
+          "example": "お客様は店舗の予約まで平均9日待っており、30%が口座開設の前にあきらめている。"
+        },
+        "current_situation": {
+          "label": "現状",
+          "help": "現在のやり方と、それにかかっているコスト。",
+          "example": "口座は店舗で紙の書類を使って開設しており、1件につき担当者の時間が45分かかる。"
+        },
+        "desired_outcome": {
+          "label": "望む成果",
+          "help": "完了したときに何が実現しているか。数字があるとレビューしやすくなります。",
+          "example": "来年末までに、新規口座の80%がアプリで10分以内に開設される。"
+        },
+        "success_measures": {
+          "label": "成功の指標",
+          "help": "1つの指標につき1行。",
+          "columns": {
+            "measure": "指標",
+            "today": "現在",
+            "target": "目標",
+            "by_when": "期限"
+          },
+          "example": "アプリで開設された口座 | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "ビジネス価値と効果",
+          "help": "会社が得るもの：費用、時間、リスク、顧客満足。",
+          "example": "担当者の時間を年間約20,000時間節約し、お客様の離脱を減らす。"
+        },
+        "benefit_types": {
+          "label": "効果の種類",
+          "help": "当てはまる効果をすべて選んでください。"
+        },
+        "impacted_groups": {
+          "label": "対象ユーザーまたは影響を受けるグループ",
+          "help": "少なくとも1つのグループ。",
+          "columns": {
+            "group": "グループ",
+            "how_affected": "どう影響を受けるか",
+            "rough_size": "おおよその規模"
+          },
+          "example": "新規の個人のお客様 | 自分で口座を開設する | 年間40,000人"
+        },
+        "in_scope": {
+          "label": "範囲内",
+          "help": "少なくとも1件。",
+          "example": "フランス在住の成人向けの普通口座"
+        },
+        "out_of_scope": {
+          "label": "範囲外",
+          "help": "後で行き違いが起きないよう、この要望に含まれないものを書きます。",
+          "example": "法人口座"
+        },
+        "constraints": {
+          "label": "制約",
+          "help": "解決策が守るべき制限：法律、予算、日程、システム。",
+          "example": "本人確認はマネーロンダリング対策の規則を満たす必要がある"
+        },
+        "assumptions": {
+          "label": "前提",
+          "help": "まだ確認していないが、正しいと考えていること。",
+          "example": "ほとんどのお客様が有効な身分証とカメラ付きスマートフォンを持っている"
+        },
+        "urgency": {
+          "label": "緊急度",
+          "help": "どれくらい早く必要か。「高」または「重大」には理由が必要です。"
+        },
+        "urgency_reason": {
+          "label": "緊急の理由",
+          "help": "緊急度が「高」または「重大」のときに必要です。",
+          "example": "競合他社が3月に同じサービスを始める。"
+        },
+        "requested_by": {
+          "label": "希望時期",
+          "help": "ビジネス側が成果を得たい日付。"
+        },
+        "requester": {
+          "label": "依頼元の関係者",
+          "help": "この作業を求めている人。"
+        },
+        "business_owner": {
+          "label": "ビジネス責任者",
+          "help": "ビジネス側で成果に責任を持つ人。"
+        },
+        "sponsor": {
+          "label": "スポンサー",
+          "help": "ここでは任意、エピックでは必須です。"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "ビジネス要望は、作り方を決める前に、ビジネスが何をなぜ必要としているかを示します。",
+        "writer": "依頼者またはProduct Ownerが書きます。",
+        "approver": "既定のルールではProduct Ownerが承認します。会社で別のルールを設定できます。",
+        "tips": "解決策ではなく課題を書いてください。何人が関わり、どれだけの時間や費用がかかるか、数字を示してください。範囲外のものも書いてください。",
+        "next": "承認されると、Product Ownerがエピックにします。"
+      }
+    },
+    "epic": {
+      "title": "エピック",
+      "fields": {
+        "source_requests": {
+          "label": "元になるビジネス要望",
+          "help": "少なくとも1件の承認済みビジネス要望。"
+        },
+        "objective": {
+          "label": "目的",
+          "help": "このエピックが実現しようとしていること。",
+          "example": "モバイルアプリで、完全にデジタルな口座開設を提供する。"
+        },
+        "business_outcome": {
+          "label": "ビジネス成果",
+          "help": "ビジネスに起きる変化。",
+          "example": "新規のお客様のほとんどが、来店せずに利用を始める。"
+        },
+        "strategic_goals": {
+          "label": "戦略との整合",
+          "help": "会社の目標を少なくとも1つ。"
+        },
+        "alignment_note": {
+          "label": "目標への貢献",
+          "help": "選んだ目標にこのエピックがどう役立つかを、1～2文で書きます。",
+          "example": "主要な販売の流れをアプリに移すことで「デジタルファースト」に貢献する。"
+        },
+        "in_scope": {
+          "label": "範囲内",
+          "help": "少なくとも1件。",
+          "example": "本人確認、口座の設定、最初のカードの注文"
+        },
+        "out_of_scope": {
+          "label": "範囲外",
+          "help": "このエピックに含まれないもの。",
+          "example": "ローンと貯蓄商品"
+        },
+        "expected_value": {
+          "label": "期待される価値",
+          "help": "言葉で書き、金額が分かれば加えてください。",
+          "example": "新規口座あたりの費用が下がり、途中でやめる人が減る。"
+        },
+        "expected_amount": {
+          "label": "期待金額",
+          "help": "見積もりで構いません。不明な場合は空のままにします。",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "通貨",
+          "help": "期待金額の通貨。"
+        },
+        "success_measures": {
+          "label": "成功の指標",
+          "help": "1つの指標につき1行。",
+          "columns": {
+            "measure": "指標",
+            "baseline": "基準値",
+            "target": "目標",
+            "by_when": "期限"
+          },
+          "example": "新規口座あたりの費用 | €95 | €30 | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "主な機能",
+          "help": "通常、それぞれが1つのフィーチャーになります。",
+          "example": "本人確認"
+        },
+        "assumptions": {
+          "label": "前提",
+          "help": "まだ確認していないが、正しいと考えていること。",
+          "example": "本人確認プロバイダーがコンプライアンス部門に承認されること"
+        },
+        "stakeholders": {
+          "label": "関係者",
+          "help": "成果に関心を持つ人やグループと、その理由。",
+          "columns": {
+            "who": "人または名称",
+            "role": "このエピックでの役割",
+            "interest": "関心事"
+          },
+          "example": "コンプライアンスチーム | レビュー担当者 | マネーロンダリング対策の規則"
+        },
+        "sponsor": {
+          "label": "スポンサー",
+          "help": "必須。既定ではスポンサーがエピックを承認します。"
+        },
+        "priority": {
+          "label": "優先度",
+          "help": "1が最も急ぎ、4が最も急ぎません。"
+        },
+        "value_score": {
+          "label": "価値スコア",
+          "help": "1～100。",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "開始日",
+          "help": "作業を始める予定の日。"
+        },
+        "target_date": {
+          "label": "目標日",
+          "help": "成果を届ける予定の日。"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "エピックは、ビジネス成果を生み出す大きな作業のまとまりです。そこに到達するために必要なフィーチャーをまとめます。",
+        "writer": "承認済みのビジネス要望をもとに、Product Ownerが書きます。",
+        "approver": "既定のルールではスポンサーが承認します。",
+        "tips": "会社の戦略目標に結び付けてください。主な機能を挙げると、通常それぞれが1つのフィーチャーになります。成功の指標には基準値と目標を入れてください。",
+        "next": "承認されると、主な機能がフィーチャーに分けられます。"
+      }
+    },
+    "feature": {
+      "title": "フィーチャー",
+      "fields": {
+        "parent_epic": {
+          "label": "親エピック",
+          "help": "承認済みのエピック1件。"
+        },
+        "capability": {
+          "label": "提供する機能",
+          "help": "親エピックの主な機能の1つ、または新しい機能。",
+          "example": "本人確認"
+        },
+        "description": {
+          "label": "説明",
+          "help": "このフィーチャーが何をするかを、平易な言葉で書きます。",
+          "example": "お客様が身分証を撮影し、自撮りをする。アプリが両者の一致を確認する。"
+        },
+        "user_value": {
+          "label": "ユーザーにとっての価値",
+          "help": "使う人にとって何が変わるか。",
+          "example": "本人確認が、来店ではなく2分で済む。"
+        },
+        "in_scope": {
+          "label": "範囲内",
+          "help": "少なくとも1件。",
+          "example": "フランスの身分証明書とパスポート"
+        },
+        "out_of_scope": {
+          "label": "範囲外",
+          "help": "このフィーチャーに含まれないもの。",
+          "example": "在留許可証"
+        },
+        "business_rules": {
+          "label": "ビジネスルール",
+          "help": "フィーチャーが従うルール。1件につき1つ。",
+          "example": "期限切れの書類は受け付けない"
+        },
+        "acceptance_conditions": {
+          "label": "受け入れ条件",
+          "help": "少なくとも1つ：ビジネス側がこのフィーチャーをどう受け入れるか。",
+          "example": "テスト参加者10人のうち9人が1回目で確認に成功する"
+        },
+        "open_questions": {
+          "label": "未解決の質問",
+          "help": "承認を妨げる質問は、承認前に回答するか完了にする必要があります。",
+          "columns": {
+            "question": "質問",
+            "asked_of": "質問先",
+            "answer": "回答",
+            "state": "状態",
+            "blocking": "承認を妨げる"
+          },
+          "example": "傷んだカードを受け付けるか？ | コンプライアンス | 写真が読めない場合は不可 | 回答済み | いいえ"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "範囲を決め、フィーチャーを受け入れます。"
+        },
+        "business_analyst": {
+          "label": "ビジネスアナリスト",
+          "help": "仕様書とストーリーを書きます。"
+        },
+        "priority": {
+          "label": "優先度",
+          "help": "1が最も急ぎ、4が最も急ぎません。"
+        },
+        "size": {
+          "label": "サイズ",
+          "help": "おおよそのサイズ：S、M、L、XL。"
+        },
+        "target_release": {
+          "label": "目標リリース",
+          "help": "このフィーチャーを予定しているリリース。",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "フィーチャーは、ユーザーに見える1つの機能で、1回のリリースで届けられる大きさのものです。",
+        "writer": "承認済みのエピックをもとに、Product Ownerまたはビジネスアナリストが書きます。",
+        "approver": "既定のルールではProduct Ownerが承認します（Product Ownerが書いた場合はスポンサー）。",
+        "tips": "ユーザーにとって何が変わるかを書いてください。ビジネス側が確認できる受け入れ条件を書いてください。提出前に、承認を妨げる質問を解決してください。",
+        "next": "承認されると、ビジネスアナリストが機能仕様書とユーザーストーリーを書きます。"
+      }
+    },
+    "functional_spec": {
+      "title": "機能仕様書",
+      "fields": {
+        "features": {
+          "label": "対象フィーチャー",
+          "help": "1件以上の承認済みフィーチャー。"
+        },
+        "context": {
+          "label": "背景と目的",
+          "help": "この仕様書がなぜあり、何を対象としているか。",
+          "example": "フィーチャーFE-0001について、モバイル口座開設の本人確認を説明する。"
+        },
+        "actors": {
+          "label": "アクター",
+          "help": "関わるすべての人と物。",
+          "columns": {
+            "actor": "アクター",
+            "description": "説明",
+            "kind": "種類"
+          },
+          "example": "新規のお客様 | アプリで口座を開設する | 人"
+        },
+        "requirements": {
+          "label": "機能要件",
+          "help": "番号（FR-01、FR-02…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "text": "要件",
+            "priority": "優先度",
+            "source": "出典"
+          },
+          "example": "FR-01 | アプリが身分証から氏名と生年月日を読み取る | 必須 | コンプライアンス"
+        },
+        "rules": {
+          "label": "ビジネスルール",
+          "help": "番号（RULE-01…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "rule": "ルール",
+            "example": "例"
+          },
+          "example": "RULE-01 | 30日以内に期限が切れる書類は受け付けない | 来週まで有効なカード：不可"
+        },
+        "data_items": {
+          "label": "データ項目",
+          "help": "解決策が読み取る、または保存する情報。",
+          "columns": {
+            "item": "データ項目",
+            "meaning": "意味",
+            "format": "形式",
+            "mandatory": "必須",
+            "source": "出典",
+            "personal": "個人データ"
+          },
+          "example": "生年月日 | 身分証に記載された生年月日 | YYYY-MM-DD | はい | 身分証 | はい"
+        },
+        "process": {
+          "label": "プロセスと画面",
+          "help": "人がたどる手順と、目にする画面。",
+          "example": "1. お客様がカードをスキャンする。2. アプリが読み取ったデータを表示する。3. お客様が自撮りをする。4. アプリが結果を表示する。"
+        },
+        "use_cases": {
+          "label": "ユースケース",
+          "help": "人が目標に到達するまでの手順。番号（UC-01、UC-02…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "goal": "目標",
+            "actor": "アクター",
+            "steps": "手順",
+            "result": "結果"
+          },
+          "example": "UC-01 | 本人であることを証明する | 新規のお客様 | 1. 身分証をスキャンする。2. 読み取ったデータを確認する。3. 自撮りをする。 | 本人確認が完了している"
+        },
+        "exceptions": {
+          "label": "例外とエラー",
+          "help": "何がうまくいかない可能性があり、そのとき何が起きるべきか。",
+          "columns": {
+            "scenario": "状況",
+            "expected": "期待される動作"
+          },
+          "example": "写真がぼやけている | 最大3回まで、やり直すようお客様に案内する"
+        },
+        "permissions": {
+          "label": "権限",
+          "help": "誰が、いつ、何をしてよいか。",
+          "columns": {
+            "actor": "アクター",
+            "action": "操作",
+            "allowed_when": "許可される条件"
+          },
+          "example": "店舗の担当者 | 確認結果を見る | お客様から助けを求められた"
+        },
+        "nfrs": {
+          "label": "非機能要件",
+          "help": "速度、セキュリティ、可用性などの品質。",
+          "columns": {
+            "category": "区分",
+            "requirement": "要件",
+            "target": "目標",
+            "consulted": "相談済み"
+          },
+          "example": "パフォーマンス | 確認の応答が速い | 5秒未満 | はい"
+        },
+        "assumptions": {
+          "label": "前提",
+          "help": "まだ確認していないが、正しいと考えていること。",
+          "example": "プロバイダーが確認の99%で結果を返すこと"
+        },
+        "open_questions": {
+          "label": "未解決の質問",
+          "help": "承認を妨げる質問は、承認前に回答するか完了にする必要があります。",
+          "columns": {
+            "question": "質問",
+            "asked_of": "質問先",
+            "answer": "回答",
+            "state": "状態",
+            "blocking": "承認を妨げる"
+          },
+          "example": "自撮りの画質はどの程度あればよいか？ | プロバイダー | 先方の既定のしきい値 | 回答済み | いいえ"
+        },
+        "business_analyst": {
+          "label": "ビジネスアナリスト",
+          "help": "この仕様書の作成者。"
+        },
+        "solution_architect": {
+          "label": "ソリューションアーキテクト",
+          "help": "解決策がシステムに合っているかを確認します。"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "機能仕様書は、解決策が何をすべきかを正確に記述します：アクター、要件、ルール、データ、エラー。",
+        "writer": "1件以上の承認済みフィーチャーについて、ビジネスアナリストが書きます。",
+        "approver": "既定のルールではProduct Ownerとソリューションアーキテクトが共同で承認します。",
+        "tips": "1行に1つの要件を書きます。プラットフォームがFR-01、FR-02…と番号を付けます。各ビジネスルールに例を付けてください。誰が何をするかをユースケース（UC-01、UC-02…）に書いてください。何がうまくいかない可能性があるかも考えてください。",
+        "next": "その後、ユーザーストーリーが要件とユースケースを参照します。まだどのストーリーも対象にしていないものは、プラットフォームが示します。"
+      }
+    },
+    "user_story": {
+      "title": "ユーザーストーリー",
+      "fields": {
+        "parent_feature": {
+          "label": "親フィーチャー",
+          "help": "承認済みのフィーチャー1件。"
+        },
+        "requirements": {
+          "label": "対象の要件",
+          "help": "親フィーチャーの承認済み仕様書から選びます。"
+        },
+        "use_cases": {
+          "label": "対象のユースケース",
+          "help": "親フィーチャーの承認済み仕様書から選びます。"
+        },
+        "persona": {
+          "label": "誰として",
+          "help": "仕様書のアクター、または別の人。",
+          "example": "新規のお客様"
+        },
+        "need": {
+          "label": "したいこと",
+          "help": "その人が何をしたいかを、本人の視点で書きます。",
+          "example": "スマートフォンで身分証をスキャンしたい"
+        },
+        "benefit": {
+          "label": "その理由",
+          "help": "本人にとってなぜ大切か。",
+          "example": "自分の情報を手で入力しなくて済むから"
+        },
+        "statement": {
+          "label": "ストーリー",
+          "help": "上の3つの項目から作られます。"
+        },
+        "description": {
+          "label": "説明",
+          "help": "ストーリー以外にチームが必要とすること。",
+          "example": "スキャン画面は背面カメラを開き、カード用の枠を表示する。"
+        },
+        "acceptance_criteria": {
+          "label": "受け入れ基準",
+          "help": "前提、操作、結果をそろえて書くか、自由に書きます。",
+          "columns": {
+            "given": "前提",
+            "when": "操作",
+            "then": "結果",
+            "text": "または自分の言葉で"
+          },
+          "example": "有効な身分証がある | それをスキャンする | 氏名と生年月日が入力される"
+        },
+        "rules": {
+          "label": "適用するビジネスルール",
+          "help": "仕様書のルールのうち、このストーリーに当てはまるもの。",
+          "example": "FS-0001/RULE-01（または自分の言葉でルールを入力：「期限切れの書類は受け付けない」）"
+        },
+        "priority": {
+          "label": "優先度",
+          "help": "1が最も急ぎ、4が最も急ぎません。"
+        },
+        "story_points": {
+          "label": "ストーリーポイント",
+          "help": "チームによる作業量の見積もり。"
+        },
+        "ready_checklist": {
+          "label": "準備完了の定義（DoR）",
+          "help": "提出する前に、すべての項目にチェックを入れる必要があります。"
+        },
+        "business_analyst": {
+          "label": "ビジネスアナリスト",
+          "help": "このストーリーを書き、質問に答えます。"
+        },
+        "design_links": {
+          "label": "デザインのリンク",
+          "help": "モックアップやデザインファイルへのリンク。",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "イテレーション",
+          "help": "このストーリーを予定しているスプリント。",
+          "example": "スプリント14"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "ユーザーストーリーは、チームが1スプリントで作れる小さな価値を、ユーザーの視点で書いたものです。",
+        "writer": "承認済みのフィーチャーをもとに、Product Ownerまたはビジネスアナリストが書きます。",
+        "approver": "既定のルールではProduct Ownerが承認します。",
+        "tips": "「誰として」「したいこと」「その理由」を書きます。受け入れ基準は「前提」「操作」「結果」で書きます。提出前に準備完了の定義にチェックを入れてください。",
+        "next": "承認されると、プロジェクトにツールがある場合、ストーリーはチームのボードに送られ、スプリントに入れられる状態になります。"
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UIデザイン",
+      "fields": {
+        "feature": {
+          "label": "フィーチャー",
+          "help": "このデザインが属する承認済みフィーチャー。"
+        },
+        "covered_stories": {
+          "label": "対象のユーザーストーリー",
+          "help": "このデザインで示す、フィーチャーの承認済みストーリー。それぞれに少なくとも1つの画面が必要です。"
+        },
+        "personas": {
+          "label": "ペルソナ",
+          "help": "これらの画面を誰が使い、何を必要としているか。",
+          "columns": {
+            "persona": "ペルソナ",
+            "need": "必要としていること"
+          },
+          "example": "初めてのお客様 | スマートフォンで10分以内に口座を開設する"
+        },
+        "user_journeys": {
+          "label": "ユーザージャーニー",
+          "help": "人が最初から最後までたどる手順と、主なエラーの流れ。",
+          "example": "ようこそ画面、身分証のスキャン、自撮り、内容の確認、確定。スキャンに2回失敗したら来店を案内する。"
+        },
+        "navigation": {
+          "label": "ナビゲーション",
+          "help": "画面のつながり方：メニュー、戻るボタン、各ジャーニーの出発点。",
+          "example": "ようこそ画面から開く。「戻る」は、入力内容を失わずに前の手順に戻る。"
+        },
+        "screens": {
+          "label": "画面",
+          "help": "1画面につき1行。番号（SCR-01、SCR-02…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "screen": "画面",
+            "purpose": "目的",
+            "stories": "示すストーリー"
+          },
+          "example": "SCR-01 | 身分証のスキャン | 身分証の表面をスキャンするよう案内する | US-0004"
+        },
+        "design_links": {
+          "label": "デザインのリンク",
+          "help": "デザインファイル（Figma、Adobe XD、Miroなどのツール）へのリンク。httpsのみ。プラットフォームは各リンクが応答するかを確認できますが、ファイルを開くことはありません。",
+          "columns": {
+            "url": "リンク（https）",
+            "kind": "種類",
+            "screen": "画面（SCR-…）"
+          },
+          "example": "https://www.figma.com/file/… | プロトタイプ | SCR-01"
+        },
+        "interaction": {
+          "label": "インタラクションと状態",
+          "help": "読み込み中、空、エラー、成功の各状態。重要なアニメーションやジェスチャー。",
+          "example": "スキャン中は進行状況のリングを表示する。20秒たっても結果が出ない場合は、エラー状態でやり直しを案内する。"
+        },
+        "responsive": {
+          "label": "画面サイズ",
+          "help": "デザインが対応する画面サイズ。"
+        },
+        "accessibility_target": {
+          "label": "アクセシビリティの目標",
+          "help": "画面が満たすべきレベル。"
+        },
+        "accessibility_notes": {
+          "label": "アクセシビリティのメモ",
+          "help": "目標をどう満たすか：コントラスト、フォーカスの順序、代替テキスト、タッチ領域の大きさ。",
+          "example": "すべての文字のコントラストは4.5:1以上。カメラ画面は、枠が見えない人のために音声で案内する。"
+        },
+        "design_system": {
+          "label": "デザインシステム",
+          "help": "使用するコンポーネントとスタイル、およびこのデザインで追加する新しいコンポーネント。",
+          "example": "銀行のデザインシステム3.2を使う。新しいコンポーネントとして書類スキャン枠を1つ追加する。"
+        },
+        "ux_feedback": {
+          "label": "ユーザーからの意見",
+          "help": "テストやインタビューで分かったことと、決めたこと。",
+          "columns": {
+            "source": "出典",
+            "finding": "分かったこと",
+            "decision": "決定"
+          },
+          "example": "簡易テスト、5人 | 5人中3人が「再試行」ボタンに気付かなかった | ボタンを写真の上に移動"
+        },
+        "open_questions": {
+          "label": "未解決の質問",
+          "help": "承認を妨げる質問は、承認前に回答するか完了にする必要があります。",
+          "columns": {
+            "question": "質問",
+            "asked_of": "質問先",
+            "answer": "回答",
+            "state": "状態",
+            "blocking": "承認を妨げる"
+          },
+          "example": "傷んだカードを受け付けるか？ | コンプライアンス | 写真が読めない場合は不可 | 回答済み | いいえ"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "UX/UIデザインは、人がフィーチャーをどう使うかを示します：どんな人か、そのジャーニー、画面、そしてアクセシビリティのニーズへの対応。",
+        "writer": "ユーザーストーリーが承認された後、承認済みフィーチャー1件についてUXデザイナーが書きます。",
+        "approver": "既定のルールではProduct Ownerが承認します。",
+        "tips": "デザインそのものはデザインツールで管理し、リンクをここに貼り付けてください。各画面が示すストーリーを指定すると、すべてのストーリーに画面があることをレビュー担当者が確認できます。",
+        "next": "その後、承認済みのデザインをもとに技術仕様書とテスト戦略を作ります。"
+      }
+    },
+    "technical_spec": {
+      "title": "技術仕様書",
+      "fields": {
+        "feature": {
+          "label": "フィーチャー",
+          "help": "この仕様書で実現する承認済みフィーチャー。承認済みの機能仕様書が必要です。"
+        },
+        "context": {
+          "label": "背景と範囲",
+          "help": "この仕様書が対象とするものと、対象外とするもの。",
+          "example": "モバイル口座開設の本人確認（FE-0001）を対象とする。カードの注文は範囲外。"
+        },
+        "architecture": {
+          "label": "アーキテクチャの概要",
+          "help": "各部分がどう組み合わさるか。図は「添付ファイル」に添付するかリンクしてください。",
+          "example": "アプリが新しい本人確認サービスを呼び出し、そのサービスが本人確認プロバイダーを呼び出して、結果を顧客記録に保存する。"
+        },
+        "components": {
+          "label": "コンポーネント",
+          "help": "1コンポーネントにつき1行。番号（CMP-01、CMP-02…）は保存時に付けられ、変わることはありません。それぞれが対象とする機能要件を選んでください。どの要件にも少なくとも1つのコンポーネントが必要です。",
+          "columns": {
+            "id": "番号",
+            "component": "コンポーネント",
+            "responsibility": "責務",
+            "requirements": "対象の要件"
+          },
+          "example": "CMP-01 | 本人確認サービス | スキャンをプロバイダーに送り、結果を保管する | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "APIと連携の取り決め",
+          "help": "コンポーネントが提供する（受信）または呼び出す（送信）インターフェースと、それぞれのオーナー。",
+          "columns": {
+            "name": "名称",
+            "direction": "方向",
+            "protocol": "プロトコル",
+            "owner": "オーナー"
+          },
+          "example": "本人確認プロバイダーのAPI | 送信 | HTTPS上のREST | パートナーチーム"
+        },
+        "data_model": {
+          "label": "データモデルとデータの流れ",
+          "help": "保存または受け渡しするデータと、その行き先。",
+          "example": "確認結果（合格、不合格、理由）を5年間保存する。身分証の写真は保存しない。"
+        },
+        "security": {
+          "label": "セキュリティ",
+          "help": "認証、権限、暗号化、個人データ、検討した脅威。",
+          "example": "プロバイダーの呼び出しは相互TLSを使う。結果は暗号化して保存する。結果を読めるのは口座開設サービスだけ。"
+        },
+        "performance": {
+          "label": "パフォーマンス目標",
+          "help": "解決策が満たすべき、測定できる目標。",
+          "columns": {
+            "measure": "測定項目",
+            "target": "目標"
+          },
+          "example": "結果が出るまでの時間 | 確認の95%で10秒未満"
+        },
+        "observability": {
+          "label": "ログと監視",
+          "help": "記録するもの、測定するもの、通知するもの。",
+          "example": "確認ごとに所要時間と結果コードを記録する。10分間に5%を超えて失敗した場合に通知する。"
+        },
+        "constraints": {
+          "label": "技術的な制約",
+          "help": "解決策が守るべき制限：プラットフォーム、バージョン、ホスティング、予算。",
+          "example": "銀行のEU内のAzureリージョンで動かす必要がある。プロバイダーの上限は1秒あたり20回。"
+        },
+        "decisions": {
+          "label": "技術的な決定",
+          "help": "番号（DEC-01、DEC-02…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "decision": "決定",
+            "reason": "理由",
+            "alternatives": "検討したほかの案"
+          },
+          "example": "DEC-01 | アプリではなくサーバーからプロバイダーを呼び出す | APIキーを端末に置かずに済む | アプリから直接呼び出す"
+        },
+        "risks": {
+          "label": "技術的なリスク",
+          "help": "影響の大きいリスクには軽減策が必要です。",
+          "columns": {
+            "risk": "リスク",
+            "impact": "影響",
+            "mitigation": "軽減策"
+          },
+          "example": "プロバイダーの障害 | 高 | 確認を待ち行列に入れ、結果をメールで送るとお客様に伝える"
+        },
+        "open_questions": {
+          "label": "未解決の質問",
+          "help": "承認を妨げる質問は、承認前に回答するか完了にする必要があります。",
+          "columns": {
+            "question": "質問",
+            "asked_of": "質問先",
+            "answer": "回答",
+            "state": "状態",
+            "blocking": "承認を妨げる"
+          },
+          "example": "傷んだカードを受け付けるか？ | コンプライアンス | 写真が読めない場合は不可 | 回答済み | いいえ"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "技術仕様書は、フィーチャーの作り方を記述します：コンポーネント、インターフェース、データ、セキュリティと品質の目標、記録された決定とリスク。",
+        "writer": "機能仕様書が承認された後、承認済みフィーチャー1件について、ソリューションアーキテクトまたはテックリードが書きます。",
+        "approver": "既定のルールではソリューションアーキテクトが承認します。アーキテクトが書いた場合はテックリードが承認します。",
+        "tips": "機能要件から始め、それぞれに少なくとも1つのコンポーネントを割り当ててください。解決策の内容だけでなく、選んだ理由も書いてください。",
+        "next": "その後、開発計画でユーザーストーリーごとの作業をタスクに分けます。"
+      }
+    },
+    "development_preparation": {
+      "title": "開発計画",
+      "fields": {
+        "story": {
+          "label": "ユーザーストーリー",
+          "help": "この計画で実現する承認済みユーザーストーリー。そのフィーチャーには承認済みの技術仕様書が必要です。"
+        },
+        "approach": {
+          "label": "実装の進め方",
+          "help": "チームがこのストーリーをどう作るかを、数文で書きます。",
+          "example": "アプリにアップロード画面を、本人確認サービスに新しいエンドポイントを追加する。既存の画像圧縮を再利用する。"
+        },
+        "tasks": {
+          "label": "技術タスク",
+          "help": "1タスクにつき1行。番号（TSK-01、TSK-02…）は保存時に付けられ、変わることはありません。各タスクが扱う技術仕様書のコンポーネントを選び、見積もりを時間で入力してください。40時間を超えるタスクは分割してください。",
+          "columns": {
+            "id": "番号",
+            "task": "タスク",
+            "kind": "種類",
+            "component": "コンポーネント",
+            "estimate": "見積もり（時間）"
+          },
+          "example": "TSK-01 | アップロード画面を作る | 開発 | TS-0001/CMP-01 | 12",
+          "total": "合計：{{hours}}時間"
+        },
+        "branch": {
+          "label": "ブランチ名",
+          "help": "このストーリーのGitブランチ。ストーリーのコードから名前を提案します。会社のパターンは設定に表示されます。",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "必要な設定とシークレット",
+          "help": "作業に必要な設定とシークレット。名前だけを書き、シークレットの値は決して書かないでください。",
+          "example": "本人確認プロバイダーのAPIキー用にキーコンテナーの新しい項目を追加。タイムアウトの設定は10秒。"
+        },
+        "environments": {
+          "label": "環境",
+          "help": "リリース前に作業を配置する場所。"
+        },
+        "feature_flags": {
+          "label": "機能フラグ",
+          "help": "新しい動作をオンまたはオフにするスイッチ。",
+          "columns": {
+            "flag": "フラグ",
+            "purpose": "目的",
+            "default": "既定でオン"
+          },
+          "example": "id-upload | お客様が身分証の写真をアップロードできるようにする | いいえ"
+        },
+        "quality": {
+          "label": "品質の期待値",
+          "help": "このストーリーについてチームが合意したコード品質、テストカバレッジ、パフォーマンス。",
+          "example": "単体テストが新しいエンドポイントをカバーする。画面がアクセシビリティのチェックに合格する。"
+        },
+        "definition_of_done": {
+          "label": "完了の定義（DoD）",
+          "help": "チームが満たすと合意した項目にチェックを入れてください。チェックのない項目には、下に理由が必要です。"
+        },
+        "dod_exceptions": {
+          "label": "チェックのない完了の定義の項目",
+          "help": "チェックのない項目ごとに、このストーリーに当てはまらない理由を書いてください。",
+          "columns": {
+            "item": "アイテム",
+            "reason": "理由"
+          },
+          "example": "文書を更新した | ユーザーに見える変更はない"
+        },
+        "dod_additions": {
+          "label": "このストーリーだけの追加の完了項目",
+          "help": "チームがこのストーリーのためだけに追加する項目。",
+          "example": "セキュリティチームがアップロードの上限をレビューした"
+        },
+        "dependencies": {
+          "label": "依存関係と順序",
+          "help": "チームの内外で、先に済ませる必要があること。",
+          "example": "TSK-02の前に、プロバイダーのサンドボックスアカウントが用意されている必要がある。"
+        },
+        "open_questions": {
+          "label": "未解決の質問",
+          "help": "承認を妨げる質問は、承認前に回答するか完了にする必要があります。",
+          "columns": {
+            "question": "質問",
+            "asked_of": "質問先",
+            "answer": "回答",
+            "state": "状態",
+            "blocking": "承認を妨げる"
+          },
+          "example": "傷んだカードを受け付けるか？ | コンプライアンス | 写真が読めない場合は不可 | 回答済み | いいえ"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "開発計画は、承認済みのユーザーストーリー1件を見積もり付きの技術タスクに分け、チームが合意した完了の定義を記録します。",
+        "writer": "フィーチャーの技術仕様書が承認された後、承認済みユーザーストーリー1件についてテックリードが書きます。",
+        "approver": "既定のルールではソリューションアーキテクトまたは別のテックリードが承認します。",
+        "tips": "技術仕様書の各コンポーネントに少なくとも1つのタスクを割り当ててください。タスクは小さく保ち、40時間を超えるものは分割してください。",
+        "next": "計画が承認されると、そのタスクがプロジェクトツールのボードで、ストーリーの下に表示されます。"
+      }
+    },
+    "test_strategy": {
+      "title": "テスト戦略",
+      "fields": {
+        "feature": {
+          "label": "フィーチャー",
+          "help": "テストの対象となる承認済みフィーチャー。テストケースは、承認済みユーザーストーリーの受け入れ基準に対して書きます。"
+        },
+        "objectives": {
+          "label": "テストの目的",
+          "help": "テストで何を証明するかを、数文で書きます。",
+          "example": "有効な身分証で口座を開設でき、期限切れや読み取れない身分証は受け付けられないことを証明する。"
+        },
+        "levels": {
+          "label": "テストレベル",
+          "help": "このフィーチャーに必要なテストの種類。"
+        },
+        "environments": {
+          "label": "テスト環境",
+          "help": "テストを実行する場所。リストは会社が設定で決めます。"
+        },
+        "test_data": {
+          "label": "テストデータ",
+          "help": "テストに必要なデータとその入手元。説明だけを書き、実在の個人データは決して使わないでください。",
+          "example": "プロバイダーのサンドボックスの架空の身分証：有効5件、期限切れ3件、読み取り不可2件。"
+        },
+        "test_cases": {
+          "label": "テストケース",
+          "help": "1ケースにつき1行。番号（TC-01、TC-02…）は保存時に付けられ、変わることはありません。各ケースが確認するストーリーと受け入れ基準を選んでください。どの基準にも少なくとも1つのケースが必要です。",
+          "columns": {
+            "id": "番号",
+            "title": "タイトル",
+            "story": "ユーザーストーリー",
+            "criterion": "受け入れ基準",
+            "kind": "種類",
+            "steps": "手順",
+            "expected": "期待される結果",
+            "priority": "優先度",
+            "automate": "自動化する"
+          },
+          "example": "TC-01 | 期限切れのカード | US-0001 | US-0001/AC-2 | 異常系 | 期限切れのカードをアップロードする | 分かりやすいメッセージとともに拒否される | 2 高 | はい"
+        },
+        "regression": {
+          "label": "回帰テストの範囲",
+          "help": "すでに動いていて、もう一度テストすべきもの。",
+          "example": "サインインと既存の口座概要画面。"
+        },
+        "non_functional": {
+          "label": "非機能テスト",
+          "help": "技術仕様書の各パフォーマンス目標をどうテストするか。",
+          "columns": {
+            "measure": "測定項目",
+            "target": "目標",
+            "how": "テスト方法"
+          },
+          "example": "TS-0001：アップロード時間 | 2秒 | 200ユーザーでの負荷テスト"
+        },
+        "entry_criteria": {
+          "label": "開始基準",
+          "help": "テストを始める前に満たすべきこと。",
+          "example": "ビルドがテスト環境に配置され、テストデータが読み込まれている。"
+        },
+        "exit_criteria": {
+          "label": "終了基準",
+          "help": "テストを終える前に満たすべきこと。",
+          "example": "優先度1と2のケースがすべて合格し、未解決の重大な不具合がない。"
+        },
+        "risks": {
+          "label": "テストのリスク",
+          "help": "テストを止めたり弱めたりする可能性があることと、その対処。",
+          "columns": {
+            "risk": "リスク",
+            "mitigation": "軽減策"
+          },
+          "example": "プロバイダーのサンドボックスが停止 | 記録した応答を再生できるようにしておく"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "copy": {
+        "button": "別のフィーチャーからケースをコピー",
+        "title": "テストケースをコピー",
+        "intro": "このプロジェクトのテスト戦略を選んでください。そのケースが自分のケースの末尾に新しい行として追加されます。保存時に新しい番号が付き、ストーリーと基準は選び直します。",
+        "none": "このプロジェクトには、テストケースのあるほかのテスト戦略がまだありません。",
+        "cases": "テストケース：{{count}}件",
+        "copy": "コピー",
+        "cancel": "キャンセル",
+        "done": "コピーしたテストケース：{{count}}件。それぞれをストーリーと基準にリンクしてください。"
+      },
+      "guide": {
+        "purpose": "テスト戦略は、承認済みフィーチャー1件をどうテストするかを示し、ストーリーの受け入れ基準を確認するテストケースを挙げます。",
+        "writer": "承認済みフィーチャー1件についてQAエンジニアが書きます。",
+        "approver": "既定のルールではProduct Ownerとテックリードが承認します。",
+        "tips": "すべての受け入れ基準に少なくとも1つのケースを割り当て、少なくとも半数のストーリーに異常系のケース（拒否すべきもの）を加えてください。",
+        "next": "戦略が承認されると、チームが優先度の高いものから順に、テスト環境でケースを実行します。"
+      }
+    },
+    "implementation": {
+      "title": "実装記録",
+      "fields": {
+        "plan": {
+          "label": "開発計画",
+          "help": "この記録のもとになる承認済み開発計画。作られたのはそのストーリーです。"
+        },
+        "pull_requests": {
+          "label": "プルリクエスト",
+          "help": "ストーリーを実装したプルリクエスト。GitHubから取得します。ストーリー、計画、この記録にリンクされたものが候補になり、記録の開始時に、オープンまたはマージ済みのものが入力されます。ほかを追加するには、先に「コード」パネルでリンクしてください。少なくとも1件がマージ済みである必要があります。",
+          "columns": {
+            "pull_request": "プルリクエスト",
+            "note": "メモ"
+          },
+          "example": "acme-bank/mobile-app#42 身分証のアップロード（マージ済み） | 主な変更"
+        },
+        "branch": {
+          "label": "ブランチ",
+          "help": "計画にある、作業を行ったGitブランチ。",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "作ったもの",
+          "help": "コードが今何をするかを、QAエンジニアとProduct Owner向けに数文で書きます。",
+          "example": "お客様は身分証の写真を撮るか選ぶことができる。アプリが圧縮して本人確認サービスに送り、10秒以内に応答が返る。"
+        },
+        "open_tasks": {
+          "label": "ボードで未完了のタスク",
+          "help": "計画のタスクのうち、ボードで「Closed」または「Done」になっていないものをチェックが一覧にします。それぞれをここで説明してください。",
+          "columns": {
+            "task": "タスク",
+            "reason": "未完了の理由"
+          },
+          "example": "TSK-04 | Product Ownerの同意を得て次のストーリーに移した"
+        },
+        "deviations": {
+          "label": "技術仕様書からの変更点",
+          "help": "承認済みの技術仕様書と違う形で作ったもの：コンポーネント、変わった点、その理由。",
+          "columns": {
+            "component": "コンポーネント",
+            "change": "変わった点",
+            "reason": "理由"
+          },
+          "example": "TS-0001/CMP-02 | 画像をサーバーではなく端末で圧縮する | 遅い回線でもアップロードが速くなる"
+        },
+        "tests_added": {
+          "label": "追加した自動テスト",
+          "help": "このストーリーのために追加または変更した単体テスト、結合テスト、エンドツーエンドテスト。",
+          "example": "圧縮とアップロードのエンドポイントの単体テスト。通常の流れのエンドツーエンドテスト1件。"
+        },
+        "coverage_report": {
+          "label": "カバレッジレポート",
+          "help": "テストカバレッジレポートへのリンク（任意）。",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "完了の定義（DoD）",
+          "help": "計画の内容から始まります。満たした項目にチェックを入れてください。チェックのない項目には、下に理由が必要です。"
+        },
+        "dod_exceptions": {
+          "label": "チェックのない完了の定義の項目",
+          "help": "チェックのない項目ごとに理由を書いてください。",
+          "columns": {
+            "item": "アイテム",
+            "reason": "理由"
+          },
+          "example": "文書を更新した | ユーザーに見える変更はない"
+        },
+        "known_issues": {
+          "label": "既知の問題",
+          "help": "チームが把握していて後で直す問題と、その影響。",
+          "columns": {
+            "issue": "問題",
+            "impact": "影響",
+            "follow_up": "今後の対応"
+          },
+          "example": "とても大きな写真は15秒かかる | 低 | ストーリーUS-0051"
+        },
+        "release_notes_hint": {
+          "label": "リリースノート用",
+          "help": "ユーザーが気付くことを1文で書きます。",
+          "example": "アプリで身分証の写真をアップロードできるようになりました。"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "実装記録は、承認済み開発計画1件をどう作ったかを示します：プルリクエスト、技術仕様書からの変更点、追加したテスト、完了の定義。",
+        "writer": "開発計画が承認された後、開発者またはテックリードが書きます。",
+        "approver": "既定のルールではテックリードが承認します。テックリードが書いた場合はソリューションアーキテクトが承認します。",
+        "tips": "GitHubで、プルリクエストのタイトルまたはブランチにストーリーのコードを入れてリンクすると、ここに候補として表示されます。未完了のタスクと、チェックのない完了項目はすべて説明してください。",
+        "next": "記録が承認されると、ストーリーはQA検証に進めます。"
+      }
+    },
+    "qa_validation": {
+      "title": "QA検証",
+      "fields": {
+        "strategy": {
+          "label": "テスト戦略",
+          "help": "この実行のもとになる承認済みテスト戦略。実行を開始すると、そのケースが下に表示されます。"
+        },
+        "environment": {
+          "label": "環境",
+          "help": "ケースを実行した場所。"
+        },
+        "build": {
+          "label": "テストしたビルドまたはバージョン",
+          "help": "タグ、バージョン番号、コミットなど、何をテストしたかを誰でも正確に特定できるもの。",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "テスト結果",
+          "help": "戦略のケースごとに1行：合格、不合格、ブロック、未実行と、証跡へのリンク。自動化したケースの結果はJUnit XMLレポートからインポートできます。不合格のケースには不具合の登録が必要です。",
+          "columns": {
+            "case": "ケース",
+            "result": "結果",
+            "evidence": "証跡",
+            "notes": "メモ"
+          },
+          "example": "TC-03 期限切れのカード | 不合格 | https://ci.example.com/run/88 | カードが受け付けられた"
+        },
+        "defects": {
+          "label": "不具合",
+          "help": "受け入れ基準どおりに動かないもの。番号（DEF-01、DEF-02…）は保存時に付けられ、変わることはありません。",
+          "columns": {
+            "id": "番号",
+            "title": "不具合",
+            "severity": "深刻度",
+            "case": "ケース",
+            "status": "ステータス",
+            "board_link": "ボード上"
+          },
+          "example": "DEF-01 | 期限切れの身分証が受け付けられる | 重要 | TC-03 | オープン"
+        },
+        "non_functional": {
+          "label": "非機能テストの結果",
+          "help": "戦略の測定項目と、測定値、目標を満たしたかどうか。",
+          "columns": {
+            "measure": "測定項目",
+            "measured": "測定値",
+            "met": "目標達成"
+          },
+          "example": "TS-0001：本人確認の応答時間（10秒未満） | 6.2秒 | はい"
+        },
+        "exit_criteria_met": {
+          "label": "終了基準を満たした",
+          "help": "テスト戦略の終了基準を満たしたらチェックを入れてください。"
+        },
+        "exit_criteria": {
+          "label": "終了基準のメモ",
+          "help": "この実行が、戦略の各終了基準をどう満たしているか。",
+          "example": "必須のケースはすべて合格。軽微な不具合1件をProduct Ownerが受け入れた。"
+        },
+        "recommendation": {
+          "label": "推奨",
+          "help": "フィーチャーをリリースに進めてよいか。重大または重要な不具合が未解決の間は「準備完了」を選べません。"
+        },
+        "summary": {
+          "label": "まとめ",
+          "help": "何をテストし、何が見つかり、何が残っているかを、Product Owner向けに書きます。",
+          "example": "38件中36件が合格。DEF-01はrc.2で修正し、再テスト済み。DEF-02は軽微で、受け入れ済み。"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "QA検証は、フィーチャーの承認済みテスト戦略の1回の実行を記録します：すべてのケースの結果、見つかった不具合、フィーチャーをリリースできるかどうか。",
+        "writer": "フィーチャーのストーリーに承認済みの実装記録ができた後、QAエンジニアが書きます。",
+        "approver": "既定のルールではProduct Ownerまたはスポンサーが承認します。",
+        "tips": "自動化したケースの結果は、CIのJUnit XMLレポートからインポートしてください。不合格のケースごとに不具合を登録してください。別の環境やビルドの場合は、新しい実行を開始してください。",
+        "next": "実行が「準備完了」で承認されると、フィーチャーをリリースに入れられます。"
+      },
+      "tools": {
+        "import": "JUnit XMLをインポート",
+        "imported": "{{tests}}件のテストから{{cases}}件のケースに入力しました。",
+        "importFailed": "このファイルはJUnit XMLレポートとして読み取れませんでした。",
+        "unmatched": "戦略のケース名を含まないテスト：{{count}}件",
+        "raiseIntro": "不具合が登録されていない不合格のケース：",
+        "raiseLabel": "不具合を登録",
+        "raise": "{{case}}の不具合を登録"
+      }
+    },
+    "acceptance_release": {
+      "title": "受け入れとリリース",
+      "fields": {
+        "version": {
+          "label": "リリース名またはバージョン",
+          "help": "チームとユーザーがこのリリースを呼ぶ名前。",
+          "example": "モバイル口座開設 1.0"
+        },
+        "features": {
+          "label": "このリリースのフィーチャー",
+          "help": "最新のQA検証が承認済みのフィーチャーだけが候補になります。"
+        },
+        "acceptance": {
+          "label": "受け入れ",
+          "help": "1フィーチャーにつき1行：受け入れたかどうかとメモ。受け入れなかったフィーチャーはリリースから外す必要があります。Product Ownerがリリースを承認すると、誰が受け入れたかが記録されます。",
+          "columns": {
+            "feature": "フィーチャー",
+            "accepted": "受け入れ済み",
+            "notes": "メモ"
+          },
+          "example": "FE-0001 本人確認 | はい | 1月12日のデモで受け入れ"
+        },
+        "known_issues": {
+          "label": "既知の問題",
+          "help": "これらのフィーチャーのQA検証で受け入れた不具合。それぞれに、ユーザーとサポート向けの回避策を付けます。",
+          "columns": {
+            "defect": "不具合",
+            "workaround": "回避策"
+          },
+          "example": "QA-0001/DEF-02 結果ページの誤字 | 不要。1.0.1で修正済み"
+        },
+        "release_notes": {
+          "label": "リリースノート",
+          "help": "ユーザーにとって何が変わるかを、ユーザーの言葉で書きます。",
+          "example": "身分証をアップロードして、スマートフォンから口座を開設できるようになりました。"
+        },
+        "planned_at": {
+          "label": "予定日",
+          "help": "リリースを本番公開する日。"
+        },
+        "planned_window": {
+          "label": "時間帯",
+          "help": "その日の何時か。タイムゾーンも書きます。",
+          "example": "22:00～23:00 CET"
+        },
+        "environment": {
+          "label": "対象環境",
+          "help": "リリースの配置先。"
+        },
+        "deployment_steps": {
+          "label": "デプロイ計画",
+          "help": "手順を順番に並べ、それぞれの担当者を書きます。",
+          "example": "1. マージを停止（Tom）。2. タグ1.0.0をパイプラインでデプロイ（Dana）。3. 簡易動作確認（Quinn）。"
+        },
+        "rollback": {
+          "label": "ロールバック計画",
+          "help": "リリースに問題が起きたときの戻し方と、それを決める人。",
+          "example": "タグ0.9.4をパイプラインで再デプロイする。リリース責任者が30分以内に決める。"
+        },
+        "communication": {
+          "label": "連絡先",
+          "help": "誰に、どうやって、いつ知らせるか。",
+          "columns": {
+            "audience": "対象者",
+            "channel": "手段",
+            "when": "日時"
+          },
+          "example": "店舗スタッフ | メール | 前日"
+        },
+        "checklist": {
+          "label": "本番公開チェックリスト",
+          "help": "会社の本番公開チェックリストの項目にチェックを入れるか、行わない理由を下に書いてください。"
+        },
+        "checklist_exceptions": {
+          "label": "行っていないチェックリスト項目",
+          "help": "チェックのない項目には理由が必要です。",
+          "columns": {
+            "item": "項目",
+            "reason": "理由"
+          },
+          "example": "データをバックアップした | このリリースにデータの変更はない"
+        },
+        "attachments": {
+          "label": "添付ファイル",
+          "help": "ファイルをアップロードするか、外部の文書へのリンクを追加します。"
+        }
+      },
+      "guide": {
+        "purpose": "リリースは、準備のできたフィーチャーをまとめ、受け入れを記録し、戻し方も含めて本番公開を計画します。",
+        "writer": "リリース責任者またはProduct Ownerが書きます。",
+        "approver": "既定のルールではProduct Ownerとスポンサーが承認します。",
+        "tips": "テスト実行が承認済みのフィーチャーだけを選んでください。受け入れた不具合はすべて回避策とともに挙げてください。デプロイ計画より先にロールバック計画を書いてください。",
+        "next": "リリースが承認されると、その文書がGitHubに送られ、含まれるアイテムはこのリリースでリリース済みになります。"
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "重大"
+    },
+    "benefit_type": {
+      "revenue": "売上",
+      "cost_saving": "費用削減",
+      "risk_compliance": "リスクまたはコンプライアンス",
+      "customer_experience": "顧客体験",
+      "employee_efficiency": "社員の効率",
+      "other": "その他"
+    },
+    "priority": {
+      "1": "1 重大",
+      "2": "2 高",
+      "3": "3 中",
+      "4": "4 低"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "必須",
+      "should": "推奨",
+      "could": "任意"
+    },
+    "actor_kind": {
+      "internal": "社内",
+      "external": "社外"
+    },
+    "nfr_category": {
+      "performance": "パフォーマンス",
+      "security": "セキュリティ",
+      "privacy": "プライバシー",
+      "availability": "可用性",
+      "accessibility": "アクセシビリティ",
+      "usability": "使いやすさ",
+      "other": "その他"
+    },
+    "question_state": {
+      "open": "オープン",
+      "closed": "完了"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "ワイヤーフレーム",
+      "mockup": "モックアップ",
+      "prototype": "プロトタイプ",
+      "other": "その他"
+    },
+    "screen_size": {
+      "phone": "スマートフォン",
+      "tablet": "タブレット",
+      "desktop": "パソコン"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 レベルAA",
+      "wcag22_aaa": "WCAG 2.2 レベルAAA",
+      "other": "その他（メモに記入）"
+    },
+    "interface_direction": {
+      "in": "受信（提供）",
+      "out": "送信（呼び出し）"
+    },
+    "risk_impact": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "task_kind": {
+      "development": "開発",
+      "test": "テスト",
+      "devops": "DevOps",
+      "documentation": "文書作成"
+    },
+    "test_level": {
+      "unit": "単体",
+      "integration": "結合",
+      "end_to_end": "エンドツーエンド",
+      "performance": "パフォーマンス",
+      "security": "セキュリティ",
+      "accessibility": "アクセシビリティ",
+      "user_acceptance": "ユーザー受け入れ"
+    },
+    "test_case_kind": {
+      "functional": "正常系",
+      "negative": "異常系",
+      "edge": "境界ケース"
+    },
+    "test_result": {
+      "passed": "合格",
+      "failed": "不合格",
+      "blocked": "ブロック",
+      "not_run": "未実行"
+    },
+    "defect_severity": {
+      "critical": "重大",
+      "major": "重要",
+      "minor": "軽微"
+    },
+    "defect_status": {
+      "open": "オープン",
+      "fixed": "修正済み",
+      "accepted": "受け入れ済み"
+    },
+    "qa_recommendation": {
+      "ready": "準備完了",
+      "ready_with_known_issues": "既知の問題ありで準備完了",
+      "not_ready": "未準備"
+    }
+  },
+  "lists": {
+    "title": "会社のリスト",
+    "intro": "フォームで使うリストです。変更は下書きに適用されます。提出済みと承認済みのバージョンは、書かれたときのリストを保ちます。",
+    "strategic_goals": {
+      "name": "戦略目標",
+      "help": "エピックは、これらの目標の1つ以上に結び付けます。",
+      "empty": "目標はまだありません。会社の目標を追加してください。"
+    },
+    "definition_of_ready": {
+      "name": "準備完了の定義（DoR）",
+      "help": "作業を始める前にユーザーストーリーが満たすべきチェックリスト。",
+      "clear_user_benefit": "ストーリーのユーザーと利点が明確である",
+      "testable_criteria": "受け入れ基準がテスト可能である",
+      "dependencies_known": "依存関係が把握されている",
+      "design_ready": "デザインが添付されている、または不要である",
+      "estimated": "チームが見積もった",
+      "fits_sprint": "1スプリントに収まる"
+    },
+    "entry": "項目",
+    "add": "項目を追加",
+    "remove": "削除",
+    "moveUp": "上へ移動",
+    "saved": "リストを保存しました。",
+    "definition_of_done": {
+      "name": "完了の定義（DoD）",
+      "help": "ストーリーの作業が完了と言えるために満たすべきこと。開発計画はこのリストからチェックします。",
+      "code_reviewed": "別の開発者がコードをレビューした",
+      "unit_tests_pass": "単体テストを書き、合格している",
+      "acceptance_met": "受け入れ基準を満たしている",
+      "docs_updated": "文書を更新した",
+      "deployed_test": "テスト環境に配置した"
+    },
+    "environments": {
+      "name": "環境",
+      "help": "本番までの、作業を配置する場所。開発計画、テスト実行、リリースはこのリストから選びます。",
+      "dev": "開発",
+      "test": "テスト",
+      "staging": "ステージング",
+      "production": "本番"
+    },
+    "branchPattern": {
+      "name": "ブランチ名のパターン",
+      "help": "ブランチ名がこのパターンに合わないと、開発計画で警告が出ます。ストーリーのコードの位置に{code}、小文字の単語をハイフンでつないだ部分に*を書きます。",
+      "label": "パターン",
+      "example": "例：{{example}}",
+      "invalid": "英字、数字、/ _ . - と、{code}および*の部分を使えます。最大100文字です。"
+    },
+    "go_live_checklist": {
+      "name": "本番公開チェックリスト",
+      "help": "リリースを本番公開する前に済ませるべきこと。リリースのフォームはこのリストからチェックします。",
+      "notes_ready": "リリースノートを書いて確認した",
+      "rollback_tested": "ロールバック計画をテストした",
+      "backup_done": "データをバックアップした",
+      "monitoring_ready": "監視と通知の準備ができている",
+      "support_informed": "サポートチームに知らせた"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "この項目はフォームにありません。",
+    "WRONG_TYPE": "この値の形式が正しくありません。",
+    "TOO_LONG": "長すぎます。",
+    "TOO_MANY": "件数が多すぎます。",
+    "NOT_A_CHOICE": "選択肢から1つ選んでください。",
+    "NOT_A_MEMBER": "プロジェクトのメンバーを選んでください。",
+    "NOT_A_DATE": "実在する日付を入力してください。",
+    "OUT_OF_RANGE": "この数値は許可された範囲を超えています。",
+    "NOT_A_WHOLE_NUMBER": "整数を入力してください。",
+    "NOT_LINKABLE": "このプロジェクトのアイテムを選んでください。",
+    "NOT_A_LINK": "https:// で始まるWebアドレスを入力してください",
+    "ROLE_CANNOT_OWN": "この人のロールでは、この種類のアイテムのオーナーになれません。"
+  },
+  "items": {
+    "title": "アイテム",
+    "none": "アイテムはまだありません。",
+    "titleField": "タイトル",
+    "titleHint": "最初の下書きの保存に必要なのはこれだけです",
+    "create": "作成",
+    "code": "ID",
+    "stage": "種類",
+    "status": "ステータス",
+    "owner": "オーナー",
+    "updated": "最終変更",
+    "back": "プロジェクトに戻る",
+    "header": {
+      "title": "タイトル",
+      "owner": "オーナー",
+      "contributors": "共同編集者",
+      "contributorsHint": "下書きを編集できる人",
+      "contentLanguage": "内容の言語",
+      "tags": "タグ",
+      "tagsHint": "タグごとにEnterキーを押してください",
+      "version": "バージョン{{number}}"
+    },
+    "save": "下書きを保存",
+    "saved": "下書きを保存しました。",
+    "readOnly": "このアイテムは閲覧できますが、変更はできません。",
+    "required": "提出時に必須",
+    "addRow": "行を追加",
+    "removeRow": "行を削除",
+    "addEntry": "追加",
+    "linkLabel": "表示名",
+    "linkUrl": "リンク",
+    "choose": "なし",
+    "yes": "はい",
+    "no": "いいえ",
+    "statuses": {
+      "not_started": "未着手",
+      "draft": "下書き",
+      "in_review": "レビュー中",
+      "changes_requested": "変更を依頼",
+      "approved": "承認済み",
+      "rejected": "却下",
+      "superseded": "置き換え済み"
+    },
+    "stages": {
+      "business_request": "ビジネス要望",
+      "epic": "エピック",
+      "feature": "フィーチャー",
+      "functional_spec": "機能仕様書",
+      "user_story": "ユーザーストーリー",
+      "ux_ui_design": "UX/UIデザイン",
+      "technical_spec": "技術仕様書",
+      "development_preparation": "開発準備",
+      "test_strategy": "テスト戦略とテストケース",
+      "implementation": "実装",
+      "qa_validation": "QA検証",
+      "acceptance_release": "受け入れとリリース"
+    },
+    "autosave": {
+      "saving": "保存中…",
+      "saved": "{{time}}に保存しました",
+      "failed": "保存できませんでした。数秒後に再試行します…",
+      "unsaved": "まだ保存されていません"
+    },
+    "conflict": "{{name}}さんが{{time}}にこの下書きを保存しました。変更を見るには再読み込みしてください。それ以降に入力した内容は保存されていません。",
+    "conflictSomeone": "ほかの人が{{time}}にこの下書きを保存しました。変更を見るには再読み込みしてください。それ以降に入力した内容は保存されていません。",
+    "upload": "ファイルをアップロード",
+    "uploading": "{{name}}をアップロード中…",
+    "uploadHint": "最大25 MB。誰かが開く前に、ファイルのマルウェアチェックを行います。",
+    "open": "開く",
+    "scan": {
+      "pending": "マルウェアをチェック中",
+      "clean": "チェック済み",
+      "malicious": "ブロック：マルウェアが見つかりました",
+      "failed": "チェックできませんでした"
+    },
+    "check": {
+      "run": "チェック",
+      "hint": "提出時に行うチェックを実行します",
+      "running": "チェック中…",
+      "passed": "問題は見つかりませんでした。このアイテムは提出できます。",
+      "errors": "提出前に修正：{{count}}件",
+      "warnings": "検討：{{count}}件（提出は妨げません）",
+      "close": "閉じる",
+      "stale": "このチェックの後に下書きが変更されました。一覧を更新するには、もう一度チェックしてください。",
+      "failed": "チェックを実行できませんでした。もう一度お試しください。",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "コメント（任意）",
+      "reason": "理由",
+      "submit": {
+        "button": "提出",
+        "title": "レビューに提出",
+        "text": "先にチェックが実行されます。提出すると、このバージョンはレビュー中ロックされます。",
+        "confirm": "提出",
+        "anyway": "このまま提出"
+      },
+      "withdraw": {
+        "button": "取り下げ",
+        "title": "レビューから取り下げる",
+        "text": "バージョンは変更できるよう下書きに戻ります。準備ができたらもう一度提出してください。",
+        "confirm": "取り下げ"
+      },
+      "reopen": {
+        "button": "再開",
+        "title": "このアイテムを再開",
+        "text": "承認済みバージョンをもとに新しい下書きが始まります。新しいものが承認されるまで、承認済みバージョンは記録に残ります。",
+        "confirm": "再開"
+      },
+      "block": {
+        "button": "ブロック中にする",
+        "title": "ブロック中にする",
+        "text": "プロジェクトの全員が分かるように、このアイテムを妨げているものを書いてください。",
+        "confirm": "ブロック中にする"
+      },
+      "approve": {
+        "button": "承認",
+        "title": "このバージョンを承認",
+        "text": "あなたの承認はこのバージョンとともに記録されます。すべてのステップで必要な承認がそろうと、アイテムが承認されます。",
+        "confirm": "承認"
+      },
+      "request_changes": {
+        "button": "変更を依頼",
+        "title": "変更を依頼",
+        "text": "アイテムは作成者に戻ります。何を変えるべきかを書いてください。次の提出後、すべてのステップがもう一度レビューします。",
+        "confirm": "変更を依頼"
+      },
+      "reject": {
+        "button": "却下",
+        "title": "このアイテムを却下",
+        "text": "却下は最終決定です。アイテムをもう一度提出することはできません。理由を書いてください。",
+        "confirm": "却下"
+      }
+    },
+    "blocked": {
+      "flag": "ブロック",
+      "reason": "ブロック中：{{reason}}",
+      "clear": "解除"
+    },
+    "versions": {
+      "title": "バージョン",
+      "compare": "バージョンを比較",
+      "compareTitle": "バージョンを比較",
+      "back": "アイテムに戻る",
+      "from": "古いバージョン",
+      "to": "新しいバージョン",
+      "onlyChanged": "変更された項目のみ",
+      "changed": "変更あり",
+      "changedCount": "変更された項目：{{count}}件"
+    },
+    "history": {
+      "title": "履歴",
+      "none": "ステータスの変更はまだありません。",
+      "someone": "誰か",
+      "submitted": "{{name}}さんがバージョン{{number}}を提出しました",
+      "withdrawn": "{{name}}さんがバージョン{{number}}のレビューを取り下げました",
+      "approved": "{{name}}さんがバージョン{{number}}を承認しました",
+      "changes_requested": "{{name}}さんがバージョン{{number}}の変更を依頼しました",
+      "rejected": "{{name}}さんがバージョン{{number}}を却下しました",
+      "reopened": "{{name}}さんがアイテムをバージョン{{number}}として再開しました",
+      "superseded": "バージョン{{number}}は、新しい承認済みバージョンに置き換えられました",
+      "blocked": "{{name}}さんがアイテムをブロック中にしました",
+      "unblocked": "{{name}}さんがブロックを解除しました"
+    },
+    "newMenu": "新しいアイテム",
+    "newStage": {
+      "business_request": "新しいビジネス要望",
+      "epic": "新しいエピック",
+      "feature": "新しいフィーチャー",
+      "functional_spec": "新しい機能仕様書",
+      "user_story": "新しいユーザーストーリー",
+      "ux_ui_design": "新しいUX/UIデザイン",
+      "technical_spec": "新しい技術仕様書",
+      "development_preparation": "新しい開発計画",
+      "test_strategy": "新しいテスト戦略",
+      "implementation": "新しい実装記録",
+      "qa_validation": "新しいQA検証",
+      "acceptance_release": "新しいリリース"
+    },
+    "start": {
+      "label": "このアイテムから開始",
+      "epic": "この要望から新しいエピック",
+      "feature": "このエピックから新しいフィーチャー",
+      "functional_spec": "このフィーチャーの新しい仕様書",
+      "user_story": "このフィーチャーの新しいユーザーストーリー",
+      "ux_ui_design": "このフィーチャーの新しいデザイン",
+      "technical_spec": "このフィーチャーの新しい技術仕様書",
+      "development_preparation": "このストーリーの新しい開発計画",
+      "test_strategy": "このフィーチャーの新しいテスト戦略",
+      "implementation": "この計画の新しい実装記録",
+      "qa_validation": "この戦略の新しいテスト実行"
+    },
+    "derived": {
+      "gone": "（選択肢から外れました）",
+      "other": "または別のものを入力",
+      "others": "その他（リストにないもの）",
+      "none": {
+        "epic_capabilities": "主な機能を見るには、先に承認済みの親エピックを選んでください。",
+        "spec_requirements": "親フィーチャーを対象とする承認済み仕様書がまだありません。",
+        "spec_use_cases": "親フィーチャーの承認済み仕様書に、まだユースケースがありません。",
+        "spec_actors": "親フィーチャーを対象とする承認済み仕様書がまだありません。",
+        "spec_rules": "親フィーチャーを対象とする承認済み仕様書がまだありません。",
+        "feature_stories": "承認済みユーザーストーリーを見るには、先に承認済みフィーチャーを選んでください。"
+      }
+    },
+    "statement": "{{persona}}として、{{need}}。{{benefit}}。",
+    "statementEmpty": "ストーリーを見るには「誰として」「したいこと」「その理由」に入力してください。",
+    "linkCheck": {
+      "column": "リンクの確認",
+      "check": "リンクを確認",
+      "checking": "チェック中…",
+      "ok": "応答あり",
+      "reasons": {
+        "NOT_HTTPS": "httpsリンクではありません",
+        "PRIVATE_ADDRESS": "公開アドレスではありません",
+        "NOT_FOUND": "アドレスが見つかりません",
+        "TIMEOUT": "5秒以内に応答なし",
+        "NO_ANSWER": "応答なし",
+        "HTTP": "エラー{{status}}で応答"
+      }
+    },
+    "releasedIn": "リリースされたバージョン"
+  },
+  "checks": {
+    "required": "必須：提出する前に入力してください。",
+    "business_request": {
+      "problem_too_short": "添付ファイルがなくてもレビュー担当者が理解できるよう、課題を50文字以上で説明してください。",
+      "business_owner_inactive": "ビジネス責任者はプロジェクトの有効なメンバーではなくなりました。別の人を選んでください。",
+      "no_measurable_outcome": "成功の指標がなく、望む成果にも数字がありません。成功をどう測るか、レビュー担当者から質問されるかもしれません。",
+      "date_soon": "希望日まで30日を切っています。"
+    },
+    "epic": {
+      "source_not_approved": "元になるビジネス要望はすべて承認済みである必要があります。",
+      "sponsor_is_owner": "スポンサーがエピックのオーナーになっています。既定ではスポンサーがエピックを承認するため、自分の作業を承認することになります。",
+      "measure_without_date": "日付のない成功の指標があります。",
+      "too_many_capabilities": "主な機能が10件を超えています。多くの場合、エピックを分割すべきです。"
+    },
+    "feature": {
+      "parent_not_approved": "親エピックは承認済みである必要があります。",
+      "blocking_question_open": "承認を妨げる質問が未解決です。先に回答するか完了にしてください。",
+      "no_business_analyst": "ビジネスアナリストが指定されていません。仕様書を書く人が必要になります。",
+      "size_xl": "フィーチャーのサイズがXLです。多くの場合、分割すべきです。"
+    },
+    "functional_spec": {
+      "feature_not_approved": "対象のフィーチャーはすべて承認済みである必要があります。",
+      "unknown_actor": "権限に、アクターの表にないアクターが指定されています。",
+      "blocking_question_open": "承認を妨げる質問が未解決です。先に回答するか完了にしてください。",
+      "personal_data_no_privacy": "個人データが挙げられていますが、プライバシーの要件がありません。レビュー担当者から質問されるかもしれません。",
+      "requirement_without_source": "出典のない要件があります。",
+      "use_case_unknown_actor": "ユースケースに、アクターの表にないアクターが指定されています。",
+      "use_case_incomplete": "目標、アクター、手順または結果のないユースケースがあります。"
+    },
+    "user_story": {
+      "parent_not_approved": "親フィーチャーは承認済みである必要があります。",
+      "requirement_not_in_spec": "親フィーチャーの承認済み仕様書からなくなった要件があります。選び直してください。",
+      "criterion_incomplete": "「前提」「操作」「結果」の3つがそろっていない受け入れ基準があります。",
+      "not_ready": "準備完了の定義に、チェックのない項目があります。",
+      "too_many_criteria": "受け入れ基準が8件を超えています。多くの場合、ストーリーを分割すべきです。",
+      "points_13": "13ポイントは1つのストーリーとしては大きめです。分割を検討してください。",
+      "use_case_not_in_spec": "親フィーチャーの承認済み仕様書からなくなったユースケースがあります。選び直してください。"
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "フィーチャーは承認済みである必要があります。",
+      "story_not_in_feature": "対象のストーリーに、このフィーチャーの承認済みストーリーではないものがあります。",
+      "story_without_screen": "対象のストーリーに画面のないものがあります。各ストーリーに少なくとも1つの画面を割り当ててください。",
+      "screen_story_not_covered": "画面が、対象のストーリーに含まれないストーリーを示しています。",
+      "link_not_https": "https:// で始まらないデザインのリンクがあります。",
+      "link_unreachable": "前回の確認で応答しなかったデザインのリンクがあります。レビュー担当者と共有されているか確認してください。",
+      "screen_without_story": "ストーリーを示していない画面があります。"
+    },
+    "technical_spec": {
+      "feature_not_approved": "フィーチャーは承認済みである必要があります。",
+      "spec_not_approved": "フィーチャーにはまだ承認済みの機能仕様書がないため、対象にする要件がありません。",
+      "requirement_without_component": "どのコンポーネントも対象にしていない機能要件があります。各要件に少なくとも1つのコンポーネントを割り当ててください。",
+      "requirement_not_in_spec": "承認済みの機能仕様書からなくなった要件を対象にしているコンポーネントがあります。",
+      "high_risk_no_mitigation": "影響の大きいリスクに軽減策がありません。",
+      "blocking_question_open": "承認を妨げる質問が未解決です。先に回答するか完了にしてください。",
+      "security_too_short": "セキュリティの項目が短すぎます（20語未満）。レビュー担当者からさらに求められるかもしれません。",
+      "interface_without_owner": "オーナーのいないインターフェースがあります。"
+    },
+    "development_preparation": {
+      "story_not_approved": "ユーザーストーリーは承認済みである必要があります。",
+      "tech_spec_not_approved": "ストーリーのフィーチャーにはまだ承認済みの技術仕様書がないため、計画するコンポーネントがありません。",
+      "task_estimate": "見積もりがない、または40時間を超えるタスクがあります。大きなタスクは分割してください。",
+      "component_not_in_spec": "承認済みの技術仕様書からなくなったコンポーネントを扱うタスクがあります。",
+      "done_unexplained": "完了の定義に、チェックも理由もない項目があります。",
+      "blocking_question_open": "承認を妨げる質問が未解決です。先に回答するか完了にしてください。",
+      "component_without_task": "技術仕様書のコンポーネントに、タスクのないものがあります。",
+      "branch_pattern": "ブランチ名が会社のパターンに合っていません。"
+    },
+    "test_strategy": {
+      "feature_not_approved": "フィーチャーは承認済みである必要があります。",
+      "no_approved_story": "フィーチャーには受け入れ基準のある承認済みユーザーストーリーがまだないため、テストするものがありません。",
+      "criterion_without_case": "承認済みストーリーの受け入れ基準に、テストケースのないものがあります。",
+      "criterion_not_offered": "承認済みストーリーからなくなった基準を参照するテストケースがあります。",
+      "criterion_other_story": "自分のストーリーとは別のストーリーの基準を参照するテストケースがあります。",
+      "case_incomplete": "手順または期待される結果のないテストケースがあります。",
+      "few_negative_cases": "異常系のケースがあるストーリーが半数未満です。",
+      "target_untested": "技術仕様書のパフォーマンス目標に、非機能テストのないものがあります。"
+    },
+    "implementation": {
+      "plan_not_approved": "開発計画は承認済みである必要があります。",
+      "no_merged_pull_request": "一覧のプルリクエストは、まだ1件もマージされていません。",
+      "pull_request_unlinked": "ストーリー、計画、この記録のいずれにもリンクされなくなったプルリクエストがあります。",
+      "task_not_done": "計画のタスクに、ボードで未完了なのに説明のないものがあります。",
+      "task_reason_missing": "未完了のタスクには理由が必要です。",
+      "done_unexplained": "完了の定義に、チェックも理由もない項目があります。",
+      "component_not_in_spec": "承認済みの技術仕様書からなくなったコンポーネントを挙げている変更点があります。",
+      "deviation_without_component": "技術仕様書からの変更点に、コンポーネントが書かれていないものがあります。",
+      "ci_not_passed": "一覧のマージ済みプルリクエストに、CIが失敗、実行中、または不明のものがあります。"
+    },
+    "qa_validation": {
+      "strategy_not_approved": "テスト戦略は承認済みである必要があります。",
+      "case_missing": "戦略のケースに、結果の行がないものがあります。",
+      "result_missing": "結果のないケースがあります。",
+      "case_not_in_strategy": "承認済みの戦略からなくなったケースを挙げている結果があります。",
+      "failed_without_defect": "不合格のケースに不具合が登録されていません。",
+      "defect_incomplete": "不具合にはタイトル、深刻度、ステータスが必要です。",
+      "ready_with_open_defect": "重大または重要な不具合が未解決なのに、推奨が「準備完了」になっています。",
+      "measure_missing": "戦略の非機能の測定項目に、結果のないものがあります。",
+      "many_not_run": "10%を超えるケースが実行されていません。",
+      "target_missed": "達成できなかった非機能の目標があります。"
+    },
+    "acceptance_release": {
+      "feature_not_ready": "選んだフィーチャーに、最新のQA検証が承認済みではなくなったものがあります。",
+      "acceptance_missing": "リリースのフィーチャーに、受け入れの行がないものがあります。",
+      "feature_not_accepted": "受け入れなかったフィーチャーが、まだリリースに含まれています。",
+      "feature_open_defect": "リリースのフィーチャーに、重大または重要な不具合が未解決のものがあります。",
+      "workaround_missing": "既知の問題には不具合と回避策が必要です。",
+      "checklist_unexplained": "本番公開チェックリストに、チェックも説明もない項目があります。",
+      "accepted_defect_not_listed": "これらのフィーチャーで受け入れた不具合に、既知の問題に挙がっていないものがあります。",
+      "story_without_implementation": "リリースに含まれるフィーチャーの承認済みストーリーに、承認済みの実装記録がないものがあります。",
+      "planned_soon": "予定日が今日または過去になっています。"
+    }
+  },
+  "comments": {
+    "count": "コメント{{count}}件、未解決{{open}}件",
+    "add": "コメント",
+    "addItem": "アイテム全体にコメント",
+    "itemTitle": "アイテム全体へのコメント",
+    "none": "コメントはまだありません。",
+    "reply": "返信",
+    "resolve": "解決済みにする",
+    "reopen": "再開",
+    "resolvedBy": "{{name}}さんが解決",
+    "hide": "コメントを隠す",
+    "label": "コメント内容",
+    "replyLabel": "返信内容",
+    "post": "投稿",
+    "mentionHint": "@と名前を入力すると、同僚にメンションできます。相手に通知が届きます。",
+    "mentionList": "メンションできる人",
+    "failed": "コメントを投稿できませんでした。入力内容は残っています。もう一度お試しください。"
+  },
+  "notifications": {
+    "title": "通知",
+    "open": "未読の通知{{count}}件",
+    "readAll": "すべて既読にする",
+    "none": "新しい通知はありません。",
+    "mention": "{{name}}さんが{{code}}であなたにメンションしました",
+    "review_requested": "{{name}}さんが{{code}}の承認を依頼しています",
+    "review_invited": "{{name}}さんが{{code}}のレビューに招待しています",
+    "review_reminder": "リマインダー：{{code}}があなたの承認を待っています",
+    "item_approved": "{{name}}さんが{{code}}を承認しました",
+    "item_changes_requested": "{{name}}さんが{{code}}の変更を依頼しました",
+    "item_rejected": "{{name}}さんが{{code}}を却下しました",
+    "settingsLink": "メールの設定",
+    "unread": "未読",
+    "ado_edit": "{{code}}が{{tool}}で変更されました",
+    "requirement_uncovered": "{{code}}に新しい要件が不足しています",
+    "criterion_changed": "{{code}}に見直すテストケースがあります",
+    "tool_approval_needed": "{{tool}}の再許可が必要"
+  },
+  "approvals": {
+    "askedTitle": "承認を依頼した相手",
+    "wouldAskTitle": "承認を依頼する相手",
+    "blocked": "このアイテムはまだ提出できません。承認できる人がいません。",
+    "needed": "必要な承認：{{count}}件",
+    "after": "前のステップの後",
+    "parallel": "前のステップと同時",
+    "standIn": "代理",
+    "nobody": "まだいません",
+    "namedPerson": "指名された人",
+    "ownWork": "自分の作業を自分で承認することはできません。アイテムのオーナーと、このバージョンを編集した人には依頼されません。",
+    "ask": "適切な人をプロジェクトに追加するよう、{{names}}さんに依頼してください。",
+    "askAdmin": "適切な人をプロジェクトに追加するよう、会社管理者に依頼してください。",
+    "gapsTitle": "このプロジェクトには、まだ承認できないアイテムがあります",
+    "gapsHint": "プロジェクト管理者は、これらのロールの人を追加できます。会社管理者は承認ルールを変更できます。",
+    "problems": {
+      "NOBODY": "このプロジェクトに{{role}}がいません。",
+      "NOBODYPerson": "承認ルールで指名された人が、このプロジェクトにいません。",
+      "ONLY_AUTHORS": "このプロジェクトの{{role}}は全員このバージョンを書いたか編集しており、代理もいません。",
+      "ONLY_AUTHORSPerson": "承認ルールで指名された人が、このバージョンを書いたか編集しています。",
+      "NOT_ENOUGH": "このステップには{{needed}}件の{{role}}の承認が必要ですが、承認できるのは{{found}}人だけです。",
+      "NOT_ENOUGHPerson": "このステップには{{needed}}件の承認が必要ですが、承認できるのは{{found}}人だけです。"
+    }
+  },
+  "rulesEditor": {
+    "title": "承認ルール",
+    "intro": "アイテムの種類ごとに、承認済みになるまでに誰の承認が必要かを決めます。変更は下書きとして保存され、公開した後の最初の提出から適用されます。すでにレビュー中のアイテムは、提出時のルールのままです。",
+    "inForce": "適用中のルール：バージョン{{version}}",
+    "draftBanner": "未公開の変更があります（下書きバージョン{{version}}）。公開するまで適用されません。",
+    "publishNote": "変更内容と理由",
+    "publishHint": "履歴に表示されます。例：「スポンサーもフィーチャーを承認する」。",
+    "publish": "公開",
+    "discard": "変更を破棄",
+    "published": "バージョン{{version}}が適用されました。",
+    "discarded": "未公開の変更を破棄しました。",
+    "saved": "下書きに保存しました。適用するには公開してください。",
+    "resetDone": "{{stage}}を下書きで既定に戻しました。適用するには公開してください。",
+    "stage": "ステージ",
+    "rule": "ルール",
+    "showing": "下書きを表示中",
+    "default": "既定",
+    "customised": "カスタマイズ済み",
+    "edit": "編集",
+    "reset": "既定に戻す",
+    "locked": {
+      "title": "固定ルール",
+      "hint": "すべての会社に共通で、プラットフォームに組み込まれています。オフにはできません。",
+      "ownWork": "自分の作業を自分で承認することはできません。アイテムのオーナーと、レビュー中のバージョンを編集した人には依頼されず、必要な人数にも数えられません。",
+      "oneApprover": "どのステージにも少なくとも1人の承認者が必要で、どのステップも少なくとも1人に依頼します。"
+    },
+    "editor": {
+      "title": "編集：{{stage}}",
+      "step": "ステップ{{n}}",
+      "kind": "誰に",
+      "kindRole": "ロール",
+      "kindPerson": "指名された人",
+      "role": "ロール",
+      "person": "ユーザー",
+      "howMany": "人数",
+      "atLeast": "そのうち一定数以上",
+      "everyone": "そのロールの全員",
+      "count": "承認の数",
+      "order": "順序",
+      "parallel": "前のステップと同時",
+      "after": "前のステップの承認後",
+      "standIn": "本人がアイテムを書いた場合の代理",
+      "standInNone": "なし",
+      "standInRole": "ロール：{{role}}",
+      "moveUp": "ステップを上へ移動",
+      "moveDown": "ステップを下へ移動",
+      "remove": "ステップを削除",
+      "addStep": "ステップを追加",
+      "reasonToReject": "却下には理由が必要",
+      "reasonForChanges": "変更の依頼には理由が必要",
+      "reasonToApprove": "承認には理由が必要",
+      "reviewDays": "リマインダーまでのレビュー営業日数",
+      "preview": "分かりやすく言うと",
+      "save": "下書きに保存",
+      "needOne": "どのステージにも少なくとも1つのステップが必要です。"
+    },
+    "try": {
+      "title": "試してみる",
+      "hint": "プロジェクトと作成者を選ぶと、公開する前に、誰にどの順番で依頼されるかを確認できます。",
+      "project": "プロジェクト",
+      "author": "作成者",
+      "rules": "ルール",
+      "rulesDraft": "下書き",
+      "rulesPublished": "適用中のルール",
+      "run": "試す",
+      "result": "バージョン{{version}}、プロジェクト：{{project}}、作成者：{{author}}",
+      "standIn": "代理",
+      "first": "最初",
+      "parallel": "同時",
+      "after": "次",
+      "ok": "承認できます",
+      "cannot": "このプロジェクトでは承認できません"
+    },
+    "history": {
+      "title": "履歴",
+      "version": "バージョン{{version}}",
+      "by": "{{date}}に{{name}}さんが公開",
+      "byUnknown": "{{date}}に公開",
+      "changed": "変更：{{stages}}",
+      "first": "最初のバージョン"
+    },
+    "sentence": {
+      "first": "{{stage}}：承認するのは{{who}}。",
+      "parallel": "同時に：{{who}}。",
+      "after": "次に：{{who}}。",
+      "standIn": "本人が書いた場合は、代わりに{{standIn}}が承認します。",
+      "count": "ロールが{{role}}の{{count}}人",
+      "everyone": "ロールが{{role}}の全員",
+      "someone": "退職した人",
+      "none": "{{stage}}：承認者がまだいません。"
+    },
+    "missing": "新規",
+    "missingBanner": "新しいステージには承認ルールがまだありません：{{stages}}。編集を始めると、下書きに既定のルールが入ります。使うには下書きを公開してください。",
+    "startDraft": "編集を始める"
+  },
+  "reviews": {
+    "title": "レビュー",
+    "yourTurn": "あなたの決定が必要です。",
+    "dueBy": "期限：{{date}}",
+    "overdue": "期限超過：{{date}}から",
+    "round": "バージョン{{version}}、提出{{round}}回目、承認ルールのバージョン{{rules}}",
+    "step": "ステップ{{n}}",
+    "progress": "承認：{{approved}}／{{needed}}",
+    "statuses": {
+      "waiting": "前のステップを待っています",
+      "pending": "依頼済み",
+      "approved": "承認済み",
+      "changes_requested": "変更を依頼",
+      "rejected": "却下",
+      "not_needed": "不要",
+      "cancelled": "取り下げ"
+    },
+    "reviewersTitle": "招待されたレビュー担当者",
+    "reviewersHint": "オーナーが意見を求めた同僚です。コメントはしますが、承認はしません。",
+    "noReviewers": "誰も招待されていません。",
+    "invitedBy": "{{name}}さんが招待",
+    "invite": "レビュー担当者を招待",
+    "inviteButton": "招待",
+    "mineTitle": "自分のレビュー待ち",
+    "asApprover": "承認する",
+    "asReviewer": "コメントする"
+  },
+  "emailSettings": {
+    "title": "メール通知",
+    "intro": "{{company}}の通知のうち、メールでも受け取るものを選んでください。通知メニューには常に表示されます。",
+    "saved": "保存しました。",
+    "kinds": {
+      "review_requested": "アイテムの承認を依頼された",
+      "review_reminder": "期限を過ぎたレビューのリマインダー",
+      "review_invited": "アイテムのレビューに招待された",
+      "item_approved": "自分が書いたアイテムが承認された",
+      "item_changes_requested": "自分が書いたアイテムの変更を依頼された",
+      "item_rejected": "自分が書いたアイテムが却下された",
+      "mention": "コメントでメンションされた",
+      "ado_edit": "自分がオーナーのアイテムがプロジェクトツールで変更された",
+      "requirement_uncovered": "新しく承認された要件が、自分がオーナーの技術仕様書、または自分の機能仕様書をもとにした技術仕様書で対象になっていない",
+      "criterion_changed": "ユーザーストーリーの変更により、自分がオーナーの戦略のテストケースが確認している受け入れ基準が変わった",
+      "tool_approval_needed": "プロジェクトツールの再許可が必要（会社管理者）"
+    }
+  },
+  "records": {
+    "title": "リスク、依存関係、決定",
+    "intro": "プロジェクトで共有されます。ここで登録したものは、このアイテムから作成したアイテムにも表示されます。",
+    "none": "リンクはまだありません。",
+    "inheritedTitle": "親アイテムから",
+    "via": "{{codes}}から",
+    "kinds": {
+      "risk": "リスク",
+      "dependency": "依存関係",
+      "decision": "決定"
+    },
+    "add": {
+      "risk": "リスクを追加",
+      "dependency": "依存関係を追加",
+      "decision": "決定を記録"
+    },
+    "linkExisting": "既存のものをリンク",
+    "chooseExisting": "このプロジェクトの記録を選んでください",
+    "link": "リンク",
+    "unlink": "リンクを解除",
+    "edit": "編集",
+    "close": "完了にする",
+    "reopen": "再開",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "statuses": {
+      "open": "オープン",
+      "closed": "完了"
+    },
+    "levels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "fields": {
+      "title": "タイトル",
+      "description": "説明",
+      "owner": "オーナー",
+      "likelihood": "可能性",
+      "impact": "影響",
+      "mitigation": "軽減策",
+      "dueDate": {
+        "dependency": "必要な期日",
+        "decision": "決定日",
+        "risk": "見直し日"
+      }
+    },
+    "riskLine": "可能性：{{likelihood}}、影響：{{impact}}",
+    "owner": "オーナー：{{name}}",
+    "due": {
+      "dependency": "必要な期日：{{date}}",
+      "decision": "決定日：{{date}}",
+      "risk": "見直し日：{{date}}"
+    },
+    "loadFailed": "リスク、依存関係、決定を読み込めませんでした。",
+    "mitigationLine": "軽減策：{{text}}"
+  },
+  "lifecycle": {
+    "business_request": "ビジネス要望",
+    "epic": "エピック",
+    "feature": "フィーチャー",
+    "functional_spec": "機能仕様書",
+    "user_story": "ユーザーストーリー",
+    "ux_ui_design": "UX/UIデザイン",
+    "technical_spec": "技術仕様書",
+    "development_preparation": "開発準備",
+    "test_strategy": "テスト戦略とテストケース",
+    "implementation": "実装",
+    "qa_validation": "QA検証",
+    "acceptance_release": "受け入れとリリース"
+  },
+  "dashboard": {
+    "title": "プロジェクトの状況",
+    "totals": {
+      "items": "アイテム",
+      "inReview": "レビュー中",
+      "approved": "承認済み",
+      "blocked": "ブロック中",
+      "overdueReviews": "期限超過のレビュー",
+      "syncFailures": "同期の失敗",
+      "featuresReleased": "リリース済みフィーチャー",
+      "featuresInNoRelease": "リリース未定のフィーチャー",
+      "inTool": "{{tool}}にあるもの"
+    },
+    "navigator": {
+      "title": "12のステージ",
+      "later": "今後のリリース",
+      "none": "まだありません",
+      "approved": "承認済み：{{approved}}／{{total}}",
+      "filledIn": "入力済み：{{count}}／{{total}}",
+      "open": "進行中：{{count}}件",
+      "blocked": "ブロック中：{{count}}件",
+      "done": "ステージ完了"
+    },
+    "blocked": {
+      "title": "ブロック中",
+      "reason": "理由：{{reason}}",
+      "none": "ブロック中のものはありません。"
+    },
+    "overdue": {
+      "title": "期限超過のレビュー",
+      "line": "{{name}}、期限：{{date}}",
+      "none": "期限超過のレビューはありません。"
+    },
+    "recent": {
+      "title": "最近の変更",
+      "none": "変更はまだありません。"
+    },
+    "board": "{{tool}}のボード上",
+    "connections": {
+      "title": "接続済みツール",
+      "github": "GitHub",
+      "disconnected": "切断済み",
+      "lastRead": "ボードの読み込み：{{when}}",
+      "published": "公開済みの文書：{{count}}件",
+      "toMerge": "マージ待ちのプルリクエスト：{{count}}件",
+      "code": "コード：オープンのプルリクエスト{{open}}件、マージ済み{{merged}}件、ブランチ{{branches}}件",
+      "sync": "同期の状態",
+      "failed": "同期の失敗{{count}}件：原因を見る",
+      "healthy": "すべての同期が正常です。",
+      "waiting": "待機中：{{count}}件",
+      "lastOk": "最後の成功：{{when}}",
+      "file": "GitHubのファイル",
+      "toolItems": "{{tool}}にあるアイテム：{{count}}件"
+    },
+    "withoutDesign": {
+      "title": "承認済みデザインのない承認済みストーリー（{{count}}）",
+      "feature": "フィーチャー{{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "テストケースで確認されていない受け入れ基準（{{count}}）"
+    },
+    "requirementsWithoutComponent": {
+      "title": "コンポーネントの対象になっていない承認済み要件（{{count}}）"
+    },
+    "openDefects": {
+      "title": "未解決の不具合（{{count}}）",
+      "counts": "重大{{critical}}件、重要{{major}}件、軽微{{minor}}件"
+    },
+    "releases": {
+      "title": "リリース",
+      "items": "アイテム{{count}}件、承認日：{{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "承認済みの実装記録がない承認済みストーリー（{{count}}）"
+    },
+    "casesWithoutResult": {
+      "title": "最新のテスト実行で結果のないテストケース（{{count}}）"
+    },
+    "featuresInNoRelease": {
+      "title": "まだどのリリースにも入っていない承認済みフィーチャー（{{count}}）"
+    }
+  },
+  "work": {
+    "title": "自分の作業",
+    "intro": "この会社での自分の下書き、レビュー待ち、メンションです。期限の近いものから表示します。",
+    "none": "あなたを待っているものはありません。お疲れさまでした。",
+    "counts": "レビュー{{reviews}}件、下書き{{drafts}}件、メンション{{mentions}}件",
+    "types": {
+      "approve": "承認する",
+      "review": "レビューする",
+      "draft": "下書き",
+      "rework": "変更を依頼",
+      "mention": "メンション"
+    },
+    "mentionedBy": "{{name}}さんがあなたにメンションしました",
+    "dueBy": "期限：{{date}}",
+    "overdue": "期限超過：{{date}}から"
+  },
+  "search": {
+    "title": "検索",
+    "words": "タイトルの語句またはコード",
+    "wordsHint": "例：「口座開設」「FE-0003」",
+    "project": "プロジェクト",
+    "type": "種類",
+    "status": "ステータス",
+    "owner": "オーナー",
+    "ownerHint": "ほかの人を選ぶには、プロジェクトを選んでください",
+    "anyone": "全員",
+    "me": "自分",
+    "tag": "タグ",
+    "blocked": "ブロック中のみ",
+    "all": "すべて",
+    "go": "検索",
+    "clear": "クリア",
+    "count": "{{count}}件のアイテムが見つかりました",
+    "pages": "結果のページ",
+    "previous": "前へ",
+    "next": "次へ",
+    "pageOf": "{{page}}／{{pages}}ページ",
+    "pageSize": "1ページあたり"
+  },
+  "trace": {
+    "title": "トレーサビリティ",
+    "up": "どこから来たか",
+    "down": "何につながったか",
+    "noUp": "上位はありません。このアイテムが起点です。",
+    "noDown": "下位はまだありません。",
+    "uncovered": {
+      "title": "ユーザーストーリーがまだない要件：{{count}}件",
+      "hint": "それぞれについてストーリーを書くか、不要になった要件を削除してください。"
+    },
+    "uncoveredUseCases": {
+      "title": "ユーザーストーリーがまだないユースケース：{{count}}件",
+      "hint": "それぞれについてストーリーを書くか、不要になったユースケースを削除してください。"
+    },
+    "links": {
+      "title": "その他のリンク",
+      "none": "その他のリンクはありません。",
+      "start": "リンクを追加",
+      "type": "リンク",
+      "item": "アイテム",
+      "add": "追加",
+      "remove": "削除"
+    },
+    "types": {
+      "relates_to": {
+        "out": "関連する",
+        "in": "関連する"
+      },
+      "depends_on": {
+        "out": "依存先",
+        "in": "依存元"
+      },
+      "duplicates": {
+        "out": "重複先",
+        "in": "重複元"
+      },
+      "replaces": {
+        "out": "置き換え対象",
+        "in": "置き換え後"
+      }
+    },
+    "code": {
+      "title": "コード",
+      "none": "このアイテムにリンクされたコードはありません。",
+      "pull": "PR #{{number}}",
+      "branch": "ブランチ"
+    },
+    "designs": {
+      "title": "画面とデザインファイル",
+      "none": "このストーリーを対象とするデザインはまだありません。",
+      "noScreen": "このストーリーを示す画面はまだありません。",
+      "file": "デザインファイル"
+    },
+    "withoutDesign": {
+      "title": "承認済みデザインがまだない承認済みストーリー：{{count}}件",
+      "hint": "UX/UIデザイナーがこのフィーチャーからデザインを始め、対象にできます。"
+    },
+    "coverage": {
+      "title": "要件のカバレッジ",
+      "requirement": "要件",
+      "components": "対象にしているコンポーネント",
+      "none": "コンポーネントはまだありません"
+    },
+    "notCovered": {
+      "title": "コンポーネントの対象になっていない承認済み要件：{{count}}件",
+      "hint": "コンポーネントを追加するか、既存のコンポーネントでこれらの要件を選び、新しいバージョンを提出してください。"
+    },
+    "testCoverage": {
+      "title": "テストのカバレッジ",
+      "criterion": "受け入れ基準",
+      "cases": "確認しているテストケース",
+      "none": "テストケースはまだありません",
+      "toReview": "見直しが必要",
+      "dropped": "承認済みストーリーにはもうありません"
+    },
+    "casesToReview": {
+      "title": "見直すテストケース：{{count}}件",
+      "hint": "ストーリーの承認済みバージョンで、これらのケースが確認する基準が変更または削除されました。ケースを更新し、この戦略の新しいバージョンを提出してください。"
+    },
+    "parts": {
+      "screens": "画面：{{count}}",
+      "components": "コンポーネント：{{count}}",
+      "tasks": "タスク：{{count}}",
+      "test_cases": "テストケース：{{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "テストケースで確認されていない受け入れ基準：{{count}}件",
+      "hint": "このフィーチャーのテスト戦略に、これらのテストケースを追加してください。"
+    },
+    "requirementsWithoutComponent": {
+      "title": "コンポーネントの対象になっていない承認済み要件：{{count}}件",
+      "hint": "このフィーチャーの技術仕様書で、これらをコンポーネントの対象にしてください。"
+    },
+    "implementations": {
+      "title": "実装",
+      "plan": "{{code}}から",
+      "noPull": "プルリクエストはまだ挙げられていません。",
+      "none": "このストーリーの実装記録はまだありません。"
+    },
+    "openDefects": {
+      "title": "未解決の不具合（{{count}}）"
+    },
+    "storiesWithoutImplementation": {
+      "title": "承認済みの実装記録がない承認済みストーリー：{{count}}件",
+      "hint": "開発者が、ストーリーの承認済み開発計画から作業を記録します。"
+    },
+    "casesWithoutResult": {
+      "title": "最新のテスト実行で結果のないテストケース：{{count}}件",
+      "hint": "QAがテスト実行で結果を入力します。"
+    },
+    "inNoRelease": "このフィーチャーを含む承認済みリリースはまだありません。"
+  },
+  "exports": {
+    "button": "エクスポート",
+    "titleItem": "{{code}}をMarkdownでエクスポート",
+    "titleStage": "ステージ全体をMarkdownでエクスポート",
+    "intro": "ファイルには、プロジェクト、アイテム、バージョン、言語、日付、承認状況が記載されます。エクスポートはすべて保管され、同じ内容のままもう一度ダウンロードできます。",
+    "stage": "ステージ",
+    "language": "文書の言語",
+    "languageAuto": "自動",
+    "languageProject": "プロジェクトの言語（{{language}}）",
+    "languageHint": "自動：プロジェクトの言語、あなたの言語、会社の言語、英語の順に使います。",
+    "approvedOnly": "承認済みバージョンのみ",
+    "download": "エクスポートしてダウンロード",
+    "working": "エクスポート中…",
+    "earlier": "以前のエクスポート",
+    "none": "エクスポートはまだありません。",
+    "again": "もう一度ダウンロード",
+    "template": "テンプレート{{version}}"
+  },
+  "help": {
+    "title": "ヘルプ",
+    "nav": "ヘルプ",
+    "intro": "プラットフォームの仕組み、各ステージで求められること、誰が何をするかを説明します。各フォームでも、すべての項目の横にヘルプが、入力する項目には例が表示されます。",
+    "lifecycleTitle": "12のステージ",
+    "lifecycle": "作業は、ビジネス要望からエピック、フィーチャー、機能仕様書、ユーザーストーリーへと進みます。次に、フィーチャーごとにUX/UIデザイン、技術仕様書、テスト戦略を、ユーザーストーリーごとに開発計画を作ります。承認済みの計画には実装記録、承認済みのテスト戦略にはテスト実行（QA検証）が続き、テスト実行が承認されたフィーチャーはまとめてリリースされます。各アイテムには独自のフォーム、バージョン、レビュー、承認があります。アイテムは、承認済みの親からのみ始められます。",
+    "guideTitle": "ガイド：{{stage}}",
+    "purpose": "これは何か",
+    "writer": "誰が書くか",
+    "approver": "誰が承認するか",
+    "tips": "ヒント",
+    "next": "次のステップ",
+    "showGuide": "このステージのガイドを表示",
+    "hideGuide": "ガイドを隠す",
+    "example": "例",
+    "showExample": "例を表示",
+    "exampleFor": "{{field}}の例",
+    "rolesTitle": "ロール",
+    "statusesTitle": "ステータス",
+    "statuses": {
+      "draft": "作成中です。変更できるのはオーナーと共同編集者だけです。",
+      "in_review": "提出済み：承認者とレビュー担当者が確認しています。変更できません。",
+      "changes_requested": "承認者が変更を依頼しました。オーナーが編集して、もう一度提出します。",
+      "approved": "合意済みでロックされています。新しいバージョンを作るには再開してください。",
+      "rejected": "最終的に却下されました。",
+      "superseded": "新しい承認済みバージョンに置き換えられた、以前の承認済みバージョンです。"
+    },
+    "faqTitle": "よくある質問",
+    "faq": {
+      "q1": "ページを閉じると、作業内容は失われますか？",
+      "a1": "いいえ。入力を止めると、少し後に下書きが自動で保存されます。ページに「保存しました」と表示されます。",
+      "q2": "なぜ自分のアイテムを承認できないのですか？",
+      "a2": "自分が書いたり編集したりした作業は、誰も承認できません。必要な場合は、プラットフォームが代理の承認者に依頼します。",
+      "q3": "提出時には何がチェックされますか？",
+      "a3": "必須項目とステージごとのチェックです。エラーは修正が必要です。警告は「このまま提出」で受け入れられます。",
+      "q4": "承認済みのものを変更するにはどうすればよいですか？",
+      "a4": "オーナーが再開します。新しい下書きバージョンが作られ、承認済みのものは記録に残ります。",
+      "q5": "フランス語で書いて英語で共有できますか？",
+      "a5": "各アイテムには、書かれた言語が記録されます。エクスポートでは、選んだ言語で見出しが表示されます。本文は翻訳されません。",
+      "q6": "会社のデータは誰が見られますか？",
+      "a6": "会社の人だけが、所属するプロジェクトのデータを見られます。プラットフォームのサポートは、期間限定の閲覧専用アクセスでのみ見ることができ、それは監査ログに記録されます。"
+    },
+    "tools": {
+      "title": "接続済みツール",
+      "intro": "AIアシスタント、チームが作業を計画するプロジェクトツール、文書とコードのためのGitHubです。会社では会社管理者が、プロジェクトではプロジェクト管理者がそれぞれをオンにします。",
+      "ai": {
+        "title": "AIアシスタント",
+        "p1": "アシスタントは、項目の文章を提案し、書いた内容を改善または補完し、翻訳し、不足、あいまいさ、矛盾を指摘します。フォームを勝手に変えることはありません。提案ごとに、受け入れる、編集する、却下するをあなたが決めます。",
+        "p2": "読むのは、あなたが読めるものだけです：アイテム、その承認済みの親、プロジェクトのナレッジセンター。",
+        "p3": "すべてのリクエストが記録され（誰が、いつ、どのプロンプトのバージョンで、費用）、会社には月間の利用上限があります。上限に達すると、翌月になるか管理者が引き上げるまで、アシスタントは停止します。",
+        "p4": "管理者は、会社全体または1つのプロジェクトでアシスタントをオフにできます。",
+        "p5": "例：フィーチャーで受け入れ基準を依頼します。アシスタントが「有効な身分証を持つお客様がいる前提で、それをスキャンすると、項目が入力される」と提案します。あなたはそのまま使うか、書き直すか、破棄します。"
+      },
+      "projectTool": {
+        "title": "プロジェクトツール：共通点",
+        "p1": "会社はAzure DevOps、Jira Cloud、GitHub Issuesに接続できます。各プロジェクトはそのうちの1つに送信します。設定方法：会社管理者が会社の設定でツールを接続し、プロジェクト管理者が「プロジェクトツール」ページでそれを選び、アイテムの送信先を指定します。",
+        "p2": "送信されるもの：承認済みのエピック、フィーチャー、ユーザーストーリー、承認済み開発計画のタスク、QAの不具合。ストーリーのチケットには、対象の要件とユースケースも表示されます。下書きは送信されません。",
+        "p3": "数分ごとに戻ってくるもの：状態、担当者、ツールにある場合はスプリントと作業量。アイテムとダッシュボードに表示されます。",
+        "p4": "誰かがツールで承認済みの文章を変更すると、アイテムのオーナーに提案が届きます。承認が必要な新しいバージョンとして取り込むか、承認済みの文章を維持します。維持した場合は、その文章がもう一度送信されます。",
+        "p5": "プロジェクトを対応付ける前に承認されたアイテムは、自動では送信されません。プロジェクト管理者が同期状況のページでプレビューして送信します。チームがすでに持っているチケットは、新しく作る代わりにアイテムへリンクできます。",
+        "p6": "送信に失敗すると、同期状況のページに原因と直し方が表示され、プロジェクト管理者には「再試行」ボタンが表示されます。ツールが混み合っている場合は、プラットフォームが自動で再試行します。",
+        "p7": "ツールを切断したり別のツールに変えたりしても、そこにあるものは削除されません。チケットは残りますが、更新されなくなります。"
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "接続：会社管理者が会社の設定で、組織のアドレスとプラットフォーム用に作ったサインイン情報を入力し、テストします。シークレットはキーコンテナーに保管され、再び表示されることはありません。",
+        "p2": "対応付け：Azure DevOpsのプロジェクト、エリア、各ステージの作業項目の種類を選びます。AgileとScrumのプロセスでは、あらかじめ入力されています。",
+        "p3": "承認済みのアイテムは、親の作業項目の下に作業項目として作られます。新しく承認されると、同じ作業項目が更新されます。計画のタスクはストーリーの下のTasksに、QAの不具合はBugsになります。",
+        "p4": "承認済みの内容（タイトル、説明、受け入れ基準、優先度）はプラットフォームが管理します。作業（ボードの状態、スプリント、担当者、作業量）はAzure DevOpsが管理します。",
+        "p5": "取りやめたタスクや不具合はAzure DevOpsで印が付けられ、削除されることはありません。",
+        "p6": "例：フィーチャー「身分証のスキャン」が承認され、作業項目1234になります。チームがスプリント12でActiveに移すと、アイテムのページに「Active、スプリント12」と表示されます。"
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "接続：会社管理者が会社の設定で「Jiraに接続」を押し、Atlassianのページでプラットフォームを許可します。ここでパスワードを入力することはありません。専用に作ったJiraアカウントを使ってください。プラットフォームがJiraでできることは、そのアカウントと同じです。",
+        "p2": "対応付け：Jiraのプロジェクトを選びます。フィーチャーはJiraのEpicに、ユーザーストーリーはその下のStoryになります。プラットフォームのエピックは、フィーチャーに付くラベルになります。JiraにEpicより上の階層がある場合は、独立した課題になります。",
+        "p3": "計画のタスクは、ストーリーのサブタスクになります。Jiraではバグがストーリーと同じ階層に置かれるため、QAの不具合はストーリーにリンクされたバグになります。受け入れ基準は説明欄に入ります。",
+        "p4": "プラットフォームが入力できない項目をJiraが必須にしている場合、対応付けのページに表示されます。Jiraの管理者が任意にするか、既定値を設定します。",
+        "p5": "Jiraが再許可を求めると、会社管理者に通知が届きます。会社の設定でもう一度許可すると、待っていたものが送信されます。",
+        "p6": "例：フィーチャー「身分証のスキャン」はJiraのEpic MOB-12に、そのストーリー「身分証をアップロードする」はその下のStory MOB-13になります。チームがMOB-13をDoneに移すと、ここでもストーリーがDoneと表示されます。"
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "接続：先に会社がGitHubに接続します。次に、GitHub組織のオーナーがGitHubで追加の権限を承諾し、会社管理者が会社の設定で「確認してオンにする」を押します。文書の公開は、これがなくても使えます。",
+        "p2": "対応付け：会社が許可したリポジトリの1つと、使う場合はプロジェクトボードを選びます。公開リポジトリのIssueは、インターネット上の誰でも読めます。非公開のリポジトリを使ってください。",
+        "p3": "承認済みのアイテムはIssueになり、親のサブIssueとしてリンクされます。組織のIssueタイプが付き、ない場合はラベルが付きます。優先度と受け入れ基準は本文に入ります。",
+        "p4": "計画のタスクとQAの不具合は、ストーリーのサブIssueになります。計画から外したタスクは「予定なし」としてクローズされ、削除されることはありません。",
+        "p5": "アイテムにはボードのステータスが表示され、ボードがない場合は「オープン」または「完了」と表示されます。「コード」パネルには、Issueにリンクされたプルリクエストも表示されます。",
+        "p6": "例：ストーリー「身分証をアップロードする」は、ボードのIssue 57になります。開発者がプルリクエストに「Closes #57」と書くと、ストーリーの「コード」パネルに表示され、マージされるとIssueがクローズされます。"
+      },
+      "github": {
+        "title": "GitHub：文書とコード",
+        "p1": "承認された各バージョンは、プロジェクトのリポジトリにMarkdownファイルとして書き込まれます。1アイテムにつき1ファイルで、会社の選択に応じてプルリクエスト経由か直接書き込みます。以前のバージョンはGitの履歴に残ります。",
+        "p2": "必要に応じて、AIのマスタープロンプトとコーディングツール用ファイル（GitHub Copilot用）も公開されます。",
+        "p3": "feature/us-0012-sign-in のようにアイテムのコードを含むブランチとプルリクエストは、そのアイテムにリンクされます。アイテムとトレーサビリティの画面に、各プルリクエストがオープン、マージ済み、クローズのどれかが表示されます。",
+        "p4": "開発者は、アドレスを貼り付けてプルリクエストをリンクしたり、誤ったリンクを削除したりすることもできます。",
+        "p5": "例：開発者がプルリクエスト「FE-0001: card limits screen」を開きます。数分後、FE-0001に「オープン」と表示されます。マージされると「マージ済み」と表示されます。"
+      }
+    },
+    "link": "ヘルプ",
+    "linkLabel": "{{topic}}のヘルプ"
+  },
+  "ai": {
+    "title": "AIヘルプ",
+    "intro": "AIは、下書き、改善、チェック、翻訳を提案できます。提案には必ずAIの印が付き、何を残すかは人だけが決めます。オンにするまでAIはオフです。",
+    "notConfigured": "このプラットフォームにはまだAIプロバイダーが設定されていないため、AIはオフのままです。プロバイダーはプラットフォームチームが設定します。",
+    "provider": "プロバイダー",
+    "region": "データの処理場所",
+    "dataTerms": "データ条件",
+    "dataTermsLink": "データ条件を読む（バージョン{{version}}）",
+    "dataTermsVersion": "バージョン{{version}}",
+    "status": "ステータス",
+    "on": "オン",
+    "off": "オフ",
+    "acceptedOn": "（データ条件バージョン{{version}}に{{date}}に同意）",
+    "termsChanged": "プロバイダーのデータ条件が変わりました。AIをオンのままにするには、読んで新しいバージョンに同意してください。",
+    "termsRead": "{{provider}}のデータ条件（バージョン{{version}}）を読みました。誰かがAIヘルプを依頼したときに、アイテムの文章がこのプロバイダーに送信されることに同意します。",
+    "switchOn": "AIをオンにする",
+    "switchOff": "AIをオフにする",
+    "switchedOn": "会社のAIはオンです。",
+    "switchedOff": "会社のAIはオフです。",
+    "test": "接続をテスト",
+    "testHint": "テストでは、会社のデータを含まない短い確認メッセージを送信します。",
+    "testOk": "AIプロバイダーが応答しました。",
+    "testEmpty": "AIプロバイダーは応答しましたが、使える内容がありませんでした。プラットフォームチームに設定の確認を依頼してください。",
+    "projectSwitch": "このプロジェクトでAIヘルプを許可する",
+    "projectHintOn": "会社のAIはオンです。このプロジェクトで使わない場合はチェックを外してください。",
+    "projectHintOff": "会社のAIがオフのため、会社管理者が設定でオンにするまで、この設定は効果がありません。",
+    "projectSaved": "保存しました。",
+    "budgetTitle": "月間予算",
+    "budgetIntro": "AIは会社の月間上限まで使えます。80 %で利用者に警告が表示され、100 %に達すると、来月1日になるか上限を引き上げるまでAIが一時停止します。",
+    "spent": "今月：{{spent}}／{{limit}}",
+    "nearLimit": "会社は今月のAI予算の80 %以上を使いました。",
+    "paused": "今月のAI予算を使い切ったため、AIは一時停止しています。今すぐ再開するには上限を引き上げてください。",
+    "limit": "月間上限",
+    "limitHint": "ユーロで入力します。0にするとAIが一時停止します。",
+    "limitInvalid": "0以上の金額を入力してください。",
+    "limitSaved": "上限を保存しました。",
+    "reportLink": "誰が何にAIを使ったかを見る",
+    "reportTitle": "AIの利用状況",
+    "backToSettings": "会社の設定",
+    "month": "月",
+    "requests": "リクエスト",
+    "cost": "費用",
+    "tokens": "トークン",
+    "noRequests": "今月のAIリクエストはありません。",
+    "byPerson": "人別",
+    "byProject": "プロジェクト別",
+    "byPurpose": "目的別",
+    "requestList": "リクエスト",
+    "person": "ユーザー",
+    "project": "プロジェクト",
+    "item": "アイテム",
+    "purpose": "目的",
+    "prompt": "プロンプト",
+    "model": "プロバイダーとモデル",
+    "when": "日時",
+    "outcome": "結果",
+    "formerMember": "元メンバー",
+    "noProject": "プロジェクトなし（会社の設定）",
+    "purposes": {
+      "connection_test": "接続テスト",
+      "blind_test": "プロバイダーのブラインドテスト",
+      "explain": "ステージまたは項目の説明",
+      "draft": "下書き",
+      "improve": "文章の改善",
+      "quality_review": "品質チェック",
+      "complete": "基準と質問の提案",
+      "compare_parent": "親との比較",
+      "summarise_comments": "コメントの要約",
+      "explain_checks": "チェック結果の説明",
+      "translate": "翻訳",
+      "propose_test_cases": "テストケースの提案"
+    },
+    "outcomes": {
+      "ok": "回答済み",
+      "refused": "プロバイダーが拒否",
+      "truncated": "途中で終了",
+      "failed": "失敗"
+    },
+    "style": {
+      "title": "文体",
+      "intro": "AIの下書きと書き直しはこの文体に従います。用語集の用語は書かれたとおりに保たれます。",
+      "tone": "調子",
+      "tones": {
+        "plain": "平易で率直",
+        "formal": "改まった",
+        "friendly": "親しみやすい"
+      },
+      "detail": "詳しさ",
+      "details": {
+        "brief": "簡潔",
+        "standard": "標準",
+        "detailed": "詳細"
+      },
+      "glossary": "用語集",
+      "glossaryHint": "会社の用語とその意味（最大100件）。",
+      "term": "用語",
+      "meaning": "意味（任意）",
+      "addTerm": "用語を追加",
+      "removeTerm": "{{term}}を削除",
+      "save": "文体を保存",
+      "saved": "文体を保存しました。",
+      "duplicate": "各用語は1回だけ登録できます。",
+      "noTerms": "用語はまだありません。",
+      "translation": "承認済みの訳語（任意）"
+    }
+  },
+  "aiHelp": {
+    "title": "AIヘルプ",
+    "badge": "AI",
+    "intro": "AIが提案し、あなたが決めます。提案を受け入れるまでフォームは何も変わらず、受け入れる前に編集もできます。",
+    "working": "処理中…",
+    "close": "閉じる",
+    "paused": "AIヘルプは一時停止中です。今月のAI予算を使い切りました。会社管理者が設定で上限を引き上げられます。",
+    "explain": {
+      "title": "ここに何が必要かを聞く",
+      "about": "対象",
+      "wholeStage": "{{stage}}全体",
+      "question": "質問（任意）",
+      "button": "聞く",
+      "source": "ナレッジセンターのガイドより"
+    },
+    "draft": {
+      "title": "AIで下書き",
+      "what": "下書きする対象",
+      "allEmpty": "空のテキスト項目すべて（{{count}}件）",
+      "hint": "承認済みの親アイテムと、これまでに書いた内容だけを使います。",
+      "button": "下書きする"
+    },
+    "improve": {
+      "title": "文章を改善",
+      "field": "項目",
+      "mode": "どう直すか",
+      "noText": "先に文章を書いてください",
+      "button": "改善する"
+    },
+    "modes": {
+      "clearer": "より分かりやすく",
+      "shorter": "より短く",
+      "more_precise": "より具体的に"
+    },
+    "suggestion": {
+      "label": "AIの提案",
+      "draft": "下書きの提案",
+      "improve": "書き直しの提案：{{mode}}",
+      "sources": "出典：",
+      "ownText": "自分の文章",
+      "check": "AIが書いた文章です。使う前に出典と照らし合わせてください。",
+      "now": "現在",
+      "suggested": "提案",
+      "empty": "空",
+      "edit": "提案された文章（編集できます）",
+      "editLines": "1行に1件（編集できます）",
+      "nothing": "この資料からAIが提案できるものはありませんでした。未解決の質問を確認してください。",
+      "openQuestions": "AIからの未解決の質問",
+      "reject": "却下",
+      "again": "もう一度依頼",
+      "acceptSelected": "選んだものを受け入れる（{{count}}件）",
+      "acceptAll": "すべて受け入れる",
+      "accept": "受け入れる",
+      "complete": "追加の提案",
+      "translate": "翻訳：{{to}}",
+      "test_cases": "テストケースの提案"
+    },
+    "check": {
+      "title": "AIでチェック",
+      "review": "品質をチェック",
+      "complete": "基準と質問を提案",
+      "compare": "親と比較",
+      "summary": "コメントを要約"
+    },
+    "findings": {
+      "title": "品質の指摘（{{count}}件）",
+      "none": "AIからの指摘はありません。",
+      "wholeItem": "アイテム全体",
+      "fix": "直し方：{{fix}}",
+      "reason": "対応不要とする理由",
+      "confirm": "対応不要にする",
+      "dismiss": "対応不要にする…",
+      "kinds": {
+        "missing": "不足",
+        "vague": "あいまい",
+        "contradictory": "矛盾",
+        "duplicate": "重複",
+        "glossary": "用語集"
+      }
+    },
+    "compare": {
+      "title": "承認済みの親アイテムとの比較",
+      "notCovered": "親にあり、ここにないもの",
+      "notInParent": "ここにあり、親にないもの",
+      "nothing": "何も見つかりませんでした。",
+      "decide": "違いがあっても正しい場合があります。判断するのはレビュー担当者です。"
+    },
+    "summary": {
+      "title": "未解決のコメントが求めていること（コメント{{count}}件）",
+      "comment": "コメント{{n}}",
+      "unchanged": "コメント自体は変わりません。"
+    },
+    "plain": {
+      "button": "分かりやすく説明"
+    },
+    "translate": {
+      "title": "翻訳",
+      "into": "翻訳先の言語",
+      "hint": "訳文を使うと決めるまで、元の文章は変わりません。",
+      "button": "翻訳",
+      "titleField": "タイトル",
+      "check": "AIが翻訳しました。使う前に意味を確認してください。アイテム全体の言語が変わります。",
+      "terms": "承認済みの訳語がない用語：人が決める必要があります",
+      "use": "この訳文を使う",
+      "newVersion": "新しい下書きバージョンとして保存",
+      "reopenComment": "AI翻訳を保存するために再開しました。",
+      "notTranslated": "次の項目は使えない形で返ってきたため、元の文章のままです。自分で翻訳するか、もう一度依頼してください："
+    },
+    "cases": {
+      "title": "テストケースを提案",
+      "story": "どの基準をもとにするか",
+      "allStories": "フィーチャーの承認済みストーリーすべて",
+      "hint": "AIが、承認済みストーリーの受け入れ基準に対するケースを書きます。ケースにチェックを入れて追加するまで、何も追加されません。",
+      "button": "ケースを提案",
+      "pick": "追加するケースにチェックを入れてください",
+      "priority": "優先度{{n}}",
+      "expected": "期待される結果：{{text}}",
+      "add": "選んだケースを追加（{{count}}件）"
+    },
+    "releaseNotes": {
+      "title": "リリースノート",
+      "hint": "AIが、選んだフィーチャーの承認済みストーリー、実装記録、テスト実行をもとにノートを下書きします。受け入れるまで何も変わりません。",
+      "button": "リリースノートを下書き"
+    },
+    "runSummary": {
+      "button": "このテスト実行を要約",
+      "title": "テスト実行の要約",
+      "failed": "不合格だったもの",
+      "atRisk": "リスクのあるストーリー",
+      "retest": "再テストすべきもの",
+      "unchanged": "この要約で結果が変わることはありません。頼りにする前に、実行内容と照らし合わせてください。"
+    }
+  },
+  "handoff": {
+    "button": "引き継ぎパッケージ",
+    "title": "{{code}}の引き継ぎパッケージ",
+    "intro": "承認済みの概要、背景、要件、データ項目、受け入れ基準、未解決の質問をまとめた1つのMarkdownファイルです。コーディングエージェントまたは人が作業を始めるために使います。エージェントを起動するのは必ず人です。パッケージが公開、マージ、デプロイを行うことはありません。",
+    "fromVersion": "承認済みバージョン{{number}}から作成します。その後の下書きは含まれません。",
+    "noApproved": "このアイテムにはまだ承認済みのバージョンがありません。引き継ぎパッケージは承認済みの内容だけから作られます。",
+    "noMode": "このプロジェクトでのあなたのロールでは、引き継ぎパッケージを作成できません。ロールは会社管理者が会社の設定で選びます。",
+    "download": "パッケージをダウンロード",
+    "earlier": "作成済みのパッケージ",
+    "none": "まだありません。",
+    "modes": {
+      "export": "エクスポートのみ",
+      "prepare": "ブランチを準備"
+    },
+    "prepare": {
+      "title": "ブランチを準備",
+      "hint": "プロジェクトのリポジトリの新しいブランチにパッケージを置きます。プルリクエストは開きません。",
+      "notReady": "プロジェクトにGitHubリポジトリができると使えます。",
+      "button": "ブランチを準備する",
+      "done": "{{repository}}にブランチ{{branch}}を作成しました。",
+      "open": "GitHubで開く"
+    },
+    "settings": {
+      "title": "エージェントへの引き継ぎ",
+      "intro": "承認済みの作業をコーディングエージェントに渡せる人を、方法ごとに決めます。その人がプロジェクトでもこのロールを持っている必要があります。",
+      "exportHint": "承認済みアイテムの引き継ぎパッケージをダウンロードする。",
+      "prepareHint": "プロジェクトのGitHubリポジトリの新しいブランチにパッケージを置く。",
+      "separate": "これらは別々の権限です。どちらの方法でも、公開、マージ、デプロイはできません。",
+      "saved": "引き継ぎロールを保存しました。"
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "会社のAzure DevOps組織を接続すると、承認済みのエピック、フィーチャー、ユーザーストーリーをチームのボードに表示できます。シークレットは会社のキーコンテナーに保管され、再び表示されることはありません。",
+      "status": {
+        "active": "接続済み",
+        "disconnected": "切断済み"
+      },
+      "lastTestOk": "前回のテスト：成功（{{when}}）",
+      "lastTestFailed": "前回のテスト：失敗（{{when}}）",
+      "notTested": "未テスト",
+      "organizationUrl": "組織のアドレス",
+      "method": "プラットフォームのサインイン方法",
+      "methods": {
+        "service_principal": "Microsoft Entraアプリ（推奨）",
+        "pat": "個人用アクセストークン"
+      },
+      "methodHints": {
+        "service_principal": "会社のMicrosoft Entraテナントのアプリ登録です。Basicアクセスで組織のユーザーとして追加し、対応付けるプロジェクトで作業項目を作成する権限を与えます。",
+        "pat": "Entraアプリを使えない場合のみ：この組織に限定し、Work Items（読み取りと書き込み）の権限を持つトークン。Microsoftはトークンの利用を制限しつつあるため、Entraアプリへの移行を計画してください。"
+      },
+      "entraTenantId": "ディレクトリ（テナント）ID",
+      "clientId": "アプリケーション（クライアント）ID",
+      "clientSecret": "クライアントシークレット",
+      "token": "個人用アクセストークン",
+      "secretHint": "キーコンテナーに保管され、再び表示されることはありません。",
+      "secretKept": "シークレットは保存済みです。そのまま使う場合は空のままにします。",
+      "save": "接続を保存",
+      "test": "接続をテスト",
+      "testOk": "接続は正常です。見えるプロジェクト：{{count}}件。",
+      "disconnect": "切断",
+      "saved": "接続を保存しました。テストしてサインインを確認してください。",
+      "disconnected": "切断しました。シークレットは削除され、プロジェクトの対応付けは残ります。"
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "{{tool}}でのアイテムの送信先",
+      "intro": "このプロジェクトの承認済みエピック、フィーチャー、ユーザーストーリーを{{tool}}のどこに送るか、どの項目と優先度に各値を入れるかを選びます。",
+      "notConnected": "会社はまだ{{tool}}に接続していません。会社管理者が会社の設定で行います。",
+      "organization": "アドレス：{{url}}",
+      "current": "{{project}}に対応付け済み。",
+      "area": "エリア",
+      "process": "プロセス：{{name}}。",
+      "processHints": {
+        "agile": "用意されたAgileの対応付けを入力しました。ストーリーはUser Storiesになります。",
+        "scrum": "用意されたScrumの対応付けを入力しました。ストーリーはProduct Backlog Itemsになります。",
+        "custom": "カスタマイズされたプロセスです。保存する前に、下のすべての種類と項目を確認してください。"
+      },
+      "caption": "各ステージのチケットの種類と、各値に対応する{{tool}}の項目",
+      "field": "値",
+      "owner": "管理元",
+      "notSynced": "同期しない",
+      "ownershipNote": "どの値も、管理元は片方だけです。{{tool}}が管理する値をプラットフォームが変えることはありません。プラットフォームが管理する値が{{tool}}で変更されると、承認が必要な新しいバージョンの提案として戻ってきます。",
+      "save": "対応付けを保存",
+      "remove": "対応付けを削除",
+      "saved": "対応付けを保存しました。",
+      "problems": {
+        "TYPE_NOT_FOUND": "この種類のチケットはプロジェクトにありません。",
+        "FIELD_NOT_FOUND": "この種類のチケットにはないため、同期されません。",
+        "FIELD_REQUIRED": "同期に必要です。",
+        "FIELD_TWICE": "すでに別の値に使われています。",
+        "NOT_MAPPED": "同期されません。",
+        "PRIORITY_NOT_FOUND": "プロジェクトの優先度を選んでください。",
+        "AREA_NOT_FOUND": "このエリアはプロジェクトにありません。",
+        "WRONG_LEVEL": "この種類は階層が合っていません。フィーチャーはエピックの1つ下、ストーリーはフィーチャーの1つ下、タスクはストーリーの1つ下、不具合はストーリーと同じ階層です。",
+        "FIELDS_UNFILLED": "この種類には、プラットフォームが入力できない必須項目があります：{{names}}。{{tool}}の管理者に、任意にするか既定値を設定するよう依頼するか、別の種類を選んでください。",
+        "BOARD_NOT_FOUND": "このボードはクローズされたか、なくなりました。別のボードを選ぶか、選択を外してください。"
+      },
+      "taskType": "開発計画のタスクの送信先",
+      "noTasks": "送信しない",
+      "taskTypeHint": "開発計画が承認されると、各タスクがボードのストーリーの下に送られます。",
+      "bugType": "QAの不具合の送信先",
+      "noBugs": "送信しない",
+      "bugTypeHint": "QA検証が保存されると、各不具合がボードに送られます。ケースのストーリーの下に置かれるか、ストーリーにリンクされます。",
+      "noTool": "このプロジェクトにはまだツールがなく、会社もツールに接続していません。",
+      "currentProcess": "{{project}}、エリア{{area}}に対応付け済み（プロセス：{{process}}）。",
+      "toolProject": "{{tool}}のプロジェクト",
+      "toolField": "{{tool}}の項目",
+      "gone": "{{name}}（プロジェクトにありません）",
+      "priorities": "優先度",
+      "prioritiesHint": "プラットフォームの4つの優先度を、それぞれ{{tool}}のどの優先度にするか。",
+      "checking": "対応付けを確認中…",
+      "problemCount": "保存前に修正する問題：{{count}}件。上に印が付いています。",
+      "noProblems": "問題は見つかりませんでした。保存できます。",
+      "asLabel": "フィーチャーに付けるラベル",
+      "noType": "チケットの種類を選んでください",
+      "inDescription": "説明欄に入れる",
+      "repository": "リポジトリ",
+      "board": "プロジェクトボード（任意）",
+      "noBoard": "ボードなし",
+      "boardHint": "ボードを選ぶと、チケットはボードにも置かれます。",
+      "noBoards": "組織に使えるプロジェクトボードがありません。ボードがなくても動作します。",
+      "boardsUnreadable": "プロジェクトボードを読み込めません。権限がないか、個人アカウントです。ボードがなくても動作します。",
+      "currentBoard": "{{project}}、ボード{{board}}に対応付け済み。",
+      "public": "このリポジトリは公開されています。送信したIssueは、インターネット上の誰でも読めます。意図したものでなければ、非公開のリポジトリを選んでください。"
+    },
+    "owners": {
+      "platform": "プラットフォーム"
+    },
+    "fields": {
+      "title": "タイトル",
+      "description": "説明",
+      "acceptance_criteria": "受け入れ基準",
+      "priority": "優先度",
+      "business_value": "ビジネス価値",
+      "state": "ボードの状態",
+      "sprint": "スプリント",
+      "assignee": "担当者",
+      "effort": "作業量",
+      "remaining_work": "残り作業"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "{{tool}}に送信中…",
+      "failed": "{{tool}}に送信されていません：同期状況を確認してください"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "チームのボードの内容です。これらは{{tool}}が管理します。上のプラットフォームのステータスは承認に関するものです。",
+      "state": "ボードの状態",
+      "sprint": "スプリント",
+      "assignee": "担当者",
+      "effort": "作業量",
+      "remaining": "残り作業",
+      "sent": "バージョン{{version}}を送信済み",
+      "read": "読み込み：{{when}}",
+      "missing": "チケット{{id}}が{{tool}}で見つからなくなりました（削除または移動）。",
+      "notSent": "まだ{{tool}}にはありません。承認されると送信されます。",
+      "linkIntro": "{{tool}}ですでに作業を始めていますか？新しく作る代わりに、そのチケットをリンクしてください。タイトルと説明は承認済みの内容に置き換わり、元の文章は{{tool}}の履歴に残ります。",
+      "link": "リンク",
+      "proposalTitle": "{{tool}}で変更あり",
+      "proposalIntro": "{{name}}さんが、バージョン{{version}}の承認済みの文章を{{tool}}で変更しました。承認済みバージョンは変わっていません。",
+      "field": "項目",
+      "approvedValue": "承認済み",
+      "applyNote": "新しいバージョンを始める：タイトル、優先度、ビジネス価値が新しい下書きにコピーされ、承認が必要になります。文章の変更は、自分で適切な項目にコピーしてください。または、承認済みの文章を維持する：{{tool}}の内容が元に戻ります。",
+      "apply": "この変更から新しいバージョンを始める",
+      "keep": "承認済みの文章を維持する",
+      "ownerDecides": "どうするかはアイテムのオーナーが決めます。",
+      "ticketId": "チケット番号またはキー",
+      "toolValue": "{{tool}}での現在の内容",
+      "asLabel": "このプロジェクトでは、エピックは{{tool}}に独自のチケットを持ちません。コードがフィーチャーのチケットのラベルになります。"
+    },
+    "tasks": {
+      "intro": "{{tool}}のボードにある、この計画のタスクです。状態、担当者、残り作業は{{tool}}が管理します。",
+      "task": "タスク",
+      "removed": "削除済み",
+      "missing": "見つかりません",
+      "none": "計画が承認されると、タスクがボードに送られます。",
+      "sending": "タスクを{{tool}}に送信中…",
+      "failed": "タスクを送信できませんでした。",
+      "planIntro": "{{tool}}のボードにある、開発計画{{code}}のタスクです。状態、担当者、残り作業は{{tool}}が管理します。",
+      "ticket": "チケット"
+    },
+    "defects": {
+      "intro": "この実行の不具合は、{{tool}}のボードで各ケースのストーリーの下にバグとして置かれます。状態と担当者は{{tool}}が管理します。そこでクローズされたバグは修正済みとみなされます。",
+      "defect": "不具合",
+      "fixed": "ボードで修正済み",
+      "none": "各不具合は、タイトルを付けて保存すると、バグとしてボードに送られます。",
+      "sending": "不具合を{{tool}}に送信中…",
+      "failed": "不具合を送信できませんでした。"
+    }
+  },
+  "sync": {
+    "link": "同期状況",
+    "title": "プロジェクトツールおよびGitHubとの同期",
+    "back": "プロジェクトツールに戻る",
+    "intro": "プロジェクトツールやGitHubへの送信と、プロジェクトツールからの読み込みは、すべてバックグラウンドで実行されます。サービスが混み合っているか接続できない場合は、自動で再試行します。対応が必要なものがここに表示されます。",
+    "filter": "表示",
+    "all": "すべて",
+    "none": "表示するものはありません。",
+    "refresh": "更新",
+    "counts": "失敗{{failed}}件、待機中{{waiting}}件、完了{{done}}件",
+    "status": {
+      "queued": "待機中",
+      "running": "実行中",
+      "succeeded": "完了",
+      "failed": "不合格",
+      "resolved": "手作業で修正済み"
+    },
+    "kind": {
+      "push_item": "{{tool}}に送信",
+      "pull_changes": "{{tool}}から読み込み",
+      "link_item": "チケットにリンク",
+      "publish_github": "GitHubに公開",
+      "publish_prompts": "AI指示をGitHubに公開",
+      "scan_code": "GitHubでコードを探す",
+      "push_tasks": "開発計画のタスクを{{tool}}に送信",
+      "push_defects": "QAの不具合を{{tool}}に送信",
+      "tag_release": "リリースしたアイテムに{{tool}}でタグ付け"
+    },
+    "whole": "プロジェクト全体",
+    "attempts": "{{n}}／{{max}}回目",
+    "nextTry": "次の試行：{{when}}",
+    "startedBy": "{{name}}さんが開始",
+    "what": "何が起きたか",
+    "fix": "直し方",
+    "retry": "再試行",
+    "markFixed": "修正済みにする",
+    "note": "行ったこと",
+    "notePlaceholder": "例：チケット1234を手作業で作成した",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "resolvedBy": "{{name}}さんが修正：{{note}}",
+    "retried": "もう一度待機中に入りました。",
+    "resolved": "修正済みにしました。",
+    "code": {
+      "NOT_CONNECTED": "会社は{{tool}}に接続していません。",
+      "SECRET_MISSING": "{{tool}}のシークレットがありません。",
+      "SECRET_STORE_NOT_CONFIGURED": "シークレットの保管場所が設定されていません。",
+      "NOT_MAPPED": "このプロジェクトは、ツールのプロジェクトに対応付けられていません。",
+      "MAPPING_INVALID": "対応付けが{{tool}}と合わなくなりました。",
+      "NO_HANDLER": "この種類の同期はまだ使えません。",
+      "INTERNAL": "プラットフォームで問題が発生しました。",
+      "other": "同期に失敗しました。",
+      "PARENT_NOT_SENT": "親がまだ{{tool}}に届いていません。",
+      "NO_ITEM": "このアイテムは{{tool}}に送信されなくなりました。",
+      "GITHUB_SIGN_IN_FAILED": "GitHubがプラットフォームのアプリを受け付けませんでした。",
+      "GITHUB_NO_ACCESS": "GitHubアプリは、このリポジトリまたはブランチに書き込めません。",
+      "GITHUB_NOT_FOUND": "GitHubでリポジトリ、ブランチ、またはIssueが見つかりませんでした。",
+      "GITHUB_UNREACHABLE": "GitHubに接続できませんでした。",
+      "GITHUB_ERROR": "GitHubが混み合っているか、問題が発生していました。",
+      "GITHUB_REJECTED": "GitHubが変更を拒否しました。",
+      "GITHUB_NOT_CONNECTED": "会社はGitHubに接続していません。",
+      "GITHUB_NOT_CONFIGURED": "このプラットフォームにはGitHubアプリが設定されていません。",
+      "GITHUB_NOT_MAPPED": "このプロジェクトにはGitHubリポジトリがありません。",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "プロジェクトのリポジトリが、会社の選んだものではなくなりました。",
+      "TASKS_NOT_MAPPED": "このプロジェクトは開発計画のタスクを送信しません。",
+      "BUGS_NOT_MAPPED": "このプロジェクトはQAの不具合を送信しません。",
+      "TOOL_SIGN_IN_FAILED": "{{tool}}がプラットフォームのサインインを受け付けませんでした。",
+      "TOOL_NO_ACCESS": "プラットフォームのアカウントは、{{tool}}でこの操作を行えません。",
+      "TOOL_NOT_FOUND": "{{tool}}でプロジェクトまたはチケットが見つかりませんでした。",
+      "TOOL_UNREACHABLE": "{{tool}}に接続できませんでした。",
+      "TOOL_ERROR": "{{tool}}が混み合っているか、問題が発生していました。",
+      "TOOL_REJECTED": "{{tool}}が変更を拒否しました。",
+      "JIRA_APPROVAL_NEEDED": "{{tool}}には会社管理者による再許可が必要です。",
+      "JIRA_CHOOSE_SITE": "{{tool}}のサイトがまだ選ばれていません。"
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Azure DevOpsで、プラットフォームのアカウントにプロジェクトのContributorロール（またはこのエリアの「Edit work items」権限）を与えてから、「再試行」を押してください。",
+      "NOT_CONNECTED": "会社管理者に、会社の設定で{{tool}}を接続するよう依頼してから、「再試行」を押してください。",
+      "SECRET_MISSING": "会社管理者に、会社の設定の{{tool}}でシークレットをもう一度入力するよう依頼してから、「再試行」を押してください。",
+      "SECRET_STORE_NOT_CONFIGURED": "プラットフォームチームにキーコンテナーの設定を依頼してから、「再試行」を押してください。",
+      "NOT_MAPPED": "「プロジェクトツール」ページで、このプロジェクトのアイテムの送信先を指定してから、「再試行」を押してください。",
+      "MAPPING_INVALID": "「プロジェクトツール」ページでアイテムの送信先を開き、印の付いた箇所を直して保存してから、「再試行」を押してください。",
+      "NO_HANDLER": "今できることはありません。修正済みにしてください。",
+      "INTERNAL": "「再試行」を押してください。また失敗する場合は、発生した時刻をプラットフォームチームに伝えてください。",
+      "other": "「再試行」を押してください。また失敗する場合は、{{tool}}で手作業で変更し、修正済みにしてください。",
+      "PARENT_NOT_SENT": "下にある親の同期を確認し、先にそれを直してから、ここで「再試行」を押してください。",
+      "NO_ITEM": "することはありません。修正済みにしてください。",
+      "GITHUB_SIGN_IN_FAILED": "プラットフォームチームにGitHubアプリの設定の確認を依頼してから、「再試行」を押してください。",
+      "GITHUB_NO_ACCESS": "GitHubの管理者に、プラットフォームのアプリがリポジトリに求めている権限を承諾するよう依頼してから、「再試行」を押してください。",
+      "GITHUB_NOT_FOUND": "Issueが削除または移動された場合は、アイテムのページで別のIssueにリンクしてください。そうでない場合は、プロジェクトのGitHubページでリポジトリとブランチを確認してください。名前が変わったか削除された可能性があります。直してから「再試行」を押してください。",
+      "GITHUB_UNREACHABLE": "自動で再試行します。失敗が続く場合は、GitHubのステータスページを確認してから「再試行」を押してください。",
+      "GITHUB_ERROR": "自動で再試行します。失敗が続く場合は、後で「再試行」を押してください。",
+      "GITHUB_REJECTED": "メッセージを読んでください。文書の場合は、保護されたブランチが原因のことがよくあります。GitHubで、プラットフォームのアプリにブランチへの書き込みを許可するか、プルリクエスト経由で公開してください。Issueの場合は、対応付けのページでプロジェクトのIssueタイプを確認してください。その後「再試行」を押してください。",
+      "GITHUB_NOT_CONNECTED": "会社管理者に、会社の設定でGitHubを接続するよう依頼してから、「再試行」を押してください。",
+      "GITHUB_NOT_CONFIGURED": "プラットフォームチームにGitHubアプリの設定を依頼してから、「再試行」を押してください。",
+      "GITHUB_NOT_MAPPED": "プロジェクトのGitHubページでリポジトリを選んでから、「再試行」を押してください。",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "会社管理者に会社の設定でリポジトリを選び直すよう依頼するか、プロジェクトのGitHubページで別のリポジトリを選んでから、「再試行」を押してください。",
+      "TASKS_NOT_MAPPED": "「プロジェクトツール」ページでアイテムの送信先を開き、開発計画のタスク用のチケットの種類を選んでから、「再試行」を押してください。",
+      "TOOL_SIGN_IN_FAILED": "会社管理者に、会社の設定の{{tool}}でサインイン情報を更新するよう依頼してから、「テスト」と「再試行」を押してください。",
+      "TOOL_NOT_FOUND": "{{tool}}でのアイテムの送信先を確認してください。プロジェクトの名前が変わったか、チケットが削除された可能性があります。直してから「再試行」を押してください。",
+      "TOOL_UNREACHABLE": "自動で再試行します。失敗が続く場合は、{{tool}}が動作しているか確認してから「再試行」を押してください。",
+      "TOOL_ERROR": "自動で再試行します。失敗が続く場合は、後で「再試行」を押してください。",
+      "TOOL_REJECTED": "メッセージを読んでください。多くは必須項目か、{{tool}}が許可しない値が原因です。対応付けまたはアイテムを直してから「再試行」を押すか、{{tool}}で手作業で変更して修正済みにしてください。",
+      "TOOL_NO_ACCESS": "{{tool}}で、プラットフォームのアカウントにプロジェクトのチケットの作成と編集を許可してから、「再試行」を押してください。",
+      "BUGS_NOT_MAPPED": "「プロジェクトツール」ページでアイテムの送信先を開き、QAの不具合用のチケットの種類を選んでから、「再試行」を押してください。",
+      "JIRA_APPROVAL_NEEDED": "会社管理者に、会社の設定で{{tool}}をもう一度許可するよう依頼してください。その後、自動で送信されます。",
+      "JIRA_CHOOSE_SITE": "会社管理者に、会社の設定で{{tool}}のサイトを選ぶよう依頼してください。その後、自動で送信されます。"
+    },
+    "jobs": "同期の履歴",
+    "backfill": {
+      "title": "対応付けの前に承認されたアイテムを送信",
+      "intro": "このプロジェクトを対応付ける前に承認されたエピック、フィーチャー、ストーリーは、ツールに送られていません。何が送られるかをプレビューしてください。すでにあって最新のアイテムはそのままなので、2回実行しても重複して作られることはありません。",
+      "preview": "プレビュー",
+      "summary": "{{project}}：作成{{create}}件、更新{{update}}件、最新{{upToDate}}件、待機中{{waiting}}件。",
+      "item": "アイテム",
+      "version": "承認済みバージョン",
+      "action": "行われること",
+      "send": "{{count}}件のアイテムを送信",
+      "queued": "待機中に入りました。エピックから順に、バックグラウンドで送信されます。",
+      "actions": {
+        "create": "作成されます",
+        "update": "更新されます",
+        "up_to_date": "最新です",
+        "waiting": "すでに待機中です"
+      }
+    },
+    "toolChanged": "プロジェクトのツールが変わりました"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "承認済みの文書をリポジトリに公開できるように、プラットフォームのGitHubアプリを組織にインストールします。GitHubでは必要なリポジトリだけをアプリに許可し、ここではその中からプラットフォームが使うものを選びます。",
+      "notConfigured": "このプラットフォームにはまだGitHubアプリが設定されていません。プラットフォームチームに問い合わせてください。",
+      "status": {
+        "active": "接続済み",
+        "disconnected": "切断済み"
+      },
+      "account": "組織：{{account}}",
+      "selection": {
+        "all": "アプリは組織のすべてのリポジトリにアクセスできます。GitHubで制限することを検討してください。",
+        "selected": "アプリは、GitHubで選んだリポジトリだけにアクセスできます。"
+      },
+      "lastTestOk": "前回のテスト：成功（{{when}}）",
+      "lastTestFailed": "前回のテスト：失敗（{{when}}）",
+      "notTested": "未テスト",
+      "install": "GitHubにインストール",
+      "reinstall": "もう一度インストールまたは組織を変更",
+      "manage": "GitHubでアプリを管理",
+      "repositories": "プラットフォームが使えるリポジトリ",
+      "repositoriesHint": "プロジェクト管理者に表示されるのはこれらだけです。ほかはプラットフォームから見えません。",
+      "noRepositories": "アプリがアクセスできるリポジトリはまだありません。GitHubで追加してから、再読み込みしてください。",
+      "missing": "以前選んだがアクセスできなくなったもの：{{names}}",
+      "private": "非公開",
+      "saveRepositories": "リポジトリを保存",
+      "repositoriesSaved": "リポジトリを保存しました。",
+      "test": "接続をテスト",
+      "testOk": "接続は正常です。見えるリポジトリ{{visible}}件、選択済み{{chosen}}件。",
+      "disconnect": "切断",
+      "disconnected": "切断しました。プロジェクトのフォルダーは残ります。アプリを組織から削除するには「GitHubでアプリを管理」を使ってください。",
+      "installing": "GitHubのインストールを完了しています…",
+      "installed": "GitHubに接続しました。プラットフォームが使えるリポジトリを選んでください。",
+      "requested": "インストールの許可を求めて、組織のオーナーに送信されました。許可されたら、ここに戻ってください。",
+      "back": "設定に戻る",
+      "method": "承認済みファイルのリポジトリへの入れ方",
+      "methods": {
+        "pull_request": "プルリクエスト経由（推奨）",
+        "direct": "プロジェクトのブランチに直接コミット"
+      },
+      "methodHints": {
+        "pull_request": "バージョンが承認されるたびに、プルリクエストが開くか更新されます。人がマージするため、リポジトリのルールとレビューが適用されます。",
+        "direct": "バージョンが承認されるたびに、プロジェクトのブランチに直接コミットされます。アプリからのプッシュが許可されているブランチでのみ使ってください。"
+      },
+      "methodSaved": "公開方法を保存しました。"
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "GitHubを、チームが作業を計画するツールとして使います。承認済みのエピック、フィーチャー、ユーザーストーリーが、上で選んだリポジトリのIssueになります。文書の公開とは別の機能です。",
+      "connectFirst": "先に、上のセクションでGitHubに接続してください。",
+      "on": "オン",
+      "off": "オフ",
+      "withBoards": "Issueとプロジェクトボードが許可済み",
+      "withoutBoards": "Issueは許可済み、プロジェクトボードは使用不可",
+      "takenBack": "GitHubによると、Issueの権限が許可されなくなりました。失われたものはありません。もう一度承諾してから、確認してください。",
+      "how": "オンにする方法",
+      "step1": "GitHubで、組織のオーナーが新しい権限を承諾します：Issuesと、ボード用のProjects。GitHubがオーナーに通知し、アプリのページに依頼を表示します。",
+      "step2": "ここに戻って確認します。",
+      "nothingElse": "承諾されるまで、文書の公開とコードへのリンクはこれまでどおり動作します。ボードは組織でのみ使え、個人アカウントでは使えません。",
+      "open": "GitHubでアプリを開く",
+      "turnOn": "確認してオンにする",
+      "check": "権限を確認",
+      "turnOff": "オフにする",
+      "turnedOn": "GitHub Issuesがオンになりました。各プロジェクトのツールとして選べます。",
+      "checked": "権限はそろっています。",
+      "turnedOff": "GitHub Issuesをオフにしました。プロジェクトの設定は残ります。",
+      "notApproved": "Issueの権限はGitHubでまだ許可されていません。組織のオーナーに承諾を依頼してから、もう一度確認してください。"
+    },
+    "mapping": {
+      "link": "GitHubリポジトリ",
+      "back": "プロジェクトに戻る",
+      "title": "GitHubリポジトリ",
+      "intro": "このプロジェクトの承認済み文書の公開先を選びます。リポジトリ1つとフォルダー1つで、ステージごとにサブフォルダーが作られます。",
+      "notConnected": "GitHubにはまだ接続していません。会社管理者が設定で接続します。",
+      "noRepositories": "使えるリポジトリはまだありません。会社管理者が設定で選びます。",
+      "current": "文書の公開先：{{repository}}、ブランチ{{branch}}、フォルダー{{folder}}。",
+      "open": "GitHubで開く",
+      "repository": "リポジトリ",
+      "branch": "ブランチ",
+      "branchHint": "空の場合：リポジトリの既定のブランチ。",
+      "folder": "フォルダー",
+      "folderHint": "空の場合：{{folder}}",
+      "stages": "ステージのフォルダー",
+      "save": "保存",
+      "saved": "保存しました。",
+      "remove": "削除",
+      "publishPrompts": "AI指示も公開する",
+      "publishPromptsHint": "プラットフォームのマスタープロンプトはプロジェクトのフォルダー（ai-prompts）に、そこから生成されたコーディングツール用ファイルはGitHub Copilotが読む.githubに入ります。",
+      "publishing": "公開",
+      "publishingIntro": "承認されたバージョンは、承認時に公開されます。このプロジェクトにリポジトリができる前に承認されたアイテムは、今すぐ公開できます。",
+      "publishAll": "承認済みアイテムを公開",
+      "publishAllDone": "公開待ちに追加：{{queued}}件、すでに最新：{{upToDate}}件。",
+      "publishPromptsNow": "今すぐAI指示を公開",
+      "promptsQueued": "AI指示を公開待ちに追加しました。",
+      "promptsPublishedAt": "AI指示の最終公開：{{when}}。",
+      "syncStatus": "同期状況"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "承認済みバージョン{{version}}を{{path}}として公開しています。",
+      "openFile": "ファイルを開く",
+      "pull": {
+        "open": "プルリクエスト#{{number}}でマージを待っています。",
+        "merged": "プルリクエスト#{{number}}でマージされました。",
+        "closed": "プルリクエスト#{{number}}はマージされずにクローズされました。"
+      },
+      "openPull": "プルリクエストを開く",
+      "direct": "プロジェクトのブランチに直接コミットしました。",
+      "when": "公開日時：{{when}}。",
+      "notApproved": "バージョンが承認されると{{repository}}に公開されます。下書きは公開されません。",
+      "notYet": "{{repository}}にはまだ公開されていません。",
+      "failed": "公開に失敗しました。",
+      "askAdmin": "プロジェクト管理者が再試行できます。",
+      "retrying": "公開は自動で再試行されます。",
+      "queued": "公開中…",
+      "release": "リリースの下書き{{tag}}が、GitHubで人による公開を待っています。",
+      "openRelease": "リリースの下書きを開く"
+    },
+    "code": {
+      "title": "コードリポジトリ",
+      "intro": "プラットフォームは数分ごとに、{{repository}}とここで選んだリポジトリから、アイテムのコードを含むブランチとプルリクエストを探します。",
+      "legend": "このプロジェクトのコードがあるリポジトリ",
+      "save": "コードリポジトリを保存",
+      "saved": "コードリポジトリを保存しました。プラットフォームがコードを探しています。",
+      "scanned": "GitHubを確認しました：新しいリンク{{linked}}件、変更{{updated}}件。"
+    }
+  },
+  "code": {
+    "title": "コード",
+    "intro": "名前またはタイトルに{{code}}を含むブランチとプルリクエストが、ここにリンクされます。対象：{{repositories}}。",
+    "pulls": "プルリクエスト",
+    "branches": "ブランチ",
+    "state": {
+      "open": "オープン",
+      "merged": "マージ済み",
+      "closed": "クローズ",
+      "active": "有効",
+      "deleted": "削除済み"
+    },
+    "source": {
+      "auto": "コードで検出",
+      "manual": "手作業でリンク",
+      "issue": "GitHubのIssueにリンク済み"
+    },
+    "since": "{{when}}から",
+    "none": "リンクされたコードはまだありません。ブランチ名またはプルリクエストのタイトルにアイテムのコードを入れてください。例：feature/{{code}}-sign-up",
+    "scan": "今すぐGitHubで探す",
+    "scannedAt": "最終確認：{{when}}",
+    "found": "新しいコードのリンクが見つかりました。",
+    "nothingNew": "新しいものは見つかりませんでした。",
+    "linkIntro": "または、プルリクエストかブランチのアドレスを貼り付けてください：",
+    "url": "プルリクエストまたはブランチのアドレス",
+    "link": "リンク",
+    "remove": "削除",
+    "removeLabel": "{{name}}へのリンクを削除",
+    "ci": {
+      "passed": "CI合格",
+      "failed": "CI失敗",
+      "running": "CI実行中",
+      "none": "CIチェックなし",
+      "unknown": "CI未読み込み"
+    }
+  },
+  "tools": {
+    "title": "プロジェクトツール",
+    "intro": "承認済みのアイテムは、チームが作業するツールに送られます。ここでツールを接続すると、各プロジェクトが接続済みのツールを1つ選べます。",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "プロジェクトツール",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "接続済み",
+      "needs_attention": "対応が必要",
+      "not_connected": "未接続"
+    },
+    "notAvailable": "まだ使えません",
+    "connect": "{{tool}}に接続",
+    "manage": "{{tool}}を管理",
+    "project": {
+      "link": "プロジェクトツール",
+      "back": "プロジェクトに戻る",
+      "backToTool": "プロジェクトツールに戻る",
+      "title": "プロジェクトツール",
+      "intro": "このプロジェクトの承認済みアイテムの送信先を選びます。1つのプロジェクトは1つのツールに送信します。",
+      "choices": "このプロジェクトのツール",
+      "none": "なし：承認済みアイテムはプラットフォーム内に留まります",
+      "notConnected": "会社はまだこのツールに接続していません。会社管理者が会社の設定で行います。",
+      "needsAttention": "この接続に問題があります。会社管理者が会社の設定でテストできます。",
+      "noTools": "会社はまだプロジェクトツールに接続していません。会社管理者が会社の設定で行います。",
+      "tickets": "そこにあるチケット：{{count}}件",
+      "save": "保存",
+      "saved": "プロジェクトツールを保存しました。",
+      "setup": "{{tool}}を設定",
+      "needsSetup": "まだ何も送信されていません。{{tool}}でのアイテムの送信先を指定してください。",
+      "manage": "{{tool}}でのアイテムの送信先を変更",
+      "sync": "同期状況",
+      "confirmTitle": "{{tool}}への送信をやめますか？",
+      "confirm": "このプロジェクトのチケットが{{tool}}に{{count}}件あります。チケットはそこに残り、リンクもここに表示されたままです。プラットフォームは今後チケットの更新や進み具合の読み込みを行わず、待機中の送信は中止されます。",
+      "confirmYes": "ツールを変更",
+      "confirmNo": "{{tool}}のままにする"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "承認済みのアイテムをチームが作業するプロジェクトに送れるように、会社のJira Cloudサイトを接続します。プラットフォームのアプリはAtlassianのページで許可します。ここでパスワードやトークンを入力することはありません。",
+      "account": "プラットフォームは、許可した人の権限でJiraを操作します。専用に作った、対応付けるプロジェクトで課題を作成できるアカウントを使ってください。",
+      "notConfigured": "このプラットフォームにはまだJiraアプリが設定されていません。プラットフォームチームに問い合わせてください。",
+      "status": {
+        "active": "接続済み",
+        "disconnected": "切断済み",
+        "attention": "対応が必要"
+      },
+      "site": "サイト：{{name}}（{{url}}）",
+      "approvalNeeded": "Jiraが会社の許可を受け付けなくなりました。接続をもう一度許可してください。送信待ちのものは保持され、その後自動で送信されます。",
+      "chooseSite": "あなたの許可には複数のJiraサイトが含まれています。チームが作業するサイトを選んでください。",
+      "siteLabel": "Jiraサイト",
+      "saveSite": "このサイトを使う",
+      "siteSaved": "Jiraサイトを保存しました。",
+      "connect": "Jiraに接続",
+      "approveAgain": "もう一度許可",
+      "finishing": "接続を完了しています…",
+      "connected": "Jiraに接続しました。プロジェクト管理者がプロジェクトをJiraのプロジェクトに対応付けられます。",
+      "lastTestOk": "前回のテスト：成功（{{when}}）",
+      "lastTestFailed": "前回のテスト：失敗（{{when}}）",
+      "test": "接続をテスト",
+      "testOk": "接続は正常です。見えるプロジェクト：{{count}}件。",
+      "disconnect": "切断",
+      "disconnected": "切断しました。キーは削除され、プロジェクトの対応付けとリンクは残ります。許可も取り消すには、許可したAtlassianアカウントの接続済みアプリからこのアプリを削除してください。",
+      "usage": "Jiraの呼び出し：この1時間で{{hour}}回（Jiraの1時間あたりの上限のうち{{points}}ポイント）、過去24時間で{{day}}回。",
+      "usageRefused": "過去24時間にJiraから待つよう求められた回数：{{count}}回。送信はその後自動で行われます。"
+    }
+  }
+}

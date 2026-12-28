@@ -11,7 +11,8 @@ There are two levels:
    an item into it. All 22 are known.
 2. **Offered**: the screens, emails, exports and hand-off packages can be read
    in it. A language is offered once its translation file is complete:
-   `INTERFACE_LANGUAGES` in `apps/web/src/app/core/languages.ts`.
+   `INTERFACE_LANGUAGES` in `apps/web/src/app/core/languages.ts`. All 22 are
+   offered.
 
 What people type is never translated by itself. It stays in the language they
 wrote it in, and only the AI translation (a suggestion a person accepts)

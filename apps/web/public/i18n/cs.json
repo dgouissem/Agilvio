@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Načítání",
+    "cancel": "Zrušit",
+    "save": "Uložit",
+    "reload": "Načíst znovu",
+    "close": "Zavřít"
+  },
+  "errors": {
+    "loadFailed": "Při načítání údajů firmy se něco pokazilo. Zkuste to znovu nebo přepněte firmu.",
+    "NETWORK": "Nelze se spojit se serverem. Zkontrolujte připojení a zkuste to znovu.",
+    "UNKNOWN": "Něco se pokazilo. Zkuste to znovu.",
+    "NOT_FOUND": "Tento projekt neexistuje nebo do něj nepatříte.",
+    "FORBIDDEN": "K této akci nemáte oprávnění.",
+    "TENANT_FORBIDDEN": "K této firmě nemáte přístup.",
+    "VALIDATION_FAILED": "Některá pole nejsou platná. Zkontrolujte je a zkuste to znovu.",
+    "PROJECT_KEY_TAKEN": "Tento klíč už používá jiný projekt.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Správce projektu musí být aktivním členem firmy.",
+    "NOT_IN_COMPANY": "Tato osoba není aktivním členem firmy.",
+    "LAST_PROJECT_ADMIN": "Projekt musí mít alespoň jednoho správce. Nejprve určete někoho jiného.",
+    "ALREADY_IN_COMPANY": "Tato osoba už ve vaší firmě je (pozvaná, aktivní nebo deaktivovaná).",
+    "SIGN_IN_SERVICE_FAILED": "Přihlašovací služba neodpověděla. Nic se neuložilo. Zkuste to znovu za několik minut.",
+    "INVITATION_EMAIL_FAILED": "Osoba byla přidána, ale e-mail se nepodařilo odeslat. Použijte „Odeslat e-mail znovu“.",
+    "CANNOT_CHANGE_SELF": "Vlastní účet nemůžete deaktivovat. Požádejte jiného správce firmy.",
+    "STILL_INVITED": "Tato osoba pozvánku ještě nepřijala.",
+    "NOT_INVITED": "Tato osoba už pozvánku přijala.",
+    "ACCOUNT_MISMATCH": "Tato e-mailová adresa patří k jinému přihlašovacímu účtu. Obraťte se na podporu platformy.",
+    "SSO_DOMAIN_NOT_ALLOWED": "E-mailová doména vašeho pracovního účtu není pro přihlášení Microsoft této firmy povolena. Zeptejte se správce firmy.",
+    "DOMAIN_TAKEN": "Doménu {{domain}} už používá jiná firma. Pokud patří vám, obraťte se na podporu platformy.",
+    "ENTRA_SETUP_FAILED": "Přihlašovací služba nemohla nastavit přihlášení Microsoft. Zkontrolujte ID adresáře a zkuste to znovu. Nic se neuložilo.",
+    "ACCOUNT_LINK_REFUSED": "Tento e-mail je už propojen s jiným přihlašovacím účtem. Obraťte se na podporu platformy.",
+    "DRAFT_CHANGED": "Od chvíle, kdy jste tento koncept otevřeli, ho uložil někdo jiný. Načtěte stránku znovu, abyste viděli jeho změny; vaše neuložené změny se ztratí.",
+    "NOT_AN_EDITOR": "Tento koncept mohou měnit jen vlastník a přispěvatelé.",
+    "NOT_EDITABLE": "Tuto verzi už nelze měnit.",
+    "FORM_NOT_AVAILABLE": "Tento druh položky zatím nelze vytvořit.",
+    "UNKNOWN_LIST": "Tento seznam neexistuje.",
+    "FILE_TOO_LARGE": "Soubor je větší než 25 MB. Místo něj sdílejte odkaz.",
+    "FILE_MISSING": "Vyberte soubor k nahrání.",
+    "FILE_STORE_FAILED": "Soubor se nepodařilo uložit. Zkuste to znovu za několik minut.",
+    "FILE_NOT_CLEAN": "Tento soubor zatím nelze otevřít: neprošel kontrolou na škodlivý software.",
+    "MOVE_NOT_ALLOWED": "Tento krok není v současném stavu položky možný. Načtěte stránku znovu, abyste viděli, kde se nachází.",
+    "OWNER_ONLY": "Toto může udělat jen vlastník položky.",
+    "CHECKS_FAILED": "Před odesláním opravte uvedené problémy.",
+    "CHECKS_WARNINGS": "Přečtěte si upozornění a pak případně přesto odešlete.",
+    "RESOLVE_THREAD_START": "Vyřešte první komentář vlákna.",
+    "NO_ELIGIBLE_APPROVER": "Tuto položku zatím nemůže nikdo schválit. Viz níže „Kdo bude požádán o schválení“.",
+    "NO_APPROVAL_RULES": "Vaše firma zatím nemá pravidla schvalování. Obraťte se na podporu.",
+    "STAGE_NEEDS_APPROVER": "Každá fáze potřebuje alespoň jednoho schvalovatele.",
+    "NOTHING_TO_PUBLISH": "Tento koncept je stejný jako platná pravidla: není co zveřejnit.",
+    "NO_DRAFT": "Žádné nezveřejněné změny nejsou.",
+    "NOT_A_MEMBER": "Tato osoba není aktivním členem firmy.",
+    "NOT_AN_APPROVER": "O schválení této verze jste nebyli požádáni.",
+    "REASON_REQUIRED": "Vaše firma vyžaduje k tomuto rozhodnutí důvod.",
+    "NOT_OPEN_FOR_INPUT": "Posuzovatele lze zvát jen v době, kdy se položka píše nebo posuzuje.",
+    "CANNOT_INVITE_SELF": "Nemůžete pozvat sami sebe.",
+    "CANNOT_COMMENT": "Role této osoby jí v této fázi nedovoluje komentovat.",
+    "ALREADY_INVITED": "Tato osoba už byla pozvána.",
+    "NO_PARENT_STAGE": "Tento druh položky nevychází z jiné položky.",
+    "WRONG_PARENT_STAGE": "Tato položka nemůže z uvedené položky vycházet.",
+    "ALREADY_LINKED": "Tato položka je už s tiketem propojena.",
+    "RISK_ONLY": "Pravděpodobnost, dopad a opatření platí jen pro rizika.",
+    "SAME_ITEM": "Položku nelze propojit s ní samotnou.",
+    "NO_APPROVED_VERSION": "Tato položka zatím nemá schválenou verzi. Chcete-li exportovat nejnovější verzi, zrušte volbu „Jen schválené verze“.",
+    "AI_OFF": "AI je pro tuto firmu vypnutá. Správce firmy ji může zapnout v Nastavení.",
+    "AI_OFF_FOR_PROJECT": "AI je pro tento projekt vypnutá.",
+    "AI_NOT_CONFIGURED": "Pro tuto platformu zatím není nastaven poskytovatel AI.",
+    "AI_TERMS_NOT_ACCEPTED": "Nejprve si přečtěte a přijměte aktuální podmínky zpracování dat poskytovatele.",
+    "AI_REJECTED_KEY": "Poskytovatel AI nepřijal klíč platformy. Požádejte tým platformy o kontrolu.",
+    "AI_RATE_LIMITED": "Poskytovatel AI je zaneprázdněn. Zkuste to znovu za minutu.",
+    "AI_TIMEOUT": "Poskytovatel AI neodpověděl včas. Zkuste to znovu.",
+    "AI_UNREACHABLE": "S poskytovatelem AI se nelze spojit. Zkuste to znovu později.",
+    "AI_PROVIDER_ERROR": "Poskytovatel AI nemohl odpovědět. Zkuste to znovu později.",
+    "AI_LIMIT_REACHED": "Rozpočet firmy na AI pro tento měsíc je vyčerpán, takže AI je pozastavena do 1. dne příštího měsíce. Správce firmy může limit zvýšit v Nastavení.",
+    "AI_SERVICE_REFUSED": "Služba AI nemůže na platformě provádět žádné akce.",
+    "NO_APPROVED_PARENT": "AI píše koncepty jen ze schválených nadřazených položek. Nejprve propojte schválenou nadřazenou položku.",
+    "NOTHING_TO_DRAFT": "Všechna textová pole už text mají. Vyberte pole, které chcete napsat znovu.",
+    "NOT_DRAFTABLE": "AI může psát koncepty jen do textových polí.",
+    "NOT_IMPROVABLE": "AI může vylepšovat jen textová pole.",
+    "AI_UNREADABLE_ANSWER": "AI odpověděla v podobě, kterou platforma nemohla použít. Zkuste to znovu.",
+    "AI_REFUSED": "Poskytovatel AI tento požadavek odmítl.",
+    "ALREADY_DECIDED": "O tomto návrhu už bylo rozhodnuto.",
+    "SUGGESTION_OUTDATED": "Položka má od tohoto návrhu novou verzi. Zeptejte se znovu.",
+    "NOT_IN_SUGGESTION": "Toto pole v tomto návrhu není.",
+    "UNKNOWN_FIELD": "Takové pole v tomto formuláři není.",
+    "NO_OPEN_COMMENTS": "Nejsou žádné otevřené komentáře ke shrnutí.",
+    "FINDING_CLOSED": "Tato připomínka už byla zamítnuta nebo ji nahradila novější kontrola.",
+    "SAME_LANGUAGE": "Tato položka už v tomto jazyce je.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Vaše role tento způsob předání nedovoluje.",
+    "GITHUB_NOT_CONNECTED": "Vaše firma zatím nepropojila GitHub.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps přihlášení nepřijal. Zkontrolujte ID a tajný klíč a to, zda je aplikace uživatelem organizace.",
+    "ADO_NO_ACCESS": "Připojení k tomu nemá v Azure DevOps přístup. Požádejte o něj správce Azure DevOps.",
+    "ADO_NOT_FOUND": "V Azure DevOps nenalezeno.",
+    "ADO_UNREACHABLE": "S Azure DevOps se nelze spojit. Zkuste to za chvíli znovu.",
+    "ADO_ERROR": "Azure DevOps odpověděl chybou. Zkuste to za chvíli znovu.",
+    "NOT_CONNECTED": "Tento projektový nástroj není propojen.",
+    "SECRET_MISSING": "Uložený tajný klíč nebyl nalezen. Zadejte ho znovu v nastavení firmy.",
+    "SECRET_STORE_NOT_CONFIGURED": "V této instalaci není nastaveno úložiště klíčů.",
+    "MAPPING_REQUIRED": "Tento proces je upravený na míru: nejprve namapujte každý typ a každé pole.",
+    "MAPPING_INVALID": "Mapování obsahuje problémy: viz označení v tabulce.",
+    "SYNC_NOT_FAILED": "Zkusit znovu nebo označit za vyřešenou lze jen neúspěšnou synchronizaci.",
+    "SYNC_ALREADY_WAITING": "Stejná synchronizace už čeká na spuštění.",
+    "PROPOSAL_CLOSED": "Tato změna už byla vyřízena.",
+    "NOT_A_DRAFT": "Nejprve položku znovu otevřete: změna pak přejde do nového konceptu.",
+    "STAGE_NOT_SYNCED": "Položky této fáze se do projektového nástroje neposílají.",
+    "GITHUB_NOT_CONFIGURED": "Aplikace GitHub pro tuto platformu zatím není nastavena.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub přihlášení nepřijal. Zkuste instalaci znovu.",
+    "GITHUB_NO_ACCESS": "Aplikace GitHub k tomu nemá přístup.",
+    "GITHUB_NOT_FOUND": "V GitHub nenalezeno, nebo to aplikace nevidí.",
+    "GITHUB_UNREACHABLE": "S GitHub se nelze spojit. Zkuste to znovu později.",
+    "GITHUB_ERROR": "GitHub odpověděl chybou. Zkuste to znovu později.",
+    "GITHUB_BUSY": "GitHub je zaneprázdněn a žádá o vyčkání. Zkuste to za chvíli znovu.",
+    "GITHUB_STATE_INVALID": "Tuto instalaci GitHub jste nezahájili zde. Začněte znovu v Nastavení.",
+    "GITHUB_STATE_EXPIRED": "Instalace trvala příliš dlouho. Začněte znovu v Nastavení.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Váš účet GitHub k této instalaci nemá přístup.",
+    "GITHUB_INSTALLATION_IN_USE": "Tuto instalaci už používá jiná firma. Nainstalujte aplikaci ve vlastní organizaci.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Aplikace nemá přístup k jednomu z vybraných repozitářů.",
+    "GITHUB_REPOSITORY_IN_USE": "Některý projekt tento repozitář stále používá. Nejprve projekt přesuňte.",
+    "GITHUB_REPOSITORY_MISSING": "Aplikace už nemá přístup k jednomu z vybraných repozitářů. Přidejte ho znovu v GitHub, nebo ho odeberte zde.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Tento repozitář není mezi těmi, které firma vybrala.",
+    "GITHUB_ISSUES_OFF": "V tomto repozitáři nelze vytvářet issues. Zapněte je v jeho nastavení v GitHub, nebo vyberte jiný repozitář.",
+    "GITHUB_FOLDER_IN_USE": "Tuto složku, případně složku uvnitř ní nebo nad ní, už používá jiný projekt.",
+    "GITHUB_NOT_MAPPED": "Projekt zatím nemá repozitář GitHub.",
+    "GITHUB_PROMPTS_OFF": "Zveřejňování instrukcí pro AI je u tohoto projektu vypnuté.",
+    "GITHUB_REJECTED": "GitHub změnu odmítl.",
+    "CODE_LINK_URL_INVALID": "Toto není adresa pull requestu ani větve v GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub takový pull request nebo větev nemá (nebo je aplikace nevidí).",
+    "CODE_LINK_EXISTS": "Toto už je s položkou propojeno.",
+    "APPROVAL_RULES_MISSING_STAGE": "Tato fáze zatím nemá pravidla schvalování. Požádejte správce firmy, aby pravidla schvalování zveřejnil.",
+    "LINK_NOT_SAVED": "Než odkaz zkontrolujete, uložte ho ve formuláři.",
+    "NOT_A_TEST_STRATEGY": "Testovací případy lze navrhovat jen pro strategii testování.",
+    "STORY_NOT_IN_FEATURE": "Tento příběh není schválený uživatelský příběh této funkce.",
+    "NO_CRITERIA": "Schválené příběhy zatím nemají akceptační kritéria, pro která by bylo možné psát testovací případy.",
+    "NOT_A_TEST_RUN": "Takto lze shrnout jen validaci QA.",
+    "NO_RESULTS": "Tento testovací běh zatím nemá výsledky.",
+    "TOOL_NOT_AVAILABLE": "Tento nástroj zatím nelze propojit.",
+    "TOOL_NOT_CONNECTED": "Vaše firma tento nástroj nepropojila.",
+    "OTHER_TOOL_CHOSEN": "Projekt používá jiný nástroj. Nejprve změňte projektový nástroj.",
+    "CONFIRM_TOOL_CHANGE": "Projekt má tikety v současném nástroji. Nejprve změnu potvrďte.",
+    "TICKET_LINKED": "Tento tiket už je propojen s jinou položkou.",
+    "TICKET_NOT_FOUND": "Tiket s tímto číslem nebyl nalezen.",
+    "TICKET_WRONG_TYPE": "Tento tiket není typu, který je namapován pro tuto fázi.",
+    "TICKET_OTHER_PROJECT": "Tento tiket je v jiném projektu nástroje.",
+    "TOOL_PROJECT_NOT_FOUND": "Připojení tento projekt nevidí.",
+    "JIRA_NOT_CONFIGURED": "Aplikace Jira pro tuto platformu zatím není nastavena.",
+    "JIRA_APPROVAL_NEEDED": "Jira vyžaduje novou autorizaci. Správce firmy ji udělí v nastavení firmy.",
+    "JIRA_APPROVAL_REFUSED": "Na stránce Atlassian nebyla udělena autorizace. Začněte znovu, až se vám to bude hodit.",
+    "JIRA_SIGN_IN_FAILED": "Jira přihlášení nepřijala. Propojte ji znovu.",
+    "JIRA_NO_ACCESS": "Účet, který připojení autorizoval, k tomu nemá v Jira přístup.",
+    "JIRA_NOT_FOUND": "V Jira nenalezeno, nebo to účet, který připojení autorizoval, nevidí.",
+    "JIRA_BUSY": "Jira je zaneprázdněna a žádá o vyčkání. Zkuste to za chvíli znovu.",
+    "JIRA_UNREACHABLE": "S Jira se nelze spojit. Zkuste to za chvíli znovu.",
+    "JIRA_ERROR": "Jira odpověděla chybou. Zkuste to za chvíli znovu.",
+    "JIRA_NO_SITE": "Tato autorizace nezahrnuje žádný web Jira, který by platforma mohla použít. Autorizujte znovu a vyberte web s Jira.",
+    "JIRA_CHOOSE_SITE": "Správce firmy musí nejprve vybrat web Jira v nastavení firmy.",
+    "JIRA_SITE_IN_USE": "Některé projekty jsou stále namapovány na dosud používaný web Jira. Nejprve tato mapování odeberte, nebo web znovu autorizujte.",
+    "JIRA_STATE_INVALID": "Toto propojení jste nezahájili zde, nebo jste mezitím přepnuli firmu. Začněte znovu.",
+    "JIRA_STATE_EXPIRED": "Autorizace trvala příliš dlouho. Začněte znovu."
+  },
+  "shell": {
+    "company": "Firma",
+    "language": "Jazyk",
+    "signIn": "Přihlásit se",
+    "signOut": "Odhlásit se",
+    "sections": "Sekce",
+    "projects": "Projekty",
+    "settings": "Nastavení firmy",
+    "audit": "Záznam auditu",
+    "people": "Lidé",
+    "approvalRules": "Pravidla schvalování",
+    "myWork": "Moje práce",
+    "search": "Hledat",
+    "help": "Nápověda"
+  },
+  "welcome": {
+    "title": "Vítejte",
+    "body": "Přihlaste se firemním účtem a uvidíte své projekty.",
+    "unavailable": "S přihlašovací službou se teď nelze spojit. Zkuste to znovu za několik minut.",
+    "workTitle": "Nebo se přihlaste pracovním účtem",
+    "workEmail": "Pracovní e-mail",
+    "workContinue": "Pokračovat",
+    "workUnknown": "Vaše firma zde přihlášení Microsoft nepoužívá. Použijte tlačítko „Přihlásit se“ výše."
+  },
+  "home": {
+    "projectsTitle": "Projekty firmy {{company}}",
+    "noProjects": "Zatím žádné projekty. První může vytvořit správce firmy.",
+    "chooseCompany": "Vyberte nahoře na stránce firmu, abyste viděli její projekty.",
+    "noCompanyTitle": "Zatím nepatříte do žádné firmy",
+    "noCompanyBody": "Požádejte správce firmy o pozvánku a pak se přihlaste znovu.",
+    "noProjectsAdmin": "Zatím žádné projekty. Vytvořte první.",
+    "supportAccess": "Přístup podpory: jen pro čtení a každá otevřená stránka se zapisuje do záznamu auditu firmy.",
+    "notMember": "Nejste členem (vidíte ho, protože jste správcem firmy)"
+  },
+  "projects": {
+    "back": "Všechny projekty",
+    "new": {
+      "button": "Nový projekt",
+      "title": "Nový projekt",
+      "name": "Název projektu",
+      "key": "Klíč",
+      "keyHint": "2 až 10 velkých písmen nebo číslic, první musí být písmeno, například MOB",
+      "projectAdmin": "Správce projektu",
+      "projectAdminHint": "Spravuje členy projektu a jejich role",
+      "create": "Vytvořit projekt"
+    },
+    "language": "Jazyk exportu",
+    "languageAuto": "Vlastní jazyk každé osoby",
+    "languageSaved": "Uloženo",
+    "languageHint": "Dokumenty se exportují v tomto jazyce, pokud si daná osoba nevybere jiný."
+  },
+  "members": {
+    "title": "Členové",
+    "add": "Přidat člena",
+    "addTitle": "Přidat člena",
+    "editTitle": "Role: {{name}}",
+    "person": "Osoba",
+    "roles": "Role",
+    "projectAdmin": "Správce projektu",
+    "projectAdminHint": "Může přidávat a odebírat členy a měnit jejich role. Nezískává tím práva k samotným položkám.",
+    "noRole": "Žádná role",
+    "actions": "Akce",
+    "edit": "Změnit role",
+    "remove": "Odebrat"
+  },
+  "roles": {
+    "requester": {
+      "name": "Zadavatel",
+      "help": "Předkládá obchodní potřeby a sleduje jejich postup"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Výsledky, priority, rozsah a akceptace"
+    },
+    "sponsor": {
+      "name": "Sponzor",
+      "help": "Financuje práci; odpovídá za obchodní zdůvodnění"
+    },
+    "business_analyst": {
+      "name": "Byznys analytik",
+      "help": "Funkční požadavky, obchodní pravidla, uživatelské příběhy"
+    },
+    "solution_architect": {
+      "name": "Architekt řešení",
+      "help": "Architektura, integrace, omezení"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Vedoucí dodávky",
+      "help": "Vede proces a hlídá překážky"
+    },
+    "ux_designer": {
+      "name": "Návrhář UX/UI",
+      "help": "Uživatelské cesty, wireframy, návrh rozhraní"
+    },
+    "tech_lead": {
+      "name": "Technický vedoucí",
+      "help": "Přístup k implementaci a standardy"
+    },
+    "developer": {
+      "name": "Vývojář",
+      "help": "Implementuje a zaznamenává důkazy"
+    },
+    "qa_engineer": {
+      "name": "Inženýr QA",
+      "help": "Strategie testování, testovací případy, výsledky"
+    },
+    "devops_engineer": {
+      "name": "Inženýr DevOps",
+      "help": "Prostředí, pipeliny, provoz"
+    },
+    "stakeholder": {
+      "name": "Zainteresovaná osoba / Posuzovatel",
+      "help": "Dává zpětnou vazbu a zaznamenává rozhodnutí"
+    },
+    "release_owner": {
+      "name": "Manažer vydání",
+      "help": "Připravenost a uzavření vydání"
+    }
+  },
+  "languages": {
+    "en": "Angličtina (Velká Británie)",
+    "en_US": "Angličtina (USA)",
+    "zh_Hans": "Čínština (zjednodušená)",
+    "zh_Hant": "Čínština (tradiční)",
+    "cs": "Čeština",
+    "da": "Dánština",
+    "nl": "Nizozemština",
+    "fi": "Finština",
+    "fr": "Francouzština",
+    "de": "Němčina",
+    "hu": "Maďarština",
+    "it": "Italština",
+    "ja": "Japonština",
+    "ko": "Korejština",
+    "nb": "Norština",
+    "pl": "Polština",
+    "pt_BR": "Portugalština (Brazílie)",
+    "ru": "Ruština",
+    "es": "Španělština",
+    "sv": "Švédština",
+    "tr": "Turečtina",
+    "ar": "Arabština"
+  },
+  "settings": {
+    "title": "Nastavení firmy",
+    "productName": "Název produktu",
+    "productNameHint": "Zobrazuje se v záhlaví a na kartě prohlížeče všem ve vaší firmě",
+    "logoUrl": "Odkaz na logo",
+    "logoUrlHint": "Odkaz https na obrázek s vaším logem. Pokud logo nechcete, ponechte prázdné.",
+    "defaultLanguage": "Výchozí jazyk",
+    "defaultLanguageHint": "Používá se pro osoby, které si jazyk zatím nevybraly",
+    "saved": "Nastavení uloženo."
+  },
+  "audit": {
+    "title": "Záznam auditu",
+    "intro": "Každá změna a každý odmítnutý pokus ve vaší firmě. Události nelze nikdy změnit ani smazat.",
+    "person": "Osoba",
+    "anyone": "Kdokoli",
+    "recordType": "Záznam",
+    "anything": "Jakýkoli záznam",
+    "from": "Od",
+    "to": "Do",
+    "apply": "Použít filtry",
+    "when": "Kdy",
+    "what": "Co se stalo",
+    "record": "Záznam",
+    "system": "Platforma (instalační skript)",
+    "empty": "Těmto filtrům neodpovídá žádná událost.",
+    "more": "Zobrazit další",
+    "outcomes": {
+      "denied": "odmítnuto",
+      "failure": "neúspěšné",
+      "success": "hotovo"
+    },
+    "actions": {
+      "tenant_created": "Firma vytvořena",
+      "tenant_settings_changed": "Nastavení firmy změněno",
+      "project_created": "Projekt vytvořen",
+      "project_member_added": "Člen přidán do projektu",
+      "project_member_changed": "Role člena změněny",
+      "project_member_removed": "Člen odebrán z projektu",
+      "permission_denied": "Akce odmítnuta",
+      "support_access_opened": "Přístup podpory otevřen",
+      "support_access_closed": "Přístup podpory uzavřen",
+      "support_view": "Stránka zobrazena podporou",
+      "person_invited": "Osoba pozvána",
+      "person_invitation_resent": "Pozvánka odeslána znovu",
+      "person_joined": "Osoba přijala pozvánku",
+      "person_deactivated": "Osoba deaktivována",
+      "person_reactivated": "Osoba znovu aktivována",
+      "sso_saved": "Přihlášení Microsoft uloženo",
+      "sso_removed": "Přihlášení Microsoft odpojeno",
+      "person_joined_via_sso": "Osoba se připojila přes přihlášení Microsoft",
+      "item_created": "Položka vytvořena",
+      "item_draft_saved": "Koncept uložen",
+      "list_changed": "Seznam firmy změněn",
+      "file_uploaded": "Soubor nahrán",
+      "file_opened": "Soubor otevřen",
+      "item_submitted": "Položka odeslána",
+      "item_withdrawn": "Položka stažena z posuzování",
+      "item_approved": "Položka schválena",
+      "item_changes_requested": "Vyžádány změny",
+      "item_rejected": "Položka zamítnuta",
+      "item_reopened": "Položka znovu otevřena",
+      "item_superseded": "Verze nahrazena",
+      "item_blocked": "Položka označena jako blokovaná",
+      "item_unblocked": "Blokování zrušeno",
+      "comment_added": "Komentář přidán",
+      "comment_resolved": "Komentář vyřešen",
+      "comment_reopened": "Komentář znovu otevřen",
+      "approval_rules_draft_started": "Zahájena změna pravidel schvalování",
+      "approval_rules_stage_saved": "Fáze změněna v pravidlech schvalování",
+      "approval_rules_stage_reset": "Fáze vrácena na výchozí pravidla schvalování",
+      "approval_rules_stages_added": "Nové fáze cyklu přidány do konceptu pravidel schvalování",
+      "approval_rules_published": "Nová pravidla schvalování zveřejněna",
+      "approval_rules_draft_discarded": "Nezveřejněná pravidla schvalování zahozena",
+      "review_decided": "Rozhodnutí v posuzování",
+      "review_reviewer_invited": "Posuzovatel pozván",
+      "record_created": "Riziko, závislost nebo rozhodnutí zaznamenáno",
+      "record_updated": "Riziko, závislost nebo rozhodnutí změněno",
+      "record_closed": "Riziko, závislost nebo rozhodnutí uzavřeno",
+      "record_linked": "Riziko, závislost nebo rozhodnutí propojeno s položkou",
+      "record_unlinked": "Riziko, závislost nebo rozhodnutí odpojeno od položky",
+      "item_link_added": "Dvě položky propojeny",
+      "item_link_removed": "Propojení dvou položek odebráno",
+      "export_created": "Položka nebo fáze exportována jako Markdown",
+      "project_settings_changed": "Nastavení projektu změněno",
+      "tenant_ai_switched": "AI ve firmě zapnuta nebo vypnuta",
+      "project_ai_switched": "AI v projektu zapnuta nebo vypnuta",
+      "tenant_ai_limit_changed": "Měsíční limit AI změněn",
+      "tenant_ai_style_changed": "Styl psaní AI změněn",
+      "ai_suggestion_decided": "Rozhodnuto o návrhu AI",
+      "ai_finding_dismissed": "Připomínka AI zamítnuta",
+      "agent_handoff_created": "Balíček k předání vytvořen",
+      "tenant_handoff_roles_changed": "Role pro předání změněny",
+      "integration_connected": "Nástroj {{tool}} propojen",
+      "integration_updated": "Připojení k nástroji {{tool}} změněno",
+      "integration_tested": "Připojení k nástroji {{tool}} otestováno",
+      "integration_disconnected": "Nástroj {{tool}} odpojen",
+      "project_ado_mapped": "Projekt namapován na Azure DevOps",
+      "project_ado_unmapped": "Mapování na Azure DevOps odebráno",
+      "sync_job_failed": "Synchronizace selhala",
+      "sync_job_retried": "Synchronizace spuštěna znovu",
+      "sync_job_resolved": "Chyba synchronizace vyřešena ručně",
+      "item_sent_to_ado": "Odesláno do Azure DevOps",
+      "item_updated_in_ado": "Aktualizováno v Azure DevOps",
+      "project_ado_backfill": "Schválené položky odeslány do Azure DevOps",
+      "ado_proposal_opened": "Schválený obsah změněn v Azure DevOps",
+      "ado_proposal_applied": "Zahájena nová verze ze změny v Azure DevOps",
+      "ado_proposal_kept_approved": "Schválený text zachován přes změnu v Azure DevOps",
+      "item_linked_to_ado": "Propojeno s pracovní položkou v Azure DevOps",
+      "integration_repositories_chosen": "Repozitáře vybrány",
+      "project_github_mapped": "Složka projektu v GitHub nastavena",
+      "project_github_unmapped": "Složka projektu v GitHub odebrána",
+      "integration_publish_method_changed": "Způsob zveřejňování do GitHub změněn",
+      "item_published_to_github": "Zveřejněno do GitHub",
+      "project_prompts_published_to_github": "Instrukce pro AI zveřejněny do GitHub",
+      "project_github_publish_all": "Schválené položky zařazeny do fronty pro GitHub",
+      "item_code_linked": "Kód propojen s položkou",
+      "item_code_unlinked": "Propojení kódu s položkou odebráno",
+      "project_code_repositories_changed": "Repozitáře kódu změněny",
+      "project_read_from_ado": "Nástěnka načtena z Azure DevOps",
+      "tenant_branch_pattern_changed": "Vzor názvu větve změněn",
+      "ado_task_removed": "Úkol označen jako odebraný v Azure DevOps",
+      "plan_tasks_sent_to_ado": "Úkoly plánu vývoje odeslány do Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "Defekty QA odeslány do Azure DevOps",
+      "release_items_marked": "Položky označeny jako vydané",
+      "release_github_draft_created": "Koncept vydání vytvořen v GitHub",
+      "release_tagged_in_ado": "Vydané položky označeny štítkem v Azure DevOps",
+      "project_tool_chosen": "Projektový nástroj změněn",
+      "item_sent_to_tool": "Odesláno do nástroje {{tool}}",
+      "item_updated_in_tool": "Aktualizováno v nástroji {{tool}}",
+      "item_linked_to_ticket": "Propojeno s tiketem v nástroji {{tool}}",
+      "project_tool_mapped": "Projekt namapován na {{tool}}",
+      "project_tool_unmapped": "Mapování na {{tool}} odebráno",
+      "project_tool_backfill": "Schválené položky odeslány do nástroje {{tool}}",
+      "project_read_from_tool": "Nástěnka načtena z nástroje {{tool}}",
+      "ticket_proposal_opened": "Schválený obsah změněn v nástroji {{tool}}",
+      "ticket_proposal_applied": "Zahájena nová verze ze změny v nástroji {{tool}}",
+      "ticket_proposal_kept_approved": "Schválený text zachován přes změnu v nástroji {{tool}}",
+      "task_ticket_removed": "Úkol označen jako odebraný v nástroji {{tool}}",
+      "plan_tasks_sent_to_tool": "Úkoly plánu vývoje odeslány do nástroje {{tool}}",
+      "qa_validation_defects_sent_to_tool": "Defekty QA odeslány do nástroje {{tool}}",
+      "release_tagged_in_tool": "Vydané položky označeny štítkem v nástroji {{tool}}",
+      "integration_approval_needed": "{{tool}} vyžaduje novou autorizaci"
+    },
+    "recordTypes": {
+      "Tenant": "Firma",
+      "TenantSettings": "Nastavení firmy",
+      "Project": "Projekt",
+      "ProjectMembership": "Členství v projektu",
+      "SupportAccessGrant": "Přístup podpory",
+      "Route": "Stránka",
+      "TenantMembership": "Členství ve firmě",
+      "SsoConnection": "Přihlášení Microsoft",
+      "Item": "Položka",
+      "TenantList": "Seznam firmy",
+      "ItemFile": "Soubor",
+      "Comment": "Komentář",
+      "ApprovalRuleSet": "Pravidla schvalování",
+      "ProjectRecord": "Riziko, závislost nebo rozhodnutí",
+      "Export": "Export",
+      "AiSuggestion": "Návrh AI",
+      "AiFinding": "Připomínka AI",
+      "AgentHandoff": "Balíček k předání",
+      "IntegrationConnection": "Propojení integrace",
+      "SyncJob": "Úloha synchronizace"
+    }
+  },
+  "people": {
+    "title": "Lidé",
+    "intro": "Všichni, kdo mohou platformu ve vaší firmě používat. Deaktivované osoby ztrácejí přístup okamžitě.",
+    "status": "Stav",
+    "tenantAdmin": "Správce firmy",
+    "statuses": {
+      "invited": "Pozvána",
+      "active": "Aktivní",
+      "deactivated": "Deaktivována"
+    },
+    "resend": "Odeslat e-mail znovu",
+    "deactivate": "Deaktivovat",
+    "reactivate": "Znovu aktivovat",
+    "resent": "Pozvánka odeslána znovu.",
+    "deactivated": "Deaktivováno. Tato osoba už nemůže používat projekty firmy.",
+    "reactivated": "Znovu aktivováno.",
+    "invite": {
+      "button": "Pozvat osobu",
+      "title": "Pozvat osobu",
+      "intro": "Osoba dostane e-mail s odkazem na nastavení hesla. Odkaz platí 7 dní.",
+      "email": "Pracovní e-mail",
+      "emailInvalid": "Zadejte platnou e-mailovou adresu.",
+      "name": "Jméno",
+      "language": "Jazyk e-mailu",
+      "languageHint": "Také první jazyk této osoby na platformě",
+      "tenantAdminHint": "Správci firmy spravují lidi, projekty, nastavení a záznam auditu.",
+      "send": "Odeslat pozvánku",
+      "sent": "Pozvánka odeslána."
+    }
+  },
+  "sso": {
+    "title": "Přihlášení Microsoft (Entra ID)",
+    "intro": "Umožněte zaměstnancům přihlašovat se pracovním účtem Microsoft. Každý s e-mailovou adresou ve vašich doménách se stane členem firmy, bez rolí v projektech, dokud ho správce projektu nepřidá.",
+    "status": "Stav",
+    "connected": "propojeno pro {{domains}}",
+    "notConnected": "nepropojeno",
+    "step1": "Zaregistrujte aplikaci v centru pro správu Microsoft Entra (jeden tenant).",
+    "step2": "Přidejte do aplikace tento identifikátor URI přesměrování (web):",
+    "step3": "Vytvořte tajný klíč klienta a pak níže zkopírujte ID adresáře, ID aplikace a tajný klíč.",
+    "directoryId": "ID adresáře (tenanta)",
+    "directoryIdHint": "Na stránce s přehledem aplikace v Entra",
+    "clientId": "ID aplikace (klienta)",
+    "clientIdHint": "Na stránce s přehledem aplikace v Entra",
+    "clientSecret": "Tajný klíč klienta",
+    "clientSecretHint": "Hodnota tajného klíče z Entra. Už nikdy se nezobrazí.",
+    "clientSecretKeep": "Chcete-li zachovat současný tajný klíč, ponechte prázdné.",
+    "domains": "E-mailové domény",
+    "domainsHint": "E-mailové domény firmy oddělené čárkami. Veřejné domény, například gmail.com, se nepřijímají.",
+    "connect": "Propojit",
+    "update": "Uložit změny",
+    "remove": "Odpojit",
+    "saved": "Přihlášení Microsoft uloženo.",
+    "removed": "Přihlášení Microsoft odpojeno. Zaměstnanci teď používají heslo platformy."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Obchodní potřeba",
+      "fields": {
+        "description": {
+          "label": "Popis",
+          "help": "O co jde, v několika větách.",
+          "example": "Umožnit novým zákazníkům otevřít si osobní účet v mobilní aplikaci bez návštěvy pobočky."
+        },
+        "problem": {
+          "label": "Obchodní problém nebo příležitost",
+          "help": "Proč je to důležité právě teď. Alespoň 50 znaků: „viz příloha“ nestačí.",
+          "example": "Zákazníci čekají na schůzku na pobočce průměrně 9 dní; 30 % to vzdá, než si účet otevře."
+        },
+        "current_situation": {
+          "label": "Současný stav",
+          "help": "Jak to funguje dnes a kolik to stojí.",
+          "example": "Účty se otevírají na pobočce na papírových formulářích; každý zabere poradci 45 minut."
+        },
+        "desired_outcome": {
+          "label": "Očekávaný výsledek",
+          "help": "Co bude platit, až bude hotovo. Číslo pomáhá posuzovatelům.",
+          "example": "80 % nových účtů otevřených v aplikaci za méně než 10 minut, do konce příštího roku."
+        },
+        "success_measures": {
+          "label": "Měřítka úspěchu",
+          "help": "Jeden řádek na každé měřítko.",
+          "columns": {
+            "measure": "Měřítko",
+            "today": "Dnes",
+            "target": "Cíl",
+            "by_when": "Do kdy"
+          },
+          "example": "Účty otevřené v aplikaci | 0 % | 80 % | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Obchodní hodnota a přínosy",
+          "help": "Co firma získá: peníze, čas, nižší riziko, spokojenost zákazníků.",
+          "example": "Přibližně 20 000 ušetřených hodin poradců ročně a méně ztracených zákazníků."
+        },
+        "benefit_types": {
+          "label": "Druh přínosu",
+          "help": "Zaškrtněte všechny druhy přínosu, které platí."
+        },
+        "impacted_groups": {
+          "label": "Cíloví uživatelé nebo dotčené skupiny",
+          "help": "Alespoň jedna skupina.",
+          "columns": {
+            "group": "Skupina",
+            "how_affected": "Jak se jich to týká",
+            "rough_size": "Přibližná velikost"
+          },
+          "example": "Noví soukromí zákazníci | Otevírají si účet sami | 40 000 ročně"
+        },
+        "in_scope": {
+          "label": "V rozsahu",
+          "help": "Alespoň jedna položka.",
+          "example": "Osobní účty pro dospělé žijící ve Francii"
+        },
+        "out_of_scope": {
+          "label": "Mimo rozsah",
+          "help": "Co tato potřeba nezahrnuje, aby později nedošlo k překvapení.",
+          "example": "Firemní účty"
+        },
+        "constraints": {
+          "label": "Omezení",
+          "help": "Meze, které musí řešení respektovat: zákony, rozpočet, termíny, systémy.",
+          "example": "Ověření totožnosti musí odpovídat předpisům proti praní peněz"
+        },
+        "assumptions": {
+          "label": "Předpoklady",
+          "help": "Co považujete za pravdivé, ale zatím to není ověřeno.",
+          "example": "Většina zákazníků má platný doklad totožnosti a telefon s fotoaparátem"
+        },
+        "urgency": {
+          "label": "Naléhavost",
+          "help": "Jak brzy je to potřeba. Vysoká nebo kritická vyžaduje důvod."
+        },
+        "urgency_reason": {
+          "label": "Důvod naléhavosti",
+          "help": "Povinný, když je naléhavost vysoká nebo kritická.",
+          "example": "Konkurent spouští stejnou službu v březnu."
+        },
+        "requested_by": {
+          "label": "Očekávaný termín",
+          "help": "Datum, do kterého by firma ráda viděla výsledek."
+        },
+        "requester": {
+          "label": "Žádající osoba",
+          "help": "Osoba, která o tuto práci žádá."
+        },
+        "business_owner": {
+          "label": "Vlastník za byznys",
+          "help": "Osoba odpovědná za výsledek na straně byznysu."
+        },
+        "sponsor": {
+          "label": "Sponzor",
+          "help": "Zde volitelné; v epiku povinné."
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Obchodní potřeba říká, co byznys potřebuje a proč, dříve než kdokoli rozhodne, jak to postavit.",
+        "writer": "Píše ji zadavatel nebo Product Owner.",
+        "approver": "Schvaluje ji Product Owner podle výchozích pravidel; vaše firma si může nastavit jiná.",
+        "tips": "Popište problém, ne řešení. Uveďte čísla: kolik lidí, kolik času nebo peněz. Řekněte, co je mimo rozsah.",
+        "next": "Po schválení ji Product Owner promění v epik."
+      }
+    },
+    "epic": {
+      "title": "Epik",
+      "fields": {
+        "source_requests": {
+          "label": "Výchozí obchodní potřeby",
+          "help": "Alespoň jedna schválená obchodní potřeba."
+        },
+        "objective": {
+          "label": "Záměr",
+          "help": "Čeho má epik dosáhnout.",
+          "example": "Nabídnout plně digitální otevření účtu v mobilní aplikaci."
+        },
+        "business_outcome": {
+          "label": "Obchodní výsledek",
+          "help": "Změna, kterou byznys uvidí.",
+          "example": "Většina nových zákazníků začíná bez schůzky na pobočce."
+        },
+        "strategic_goals": {
+          "label": "Soulad se strategií",
+          "help": "Alespoň jeden z cílů firmy."
+        },
+        "alignment_note": {
+          "label": "Jak podporuje cíle",
+          "help": "Jedna nebo dvě věty o tom, jak epik podporuje vybrané cíle.",
+          "example": "Podporuje cíl „Digitál na prvním místě“ tím, že přesouvá naši hlavní prodejní cestu do aplikace."
+        },
+        "in_scope": {
+          "label": "V rozsahu",
+          "help": "Alespoň jedna položka.",
+          "example": "Ověření totožnosti, založení účtu, objednání první karty"
+        },
+        "out_of_scope": {
+          "label": "Mimo rozsah",
+          "help": "Co epik nezahrnuje.",
+          "example": "Půjčky a spořicí produkty"
+        },
+        "expected_value": {
+          "label": "Očekávaná hodnota",
+          "help": "Slovy; znáte-li částku, přidejte ji.",
+          "example": "Nižší náklady na nový účet a méně nedokončených žádostí."
+        },
+        "expected_amount": {
+          "label": "Očekávaná částka",
+          "help": "Stačí odhad; není-li znám, ponechte prázdné.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Měna",
+          "help": "Měna očekávané částky."
+        },
+        "success_measures": {
+          "label": "Měřítka úspěchu",
+          "help": "Jeden řádek na každé měřítko.",
+          "columns": {
+            "measure": "Měřítko",
+            "baseline": "Výchozí hodnota",
+            "target": "Cíl",
+            "by_when": "Do kdy"
+          },
+          "example": "Náklady na nový účet | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Hlavní schopnosti",
+          "help": "Z každé schopnosti se obvykle stane jedna funkce.",
+          "example": "Ověření totožnosti"
+        },
+        "assumptions": {
+          "label": "Předpoklady",
+          "help": "Co považujete za pravdivé, ale zatím to není ověřeno.",
+          "example": "Dodavatel ověření totožnosti schválený oddělením Compliance"
+        },
+        "stakeholders": {
+          "label": "Zainteresované strany",
+          "help": "Osoby nebo skupiny, kterým na výsledku záleží, a proč.",
+          "columns": {
+            "who": "Osoba nebo název",
+            "role": "Role v epiku",
+            "interest": "Zájem"
+          },
+          "example": "Tým Compliance | Posuzovatel | Předpisy proti praní peněz"
+        },
+        "sponsor": {
+          "label": "Sponzor",
+          "help": "Povinné. Ve výchozím nastavení epik schvaluje sponzor."
+        },
+        "priority": {
+          "label": "Priorita",
+          "help": "1 je nejnaléhavější, 4 nejméně naléhavá."
+        },
+        "value_score": {
+          "label": "Skóre hodnoty",
+          "help": "Od 1 do 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Datum zahájení",
+          "help": "Kdy má práce začít."
+        },
+        "target_date": {
+          "label": "Cílové datum",
+          "help": "Kdy má být výsledek dodán."
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Epik je velký kus práce, který přináší jeden obchodní výsledek. Sdružuje funkce potřebné k jeho dosažení.",
+        "writer": "Píše ho Product Owner z jedné nebo více schválených obchodních potřeb.",
+        "approver": "Schvaluje ho sponzor podle výchozích pravidel.",
+        "tips": "Propojte ho se strategickými cíli firmy. Vypište schopnosti: z každé se obvykle stane jedna funkce. Dejte měřítkům úspěchu výchozí hodnotu a cíl.",
+        "next": "Po schválení se jeho schopnosti rozdělí na funkce."
+      }
+    },
+    "feature": {
+      "title": "Funkce",
+      "fields": {
+        "parent_epic": {
+          "label": "Nadřazený epik",
+          "help": "Schválený epik."
+        },
+        "capability": {
+          "label": "Dodávaná schopnost",
+          "help": "Jedna ze schopností nadřazeného epiku, nebo nová.",
+          "example": "Ověření totožnosti"
+        },
+        "description": {
+          "label": "Popis",
+          "help": "Co tato funkce dělá, jednoduchými slovy.",
+          "example": "Zákazník vyfotí svůj doklad a pořídí selfie; aplikace zkontroluje, zda se shodují."
+        },
+        "user_value": {
+          "label": "Přínos pro uživatele",
+          "help": "Co se změní pro lidi, kteří ji používají.",
+          "example": "Prokázání totožnosti trvá dvě minuty místo návštěvy pobočky."
+        },
+        "in_scope": {
+          "label": "V rozsahu",
+          "help": "Alespoň jedna položka.",
+          "example": "Francouzské občanské průkazy a pasy"
+        },
+        "out_of_scope": {
+          "label": "Mimo rozsah",
+          "help": "Co tato funkce nezahrnuje.",
+          "example": "Povolení k pobytu"
+        },
+        "business_rules": {
+          "label": "Obchodní pravidla",
+          "help": "Pravidla, která musí funkce dodržet, jedno na položku.",
+          "example": "Doklad s prošlou platností se odmítne"
+        },
+        "acceptance_conditions": {
+          "label": "Podmínky přijetí",
+          "help": "Alespoň jedna: jak byznys tuto funkci přijme.",
+          "example": "9 z 10 testovacích zákazníků projde ověřením na první pokus"
+        },
+        "open_questions": {
+          "label": "Otevřené otázky",
+          "help": "Blokující otázka musí být před schválením zodpovězena nebo uzavřena.",
+          "columns": {
+            "question": "Otázka",
+            "asked_of": "Komu",
+            "answer": "Odpověď",
+            "state": "Stav",
+            "blocking": "Blokuje schválení"
+          },
+          "example": "Přijímáme poškozené doklady? | Compliance | Ne, pokud není fotografie čitelná | Zodpovězeno | Ne"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Rozhoduje o rozsahu a přijímá funkci."
+        },
+        "business_analyst": {
+          "label": "Byznys analytik",
+          "help": "Píše specifikaci a příběhy."
+        },
+        "priority": {
+          "label": "Priorita",
+          "help": "1 je nejnaléhavější, 4 nejméně naléhavá."
+        },
+        "size": {
+          "label": "Velikost",
+          "help": "Hrubá velikost: S, M, L nebo XL."
+        },
+        "target_release": {
+          "label": "Cílové vydání",
+          "help": "Vydání, pro které je tato funkce plánována.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Funkce je jedna schopnost, kterou uživatelé vidí a která je dost malá na to, aby se dodala v jednom vydání.",
+        "writer": "Píše ji Product Owner nebo byznys analytik ze schváleného epiku.",
+        "approver": "Schvaluje ji Product Owner podle výchozích pravidel (sponzor, pokud ji napsal Product Owner).",
+        "tips": "Řekněte, co se pro uživatele změní. Napište podmínky přijetí, které může byznys ověřit. Před odesláním uzavřete blokující otázky.",
+        "next": "Po schválení píše byznys analytik její funkční specifikaci a uživatelské příběhy."
+      }
+    },
+    "functional_spec": {
+      "title": "Funkční specifikace",
+      "fields": {
+        "features": {
+          "label": "Zahrnuté funkce",
+          "help": "Jedna nebo více schválených funkcí."
+        },
+        "context": {
+          "label": "Kontext a účel",
+          "help": "Proč tato specifikace existuje a co zahrnuje.",
+          "example": "Popisuje ověření totožnosti při mobilním otevření účtu pro funkci FE-0001."
+        },
+        "actors": {
+          "label": "Aktéři",
+          "help": "Všichni a vše, co se účastní.",
+          "columns": {
+            "actor": "Aktér",
+            "description": "Popis",
+            "kind": "Druh"
+          },
+          "example": "Nový zákazník | Otevírá si účet v aplikaci | Osoba"
+        },
+        "requirements": {
+          "label": "Funkční požadavky",
+          "help": "Čísla (FR-01, FR-02…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "text": "Požadavek",
+            "priority": "Priorita",
+            "source": "Zdroj"
+          },
+          "example": "FR-01 | Aplikace přečte z dokladu jméno a datum narození | Nutné | Compliance"
+        },
+        "rules": {
+          "label": "Obchodní pravidla",
+          "help": "Čísla (RULE-01…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "rule": "Pravidlo",
+            "example": "Příklad"
+          },
+          "example": "RULE-01 | Doklad, kterému do 30 dnů končí platnost, se odmítne | Doklad platný do příštího týdne: odmítnut"
+        },
+        "data_items": {
+          "label": "Data",
+          "help": "Informace, které řešení čte nebo ukládá.",
+          "columns": {
+            "item": "Informace",
+            "meaning": "Význam",
+            "format": "Formát",
+            "mandatory": "Povinné",
+            "source": "Zdroj",
+            "personal": "Osobní údaje"
+          },
+          "example": "Datum narození | Datum narození uvedené na dokladu | RRRR-MM-DD | Ano | Doklad totožnosti | Ano"
+        },
+        "process": {
+          "label": "Postup a obrazovky",
+          "help": "Kroky, které lidé dělají, a obrazovky, které vidí.",
+          "example": "1. Zákazník naskenuje doklad. 2. Aplikace ukáže přečtené údaje. 3. Zákazník pořídí selfie. 4. Aplikace ukáže výsledek."
+        },
+        "use_cases": {
+          "label": "Případy užití",
+          "help": "Jak osoba krok za krokem dosáhne jednoho cíle. Čísla (UC-01, UC-02…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "goal": "Cíl",
+            "actor": "Aktér",
+            "steps": "Kroky",
+            "result": "Výsledek"
+          },
+          "example": "UC-01 | Prokázat svou totožnost | Nový zákazník | 1. Naskenovat doklad. 2. Zkontrolovat přečtené údaje. 3. Pořídit selfie. | Totožnost je potvrzena"
+        },
+        "exceptions": {
+          "label": "Výjimky a chybové případy",
+          "help": "Co se může pokazit a co se má stát pak.",
+          "columns": {
+            "scenario": "Situace",
+            "expected": "Očekávané chování"
+          },
+          "example": "Fotografie je rozmazaná | Požádat zákazníka o nový pokus, nejvýše 3krát"
+        },
+        "permissions": {
+          "label": "Oprávnění",
+          "help": "Kdo smí co dělat a kdy.",
+          "columns": {
+            "actor": "Aktér",
+            "action": "Akce",
+            "allowed_when": "Povoleno, když"
+          },
+          "example": "Poradce na pobočce | Vidět výsledek ověření | Zákazník požádal o pomoc"
+        },
+        "nfrs": {
+          "label": "Nefunkční požadavky",
+          "help": "Rychlost, bezpečnost, přístupnost a další vlastnosti kvality.",
+          "columns": {
+            "category": "Kategorie",
+            "requirement": "Požadavek",
+            "target": "Cíl",
+            "consulted": "Projednáno s"
+          },
+          "example": "Výkon | Ověření odpovídá rychle | Do 5 sekund | Ano"
+        },
+        "assumptions": {
+          "label": "Předpoklady",
+          "help": "Co považujete za pravdivé, ale zatím to není ověřeno.",
+          "example": "Dodavatel vrací výsledek u 99 % ověření"
+        },
+        "open_questions": {
+          "label": "Otevřené otázky",
+          "help": "Blokující otázka musí být před schválením zodpovězena nebo uzavřena.",
+          "columns": {
+            "question": "Otázka",
+            "asked_of": "Komu",
+            "answer": "Odpověď",
+            "state": "Stav",
+            "blocking": "Blokuje schválení"
+          },
+          "example": "Jaká kvalita selfie stačí? | Dodavatel | Jejich výchozí práh | Zodpovězeno | Ne"
+        },
+        "business_analyst": {
+          "label": "Byznys analytik",
+          "help": "Autor specifikace."
+        },
+        "solution_architect": {
+          "label": "Architekt řešení",
+          "help": "Kontroluje, zda řešení zapadá do systémů."
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Funkční specifikace přesně popisuje, co musí řešení dělat: aktéry, požadavky, pravidla, data a chybové případy.",
+        "writer": "Píše ji byznys analytik pro jednu nebo více schválených funkcí.",
+        "approver": "Schvalují ji společně Product Owner a architekt řešení podle výchozích pravidel.",
+        "tips": "Jeden požadavek na řádek; platforma je čísluje FR-01, FR-02… Ke každému obchodnímu pravidlu dejte příklad. Popište, kdo co dělá, jako případy užití (UC-01, UC-02…). Myslete na to, co se může pokazit.",
+        "next": "Uživatelské příběhy pak odkazují na požadavky a případy užití a platforma ukazuje ty, které zatím žádný příběh nepokrývá."
+      }
+    },
+    "user_story": {
+      "title": "Uživatelský příběh",
+      "fields": {
+        "parent_feature": {
+          "label": "Nadřazená funkce",
+          "help": "Schválená funkce."
+        },
+        "requirements": {
+          "label": "Pokryté požadavky",
+          "help": "Ze schválených specifikací nadřazené funkce."
+        },
+        "use_cases": {
+          "label": "Pokryté případy užití",
+          "help": "Ze schválených specifikací nadřazené funkce."
+        },
+        "persona": {
+          "label": "Jako",
+          "help": "Aktér ze specifikace, nebo někdo jiný.",
+          "example": "nový zákazník"
+        },
+        "need": {
+          "label": "Chci",
+          "help": "Co chce osoba udělat, z jejího pohledu.",
+          "example": "naskenovat svůj doklad telefonem"
+        },
+        "benefit": {
+          "label": "Aby",
+          "help": "Proč je to pro ni důležité.",
+          "example": "nebylo nutné psát údaje ručně"
+        },
+        "statement": {
+          "label": "Příběh",
+          "help": "Složí se ze tří polí výše."
+        },
+        "description": {
+          "label": "Popis",
+          "help": "Vše, co tým potřebuje kromě samotného příběhu.",
+          "example": "Obrazovka skenování otevře zadní fotoaparát a ukáže rámeček pro doklad."
+        },
+        "acceptance_criteria": {
+          "label": "Akceptační kritéria",
+          "help": "Za předpokladu, Když a Pak společně, nebo volný text.",
+          "columns": {
+            "given": "Za předpokladu",
+            "when": "Když",
+            "then": "Pak",
+            "text": "Nebo vlastními slovy"
+          },
+          "example": "platný doklad totožnosti | ho naskenuji | se vyplní jméno a datum narození"
+        },
+        "rules": {
+          "label": "Použitá obchodní pravidla",
+          "help": "Pravidla ze specifikace, která se tohoto příběhu týkají.",
+          "example": "FS-0001/RULE-01 (nebo pravidlo napište vlastními slovy: „Doklad s prošlou platností se odmítne“)"
+        },
+        "priority": {
+          "label": "Priorita",
+          "help": "1 je nejnaléhavější, 4 nejméně naléhavá."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "Odhad pracnosti od týmu."
+        },
+        "ready_checklist": {
+          "label": "Definice připravenosti (DoR)",
+          "help": "Před odesláním musí být zaškrtnuta každá položka."
+        },
+        "business_analyst": {
+          "label": "Byznys analytik",
+          "help": "Píše příběh a odpovídá na otázky k němu."
+        },
+        "design_links": {
+          "label": "Odkazy na návrhy rozhraní",
+          "help": "Odkazy na makety nebo návrhové soubory.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iterace",
+          "help": "Sprint plánovaný pro tento příběh.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Uživatelský příběh je malý kus hodnoty, který tým postaví v jednom sprintu, vyprávěný z pohledu uživatele.",
+        "writer": "Píše ho Product Owner nebo byznys analytik ze schválené funkce.",
+        "approver": "Schvaluje ho Product Owner podle výchozích pravidel.",
+        "tips": "Použijte „Jako…, chci…, aby…“. Akceptační kritéria pište jako Za předpokladu, Když, Pak. Před odesláním zaškrtněte položky definice připravenosti.",
+        "next": "Po schválení se příběh dostane na nástěnku týmu v projektovém nástroji, pokud ho projekt má, připravený na sprint."
+      }
+    },
+    "ux_ui_design": {
+      "title": "Návrh UX/UI",
+      "fields": {
+        "feature": {
+          "label": "Funkce",
+          "help": "Schválená funkce, ke které tento návrh patří."
+        },
+        "covered_stories": {
+          "label": "Zahrnuté uživatelské příběhy",
+          "help": "Schválené příběhy funkce, které tento návrh ukazuje. Každý potřebuje alespoň jednu obrazovku."
+        },
+        "personas": {
+          "label": "Persony",
+          "help": "Kdo obrazovky používá a co od nich potřebuje.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Co potřebuje"
+          },
+          "example": "Nový zákazník | Otevřít si účet v telefonu za méně než 10 minut"
+        },
+        "user_journeys": {
+          "label": "Uživatelské cesty",
+          "help": "Kroky, které osoba dělá od začátku do konce, včetně hlavních chybových cest.",
+          "example": "Uvítání, sken dokladu, selfie, kontrola údajů, potvrzení. Pokud sken dvakrát selže, nabídnout schůzku na pobočce."
+        },
+        "navigation": {
+          "label": "Navigace",
+          "help": "Jak jsou obrazovky propojeny: nabídky, tlačítka zpět, kde každá cesta začíná.",
+          "example": "Otevírá se z uvítací obrazovky; Zpět vrátí na předchozí krok bez ztráty zadaných údajů."
+        },
+        "screens": {
+          "label": "Obrazovky",
+          "help": "Jeden řádek na obrazovku. Čísla (SCR-01, SCR-02…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "screen": "Obrazovka",
+            "purpose": "Účel",
+            "stories": "Zobrazené příběhy"
+          },
+          "example": "SCR-01 | Sken dokladu | Provést osobu skenováním přední strany dokladu | US-0004"
+        },
+        "design_links": {
+          "label": "Odkazy na návrhy",
+          "help": "Odkazy na návrhové soubory (Figma, Adobe XD, Miro nebo jiný nástroj), jen https. Platforma může ověřit, zda každý odkaz odpovídá; soubor nikdy neotevírá.",
+          "columns": {
+            "url": "Odkaz (https)",
+            "kind": "Druh",
+            "screen": "Obrazovka (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototyp | SCR-01"
+        },
+        "interaction": {
+          "label": "Interakce a stavy",
+          "help": "Stavy načítání, prázdný, chybový a úspěšný; důležité animace a gesta.",
+          "example": "Během skenování je vidět kruh průběhu; po 20 sekundách bez výsledku nabídne chybový stav nový pokus."
+        },
+        "responsive": {
+          "label": "Velikosti obrazovek",
+          "help": "Velikosti obrazovek, které návrh zahrnuje."
+        },
+        "accessibility_target": {
+          "label": "Cíl přístupnosti",
+          "help": "Úroveň, kterou musí obrazovky splnit."
+        },
+        "accessibility_notes": {
+          "label": "Poznámky k přístupnosti",
+          "help": "Jak návrh cíl splňuje: kontrast, pořadí fokusu, textové alternativy, velikost dotykových ploch.",
+          "example": "Veškerý text má kontrast alespoň 4,5:1; obrazovka fotoaparátu dává hlasové pokyny lidem, kteří nevidí rámeček."
+        },
+        "design_system": {
+          "label": "Návrhový systém",
+          "help": "Použité komponenty a styly a případné nové komponenty, které tento návrh přidává.",
+          "example": "Používá návrhový systém banky 3.2; přidává jednu novou komponentu: rámeček pro sken dokladu."
+        },
+        "ux_feedback": {
+          "label": "Zpětná vazba uživatelů",
+          "help": "Co ukázaly testy nebo rozhovory a co bylo rozhodnuto.",
+          "columns": {
+            "source": "Zdroj",
+            "finding": "Zjištění",
+            "decision": "Rozhodnutí"
+          },
+          "example": "Rychlý test, 5 osob | 3 z 5 přehlédly tlačítko „Zkusit znovu“ | Tlačítko přesunuto nad fotografii"
+        },
+        "open_questions": {
+          "label": "Otevřené otázky",
+          "help": "Blokující otázka musí být před schválením zodpovězena nebo uzavřena.",
+          "columns": {
+            "question": "Otázka",
+            "asked_of": "Komu",
+            "answer": "Odpověď",
+            "state": "Stav",
+            "blocking": "Blokuje schválení"
+          },
+          "example": "Přijímáme poškozené doklady? | Compliance | Ne, pokud není fotografie čitelná | Zodpovězeno | Ne"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Návrh UX/UI ukazuje, jak budou lidé funkci používat: kdo jsou, jejich cesty, obrazovky a jak splňují potřeby přístupnosti.",
+        "writer": "Píše ho návrhář UX pro schválenou funkci, jakmile jsou schváleny její uživatelské příběhy.",
+        "approver": "Schvaluje ho Product Owner podle výchozích pravidel.",
+        "tips": "Samotný návrh nechte v návrhovém nástroji a sem vložte odkazy. U každé obrazovky uveďte příběhy, které ukazuje, aby posuzovatelé viděli, že každý příběh má obrazovku.",
+        "next": "Na schválený návrh pak navazují technická specifikace a strategie testování."
+      }
+    },
+    "technical_spec": {
+      "title": "Technická specifikace",
+      "fields": {
+        "feature": {
+          "label": "Funkce",
+          "help": "Schválená funkce, kterou tato specifikace staví. Potřebuje schválenou funkční specifikaci."
+        },
+        "context": {
+          "label": "Kontext a rozsah",
+          "help": "Co tato specifikace zahrnuje a co vynechává.",
+          "example": "Zahrnuje ověření totožnosti při mobilním otevření účtu (FE-0001); objednání karty je mimo rozsah."
+        },
+        "architecture": {
+          "label": "Přehled architektury",
+          "help": "Jak do sebe části zapadají. Přiložte diagram nebo přidejte odkaz v části „Přílohy“.",
+          "example": "Aplikace volá novou službu ověření totožnosti, která volá dodavatele a ukládá výsledek k záznamu zákazníka."
+        },
+        "components": {
+          "label": "Komponenty",
+          "help": "Jeden řádek na komponentu. Čísla (CMP-01, CMP-02…) se přidělují při uložení a nikdy se nemění. Vyberte funkční požadavky, které každá pokrývá: každý požadavek potřebuje alespoň jednu komponentu.",
+          "columns": {
+            "id": "Č.",
+            "component": "Komponenta",
+            "responsibility": "Odpovědnost",
+            "requirements": "Pokryté požadavky"
+          },
+          "example": "CMP-01 | Služba ověření totožnosti | Posílá sken dodavateli a uchovává výsledek | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API a integrační kontrakty",
+          "help": "Rozhraní, která komponenty nabízejí (příchozí) nebo volají (odchozí), a kdo je vlastní.",
+          "columns": {
+            "name": "Název",
+            "direction": "Směr",
+            "protocol": "Protokol",
+            "owner": "Vlastník"
+          },
+          "example": "API dodavatele ověření | Odchozí | REST přes HTTPS | Partnerský tým"
+        },
+        "data_model": {
+          "label": "Datový model a toky",
+          "help": "Ukládaná nebo přesouvaná data a kam jdou.",
+          "example": "Uchovává výsledek ověření (úspěch, neúspěch, důvod) 5 let; fotografii dokladu neuchovává nikdy."
+        },
+        "security": {
+          "label": "Bezpečnost",
+          "help": "Přihlašování, práva, šifrování, osobní údaje a zvažované hrozby.",
+          "example": "Volání dodavatele používají vzájemné TLS; výsledky jsou v úložišti šifrované; číst je může jen onboardingová služba."
+        },
+        "performance": {
+          "label": "Výkonnostní cíle",
+          "help": "Měřitelné cíle, kterých musí řešení dosáhnout.",
+          "columns": {
+            "measure": "Měřítko",
+            "target": "Cíl"
+          },
+          "example": "Čas do výsledku | Do 10 sekund u 95 % ověření"
+        },
+        "observability": {
+          "label": "Protokolování a sledování",
+          "help": "Co se zaznamenává, měří a na co se upozorňuje.",
+          "example": "Každé ověření zaznamená dobu trvání a kód výsledku; upozornění se spustí, když během 10 minut selže více než 5 %."
+        },
+        "constraints": {
+          "label": "Technická omezení",
+          "help": "Meze, které musí řešení respektovat: platformy, verze, hosting, rozpočet.",
+          "example": "Musí běžet v oblasti Azure banky v EU; dodavatel povoluje 20 volání za sekundu."
+        },
+        "decisions": {
+          "label": "Technická rozhodnutí",
+          "help": "Čísla (DEC-01, DEC-02…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "decision": "Rozhodnutí",
+            "reason": "Zdůvodnění",
+            "alternatives": "Zvažované alternativy"
+          },
+          "example": "DEC-01 | Volat dodavatele ze serveru, ne z aplikace | Klíč API zůstává mimo telefony | Přímá volání z aplikace"
+        },
+        "risks": {
+          "label": "Technická rizika",
+          "help": "Riziko s vysokým dopadem potřebuje opatření.",
+          "columns": {
+            "risk": "Riziko",
+            "impact": "Dopad",
+            "mitigation": "Opatření"
+          },
+          "example": "Výpadek u dodavatele | Vysoký | Zařadit ověření do fronty a sdělit zákazníkovi, že výsledek přijde e-mailem"
+        },
+        "open_questions": {
+          "label": "Otevřené otázky",
+          "help": "Blokující otázka musí být před schválením zodpovězena nebo uzavřena.",
+          "columns": {
+            "question": "Otázka",
+            "asked_of": "Komu",
+            "answer": "Odpověď",
+            "state": "Stav",
+            "blocking": "Blokuje schválení"
+          },
+          "example": "Přijímáme poškozené doklady? | Compliance | Ne, pokud není fotografie čitelná | Zodpovězeno | Ne"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Technická specifikace říká, jak bude funkce postavena: komponenty, rozhraní, data, bezpečnost a cíle kvality, spolu se zaznamenanými rozhodnutími a riziky.",
+        "writer": "Píše ji architekt řešení nebo technický vedoucí pro schválenou funkci, jakmile je schválena její funkční specifikace.",
+        "approver": "Schvaluje ji architekt řešení, nebo technický vedoucí, pokud ji napsal architekt, podle výchozích pravidel.",
+        "tips": "Začněte od funkčních požadavků: dejte každému požadavku alespoň jednu komponentu. Napište, proč bylo řešení zvoleno, nejen jaké je.",
+        "next": "Plán vývoje pak rozdělí práci na úkoly pro každý uživatelský příběh."
+      }
+    },
+    "development_preparation": {
+      "title": "Plán vývoje",
+      "fields": {
+        "story": {
+          "label": "Uživatelský příběh",
+          "help": "Schválený uživatelský příběh, který tento plán staví. Jeho funkce potřebuje schválenou technickou specifikaci."
+        },
+        "approach": {
+          "label": "Přístup k implementaci",
+          "help": "Jak tým tento příběh postaví, v několika větách.",
+          "example": "Přidat do aplikace obrazovku nahrávání a do služby ověření totožnosti nový koncový bod; znovu použít stávající kompresi obrázků."
+        },
+        "tasks": {
+          "label": "Technické úkoly",
+          "help": "Jeden řádek na úkol. Čísla (TSK-01, TSK-02…) se přidělují při uložení a nikdy se nemění. Vyberte komponentu technické specifikace, na které úkol pracuje, a uveďte odhad v hodinách: úkoly nad 40 hodin rozdělte.",
+          "columns": {
+            "id": "Č.",
+            "task": "Úkol",
+            "kind": "Druh",
+            "component": "Komponenta",
+            "estimate": "Odhad (hodiny)"
+          },
+          "example": "TSK-01 | Postavit obrazovku nahrávání | Vývoj | TS-0001/CMP-01 | 12",
+          "total": "Celkem: {{hours}} hodin"
+        },
+        "branch": {
+          "label": "Název větve",
+          "help": "Větev Git pro tento příběh. Název se navrhuje podle kódu příběhu; vzor firmy je v Nastavení.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Potřebná konfigurace a tajné klíče",
+          "help": "Nastavení a tajné klíče, které práce potřebuje. Uveďte jejich názvy; hodnotu tajného klíče sem nikdy nepište.",
+          "example": "Nová položka v úložišti klíčů pro klíč API dodavatele ověření; časový limit 10 sekund."
+        },
+        "environments": {
+          "label": "Prostředí",
+          "help": "Kam se práce nasazuje před vydáním."
+        },
+        "feature_flags": {
+          "label": "Přepínače funkcí",
+          "help": "Přepínače, které zapínají nebo vypínají nové chování.",
+          "columns": {
+            "flag": "Přepínač",
+            "purpose": "Účel",
+            "default": "Ve výchozím stavu zapnuto"
+          },
+          "example": "id-upload | Umožňuje zákazníkům nahrát fotografii dokladu | Ne"
+        },
+        "quality": {
+          "label": "Očekávání na kvalitu",
+          "help": "Kvalita kódu, pokrytí testy nebo výkon, na kterých se tým pro tento příběh shodl.",
+          "example": "Jednotkové testy pokrývají nový koncový bod; obrazovka projde kontrolami přístupnosti."
+        },
+        "definition_of_done": {
+          "label": "Definice hotovo (DoD)",
+          "help": "Zaškrtněte každou položku, kterou se tým zavazuje splnit. Nezaškrtnutá položka potřebuje důvod níže."
+        },
+        "dod_exceptions": {
+          "label": "Nezaškrtnuté položky definice hotovo",
+          "help": "U každé nezaškrtnuté položky řekněte, proč se tohoto příběhu netýká.",
+          "columns": {
+            "item": "Položka",
+            "reason": "Zdůvodnění"
+          },
+          "example": "Dokumentace aktualizována | Žádná změna viditelná pro uživatele"
+        },
+        "dod_additions": {
+          "label": "Další položky pro hotovo u tohoto příběhu",
+          "help": "Položky, které tým přidává jen pro tento příběh.",
+          "example": "Bezpečnostní tým zkontroloval limity nahrávání"
+        },
+        "dependencies": {
+          "label": "Závislosti a pořadí",
+          "help": "Co se musí stát nejdřív, v týmu i mimo něj.",
+          "example": "Testovací účet dodavatele musí být připraven před TSK-02."
+        },
+        "open_questions": {
+          "label": "Otevřené otázky",
+          "help": "Blokující otázka musí být před schválením zodpovězena nebo uzavřena.",
+          "columns": {
+            "question": "Otázka",
+            "asked_of": "Komu",
+            "answer": "Odpověď",
+            "state": "Stav",
+            "blocking": "Blokuje schválení"
+          },
+          "example": "Přijímáme poškozené doklady? | Compliance | Ne, pokud není fotografie čitelná | Zodpovězeno | Ne"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Plán vývoje rozděluje jeden schválený uživatelský příběh na odhadnuté technické úkoly a zaznamenává definici hotovo dohodnutou týmem.",
+        "writer": "Píše ho technický vedoucí pro schválený uživatelský příběh, jakmile je schválena technická specifikace jeho funkce.",
+        "approver": "Schvaluje ho architekt řešení nebo jiný technický vedoucí podle výchozích pravidel.",
+        "tips": "Dejte každé komponentě technické specifikace alespoň jeden úkol. Úkoly držte malé: vše nad 40 hodin rozdělte.",
+        "next": "Po schválení plánu se jeho úkoly objeví na nástěnce projektového nástroje pod příběhem."
+      }
+    },
+    "test_strategy": {
+      "title": "Strategie testování",
+      "fields": {
+        "feature": {
+          "label": "Funkce",
+          "help": "Schválená funkce, kterou testy pokrývají. Testovací případy se píší podle akceptačních kritérií jejích schválených uživatelských příběhů."
+        },
+        "objectives": {
+          "label": "Cíle testování",
+          "help": "Co musí testování prokázat, v několika větách.",
+          "example": "Prokázat, že zákazníci mohou otevřít účet s platným dokladem a že prošlé nebo nečitelné doklady se odmítnou."
+        },
+        "levels": {
+          "label": "Úrovně testů",
+          "help": "Druhy testů, které tato funkce potřebuje."
+        },
+        "environments": {
+          "label": "Testovací prostředí",
+          "help": "Kde testy běží. Seznam nastavuje firma v Nastavení."
+        },
+        "test_data": {
+          "label": "Testovací data",
+          "help": "Data, která testy potřebují, a odkud pocházejí. Popište je; nikdy nepoužívejte skutečné osobní údaje.",
+          "example": "Fiktivní doklady ze sandboxu dodavatele: 5 platných, 3 prošlé, 2 nečitelné."
+        },
+        "test_cases": {
+          "label": "Testovací případy",
+          "help": "Jeden řádek na testovací případ. Čísla (TC-01, TC-02…) se přidělují při uložení a nikdy se nemění. Vyberte příběh a akceptační kritérium, které každý případ ověřuje: každé kritérium potřebuje alespoň jeden testovací případ.",
+          "columns": {
+            "id": "Č.",
+            "title": "Název",
+            "story": "Uživatelský příběh",
+            "criterion": "Akceptační kritérium",
+            "kind": "Druh",
+            "steps": "Kroky",
+            "expected": "Očekávaný výsledek",
+            "priority": "Priorita",
+            "automate": "Automatizovat"
+          },
+          "example": "TC-01 | Prošlý doklad | US-0001 | US-0001/AC-2 | Negativní | Nahrát prošlý doklad | Doklad se odmítne s jasnou zprávou | 2 Vysoká | Ano"
+        },
+        "regression": {
+          "label": "Rozsah regrese",
+          "help": "Co už funguje a musí se otestovat znovu.",
+          "example": "Přihlášení a stávající obrazovka přehledu účtů."
+        },
+        "non_functional": {
+          "label": "Nefunkční testy",
+          "help": "Jak se otestuje každý výkonnostní cíl technické specifikace.",
+          "columns": {
+            "measure": "Měřítko",
+            "target": "Cíl",
+            "how": "Jak se otestuje"
+          },
+          "example": "TS-0001: Doba nahrávání | 2 sekundy | Zátěžový test s 200 uživateli"
+        },
+        "entry_criteria": {
+          "label": "Vstupní kritéria",
+          "help": "Co musí platit, než testování začne.",
+          "example": "Sestavení je nasazeno v testovacím prostředí a testovací data jsou načtena."
+        },
+        "exit_criteria": {
+          "label": "Výstupní kritéria",
+          "help": "Co musí platit, než testování skončí.",
+          "example": "Všechny případy s prioritou 1 a 2 prošly; žádný kritický defekt není otevřený."
+        },
+        "risks": {
+          "label": "Rizika testování",
+          "help": "Co může testování zastavit nebo oslabit a jak to vyřešíte.",
+          "columns": {
+            "risk": "Riziko",
+            "mitigation": "Opatření"
+          },
+          "example": "Sandbox dodavatele je mimo provoz | Mít připravené zaznamenané odpovědi k přehrání"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "copy": {
+        "button": "Kopírovat testovací případy z jiné funkce",
+        "title": "Kopírovat testovací případy",
+        "intro": "Vyberte strategii testování tohoto projektu. Její testovací případy se přidají na konec vašich jako nové řádky: při uložení dostanou nová čísla a jejich příběh a kritérium vyberete znovu.",
+        "none": "Žádná jiná strategie testování v tomto projektu zatím nemá testovací případy.",
+        "cases": "Testovací případy: {{count}}",
+        "copy": "Kopírovat",
+        "cancel": "Zrušit",
+        "done": "Zkopírované testovací případy: {{count}}. Propojte každý s příběhem a kritériem."
+      },
+      "guide": {
+        "purpose": "Strategie testování říká, jak se bude schválená funkce testovat, a uvádí testovací případy, které ověřují akceptační kritéria jejích příběhů.",
+        "writer": "Píše ji inženýr QA pro schválenou funkci.",
+        "approver": "Schvalují ji Product Owner a technický vedoucí podle výchozích pravidel.",
+        "tips": "Dejte každému akceptačnímu kritériu alespoň jeden testovací případ a přidejte negativní případy (co se musí odmítnout) alespoň pro polovinu příběhů.",
+        "next": "Po schválení strategie tým provádí její testovací případy v testovacích prostředích, od nejvyšší priority."
+      }
+    },
+    "implementation": {
+      "title": "Zpráva o implementaci",
+      "fields": {
+        "plan": {
+          "label": "Plán vývoje",
+          "help": "Schválený plán vývoje, kterého se tato zpráva týká. Postaven byl příběh tohoto plánu."
+        },
+        "pull_requests": {
+          "label": "Pull requesty",
+          "help": "Pull requesty, které tento příběh implementují. Pocházejí z GitHub: nabízejí se ty, které jsou propojené s příběhem, plánem nebo touto zprávou, a otevřené a sloučené se vyplní při založení zprávy. Chcete-li přidat další, nejprve ho propojte v panelu „Kód“. Alespoň jeden musí být sloučený.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Poznámka"
+          },
+          "example": "acme-bank/mobile-app#42 Nahrání dokladu (sloučený) | Hlavní změna"
+        },
+        "branch": {
+          "label": "Větev",
+          "help": "Větev Git, ve které se práce udělala, podle plánu.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Co bylo postaveno",
+          "help": "Co kód teď dělá, v několika větách, pro inženýra QA a Product Ownera.",
+          "example": "Zákazníci mohou pořídit nebo vybrat fotografii dokladu; aplikace ji zkomprimuje a pošle službě ověření totožnosti, která odpoví do 10 sekund."
+        },
+        "open_tasks": {
+          "label": "Úkoly na nástěnce nedokončené",
+          "help": "Kontroly vypisují úkoly plánu, které na nástěnce nejsou „Closed“ ani „Done“. Každý zde vysvětlete.",
+          "columns": {
+            "task": "Úkol",
+            "reason": "Proč není hotový"
+          },
+          "example": "TSK-04 | Přesunut do dalšího příběhu po dohodě s Product Ownerem"
+        },
+        "deviations": {
+          "label": "Odchylky od technické specifikace",
+          "help": "Vše, co bylo postaveno jinak, než říká schválená technická specifikace: komponenta, co se změnilo a proč.",
+          "columns": {
+            "component": "Komponenta",
+            "change": "Co se změnilo",
+            "reason": "Proč"
+          },
+          "example": "TS-0001/CMP-02 | Obrázky se komprimují v telefonu, ne na serveru | Rychlejší nahrávání na pomalých sítích"
+        },
+        "tests_added": {
+          "label": "Přidané automatické testy",
+          "help": "Jednotkové, integrační nebo end-to-end testy přidané či změněné pro tento příběh.",
+          "example": "Jednotkové testy komprese a koncového bodu nahrávání; jeden end-to-end test běžného průběhu."
+        },
+        "coverage_report": {
+          "label": "Zpráva o pokrytí",
+          "help": "Volitelný odkaz na zprávu o pokrytí testy.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definice hotovo (DoD)",
+          "help": "Vychází z plánu. Zaškrtněte každou splněnou položku; nezaškrtnutá položka potřebuje důvod níže."
+        },
+        "dod_exceptions": {
+          "label": "Nezaškrtnuté položky definice hotovo",
+          "help": "U každé nezaškrtnuté položky řekněte proč.",
+          "columns": {
+            "item": "Položka",
+            "reason": "Zdůvodnění"
+          },
+          "example": "Dokumentace aktualizována | Žádná změna viditelná pro uživatele"
+        },
+        "known_issues": {
+          "label": "Známé problémy",
+          "help": "Problémy, o kterých tým ví a vyřeší je později, s jejich dopadem.",
+          "columns": {
+            "issue": "Problém",
+            "impact": "Dopad",
+            "follow_up": "Co dál"
+          },
+          "example": "Velmi velké fotografie trvají 15 sekund | Nízký | Příběh US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Pro poznámky k vydání",
+          "help": "Jedna věta o tom, čeho si uživatel všimne.",
+          "example": "V aplikaci teď můžete nahrát fotografii svého dokladu."
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Zpráva o implementaci říká, jak byl schválený plán vývoje postaven: jeho pull requesty, odchylky od technické specifikace, přidané testy a definici hotovo.",
+        "writer": "Píše ji vývojář nebo technický vedoucí, jakmile je plán vývoje schválen.",
+        "approver": "Schvaluje ji technický vedoucí, nebo architekt řešení, pokud ji napsal technický vedoucí, podle výchozích pravidel.",
+        "tips": "Propojte pull requesty v GitHub tak, že kód příběhu uvedete v názvu nebo v názvu větve, aby se zde nabízely. Vysvětlete každý nedokončený úkol a každou nezaškrtnutou položku definice hotovo.",
+        "next": "Po schválení zprávy je příběh připraven na validaci QA."
+      }
+    },
+    "qa_validation": {
+      "title": "Validace QA",
+      "fields": {
+        "strategy": {
+          "label": "Strategie testování",
+          "help": "Schválená strategie testování, podle které běh probíhá. Její testovací případy se objeví níže po zahájení běhu."
+        },
+        "environment": {
+          "label": "Prostředí",
+          "help": "Kde se testovací případy prováděly."
+        },
+        "build": {
+          "label": "Testované sestavení nebo verze",
+          "help": "Štítek, číslo verze nebo commit, aby každý přesně našel, co se testovalo.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Výsledky testů",
+          "help": "Jeden řádek na testovací případ strategie: prošel, neprošel, blokován nebo neproveden, s odkazem na důkaz. Výsledky automatických případů lze importovat ze zprávy JUnit XML. Neúspěšný případ potřebuje defekt.",
+          "columns": {
+            "case": "Testovací případ",
+            "result": "Výsledek",
+            "evidence": "Důkaz",
+            "notes": "Poznámky"
+          },
+          "example": "TC-03 Prošlý doklad | Neprošel | https://ci.example.com/run/88 | Doklad byl přijat"
+        },
+        "defects": {
+          "label": "Defekty",
+          "help": "Co nefunguje tak, jak říká akceptační kritérium. Čísla (DEF-01, DEF-02…) se přidělují při uložení a nikdy se nemění.",
+          "columns": {
+            "id": "Č.",
+            "title": "Defekt",
+            "severity": "Závažnost",
+            "case": "Testovací případ",
+            "status": "Stav",
+            "board_link": "Na nástěnce"
+          },
+          "example": "DEF-01 | Prošlý doklad je přijat | Závažná | TC-03 | Otevřený"
+        },
+        "non_functional": {
+          "label": "Nefunkční výsledky",
+          "help": "Měřítka ze strategie, naměřená hodnota a zda byl cíl splněn.",
+          "columns": {
+            "measure": "Měřítko",
+            "measured": "Naměřeno",
+            "met": "Cíl splněn"
+          },
+          "example": "TS-0001: Doba odezvy ověření totožnosti (do 10 s) | 6,2 s | Ano"
+        },
+        "exit_criteria_met": {
+          "label": "Výstupní kritéria splněna",
+          "help": "Zaškrtněte, jakmile jsou splněna výstupní kritéria strategie testování."
+        },
+        "exit_criteria": {
+          "label": "Poznámky k výstupním kritériím",
+          "help": "Jak tento běh splňuje jednotlivá výstupní kritéria strategie.",
+          "example": "Všechny nutné případy prošly; jeden drobný defekt přijal Product Owner."
+        },
+        "recommendation": {
+          "label": "Doporučení",
+          "help": "Zda funkce může do vydání. „Připravena“ není možné, dokud je otevřený kritický nebo závažný defekt."
+        },
+        "summary": {
+          "label": "Shrnutí",
+          "help": "Co se testovalo, co se našlo a co zbývá, pro Product Ownera.",
+          "example": "36 z 38 testovacích případů prošlo. DEF-01 byl opraven v rc.2 a znovu otestován; DEF-02 je drobný a přijatý."
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Validace QA zaznamenává jeden běh schválené strategie testování funkce: výsledek každého testovacího případu, nalezené defekty a to, zda je funkce připravena.",
+        "writer": "Píše ji inženýr QA, jakmile má jeden z příběhů funkce schválenou zprávu o implementaci.",
+        "approver": "Schvaluje ji Product Owner nebo sponzor podle výchozích pravidel.",
+        "tips": "Importujte výsledky automatických případů ze zprávy JUnit XML z vašeho CI. Ke každému neúspěšnému případu zaznamenejte defekt. Pro jiné prostředí nebo jiné sestavení zahajte nový běh.",
+        "next": "Jakmile je běh schválen s doporučením „Připravena“, funkce může do vydání."
+      },
+      "tools": {
+        "import": "Importovat JUnit XML",
+        "imported": "Vyplněné testovací případy: {{cases}}, na základě testů: {{tests}}.",
+        "importFailed": "Tento soubor nelze přečíst jako zprávu JUnit XML.",
+        "unmatched": "Testy, které neuvádějí žádný testovací případ strategie: {{count}}",
+        "raiseIntro": "Neúspěšné testovací případy bez defektu:",
+        "raiseLabel": "Zaznamenat defekt",
+        "raise": "Zaznamenat defekt pro {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Akceptace a vydání",
+      "fields": {
+        "version": {
+          "label": "Název nebo verze vydání",
+          "help": "Jak bude tým a uživatelé toto vydání nazývat.",
+          "example": "Mobilní onboarding 1.0"
+        },
+        "features": {
+          "label": "Funkce v tomto vydání",
+          "help": "Nabízejí se jen funkce, jejichž poslední validace QA je schválena."
+        },
+        "acceptance": {
+          "label": "Akceptace",
+          "help": "Jeden řádek na funkci: přijata, nebo ne, s poznámkami. Nepřijatá funkce musí z vydání odejít. Když Product Owner vydání schválí, zaznamená se, kdo ji přijal.",
+          "columns": {
+            "feature": "Funkce",
+            "accepted": "Přijata",
+            "notes": "Poznámky"
+          },
+          "example": "FE-0001 Ověření totožnosti | Ano | Přijato na ukázce 12. ledna"
+        },
+        "known_issues": {
+          "label": "Známé problémy",
+          "help": "Defekty přijaté ve validacích QA funkcí, každý s náhradním řešením pro uživatele a podporu.",
+          "columns": {
+            "defect": "Defekt",
+            "workaround": "Náhradní řešení"
+          },
+          "example": "QA-0001/DEF-02 Překlep na stránce výsledku | Není třeba; opraveno v 1.0.1"
+        },
+        "release_notes": {
+          "label": "Poznámky k vydání",
+          "help": "Co se změní pro uživatele, jejich slovy.",
+          "example": "Účet si teď můžete otevřít v telefonu nahráním dokladu."
+        },
+        "planned_at": {
+          "label": "Plánované datum",
+          "help": "Den spuštění do provozu."
+        },
+        "planned_window": {
+          "label": "Časové okno",
+          "help": "V kterou dobu toho dne, s časovým pásmem.",
+          "example": "22:00–23:00 SEČ"
+        },
+        "environment": {
+          "label": "Cílové prostředí",
+          "help": "Kam vydání míří."
+        },
+        "deployment_steps": {
+          "label": "Plán spuštění do provozu",
+          "help": "Kroky v pořadí a kdo každý z nich udělá.",
+          "example": "1. Zastavit slučování (Tom). 2. Nasadit štítek 1.0.0 pipelinou (Dana). 3. Rychlá zkouška (Quinn)."
+        },
+        "rollback": {
+          "label": "Plán návratu",
+          "help": "Jak se vrátit zpět, pokud vydání selže, a kdo o tom rozhoduje.",
+          "example": "Znovu nasadit štítek 0.9.4 pipelinou; manažer vydání rozhodne do 30 minut."
+        },
+        "communication": {
+          "label": "Koho informovat",
+          "help": "Lidé, kteří to musí vědět, jak a kdy.",
+          "columns": {
+            "audience": "Komu",
+            "channel": "Kanál",
+            "when": "Kdy"
+          },
+          "example": "Zaměstnanci poboček | E-mail | Den předem"
+        },
+        "checklist": {
+          "label": "Kontrolní seznam spuštění",
+          "help": "Zaškrtněte každou položku firemního kontrolního seznamu spuštění, nebo níže vysvětlete, proč není hotová."
+        },
+        "checklist_exceptions": {
+          "label": "Nesplněné položky kontrolního seznamu",
+          "help": "Nezaškrtnutá položka potřebuje důvod.",
+          "columns": {
+            "item": "Položka",
+            "reason": "Zdůvodnění"
+          },
+          "example": "Záloha dat | V tomto vydání se data nemění"
+        },
+        "attachments": {
+          "label": "Přílohy",
+          "help": "Nahrajte soubory nebo přidejte odkazy na dokumenty jinde."
+        }
+      },
+      "guide": {
+        "purpose": "Vydání sdružuje připravené funkce, zaznamenává jejich akceptaci a plánuje spuštění i s cestou zpět.",
+        "writer": "Píše ho manažer vydání nebo Product Owner.",
+        "approver": "Schvalují ho Product Owner a sponzor podle výchozích pravidel.",
+        "tips": "Vybírejte jen funkce se schválenými testovacími běhy. Uveďte každý přijatý defekt s jeho náhradním řešením. Plán návratu napište dříve než plán nasazení.",
+        "next": "Po schválení vydání jdou jeho dokumenty do GitHub a zahrnuté položky se označí jako v něm vydané."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoká",
+      "critical": "Kritická"
+    },
+    "benefit_type": {
+      "revenue": "Příjmy",
+      "cost_saving": "Úspora nákladů",
+      "risk_compliance": "Riziko nebo soulad s předpisy",
+      "customer_experience": "Zákaznická zkušenost",
+      "employee_efficiency": "Efektivita zaměstnanců",
+      "other": "Jiné"
+    },
+    "priority": {
+      "1": "1 Kritická",
+      "2": "2 Vysoká",
+      "3": "3 Střední",
+      "4": "4 Nízká"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Nutné",
+      "should": "Důležité",
+      "could": "Volitelné"
+    },
+    "actor_kind": {
+      "internal": "Interní",
+      "external": "Externí"
+    },
+    "nfr_category": {
+      "performance": "Výkon",
+      "security": "Bezpečnost",
+      "privacy": "Soukromí",
+      "availability": "Dostupnost",
+      "accessibility": "Přístupnost",
+      "usability": "Použitelnost",
+      "other": "Jiné"
+    },
+    "question_state": {
+      "open": "Otevřené",
+      "closed": "Uzavřené"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Maketa",
+      "prototype": "Prototyp",
+      "other": "Jiné"
+    },
+    "screen_size": {
+      "phone": "Telefon",
+      "tablet": "Tablet",
+      "desktop": "Počítač"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 úroveň AA",
+      "wcag22_aaa": "WCAG 2.2 úroveň AAA",
+      "other": "Jiný (uveďte v poznámkách)"
+    },
+    "interface_direction": {
+      "in": "Příchozí (nabízené)",
+      "out": "Odchozí (volané)"
+    },
+    "risk_impact": {
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoký"
+    },
+    "task_kind": {
+      "development": "Vývoj",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Dokumentace"
+    },
+    "test_level": {
+      "unit": "Jednotkové",
+      "integration": "Integrační",
+      "end_to_end": "End-to-end",
+      "performance": "Výkon",
+      "security": "Bezpečnost",
+      "accessibility": "Přístupnost",
+      "user_acceptance": "Uživatelská akceptace"
+    },
+    "test_case_kind": {
+      "functional": "Funkční",
+      "negative": "Negativní",
+      "edge": "Mezní případ"
+    },
+    "test_result": {
+      "passed": "Prošel",
+      "failed": "Neprošel",
+      "blocked": "Blokován",
+      "not_run": "Neproveden"
+    },
+    "defect_severity": {
+      "critical": "Kritická",
+      "major": "Závažná",
+      "minor": "Drobná"
+    },
+    "defect_status": {
+      "open": "Otevřené",
+      "fixed": "Opravený",
+      "accepted": "Přijata"
+    },
+    "qa_recommendation": {
+      "ready": "Připravena",
+      "ready_with_known_issues": "Připravena, se známými problémy",
+      "not_ready": "Nepřipravena"
+    }
+  },
+  "lists": {
+    "title": "Seznamy firmy",
+    "intro": "Seznamy používané ve vašich formulářích. Změny platí pro koncepty; odeslané a schválené verze si nechávají seznam, se kterým vznikly.",
+    "strategic_goals": {
+      "name": "Strategické cíle",
+      "help": "Epiky se propojují alespoň s jedním z těchto cílů.",
+      "empty": "Zatím žádné cíle. Přidejte cíle firmy."
+    },
+    "definition_of_ready": {
+      "name": "Definice připravenosti (DoR)",
+      "help": "Kontrolní seznam, který musí uživatelský příběh splnit před zahájením práce.",
+      "clear_user_benefit": "Příběh má jasného uživatele a přínos",
+      "testable_criteria": "Akceptační kritéria lze otestovat",
+      "dependencies_known": "Závislosti jsou známé",
+      "design_ready": "Návrh je přiložený, nebo není potřeba",
+      "estimated": "Tým ho odhadl",
+      "fits_sprint": "Vejde se do jednoho sprintu"
+    },
+    "entry": "Položka",
+    "add": "Přidat položku",
+    "remove": "Odebrat",
+    "moveUp": "Posunout nahoru",
+    "saved": "Seznam uložen.",
+    "definition_of_done": {
+      "name": "Definice hotovo (DoD)",
+      "help": "Co musí práce na příběhu splnit, aby byla hotová. Plány vývoje zaškrtávají položky podle tohoto seznamu.",
+      "code_reviewed": "Kód zkontroloval jiný vývojář",
+      "unit_tests_pass": "Jednotkové testy napsány a prošly",
+      "acceptance_met": "Akceptační kritéria splněna",
+      "docs_updated": "Dokumentace aktualizována",
+      "deployed_test": "Nasazeno v testovacím prostředí"
+    },
+    "environments": {
+      "name": "Prostředí",
+      "help": "Kam se práce nasazuje, až do provozu. Tento seznam používají plány vývoje, testovací běhy a vydání.",
+      "dev": "Vývoj",
+      "test": "Test",
+      "staging": "Předprodukce",
+      "production": "Produkce"
+    },
+    "branchPattern": {
+      "name": "Vzor názvu větve",
+      "help": "Plány vývoje upozorní, když název větve tomuto vzoru neodpovídá. Napište {code} tam, kam patří kód příběhu, a * tam, kam patří slova psaná malými písmeny a spojená spojovníkem.",
+      "label": "Vzor",
+      "example": "Příklad: {{example}}",
+      "invalid": "Použijte písmena, číslice, / _ . - a části {code} a *, nejvýše 100 znaků."
+    },
+    "go_live_checklist": {
+      "name": "Kontrolní seznam spuštění",
+      "help": "Co musí být hotovo před spuštěním vydání. Formuláře vydání zaškrtávají položky podle tohoto seznamu.",
+      "notes_ready": "Poznámky k vydání napsány a zkontrolovány",
+      "rollback_tested": "Plán návratu vyzkoušen",
+      "backup_done": "Záloha dat provedena",
+      "monitoring_ready": "Sledování a upozornění připraveny",
+      "support_informed": "Tým podpory informován"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Toto pole ve formuláři není.",
+    "WRONG_TYPE": "Tato hodnota nemá správný formát.",
+    "TOO_LONG": "Text je příliš dlouhý.",
+    "TOO_MANY": "Položek je příliš mnoho.",
+    "NOT_A_CHOICE": "Vyberte jednu z možností.",
+    "NOT_A_MEMBER": "Vyberte člena projektu.",
+    "NOT_A_DATE": "Zadejte skutečné datum.",
+    "OUT_OF_RANGE": "Toto číslo je mimo povolený rozsah.",
+    "NOT_A_WHOLE_NUMBER": "Zadejte celé číslo.",
+    "NOT_LINKABLE": "Vyberte položku projektu.",
+    "NOT_A_LINK": "Zadejte webovou adresu začínající https://",
+    "ROLE_CANNOT_OWN": "Role této osoby jí nedovolují vlastnit tento druh položky."
+  },
+  "items": {
+    "title": "Položky",
+    "none": "Zatím žádné položky.",
+    "titleField": "Název",
+    "titleHint": "Jen toto je potřeba k uložení prvního konceptu",
+    "create": "Vytvořit",
+    "code": "ID",
+    "stage": "Druh",
+    "status": "Stav",
+    "owner": "Vlastník",
+    "updated": "Poslední změna",
+    "back": "Zpět na projekt",
+    "header": {
+      "title": "Název",
+      "owner": "Vlastník",
+      "contributors": "Přispěvatelé",
+      "contributorsHint": "Osoby, které mohou koncept upravovat",
+      "contentLanguage": "Jazyk obsahu",
+      "tags": "Štítky",
+      "tagsHint": "Po každém štítku stiskněte Enter",
+      "version": "Verze {{number}}"
+    },
+    "save": "Uložit koncept",
+    "saved": "Koncept uložen.",
+    "readOnly": "Tuto položku můžete číst, ale ne měnit.",
+    "required": "Povinné k odeslání",
+    "addRow": "Přidat řádek",
+    "removeRow": "Odebrat řádek",
+    "addEntry": "Přidat",
+    "linkLabel": "Označení",
+    "linkUrl": "Odkaz",
+    "choose": "Žádné",
+    "yes": "Ano",
+    "no": "Ne",
+    "statuses": {
+      "not_started": "Nezahájeno",
+      "draft": "Koncept",
+      "in_review": "V posuzování",
+      "changes_requested": "Vyžádány změny",
+      "approved": "Schváleno",
+      "rejected": "Zamítnuto",
+      "superseded": "Nahrazeno"
+    },
+    "stages": {
+      "business_request": "Obchodní potřeba",
+      "epic": "Epik",
+      "feature": "Funkce",
+      "functional_spec": "Funkční specifikace",
+      "user_story": "Uživatelský příběh",
+      "ux_ui_design": "Návrh UX/UI",
+      "technical_spec": "Technická specifikace",
+      "development_preparation": "Připravenost k vývoji",
+      "test_strategy": "Strategie testování a testovací případy",
+      "implementation": "Implementace",
+      "qa_validation": "Validace QA",
+      "acceptance_release": "Akceptace a vydání"
+    },
+    "autosave": {
+      "saving": "Ukládání…",
+      "saved": "Uloženo v {{time}}",
+      "failed": "Nepodařilo se uložit. Další pokus za několik sekund…",
+      "unsaved": "Zatím neuloženo"
+    },
+    "conflict": "{{name}}: koncept uložen v {{time}}. Načtěte stránku znovu, abyste viděli změny; co jste od té doby napsali, není uloženo.",
+    "conflictSomeone": "Tento koncept uložil v {{time}} někdo jiný. Načtěte stránku znovu, abyste viděli změny; co jste od té doby napsali, není uloženo.",
+    "upload": "Nahrát soubor",
+    "uploading": "Nahrávání {{name}}…",
+    "uploadHint": "Až 25 MB. Soubory se kontrolují na škodlivý software, než je může kdokoli otevřít.",
+    "open": "Otevřít",
+    "scan": {
+      "pending": "Kontroluje se na škodlivý software",
+      "clean": "Zkontrolováno",
+      "malicious": "Zablokováno: nalezen škodlivý software",
+      "failed": "Nepodařilo se zkontrolovat"
+    },
+    "check": {
+      "run": "Zkontrolovat",
+      "hint": "Spustit kontroly, které provádí odeslání",
+      "running": "Kontroluje se…",
+      "passed": "Žádné problémy nenalezeny. Položka je připravena k odeslání.",
+      "errors": "Opravit před odesláním: {{count}}",
+      "warnings": "Ke zvážení: {{count}} (odeslání neblokuje)",
+      "close": "Zavřít",
+      "stale": "Koncept se od této kontroly změnil. Zkontrolujte ho znovu, aby se seznam aktualizoval.",
+      "failed": "Kontroly se nepodařilo spustit. Zkuste to znovu.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Komentář (volitelný)",
+      "reason": "Důvod",
+      "submit": {
+        "button": "Odeslat",
+        "title": "Odeslat k posouzení",
+        "text": "Nejprve proběhnou kontroly. Po odeslání je verze během posuzování uzamčena.",
+        "confirm": "Odeslat",
+        "anyway": "Přesto odeslat"
+      },
+      "withdraw": {
+        "button": "Stáhnout",
+        "title": "Stáhnout z posuzování",
+        "text": "Verze se znovu stane konceptem, aby ji šlo změnit. Až bude připravena, odešlete ji znovu.",
+        "confirm": "Stáhnout"
+      },
+      "reopen": {
+        "button": "Znovu otevřít",
+        "title": "Znovu otevřít položku",
+        "text": "Nový koncept vychází ze schválené verze. Schválená verze platí, dokud nebude schválena nová.",
+        "confirm": "Znovu otevřít"
+      },
+      "block": {
+        "button": "Označit jako blokované",
+        "title": "Označit jako blokované",
+        "text": "Řekněte, co položku blokuje, aby to viděli všichni v projektu.",
+        "confirm": "Označit jako blokované"
+      },
+      "approve": {
+        "button": "Schválit",
+        "title": "Schválit tuto verzi",
+        "text": "Vaše schválení se zaznamená k této verzi. Položka je schválena, jakmile má každý krok dost schválení.",
+        "confirm": "Schválit"
+      },
+      "request_changes": {
+        "button": "Vyžádat změny",
+        "title": "Vyžádat změny",
+        "text": "Položka se vrátí autorům. Řekněte, co se má změnit; po dalším odeslání ji všechny kroky posoudí znovu.",
+        "confirm": "Vyžádat změny"
+      },
+      "reject": {
+        "button": "Zamítnout",
+        "title": "Zamítnout tuto položku",
+        "text": "Zamítnutí je konečné: položku nelze odeslat znovu. Řekněte proč.",
+        "confirm": "Zamítnout"
+      }
+    },
+    "blocked": {
+      "flag": "Blokován",
+      "reason": "Blokováno: {{reason}}",
+      "clear": "Zrušit blokování"
+    },
+    "versions": {
+      "title": "Verze",
+      "compare": "Porovnat verze",
+      "compareTitle": "Porovnat verze",
+      "back": "Zpět na položku",
+      "from": "Starší verze",
+      "to": "Novější verze",
+      "onlyChanged": "Jen změněná pole",
+      "changed": "Změněno",
+      "changedCount": "Změněná pole: {{count}}"
+    },
+    "history": {
+      "title": "Historie",
+      "none": "Zatím žádné změny stavu.",
+      "someone": "Někdo",
+      "submitted": "{{name}}: verze {{number}} odeslána",
+      "withdrawn": "{{name}}: verze {{number}} stažena z posuzování",
+      "approved": "{{name}}: verze {{number}} schválena",
+      "changes_requested": "{{name}}: vyžádány změny ve verzi {{number}}",
+      "rejected": "{{name}}: verze {{number}} zamítnuta",
+      "reopened": "{{name}}: položka znovu otevřena jako verze {{number}}",
+      "superseded": "Novější schválená verze nahradila verzi {{number}}",
+      "blocked": "{{name}}: položka označena jako blokovaná",
+      "unblocked": "{{name}}: blokování zrušeno"
+    },
+    "newMenu": "Nová položka",
+    "newStage": {
+      "business_request": "Nová obchodní potřeba",
+      "epic": "Nový epik",
+      "feature": "Nová funkce",
+      "functional_spec": "Nová funkční specifikace",
+      "user_story": "Nový uživatelský příběh",
+      "ux_ui_design": "Nový návrh UX/UI",
+      "technical_spec": "Nová technická specifikace",
+      "development_preparation": "Nový plán vývoje",
+      "test_strategy": "Nová strategie testování",
+      "implementation": "Nová zpráva o implementaci",
+      "qa_validation": "Nová validace QA",
+      "acceptance_release": "Nové vydání"
+    },
+    "start": {
+      "label": "Začít od této položky",
+      "epic": "Nový epik z této potřeby",
+      "feature": "Nová funkce z tohoto epiku",
+      "functional_spec": "Nová specifikace pro tuto funkci",
+      "user_story": "Nový uživatelský příběh pro tuto funkci",
+      "ux_ui_design": "Nový návrh UX/UI pro tuto funkci",
+      "technical_spec": "Nová technická specifikace pro tuto funkci",
+      "development_preparation": "Nový plán vývoje pro tento příběh",
+      "test_strategy": "Nová strategie testování pro tuto funkci",
+      "implementation": "Nová zpráva o implementaci pro tento plán",
+      "qa_validation": "Nový testovací běh pro tuto strategii"
+    },
+    "derived": {
+      "gone": "(už není k dispozici)",
+      "other": "Nebo zadejte jiný",
+      "others": "Jiné, mimo seznam",
+      "none": {
+        "epic_capabilities": "Nejprve vyberte schválený nadřazený epik, abyste viděli jeho schopnosti.",
+        "spec_requirements": "Nadřazenou funkci zatím nezahrnuje žádná schválená specifikace.",
+        "spec_use_cases": "Žádná schválená specifikace nadřazené funkce zatím nemá případy užití.",
+        "spec_actors": "Nadřazenou funkci zatím nezahrnuje žádná schválená specifikace.",
+        "spec_rules": "Nadřazenou funkci zatím nezahrnuje žádná schválená specifikace.",
+        "feature_stories": "Nejprve vyberte schválenou funkci, abyste viděli její schválené uživatelské příběhy."
+      }
+    },
+    "statement": "Jako {{persona}} chci {{need}}, aby {{benefit}}.",
+    "statementEmpty": "Vyplňte „Jako“, „Chci“ a „Aby“, abyste příběh viděli.",
+    "linkCheck": {
+      "column": "Odkaz se kontroluje",
+      "check": "Zkontrolovat odkaz",
+      "checking": "Kontroluje se…",
+      "ok": "Odpověděl",
+      "reasons": {
+        "NOT_HTTPS": "Není to odkaz https",
+        "PRIVATE_ADDRESS": "Není to veřejná adresa",
+        "NOT_FOUND": "Adresa nenalezena",
+        "TIMEOUT": "Žádná odpověď do 5 sekund",
+        "NO_ANSWER": "Žádná odpověď",
+        "HTTP": "Odpověděl chybou {{status}}"
+      }
+    },
+    "releasedIn": "Vydáno ve verzi"
+  },
+  "checks": {
+    "required": "Povinné: před odesláním vyplňte.",
+    "business_request": {
+      "problem_too_short": "Popište problém alespoň 50 znaky, aby ho posuzovatelé pochopili bez příloh.",
+      "business_owner_inactive": "Vlastník za byznys už není aktivním členem projektu. Vyberte někoho jiného.",
+      "no_measurable_outcome": "Není uvedeno žádné měřítko úspěchu a očekávaný výsledek neobsahuje číslo. Posuzovatelé se mohou ptát, jak se bude úspěch měřit.",
+      "date_soon": "Očekávané datum je za méně než 30 dní."
+    },
+    "epic": {
+      "source_not_approved": "Každá výchozí obchodní potřeba musí být schválena.",
+      "sponsor_is_owner": "Sponzor je vlastníkem tohoto epiku. Ve výchozím nastavení epik schvaluje sponzor, takže by schvaloval vlastní práci.",
+      "measure_without_date": "Měřítko úspěchu nemá datum.",
+      "too_many_capabilities": "Více než 10 schopností. Často to znamená, že by se měl epik rozdělit."
+    },
+    "feature": {
+      "parent_not_approved": "Nadřazený epik musí být schválen.",
+      "blocking_question_open": "Blokující otázka je stále otevřená. Nejprve ji zodpovězte nebo uzavřete.",
+      "no_business_analyst": "Není určen byznys analytik. Specifikaci musí někdo napsat.",
+      "size_xl": "Funkce má velikost XL. Často to znamená, že by se měla rozdělit."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Každá zahrnutá funkce musí být schválena.",
+      "unknown_actor": "Oprávnění uvádí aktéra, který není v tabulce Aktéři.",
+      "blocking_question_open": "Blokující otázka je stále otevřená. Nejprve ji zodpovězte nebo uzavřete.",
+      "personal_data_no_privacy": "Jsou zde osobní údaje, ale žádný požadavek na soukromí. Posuzovatelé se na to mohou ptát.",
+      "requirement_without_source": "Požadavek nemá zdroj.",
+      "use_case_unknown_actor": "Případ užití uvádí aktéra, který není v tabulce Aktéři.",
+      "use_case_incomplete": "Případu užití chybí cíl, aktér, kroky nebo výsledek."
+    },
+    "user_story": {
+      "parent_not_approved": "Nadřazená funkce musí být schválena.",
+      "requirement_not_in_spec": "Požadavek už není v žádné schválené specifikaci nadřazené funkce. Vyberte znovu.",
+      "criterion_incomplete": "Akceptační kritérium obsahuje jen některé z částí Za předpokladu, Když a Pak, ne všechny tři.",
+      "not_ready": "Ne všechny položky definice připravenosti jsou zaškrtnuté.",
+      "too_many_criteria": "Více než 8 akceptačních kritérií. Často to znamená, že by se měl příběh rozdělit.",
+      "points_13": "13 bodů je na jeden příběh hodně. Zvažte jeho rozdělení.",
+      "use_case_not_in_spec": "Případ užití už není v žádné schválené specifikaci nadřazené funkce. Vyberte znovu."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Funkce musí být schválena.",
+      "story_not_in_feature": "Zahrnutý příběh není schváleným uživatelským příběhem této funkce.",
+      "story_without_screen": "Zahrnutý příběh nemá obrazovku. Dejte každému příběhu alespoň jednu obrazovku.",
+      "screen_story_not_covered": "Obrazovka ukazuje příběh, který není mezi zahrnutými uživatelskými příběhy.",
+      "link_not_https": "Odkaz na návrh nezačíná https://.",
+      "link_unreachable": "Odkaz na návrh při poslední kontrole neodpověděl. Ověřte, že je sdílen s posuzovateli.",
+      "screen_without_story": "Obrazovka neukazuje žádný příběh."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Funkce musí být schválena.",
+      "spec_not_approved": "Funkce zatím nemá schválenou funkční specifikaci, takže nejsou požadavky k pokrytí.",
+      "requirement_without_component": "Funkční požadavek nepokrývá žádná komponenta. Dejte každému požadavku alespoň jednu komponentu.",
+      "requirement_not_in_spec": "Komponenta pokrývá požadavek, který už ve schválené funkční specifikaci není.",
+      "high_risk_no_mitigation": "Riziko s vysokým dopadem nemá opatření.",
+      "blocking_question_open": "Blokující otázka je stále otevřená. Nejprve ji zodpovězte nebo uzavřete.",
+      "security_too_short": "Část o bezpečnosti má méně než 20 slov. Posuzovatelé mohou chtít víc.",
+      "interface_without_owner": "Rozhraní nemá vlastníka."
+    },
+    "development_preparation": {
+      "story_not_approved": "Uživatelský příběh musí být schválen.",
+      "tech_spec_not_approved": "Funkce tohoto příběhu zatím nemá schválenou technickou specifikaci, takže nejsou komponenty, pro které plánovat.",
+      "task_estimate": "Úkol nemá odhad, nebo je delší než 40 hodin. Velké úkoly rozdělte.",
+      "component_not_in_spec": "Úkol pracuje na komponentě, která už ve schválené technické specifikaci není.",
+      "done_unexplained": "Položka definice hotovo není zaškrtnutá ani zdůvodněná.",
+      "blocking_question_open": "Blokující otázka je stále otevřená. Nejprve ji zodpovězte nebo uzavřete.",
+      "component_without_task": "Komponenta technické specifikace nemá úkol.",
+      "branch_pattern": "Název větve neodpovídá vzoru firmy."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Funkce musí být schválena.",
+      "no_approved_story": "Funkce zatím nemá schválený uživatelský příběh s akceptačními kritérii, takže není co testovat.",
+      "criterion_without_case": "Akceptační kritérium schváleného příběhu nemá testovací případ.",
+      "criterion_not_offered": "Testovací případ uvádí kritérium, které už ve schválených příbězích není.",
+      "criterion_other_story": "Testovací případ uvádí kritérium jiného příběhu, než je jeho vlastní.",
+      "case_incomplete": "Testovací případ nemá kroky nebo očekávaný výsledek.",
+      "few_negative_cases": "Negativní testovací případy má méně než polovina příběhů.",
+      "target_untested": "Výkonnostní cíl technické specifikace nemá nefunkční test."
+    },
+    "implementation": {
+      "plan_not_approved": "Plán vývoje musí být schválen.",
+      "no_merged_pull_request": "Zatím není uveden žádný sloučený pull request.",
+      "pull_request_unlinked": "Pull request už není propojen s příběhem, plánem ani zprávou.",
+      "task_not_done": "Úkol plánu není na nástěnce dokončený ani vysvětlený.",
+      "task_reason_missing": "Nedokončený úkol potřebuje důvod.",
+      "done_unexplained": "Položka definice hotovo není zaškrtnutá ani zdůvodněná.",
+      "component_not_in_spec": "Odchylka uvádí komponentu, která už ve schválené technické specifikaci není.",
+      "deviation_without_component": "Odchylka od technické specifikace neuvádí komponentu.",
+      "ci_not_passed": "U uvedeného sloučeného pull requestu CI selhalo, ještě běží, nebo jeho stav není znám."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Strategie testování musí být schválena.",
+      "case_missing": "Testovací případ strategie nemá řádek ve výsledcích.",
+      "result_missing": "Testovací případ nemá výsledek.",
+      "case_not_in_strategy": "Výsledek uvádí testovací případ, který už ve schválené strategii není.",
+      "failed_without_defect": "Neúspěšný testovací případ nemá defekt.",
+      "defect_incomplete": "Defekt potřebuje název, závažnost a stav.",
+      "ready_with_open_defect": "Doporučení zní „Připravena“, i když je otevřený kritický nebo závažný defekt.",
+      "measure_missing": "Nefunkční měřítko strategie nemá výsledek.",
+      "many_not_run": "Více než 10 % testovacích případů nebylo provedeno.",
+      "target_missed": "Nefunkční cíl nebyl splněn."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Poslední validace QA vybrané funkce už není schválena.",
+      "acceptance_missing": "Funkce ve vydání nemá řádek akceptace.",
+      "feature_not_accepted": "Funkce je označena jako nepřijatá, ale stále je ve vydání.",
+      "feature_open_defect": "Funkce ve vydání má otevřený kritický nebo závažný defekt.",
+      "workaround_missing": "Známý problém potřebuje defekt a náhradní řešení.",
+      "checklist_unexplained": "Položka kontrolního seznamu spuštění není zaškrtnutá ani vysvětlená.",
+      "accepted_defect_not_listed": "Přijatý defekt funkce není uveden mezi známými problémy.",
+      "story_without_implementation": "Schválený příběh jedné z funkcí vydání nemá schválenou zprávu o implementaci.",
+      "planned_soon": "Plánované datum je dnes nebo už uplynulo."
+    }
+  },
+  "comments": {
+    "count": "Komentáře: {{count}}, otevřené: {{open}}",
+    "add": "Komentovat",
+    "addItem": "Komentovat celou položku",
+    "itemTitle": "Komentáře k celé položce",
+    "none": "Zatím žádné komentáře.",
+    "reply": "Odpovědět",
+    "resolve": "Vyřešit",
+    "reopen": "Znovu otevřít",
+    "resolvedBy": "Vyřešeno: {{name}}",
+    "hide": "Skrýt komentáře",
+    "label": "Váš komentář",
+    "replyLabel": "Vaše odpověď",
+    "post": "Zveřejnit",
+    "mentionHint": "Napište @ a jméno, chcete-li zmínit kolegu; dostane oznámení.",
+    "mentionList": "Osoby, které můžete zmínit",
+    "failed": "Komentář se nepodařilo zveřejnit. Text zůstal zachován; zkuste to znovu."
+  },
+  "notifications": {
+    "title": "Oznámení",
+    "open": "Nepřečtená oznámení: {{count}}",
+    "readAll": "Označit vše jako přečtené",
+    "none": "Nic nového.",
+    "mention": "{{name}} vás zmiňuje v {{code}}",
+    "review_requested": "{{name}} vás žádá o schválení {{code}}",
+    "review_invited": "{{name}} vás zve k posouzení {{code}}",
+    "review_reminder": "Připomenutí: {{code}} čeká na vaše schválení",
+    "item_approved": "{{name}}: {{code}} schváleno",
+    "item_changes_requested": "{{name}}: vyžádány změny v {{code}}",
+    "item_rejected": "{{name}}: {{code}} zamítnuto",
+    "settingsLink": "Nastavení e-mailů",
+    "unread": "nepřečtené",
+    "ado_edit": "{{code}}: změna v nástroji {{tool}}",
+    "requirement_uncovered": "{{code}}: chybí nový požadavek",
+    "criterion_changed": "{{code}}: testovací případy ke kontrole",
+    "tool_approval_needed": "{{tool}} vyžaduje novou autorizaci"
+  },
+  "approvals": {
+    "askedTitle": "Kdo byl požádán o schválení",
+    "wouldAskTitle": "Kdo bude požádán o schválení",
+    "blocked": "Tuto položku zatím nelze odeslat: nikdo ji nemůže schválit.",
+    "needed": "Potřebná schválení: {{count}}",
+    "after": "po předchozím kroku",
+    "parallel": "současně s předchozím krokem",
+    "standIn": "zástup",
+    "nobody": "Zatím nikdo",
+    "namedPerson": "Určená osoba",
+    "ownWork": "Nikdo neschvaluje vlastní práci: vlastník položky a všichni, kdo tuto verzi upravovali, nejsou nikdy požádáni.",
+    "ask": "Požádejte {{names}} o přidání správné osoby do projektu.",
+    "askAdmin": "Požádejte správce firmy o přidání správné osoby do projektu.",
+    "gapsTitle": "Některé položky tohoto projektu zatím nelze schválit",
+    "gapsHint": "Správce projektu může přidat lidi s těmito rolemi; správce firmy může změnit pravidla schvalování.",
+    "problems": {
+      "NOBODY": "Nikdo v tomto projektu nemá roli {{role}}.",
+      "NOBODYPerson": "Osoba určená v pravidlech schvalování není v tomto projektu.",
+      "ONLY_AUTHORS": "Všichni s rolí {{role}} v tomto projektu tuto verzi psali nebo upravovali a žádný zástup není k dispozici.",
+      "ONLY_AUTHORSPerson": "Osoba určená v pravidlech schvalování tuto verzi psala nebo upravovala.",
+      "NOT_ENOUGH": "Potřebná schválení od role {{role}}: {{needed}}, ale osob, které je mohou udělit, je {{found}}.",
+      "NOT_ENOUGHPerson": "Potřebná schválení: {{needed}}, ale osob, které je mohou udělit, je {{found}}."
+    }
+  },
+  "rulesEditor": {
+    "title": "Pravidla schvalování",
+    "intro": "Kdo musí schválit jednotlivé druhy položek, aby platily za schválené. Vaše změny se ukládají jako koncept a po zveřejnění platí od dalšího odeslání. Položky, které se už posuzují, si nechávají pravidla, se kterými byly odeslány.",
+    "inForce": "Platná pravidla: verze {{version}}",
+    "draftBanner": "Máte nezveřejněné změny (koncept verze {{version}}). Začnou platit, až je zveřejníte.",
+    "publishNote": "Co se změnilo a proč",
+    "publishHint": "Zobrazí se v historii, například „Sponzoři schvalují i funkce“.",
+    "publish": "Zveřejnit",
+    "discard": "Zahodit změny",
+    "published": "Verze {{version}} teď platí.",
+    "discarded": "Nezveřejněné změny zahozeny.",
+    "saved": "Uloženo v konceptu. Zveřejněte ho, aby začal platit.",
+    "resetDone": "{{stage}}: v konceptu vráceno na výchozí. Zveřejněte ho, aby začal platit.",
+    "stage": "Fáze",
+    "rule": "Pravidlo",
+    "showing": "Zobrazuje se koncept",
+    "default": "Výchozí",
+    "customised": "Upraveno",
+    "edit": "Upravit",
+    "reset": "Vrátit na výchozí",
+    "locked": {
+      "title": "Pevná pravidla",
+      "hint": "Zabudovaná v platformě pro každou firmu. Nelze je vypnout.",
+      "ownWork": "Nikdo neschvaluje vlastní práci: vlastník položky a všichni, kdo posuzovanou verzi upravovali, nejsou nikdy požádáni a nezapočítávají se do potřebného počtu.",
+      "oneApprover": "Každá fáze potřebuje alespoň jednoho schvalovatele a každý krok požádá alespoň jednu osobu."
+    },
+    "editor": {
+      "title": "Upravit: {{stage}}",
+      "step": "Krok {{n}}",
+      "kind": "Kdo",
+      "kindRole": "Role",
+      "kindPerson": "Určená osoba",
+      "role": "Role",
+      "person": "Osoba",
+      "howMany": "Kolik lidí",
+      "atLeast": "Alespoň určitý počet z nich",
+      "everyone": "Všichni s touto rolí",
+      "count": "Počet schválení",
+      "order": "Pořadí",
+      "parallel": "Současně s předchozím krokem",
+      "after": "Po schválení předchozího kroku",
+      "standIn": "Zástup, pokud položku napsali oni",
+      "standInNone": "Žádný",
+      "standInRole": "Role: {{role}}",
+      "moveUp": "Posunout krok nahoru",
+      "moveDown": "Posunout krok dolů",
+      "remove": "Odebrat krok",
+      "addStep": "Přidat krok",
+      "reasonToReject": "Zamítnutí vyžaduje důvod",
+      "reasonForChanges": "Vyžádání změn vyžaduje důvod",
+      "reasonToApprove": "Schválení vyžaduje důvod",
+      "reviewDays": "Pracovní dny na posouzení, než přijde připomenutí",
+      "preview": "Jednoduše řečeno",
+      "save": "Uložit do konceptu",
+      "needOne": "Každá fáze potřebuje alespoň jeden krok."
+    },
+    "try": {
+      "title": "Vyzkoušejte si to",
+      "hint": "Vyberte projekt a autora, abyste před zveřejněním viděli, kdo by byl požádán a v jakém pořadí.",
+      "project": "Projekt",
+      "author": "Autor",
+      "rules": "Pravidla",
+      "rulesDraft": "Koncept",
+      "rulesPublished": "Platná pravidla",
+      "run": "Vyzkoušet",
+      "result": "Verze {{version}} v projektu {{project}}, autor: {{author}}",
+      "standIn": "zástup",
+      "first": "Nejprve",
+      "parallel": "Současně",
+      "after": "Potom",
+      "ok": "Lze schválit",
+      "cannot": "V tomto projektu nelze schválit"
+    },
+    "history": {
+      "title": "Historie",
+      "version": "Verze {{version}}",
+      "by": "Zveřejněno {{date}}, {{name}}",
+      "byUnknown": "Zveřejněno {{date}}",
+      "changed": "Změněno: {{stages}}",
+      "first": "První verze"
+    },
+    "sentence": {
+      "first": "{{stage}}: schvaluje {{who}}.",
+      "parallel": "Současně: {{who}}.",
+      "after": "Potom: {{who}}.",
+      "standIn": "Pokud položku napsali oni, schvaluje místo nich {{standIn}}.",
+      "count": "{{count}} os. s rolí {{role}}",
+      "everyone": "všichni s rolí {{role}}",
+      "someone": "osoba, která z firmy odešla",
+      "none": "{{stage}}: žádný schvalovatel."
+    },
+    "missing": "Nové",
+    "missingBanner": "Nové fáze zatím nemají pravidla schvalování: {{stages}}. Začněte upravovat a v konceptu dostanou výchozí pravidla. Pak koncept zveřejněte, aby se používala.",
+    "startDraft": "Začít upravovat"
+  },
+  "reviews": {
+    "title": "Posouzení",
+    "yourTurn": "Čeká se na vaše rozhodnutí.",
+    "dueBy": "Termín {{date}}",
+    "overdue": "Po termínu od {{date}}",
+    "round": "Verze {{version}}, odeslání {{round}}, pravidla schvalování verze {{rules}}",
+    "step": "Krok {{n}}",
+    "progress": "Schválení: {{approved}} z {{needed}}",
+    "statuses": {
+      "waiting": "Čeká na předchozí krok",
+      "pending": "Požádáno",
+      "approved": "Schváleno",
+      "changes_requested": "Vyžádány změny",
+      "rejected": "Zamítnuto",
+      "not_needed": "Není potřeba",
+      "cancelled": "Staženo"
+    },
+    "reviewersTitle": "Pozvaní posuzovatelé",
+    "reviewersHint": "Kolegové, které vlastník požádal o připomínky. Komentují, ale neschvalují.",
+    "noReviewers": "Nikdo nebyl pozván.",
+    "invitedBy": "pozvání od: {{name}}",
+    "invite": "Pozvat posuzovatele",
+    "inviteButton": "Pozvat",
+    "mineTitle": "Čeká na moje posouzení",
+    "asApprover": "ke schválení",
+    "asReviewer": "ke komentování"
+  },
+  "emailSettings": {
+    "title": "E-mailová oznámení",
+    "intro": "Vyberte, která oznámení firmy {{company}} mají chodit i e-mailem. V nabídce Oznámení je uvidíte vždy.",
+    "saved": "Uloženo.",
+    "kinds": {
+      "review_requested": "Někdo vás žádá o schválení položky",
+      "review_reminder": "Připomenutí, když je posouzení po termínu",
+      "review_invited": "Někdo vás zve k posouzení položky",
+      "item_approved": "Položka, kterou jste napsali, je schválena",
+      "item_changes_requested": "Někdo žádá změny v položce, kterou jste napsali",
+      "item_rejected": "Položka, kterou jste napsali, je zamítnuta",
+      "mention": "Někdo vás zmíní v komentáři",
+      "ado_edit": "Položka, kterou vlastníte, je změněna v projektovém nástroji",
+      "requirement_uncovered": "Nový schválený požadavek není pokryt technickou specifikací, kterou vlastníte nebo která vychází z vaší funkční specifikace",
+      "criterion_changed": "Uživatelský příběh mění akceptační kritérium, které ověřují testovací případy strategie, kterou vlastníte",
+      "tool_approval_needed": "Projektový nástroj vyžaduje novou autorizaci (správci firmy)"
+    }
+  },
+  "records": {
+    "title": "Rizika, závislosti a rozhodnutí",
+    "intro": "Sdílené v projektu: co zde zaznamenáte, je vidět i u položek, které z této vycházejí.",
+    "none": "Zatím nic propojeného.",
+    "inheritedTitle": "Z nadřazených položek",
+    "via": "Z {{codes}}",
+    "kinds": {
+      "risk": "Riziko",
+      "dependency": "Závislost",
+      "decision": "Rozhodnutí"
+    },
+    "add": {
+      "risk": "Přidat riziko",
+      "dependency": "Přidat závislost",
+      "decision": "Zaznamenat rozhodnutí"
+    },
+    "linkExisting": "Propojit existující",
+    "chooseExisting": "Vyberte záznam projektu",
+    "link": "Propojit",
+    "unlink": "Odpojit",
+    "edit": "Upravit",
+    "close": "Zavřít",
+    "reopen": "Znovu otevřít",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "statuses": {
+      "open": "Otevřené",
+      "closed": "Uzavřené"
+    },
+    "levels": {
+      "low": "Nízká",
+      "medium": "Střední",
+      "high": "Vysoký"
+    },
+    "fields": {
+      "title": "Název",
+      "description": "Popis",
+      "owner": "Vlastník",
+      "likelihood": "Pravděpodobnost",
+      "impact": "Dopad",
+      "mitigation": "Opatření",
+      "dueDate": {
+        "dependency": "Potřeba do",
+        "decision": "Datum rozhodnutí",
+        "risk": "Znovu posoudit do"
+      }
+    },
+    "riskLine": "Pravděpodobnost {{likelihood}}, dopad {{impact}}",
+    "owner": "Vlastník: {{name}}",
+    "due": {
+      "dependency": "Potřeba do {{date}}",
+      "decision": "Rozhodnuto {{date}}",
+      "risk": "Znovu posoudit do {{date}}"
+    },
+    "loadFailed": "Rizika, závislosti a rozhodnutí se nepodařilo načíst.",
+    "mitigationLine": "Opatření: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Obchodní potřeba",
+    "epic": "Epik",
+    "feature": "Funkce",
+    "functional_spec": "Funkční specifikace",
+    "user_story": "Uživatelské příběhy",
+    "ux_ui_design": "Návrh UX/UI",
+    "technical_spec": "Technická specifikace",
+    "development_preparation": "Připravenost k vývoji",
+    "test_strategy": "Strategie testování a testovací případy",
+    "implementation": "Implementace",
+    "qa_validation": "Validace QA",
+    "acceptance_release": "Akceptace a vydání"
+  },
+  "dashboard": {
+    "title": "Jak na tom projekt je",
+    "totals": {
+      "items": "Položky",
+      "inReview": "V posuzování",
+      "approved": "Schváleno",
+      "blocked": "Blokováno",
+      "overdueReviews": "Posouzení po termínu",
+      "syncFailures": "Chyby synchronizace",
+      "featuresReleased": "Vydané funkce",
+      "featuresInNoRelease": "Funkce bez vydání",
+      "inTool": "V nástroji {{tool}}"
+    },
+    "navigator": {
+      "title": "12 fází",
+      "later": "Pozdější vydání",
+      "none": "Zatím nic",
+      "approved": "Schváleno {{approved}} z {{total}}",
+      "filledIn": "Vyplněno {{count}} z {{total}}",
+      "open": "Rozpracováno: {{count}}",
+      "blocked": "Blokováno: {{count}}",
+      "done": "Tato fáze je hotová"
+    },
+    "blocked": {
+      "title": "Blokováno",
+      "reason": "Důvod: {{reason}}",
+      "none": "Nic není blokované."
+    },
+    "overdue": {
+      "title": "Posouzení po termínu",
+      "line": "{{name}}, termín {{date}}",
+      "none": "Žádné posouzení není po termínu."
+    },
+    "recent": {
+      "title": "Poslední změny",
+      "none": "Zatím žádné změny."
+    },
+    "board": "Na nástěnce {{tool}}",
+    "connections": {
+      "title": "Propojené nástroje",
+      "github": "GitHub",
+      "disconnected": "nepropojeno",
+      "lastRead": "Nástěnka načtena {{when}}",
+      "published": "Zveřejněné dokumenty: {{count}}",
+      "toMerge": "Pull requesty ke sloučení: {{count}}",
+      "code": "Kód: otevřené pull requesty {{open}}, sloučené {{merged}}, větve {{branches}}",
+      "sync": "Stav synchronizace",
+      "failed": "Neúspěšné synchronizace: {{count}}. Zjistit proč",
+      "healthy": "Všechny synchronizace fungují.",
+      "waiting": "Čekající: {{count}}",
+      "lastOk": "Poslední úspěšná: {{when}}",
+      "file": "Soubor GitHub",
+      "toolItems": "Položky v nástroji {{tool}}: {{count}}"
+    },
+    "withoutDesign": {
+      "title": "Schválené příběhy bez schváleného návrhu UX/UI ({{count}})",
+      "feature": "Funkce {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Akceptační kritéria, která neověřuje žádný testovací případ ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Schválené požadavky, které nepokrývá žádná komponenta ({{count}})"
+    },
+    "openDefects": {
+      "title": "Otevřené defekty ({{count}})",
+      "counts": "Kritické: {{critical}}, závažné: {{major}}, drobné: {{minor}}"
+    },
+    "releases": {
+      "title": "Vydání",
+      "items": "Položky: {{count}}, schváleno {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Schválené příběhy bez schválené zprávy o implementaci ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Testovací případy bez výsledku v posledním běhu ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Schválené funkce, které zatím nejsou v žádném vydání ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Moje práce",
+    "intro": "Vaše koncepty, posouzení, která na vás čekají, a zmínky v této firmě. Nejnaléhavější jsou nahoře.",
+    "none": "Nic na vás nečeká. Skvělá práce.",
+    "counts": "Posouzení: {{reviews}}, koncepty: {{drafts}}, zmínky: {{mentions}}",
+    "types": {
+      "approve": "Ke schválení",
+      "review": "K posouzení",
+      "draft": "Koncept",
+      "rework": "Vyžádány změny",
+      "mention": "Zmínka"
+    },
+    "mentionedBy": "{{name}} vás zmiňuje",
+    "dueBy": "termín {{date}}",
+    "overdue": "po termínu od {{date}}"
+  },
+  "search": {
+    "title": "Hledat",
+    "words": "Slova z názvu nebo kód",
+    "wordsHint": "Například „onboarding“ nebo „FE-0003“",
+    "project": "Projekt",
+    "type": "Druh",
+    "status": "Stav",
+    "owner": "Vlastník",
+    "ownerHint": "Vyberte projekt, chcete-li vybrat jiné lidi",
+    "anyone": "Kdokoli",
+    "me": "Já",
+    "tag": "Štítek",
+    "blocked": "Jen blokované",
+    "all": "Libovolný",
+    "go": "Hledat",
+    "clear": "Vymazat",
+    "count": "Nalezené položky: {{count}}",
+    "pages": "Stránky výsledků",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pageOf": "Strana {{page}} z {{pages}}",
+    "pageSize": "Na této stránce"
+  },
+  "trace": {
+    "title": "Sledovatelnost",
+    "up": "Z čeho vychází",
+    "down": "Co z ní vzniklo",
+    "noUp": "Nahoře nic není: touto položkou řetězec začíná.",
+    "noDown": "Dole zatím nic není.",
+    "uncovered": {
+      "title": "Požadavky bez uživatelského příběhu: {{count}}",
+      "hint": "Ke každému napište příběh, nebo požadavek odstraňte, pokud už není potřeba."
+    },
+    "uncoveredUseCases": {
+      "title": "Případy užití bez uživatelského příběhu: {{count}}",
+      "hint": "Ke každému napište příběh, nebo případ užití odstraňte, pokud už není potřeba."
+    },
+    "links": {
+      "title": "Další propojení",
+      "none": "Žádná další propojení.",
+      "start": "Přidat propojení",
+      "type": "Odkaz",
+      "item": "Položka",
+      "add": "Přidat",
+      "remove": "Odebrat"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Souvisí s",
+        "in": "Souvisí s"
+      },
+      "depends_on": {
+        "out": "Závisí na",
+        "in": "Potřebuje to"
+      },
+      "duplicates": {
+        "out": "Duplikuje",
+        "in": "Duplikát v"
+      },
+      "replaces": {
+        "out": "Nahrazuje",
+        "in": "Nahrazeno položkou"
+      }
+    },
+    "code": {
+      "title": "Kód",
+      "none": "S touto položkou není propojen žádný kód.",
+      "pull": "PR #{{number}}",
+      "branch": "Větev"
+    },
+    "designs": {
+      "title": "Obrazovky a návrhové soubory",
+      "none": "Tento příběh zatím nezahrnuje žádný návrh UX/UI.",
+      "noScreen": "Tento příběh zatím neukazuje žádná obrazovka.",
+      "file": "Návrhový soubor"
+    },
+    "withoutDesign": {
+      "title": "Schválené příběhy bez schváleného návrhu UX/UI: {{count}}",
+      "hint": "Návrhář UX/UI může z funkce založit návrh a zahrnout je."
+    },
+    "coverage": {
+      "title": "Pokrytí požadavků",
+      "requirement": "Požadavek",
+      "components": "Komponenty, které je pokrývají",
+      "none": "Žádná komponenta"
+    },
+    "notCovered": {
+      "title": "Schválené požadavky, které nepokrývá žádná komponenta: {{count}}",
+      "hint": "Přidejte komponentu nebo požadavky přiřaďte existující a pak odešlete novou verzi."
+    },
+    "testCoverage": {
+      "title": "Pokrytí testy",
+      "criterion": "Akceptační kritérium",
+      "cases": "Testovací případy, které je ověřují",
+      "none": "Žádný testovací případ",
+      "toReview": "ke kontrole",
+      "dropped": "už není ve schváleném příběhu"
+    },
+    "casesToReview": {
+      "title": "Testovací případy ke kontrole: {{count}}",
+      "hint": "Schválená verze příběhu změnila nebo odstranila kritérium, které tyto testovací případy ověřují. Aktualizujte je a pak odešlete novou verzi strategie."
+    },
+    "parts": {
+      "screens": "obrazovky: {{count}}",
+      "components": "komponenty: {{count}}",
+      "tasks": "úkoly: {{count}}",
+      "test_cases": "testovací případy: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Akceptační kritéria, která neověřuje žádný testovací případ: {{count}}",
+      "hint": "Přidejte pro ně testovací případy ve strategii testování funkce."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Schválené požadavky, které nepokrývá žádná komponenta: {{count}}",
+      "hint": "Pokryjte je komponentou v technické specifikaci funkce."
+    },
+    "implementations": {
+      "title": "Implementace",
+      "plan": "z {{code}}",
+      "noPull": "Zatím není uveden žádný pull request.",
+      "none": "Pro tento příběh zatím není zpráva o implementaci."
+    },
+    "openDefects": {
+      "title": "Otevřené defekty ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Schválené příběhy bez schválené zprávy o implementaci: {{count}}",
+      "hint": "Vývojář práci zaznamenává ze schváleného plánu vývoje příběhu."
+    },
+    "casesWithoutResult": {
+      "title": "Testovací případy bez výsledku v posledním běhu: {{count}}",
+      "hint": "Výsledky zapisuje tým QA v testovacím běhu."
+    },
+    "inNoRelease": "Tato funkce zatím není v žádném schváleném vydání."
+  },
+  "exports": {
+    "button": "Exportovat",
+    "titleItem": "Exportovat {{code}} jako Markdown",
+    "titleStage": "Exportovat celou fázi jako Markdown",
+    "intro": "Soubor uvádí projekt, položku, verzi, jazyk, datum a stav schválení. Každý export se uchovává a lze ho znovu stáhnout přesně tak, jak byl.",
+    "stage": "Fáze",
+    "language": "Jazyk dokumentu",
+    "languageAuto": "Automaticky",
+    "languageProject": "Jazyk projektu ({{language}})",
+    "languageHint": "Automaticky: jazyk projektu, pak váš, pak jazyk firmy a nakonec angličtina.",
+    "approvedOnly": "Jen schválené verze",
+    "download": "Exportovat a stáhnout",
+    "working": "Exportuje se…",
+    "earlier": "Předchozí exporty",
+    "none": "Zatím žádné exporty.",
+    "again": "Stáhnout znovu",
+    "template": "šablona {{version}}"
+  },
+  "help": {
+    "title": "Nápověda",
+    "nav": "Nápověda",
+    "intro": "Jak platforma funguje, co která fáze vyžaduje a kdo co dělá. Každý formulář také ukazuje nápovědu u každého pole a příklad u polí, do kterých píšete.",
+    "lifecycleTitle": "Dvanáct fází",
+    "lifecycle": "Práce postupuje od obchodní potřeby k epiku, jeho funkcím, jejich funkčním specifikacím a pak k uživatelským příběhům. Každá funkce potom dostane návrh UX/UI, technickou specifikaci a strategii testování a každý uživatelský příběh plán vývoje. Každý schválený plán dostane zprávu o implementaci; každá schválená strategie testování má své běhy (validace QA) a funkce se schválenými běhy se společně spouštějí ve vydání. Každá položka má vlastní formulář, verze, posouzení a schválení. Položka může vycházet jen ze schválené nadřazené položky.",
+    "guideTitle": "Průvodce: {{stage}}",
+    "purpose": "Co to je",
+    "writer": "Kdo to píše",
+    "approver": "Kdo to schvaluje",
+    "tips": "Tipy",
+    "next": "Co se děje pak",
+    "showGuide": "Zobrazit průvodce fází",
+    "hideGuide": "Skrýt průvodce",
+    "example": "Příklad",
+    "showExample": "Zobrazit příklad",
+    "exampleFor": "Příklad pro pole {{field}}",
+    "rolesTitle": "Role",
+    "statusesTitle": "Stavy",
+    "statuses": {
+      "draft": "Píše se. Měnit ho mohou jen vlastník a přispěvatelé.",
+      "in_review": "Odesláno: dívají se na něj schvalovatelé a posuzovatelé. Nelze ho měnit.",
+      "changes_requested": "Schvalovatel si vyžádal změny. Vlastník ho opraví a odešle znovu.",
+      "approved": "Dohodnuto a uzamčeno. Znovu ho otevřete, chcete-li vytvořit novou verzi.",
+      "rejected": "Definitivně odmítnuto.",
+      "superseded": "Starší schválená verze, kterou nahradila novější schválená verze."
+    },
+    "faqTitle": "Časté otázky",
+    "faq": {
+      "q1": "Přijdu o práci, když stránku zavřu?",
+      "a1": "Ne. Koncepty se ukládají samy chvíli poté, co přestanete psát; na stránce se pak objeví „Uloženo“.",
+      "q2": "Proč nemohu schválit vlastní položku?",
+      "a2": "Nikdo neschvaluje práci, kterou napsal nebo upravil. V případě potřeby platforma požádá zástup.",
+      "q3": "Co se kontroluje při odeslání?",
+      "a3": "Povinná pole a kontroly fáze. Chyby je nutné opravit; upozornění lze přijmout volbou „Přesto odeslat“.",
+      "q4": "Jak změním něco, co už je schváleno?",
+      "a4": "Vlastník to znovu otevře. Vznikne nový koncept; schválená verze zůstane na místě.",
+      "q5": "Mohu psát francouzsky a sdílet anglicky?",
+      "a5": "Každá položka si pamatuje jazyk, ve kterém je napsána. V exportech jsou nadpisy ve zvoleném jazyce; samotný text se nepřekládá.",
+      "q6": "Kdo vidí data mé firmy?",
+      "a6": "Jen lidé z vaší firmy, v projektech, do kterých patří. Podpora platformy je může vidět jen přes časově omezený přístup pro čtení, který se zapisuje do vašeho záznamu auditu."
+    },
+    "tools": {
+      "title": "Propojené nástroje",
+      "intro": "Asistent AI, projektový nástroj, kde týmy plánují práci, a GitHub pro dokumenty a kód. Správce firmy každý z nich zapíná pro firmu a správce projektu pro projekt.",
+      "ai": {
+        "title": "Asistent AI",
+        "p1": "Asistent navrhuje text do pole, vylepšuje nebo doplňuje, co jste napsali, překládá a upozorňuje na to, co chybí, je nejasné nebo si odporuje. Formulář sám nikdy nezmění: každý návrh přijímáte, upravujete nebo odmítáte vy.",
+        "p2": "Čte jen to, co smíte číst: položku, její schválené nadřazené položky a znalostní centrum projektu.",
+        "p3": "Každý požadavek se zaznamenává (kdo, kdy, která verze instrukcí, cena) a firma má měsíční limit útraty. Po jeho dosažení se asistent zastaví do příštího měsíce, nebo dokud správce limit nezvýší.",
+        "p4": "Správce může asistenta vypnout pro firmu nebo pro jeden projekt.",
+        "p5": "Příklad: požádejte o akceptační kritéria pro funkci. Asistent navrhne „Za předpokladu, že má zákazník platný doklad, když ho naskenuje, pak se pole vyplní“. Vy to ponecháte, přepíšete nebo zamítnete."
+      },
+      "projectTool": {
+        "title": "Projektové nástroje: co mají společného",
+        "p1": "Firma může propojit Azure DevOps, Jira Cloud a GitHub Issues. Každý projekt pak posílá do jednoho z nich. Nastavení: správce firmy propojí nástroj v nastavení firmy, správce projektu ho vybere na stránce „Projektový nástroj“ a pak určí, kam tam položky přijdou.",
+        "p2": "Co se posílá: schválené epiky, funkce a uživatelské příběhy, úkoly schválených plánů vývoje a defekty QA. Tiket příběhu ukazuje také požadavky a případy užití, které pokrývá. Koncepty se nikdy neposílají.",
+        "p3": "Co se vrací, každých několik minut: stav, komu je práce přidělena a, pokud je nástroj má, sprint a pracnost. Vidíte je u položky a na přehledu.",
+        "p4": "Když někdo v nástroji změní schválený text, vlastník položky dostane návrh: použít ho jako novou verzi, kterou je třeba schválit, nebo ponechat schválený text, který se pak pošle znovu.",
+        "p5": "Položky schválené před namapováním projektu se samy neposílají: správce projektu si zobrazí jejich náhled a odešle je ze stránky stavu synchronizace. Tiket, který tým už má, lze s položkou propojit místo vytváření druhého.",
+        "p6": "Když odeslání selže, stránka stavu synchronizace řekne proč a jak to opravit a správci projektu mají „Zkusit znovu“. Když je nástroj zaneprázdněn, zkouší to platforma znovu sama.",
+        "p7": "Odpojení nástroje nebo přechod na jiný tam nic nemaže: tikety zůstanou, ale už se neaktualizují."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Propojení: správce firmy zadá v nastavení firmy adresu organizace a přístup vytvořený pro platformu a pak ho otestuje. Tajný klíč se uchovává v úložišti klíčů a už se nikdy nezobrazí.",
+        "p2": "Mapování: vyberte projekt Azure DevOps, jeho oblast a typ pracovní položky pro každou fázi. Pro procesy Agile a Scrum je to už vyplněno.",
+        "p3": "Ze schválené položky se stane pracovní položka pod nadřazenou. Nové schválení aktualizuje tutéž pracovní položku. Z úkolů plánu se stanou Tasks pod příběhem a z defektů QA Bugs.",
+        "p4": "Platforma rozhoduje o schváleném obsahu (název, popis, akceptační kritéria, priorita). Azure DevOps rozhoduje o práci: stav na nástěnce, sprint, přidělená osoba, pracnost.",
+        "p5": "Úkol nebo defekt, který odeberete, se v Azure DevOps označí, nikdy se nesmaže.",
+        "p6": "Příklad: funkce „Sken dokladu“ je schválena a stane se pracovní položkou 1234. Tým ji ve sprintu 12 přesune do Active: stránka položky ukazuje Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Propojení: správce firmy klikne v nastavení firmy na „Propojit Jira“ a autorizuje platformu na stránce Atlassian. Žádné heslo se zde nezadává. Použijte účet Jira vytvořený k tomuto účelu: platforma může v Jira dělat to, co může tento účet.",
+        "p2": "Mapování: vyberte projekt Jira. Z funkce se v Jira stane Epic a z uživatelského příběhu Story pod ním. Epik platformy je štítek na svých funkcích, nebo vlastní tiket, pokud vaše Jira má úroveň nad Epic.",
+        "p3": "Z úkolů plánu se stanou dílčí úkoly příběhu. Z defektů QA se stanou chyby propojené s příběhem, protože Jira řadí chyby vedle příběhů. Akceptační kritéria jsou v popisu.",
+        "p4": "Pokud Jira vyžaduje pole, které platforma nemůže vyplnit, stránka mapování to řekne. Váš správce Jira ho nastaví jako volitelné nebo mu dá výchozí hodnotu.",
+        "p5": "Když si Jira vyžádá novou autorizaci, správci firmy dostanou oznámení. Autorizujte znovu v nastavení firmy: co čekalo, se pak odešle.",
+        "p6": "Příklad: z funkce „Sken dokladu“ se v Jira stane Epic MOB-12 a z jejího příběhu „Nahrání mého dokladu“ Story MOB-13 pod ním. Když tým přesune MOB-13 do Done, příběh zde ukáže Done."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Propojení: firma nejprve propojí GitHub. Vlastník organizace GitHub pak v GitHub přijme další oprávnění a správce firmy klikne v nastavení firmy na „Zkontrolovat a zapnout“. Zveřejňování dokumentů funguje i bez toho.",
+        "p2": "Mapování: vyberte jeden z repozitářů, které firma povolila, a případně projektovou nástěnku. Issues ve veřejném repozitáři si může přečíst kdokoli na internetu: použijte soukromý.",
+        "p3": "Ze schválené položky se stane issue, propojené jako podřízené issue své nadřazené položky. Dostane typ issue vaší organizace, nebo štítek, pokud typ neexistuje. Priorita a akceptační kritéria jsou v textu.",
+        "p4": "Úkoly plánu a defekty QA jsou podřízená issues svého příběhu. Úkol odebraný z plánu se uzavře jako neplánovaný, nikdy se nesmaže.",
+        "p5": "Položka ukazuje stav z nástěnky, bez nástěnky „Otevřené“ a „Uzavřené“. Její panel „Kód“ ukazuje i pull requesty propojené s jejím issue.",
+        "p6": "Příklad: z příběhu „Nahrání mého dokladu“ se stane issue 57 na nástěnce. Vývojář napíše do pull requestu „Closes #57“: objeví se v panelu „Kód“ příběhu a po sloučení je issue uzavřené."
+      },
+      "github": {
+        "title": "GitHub: dokumenty a kód",
+        "p1": "Každá schválená verze se zapíše jako soubor Markdown do repozitáře projektu, jeden soubor na položku, přes pull request nebo přímo, jak si firma zvolí. Předchozí verze zůstávají v historii Git.",
+        "p2": "Pokud chcete, zveřejní se i hlavní instrukce pro AI a soubory pro programovací nástroje (pro GitHub Copilot).",
+        "p3": "Větve a pull requesty, které uvádějí kód položky, například feature/us-0012-sign-in, se s ní propojí. Položka a zobrazení sledovatelnosti ukazují, zda je každý pull request otevřený, sloučený nebo uzavřený.",
+        "p4": "Vývojáři mohou pull request propojit i vložením jeho adresy, nebo odebrat chybné propojení.",
+        "p5": "Příklad: vývojář otevře pull request „FE-0001: card limits screen“. Za několik minut ho FE-0001 ukáže jako otevřený. Po sloučení se ukáže jako sloučený."
+      }
+    },
+    "link": "Nápověda",
+    "linkLabel": "Nápověda: {{topic}}"
+  },
+  "ai": {
+    "title": "Pomoc AI",
+    "intro": "AI může navrhovat koncepty, vylepšení, kontroly a překlady. Návrhy jsou vždy označeny jako AI a o tom, co zůstane, rozhodují jen lidé. AI je vypnutá, dokud ji nezapnete.",
+    "notConfigured": "Pro tuto platformu zatím není nastaven poskytovatel AI, takže AI zůstává vypnutá. Poskytovatele nastavuje tým platformy.",
+    "provider": "Poskytovatel",
+    "region": "Kde se data zpracovávají",
+    "dataTerms": "Podmínky zpracování dat",
+    "dataTermsLink": "Přečíst podmínky zpracování dat (verze {{version}})",
+    "dataTermsVersion": "Verze {{version}}",
+    "status": "Stav",
+    "on": "Zapnuto",
+    "off": "Vypnuto",
+    "acceptedOn": "(podmínky zpracování dat verze {{version}} přijaty {{date}})",
+    "termsChanged": "Podmínky zpracování dat poskytovatele se změnily. Přečtěte si je a přijměte novou verzi, aby AI zůstala zapnutá.",
+    "termsRead": "Znám podmínky zpracování dat poskytovatele {{provider}} (verze {{version}}) a souhlasím, aby se mu posílal text našich položek, když někdo požádá o pomoc AI.",
+    "switchOn": "Zapnout AI",
+    "switchOff": "Vypnout AI",
+    "switchedOn": "AI je pro firmu zapnutá.",
+    "switchedOff": "AI je pro firmu vypnutá.",
+    "test": "Otestovat připojení",
+    "testHint": "Test pošle krátkou kontrolní zprávu bez údajů firmy.",
+    "testOk": "Poskytovatel AI odpověděl.",
+    "testEmpty": "Poskytovatel AI odpověděl, ale nic použitelného. Požádejte tým platformy o kontrolu nastavení.",
+    "projectSwitch": "Povolit v tomto projektu pomoc AI",
+    "projectHintOn": "AI je pro firmu zapnutá. Zrušte zaškrtnutí, chcete-li ji v tomto projektu vypnout.",
+    "projectHintOff": "AI je pro firmu vypnutá, takže tato volba nic nedělá, dokud ji správce firmy nezapne v Nastavení.",
+    "projectSaved": "Uloženo.",
+    "budgetTitle": "Měsíční rozpočet",
+    "budgetIntro": "AI se počítá do měsíčního limitu firmy. Při 80 % vidí uživatelé upozornění; při 100 % se AI pozastaví do 1. dne příštího měsíce, nebo dokud nezvýšíte limit.",
+    "spent": "Tento měsíc: {{spent}} z {{limit}}",
+    "nearLimit": "Firma vyčerpala více než 80 % rozpočtu na AI pro tento měsíc.",
+    "paused": "Rozpočet na AI pro tento měsíc je vyčerpán, takže AI je pozastavena. Chcete-li pokračovat hned, zvyšte limit.",
+    "limit": "Měsíční limit",
+    "limitHint": "V eurech. 0 AI pozastaví.",
+    "limitInvalid": "Zadejte částku 0 nebo vyšší.",
+    "limitSaved": "Limit uložen.",
+    "reportLink": "Podívat se, kdo AI používá a k čemu",
+    "reportTitle": "Využití AI",
+    "backToSettings": "Nastavení firmy",
+    "month": "Měsíc",
+    "requests": "Požadavky",
+    "cost": "Cena",
+    "tokens": "Tokeny",
+    "noRequests": "Tento měsíc žádné požadavky na AI.",
+    "byPerson": "Podle osoby",
+    "byProject": "Podle projektu",
+    "byPurpose": "Podle účelu",
+    "requestList": "Požadavky",
+    "person": "Osoba",
+    "project": "Projekt",
+    "item": "Položka",
+    "purpose": "Účel",
+    "prompt": "Instrukce",
+    "model": "Poskytovatel a model",
+    "when": "Kdy",
+    "outcome": "Výsledek",
+    "formerMember": "Bývalý člen",
+    "noProject": "Žádný projekt (nastavení firmy)",
+    "purposes": {
+      "connection_test": "Test připojení",
+      "blind_test": "Slepý test poskytovatelů",
+      "explain": "Vysvětlení fáze nebo pole",
+      "draft": "Psaní konceptu",
+      "improve": "Vylepšení textu",
+      "quality_review": "Kontrola kvality",
+      "complete": "Navržená kritéria a otázky",
+      "compare_parent": "Porovnání s nadřazenou položkou",
+      "summarise_comments": "Shrnutí komentářů",
+      "explain_checks": "Vysvětlení výsledků",
+      "translate": "Překlad",
+      "propose_test_cases": "Navržené testovací případy"
+    },
+    "outcomes": {
+      "ok": "Zodpovězeno",
+      "refused": "Odmítnuto poskytovatelem",
+      "truncated": "Přerušeno",
+      "failed": "Neúspěšné"
+    },
+    "style": {
+      "title": "Styl psaní",
+      "intro": "Koncepty a vylepšení od AI se píší v tomto stylu. Termíny ze slovníčku zůstávají přesně tak, jak jste je napsali.",
+      "tone": "Tón",
+      "tones": {
+        "plain": "Jednoduchý a přímý",
+        "formal": "Formální",
+        "friendly": "Vřelý"
+      },
+      "detail": "Míra podrobnosti",
+      "details": {
+        "brief": "Stručná",
+        "standard": "Běžná",
+        "detailed": "Podrobná"
+      },
+      "glossary": "Slovníček",
+      "glossaryHint": "Termíny firmy a jejich význam (nejvýše 100).",
+      "term": "Termín",
+      "meaning": "Význam (volitelný)",
+      "addTerm": "Přidat termín",
+      "removeTerm": "Odebrat {{term}}",
+      "save": "Uložit styl",
+      "saved": "Styl uložen.",
+      "duplicate": "Každý termín může být uveden jen jednou.",
+      "noTerms": "Zatím žádné termíny.",
+      "translation": "Schválený překlad (volitelný)"
+    }
+  },
+  "aiHelp": {
+    "title": "Pomoc AI",
+    "badge": "AI",
+    "intro": "AI navrhuje, vy rozhodujete. Ve formuláři se nic nezmění, dokud návrh nepřijmete, a předtím ho můžete upravit.",
+    "working": "Pracuje se…",
+    "close": "Zavřít",
+    "paused": "Pomoc AI je pozastavena: rozpočet na tento měsíc je vyčerpán. Správce firmy může limit zvýšit v Nastavení.",
+    "explain": {
+      "title": "Zeptat se, co je zde potřeba",
+      "about": "O čem",
+      "wholeStage": "Celá fáze „{{stage}}“",
+      "question": "Vaše otázka (volitelná)",
+      "button": "Zeptat se",
+      "source": "Z pokynů znalostního centra"
+    },
+    "draft": {
+      "title": "Napsat koncept s AI",
+      "what": "Co se má napsat",
+      "allEmpty": "Všechna prázdná textová pole ({{count}})",
+      "hint": "Používá jen schválené nadřazené položky a to, co jste dosud napsali.",
+      "button": "Napsat koncept"
+    },
+    "improve": {
+      "title": "Vylepšit text",
+      "field": "Pole",
+      "mode": "Jak má text změnit",
+      "noText": "Nejprve do pole něco napište",
+      "button": "Vylepšit"
+    },
+    "modes": {
+      "clearer": "Srozumitelnější",
+      "shorter": "Kratší",
+      "more_precise": "Podrobnější"
+    },
+    "suggestion": {
+      "label": "Návrh AI",
+      "draft": "Navržený koncept",
+      "improve": "Navržený nový text: {{mode}}",
+      "sources": "Zdroje:",
+      "ownText": "Váš vlastní text",
+      "check": "Napsala AI. Před použitím porovnejte se zdroji.",
+      "now": "Teď",
+      "suggested": "Návrh",
+      "empty": "Prázdné",
+      "edit": "Navržený text (můžete ho upravit)",
+      "editLines": "Jedna položka na řádek (můžete je upravit)",
+      "nothing": "AI v podkladech nenašla nic, co by navrhla. Podívejte se na její otevřené otázky.",
+      "openQuestions": "Otevřené otázky AI",
+      "reject": "Odmítnout",
+      "again": "Zeptat se znovu",
+      "acceptSelected": "Přijmout vybrané ({{count}})",
+      "acceptAll": "Přijmout vše",
+      "accept": "Přijmout",
+      "complete": "Navržená doplnění",
+      "translate": "Překlad: {{to}}",
+      "test_cases": "Navržené testovací případy"
+    },
+    "check": {
+      "title": "Zkontrolovat s AI",
+      "review": "Zkontrolovat kvalitu",
+      "complete": "Navrhnout kritéria a otázky",
+      "compare": "Porovnat s nadřazenou položkou",
+      "summary": "Shrnout komentáře"
+    },
+    "findings": {
+      "title": "Připomínky ke kvalitě ({{count}})",
+      "none": "AI nemá co vytknout.",
+      "wholeItem": "Celá položka",
+      "fix": "Oprava: {{fix}}",
+      "reason": "Proč ji zamítáte?",
+      "confirm": "Zamítnout",
+      "dismiss": "Zamítnout…",
+      "kinds": {
+        "missing": "Chybí",
+        "vague": "Nejasné",
+        "contradictory": "Rozpor",
+        "duplicate": "Duplicita",
+        "glossary": "Slovníček"
+      }
+    },
+    "compare": {
+      "title": "Porovnání se schválenými nadřazenými položkami",
+      "notCovered": "V nadřazené položce, zde nepokryto",
+      "notInParent": "Zde, ale ne v nadřazené položce",
+      "nothing": "Nic nenalezeno.",
+      "decide": "Rozdíly mohou být oprávněné: rozhoduje posuzovatel."
+    },
+    "summary": {
+      "title": "Co žádají otevřené komentáře ({{count}})",
+      "comment": "komentář {{n}}",
+      "unchanged": "Samotné komentáře se nemění."
+    },
+    "plain": {
+      "button": "Vysvětlit jednoduše"
+    },
+    "translate": {
+      "title": "Přeložit",
+      "into": "Přeložit do jazyka",
+      "hint": "Originál se nemění, dokud se nerozhodnete překlad použít.",
+      "button": "Přeložit",
+      "titleField": "Název",
+      "check": "Přeložila AI. Před použitím zkontrolujte význam: celá položka změní jazyk.",
+      "terms": "Termíny bez schváleného překladu: měl by rozhodnout člověk",
+      "use": "Použít překlad",
+      "newVersion": "Uložit jako nový koncept",
+      "reopenComment": "Znovu otevřeno kvůli uložení překladu AI.",
+      "notTranslated": "Tato pole se vrátila v nepoužitelné podobě a ponechávají si původní text; přeložte je sami, nebo se zeptejte znovu:"
+    },
+    "cases": {
+      "title": "Navrhnout testovací případy",
+      "story": "Podle kritérií",
+      "allStories": "Všechny schválené příběhy funkce",
+      "hint": "AI píše testovací případy podle akceptačních kritérií schválených příběhů. Nic se nepřidá, dokud případ nezaškrtnete a nepřidáte.",
+      "button": "Navrhnout testovací případy",
+      "pick": "Zaškrtněte testovací případy, které chcete přidat",
+      "priority": "priorita {{n}}",
+      "expected": "Očekáváno: {{text}}",
+      "add": "Přidat zaškrtnuté testovací případy ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Poznámky k vydání",
+      "hint": "AI píše tyto poznámky ze schválených příběhů, zpráv o implementaci a testovacích běhů vybraných funkcí. Nic se nezmění, dokud je nepřijmete.",
+      "button": "Napsat poznámky k vydání"
+    },
+    "runSummary": {
+      "button": "Shrnout tento testovací běh",
+      "title": "Shrnutí testovacího běhu",
+      "failed": "Co neprošlo",
+      "atRisk": "Ohrožené příběhy",
+      "retest": "Co otestovat znovu",
+      "unchanged": "Shrnutí nemění žádný výsledek. Než se na něj spolehnete, porovnejte ho s během."
+    }
+  },
+  "handoff": {
+    "button": "Balíček k předání",
+    "title": "Balíček k předání pro {{code}}",
+    "intro": "Jeden soubor Markdown se schváleným shrnutím, kontextem, požadavky, daty, akceptačními kritérii a otevřenými otázkami, od kterého může začít programovací agent nebo člověk. Agenta vždy spouští člověk; balíček nikdy nic nezveřejňuje, neslučuje ani nenasazuje.",
+    "fromVersion": "Vytvořeno ze schválené verze {{number}}. Pozdější koncepty nejsou zahrnuty.",
+    "noApproved": "Tato položka zatím nemá schválenou verzi. Balíček k předání vzniká jen ze schváleného obsahu.",
+    "noMode": "Vaše role v tomto projektu nedovoluje vytvářet balíčky k předání. Role vybírá správce firmy v nastavení firmy.",
+    "download": "Stáhnout balíček",
+    "earlier": "Balíčky vytvořené dosud",
+    "none": "Zatím žádné.",
+    "modes": {
+      "export": "Jen export",
+      "prepare": "Připravit větev"
+    },
+    "prepare": {
+      "title": "Připravit větev",
+      "hint": "Vloží balíček do nové větve v repozitáři projektu. Žádný pull request se neotevře.",
+      "notReady": "K dispozici, jakmile má projekt repozitář GitHub.",
+      "button": "Připravit větev",
+      "done": "Větev {{branch}} vytvořena v repozitáři {{repository}}.",
+      "open": "Otevřít v GitHub"
+    },
+    "settings": {
+      "title": "Předání agentům",
+      "intro": "Kdo smí předat schválenou práci programovacímu agentovi, zvlášť pro každý způsob. Osoba musí mít roli také v projektu.",
+      "exportHint": "Stáhnout balíček k předání schválené položky.",
+      "prepareHint": "Vložit balíček do nové větve v repozitáři GitHub projektu.",
+      "separate": "Jsou to samostatná oprávnění: žádný z těchto způsobů nedovoluje zveřejňovat, slučovat ani nasazovat.",
+      "saved": "Role pro předání uloženy."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Propojte organizaci Azure DevOps firmy, aby se schválené epiky, funkce a uživatelské příběhy objevily na nástěnkách týmů. Tajný klíč se uchovává v úložišti klíčů firmy a už se nikdy nezobrazí.",
+      "status": {
+        "active": "Propojeno",
+        "disconnected": "Odpojeno"
+      },
+      "lastTestOk": "poslední test v pořádku {{when}}",
+      "lastTestFailed": "poslední test selhal {{when}}",
+      "notTested": "zatím netestováno",
+      "organizationUrl": "Adresa organizace",
+      "method": "Jak se platforma přihlašuje",
+      "methods": {
+        "service_principal": "Aplikace Microsoft Entra (doporučeno)",
+        "pat": "Osobní přístupový token"
+      },
+      "methodHints": {
+        "service_principal": "Registrace aplikace ve vašem tenantu Microsoft Entra, přidaná jako uživatel organizace s přístupem Basic a právem vytvářet pracovní položky v namapovaných projektech.",
+        "pat": "Jen když aplikace Entra není možná: token omezený na tuto organizaci s Work Items (čtení a zápis). Microsoft používání tokenů omezuje, proto si naplánujte přechod na aplikaci Entra."
+      },
+      "entraTenantId": "ID adresáře (tenanta)",
+      "clientId": "ID aplikace (klienta)",
+      "clientSecret": "Tajný klíč klienta",
+      "token": "Osobní přístupový token",
+      "secretHint": "Uchovává se v úložišti klíčů; už se nikdy nezobrazí.",
+      "secretKept": "Tajný klíč je uložen. Chcete-li ho zachovat, ponechte prázdné.",
+      "save": "Uložit připojení",
+      "test": "Otestovat připojení",
+      "testOk": "Připojení funguje. Viditelné projekty: {{count}}.",
+      "disconnect": "Odpojit",
+      "saved": "Připojení uloženo. Otestujte ho, abyste ověřili přihlášení.",
+      "disconnected": "Odpojeno. Tajný klíč je smazán; mapování projektů zůstávají zachována."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Kam položky přijdou v nástroji {{tool}}",
+      "intro": "Vyberte, kam v nástroji {{tool}} přijdou schválené epiky, funkce a uživatelské příběhy tohoto projektu a která pole a priority nástroje obsahují jednotlivé hodnoty.",
+      "notConnected": "Vaše firma zatím nástroj {{tool}} nepropojila. Udělá to správce firmy v nastavení firmy.",
+      "organization": "Adresa: {{url}}",
+      "current": "Namapováno na {{project}}.",
+      "area": "Oblast",
+      "process": "Proces: {{name}}.",
+      "processHints": {
+        "agile": "Vyplněno hotovým mapováním Agile: z příběhů se stanou User Stories.",
+        "scrum": "Vyplněno hotovým mapováním Scrum: z příběhů se stanou Product Backlog Items.",
+        "custom": "Tento proces je upravený na míru: před uložením zkontrolujte každý typ a každé pole."
+      },
+      "caption": "Typ tiketu pro každou fázi a pole {{tool}} pro každou hodnotu",
+      "field": "Hodnota",
+      "owner": "Kdo rozhoduje",
+      "notSynced": "Nesynchronizuje se",
+      "ownershipNote": "O každé hodnotě rozhoduje jedna strana. Platforma nikdy nemění hodnotu, o které rozhoduje {{tool}}; když {{tool}} změní hodnotu, o které rozhoduje platforma, vrátí se změna jako návrh nové verze ke schválení.",
+      "save": "Uložit mapování",
+      "remove": "Odebrat mapování",
+      "saved": "Mapování uloženo.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Tento typ tiketu v projektu není.",
+        "FIELD_NOT_FOUND": "Není na tomto typu tiketu: nebude se synchronizovat.",
+        "FIELD_REQUIRED": "Potřebné pro synchronizaci.",
+        "FIELD_TWICE": "Už se používá pro jinou hodnotu.",
+        "NOT_MAPPED": "Nebude se synchronizovat.",
+        "PRIORITY_NOT_FOUND": "Vyberte jednu z priorit projektu.",
+        "AREA_NOT_FOUND": "Tato oblast v projektu není.",
+        "WRONG_LEVEL": "Tento typ je na špatné úrovni: funkce je jednu úroveň pod epikem, příběh jednu úroveň pod funkcí, úkol jednu úroveň pod svým příběhem a defekt na úrovni příběhu.",
+        "FIELDS_UNFILLED": "Tento typ vyžaduje pole, která platforma nemůže vyplnit: {{names}}. Požádejte správce nástroje {{tool}}, aby je nastavil jako volitelná nebo jim dal výchozí hodnotu, případně vyberte jiný typ.",
+        "BOARD_NOT_FOUND": "Tato nástěnka je uzavřená nebo už neexistuje. Vyberte jinou, nebo žádnou."
+      },
+      "taskType": "Z úkolů plánu vývoje se stanou",
+      "noTasks": "Neposílat",
+      "taskTypeHint": "Po schválení plánu vývoje přijde každý jeho úkol na nástěnku pod svůj příběh.",
+      "bugType": "Z defektů QA se stanou",
+      "noBugs": "Neposílat",
+      "bugTypeHint": "Po uložení validace QA přijde každý její defekt na nástěnku, pod příběh svého testovacího případu nebo propojený s ním.",
+      "noTool": "Tento projekt zatím nemá nástroj a vaše firma žádný nepropojila.",
+      "currentProcess": "Namapováno na {{project}}, oblast {{area}} (proces {{process}}).",
+      "toolProject": "Projekt {{tool}}",
+      "toolField": "Pole {{tool}}",
+      "gone": "{{name}} (není v projektu)",
+      "priorities": "Priority",
+      "prioritiesHint": "Kterou prioritou v nástroji {{tool}} se stane každá ze čtyř priorit platformy.",
+      "checking": "Mapování se kontroluje…",
+      "problemCount": "Problémy k vyřešení před uložením: {{count}}. Jsou označeny výše.",
+      "noProblems": "Žádné problémy nenalezeny: můžete uložit.",
+      "asLabel": "Štítek na jeho funkcích",
+      "noType": "Vyberte typ tiketu",
+      "inDescription": "V popisu",
+      "repository": "Repozitář",
+      "board": "Projektová nástěnka (volitelná)",
+      "noBoard": "Bez nástěnky",
+      "boardHint": "Vyberete-li nástěnku, tikety se přidají i na ni.",
+      "noBoards": "Vaše organizace nemá otevřenou projektovou nástěnku. Funguje to i bez ní.",
+      "boardsUnreadable": "Projektové nástěnky nelze načíst: chybí oprávnění, nebo jde o osobní účet. Funguje to i bez nástěnky.",
+      "currentBoard": "Namapováno na {{project}}, na nástěnce {{board}}.",
+      "public": "Tento repozitář je veřejný: issues, která sem pošlete, si může přečíst kdokoli na internetu. Vyberte soukromý, pokud to není záměr."
+    },
+    "owners": {
+      "platform": "Platforma"
+    },
+    "fields": {
+      "title": "Název",
+      "description": "Popis",
+      "acceptance_criteria": "Akceptační kritéria",
+      "priority": "Priorita",
+      "business_value": "Obchodní hodnota",
+      "state": "Stav na nástěnce",
+      "sprint": "Sprint",
+      "assignee": "Přiděleno",
+      "effort": "Pracnost",
+      "remaining_work": "Zbývající práce"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Odesílá se do nástroje {{tool}}…",
+      "failed": "Neodesláno do nástroje {{tool}}: viz stav synchronizace"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Co říká nástěnka týmu. O těchto údajích rozhoduje {{tool}}; stav platformy výše se týká schválení.",
+      "state": "Stav na nástěnce",
+      "sprint": "Sprint",
+      "assignee": "Přiděleno",
+      "effort": "Pracnost",
+      "remaining": "Zbývající práce",
+      "sent": "Odeslaná verze {{version}}",
+      "read": "načteno {{when}}",
+      "missing": "Tiket {{id}} už v nástroji {{tool}} není (byl smazán nebo přesunut).",
+      "notSent": "Zatím není v nástroji {{tool}}: přijde tam po schválení.",
+      "linkIntro": "Práce už v nástroji {{tool}} začala? Propojte její tiket místo vytváření druhého. Schválený obsah pak nahradí jeho název a popis; {{tool}} si starý text ponechá v historii.",
+      "link": "Propojit",
+      "proposalTitle": "Změněno v nástroji {{tool}}",
+      "proposalIntro": "{{name}}: změna schváleného textu verze {{version}} v nástroji {{tool}}. Schválená verze zůstává beze změny.",
+      "field": "Pole",
+      "approvedValue": "Schváleno",
+      "applyNote": "Začněte novou verzi: název, priorita a obchodní hodnota se zkopírují do nového konceptu, který je třeba schválit; případné změny textu zkopírujte do správných polí sami. Nebo ponechte schválený text: v nástroji {{tool}} se obnoví.",
+      "apply": "Začít novou verzi z této změny",
+      "keep": "Ponechat schválený text",
+      "ownerDecides": "Co s tím, rozhodne vlastník položky.",
+      "ticketId": "Číslo nebo klíč tiketu",
+      "toolValue": "Teď v nástroji {{tool}}",
+      "asLabel": "V tomto projektu nemá epik v nástroji {{tool}} vlastní tiket: jeho kód je štítkem na tiketech jeho funkcí."
+    },
+    "tasks": {
+      "intro": "Úkoly plánu na nástěnce {{tool}}. O jejich stavu, přidělení a zbývající práci rozhoduje {{tool}}.",
+      "task": "Úkol",
+      "removed": "Odebráno",
+      "missing": "Nenalezeno",
+      "none": "Úkoly přijdou na nástěnku po schválení plánu.",
+      "sending": "Úkoly se odesílají do nástroje {{tool}}…",
+      "failed": "Úkoly se nepodařilo odeslat.",
+      "planIntro": "Úkoly plánu vývoje {{code}} na nástěnce {{tool}}. O jejich stavu, přidělení a zbývající práci rozhoduje {{tool}}.",
+      "ticket": "Tiket"
+    },
+    "defects": {
+      "intro": "Defekty tohoto běhu jako chyby na nástěnce {{tool}}, pod příběhem každého testovacího případu. O jejich stavu a přidělení rozhoduje {{tool}}; chyba tam uzavřená se počítá jako opravená.",
+      "defect": "Defekt",
+      "fixed": "Opraveno na nástěnce",
+      "none": "Každý defekt přijde na nástěnku jako chyba, jakmile má název a je uložen.",
+      "sending": "Defekty se odesílají do nástroje {{tool}}…",
+      "failed": "Defekty se nepodařilo odeslat."
+    }
+  },
+  "sync": {
+    "link": "Stav synchronizace",
+    "title": "Synchronizace s projektovým nástrojem a GitHub",
+    "back": "Zpět na projektový nástroj",
+    "intro": "Každé odeslání do projektového nástroje nebo GitHub i každé čtení z projektového nástroje běží na pozadí a samo se opakuje, když je služba zaneprázdněná nebo nedostupná. Zde vidíte, co vyžaduje vaši pozornost.",
+    "filter": "Zobrazit",
+    "all": "Vše",
+    "none": "Není co zobrazit.",
+    "refresh": "Obnovit",
+    "counts": "Neúspěšné: {{failed}}, čekající: {{waiting}}, hotové: {{done}}",
+    "status": {
+      "queued": "Čeká",
+      "running": "Probíhá",
+      "succeeded": "Hotovo",
+      "failed": "Neprošel",
+      "resolved": "Vyřešeno ručně"
+    },
+    "kind": {
+      "push_item": "Odeslat do nástroje {{tool}}",
+      "pull_changes": "Načíst z nástroje {{tool}}",
+      "link_item": "Propojit s tiketem",
+      "publish_github": "Zveřejnit do GitHub",
+      "publish_prompts": "Zveřejnit instrukce pro AI do GitHub",
+      "scan_code": "Hledat kód v GitHub",
+      "push_tasks": "Odeslat úkoly plánu vývoje do nástroje {{tool}}",
+      "push_defects": "Odeslat defekty QA do nástroje {{tool}}",
+      "tag_release": "Označit vydané položky štítkem v nástroji {{tool}}"
+    },
+    "whole": "Celý projekt",
+    "attempts": "Pokus {{n}} z {{max}}",
+    "nextTry": "Další pokus {{when}}",
+    "startedBy": "Spuštěno: {{name}}",
+    "what": "Co se nepovedlo",
+    "fix": "Jak to opravit",
+    "retry": "Zkusit znovu",
+    "markFixed": "Označit jako vyřešené",
+    "note": "Co bylo uděláno",
+    "notePlaceholder": "Například: tiket 1234 vytvořen ručně",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "resolvedBy": "Vyřešeno, {{name}}: {{note}}",
+    "retried": "Zpět ve frontě.",
+    "resolved": "Označeno jako vyřešené.",
+    "code": {
+      "NOT_CONNECTED": "Firma není propojena s nástrojem {{tool}}.",
+      "SECRET_MISSING": "Chybí tajný klíč pro {{tool}}.",
+      "SECRET_STORE_NOT_CONFIGURED": "Úložiště tajných klíčů není nastaveno.",
+      "NOT_MAPPED": "Projekt není namapován na projekt svého nástroje.",
+      "MAPPING_INVALID": "Mapování už neodpovídá nástroji {{tool}}.",
+      "NO_HANDLER": "Tento druh synchronizace zatím není k dispozici.",
+      "INTERNAL": "Na platformě se něco pokazilo.",
+      "other": "Synchronizace selhala.",
+      "PARENT_NOT_SENT": "Nadřazená položka zatím není v nástroji {{tool}}.",
+      "NO_ITEM": "Položka se už do nástroje {{tool}} neposílá.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub nepřijal aplikaci platformy.",
+      "GITHUB_NO_ACCESS": "Aplikace GitHub nemůže do tohoto repozitáře nebo větve zapisovat.",
+      "GITHUB_NOT_FOUND": "GitHub nenašel repozitář, větev nebo issue.",
+      "GITHUB_UNREACHABLE": "S GitHub se nelze spojit.",
+      "GITHUB_ERROR": "GitHub byl zaneprázdněn nebo měl problém.",
+      "GITHUB_REJECTED": "GitHub změnu odmítl.",
+      "GITHUB_NOT_CONNECTED": "Firma není propojena s GitHub.",
+      "GITHUB_NOT_CONFIGURED": "Aplikace GitHub pro tuto platformu není nastavena.",
+      "GITHUB_NOT_MAPPED": "Projekt nemá repozitář GitHub.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Repozitář projektu už není mezi těmi, které firma vybrala.",
+      "TASKS_NOT_MAPPED": "Projekt neposílá úkoly plánu vývoje.",
+      "BUGS_NOT_MAPPED": "Projekt neposílá defekty QA.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}}: přihlášení platformy nebylo přijato.",
+      "TOOL_NO_ACCESS": "Účet platformy k tomu nemá v nástroji {{tool}} právo.",
+      "TOOL_NOT_FOUND": "{{tool}}: projekt nebo tiket nenalezen.",
+      "TOOL_UNREACHABLE": "{{tool}}: nelze se spojit.",
+      "TOOL_ERROR": "{{tool}}: nástroj byl zaneprázdněn nebo měl problém.",
+      "TOOL_REJECTED": "{{tool}}: změna byla odmítnuta.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} vyžaduje novou autorizaci od správce firmy.",
+      "JIRA_CHOOSE_SITE": "{{tool}}: web zatím není vybrán."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Dejte účtu platformy v projektu Azure DevOps roli Contributor (nebo „Edit work items“ pro oblast) a pak klikněte na „Zkusit znovu“.",
+      "NOT_CONNECTED": "Požádejte správce firmy, aby nástroj {{tool}} propojil v nastavení firmy, a pak klikněte na „Zkusit znovu“.",
+      "SECRET_MISSING": "Požádejte správce firmy, aby v nastavení firmy, {{tool}}, znovu zadal tajný klíč, a pak klikněte na „Zkusit znovu“.",
+      "SECRET_STORE_NOT_CONFIGURED": "Požádejte tým platformy o nastavení úložiště klíčů a pak klikněte na „Zkusit znovu“.",
+      "NOT_MAPPED": "Na stránce „Projektový nástroj“ určete, kam mají položky projektu přijít, a pak klikněte na „Zkusit znovu“.",
+      "MAPPING_INVALID": "Na stránce „Projektový nástroj“ otevřete mapování položek, opravte, co je označeno, uložte a klikněte na „Zkusit znovu“.",
+      "NO_HANDLER": "Zatím není třeba nic dělat: označte jako vyřešené.",
+      "INTERNAL": "Klikněte na „Zkusit znovu“. Pokud to opět selže, sdělte týmu platformy čas, kdy k tomu došlo.",
+      "other": "Klikněte na „Zkusit znovu“. Pokud to opět selže, proveďte změnu v nástroji {{tool}} ručně a označte jako vyřešené.",
+      "PARENT_NOT_SENT": "Podívejte se níže na synchronizaci nadřazené položky a opravte nejprve ji; pak zde klikněte na „Zkusit znovu“.",
+      "NO_ITEM": "Není třeba nic dělat: označte jako vyřešené.",
+      "GITHUB_SIGN_IN_FAILED": "Požádejte tým platformy o kontrolu nastavení aplikace GitHub a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_NO_ACCESS": "Požádejte správce GitHub, aby přijal oprávnění, o která aplikace platformy pro repozitář žádá, a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_NOT_FOUND": "Pokud bylo issue smazáno nebo přesunuto, propojte položku s jiným na její stránce. Jinak zkontrolujte repozitář a větev na stránce GitHub projektu: mohly být přejmenovány nebo smazány. Opravte to a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_UNREACHABLE": "Zkouší se to znovu samo. Pokud to stále selhává, podívejte se na stránku stavu GitHub a klikněte na „Zkusit znovu“.",
+      "GITHUB_ERROR": "Zkouší se to znovu samo. Pokud to stále selhává, klikněte na „Zkusit znovu“ později.",
+      "GITHUB_REJECTED": "Přečtěte si zprávu. U dokumentu jde často o chráněnou větev: povolte aplikaci platformy v GitHub zápis do této větve, nebo zveřejňujte přes pull requesty. U issue zkontrolujte typy issues projektu na stránce mapování. Pak klikněte na „Zkusit znovu“.",
+      "GITHUB_NOT_CONNECTED": "Požádejte správce firmy, aby propojil GitHub v nastavení firmy, a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_NOT_CONFIGURED": "Požádejte tým platformy o nastavení aplikace GitHub a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_NOT_MAPPED": "Vyberte repozitář na stránce GitHub projektu a pak klikněte na „Zkusit znovu“.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Požádejte správce firmy, aby repozitář znovu vybral v nastavení firmy, nebo vyberte jiný na stránce GitHub projektu, a pak klikněte na „Zkusit znovu“.",
+      "TASKS_NOT_MAPPED": "Na stránce „Projektový nástroj“ otevřete mapování položek, vyberte typ tiketu pro úkoly plánu vývoje a pak klikněte na „Zkusit znovu“.",
+      "TOOL_SIGN_IN_FAILED": "Požádejte správce firmy, aby v nastavení firmy, {{tool}}, obnovil přihlášení, a pak klikněte na „Otestovat“ a „Zkusit znovu“.",
+      "TOOL_NOT_FOUND": "Zkontrolujte, kam položky v nástroji {{tool}} přicházejí: projekt mohl být přejmenován nebo tiket smazán. Opravte to a pak klikněte na „Zkusit znovu“.",
+      "TOOL_UNREACHABLE": "Zkouší se to znovu samo. Pokud to stále selhává, ověřte, že {{tool}} funguje, a klikněte na „Zkusit znovu“.",
+      "TOOL_ERROR": "Zkouší se to znovu samo. Pokud to stále selhává, klikněte na „Zkusit znovu“ později.",
+      "TOOL_REJECTED": "Přečtěte si zprávu: často jde o povinné pole nebo hodnotu, kterou {{tool}} nedovoluje. Opravte mapování nebo položku a klikněte na „Zkusit znovu“, případně proveďte změnu v nástroji {{tool}} ručně a označte jako vyřešené.",
+      "TOOL_NO_ACCESS": "Povolte účtu platformy vytvářet a upravovat tikety v projektu {{tool}} a pak klikněte na „Zkusit znovu“.",
+      "BUGS_NOT_MAPPED": "Na stránce „Projektový nástroj“ otevřete mapování položek, vyberte typ tiketu pro defekty QA a pak klikněte na „Zkusit znovu“.",
+      "JIRA_APPROVAL_NEEDED": "Požádejte správce firmy, aby nástroj {{tool}} znovu autorizoval v nastavení firmy. Pak se to odešle samo.",
+      "JIRA_CHOOSE_SITE": "Požádejte správce firmy, aby v nastavení firmy vybral web nástroje {{tool}}. Pak se to odešle samo."
+    },
+    "jobs": "Historie synchronizace",
+    "backfill": {
+      "title": "Odeslat položky schválené před mapováním",
+      "intro": "Epiky, funkce a příběhy schválené před namapováním projektu se do jeho nástroje nedostaly. Zobrazte si náhled toho, co by se odeslalo: položky, které tam už jsou a jsou aktuální, zůstanou nedotčené, takže dvojí spuštění nic nezdvojí.",
+      "preview": "Náhled",
+      "summary": "V projektu {{project}}: k vytvoření {{create}}, k aktualizaci {{update}}, aktuální {{upToDate}}, už čekající {{waiting}}.",
+      "item": "Položka",
+      "version": "Schválená verze",
+      "action": "Co se stane",
+      "send": "Odeslat položky ({{count}})",
+      "queued": "Ve frontě. Odesílají se na pozadí, epiky jako první.",
+      "actions": {
+        "create": "Vytvoří se",
+        "update": "Aktualizuje se",
+        "up_to_date": "Aktuální",
+        "waiting": "Už čeká"
+      }
+    },
+    "toolChanged": "projekt přešel na jiný nástroj"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Nainstalujte aplikaci GitHub platformy ve své organizaci, aby se schválené dokumenty mohly zveřejňovat ve vašich repozitářích. V GitHub dejte aplikaci jen repozitáře, které potřebuje; zde vyberte, které smí platforma používat.",
+      "notConfigured": "Aplikace GitHub pro tuto platformu zatím není nastavena. Zeptejte se týmu platformy.",
+      "status": {
+        "active": "Propojeno",
+        "disconnected": "Odpojeno"
+      },
+      "account": "Organizace: {{account}}",
+      "selection": {
+        "all": "Aplikace má přístup ke všem repozitářům organizace. Zvažte omezení v GitHub.",
+        "selected": "Aplikace má přístup jen k repozitářům vybraným v GitHub."
+      },
+      "lastTestOk": "poslední test v pořádku {{when}}",
+      "lastTestFailed": "poslední test selhal {{when}}",
+      "notTested": "zatím netestováno",
+      "install": "Nainstalovat v GitHub",
+      "reinstall": "Nainstalovat znovu nebo změnit organizaci",
+      "manage": "Spravovat aplikaci v GitHub",
+      "repositories": "Repozitáře, které smí platforma používat",
+      "repositoriesHint": "Správci projektů vidí jen tyto. Ostatní zůstávají pro platformu neviditelné.",
+      "noRepositories": "Aplikace zatím nemá přístup k žádnému repozitáři. Přidejte repozitáře v GitHub a pak stránku načtěte znovu.",
+      "missing": "Dříve vybrané, ale už nedostupné: {{names}}",
+      "private": "soukromý",
+      "saveRepositories": "Uložit repozitáře",
+      "repositoriesSaved": "Repozitáře uloženy.",
+      "test": "Otestovat připojení",
+      "testOk": "Připojení funguje. Viditelné repozitáře: {{visible}}, vybrané: {{chosen}}.",
+      "disconnect": "Odpojit",
+      "disconnected": "Odpojeno. Složky projektů zůstávají zachovány. Chcete-li aplikaci odebrat z organizace, použijte „Spravovat aplikaci v GitHub“.",
+      "installing": "Instalace GitHub se dokončuje…",
+      "installed": "GitHub propojen. Teď vyberte repozitáře, které smí platforma používat.",
+      "requested": "Instalace byla odeslána vlastníkovi organizace k autorizaci. Vraťte se, až bude autorizována.",
+      "back": "Zpět do nastavení",
+      "method": "Jak se schválené soubory dostanou do repozitáře",
+      "methods": {
+        "pull_request": "Přes pull request (doporučeno)",
+        "direct": "Přímo do větve projektu"
+      },
+      "methodHints": {
+        "pull_request": "Každá schválená verze otevře nebo aktualizuje pull request; sloučí ho člověk, takže platí pravidla a posuzování repozitáře.",
+        "direct": "Každá schválená verze se commitem uloží přímo do větve projektu. Použijte to jen tam, kde aplikace smí do větve zapisovat."
+      },
+      "methodSaved": "Způsob zveřejňování uložen."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Použijte GitHub jako nástroj, kde týmy plánují práci: ze schválených epiků, funkcí a uživatelských příběhů se stanou issues v repozitářích vybraných výše. Je to nezávislé na zveřejňování dokumentů.",
+      "connectFirst": "Nejprve propojte GitHub v části výše.",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "withBoards": "issues a projektové nástěnky autorizovány",
+      "withoutBoards": "issues autorizována, projektové nástěnky nejsou k dispozici",
+      "takenBack": "GitHub hlásí, že oprávnění k issues už není autorizováno. Nic se neztratilo: přijměte ho znovu a pak zkontrolujte.",
+      "how": "Jak to zapnout",
+      "step1": "V GitHub přijme vlastník organizace nová oprávnění: Issues a Projects pro nástěnky. GitHub vlastníky upozorní a žádost ukáže na stránce aplikace.",
+      "step2": "Vraťte se sem a zkontrolujte.",
+      "nothingElse": "Dokud to nebude přijato, zveřejňování dokumentů a propojení kódu fungují jako dosud. Nástěnky lze používat jen s organizací, ne s osobním účtem.",
+      "open": "Otevřít aplikaci v GitHub",
+      "turnOn": "Zkontrolovat a zapnout",
+      "check": "Zkontrolovat oprávnění",
+      "turnOff": "Vypnout",
+      "turnedOn": "GitHub Issues je zapnuto. Každý projekt si ho teď může vybrat jako svůj nástroj.",
+      "checked": "Oprávnění jsou v pořádku.",
+      "turnedOff": "GitHub Issues je vypnuto. Nastavení projektů zůstávají zachována.",
+      "notApproved": "Oprávnění k issues zatím není v GitHub autorizováno. Požádejte vlastníka organizace o jeho přijetí a pak zkontrolujte znovu."
+    },
+    "mapping": {
+      "link": "Repozitář GitHub",
+      "back": "Zpět na projekt",
+      "title": "Repozitář GitHub",
+      "intro": "Vyberte, kde se zveřejňují schválené dokumenty tohoto projektu: repozitář a složku, s podsložkou pro každou fázi.",
+      "notConnected": "GitHub zatím není propojen. Propojí ho správce firmy v Nastavení.",
+      "noRepositories": "Žádný repozitář zatím není k dispozici. Vybírá je správce firmy v Nastavení.",
+      "current": "Dokumenty jdou do {{repository}}, větev {{branch}}, složka {{folder}}.",
+      "open": "Otevřít v GitHub",
+      "repository": "Repozitář",
+      "branch": "Větev",
+      "branchHint": "Prázdné: výchozí větev repozitáře.",
+      "folder": "Složka",
+      "folderHint": "Prázdné: {{folder}}",
+      "stages": "Složky fází",
+      "save": "Uložit",
+      "saved": "Uloženo.",
+      "remove": "Odebrat",
+      "publishPrompts": "Zveřejňovat i instrukce pro AI",
+      "publishPromptsHint": "Hlavní instrukce platformy jdou do složky projektu (ai-prompts) a soubory pro programovací nástroje z nich vytvořené do .github, kde je čte GitHub Copilot.",
+      "publishing": "Zveřejňování",
+      "publishingIntro": "Každá schválená verze se zveřejní, jakmile je schválena. Položky schválené dříve, než měl projekt repozitář, lze zveřejnit teď.",
+      "publishAll": "Zveřejnit schválené položky",
+      "publishAllDone": "Zařazeno ke zveřejnění: {{queued}}; už aktuální: {{upToDate}}.",
+      "publishPromptsNow": "Zveřejnit instrukce pro AI teď",
+      "promptsQueued": "Instrukce pro AI čekají ve frontě na zveřejnění.",
+      "promptsPublishedAt": "Instrukce pro AI naposledy zveřejněny {{when}}.",
+      "syncStatus": "Stav synchronizace"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Schválená verze {{version}} je zveřejněna jako {{path}}.",
+      "openFile": "Otevřít soubor",
+      "pull": {
+        "open": "Čeká na sloučení v pull requestu #{{number}}.",
+        "merged": "Sloučeno pull requestem #{{number}}.",
+        "closed": "Pull request #{{number}} byl uzavřen bez sloučení."
+      },
+      "openPull": "Otevřít pull request",
+      "direct": "Uloženo commitem přímo do větve projektu.",
+      "when": "Zveřejněno {{when}}.",
+      "notApproved": "Po schválení verze půjde do {{repository}}. Koncepty se nikdy nezveřejňují.",
+      "notYet": "Do {{repository}} zatím nezveřejněno.",
+      "failed": "Zveřejnění selhalo.",
+      "askAdmin": "Správce projektu to může zkusit znovu.",
+      "retrying": "Zkouší se to znovu samo.",
+      "queued": "Zveřejňuje se…",
+      "release": "Koncept vydání {{tag}} čeká v GitHub, až ho někdo zveřejní.",
+      "openRelease": "Otevřít koncept vydání"
+    },
+    "code": {
+      "title": "Repozitáře kódu",
+      "intro": "Každých několik minut platforma hledá v {{repository}} a v repozitářích zde zaškrtnutých větve a pull requesty, které uvádějí kód položky.",
+      "legend": "Repozitáře s kódem projektu",
+      "save": "Uložit repozitáře kódu",
+      "saved": "Repozitáře kódu uloženy. Platforma teď hledá kód.",
+      "scanned": "Prohledáno v GitHub: nová propojení {{linked}}, změněná {{updated}}."
+    }
+  },
+  "code": {
+    "title": "Kód",
+    "intro": "Zde se propojují větve a pull requesty, které mají {{code}} v názvu, z repozitářů {{repositories}}.",
+    "pulls": "Pull requesty",
+    "branches": "Větve",
+    "state": {
+      "open": "Otevřené",
+      "merged": "Sloučeno",
+      "closed": "Uzavřeno",
+      "active": "Aktivní",
+      "deleted": "Smazáno"
+    },
+    "source": {
+      "auto": "Nalezeno podle kódu",
+      "manual": "Propojeno ručně",
+      "issue": "Propojeno s jeho issue v GitHub"
+    },
+    "since": "od {{when}}",
+    "none": "Zatím není propojen žádný kód. Uveďte kód položky v názvu větve nebo pull requestu, například feature/{{code}}-sign-up.",
+    "scan": "Hledat v GitHub teď",
+    "scannedAt": "Naposledy hledáno {{when}}",
+    "found": "Nalezena nová propojení kódu.",
+    "nothingNew": "Nic nového nenalezeno.",
+    "linkIntro": "Nebo vložte adresu pull requestu či větve:",
+    "url": "Adresa pull requestu nebo větve",
+    "link": "Propojit",
+    "remove": "Odebrat",
+    "removeLabel": "Odebrat propojení s {{name}}",
+    "ci": {
+      "passed": "CI prošlo",
+      "failed": "CI selhalo",
+      "running": "CI běží",
+      "none": "Žádné kontroly CI",
+      "unknown": "CI zatím nenačteno"
+    }
+  },
+  "tools": {
+    "title": "Projektové nástroje",
+    "intro": "Schválené položky přicházejí do nástroje, kde vaše týmy pracují. Propojte ho zde; každý projekt si pak vybere jeden propojený nástroj.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "projektový nástroj",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Propojeno",
+      "needs_attention": "Vyžaduje pozornost",
+      "not_connected": "Nepropojeno"
+    },
+    "notAvailable": "Zatím není k dispozici",
+    "connect": "Propojit {{tool}}",
+    "manage": "Spravovat {{tool}}",
+    "project": {
+      "link": "Projektový nástroj",
+      "back": "Zpět na projekt",
+      "backToTool": "Zpět na projektový nástroj",
+      "title": "Projektový nástroj",
+      "intro": "Vyberte, kam jdou schválené položky tohoto projektu. Projekt posílá do jednoho nástroje.",
+      "choices": "Nástroj pro tento projekt",
+      "none": "Žádný: schválené položky zůstanou na platformě",
+      "notConnected": "Vaše firma tento nástroj zatím nepropojila. Udělá to správce firmy v nastavení firmy.",
+      "needsAttention": "Připojení má problém. Správce firmy ho může otestovat v nastavení firmy.",
+      "noTools": "Vaše firma zatím nepropojila žádný projektový nástroj. Udělá to správce firmy v nastavení firmy.",
+      "tickets": "Tikety v tomto nástroji: {{count}}",
+      "save": "Uložit",
+      "saved": "Projektový nástroj uložen.",
+      "setup": "Nastavit {{tool}}",
+      "needsSetup": "Zatím se nic neposílá: určete, kam položky v nástroji {{tool}} přijdou.",
+      "manage": "Změnit, kam položky v nástroji {{tool}} přijdou",
+      "sync": "Stav synchronizace",
+      "confirmTitle": "Přestat posílat do nástroje {{tool}}?",
+      "confirm": "Tikety tohoto projektu v nástroji {{tool}}: {{count}}. Zůstanou tam a odkazy na ně budou dál vidět zde. Platforma je přestane aktualizovat a číst jejich postup a co čeká na odeslání, se zastaví.",
+      "confirmYes": "Změnit nástroj",
+      "confirmNo": "Ponechat {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Propojte web Jira Cloud firmy, aby schválené položky mohly přicházet do projektů, ve kterých vaše týmy pracují. Aplikaci platformy autorizujete na stránce Atlassian: žádné heslo ani token se zde nezadává.",
+      "account": "Platforma v Jira jedná s právy osoby, která ji autorizuje. Použijte účet vytvořený k tomuto účelu, který smí v namapovaných projektech vytvářet tikety.",
+      "notConfigured": "Aplikace Jira pro tuto platformu zatím není nastavena. Zeptejte se týmu platformy.",
+      "status": {
+        "active": "Propojeno",
+        "disconnected": "Odpojeno",
+        "attention": "Vyžaduje pozornost"
+      },
+      "site": "Web: {{name}} ({{url}})",
+      "approvalNeeded": "Jira už nepřijímá autorizaci, kterou vaše firma udělila. Autorizujte připojení znovu: co čeká na odeslání, zůstává uloženo a pak se odešle samo.",
+      "chooseSite": "Vaše autorizace zahrnuje několik webů Jira. Vyberte ten, kde vaše týmy pracují.",
+      "siteLabel": "Web Jira",
+      "saveSite": "Použít tento web",
+      "siteSaved": "Web Jira uložen.",
+      "connect": "Propojit Jira",
+      "approveAgain": "Autorizovat znovu",
+      "finishing": "Propojení se dokončuje…",
+      "connected": "Jira propojena. Správce projektu teď může projekt namapovat na projekt Jira.",
+      "lastTestOk": "poslední test v pořádku {{when}}",
+      "lastTestFailed": "poslední test selhal {{when}}",
+      "test": "Otestovat připojení",
+      "testOk": "Připojení funguje. Viditelné projekty: {{count}}.",
+      "disconnect": "Odpojit",
+      "disconnected": "Odpojeno. Klíče jsou smazány; mapování projektů a propojení zůstávají zachována. Chcete-li odvolat i autorizaci, odeberte aplikaci z propojených aplikací účtu Atlassian, který ji udělil.",
+      "usage": "Volání Jira: {{hour}} v této hodině ({{points}} bodů z hodinového limitu Jira), {{day}} za posledních 24 hodin.",
+      "usageRefused": "Kolikrát Jira za posledních 24 hodin požádala platformu o vyčkání: {{count}}. Odesílání pak samo pokračuje."
+    }
+  }
+}

@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Yükleniyor",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "reload": "Yeniden yükle",
+    "close": "Kapat"
+  },
+  "errors": {
+    "loadFailed": "Şirketinizin bilgileri yüklenirken bir sorun oluştu. Yeniden deneyin veya şirket değiştirin.",
+    "NETWORK": "Sunucuya ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin.",
+    "UNKNOWN": "Bir sorun oluştu. Yeniden deneyin.",
+    "NOT_FOUND": "Bu proje yok veya siz bu projede değilsiniz.",
+    "FORBIDDEN": "Bu işlem için yetkiniz yok.",
+    "TENANT_FORBIDDEN": "Bu şirkete erişiminiz yok.",
+    "VALIDATION_FAILED": "Bazı alanlar geçerli değil. Kontrol edip yeniden deneyin.",
+    "PROJECT_KEY_TAKEN": "Bu anahtarı başka bir proje zaten kullanıyor.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Proje yöneticisi, şirketin etkin bir üyesi olmalıdır.",
+    "NOT_IN_COMPANY": "Bu kişi şirketin etkin bir üyesi değil.",
+    "LAST_PROJECT_ADMIN": "Bir projenin en az bir proje yöneticisi olmalıdır. Önce başka birini belirleyin.",
+    "ALREADY_IN_COMPANY": "Bu kişi zaten şirketinizde (davetli, etkin veya devre dışı).",
+    "SIGN_IN_SERVICE_FAILED": "Oturum açma hizmeti yanıt vermedi. Hiçbir şey kaydedilmedi. Birkaç dakika sonra yeniden deneyin.",
+    "INVITATION_EMAIL_FAILED": "Kişi eklendi ancak e-posta gönderilemedi. “E-postayı yeniden gönder” seçeneğini kullanın.",
+    "CANNOT_CHANGE_SELF": "Kendi hesabınızı devre dışı bırakamazsınız. Başka bir şirket yöneticisinden isteyin.",
+    "STILL_INVITED": "Bu kişi daveti henüz kabul etmedi.",
+    "NOT_INVITED": "Bu kişi daveti zaten kabul etti.",
+    "ACCOUNT_MISMATCH": "Bu e-posta adresi başka bir oturum açma hesabına ait. Platform desteğine başvurun.",
+    "SSO_DOMAIN_NOT_ALLOWED": "İş hesabınızın e-posta etki alanına bu şirketin Microsoft oturumu için izin verilmiyor. Şirket yöneticinize sorun.",
+    "DOMAIN_TAKEN": "{{domain}} etki alanını başka bir şirket zaten kullanıyor. Sizinse platform desteğine başvurun.",
+    "ENTRA_SETUP_FAILED": "Oturum açma hizmeti Microsoft oturumunu ayarlayamadı. Dizin kimliğini kontrol edip yeniden deneyin. Hiçbir şey kaydedilmedi.",
+    "ACCOUNT_LINK_REFUSED": "Bu e-posta zaten başka bir oturum açma hesabına bağlı. Platform desteğine başvurun.",
+    "DRAFT_CHANGED": "Siz açtıktan sonra bu taslağı başka biri kaydetti. Değişikliklerini görmek için yeniden yükleyin; kaydedilmemiş değişiklikleriniz kaybolur.",
+    "NOT_AN_EDITOR": "Bu taslağı yalnızca sahibi ve katkıda bulunanlar değiştirebilir.",
+    "NOT_EDITABLE": "Bu sürüm artık değiştirilemez.",
+    "FORM_NOT_AVAILABLE": "Bu tür bir öğe henüz oluşturulamaz.",
+    "UNKNOWN_LIST": "Bu liste yok.",
+    "FILE_TOO_LARGE": "Dosya 25 MB’tan büyük. Bunun yerine bir bağlantı paylaşın.",
+    "FILE_MISSING": "Yüklenecek bir dosya seçin.",
+    "FILE_STORE_FAILED": "Dosya saklanamadı. Birkaç dakika sonra yeniden deneyin.",
+    "FILE_NOT_CLEAN": "Bu dosya henüz açılamaz: kötü amaçlı yazılım taramasından geçmedi.",
+    "MOVE_NOT_ALLOWED": "Öğenin şu anki durumunda bu adım mümkün değil. Nerede olduğunu görmek için yeniden yükleyin.",
+    "OWNER_ONLY": "Bunu yalnızca öğenin sahibi yapabilir.",
+    "CHECKS_FAILED": "Göndermeden önce listelenen sorunları düzeltin.",
+    "CHECKS_WARNINGS": "Uyarıları okuyun, ardından isterseniz yine de gönderin.",
+    "RESOLVE_THREAD_START": "Yazışmadaki ilk yorumu çözüldü olarak işaretleyin.",
+    "NO_ELIGIBLE_APPROVER": "Bu öğeyi henüz kimse onaylayamaz. Aşağıdaki “Kimden onay istenecek” bölümüne bakın.",
+    "NO_APPROVAL_RULES": "Şirketinizin henüz onay kuralı yok. Desteğe başvurun.",
+    "STAGE_NEEDS_APPROVER": "Her aşamanın en az bir onaylayanı olmalıdır.",
+    "NOTHING_TO_PUBLISH": "Bu taslak geçerli kurallarla aynı: yayımlanacak bir şey yok.",
+    "NO_DRAFT": "Yayımlanmamış değişiklik yok.",
+    "NOT_A_MEMBER": "Bu kişi şirketin etkin bir üyesi değil.",
+    "NOT_AN_APPROVER": "Bu sürümü onaylamanız istenmedi.",
+    "REASON_REQUIRED": "Şirketiniz bu karar için bir gerekçe istiyor.",
+    "NOT_OPEN_FOR_INPUT": "Gözden geçirenler yalnızca öğe yazılırken veya gözden geçirilirken davet edilebilir.",
+    "CANNOT_INVITE_SELF": "Kendinizi davet edemezsiniz.",
+    "CANNOT_COMMENT": "Bu kişinin rolü bu aşamada yorum yapmasına izin vermiyor.",
+    "ALREADY_INVITED": "Bu kişi zaten davet edildi.",
+    "NO_PARENT_STAGE": "Bu tür bir öğe başka bir öğeden türemez.",
+    "WRONG_PARENT_STAGE": "Bu öğe o öğeden türeyemez.",
+    "ALREADY_LINKED": "Bu öğe zaten bir kayda bağlı.",
+    "RISK_ONLY": "Olasılık, etki ve önlem yalnızca riskler içindir.",
+    "SAME_ITEM": "Bir öğe kendisine bağlanamaz.",
+    "NO_APPROVED_VERSION": "Bu öğenin henüz onaylanmış sürümü yok. En son sürümü dışa aktarmak için “Yalnızca onaylanmış sürümler” seçeneğini kaldırın.",
+    "AI_OFF": "Bu şirket için yapay zekâ kapalı. Bir şirket yöneticisi Ayarlar’dan açabilir.",
+    "AI_OFF_FOR_PROJECT": "Bu proje için yapay zekâ kapalı.",
+    "AI_NOT_CONFIGURED": "Bu platform için henüz bir yapay zekâ sağlayıcısı ayarlanmadı.",
+    "AI_TERMS_NOT_ACCEPTED": "Önce sağlayıcının geçerli veri koşullarını okuyup kabul edin.",
+    "AI_REJECTED_KEY": "Yapay zekâ sağlayıcısı platformun anahtarını kabul etmedi. Platform ekibinden kontrol etmesini isteyin.",
+    "AI_RATE_LIMITED": "Yapay zekâ sağlayıcısı meşgul. Bir dakika sonra yeniden deneyin.",
+    "AI_TIMEOUT": "Yapay zekâ sağlayıcısı zamanında yanıt vermedi. Yeniden deneyin.",
+    "AI_UNREACHABLE": "Yapay zekâ sağlayıcısına ulaşılamıyor. Daha sonra yeniden deneyin.",
+    "AI_PROVIDER_ERROR": "Yapay zekâ sağlayıcısı yanıt veremedi. Daha sonra yeniden deneyin.",
+    "AI_LIMIT_REACHED": "Şirketin bu ayki yapay zekâ bütçesi doldu; yapay zekâ gelecek ayın 1’ine kadar duraklatıldı. Bir şirket yöneticisi sınırı Ayarlar’dan yükseltebilir.",
+    "AI_SERVICE_REFUSED": "Yapay zekâ hizmeti platformda işlem yapamaz.",
+    "NO_APPROVED_PARENT": "Yapay zekâ yalnızca onaylanmış üst öğelerden taslak yazar. Önce onaylanmış bir üst öğe bağlayın.",
+    "NOTHING_TO_DRAFT": "Tüm metin alanlarında zaten metin var. Yeniden yazılacak bir alan seçin.",
+    "NOT_DRAFTABLE": "Yapay zekâ yalnızca metin alanlarına taslak yazabilir.",
+    "NOT_IMPROVABLE": "Yapay zekâ yalnızca metin alanlarını iyileştirebilir.",
+    "AI_UNREADABLE_ANSWER": "Yapay zekâ, platformun kullanamadığı bir biçimde yanıt verdi. Yeniden deneyin.",
+    "AI_REFUSED": "Yapay zekâ sağlayıcısı bu isteği reddetti.",
+    "ALREADY_DECIDED": "Bu öneri için zaten karar verildi.",
+    "SUGGESTION_OUTDATED": "Bu öneriden sonra öğenin yeni bir sürümü oluştu. Yeniden sorun.",
+    "NOT_IN_SUGGESTION": "Bu alan bu öneride yok.",
+    "UNKNOWN_FIELD": "Bu formda böyle bir alan yok.",
+    "NO_OPEN_COMMENTS": "Özetlenecek açık yorum yok.",
+    "FINDING_CLOSED": "Bu bulgu zaten kapatıldı veya yerini daha yeni bir denetim aldı.",
+    "SAME_LANGUAGE": "Bu öğe zaten bu dilde.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Rolünüz bu devretme yöntemine izin vermiyor.",
+    "GITHUB_NOT_CONNECTED": "Şirketiniz henüz GitHub’ı bağlamadı.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps oturum açmayı kabul etmedi. Kimlikleri ve gizli anahtarı, ayrıca uygulamanın kuruluşta kullanıcı olduğunu kontrol edin.",
+    "ADO_NO_ACCESS": "Bağlantının Azure DevOps’ta buna erişimi yok. Azure DevOps yöneticisinden isteyin.",
+    "ADO_NOT_FOUND": "Azure DevOps’ta bulunamadı.",
+    "ADO_UNREACHABLE": "Azure DevOps’a ulaşılamıyor. Birazdan yeniden deneyin.",
+    "ADO_ERROR": "Azure DevOps bir hatayla yanıt verdi. Birazdan yeniden deneyin.",
+    "NOT_CONNECTED": "Bu proje aracı bağlı değil.",
+    "SECRET_MISSING": "Kayıtlı gizli anahtar bulunamadı. Şirket ayarlarında yeniden girin.",
+    "SECRET_STORE_NOT_CONFIGURED": "Bu kurulumda anahtar kasası ayarlanmamış.",
+    "MAPPING_REQUIRED": "Bu süreç özelleştirilmiş: önce her türü ve her alanı eşleyin.",
+    "MAPPING_INVALID": "Eşlemede sorunlar var: tablodaki işaretlere bakın.",
+    "SYNC_NOT_FAILED": "Yalnızca başarısız bir eşitleme yeniden denenebilir veya düzeltildi olarak işaretlenebilir.",
+    "SYNC_ALREADY_WAITING": "Aynı eşitleme zaten çalışmayı bekliyor.",
+    "PROPOSAL_CLOSED": "Bu değişiklik zaten ele alındı.",
+    "NOT_A_DRAFT": "Önce öğeyi yeniden açın: değişiklik ardından yeni taslağa girer.",
+    "STAGE_NOT_SYNCED": "Bu aşamanın öğeleri proje aracına gönderilmez.",
+    "GITHUB_NOT_CONFIGURED": "GitHub uygulaması bu platform için henüz ayarlanmadı.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub oturum açmayı kabul etmedi. Yeniden kurmayı deneyin.",
+    "GITHUB_NO_ACCESS": "GitHub uygulamasının buna erişimi yok.",
+    "GITHUB_NOT_FOUND": "GitHub’da bulunamadı veya uygulama bunu göremiyor.",
+    "GITHUB_UNREACHABLE": "GitHub’a ulaşılamıyor. Daha sonra yeniden deneyin.",
+    "GITHUB_ERROR": "GitHub bir hatayla yanıt verdi. Daha sonra yeniden deneyin.",
+    "GITHUB_BUSY": "GitHub meşgul ve beklenmesini istiyor. Birazdan yeniden deneyin.",
+    "GITHUB_STATE_INVALID": "Bu GitHub kurulumunu buradan siz başlatmadınız. Ayarlar’dan yeniden başlayın.",
+    "GITHUB_STATE_EXPIRED": "Kurulum çok uzun sürdü. Ayarlar’dan yeniden başlayın.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "GitHub hesabınızın bu kuruluma erişimi yok.",
+    "GITHUB_INSTALLATION_IN_USE": "Bu kurulumu başka bir şirket zaten kullanıyor. Uygulamayı kendi kuruluşunuza kurun.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Uygulama, seçilen depolardan birine ulaşamıyor.",
+    "GITHUB_REPOSITORY_IN_USE": "Bir proje bu depoyu hâlâ kullanıyor. Önce projeyi taşıyın.",
+    "GITHUB_REPOSITORY_MISSING": "Uygulama, seçilen depolardan birine artık ulaşamıyor. GitHub’da yeniden ekleyin veya buradan kaldırın.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Bu depo, şirketin seçtiği depolar arasında değil.",
+    "GITHUB_ISSUES_OFF": "Bu depoda issue oluşturulamaz. GitHub’daki ayarlarından açın veya başka bir depo seçin.",
+    "GITHUB_FOLDER_IN_USE": "Bu klasörü veya içindeki ya da üstündeki bir klasörü başka bir proje zaten kullanıyor.",
+    "GITHUB_NOT_MAPPED": "Projenin henüz bir GitHub deposu yok.",
+    "GITHUB_PROMPTS_OFF": "Bu proje için yapay zekâ yönergelerinin yayımlanması kapalı.",
+    "GITHUB_REJECTED": "GitHub değişikliği reddetti.",
+    "CODE_LINK_URL_INVALID": "Bu, GitHub’daki bir pull request veya dal adresi değil.",
+    "CODE_LINK_NOT_FOUND": "GitHub’da böyle bir pull request veya dal yok (ya da uygulama göremiyor).",
+    "CODE_LINK_EXISTS": "Bu zaten öğeye bağlı.",
+    "APPROVAL_RULES_MISSING_STAGE": "Bu aşamanın henüz onay kuralı yok. Şirket yöneticinizden onay kurallarını yayımlamasını isteyin.",
+    "LINK_NOT_SAVED": "Kontrol etmeden önce bağlantıyı forma kaydedin.",
+    "NOT_A_TEST_STRATEGY": "Test senaryoları yalnızca bir test stratejisi için önerilebilir.",
+    "STORY_NOT_IN_FEATURE": "Bu hikâye, bu özelliğin onaylanmış bir kullanıcı hikâyesi değil.",
+    "NO_CRITERIA": "Onaylanmış hikâyelerin henüz test senaryosu yazılacak kabul ölçütleri yok.",
+    "NOT_A_TEST_RUN": "Bu şekilde yalnızca bir QA doğrulaması özetlenebilir.",
+    "NO_RESULTS": "Bu test çalıştırmasının henüz sonucu yok.",
+    "TOOL_NOT_AVAILABLE": "Bu araç henüz bağlanamıyor.",
+    "TOOL_NOT_CONNECTED": "Şirketiniz bu aracı bağlamadı.",
+    "OTHER_TOOL_CHOSEN": "Proje başka bir araç kullanıyor. Önce proje aracını değiştirin.",
+    "CONFIRM_TOOL_CHANGE": "Projenin şu anki aracında kayıtları var. Önce değişikliği onaylayın.",
+    "TICKET_LINKED": "Bu kayıt zaten başka bir öğeye bağlı.",
+    "TICKET_NOT_FOUND": "Bu numaralı bir kayıt bulunamadı.",
+    "TICKET_WRONG_TYPE": "Bu kayıt, bu aşama için eşlenen türde değil.",
+    "TICKET_OTHER_PROJECT": "Bu kayıt, aracın başka bir projesinde.",
+    "TOOL_PROJECT_NOT_FOUND": "Bağlantı bu projeyi göremiyor.",
+    "JIRA_NOT_CONFIGURED": "Jira uygulaması bu platform için henüz ayarlanmadı.",
+    "JIRA_APPROVAL_NEEDED": "Jira’nın yeniden yetkilendirilmesi gerekiyor. Bunu bir şirket yöneticisi şirket ayarlarından yapar.",
+    "JIRA_APPROVAL_REFUSED": "Atlassian sayfasında yetki verilmedi. Hazır olduğunuzda yeniden başlayın.",
+    "JIRA_SIGN_IN_FAILED": "Jira oturum açmayı kabul etmedi. Yeniden bağlayın.",
+    "JIRA_NO_ACCESS": "Bağlantıyı yetkilendiren hesabın Jira’da buna erişimi yok.",
+    "JIRA_NOT_FOUND": "Jira’da bulunamadı veya bağlantıyı yetkilendiren hesap bunu göremiyor.",
+    "JIRA_BUSY": "Jira meşgul ve beklenmesini istiyor. Birazdan yeniden deneyin.",
+    "JIRA_UNREACHABLE": "Jira’ya ulaşılamıyor. Birazdan yeniden deneyin.",
+    "JIRA_ERROR": "Jira bir hatayla yanıt verdi. Birazdan yeniden deneyin.",
+    "JIRA_NO_SITE": "Bu yetki, platformun kullanabileceği bir Jira sitesini kapsamıyor. Yeniden yetkilendirin ve Jira’sı olan bir site seçin.",
+    "JIRA_CHOOSE_SITE": "Önce bir şirket yöneticisi şirket ayarlarından Jira sitesini seçmelidir.",
+    "JIRA_SITE_IN_USE": "Bazı projeler şimdiye kadar kullanılan Jira sitesine hâlâ eşlenmiş. Önce bu eşlemeleri kaldırın veya siteyi yeniden yetkilendirin.",
+    "JIRA_STATE_INVALID": "Bu bağlantıyı buradan siz başlatmadınız veya bu arada şirket değiştirdiniz. Yeniden başlayın.",
+    "JIRA_STATE_EXPIRED": "Yetkilendirme çok uzun sürdü. Yeniden başlayın."
+  },
+  "shell": {
+    "company": "Şirket",
+    "language": "Dil",
+    "signIn": "Oturum aç",
+    "signOut": "Oturumu kapat",
+    "sections": "Bölümler",
+    "projects": "Projeler",
+    "settings": "Şirket ayarları",
+    "audit": "Denetim kaydı",
+    "people": "Kişiler",
+    "approvalRules": "Onay kuralları",
+    "myWork": "İşlerim",
+    "search": "Ara",
+    "help": "Yardım"
+  },
+  "welcome": {
+    "title": "Hoş geldiniz",
+    "body": "Projelerinizi görmek için şirket hesabınızla oturum açın.",
+    "unavailable": "Şu anda oturum açma hizmetine ulaşılamıyor. Birkaç dakika sonra yeniden deneyin.",
+    "workTitle": "Ya da iş hesabınızla oturum açın",
+    "workEmail": "İş e-postası",
+    "workContinue": "Devam",
+    "workUnknown": "Şirketiniz burada Microsoft oturumu kullanmıyor. Yukarıdaki “Oturum aç” düğmesini kullanın."
+  },
+  "home": {
+    "projectsTitle": "{{company}} projeleri",
+    "noProjects": "Henüz proje yok. İlkini bir şirket yöneticisi oluşturabilir.",
+    "chooseCompany": "Projelerini görmek için sayfanın üstünden bir şirket seçin.",
+    "noCompanyTitle": "Henüz bir şirkete ait değilsiniz",
+    "noCompanyBody": "Şirket yöneticinizden davet isteyin, ardından yeniden oturum açın.",
+    "noProjectsAdmin": "Henüz proje yok. İlkini oluşturun.",
+    "supportAccess": "Destek erişimi: salt okunur; açılan her sayfa şirketin denetim kaydına yazılır.",
+    "notMember": "Üye değilsiniz (şirket yöneticisi olduğunuz için görüyorsunuz)"
+  },
+  "projects": {
+    "back": "Tüm projeler",
+    "new": {
+      "button": "Yeni proje",
+      "title": "Yeni proje",
+      "name": "Proje adı",
+      "key": "Anahtar",
+      "keyHint": "Harfle başlayan 2-10 büyük harf veya rakam, örneğin MOB",
+      "projectAdmin": "Proje yöneticisi",
+      "projectAdminHint": "Projenin üyelerini ve rollerini yönetir",
+      "create": "Proje oluştur"
+    },
+    "language": "Dışa aktarma dili",
+    "languageAuto": "Herkesin kendi dili",
+    "languageSaved": "Kaydedildi",
+    "languageHint": "Kişi başka bir dil seçmedikçe belgeler bu dilde dışa aktarılır."
+  },
+  "members": {
+    "title": "Üyeler",
+    "add": "Üye ekle",
+    "addTitle": "Üye ekle",
+    "editTitle": "Roller: {{name}}",
+    "person": "Kişi",
+    "roles": "Roller",
+    "projectAdmin": "Proje yöneticisi",
+    "projectAdminHint": "Üye ekleyip çıkarabilir ve rollerini değiştirebilir. Öğelerin kendisi üzerinde hak vermez.",
+    "noRole": "Rol yok",
+    "actions": "İşlemler",
+    "edit": "Rolleri değiştir",
+    "remove": "Kaldır"
+  },
+  "roles": {
+    "requester": {
+      "name": "Talep eden",
+      "help": "İş ihtiyaçlarını iletir ve ilerlemelerini izler"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Sonuçlar, öncelikler, kapsam ve kabul"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "İşi finanse eder; iş gerekçesinden sorumludur"
+    },
+    "business_analyst": {
+      "name": "İş analisti",
+      "help": "İşlevsel gereksinimler, iş kuralları, kullanıcı hikâyeleri"
+    },
+    "solution_architect": {
+      "name": "Çözüm mimarı",
+      "help": "Mimari, entegrasyonlar, kısıtlar"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Teslimat lideri",
+      "help": "Süreci yürütür ve engelleri izler"
+    },
+    "ux_designer": {
+      "name": "UX/UI tasarımcısı",
+      "help": "Kullanıcı yolculukları, ekran taslakları, arayüz tasarımı"
+    },
+    "tech_lead": {
+      "name": "Teknik lider",
+      "help": "Geliştirme yaklaşımı ve standartlar"
+    },
+    "developer": {
+      "name": "Geliştirici",
+      "help": "Geliştirir ve kanıtları kaydeder"
+    },
+    "qa_engineer": {
+      "name": "QA mühendisi",
+      "help": "Test stratejisi, test senaryoları, sonuçlar"
+    },
+    "devops_engineer": {
+      "name": "DevOps mühendisi",
+      "help": "Ortamlar, işlem hatları, işletim"
+    },
+    "stakeholder": {
+      "name": "Paydaş / Gözden geçiren",
+      "help": "Geri bildirim verir ve kararları kaydeder"
+    },
+    "release_owner": {
+      "name": "Sürüm yöneticisi",
+      "help": "Yayın hazırlığı ve kapanışı"
+    }
+  },
+  "languages": {
+    "en": "İngilizce (BK)",
+    "en_US": "İngilizce (ABD)",
+    "zh_Hans": "Çince (Basitleştirilmiş)",
+    "zh_Hant": "Çince (Geleneksel)",
+    "cs": "Çekçe",
+    "da": "Danca",
+    "nl": "Felemenkçe",
+    "fi": "Fince",
+    "fr": "Fransızca",
+    "de": "Almanca",
+    "hu": "Macarca",
+    "it": "İtalyanca",
+    "ja": "Japonca",
+    "ko": "Korece",
+    "nb": "Norveççe",
+    "pl": "Lehçe",
+    "pt_BR": "Portekizce (Brezilya)",
+    "ru": "Rusça",
+    "es": "İspanyolca",
+    "sv": "İsveççe",
+    "tr": "Türkçe",
+    "ar": "Arapça"
+  },
+  "settings": {
+    "title": "Şirket ayarları",
+    "productName": "Ürün adı",
+    "productNameHint": "Şirketinizdeki herkes için başlıkta ve tarayıcı sekmesinde gösterilir",
+    "logoUrl": "Logo bağlantısı",
+    "logoUrlHint": "Logonuzun görseline bir https bağlantısı. Logo istemiyorsanız boş bırakın.",
+    "defaultLanguage": "Varsayılan dil",
+    "defaultLanguageHint": "Henüz dil seçmemiş kişiler için kullanılır",
+    "saved": "Ayarlar kaydedildi."
+  },
+  "audit": {
+    "title": "Denetim kaydı",
+    "intro": "Şirketinizdeki her değişiklik ve reddedilen her deneme. Olaylar asla değiştirilemez veya silinemez.",
+    "person": "Kişi",
+    "anyone": "Herkes",
+    "recordType": "Kayıt",
+    "anything": "Herhangi bir kayıt",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "apply": "Filtreleri uygula",
+    "when": "Ne zaman",
+    "what": "Ne oldu",
+    "record": "Kayıt",
+    "system": "Platform (kurulum betiği)",
+    "empty": "Bu filtrelere uyan olay yok.",
+    "more": "Daha fazla göster",
+    "outcomes": {
+      "denied": "reddedildi",
+      "failure": "başarısız",
+      "success": "yapıldı"
+    },
+    "actions": {
+      "tenant_created": "Şirket oluşturuldu",
+      "tenant_settings_changed": "Şirket ayarları değiştirildi",
+      "project_created": "Proje oluşturuldu",
+      "project_member_added": "Projeye üye eklendi",
+      "project_member_changed": "Üyenin rolleri değiştirildi",
+      "project_member_removed": "Projeden üye kaldırıldı",
+      "permission_denied": "İşlem reddedildi",
+      "support_access_opened": "Destek erişimi açıldı",
+      "support_access_closed": "Destek erişimi kapatıldı",
+      "support_view": "Destek bir sayfayı görüntüledi",
+      "person_invited": "Kişi davet edildi",
+      "person_invitation_resent": "Davet yeniden gönderildi",
+      "person_joined": "Kişi daveti kabul etti",
+      "person_deactivated": "Kişi devre dışı bırakıldı",
+      "person_reactivated": "Kişi yeniden etkinleştirildi",
+      "sso_saved": "Microsoft oturumu kaydedildi",
+      "sso_removed": "Microsoft oturumunun bağlantısı kesildi",
+      "person_joined_via_sso": "Kişi Microsoft oturumuyla katıldı",
+      "item_created": "Öğe oluşturuldu",
+      "item_draft_saved": "Taslak kaydedildi",
+      "list_changed": "Şirket listesi değiştirildi",
+      "file_uploaded": "Dosya yüklendi",
+      "file_opened": "Dosya açıldı",
+      "item_submitted": "Öğe gönderildi",
+      "item_withdrawn": "Öğe gözden geçirmeden geri çekildi",
+      "item_approved": "Öğe onaylandı",
+      "item_changes_requested": "Değişiklik istendi",
+      "item_rejected": "Öğe reddedildi",
+      "item_reopened": "Öğe yeniden açıldı",
+      "item_superseded": "Sürümün yerini yenisi aldı",
+      "item_blocked": "Öğe engellendi olarak işaretlendi",
+      "item_unblocked": "Engel kaldırıldı",
+      "comment_added": "Yorum eklendi",
+      "comment_resolved": "Yorum çözüldü",
+      "comment_reopened": "Yorum yeniden açıldı",
+      "approval_rules_draft_started": "Onay kurallarını değiştirmeye başlandı",
+      "approval_rules_stage_saved": "Onay kurallarında bir aşama değiştirildi",
+      "approval_rules_stage_reset": "Bir aşama varsayılan onay kurallarına döndürüldü",
+      "approval_rules_stages_added": "Yeni yaşam döngüsü aşamaları onay kuralları taslağına eklendi",
+      "approval_rules_published": "Yeni onay kuralları yayımlandı",
+      "approval_rules_draft_discarded": "Yayımlanmamış onay kuralları silindi",
+      "review_decided": "Bir gözden geçirmede karar verildi",
+      "review_reviewer_invited": "Gözden geçiren davet edildi",
+      "record_created": "Risk, bağımlılık veya karar kaydedildi",
+      "record_updated": "Risk, bağımlılık veya karar değiştirildi",
+      "record_closed": "Risk, bağımlılık veya karar kapatıldı",
+      "record_linked": "Risk, bağımlılık veya karar bir öğeye bağlandı",
+      "record_unlinked": "Risk, bağımlılık veya kararın öğeyle bağı kaldırıldı",
+      "item_link_added": "İki öğe bağlandı",
+      "item_link_removed": "İki öğe arasındaki bağ kaldırıldı",
+      "export_created": "Öğe veya aşama Markdown olarak dışa aktarıldı",
+      "project_settings_changed": "Proje ayarları değiştirildi",
+      "tenant_ai_switched": "Şirket için yapay zekâ açıldı veya kapatıldı",
+      "project_ai_switched": "Proje için yapay zekâ açıldı veya kapatıldı",
+      "tenant_ai_limit_changed": "Aylık yapay zekâ sınırı değiştirildi",
+      "tenant_ai_style_changed": "Yapay zekâ yazım stili değiştirildi",
+      "ai_suggestion_decided": "Bir yapay zekâ önerisi için karar verildi",
+      "ai_finding_dismissed": "Yapay zekâ bulgusu kapatıldı",
+      "agent_handoff_created": "Devir paketi oluşturuldu",
+      "tenant_handoff_roles_changed": "Devir rolleri değiştirildi",
+      "integration_connected": "{{tool}} bağlandı",
+      "integration_updated": "{{tool}} bağlantısı değiştirildi",
+      "integration_tested": "{{tool}} bağlantısı test edildi",
+      "integration_disconnected": "{{tool}} bağlantısı kesildi",
+      "project_ado_mapped": "Proje Azure DevOps ile eşlendi",
+      "project_ado_unmapped": "Azure DevOps eşlemesi kaldırıldı",
+      "sync_job_failed": "Eşitleme başarısız oldu",
+      "sync_job_retried": "Eşitleme yeniden denendi",
+      "sync_job_resolved": "Eşitleme hatası elle düzeltildi",
+      "item_sent_to_ado": "Azure DevOps’a gönderildi",
+      "item_updated_in_ado": "Azure DevOps’ta güncellendi",
+      "project_ado_backfill": "Onaylanmış öğeler Azure DevOps’a gönderildi",
+      "ado_proposal_opened": "Onaylanmış içerik Azure DevOps’ta değiştirildi",
+      "ado_proposal_applied": "Azure DevOps’taki bir değişiklikten yeni sürüm başlatıldı",
+      "ado_proposal_kept_approved": "Azure DevOps’taki değişikliğe karşı onaylanmış metin korundu",
+      "item_linked_to_ado": "Azure DevOps’ta bir iş öğesine bağlandı",
+      "integration_repositories_chosen": "Depolar seçildi",
+      "project_github_mapped": "Projenin GitHub klasörü belirlendi",
+      "project_github_unmapped": "Projenin GitHub klasörü kaldırıldı",
+      "integration_publish_method_changed": "GitHub’a yayımlama yöntemi değiştirildi",
+      "item_published_to_github": "GitHub’da yayımlandı",
+      "project_prompts_published_to_github": "Yapay zekâ yönergeleri GitHub’da yayımlandı",
+      "project_github_publish_all": "Onaylanmış öğeler GitHub için sıraya alındı",
+      "item_code_linked": "Bir öğeye kod bağlandı",
+      "item_code_unlinked": "Bir öğenin kod bağı kaldırıldı",
+      "project_code_repositories_changed": "Kod depoları değiştirildi",
+      "project_read_from_ado": "Pano Azure DevOps’tan okundu",
+      "tenant_branch_pattern_changed": "Dal adı kalıbı değiştirildi",
+      "ado_task_removed": "Görev Azure DevOps’ta kaldırıldı olarak işaretlendi",
+      "plan_tasks_sent_to_ado": "Geliştirme planı görevleri Azure DevOps’a gönderildi",
+      "qa_validation_defects_sent_to_ado": "QA kusurları Azure DevOps’a gönderildi",
+      "release_items_marked": "Öğeler yayınlandı olarak işaretlendi",
+      "release_github_draft_created": "GitHub’da sürüm taslağı oluşturuldu",
+      "release_tagged_in_ado": "Yayınlanan öğeler Azure DevOps’ta etiketlendi",
+      "project_tool_chosen": "Proje aracı değiştirildi",
+      "item_sent_to_tool": "{{tool}} aracına gönderildi",
+      "item_updated_in_tool": "{{tool}} aracında güncellendi",
+      "item_linked_to_ticket": "{{tool}} aracında bir kayda bağlandı",
+      "project_tool_mapped": "Proje {{tool}} ile eşlendi",
+      "project_tool_unmapped": "{{tool}} eşlemesi kaldırıldı",
+      "project_tool_backfill": "Onaylanmış öğeler {{tool}} aracına gönderildi",
+      "project_read_from_tool": "Pano {{tool}} aracından okundu",
+      "ticket_proposal_opened": "Onaylanmış içerik {{tool}} aracında değiştirildi",
+      "ticket_proposal_applied": "{{tool}} aracındaki bir değişiklikten yeni sürüm başlatıldı",
+      "ticket_proposal_kept_approved": "{{tool}} aracındaki değişikliğe karşı onaylanmış metin korundu",
+      "task_ticket_removed": "Görev {{tool}} aracında kaldırıldı olarak işaretlendi",
+      "plan_tasks_sent_to_tool": "Geliştirme planı görevleri {{tool}} aracına gönderildi",
+      "qa_validation_defects_sent_to_tool": "QA kusurları {{tool}} aracına gönderildi",
+      "release_tagged_in_tool": "Yayınlanan öğeler {{tool}} aracında etiketlendi",
+      "integration_approval_needed": "{{tool}} yeniden yetkilendirilmeli"
+    },
+    "recordTypes": {
+      "Tenant": "Şirket",
+      "TenantSettings": "Şirket ayarları",
+      "Project": "Proje",
+      "ProjectMembership": "Proje üyeliği",
+      "SupportAccessGrant": "Destek erişimi",
+      "Route": "Sayfa",
+      "TenantMembership": "Şirket üyeliği",
+      "SsoConnection": "Microsoft oturumu",
+      "Item": "Öğe",
+      "TenantList": "Şirket listesi",
+      "ItemFile": "Dosya",
+      "Comment": "Yorum",
+      "ApprovalRuleSet": "Onay kuralları",
+      "ProjectRecord": "Risk, bağımlılık veya karar",
+      "Export": "Dışa aktarma",
+      "AiSuggestion": "Yapay zekâ önerisi",
+      "AiFinding": "Yapay zekâ bulgusu",
+      "AgentHandoff": "Devir paketi",
+      "IntegrationConnection": "Entegrasyon bağlantısı",
+      "SyncJob": "Eşitleme işi"
+    }
+  },
+  "people": {
+    "title": "Kişiler",
+    "intro": "Şirketinizde platformu kullanabilen herkes. Devre dışı bırakılan kişiler erişimlerini hemen kaybeder.",
+    "status": "Durum",
+    "tenantAdmin": "Şirket yöneticisi",
+    "statuses": {
+      "invited": "Davetli",
+      "active": "Etkin",
+      "deactivated": "Devre dışı"
+    },
+    "resend": "E-postayı yeniden gönder",
+    "deactivate": "Devre dışı bırak",
+    "reactivate": "Yeniden etkinleştir",
+    "resent": "Davet yeniden gönderildi.",
+    "deactivated": "Devre dışı bırakıldı. Bu kişi artık şirketin projelerini kullanamaz.",
+    "reactivated": "Yeniden etkinleştirildi.",
+    "invite": {
+      "button": "Kişi davet et",
+      "title": "Kişi davet et",
+      "intro": "Kişi, parolasını belirlemesi için bağlantı içeren bir e-posta alır. Bağlantı 7 gün geçerlidir.",
+      "email": "İş e-postası",
+      "emailInvalid": "Geçerli bir e-posta adresi girin.",
+      "name": "Ad",
+      "language": "E-postanın dili",
+      "languageHint": "Platformdaki ilk dili de budur",
+      "tenantAdminHint": "Şirket yöneticileri kişileri, projeleri, ayarları ve denetim kaydını yönetir.",
+      "send": "Daveti gönder",
+      "sent": "Davet gönderildi."
+    }
+  },
+  "sso": {
+    "title": "Microsoft oturumu (Entra ID)",
+    "intro": "Çalışanların Microsoft iş hesaplarıyla oturum açmasını sağlayın. E-posta adresi sizin etki alanlarınızda olan herkes şirkete üye olarak katılır; bir proje yöneticisi ekleyene kadar projelerde rolü olmaz.",
+    "status": "Durum",
+    "connected": "{{domains}} için bağlı",
+    "notConnected": "bağlı değil",
+    "step1": "Microsoft Entra yönetim merkezinde bir uygulama kaydedin (tek kiracılı).",
+    "step2": "Uygulamaya şu yeniden yönlendirme URI’sini (web) ekleyin:",
+    "step3": "Bir istemci gizli anahtarı oluşturun, ardından dizin kimliğini, uygulama kimliğini ve gizli anahtarı aşağıya kopyalayın.",
+    "directoryId": "Dizin (kiracı) kimliği",
+    "directoryIdHint": "Uygulamanın Entra’daki genel bakış sayfasında",
+    "clientId": "Uygulama (istemci) kimliği",
+    "clientIdHint": "Uygulamanın Entra’daki genel bakış sayfasında",
+    "clientSecret": "İstemci gizli anahtarı",
+    "clientSecretHint": "Gizli anahtarın Entra’daki değeri. Bir daha asla gösterilmez.",
+    "clientSecretKeep": "Geçerli gizli anahtarı korumak için boş bırakın.",
+    "domains": "E-posta etki alanları",
+    "domainsHint": "Şirketinizin virgülle ayrılmış e-posta etki alanları. gmail.com gibi herkese açık etki alanları kabul edilmez.",
+    "connect": "Bağla",
+    "update": "Değişiklikleri kaydet",
+    "remove": "Bağlantıyı kes",
+    "saved": "Microsoft oturumu kaydedildi.",
+    "removed": "Microsoft oturumunun bağlantısı kesildi. Çalışanlar artık platform parolası kullanıyor."
+  },
+  "forms": {
+    "business_request": {
+      "title": "İş ihtiyacı",
+      "fields": {
+        "description": {
+          "label": "Açıklama",
+          "help": "Birkaç cümleyle konu nedir.",
+          "example": "Yeni müşterilerin şubeye gelmeden mobil uygulamadan bireysel hesap açabilmesini sağlamak."
+        },
+        "problem": {
+          "label": "İş sorunu veya fırsatı",
+          "help": "Bu neden şimdi önemli. En az 50 karakter: “eke bakın” yeterli değildir.",
+          "example": "Müşteriler şube randevusu için ortalama 9 gün bekliyor; %30’u hesap açmadan vazgeçiyor."
+        },
+        "current_situation": {
+          "label": "Mevcut durum",
+          "help": "Bugün nasıl işliyor ve neye mal oluyor.",
+          "example": "Hesaplar şubede kâğıt formlarla açılıyor; her biri danışmanın 45 dakikasını alıyor."
+        },
+        "desired_outcome": {
+          "label": "Beklenen sonuç",
+          "help": "Tamamlandığında ne gerçekleşmiş olacak. Bir sayı, gözden geçirenlere yardımcı olur.",
+          "example": "Gelecek yılın sonuna kadar yeni hesapların %80’inin uygulamada 10 dakikadan kısa sürede açılması."
+        },
+        "success_measures": {
+          "label": "Başarı ölçüleri",
+          "help": "Her ölçü için bir satır.",
+          "columns": {
+            "measure": "Ölçü",
+            "today": "Bugün",
+            "target": "Hedef",
+            "by_when": "Ne zamana kadar"
+          },
+          "example": "Uygulamada açılan hesaplar | %0 | %80 | 2027-12-31"
+        },
+        "business_value": {
+          "label": "İş değeri ve faydalar",
+          "help": "Şirket ne kazanır: para, zaman, daha az risk, daha mutlu müşteriler.",
+          "example": "Yılda yaklaşık 20.000 danışman saati tasarruf ve daha az müşteri kaybı."
+        },
+        "benefit_types": {
+          "label": "Fayda türü",
+          "help": "Uygun olan tüm fayda türlerini işaretleyin."
+        },
+        "impacted_groups": {
+          "label": "Hedef kullanıcılar veya etkilenen gruplar",
+          "help": "En az bir grup.",
+          "columns": {
+            "group": "Grup",
+            "how_affected": "Nasıl etkileniyorlar",
+            "rough_size": "Yaklaşık büyüklük"
+          },
+          "example": "Yeni bireysel müşteriler | Hesaplarını kendileri açar | yılda 40.000"
+        },
+        "in_scope": {
+          "label": "Kapsamda",
+          "help": "En az bir madde.",
+          "example": "Fransa’da yaşayan yetişkinler için bireysel hesaplar"
+        },
+        "out_of_scope": {
+          "label": "Kapsam dışı",
+          "help": "Sonradan sürpriz olmaması için bu ihtiyacın kapsamadıkları.",
+          "example": "Ticari hesaplar"
+        },
+        "constraints": {
+          "label": "Kısıtlar",
+          "help": "Çözümün uyması gereken sınırlar: yasalar, bütçe, tarihler, sistemler.",
+          "example": "Kimlik doğrulama, kara para aklamayı önleme kurallarına uymalıdır"
+        },
+        "assumptions": {
+          "label": "Varsayımlar",
+          "help": "Doğru olduğunu düşündüğünüz ama henüz doğrulanmamış şeyler.",
+          "example": "Çoğu müşterinin geçerli bir kimliği ve kameralı bir telefonu var"
+        },
+        "urgency": {
+          "label": "Aciliyet",
+          "help": "Buna ne kadar çabuk ihtiyaç var. Yüksek veya kritik için gerekçe gerekir."
+        },
+        "urgency_reason": {
+          "label": "Aciliyet gerekçesi",
+          "help": "Aciliyet yüksek veya kritik olduğunda zorunludur.",
+          "example": "Bir rakip aynı hizmeti mart ayında başlatıyor."
+        },
+        "requested_by": {
+          "label": "Beklenen tarih",
+          "help": "İş tarafının sonucu görmek istediği tarih."
+        },
+        "requester": {
+          "label": "Talep eden paydaş",
+          "help": "Bu işi isteyen kişi."
+        },
+        "business_owner": {
+          "label": "İş tarafı sorumlusu",
+          "help": "Sonuçtan iş tarafında sorumlu kişi."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Burada isteğe bağlı; epikte zorunlu."
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "İş ihtiyacı, nasıl yapılacağına karar verilmeden önce iş tarafının neye neden ihtiyaç duyduğunu söyler.",
+        "writer": "Talep eden veya Product Owner yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner onaylar; şirketiniz başka kurallar belirleyebilir.",
+        "tips": "Çözümü değil, sorunu anlatın. Sayı verin: kaç kişi, ne kadar zaman veya para. Kapsam dışında olanı söyleyin.",
+        "next": "Onaylandıktan sonra Product Owner bunu bir epiğe dönüştürür."
+      }
+    },
+    "epic": {
+      "title": "Epik",
+      "fields": {
+        "source_requests": {
+          "label": "Kaynak iş ihtiyaçları",
+          "help": "En az bir onaylanmış iş ihtiyacı."
+        },
+        "objective": {
+          "label": "Amaç",
+          "help": "Epiğin neyi başarması gerektiği.",
+          "example": "Mobil uygulamada tamamen dijital bir hesap açılışı sunmak."
+        },
+        "business_outcome": {
+          "label": "İş sonucu",
+          "help": "İş tarafının göreceği değişiklik.",
+          "example": "Yeni müşterilerin çoğu şube randevusu olmadan başlar."
+        },
+        "strategic_goals": {
+          "label": "Stratejik uyum",
+          "help": "Şirketin hedeflerinden en az biri."
+        },
+        "alignment_note": {
+          "label": "Hedefleri nasıl destekliyor",
+          "help": "Epiğin seçilen hedefleri nasıl desteklediğine dair bir iki cümle.",
+          "example": "Ana satış yolculuğumuzu uygulamaya taşıyarak “Önce dijital” hedefini destekler."
+        },
+        "in_scope": {
+          "label": "Kapsamda",
+          "help": "En az bir madde.",
+          "example": "Kimlik doğrulama, hesap oluşturma, ilk kart siparişi"
+        },
+        "out_of_scope": {
+          "label": "Kapsam dışı",
+          "help": "Epiğin kapsamadıkları.",
+          "example": "Krediler ve tasarruf ürünleri"
+        },
+        "expected_value": {
+          "label": "Beklenen değer",
+          "help": "Sözcüklerle; biliyorsanız tutarı da ekleyin.",
+          "example": "Yeni hesap başına daha düşük maliyet ve daha az yarım kalan başvuru."
+        },
+        "expected_amount": {
+          "label": "Beklenen tutar",
+          "help": "Tahmin yeterlidir; bilinmiyorsa boş bırakın.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Para birimi",
+          "help": "Beklenen tutarın para birimi."
+        },
+        "success_measures": {
+          "label": "Başarı ölçüleri",
+          "help": "Her ölçü için bir satır.",
+          "columns": {
+            "measure": "Ölçü",
+            "baseline": "Başlangıç değeri",
+            "target": "Hedef",
+            "by_when": "Ne zamana kadar"
+          },
+          "example": "Yeni hesap başına maliyet | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Başlıca yetenekler",
+          "help": "Her yetenek genellikle bir özellik olur.",
+          "example": "Kimlik doğrulama"
+        },
+        "assumptions": {
+          "label": "Varsayımlar",
+          "help": "Doğru olduğunu düşündüğünüz ama henüz doğrulanmamış şeyler.",
+          "example": "Compliance biriminin onayladığı kimlik doğrulama sağlayıcısı"
+        },
+        "stakeholders": {
+          "label": "Paydaşlar",
+          "help": "Sonucu önemseyen kişiler veya gruplar ve nedeni.",
+          "columns": {
+            "who": "Kişi veya ad",
+            "role": "Epikteki rolü",
+            "interest": "İlgisi"
+          },
+          "example": "Compliance ekibi | Gözden geçiren | Kara para aklamayı önleme kuralları"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Zorunlu. Varsayılan olarak epiği sponsor onaylar."
+        },
+        "priority": {
+          "label": "Öncelik",
+          "help": "1 en acil, 4 en az acil olandır."
+        },
+        "value_score": {
+          "label": "Değer puanı",
+          "help": "1 ile 100 arası.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Başlangıç tarihi",
+          "help": "İşin ne zaman başlaması gerektiği."
+        },
+        "target_date": {
+          "label": "Hedef tarih",
+          "help": "Sonucun ne zaman teslim edilmesi gerektiği."
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Epik, tek bir iş sonucu sağlayan büyük bir iş parçasıdır. O sonuca ulaşmak için gereken özellikleri bir araya getirir.",
+        "writer": "Product Owner, bir veya daha fazla onaylanmış iş ihtiyacından yola çıkarak yazar.",
+        "approver": "Varsayılan kurallara göre sponsor onaylar.",
+        "tips": "Şirketin stratejik hedeflerine bağlayın. Yetenekleri listeleyin: her biri genellikle bir özellik olur. Başarı ölçülerine bir başlangıç değeri ve hedef verin.",
+        "next": "Onaylandıktan sonra yetenekleri özelliklere bölünür."
+      }
+    },
+    "feature": {
+      "title": "Özellik",
+      "fields": {
+        "parent_epic": {
+          "label": "Üst epik",
+          "help": "Onaylanmış bir epik."
+        },
+        "capability": {
+          "label": "Sağlanan yetenek",
+          "help": "Üst epiğin yeteneklerinden biri veya yeni bir yetenek.",
+          "example": "Kimlik doğrulama"
+        },
+        "description": {
+          "label": "Açıklama",
+          "help": "Bu özelliğin ne yaptığı, sade sözcüklerle.",
+          "example": "Müşteri kimliğinin fotoğrafını ve bir özçekim çeker; uygulama ikisinin eşleştiğini kontrol eder."
+        },
+        "user_value": {
+          "label": "Kullanıcılar için değeri",
+          "help": "Bunu kullanan kişiler için ne değişiyor.",
+          "example": "Kimliği kanıtlamak şubeye gitmek yerine iki dakika sürer."
+        },
+        "in_scope": {
+          "label": "Kapsamda",
+          "help": "En az bir madde.",
+          "example": "Fransız kimlik kartları ve pasaportları"
+        },
+        "out_of_scope": {
+          "label": "Kapsam dışı",
+          "help": "Bu özelliğin kapsamadıkları.",
+          "example": "Oturma izinleri"
+        },
+        "business_rules": {
+          "label": "İş kuralları",
+          "help": "Özelliğin uyması gereken kurallar, her maddede bir kural.",
+          "example": "Süresi dolmuş kimlik reddedilir"
+        },
+        "acceptance_conditions": {
+          "label": "Kabul koşulları",
+          "help": "En az bir tane: iş tarafı bu özelliği nasıl kabul edecek.",
+          "example": "10 test müşterisinden 9’u doğrulamayı ilk denemede geçer"
+        },
+        "open_questions": {
+          "label": "Açık sorular",
+          "help": "Engelleyen bir soru, onaydan önce yanıtlanmalı veya kapatılmalıdır.",
+          "columns": {
+            "question": "Soru",
+            "asked_of": "Kime soruldu",
+            "answer": "Yanıt",
+            "state": "Hâli",
+            "blocking": "Onayı engeller"
+          },
+          "example": "Hasarlı kimlikleri kabul ediyor muyuz? | Compliance | Fotoğraf okunmuyorsa hayır | Yanıtlandı | Hayır"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Kapsama karar verir ve özelliği kabul eder."
+        },
+        "business_analyst": {
+          "label": "İş analisti",
+          "help": "Belirtimi ve hikâyeleri yazar."
+        },
+        "priority": {
+          "label": "Öncelik",
+          "help": "1 en acil, 4 en az acil olandır."
+        },
+        "size": {
+          "label": "Boyut",
+          "help": "Kabaca boyut: S, M, L veya XL."
+        },
+        "target_release": {
+          "label": "Hedef yayın",
+          "help": "Bu özelliğin planlandığı yayın.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Özellik, kullanıcıların görebildiği ve tek bir yayında teslim edilebilecek kadar küçük bir yetenektir.",
+        "writer": "Product Owner veya iş analisti, onaylanmış bir epikten yola çıkarak yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner onaylar (Product Owner yazdıysa sponsor).",
+        "tips": "Kullanıcılar için ne değiştiğini söyleyin. İş tarafının kontrol edebileceği kabul koşulları yazın. Göndermeden önce engelleyen soruları kapatın.",
+        "next": "Onaylandıktan sonra iş analisti işlevsel belirtimini ve kullanıcı hikâyelerini yazar."
+      }
+    },
+    "functional_spec": {
+      "title": "İşlevsel belirtim",
+      "fields": {
+        "features": {
+          "label": "Kapsanan özellikler",
+          "help": "Bir veya daha fazla onaylanmış özellik."
+        },
+        "context": {
+          "label": "Bağlam ve amaç",
+          "help": "Bu belirtim neden var ve neyi kapsıyor.",
+          "example": "FE-0001 özelliği için mobil hesap açılışındaki kimlik doğrulamayı açıklar."
+        },
+        "actors": {
+          "label": "Aktörler",
+          "help": "Katılan herkes ve her şey.",
+          "columns": {
+            "actor": "Aktör",
+            "description": "Açıklama",
+            "kind": "Tür"
+          },
+          "example": "Yeni müşteri | Uygulamada hesap açar | Kişi"
+        },
+        "requirements": {
+          "label": "İşlevsel gereksinimler",
+          "help": "Numaralar (FR-01, FR-02…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "text": "Gereksinim",
+            "priority": "Öncelik",
+            "source": "Kaynak"
+          },
+          "example": "FR-01 | Uygulama kimlikten adı ve doğum tarihini okur | Zorunlu | Compliance"
+        },
+        "rules": {
+          "label": "İş kuralları",
+          "help": "Numaralar (RULE-01…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "rule": "Kural",
+            "example": "Örnek"
+          },
+          "example": "RULE-01 | Süresi 30 gün içinde dolacak kimlik reddedilir | Gelecek haftaya kadar geçerli kimlik: reddedildi"
+        },
+        "data_items": {
+          "label": "Veriler",
+          "help": "Çözümün okuduğu veya sakladığı bilgiler.",
+          "columns": {
+            "item": "Bilgi",
+            "meaning": "Anlamı",
+            "format": "Biçim",
+            "mandatory": "Zorunlu",
+            "source": "Kaynak",
+            "personal": "Kişisel veri"
+          },
+          "example": "Doğum tarihi | Kimlikte yazan doğum tarihi | YYYY-AA-GG | Evet | Kimlik | Evet"
+        },
+        "process": {
+          "label": "Süreç ve ekranlar",
+          "help": "Kişilerin attığı adımlar ve gördükleri ekranlar.",
+          "example": "1. Müşteri kimliğini tarar. 2. Uygulama okunan bilgileri gösterir. 3. Müşteri özçekim yapar. 4. Uygulama sonucu gösterir."
+        },
+        "use_cases": {
+          "label": "Kullanım durumları",
+          "help": "Bir kişinin tek bir hedefe adım adım nasıl ulaştığı. Numaralar (UC-01, UC-02…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "goal": "Hedef",
+            "actor": "Aktör",
+            "steps": "Adımlar",
+            "result": "Sonuç"
+          },
+          "example": "UC-01 | Kimliğini kanıtlamak | Yeni müşteri | 1. Kimliği taramak. 2. Okunan bilgileri kontrol etmek. 3. Özçekim yapmak. | Kimlik doğrulanmıştır"
+        },
+        "exceptions": {
+          "label": "İstisnalar ve hata durumları",
+          "help": "Ne ters gidebilir ve o zaman ne olmalı.",
+          "columns": {
+            "scenario": "Durum",
+            "expected": "Beklenen davranış"
+          },
+          "example": "Fotoğraf bulanık | Müşteriden en fazla 3 kez yeniden denemesini istemek"
+        },
+        "permissions": {
+          "label": "İzinler",
+          "help": "Kim neyi, ne zaman yapabilir.",
+          "columns": {
+            "actor": "Aktör",
+            "action": "İşlem",
+            "allowed_when": "Ne zaman izinli"
+          },
+          "example": "Şube danışmanı | Doğrulama sonucunu görmek | Müşteri yardım istedi"
+        },
+        "nfrs": {
+          "label": "İşlevsel olmayan gereksinimler",
+          "help": "Hız, güvenlik, erişilebilirlik ve diğer nitelikler.",
+          "columns": {
+            "category": "Kategori",
+            "requirement": "Gereksinim",
+            "target": "Hedef",
+            "consulted": "Danışılan"
+          },
+          "example": "Performans | Doğrulama hızlı yanıt verir | 5 saniyenin altında | Evet"
+        },
+        "assumptions": {
+          "label": "Varsayımlar",
+          "help": "Doğru olduğunu düşündüğünüz ama henüz doğrulanmamış şeyler.",
+          "example": "Sağlayıcı, doğrulamaların %99’u için sonuç döndürür"
+        },
+        "open_questions": {
+          "label": "Açık sorular",
+          "help": "Engelleyen bir soru, onaydan önce yanıtlanmalı veya kapatılmalıdır.",
+          "columns": {
+            "question": "Soru",
+            "asked_of": "Kime soruldu",
+            "answer": "Yanıt",
+            "state": "Hâli",
+            "blocking": "Onayı engeller"
+          },
+          "example": "Hangi özçekim kalitesi yeterli? | Sağlayıcı | Varsayılan eşikleri | Yanıtlandı | Hayır"
+        },
+        "business_analyst": {
+          "label": "İş analisti",
+          "help": "Belirtimin yazarı."
+        },
+        "solution_architect": {
+          "label": "Çözüm mimarı",
+          "help": "Çözümün sistemlere uyduğunu kontrol eder."
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "İşlevsel belirtim, çözümün tam olarak ne yapması gerektiğini anlatır: aktörler, gereksinimler, kurallar, veriler ve hata durumları.",
+        "writer": "İş analisti, bir veya daha fazla onaylanmış özellik için yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner ve çözüm mimarı birlikte onaylar.",
+        "tips": "Satır başına bir gereksinim; platform bunları FR-01, FR-02… diye numaralar. Her iş kuralına bir örnek verin. Kimin ne yaptığını kullanım durumları olarak (UC-01, UC-02…) anlatın. Nelerin ters gidebileceğini düşünün.",
+        "next": "Kullanıcı hikâyeleri daha sonra gereksinimlere ve kullanım durumlarına atıfta bulunur; platform henüz hiçbir hikâyenin kapsamadıklarını gösterir."
+      }
+    },
+    "user_story": {
+      "title": "Kullanıcı hikâyesi",
+      "fields": {
+        "parent_feature": {
+          "label": "Üst özellik",
+          "help": "Onaylanmış bir özellik."
+        },
+        "requirements": {
+          "label": "Kapsanan gereksinimler",
+          "help": "Üst özelliğin onaylanmış belirtimlerinden."
+        },
+        "use_cases": {
+          "label": "Kapsanan kullanım durumları",
+          "help": "Üst özelliğin onaylanmış belirtimlerinden."
+        },
+        "persona": {
+          "label": "Rolüm",
+          "help": "Belirtimdeki bir aktör veya başka biri.",
+          "example": "yeni müşteri"
+        },
+        "need": {
+          "label": "İsteğim",
+          "help": "Kişinin kendi açısından ne yapmak istediği.",
+          "example": "kimliğimi telefonumla taramak"
+        },
+        "benefit": {
+          "label": "Amacım",
+          "help": "Bunun kişi için neden önemli olduğu.",
+          "example": "bilgilerimi elle yazmamak"
+        },
+        "statement": {
+          "label": "Hikâye",
+          "help": "Yukarıdaki üç alandan oluşturulur."
+        },
+        "description": {
+          "label": "Açıklama",
+          "help": "Ekibin hikâyenin kendisi dışında ihtiyaç duyduğu her şey.",
+          "example": "Tarama ekranı arka kamerayı açar ve kimlik için bir çerçeve gösterir."
+        },
+        "acceptance_criteria": {
+          "label": "Kabul ölçütleri",
+          "help": "Diyelim ki, Olduğunda ve O zaman birlikte ya da serbest metin.",
+          "columns": {
+            "given": "Diyelim ki",
+            "when": "Olduğunda",
+            "then": "O zaman",
+            "text": "Veya kendi sözcüklerinizle"
+          },
+          "example": "geçerli bir kimlik var | onu tarıyorum | adım ve doğum tarihim doldurulur"
+        },
+        "rules": {
+          "label": "Uygulanan iş kuralları",
+          "help": "Belirtimden bu hikâyeyi ilgilendiren kurallar.",
+          "example": "FS-0001/RULE-01 (veya kuralı kendi sözcüklerinizle yazın: “Süresi dolmuş kimlik reddedilir”)"
+        },
+        "priority": {
+          "label": "Öncelik",
+          "help": "1 en acil, 4 en az acil olandır."
+        },
+        "story_points": {
+          "label": "Hikâye puanları",
+          "help": "Ekibin iş yükü tahmini."
+        },
+        "ready_checklist": {
+          "label": "Hazır tanımı (DoR)",
+          "help": "Göndermeden önce her madde işaretlenmelidir."
+        },
+        "business_analyst": {
+          "label": "İş analisti",
+          "help": "Hikâyeyi yazar ve hakkındaki soruları yanıtlar."
+        },
+        "design_links": {
+          "label": "Arayüz tasarımı bağlantıları",
+          "help": "Maketlere veya tasarım dosyalarına bağlantılar.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Yineleme",
+          "help": "Bu hikâye için planlanan sprint.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Kullanıcı hikâyesi, ekibin bir sprintte yapabileceği, kullanıcının bakış açısından anlatılan küçük bir değer parçasıdır.",
+        "writer": "Product Owner veya iş analisti, onaylanmış bir özellikten yola çıkarak yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner onaylar.",
+        "tips": "Rolünüzü, isteğinizi ve amacınızı yazın. Kabul ölçütlerini Diyelim ki, Olduğunda, O zaman biçiminde yazın. Göndermeden önce hazır tanımının maddelerini işaretleyin.",
+        "next": "Onaylandıktan sonra hikâye, varsa proje aracında ekibin panosuna ulaşır ve sprinte hazır olur."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI tasarımı",
+      "fields": {
+        "feature": {
+          "label": "Özellik",
+          "help": "Bu tasarımın ait olduğu onaylanmış özellik."
+        },
+        "covered_stories": {
+          "label": "Kapsanan kullanıcı hikâyeleri",
+          "help": "Özelliğin bu tasarımda gösterilen onaylanmış hikâyeleri. Her birine en az bir ekran gerekir."
+        },
+        "personas": {
+          "label": "Personalar",
+          "help": "Ekranları kimler kullanıyor ve onlardan ne bekliyor.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Neye ihtiyacı var"
+          },
+          "example": "Yeni müşteri | Telefonda 10 dakikadan kısa sürede hesap açmak"
+        },
+        "user_journeys": {
+          "label": "Kullanıcı yolculukları",
+          "help": "Kişinin baştan sona attığı adımlar ve başlıca hata yolları.",
+          "example": "Karşılama, kimlik tarama, özçekim, bilgileri kontrol, onay. Tarama iki kez başarısız olursa şube randevusu öner."
+        },
+        "navigation": {
+          "label": "Gezinme",
+          "help": "Ekranların nasıl bağlandığı: menüler, geri düğmeleri, her yolculuğun nerede başladığı.",
+          "example": "Karşılama ekranından açılır; Geri, girilen bilgileri kaybetmeden önceki adıma döner."
+        },
+        "screens": {
+          "label": "Ekranlar",
+          "help": "Her ekran için bir satır. Numaralar (SCR-01, SCR-02…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "screen": "Ekran",
+            "purpose": "Amaç",
+            "stories": "Gösterilen hikâyeler"
+          },
+          "example": "SCR-01 | Kimlik tarama | Kişiyi kimliğinin ön yüzünü tararken yönlendirmek | US-0004"
+        },
+        "design_links": {
+          "label": "Tasarım bağlantıları",
+          "help": "Tasarım dosyalarına bağlantılar (Figma, Adobe XD, Miro veya başka bir araç), yalnızca https. Platform her bağlantının yanıt verip vermediğini kontrol edebilir; dosyayı asla açmaz.",
+          "columns": {
+            "url": "Bağlantı (https)",
+            "kind": "Tür",
+            "screen": "Ekran (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototip | SCR-01"
+        },
+        "interaction": {
+          "label": "Etkileşimler ve durumlar",
+          "help": "Yükleniyor, boş, hata ve başarı durumları; önemli animasyonlar ve hareketler.",
+          "example": "Tarama sırasında bir ilerleme halkası görünür; 20 saniye sonuç çıkmazsa hata durumu yeniden denemeyi önerir."
+        },
+        "responsive": {
+          "label": "Ekran boyutları",
+          "help": "Tasarımın kapsadığı ekran boyutları."
+        },
+        "accessibility_target": {
+          "label": "Erişilebilirlik hedefi",
+          "help": "Ekranların karşılaması gereken düzey."
+        },
+        "accessibility_notes": {
+          "label": "Erişilebilirlik notları",
+          "help": "Tasarımın hedefi nasıl karşıladığı: kontrast, odak sırası, metin alternatifleri, dokunma boyutları.",
+          "example": "Tüm metinlerin kontrastı en az 4,5:1; kamera ekranı, çerçeveyi göremeyen kişilere sesli yönlendirme yapar."
+        },
+        "design_system": {
+          "label": "Tasarım sistemi",
+          "help": "Kullanılan bileşenler ve stiller ile bu tasarımın eklediği yeni bileşenler.",
+          "example": "Bankanın 3.2 tasarım sistemini kullanır; yeni bir bileşen ekler: kimlik tarama çerçevesi."
+        },
+        "ux_feedback": {
+          "label": "Kullanıcı geri bildirimi",
+          "help": "Testlerin veya görüşmelerin ne gösterdiği ve ne karar verildiği.",
+          "columns": {
+            "source": "Kaynak",
+            "finding": "Bulgu",
+            "decision": "Karar"
+          },
+          "example": "Hızlı test, 5 kişi | 5 kişiden 3’ü “Yeniden dene” düğmesini görmedi | Düğme fotoğrafın üstüne taşındı"
+        },
+        "open_questions": {
+          "label": "Açık sorular",
+          "help": "Engelleyen bir soru, onaydan önce yanıtlanmalı veya kapatılmalıdır.",
+          "columns": {
+            "question": "Soru",
+            "asked_of": "Kime soruldu",
+            "answer": "Yanıt",
+            "state": "Hâli",
+            "blocking": "Onayı engeller"
+          },
+          "example": "Hasarlı kimlikleri kabul ediyor muyuz? | Compliance | Fotoğraf okunmuyorsa hayır | Yanıtlandı | Hayır"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "UX/UI tasarımı, kişilerin özelliği nasıl kullanacağını gösterir: kim oldukları, yolculukları, ekranlar ve bunların erişilebilirlik ihtiyaçlarını nasıl karşıladığı.",
+        "writer": "UX tasarımcısı, kullanıcı hikâyeleri onaylandıktan sonra onaylanmış bir özellik için yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner onaylar.",
+        "tips": "Tasarımın kendisini tasarım aracınızda tutun, bağlantıları buraya yapıştırın. Gözden geçirenlerin her hikâyenin bir ekranı olduğunu görmesi için her ekranda gösterdiği hikâyeleri belirtin.",
+        "next": "Teknik belirtim ve test stratejisi daha sonra onaylanmış tasarıma dayanır."
+      }
+    },
+    "technical_spec": {
+      "title": "Teknik belirtim",
+      "fields": {
+        "feature": {
+          "label": "Özellik",
+          "help": "Bu belirtimin geliştirdiği onaylanmış özellik. Onaylanmış bir işlevsel belirtim gerekir."
+        },
+        "context": {
+          "label": "Bağlam ve kapsam",
+          "help": "Bu belirtimin neyi kapsadığı ve neyi dışarıda bıraktığı.",
+          "example": "Mobil hesap açılışındaki kimlik doğrulamayı kapsar (FE-0001); kart siparişi kapsam dışıdır."
+        },
+        "architecture": {
+          "label": "Mimariye genel bakış",
+          "help": "Parçaların birbirine nasıl uyduğu. Bir şema ekleyin veya “Ekler” bölümüne bağlantı koyun.",
+          "example": "Uygulama, sağlayıcıyı çağıran ve sonucu müşteri kaydında saklayan yeni bir kimlik hizmetini çağırır."
+        },
+        "components": {
+          "label": "Bileşenler",
+          "help": "Her bileşen için bir satır. Numaralar (CMP-01, CMP-02…) kaydedildiğinde verilir ve asla değişmez. Her birinin kapsadığı işlevsel gereksinimleri seçin: her gereksinime en az bir bileşen gerekir.",
+          "columns": {
+            "id": "No",
+            "component": "Bileşen",
+            "responsibility": "Sorumluluk",
+            "requirements": "Kapsanan gereksinimler"
+          },
+          "example": "CMP-01 | Kimlik hizmeti | Taramayı sağlayıcıya gönderir ve sonucu saklar | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API’ler ve entegrasyon sözleşmeleri",
+          "help": "Bileşenlerin sunduğu (gelen) veya çağırdığı (giden) arayüzler ve sahipleri.",
+          "columns": {
+            "name": "Ad",
+            "direction": "Yön",
+            "protocol": "Protokol",
+            "owner": "Sahip"
+          },
+          "example": "Kimlik sağlayıcısı API’si | Giden | HTTPS üzerinden REST | İş ortağı ekibi"
+        },
+        "data_model": {
+          "label": "Veri modeli ve akışları",
+          "help": "Saklanan veya taşınan veriler ve nereye gittikleri.",
+          "example": "Doğrulama sonucunu (başarılı, başarısız, neden) 5 yıl saklar; kimlik fotoğrafını asla saklamaz."
+        },
+        "security": {
+          "label": "Güvenlik",
+          "help": "Oturum açma, izinler, şifreleme, kişisel veriler ve değerlendirilen tehditler.",
+          "example": "Sağlayıcı çağrıları karşılıklı TLS kullanır; sonuçlar şifreli saklanır; yalnızca onboarding hizmeti okuyabilir."
+        },
+        "performance": {
+          "label": "Performans hedefleri",
+          "help": "Çözümün ulaşması gereken ölçülebilir hedefler.",
+          "columns": {
+            "measure": "Ölçüt",
+            "target": "Hedef"
+          },
+          "example": "Sonuca kadar geçen süre | Doğrulamaların %95’i için 10 saniyenin altında"
+        },
+        "observability": {
+          "label": "Günlük kaydı ve izleme",
+          "help": "Nelerin kaydedildiği, ölçüldüğü ve uyarı verdiği.",
+          "example": "Her doğrulama süresini ve sonuç kodunu kaydeder; 10 dakikada %5’ten fazlası başarısız olursa uyarı verilir."
+        },
+        "constraints": {
+          "label": "Teknik kısıtlar",
+          "help": "Çözümün uyması gereken sınırlar: platformlar, sürümler, barındırma, bütçe.",
+          "example": "Bankanın AB’deki Azure bölgesinde çalışmalıdır; sağlayıcı saniyede 20 çağrıya izin verir."
+        },
+        "decisions": {
+          "label": "Teknik kararlar",
+          "help": "Numaralar (DEC-01, DEC-02…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "decision": "Karar",
+            "reason": "Gerekçe",
+            "alternatives": "Değerlendirilen seçenekler"
+          },
+          "example": "DEC-01 | Sağlayıcıyı uygulamadan değil sunucudan çağırmak | API anahtarı telefonlara gitmez | Uygulamadan doğrudan çağrılar"
+        },
+        "risks": {
+          "label": "Teknik riskler",
+          "help": "Etkisi yüksek bir risk için önlem gerekir.",
+          "columns": {
+            "risk": "Risk",
+            "impact": "Etki",
+            "mitigation": "Önlem"
+          },
+          "example": "Sağlayıcıda kesinti | Yüksek | Doğrulamaları sıraya almak ve müşteriye sonucun e-postayla geleceğini bildirmek"
+        },
+        "open_questions": {
+          "label": "Açık sorular",
+          "help": "Engelleyen bir soru, onaydan önce yanıtlanmalı veya kapatılmalıdır.",
+          "columns": {
+            "question": "Soru",
+            "asked_of": "Kime soruldu",
+            "answer": "Yanıt",
+            "state": "Hâli",
+            "blocking": "Onayı engeller"
+          },
+          "example": "Hasarlı kimlikleri kabul ediyor muyuz? | Compliance | Fotoğraf okunmuyorsa hayır | Yanıtlandı | Hayır"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Teknik belirtim, bir özelliğin nasıl geliştirileceğini söyler: bileşenler, arayüzler, veriler, güvenlik ve kalite hedefleri ile kaydedilen kararlar ve riskler.",
+        "writer": "Çözüm mimarı veya teknik lider, işlevsel belirtimi onaylandıktan sonra onaylanmış bir özellik için yazar.",
+        "approver": "Varsayılan kurallara göre çözüm mimarı, çözüm mimarı yazdıysa teknik lider onaylar.",
+        "tips": "İşlevsel gereksinimlerden başlayın: her gereksinime en az bir bileşen verin. Yalnızca ne olduğunu değil, bir çözümün neden seçildiğini de yazın.",
+        "next": "Geliştirme planı daha sonra işi her kullanıcı hikâyesi için görevlere böler."
+      }
+    },
+    "development_preparation": {
+      "title": "Geliştirme planı",
+      "fields": {
+        "story": {
+          "label": "Kullanıcı hikâyesi",
+          "help": "Bu planın geliştirdiği onaylanmış kullanıcı hikâyesi. Özelliğinin onaylanmış bir teknik belirtimi olmalıdır."
+        },
+        "approach": {
+          "label": "Geliştirme yaklaşımı",
+          "help": "Ekibin bu hikâyeyi nasıl geliştireceği, birkaç cümleyle.",
+          "example": "Uygulamaya yükleme ekranı, kimlik hizmetine yeni bir uç nokta eklemek; mevcut görüntü sıkıştırmasını yeniden kullanmak."
+        },
+        "tasks": {
+          "label": "Teknik görevler",
+          "help": "Her görev için bir satır. Numaralar (TSK-01, TSK-02…) kaydedildiğinde verilir ve asla değişmez. Teknik belirtimde üzerinde çalışılan bileşeni seçin ve saat olarak tahmin verin: 40 saati aşan görevleri bölün.",
+          "columns": {
+            "id": "No",
+            "task": "Görev",
+            "kind": "Tür",
+            "component": "Bileşen",
+            "estimate": "Tahmin (saat)"
+          },
+          "example": "TSK-01 | Yükleme ekranını yapmak | Geliştirme | TS-0001/CMP-01 | 12",
+          "total": "Toplam: {{hours}} saat"
+        },
+        "branch": {
+          "label": "Dal adı",
+          "help": "Bu hikâyenin Git dalı. Ad, hikâyenin kodundan önerilir; şirketin kalıbı Ayarlar’dadır.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Gereken yapılandırma ve gizli anahtarlar",
+          "help": "İşin ihtiyaç duyduğu ayarlar ve gizli anahtarlar. Adlarını yazın; bir gizli anahtarın değerini buraya asla yazmayın.",
+          "example": "Kimlik sağlayıcısının API anahtarı için anahtar kasasında yeni bir kayıt; 10 saniyelik zaman aşımı."
+        },
+        "environments": {
+          "label": "Ortamlar",
+          "help": "İşin yayından önce dağıtıldığı yerler."
+        },
+        "feature_flags": {
+          "label": "Özellik anahtarları",
+          "help": "Yeni davranışı açan veya kapatan anahtarlar.",
+          "columns": {
+            "flag": "Anahtar",
+            "purpose": "Amaç",
+            "default": "Varsayılan olarak açık"
+          },
+          "example": "id-upload | Müşterilerin kimlik fotoğrafı yüklemesini sağlar | Hayır"
+        },
+        "quality": {
+          "label": "Kalite beklentileri",
+          "help": "Ekibin bu hikâye için üzerinde anlaştığı kod kalitesi, test kapsamı veya performans.",
+          "example": "Birim testleri yeni uç noktayı kapsar; ekran erişilebilirlik denetimlerini geçer."
+        },
+        "definition_of_done": {
+          "label": "Bitti tanımı (DoD)",
+          "help": "Ekibin karşılamayı kabul ettiği her maddeyi işaretleyin. İşaretlenmeyen madde için aşağıda gerekçe gerekir."
+        },
+        "dod_exceptions": {
+          "label": "Bitti tanımının işaretlenmeyen maddeleri",
+          "help": "İşaretlenmeyen her madde için bu hikâyeyi neden ilgilendirmediğini söyleyin.",
+          "columns": {
+            "item": "Öğe",
+            "reason": "Gerekçe"
+          },
+          "example": "Belgeler güncellendi | Kullanıcının göreceği değişiklik yok"
+        },
+        "dod_additions": {
+          "label": "Bu hikâye için ek bitti maddeleri",
+          "help": "Ekibin yalnızca bu hikâye için eklediği maddeler.",
+          "example": "Güvenlik ekibi yükleme sınırlarını kontrol etti"
+        },
+        "dependencies": {
+          "label": "Bağımlılıklar ve sıra",
+          "help": "Ekip içinde veya dışında önce ne olması gerektiği.",
+          "example": "Sağlayıcının test hesabı TSK-02’den önce hazır olmalıdır."
+        },
+        "open_questions": {
+          "label": "Açık sorular",
+          "help": "Engelleyen bir soru, onaydan önce yanıtlanmalı veya kapatılmalıdır.",
+          "columns": {
+            "question": "Soru",
+            "asked_of": "Kime soruldu",
+            "answer": "Yanıt",
+            "state": "Hâli",
+            "blocking": "Onayı engeller"
+          },
+          "example": "Hasarlı kimlikleri kabul ediyor muyuz? | Compliance | Fotoğraf okunmuyorsa hayır | Yanıtlandı | Hayır"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Geliştirme planı, onaylanmış bir kullanıcı hikâyesini tahminli teknik görevlere böler ve ekibin anlaştığı bitti tanımını kaydeder.",
+        "writer": "Teknik lider, özelliğin teknik belirtimi onaylandıktan sonra onaylanmış bir kullanıcı hikâyesi için yazar.",
+        "approver": "Varsayılan kurallara göre çözüm mimarı veya başka bir teknik lider onaylar.",
+        "tips": "Teknik belirtimin her bileşenine en az bir görev verin. Görevleri küçük tutun: 40 saati aşanları bölün.",
+        "next": "Plan onaylandıktan sonra görevleri proje aracının panosunda hikâyenin altında görünür."
+      }
+    },
+    "test_strategy": {
+      "title": "Test stratejisi",
+      "fields": {
+        "feature": {
+          "label": "Özellik",
+          "help": "Testlerin kapsadığı onaylanmış özellik. Test senaryoları, onaylanmış kullanıcı hikâyelerinin kabul ölçütlerinden yazılır."
+        },
+        "objectives": {
+          "label": "Test hedefleri",
+          "help": "Testlerin neyi kanıtlaması gerektiği, birkaç cümleyle.",
+          "example": "Müşterilerin geçerli bir kimlikle hesap açabildiğini, süresi dolmuş veya okunmayan kimliklerin reddedildiğini kanıtlamak."
+        },
+        "levels": {
+          "label": "Test düzeyleri",
+          "help": "Bu özelliğin ihtiyaç duyduğu test türleri."
+        },
+        "environments": {
+          "label": "Test ortamları",
+          "help": "Testlerin çalıştığı yerler. Listeyi şirket Ayarlar’da belirler."
+        },
+        "test_data": {
+          "label": "Test verileri",
+          "help": "Testlerin ihtiyaç duyduğu veriler ve kaynakları. Bunları açıklayın; asla gerçek kişisel veri kullanmayın.",
+          "example": "Sağlayıcının deneme ortamından uydurma kimlikler: 5 geçerli, 3 süresi dolmuş, 2 okunmayan."
+        },
+        "test_cases": {
+          "label": "Test senaryoları",
+          "help": "Her test senaryosu için bir satır. Numaralar (TC-01, TC-02…) kaydedildiğinde verilir ve asla değişmez. Her senaryonun kontrol ettiği hikâyeyi ve kabul ölçütünü seçin: her ölçüte en az bir test senaryosu gerekir.",
+          "columns": {
+            "id": "No",
+            "title": "Başlık",
+            "story": "Kullanıcı hikâyesi",
+            "criterion": "Kabul ölçütü",
+            "kind": "Tür",
+            "steps": "Adımlar",
+            "expected": "Beklenen sonuç",
+            "priority": "Öncelik",
+            "automate": "Otomatikleştir"
+          },
+          "example": "TC-01 | Süresi dolmuş kimlik | US-0001 | US-0001/AC-2 | Olumsuz | Süresi dolmuş bir kimlik yüklemek | Kimlik açık bir iletiyle reddedilir | 2 Yüksek | Evet"
+        },
+        "regression": {
+          "label": "Regresyon kapsamı",
+          "help": "Zaten çalışan ve yeniden test edilmesi gerekenler.",
+          "example": "Oturum açma ve mevcut hesap özeti ekranı."
+        },
+        "non_functional": {
+          "label": "İşlevsel olmayan testler",
+          "help": "Teknik belirtimdeki her performans hedefinin nasıl test edileceği.",
+          "columns": {
+            "measure": "Ölçüt",
+            "target": "Hedef",
+            "how": "Nasıl test edilecek"
+          },
+          "example": "TS-0001: Yükleme süresi | 2 saniye | 200 kullanıcıyla yük testi"
+        },
+        "entry_criteria": {
+          "label": "Başlama ölçütleri",
+          "help": "Test başlamadan önce nelerin sağlanmış olması gerektiği.",
+          "example": "Derleme test ortamına dağıtılmış ve test verileri yüklenmiş olmalı."
+        },
+        "exit_criteria": {
+          "label": "Bitirme ölçütleri",
+          "help": "Test bitmeden önce nelerin sağlanmış olması gerektiği.",
+          "example": "Öncelik 1 ve 2 olan tüm senaryolar geçti; açık kritik kusur yok."
+        },
+        "risks": {
+          "label": "Test riskleri",
+          "help": "Testi durdurabilecek veya zayıflatabilecek şeyler ve bunlarla nasıl başa çıkacağınız.",
+          "columns": {
+            "risk": "Risk",
+            "mitigation": "Önlem"
+          },
+          "example": "Sağlayıcının deneme ortamı çalışmıyor | Kaydedilmiş yanıtları yeniden oynatmaya hazır tutmak"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "copy": {
+        "button": "Başka bir özellikten test senaryosu kopyala",
+        "title": "Test senaryolarını kopyala",
+        "intro": "Bu projenin bir test stratejisini seçin. Test senaryoları sizinkilerin arkasına yeni satırlar olarak eklenir: kaydedildiğinde yeni numara alırlar; hikâyelerini ve ölçütlerini yeniden seçersiniz.",
+        "none": "Bu projede henüz test senaryosu olan başka bir test stratejisi yok.",
+        "cases": "Test senaryoları: {{count}}",
+        "copy": "Kopyala",
+        "cancel": "İptal",
+        "done": "Kopyalanan test senaryoları: {{count}}. Her birini bir hikâyeye ve ölçüte bağlayın."
+      },
+      "guide": {
+        "purpose": "Test stratejisi, onaylanmış bir özelliğin nasıl test edileceğini söyler ve hikâyelerinin kabul ölçütlerini kontrol eden test senaryolarını listeler.",
+        "writer": "QA mühendisi, onaylanmış bir özellik için yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner ve teknik lider onaylar.",
+        "tips": "Her kabul ölçütüne en az bir test senaryosu verin ve hikâyelerin en az yarısı için olumsuz senaryolar (nelerin reddedilmesi gerektiği) ekleyin.",
+        "next": "Strateji onaylandıktan sonra ekip, test senaryolarını en yüksek öncelikten başlayarak test ortamlarında çalıştırır."
+      }
+    },
+    "implementation": {
+      "title": "Geliştirme raporu",
+      "fields": {
+        "plan": {
+          "label": "Geliştirme planı",
+          "help": "Bu raporun konusu olan onaylanmış geliştirme planı. Bu planın hikâyesi geliştirildi."
+        },
+        "pull_requests": {
+          "label": "Pull request’ler",
+          "help": "Bu hikâyeyi hayata geçiren pull request’ler. GitHub’dan gelirler: hikâyeye, plana veya bu rapora bağlı olanlar önerilir; açık ve birleştirilmiş olanlar rapor başlatılırken doldurulur. Başka bir tane eklemek için önce “Kod” panelinden bağlayın. En az biri birleştirilmiş olmalıdır.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Not"
+          },
+          "example": "acme-bank/mobile-app#42 Kimlik yükleme (birleştirildi) | Ana değişiklik"
+        },
+        "branch": {
+          "label": "Dal",
+          "help": "Plana göre işin yapıldığı Git dalı.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Ne geliştirildi",
+          "help": "Kodun şimdi ne yaptığı, QA mühendisi ve Product Owner için birkaç cümleyle.",
+          "example": "Müşteriler kimliklerinin fotoğrafını çekebilir veya seçebilir; uygulama onu sıkıştırıp 10 saniye içinde yanıt veren kimlik hizmetine gönderir."
+        },
+        "open_tasks": {
+          "label": "Panoda bitmemiş görevler",
+          "help": "Denetimler, planın panoda “Closed” veya “Done” olmayan görevlerini listeler. Her birini burada açıklayın.",
+          "columns": {
+            "task": "Görev",
+            "reason": "Neden bitmedi"
+          },
+          "example": "TSK-04 | Product Owner ile anlaşılarak sonraki hikâyeye taşındı"
+        },
+        "deviations": {
+          "label": "Teknik belirtimden sapmalar",
+          "help": "Onaylanmış teknik belirtimin söylediğinden farklı yapılan her şey: bileşen, neyin neden değiştiği.",
+          "columns": {
+            "component": "Bileşen",
+            "change": "Ne değişti",
+            "reason": "Neden"
+          },
+          "example": "TS-0001/CMP-02 | Görüntüler sunucuda değil telefonda sıkıştırılıyor | Yavaş ağlarda daha hızlı yükleme"
+        },
+        "tests_added": {
+          "label": "Eklenen otomatik testler",
+          "help": "Bu hikâye için eklenen veya değiştirilen birim, entegrasyon ya da uçtan uca testler.",
+          "example": "Sıkıştırma ve yükleme uç noktası için birim testleri; olağan akış için bir uçtan uca test."
+        },
+        "coverage_report": {
+          "label": "Kapsam raporu",
+          "help": "Test kapsamı raporuna isteğe bağlı bir bağlantı.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Bitti tanımı (DoD)",
+          "help": "Plandan başlar. Karşılanan her maddeyi işaretleyin; işaretlenmeyen madde için aşağıda gerekçe gerekir."
+        },
+        "dod_exceptions": {
+          "label": "Bitti tanımının işaretlenmeyen maddeleri",
+          "help": "İşaretlenmeyen her madde için nedenini söyleyin.",
+          "columns": {
+            "item": "Öğe",
+            "reason": "Gerekçe"
+          },
+          "example": "Belgeler güncellendi | Kullanıcının göreceği değişiklik yok"
+        },
+        "known_issues": {
+          "label": "Bilinen sorunlar",
+          "help": "Ekibin bildiği ve sonra ele alacağı sorunlar ile etkileri.",
+          "columns": {
+            "issue": "Sorun",
+            "impact": "Etki",
+            "follow_up": "Sonraki adım"
+          },
+          "example": "Çok büyük fotoğraflar 15 saniye sürüyor | Düşük | US-0051 hikâyesi"
+        },
+        "release_notes_hint": {
+          "label": "Sürüm notları için",
+          "help": "Kullanıcının neyi fark edeceğine dair bir cümle.",
+          "example": "Artık uygulamada kimliğinizin fotoğrafını yükleyebilirsiniz."
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Geliştirme raporu, onaylanmış geliştirme planının nasıl hayata geçirildiğini söyler: pull request’leri, teknik belirtimden sapmalar, eklenen testler ve bitti tanımı.",
+        "writer": "Geliştirme planı onaylandıktan sonra geliştirici veya teknik lider yazar.",
+        "approver": "Varsayılan kurallara göre teknik lider, teknik lider yazdıysa çözüm mimarı onaylar.",
+        "tips": "Pull request’lerin burada önerilmesi için GitHub’da başlıklarına veya dal adına hikâyenin kodunu yazarak bağlayın. Bitmemiş her görevi ve bitti tanımının işaretlenmeyen her maddesini açıklayın.",
+        "next": "Rapor onaylandıktan sonra hikâye QA doğrulamasına hazırdır."
+      }
+    },
+    "qa_validation": {
+      "title": "QA doğrulaması",
+      "fields": {
+        "strategy": {
+          "label": "Test stratejisi",
+          "help": "Bu çalıştırmanın izlediği onaylanmış test stratejisi. Çalıştırma başladığında test senaryoları aşağıda görünür."
+        },
+        "environment": {
+          "label": "Ortam",
+          "help": "Test senaryolarının çalıştırıldığı yer."
+        },
+        "build": {
+          "label": "Test edilen derleme veya sürüm",
+          "help": "Herkesin tam olarak neyin test edildiğini bulabilmesi için etiket, sürüm numarası veya commit.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Test sonuçları",
+          "help": "Stratejinin her test senaryosu için bir satır: geçti, kaldı, engellendi veya çalıştırılmadı; kanıta bağlantısıyla. Otomatik senaryoların sonuçları bir JUnit XML raporundan içe aktarılabilir. Kalan bir senaryo için kusur gerekir.",
+          "columns": {
+            "case": "Test senaryosu",
+            "result": "Sonuç",
+            "evidence": "Kanıt",
+            "notes": "Notlar"
+          },
+          "example": "TC-03 Süresi dolmuş kimlik | Kaldı | https://ci.example.com/run/88 | Kimlik kabul edildi"
+        },
+        "defects": {
+          "label": "Kusurlar",
+          "help": "Bir kabul ölçütünün söylediği gibi çalışmayan şeyler. Numaralar (DEF-01, DEF-02…) kaydedildiğinde verilir ve asla değişmez.",
+          "columns": {
+            "id": "No",
+            "title": "Kusur",
+            "severity": "Önem derecesi",
+            "case": "Test senaryosu",
+            "status": "Durum",
+            "board_link": "Panoda"
+          },
+          "example": "DEF-01 | Süresi dolmuş kimlik kabul ediliyor | Önemli | TC-03 | Açık"
+        },
+        "non_functional": {
+          "label": "İşlevsel olmayan sonuçlar",
+          "help": "Stratejideki ölçütler, ölçülen değer ve hedefe ulaşılıp ulaşılmadığı.",
+          "columns": {
+            "measure": "Ölçüt",
+            "measured": "Ölçülen",
+            "met": "Hedefe ulaşıldı"
+          },
+          "example": "TS-0001: Kimlik doğrulama yanıt süresi (10 sn altı) | 6,2 sn | Evet"
+        },
+        "exit_criteria_met": {
+          "label": "Bitirme ölçütleri sağlandı",
+          "help": "Test stratejisinin bitirme ölçütleri sağlandığında işaretleyin."
+        },
+        "exit_criteria": {
+          "label": "Bitirme ölçütlerine ilişkin notlar",
+          "help": "Bu çalıştırmanın stratejinin her bitirme ölçütünü nasıl sağladığı.",
+          "example": "Tüm zorunlu senaryolar geçti; küçük bir kusuru Product Owner kabul etti."
+        },
+        "recommendation": {
+          "label": "Öneri",
+          "help": "Özelliğin yayına girip giremeyeceği. Kritik veya önemli bir kusur açıkken “Hazır” seçilemez."
+        },
+        "summary": {
+          "label": "Özet",
+          "help": "Product Owner için: ne test edildi, ne bulundu ve ne kaldı.",
+          "example": "38 test senaryosunun 36’sı geçti. DEF-01, rc.2’de düzeltildi ve yeniden test edildi; DEF-02 küçük ve kabul edildi."
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "QA doğrulaması, özelliğin onaylanmış test stratejisinin bir çalıştırmasını kaydeder: her test senaryosunun sonucu, bulunan kusurlar ve özelliğin hazır olup olmadığı.",
+        "writer": "Özelliğin hikâyelerinden birinin onaylanmış geliştirme raporu olduğunda QA mühendisi yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner veya sponsor onaylar.",
+        "tips": "Otomatik senaryoların sonuçlarını CI’nizin JUnit XML raporundan içe aktarın. Kalan her senaryo için bir kusur kaydedin. Başka bir ortam veya derleme için yeni bir çalıştırma başlatın.",
+        "next": "Bir çalıştırma “Hazır” önerisiyle onaylandığında özellik bir yayına girebilir."
+      },
+      "tools": {
+        "import": "JUnit XML içe aktar",
+        "imported": "Doldurulan test senaryoları: {{cases}}, okunan testler: {{tests}}.",
+        "importFailed": "Bu dosya JUnit XML raporu olarak okunamadı.",
+        "unmatched": "Stratejinin hiçbir test senaryosunu adıyla belirtmeyen testler: {{count}}",
+        "raiseIntro": "Kusuru olmayan kalan test senaryoları:",
+        "raiseLabel": "Kusur kaydet",
+        "raise": "{{case}} için kusur kaydet"
+      }
+    },
+    "acceptance_release": {
+      "title": "Kabul ve yayın",
+      "fields": {
+        "version": {
+          "label": "Yayın adı veya sürümü",
+          "help": "Ekibin ve kullanıcıların bu yayına ne ad vereceği.",
+          "example": "Mobil onboarding 1.0"
+        },
+        "features": {
+          "label": "Bu yayındaki özellikler",
+          "help": "Yalnızca son QA doğrulaması onaylanmış özellikler sunulur."
+        },
+        "acceptance": {
+          "label": "Kabul",
+          "help": "Her özellik için bir satır: kabul edildi veya edilmedi, notlarıyla. Kabul edilmeyen özellik yayından çıkmalıdır. Product Owner yayını onayladığında kimin kabul ettiği kaydedilir.",
+          "columns": {
+            "feature": "Özellik",
+            "accepted": "Kabul edildi",
+            "notes": "Notlar"
+          },
+          "example": "FE-0001 Kimlik doğrulama | Evet | 12 Ocak gösteriminde kabul edildi"
+        },
+        "known_issues": {
+          "label": "Bilinen sorunlar",
+          "help": "Özelliklerin QA doğrulamalarında kabul edilen kusurlar; her biri kullanıcılar ve destek için bir geçici çözümle.",
+          "columns": {
+            "defect": "Kusur",
+            "workaround": "Geçici çözüm"
+          },
+          "example": "QA-0001/DEF-02 Sonuç sayfasında yazım hatası | Gerekmez; 1.0.1’de düzeltildi"
+        },
+        "release_notes": {
+          "label": "Sürüm notları",
+          "help": "Kullanıcılar için ne değiştiği, onların sözcükleriyle.",
+          "example": "Artık kimliğinizi yükleyerek telefonunuzdan hesap açabilirsiniz."
+        },
+        "planned_at": {
+          "label": "Planlanan tarih",
+          "help": "Canlıya geçiş günü."
+        },
+        "planned_window": {
+          "label": "Zaman aralığı",
+          "help": "O günün hangi saatinde, saat dilimiyle.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Hedef ortam",
+          "help": "Yayının nereye gideceği."
+        },
+        "deployment_steps": {
+          "label": "Canlıya geçiş planı",
+          "help": "Sırayla adımlar ve her birini kimin yapacağı.",
+          "example": "1. Birleştirmeleri durdurmak (Tom). 2. 1.0.0 etiketini işlem hattıyla dağıtmak (Dana). 3. Hızlı deneme (Quinn)."
+        },
+        "rollback": {
+          "label": "Geri alma planı",
+          "help": "Yayın başarısız olursa nasıl geri dönüleceği ve buna kimin karar vereceği.",
+          "example": "0.9.4 etiketini işlem hattıyla yeniden dağıtmak; sürüm yöneticisi 30 dakika içinde karar verir."
+        },
+        "communication": {
+          "label": "Kime haber verilecek",
+          "help": "Bilmesi gereken kişiler, nasıl ve ne zaman.",
+          "columns": {
+            "audience": "Kime",
+            "channel": "Kanal",
+            "when": "Ne zaman"
+          },
+          "example": "Şube çalışanları | E-posta | Bir gün önce"
+        },
+        "checklist": {
+          "label": "Canlıya geçiş kontrol listesi",
+          "help": "Şirketinizin canlıya geçiş kontrol listesindeki her maddeyi işaretleyin veya neden yapılmadığını aşağıda açıklayın."
+        },
+        "checklist_exceptions": {
+          "label": "Yapılmayan kontrol listesi maddeleri",
+          "help": "İşaretlenmeyen madde için gerekçe gerekir.",
+          "columns": {
+            "item": "Madde",
+            "reason": "Gerekçe"
+          },
+          "example": "Veri yedeği | Bu yayında veri değişmiyor"
+        },
+        "attachments": {
+          "label": "Ekler",
+          "help": "Dosya yükleyin veya başka yerlerdeki belgelere bağlantı ekleyin."
+        }
+      },
+      "guide": {
+        "purpose": "Yayın, hazır özellikleri bir araya getirir, kabullerini kaydeder ve canlıya geçişi geri dönüş yoluyla birlikte planlar.",
+        "writer": "Sürüm yöneticisi veya Product Owner yazar.",
+        "approver": "Varsayılan kurallara göre Product Owner ve sponsor onaylar.",
+        "tips": "Yalnızca test çalıştırmaları onaylanmış özellikleri seçin. Kabul edilen her kusuru geçici çözümüyle listeleyin. Geri alma planını dağıtım planından önce yazın.",
+        "next": "Yayın onaylandıktan sonra belgeleri GitHub’a gider ve içerdiği öğeler o yayında yayınlandı olarak işaretlenir."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "critical": "Kritik"
+    },
+    "benefit_type": {
+      "revenue": "Gelir",
+      "cost_saving": "Maliyet tasarrufu",
+      "risk_compliance": "Risk veya uyumluluk",
+      "customer_experience": "Müşteri deneyimi",
+      "employee_efficiency": "Çalışan verimliliği",
+      "other": "Diğer"
+    },
+    "priority": {
+      "1": "1 Kritik",
+      "2": "2 Yüksek",
+      "3": "3 Orta",
+      "4": "4 Düşük"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Zorunlu",
+      "should": "Önemli",
+      "could": "İsteğe bağlı"
+    },
+    "actor_kind": {
+      "internal": "İç",
+      "external": "Dış"
+    },
+    "nfr_category": {
+      "performance": "Performans",
+      "security": "Güvenlik",
+      "privacy": "Gizlilik",
+      "availability": "Çalışırlık",
+      "accessibility": "Erişilebilirlik",
+      "usability": "Kullanılabilirlik",
+      "other": "Diğer"
+    },
+    "question_state": {
+      "open": "Açık",
+      "closed": "Kapalı"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Ekran taslağı",
+      "mockup": "Maket",
+      "prototype": "Prototip",
+      "other": "Diğer"
+    },
+    "screen_size": {
+      "phone": "Telefon",
+      "tablet": "Tablet",
+      "desktop": "Bilgisayar"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 AA düzeyi",
+      "wcag22_aaa": "WCAG 2.2 AAA düzeyi",
+      "other": "Diğer (notlarda belirtin)"
+    },
+    "interface_direction": {
+      "in": "Gelen (sunulan)",
+      "out": "Giden (çağrılan)"
+    },
+    "risk_impact": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek"
+    },
+    "task_kind": {
+      "development": "Geliştirme",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Belgeleme"
+    },
+    "test_level": {
+      "unit": "Birim",
+      "integration": "Entegrasyon",
+      "end_to_end": "Uçtan uca",
+      "performance": "Performans",
+      "security": "Güvenlik",
+      "accessibility": "Erişilebilirlik",
+      "user_acceptance": "Kullanıcı kabulü"
+    },
+    "test_case_kind": {
+      "functional": "İşlevsel",
+      "negative": "Olumsuz",
+      "edge": "Sınır durumu"
+    },
+    "test_result": {
+      "passed": "Geçti",
+      "failed": "Kaldı",
+      "blocked": "Engellendi",
+      "not_run": "Çalıştırılmadı"
+    },
+    "defect_severity": {
+      "critical": "Kritik",
+      "major": "Önemli",
+      "minor": "Küçük"
+    },
+    "defect_status": {
+      "open": "Açık",
+      "fixed": "Düzeltildi",
+      "accepted": "Kabul edildi"
+    },
+    "qa_recommendation": {
+      "ready": "Hazır",
+      "ready_with_known_issues": "Bilinen sorunlarla hazır",
+      "not_ready": "Hazır değil"
+    }
+  },
+  "lists": {
+    "title": "Şirket listeleri",
+    "intro": "Formlarınızda kullanılan listeler. Değişiklikler taslaklar için geçerlidir; gönderilen ve onaylanan sürümler yazıldıkları listeyi korur.",
+    "strategic_goals": {
+      "name": "Stratejik hedefler",
+      "help": "Epikler bu hedeflerden en az birine bağlanır.",
+      "empty": "Henüz hedef yok. Şirketin hedeflerini ekleyin."
+    },
+    "definition_of_ready": {
+      "name": "Hazır tanımı (DoR)",
+      "help": "Bir kullanıcı hikâyesinin iş başlamadan önce geçtiği kontrol listesi.",
+      "clear_user_benefit": "Hikâyenin net bir kullanıcısı ve faydası var",
+      "testable_criteria": "Kabul ölçütleri test edilebilir",
+      "dependencies_known": "Bağımlılıklar biliniyor",
+      "design_ready": "Tasarım ekli veya gerekmiyor",
+      "estimated": "Ekip tahminini yaptı",
+      "fits_sprint": "Bir sprinte sığıyor"
+    },
+    "entry": "Madde",
+    "add": "Madde ekle",
+    "remove": "Kaldır",
+    "moveUp": "Yukarı taşı",
+    "saved": "Liste kaydedildi.",
+    "definition_of_done": {
+      "name": "Bitti tanımı (DoD)",
+      "help": "Bir hikâyenin işinin bitmiş sayılması için neleri karşılaması gerektiği. Geliştirme planları bu listenin maddelerini işaretler.",
+      "code_reviewed": "Kodu başka bir geliştirici gözden geçirdi",
+      "unit_tests_pass": "Birim testleri yazıldı ve geçti",
+      "acceptance_met": "Kabul ölçütleri karşılandı",
+      "docs_updated": "Belgeler güncellendi",
+      "deployed_test": "Bir test ortamına dağıtıldı"
+    },
+    "environments": {
+      "name": "Ortamlar",
+      "help": "İşin canlıya kadar dağıtıldığı yerler. Geliştirme planları, test çalıştırmaları ve yayınlar bu listeyi kullanır.",
+      "dev": "Geliştirme",
+      "test": "Test",
+      "staging": "Hazırlık",
+      "production": "Canlı"
+    },
+    "branchPattern": {
+      "name": "Dal adı kalıbı",
+      "help": "Bir dal adı bu kalıba uymadığında geliştirme planları uyarır. Hikâyenin kodunun geleceği yere {code}, küçük harfle ve tireyle birleştirilmiş sözcüklerin geleceği yere * yazın.",
+      "label": "Kalıp",
+      "example": "Örnek: {{example}}",
+      "invalid": "Harf, rakam, / _ . - ile {code} ve * parçalarını kullanın; en fazla 100 karakter."
+    },
+    "go_live_checklist": {
+      "name": "Canlıya geçiş kontrol listesi",
+      "help": "Bir yayın canlıya geçmeden önce yapılması gerekenler. Yayın formları bu listenin maddelerini işaretler.",
+      "notes_ready": "Sürüm notları yazıldı ve gözden geçirildi",
+      "rollback_tested": "Geri alma planı denendi",
+      "backup_done": "Veri yedeği alındı",
+      "monitoring_ready": "İzleme ve uyarılar hazır",
+      "support_informed": "Destek ekibi bilgilendirildi"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Bu alan formda yok.",
+    "WRONG_TYPE": "Bu değerin biçimi doğru değil.",
+    "TOO_LONG": "Metin çok uzun.",
+    "TOO_MANY": "Çok fazla madde var.",
+    "NOT_A_CHOICE": "Seçeneklerden birini seçin.",
+    "NOT_A_MEMBER": "Projenin bir üyesini seçin.",
+    "NOT_A_DATE": "Gerçek bir tarih girin.",
+    "OUT_OF_RANGE": "Bu sayı izin verilen aralığın dışında.",
+    "NOT_A_WHOLE_NUMBER": "Tam sayı girin.",
+    "NOT_LINKABLE": "Projenin bir öğesini seçin.",
+    "NOT_A_LINK": "https:// ile başlayan bir web adresi girin",
+    "ROLE_CANNOT_OWN": "Bu kişinin rolleri, bu tür bir öğenin sahibi olmasına izin vermiyor."
+  },
+  "items": {
+    "title": "Öğeler",
+    "none": "Henüz öğe yok.",
+    "titleField": "Başlık",
+    "titleHint": "İlk taslağı kaydetmek için yalnızca bu gerekir",
+    "create": "Oluştur",
+    "code": "Kimlik",
+    "stage": "Tür",
+    "status": "Durum",
+    "owner": "Sahip",
+    "updated": "Son değişiklik",
+    "back": "Projeye dön",
+    "header": {
+      "title": "Başlık",
+      "owner": "Sahip",
+      "contributors": "Katkıda bulunanlar",
+      "contributorsHint": "Taslağı düzenleyebilen kişiler",
+      "contentLanguage": "İçeriğin dili",
+      "tags": "Etiketler",
+      "tagsHint": "Her etiketten sonra Enter’a basın",
+      "version": "Sürüm {{number}}"
+    },
+    "save": "Taslağı kaydet",
+    "saved": "Taslak kaydedildi.",
+    "readOnly": "Bu öğeyi okuyabilir ama değiştiremezsiniz.",
+    "required": "Göndermek için zorunlu",
+    "addRow": "Satır ekle",
+    "removeRow": "Satırı kaldır",
+    "addEntry": "Ekle",
+    "linkLabel": "Görünen ad",
+    "linkUrl": "Bağlantı",
+    "choose": "Yok",
+    "yes": "Evet",
+    "no": "Hayır",
+    "statuses": {
+      "not_started": "Başlamadı",
+      "draft": "Taslak",
+      "in_review": "Gözden geçiriliyor",
+      "changes_requested": "Değişiklik istendi",
+      "approved": "Onaylandı",
+      "rejected": "Reddedildi",
+      "superseded": "Yerini yenisi aldı"
+    },
+    "stages": {
+      "business_request": "İş ihtiyacı",
+      "epic": "Epik",
+      "feature": "Özellik",
+      "functional_spec": "İşlevsel belirtim",
+      "user_story": "Kullanıcı hikâyesi",
+      "ux_ui_design": "UX/UI tasarımı",
+      "technical_spec": "Teknik belirtim",
+      "development_preparation": "Geliştirmeye hazırlık",
+      "test_strategy": "Test stratejisi ve test senaryoları",
+      "implementation": "Geliştirme",
+      "qa_validation": "QA doğrulaması",
+      "acceptance_release": "Kabul ve yayın"
+    },
+    "autosave": {
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi: {{time}}",
+      "failed": "Kaydedilemedi. Birkaç saniye içinde yeniden denenecek…",
+      "unsaved": "Henüz kaydedilmedi"
+    },
+    "conflict": "{{name}} bu taslağı kaydetti: {{time}}. Değişikliklerini görmek için yeniden yükleyin; o zamandan beri yazdıklarınız kaydedilmedi.",
+    "conflictSomeone": "Bu taslağı başka biri kaydetti: {{time}}. Değişikliklerini görmek için yeniden yükleyin; o zamandan beri yazdıklarınız kaydedilmedi.",
+    "upload": "Dosya yükle",
+    "uploading": "{{name}} yükleniyor…",
+    "uploadHint": "En fazla 25 MB. Dosyalar, herhangi biri açmadan önce kötü amaçlı yazılımlara karşı taranır.",
+    "open": "Aç",
+    "scan": {
+      "pending": "Kötü amaçlı yazılım taranıyor",
+      "clean": "Tarandı",
+      "malicious": "Engellendi: kötü amaçlı yazılım bulundu",
+      "failed": "Taranamadı"
+    },
+    "check": {
+      "run": "Kontrol et",
+      "hint": "Göndermenin yaptığı denetimleri çalıştır",
+      "running": "Kontrol ediliyor…",
+      "passed": "Sorun bulunamadı. Öğe gönderilmeye hazır.",
+      "errors": "Göndermeden önce düzeltilecekler: {{count}}",
+      "warnings": "Dikkate alınacaklar: {{count}} (göndermeyi engellemez)",
+      "close": "Kapat",
+      "stale": "Taslak bu denetimden sonra değişti. Listeyi güncellemek için yeniden kontrol edin.",
+      "failed": "Denetimler çalıştırılamadı. Yeniden deneyin.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Yorum (isteğe bağlı)",
+      "reason": "Gerekçe",
+      "submit": {
+        "button": "Gönder",
+        "title": "Gözden geçirmeye gönder",
+        "text": "Önce denetimler çalışır. Gönderildikten sonra sürüm, gözden geçirme sırasında kilitlenir.",
+        "confirm": "Gönder",
+        "anyway": "Yine de gönder"
+      },
+      "withdraw": {
+        "button": "Geri çek",
+        "title": "Gözden geçirmeden geri çek",
+        "text": "Sürüm, değiştirilebilmesi için yeniden taslak olur. Hazır olduğunda yeniden gönderin.",
+        "confirm": "Geri çek"
+      },
+      "reopen": {
+        "button": "Yeniden aç",
+        "title": "Öğeyi yeniden aç",
+        "text": "Onaylanmış sürümden yeni bir taslak başlar. Yenisi onaylanana kadar onaylanmış sürüm geçerli kalır.",
+        "confirm": "Yeniden aç"
+      },
+      "block": {
+        "button": "Engellendi olarak işaretle",
+        "title": "Engellendi olarak işaretle",
+        "text": "Projedeki herkesin görmesi için bu öğeyi neyin engellediğini yazın.",
+        "confirm": "Engellendi olarak işaretle"
+      },
+      "approve": {
+        "button": "Onayla",
+        "title": "Bu sürümü onayla",
+        "text": "Onayınız bu sürüme kaydedilir. Her adımda yeterli onay olduğunda öğe onaylanmış olur.",
+        "confirm": "Onayla"
+      },
+      "request_changes": {
+        "button": "Değişiklik iste",
+        "title": "Değişiklik iste",
+        "text": "Öğe yazarlarına geri döner. Neyin değişmesi gerektiğini yazın; bir sonraki göndermeden sonra tüm adımlar yeniden gözden geçirir.",
+        "confirm": "Değişiklik iste"
+      },
+      "reject": {
+        "button": "Reddet",
+        "title": "Bu öğeyi reddet",
+        "text": "Ret kesindir: öğe yeniden gönderilemez. Nedenini yazın.",
+        "confirm": "Reddet"
+      }
+    },
+    "blocked": {
+      "flag": "Engellendi",
+      "reason": "Engellendi: {{reason}}",
+      "clear": "Engeli kaldır"
+    },
+    "versions": {
+      "title": "Sürümler",
+      "compare": "Sürümleri karşılaştır",
+      "compareTitle": "Sürümleri karşılaştır",
+      "back": "Öğeye dön",
+      "from": "Eski sürüm",
+      "to": "Yeni sürüm",
+      "onlyChanged": "Yalnızca değişen alanlar",
+      "changed": "Değişti",
+      "changedCount": "Değişen alanlar: {{count}}"
+    },
+    "history": {
+      "title": "Geçmiş",
+      "none": "Henüz durum değişikliği yok.",
+      "someone": "Biri",
+      "submitted": "{{name}} sürüm {{number}} için gönderim yaptı",
+      "withdrawn": "{{name}} sürüm {{number}} için gözden geçirmeyi geri çekti",
+      "approved": "{{name}} sürüm {{number}} için onay verdi",
+      "changes_requested": "{{name}} sürüm {{number}} için değişiklik istedi",
+      "rejected": "{{name}} sürüm {{number}} için ret verdi",
+      "reopened": "{{name}} öğeyi sürüm {{number}} olarak yeniden açtı",
+      "superseded": "Sürüm {{number}} yerini daha yeni bir onaylanmış sürüme bıraktı",
+      "blocked": "{{name}} öğeyi engellendi olarak işaretledi",
+      "unblocked": "{{name}} engeli kaldırdı"
+    },
+    "newMenu": "Yeni öğe",
+    "newStage": {
+      "business_request": "Yeni iş ihtiyacı",
+      "epic": "Yeni epik",
+      "feature": "Yeni özellik",
+      "functional_spec": "Yeni işlevsel belirtim",
+      "user_story": "Yeni kullanıcı hikâyesi",
+      "ux_ui_design": "Yeni UX/UI tasarımı",
+      "technical_spec": "Yeni teknik belirtim",
+      "development_preparation": "Yeni geliştirme planı",
+      "test_strategy": "Yeni test stratejisi",
+      "implementation": "Yeni geliştirme raporu",
+      "qa_validation": "Yeni QA doğrulaması",
+      "acceptance_release": "Yeni yayın"
+    },
+    "start": {
+      "label": "Bu öğeden başlat",
+      "epic": "Bu ihtiyaçtan yeni epik",
+      "feature": "Bu epikten yeni özellik",
+      "functional_spec": "Bu özellik için yeni belirtim",
+      "user_story": "Bu özellik için yeni kullanıcı hikâyesi",
+      "ux_ui_design": "Bu özellik için yeni UX/UI tasarımı",
+      "technical_spec": "Bu özellik için yeni teknik belirtim",
+      "development_preparation": "Bu hikâye için yeni geliştirme planı",
+      "test_strategy": "Bu özellik için yeni test stratejisi",
+      "implementation": "Bu plan için yeni geliştirme raporu",
+      "qa_validation": "Bu strateji için yeni test çalıştırması"
+    },
+    "derived": {
+      "gone": "(artık kullanılamıyor)",
+      "other": "Veya başka bir tane girin",
+      "others": "Başka, listede olmayan",
+      "none": {
+        "epic_capabilities": "Yeteneklerini görmek için önce onaylanmış bir üst epik seçin.",
+        "spec_requirements": "Üst özelliği henüz onaylanmış bir belirtim kapsamıyor.",
+        "spec_use_cases": "Üst özelliğin onaylanmış belirtimlerinde henüz kullanım durumu yok.",
+        "spec_actors": "Üst özelliği henüz onaylanmış bir belirtim kapsamıyor.",
+        "spec_rules": "Üst özelliği henüz onaylanmış bir belirtim kapsamıyor.",
+        "feature_stories": "Onaylanmış kullanıcı hikâyelerini görmek için önce onaylanmış özelliği seçin."
+      }
+    },
+    "statement": "Rolüm: {{persona}}. İsteğim: {{need}}. Amacım: {{benefit}}.",
+    "statementEmpty": "Hikâyeyi görmek için “Rolüm”, “İsteğim” ve “Amacım” alanlarını doldurun.",
+    "linkCheck": {
+      "column": "Bağlantı kontrol ediliyor",
+      "check": "Bağlantıyı kontrol et",
+      "checking": "Kontrol ediliyor…",
+      "ok": "Yanıt verdi",
+      "reasons": {
+        "NOT_HTTPS": "https bağlantısı değil",
+        "PRIVATE_ADDRESS": "Herkese açık bir adres değil",
+        "NOT_FOUND": "Adres bulunamadı",
+        "TIMEOUT": "5 saniye içinde yanıt yok",
+        "NO_ANSWER": "Yanıt yok",
+        "HTTP": "{{status}} hatasıyla yanıt verdi"
+      }
+    },
+    "releasedIn": "Yayınlandığı sürüm"
+  },
+  "checks": {
+    "required": "Zorunlu: göndermeden önce doldurun.",
+    "business_request": {
+      "problem_too_short": "Gözden geçirenlerin ekler olmadan anlaması için sorunu en az 50 karakterle anlatın.",
+      "business_owner_inactive": "İş tarafı sorumlusu artık projenin etkin bir üyesi değil. Başka birini seçin.",
+      "no_measurable_outcome": "Başarı ölçüsü listelenmemiş ve beklenen sonuçta sayı yok. Gözden geçirenler başarının nasıl ölçüleceğini sorabilir.",
+      "date_soon": "Beklenen tarihe 30 günden az var."
+    },
+    "epic": {
+      "source_not_approved": "Her kaynak iş ihtiyacı onaylanmış olmalıdır.",
+      "sponsor_is_owner": "Bu epiğin sahibi sponsor. Varsayılan olarak epiği sponsor onayladığı için kendi işini onaylamış olur.",
+      "measure_without_date": "Bir başarı ölçüsünün tarihi yok.",
+      "too_many_capabilities": "10’dan fazla yetenek var. Bu genellikle epiğin bölünmesi gerektiği anlamına gelir."
+    },
+    "feature": {
+      "parent_not_approved": "Üst epik onaylanmış olmalıdır.",
+      "blocking_question_open": "Engelleyen bir soru hâlâ açık. Önce yanıtlayın veya kapatın.",
+      "no_business_analyst": "İş analisti belirtilmemiş. Belirtimi birinin yazması gerekir.",
+      "size_xl": "Özelliğin boyutu XL. Bu genellikle bölünmesi gerektiği anlamına gelir."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Kapsanan her özellik onaylanmış olmalıdır.",
+      "unknown_actor": "Bir izin, Aktörler tablosunda olmayan bir aktörü belirtiyor.",
+      "blocking_question_open": "Engelleyen bir soru hâlâ açık. Önce yanıtlayın veya kapatın.",
+      "personal_data_no_privacy": "Kişisel veri var ama gizlilik gereksinimi yok. Gözden geçirenler bunu sorabilir.",
+      "requirement_without_source": "Bir gereksinimin kaynağı yok.",
+      "use_case_unknown_actor": "Bir kullanım durumu, Aktörler tablosunda olmayan bir aktörü belirtiyor.",
+      "use_case_incomplete": "Bir kullanım durumunda hedef, aktör, adımlar veya sonuç eksik."
+    },
+    "user_story": {
+      "parent_not_approved": "Üst özellik onaylanmış olmalıdır.",
+      "requirement_not_in_spec": "Bir gereksinim artık üst özelliğin onaylanmış belirtimlerinde yok. Yeniden seçin.",
+      "criterion_incomplete": "Bir kabul ölçütünde Diyelim ki, Olduğunda ve O zaman bölümlerinin üçü birden değil, yalnızca bir kısmı var.",
+      "not_ready": "Hazır tanımının maddelerinin hepsi işaretlenmemiş.",
+      "too_many_criteria": "8’den fazla kabul ölçütü var. Bu genellikle hikâyenin bölünmesi gerektiği anlamına gelir.",
+      "points_13": "13 puan tek bir hikâye için fazla. Bölmeyi düşünün.",
+      "use_case_not_in_spec": "Bir kullanım durumu artık üst özelliğin onaylanmış belirtimlerinde yok. Yeniden seçin."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Özellik onaylanmış olmalıdır.",
+      "story_not_in_feature": "Kapsanan bir hikâye, bu özelliğin onaylanmış bir kullanıcı hikâyesi değil.",
+      "story_without_screen": "Kapsanan bir hikâyenin ekranı yok. Her hikâyeye en az bir ekran verin.",
+      "screen_story_not_covered": "Bir ekran, kapsanan kullanıcı hikâyeleri arasında olmayan bir hikâyeyi gösteriyor.",
+      "link_not_https": "Bir tasarım bağlantısı https:// ile başlamıyor.",
+      "link_unreachable": "Bir tasarım bağlantısı son kontrolde yanıt vermedi. Gözden geçirenlerle paylaşıldığından emin olun.",
+      "screen_without_story": "Bir ekran hiçbir hikâyeyi göstermiyor."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Özellik onaylanmış olmalıdır.",
+      "spec_not_approved": "Özelliğin henüz onaylanmış işlevsel belirtimi yok; bu yüzden kapsanacak gereksinim yok.",
+      "requirement_without_component": "Bir işlevsel gereksinimi hiçbir bileşen kapsamıyor. Her gereksinime en az bir bileşen verin.",
+      "requirement_not_in_spec": "Bir bileşen, onaylanmış işlevsel belirtimde artık olmayan bir gereksinimi kapsıyor.",
+      "high_risk_no_mitigation": "Etkisi yüksek bir riskin önlemi yok.",
+      "blocking_question_open": "Engelleyen bir soru hâlâ açık. Önce yanıtlayın veya kapatın.",
+      "security_too_short": "Güvenlik bölümü 20 sözcükten kısa. Gözden geçirenler daha fazlasını isteyebilir.",
+      "interface_without_owner": "Bir arayüzün sahibi yok."
+    },
+    "development_preparation": {
+      "story_not_approved": "Kullanıcı hikâyesi onaylanmış olmalıdır.",
+      "tech_spec_not_approved": "Bu hikâyenin özelliğinin henüz onaylanmış teknik belirtimi yok; bu yüzden plan yapılacak bileşen yok.",
+      "task_estimate": "Bir görevin tahmini yok veya 40 saati aşıyor. Büyük görevleri bölün.",
+      "component_not_in_spec": "Bir görev, onaylanmış teknik belirtimde artık olmayan bir bileşen üzerinde çalışıyor.",
+      "done_unexplained": "Bitti tanımının bir maddesi ne işaretlenmiş ne de gerekçelendirilmiş.",
+      "blocking_question_open": "Engelleyen bir soru hâlâ açık. Önce yanıtlayın veya kapatın.",
+      "component_without_task": "Teknik belirtimin bir bileşeni için görev yok.",
+      "branch_pattern": "Dal adı şirketin kalıbına uymuyor."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Özellik onaylanmış olmalıdır.",
+      "no_approved_story": "Özelliğin henüz kabul ölçütleri olan onaylanmış bir kullanıcı hikâyesi yok; bu yüzden test edilecek bir şey yok.",
+      "criterion_without_case": "Onaylanmış bir hikâyenin bir kabul ölçütü için test senaryosu yok.",
+      "criterion_not_offered": "Bir test senaryosu, onaylanmış hikâyelerde artık olmayan bir ölçütü belirtiyor.",
+      "criterion_other_story": "Bir test senaryosu, kendi hikâyesi dışındaki bir hikâyenin ölçütünü belirtiyor.",
+      "case_incomplete": "Bir test senaryosunun adımları veya beklenen sonucu yok.",
+      "few_negative_cases": "Hikâyelerin yarısından azında olumsuz test senaryosu var.",
+      "target_untested": "Teknik belirtimin bir performans hedefi için işlevsel olmayan test yok."
+    },
+    "implementation": {
+      "plan_not_approved": "Geliştirme planı onaylanmış olmalıdır.",
+      "no_merged_pull_request": "Henüz birleştirilmiş bir pull request listelenmemiş.",
+      "pull_request_unlinked": "Bir pull request artık hikâyeye, plana veya rapora bağlı değil.",
+      "task_not_done": "Planın bir görevi panoda ne bitmiş ne de açıklanmış.",
+      "task_reason_missing": "Bitmemiş bir görev için gerekçe gerekir.",
+      "done_unexplained": "Bitti tanımının bir maddesi ne işaretlenmiş ne de gerekçelendirilmiş.",
+      "component_not_in_spec": "Bir sapma, onaylanmış teknik belirtimde artık olmayan bir bileşeni belirtiyor.",
+      "deviation_without_component": "Teknik belirtimden bir sapmada bileşen belirtilmemiş.",
+      "ci_not_passed": "Listelenen birleştirilmiş bir pull request’in CI’si başarısız, hâlâ çalışıyor veya bilinmiyor."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Test stratejisi onaylanmış olmalıdır.",
+      "case_missing": "Stratejinin bir test senaryosunun sonuçlarda satırı yok.",
+      "result_missing": "Bir test senaryosunun sonucu yok.",
+      "case_not_in_strategy": "Bir sonuç, onaylanmış stratejide artık olmayan bir test senaryosunu belirtiyor.",
+      "failed_without_defect": "Kalan bir test senaryosu için kusur yok.",
+      "defect_incomplete": "Bir kusurun başlığı, önem derecesi ve durumu olmalıdır.",
+      "ready_with_open_defect": "Kritik veya önemli bir kusur açık olmasına karşın öneri “Hazır”.",
+      "measure_missing": "Stratejinin işlevsel olmayan bir ölçütü için sonuç yok.",
+      "many_not_run": "Test senaryolarının %10’undan fazlası çalıştırılmadı.",
+      "target_missed": "İşlevsel olmayan bir hedefe ulaşılmadı."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Seçilen bir özelliğin son QA doğrulaması artık onaylanmış değil.",
+      "acceptance_missing": "Yayındaki bir özelliğin kabul satırı yok.",
+      "feature_not_accepted": "Bir özellik kabul edilmedi olarak işaretli ama hâlâ yayında.",
+      "feature_open_defect": "Yayındaki bir özelliğin açık kritik veya önemli kusuru var.",
+      "workaround_missing": "Bilinen bir sorun için kusur ve geçici çözüm gerekir.",
+      "checklist_unexplained": "Canlıya geçiş kontrol listesinin bir maddesi ne işaretlenmiş ne de açıklanmış.",
+      "accepted_defect_not_listed": "Bir özelliğin kabul edilen bir kusuru bilinen sorunlar arasında değil.",
+      "story_without_implementation": "Yayının özelliklerinden birinin onaylanmış bir hikâyesinde onaylanmış geliştirme raporu yok.",
+      "planned_soon": "Planlanan tarih bugün veya geçmişte."
+    }
+  },
+  "comments": {
+    "count": "Yorumlar: {{count}}, açık: {{open}}",
+    "add": "Yorum yap",
+    "addItem": "Öğenin tamamı için yorum yap",
+    "itemTitle": "Öğenin tamamına ilişkin yorumlar",
+    "none": "Henüz yorum yok.",
+    "reply": "Yanıtla",
+    "resolve": "Çözüldü olarak işaretle",
+    "reopen": "Yeniden aç",
+    "resolvedBy": "Çözen: {{name}}",
+    "hide": "Yorumları gizle",
+    "label": "Yorumunuz",
+    "replyLabel": "Yanıtınız",
+    "post": "Yayımla",
+    "mentionHint": "Bir iş arkadaşınızdan söz etmek için @ ve bir ad yazın; kendisine bildirim gider.",
+    "mentionList": "Söz edebileceğiniz kişiler",
+    "failed": "Yorum yayımlanamadı. Metniniz korundu; yeniden deneyin."
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "open": "Okunmamış bildirimler: {{count}}",
+    "readAll": "Tümünü okundu olarak işaretle",
+    "none": "Yeni bir şey yok.",
+    "mention": "{{name}} sizden söz etti: {{code}}",
+    "review_requested": "{{name}} onayınızı istiyor: {{code}}",
+    "review_invited": "{{name}} sizi gözden geçirmeye davet ediyor: {{code}}",
+    "review_reminder": "Hatırlatma: {{code}} onayınızı bekliyor",
+    "item_approved": "{{name}} onayladı: {{code}}",
+    "item_changes_requested": "{{name}} değişiklik istedi: {{code}}",
+    "item_rejected": "{{name}} reddetti: {{code}}",
+    "settingsLink": "E-posta ayarları",
+    "unread": "okunmadı",
+    "ado_edit": "{{code}}: {{tool}} aracında değişiklik",
+    "requirement_uncovered": "{{code}}: yeni bir gereksinim eksik",
+    "criterion_changed": "{{code}}: gözden geçirilecek test senaryoları",
+    "tool_approval_needed": "{{tool}} yeniden yetkilendirilmeli"
+  },
+  "approvals": {
+    "askedTitle": "Kimden onay istendi",
+    "wouldAskTitle": "Kimden onay istenecek",
+    "blocked": "Bu öğe henüz gönderilemez: onaylayabilecek kimse yok.",
+    "needed": "Gereken onay: {{count}}",
+    "after": "önceki adımdan sonra",
+    "parallel": "önceki adımla aynı anda",
+    "standIn": "vekil",
+    "nobody": "Henüz kimse",
+    "namedPerson": "Belirli bir kişi",
+    "ownWork": "Kimse kendi işini onaylamaz: öğenin sahibinden ve bu sürümü düzenleyen herkesten asla onay istenmez.",
+    "ask": "Doğru kişiyi projeye eklemesini {{names}} adlı kişilerden isteyin.",
+    "askAdmin": "Doğru kişiyi projeye eklemesini bir şirket yöneticisinden isteyin.",
+    "gapsTitle": "Bu projenin bazı öğeleri henüz onaylanamaz",
+    "gapsHint": "Bir proje yöneticisi bu rollere sahip kişiler ekleyebilir; bir şirket yöneticisi onay kurallarını değiştirebilir.",
+    "problems": {
+      "NOBODY": "Bu projede {{role}} rolüne sahip kimse yok.",
+      "NOBODYPerson": "Onay kurallarında belirtilen kişi bu projede değil.",
+      "ONLY_AUTHORS": "Bu projede {{role}} rolüne sahip herkes bu sürümü yazdı veya düzenledi ve uygun bir vekil yok.",
+      "ONLY_AUTHORSPerson": "Onay kurallarında belirtilen kişi bu sürümü yazdı veya düzenledi.",
+      "NOT_ENOUGH": "{{role}} rolünden gereken onay: {{needed}}, ancak onay verebilecek kişi sayısı: {{found}}.",
+      "NOT_ENOUGHPerson": "Gereken onay: {{needed}}, ancak onay verebilecek kişi sayısı: {{found}}."
+    }
+  },
+  "rulesEditor": {
+    "title": "Onay kuralları",
+    "intro": "Her öğe türünün onaylanmış sayılması için kimin onaylaması gerektiği. Değişiklikleriniz taslak olarak kaydedilir ve yayımladıktan sonraki ilk göndermeden itibaren geçerli olur. Zaten gözden geçirilen öğeler, gönderildikleri kuralları korur.",
+    "inForce": "Geçerli kurallar: sürüm {{version}}",
+    "draftBanner": "Yayımlanmamış değişiklikleriniz var (sürüm {{version}} taslağı). Yayımlayana kadar hiçbir şey geçerli olmaz.",
+    "publishNote": "Ne değişti ve neden",
+    "publishHint": "Geçmişte gösterilir, örneğin “Özellikleri artık sponsorlar da onaylıyor”.",
+    "publish": "Yayımla",
+    "discard": "Değişiklikleri sil",
+    "published": "Artık sürüm {{version}} geçerli.",
+    "discarded": "Yayımlanmamış değişiklikler silindi.",
+    "saved": "Taslağa kaydedildi. Geçerli olması için yayımlayın.",
+    "resetDone": "{{stage}}: taslakta varsayılana döndürüldü. Geçerli olması için yayımlayın.",
+    "stage": "Aşama",
+    "rule": "Kural",
+    "showing": "Taslak gösteriliyor",
+    "default": "Varsayılan",
+    "customised": "Özelleştirilmiş",
+    "edit": "Düzenle",
+    "reset": "Varsayılana döndür",
+    "locked": {
+      "title": "Sabit kurallar",
+      "hint": "Her şirket için platforma yerleşiktir. Kapatılamaz.",
+      "ownWork": "Kimse kendi işini onaylamaz: öğenin sahibinden ve gözden geçirilen sürümü düzenleyen herkesten asla onay istenmez ve bu kişiler gereken sayıya dahil edilmez.",
+      "oneApprover": "Her aşamanın en az bir onaylayanı olmalıdır ve her adım en az bir kişiden onay ister."
+    },
+    "editor": {
+      "title": "Düzenle: {{stage}}",
+      "step": "Adım {{n}}",
+      "kind": "Kim",
+      "kindRole": "Bir rol",
+      "kindPerson": "Belirli bir kişi",
+      "role": "Rol",
+      "person": "Kişi",
+      "howMany": "Kaç kişi",
+      "atLeast": "En az belirli bir sayıda kişi",
+      "everyone": "Bu role sahip herkes",
+      "count": "Onay sayısı",
+      "order": "Sıra",
+      "parallel": "Önceki adımla aynı anda",
+      "after": "Önceki adım onaylandıktan sonra",
+      "standIn": "Öğeyi onlar yazdıysa vekil",
+      "standInNone": "Yok",
+      "standInRole": "Rol: {{role}}",
+      "moveUp": "Adımı yukarı taşı",
+      "moveDown": "Adımı aşağı taşı",
+      "remove": "Adımı kaldır",
+      "addStep": "Adım ekle",
+      "reasonToReject": "Reddetmek için gerekçe gerekir",
+      "reasonForChanges": "Değişiklik istemek için gerekçe gerekir",
+      "reasonToApprove": "Onaylamak için gerekçe gerekir",
+      "reviewDays": "Hatırlatmadan önce gözden geçirme için iş günü",
+      "preview": "Sade sözcüklerle",
+      "save": "Taslağa kaydet",
+      "needOne": "Her aşamada en az bir adım olmalıdır."
+    },
+    "try": {
+      "title": "Deneyin",
+      "hint": "Yayımlamadan önce kimden, hangi sırayla onay isteneceğini görmek için bir proje ve yazar seçin.",
+      "project": "Proje",
+      "author": "Yazar",
+      "rules": "Kurallar",
+      "rulesDraft": "Taslak",
+      "rulesPublished": "Geçerli kurallar",
+      "run": "Dene",
+      "result": "Sürüm {{version}}, proje: {{project}}, yazar: {{author}}",
+      "standIn": "vekil",
+      "first": "Önce",
+      "parallel": "Aynı anda",
+      "after": "Sonra",
+      "ok": "Onaylanabilir",
+      "cannot": "Bu projede onaylanamaz"
+    },
+    "history": {
+      "title": "Geçmiş",
+      "version": "Sürüm {{version}}",
+      "by": "Yayımlandı: {{date}}, {{name}}",
+      "byUnknown": "Yayımlandı: {{date}}",
+      "changed": "Değişen: {{stages}}",
+      "first": "İlk sürüm"
+    },
+    "sentence": {
+      "first": "{{stage}}: onaylayan {{who}}.",
+      "parallel": "Aynı anda: {{who}}.",
+      "after": "Sonra: {{who}}.",
+      "standIn": "Yazan onlarsa yerlerine {{standIn}} onaylar.",
+      "count": "{{role}} rolünden {{count}} kişi",
+      "everyone": "{{role}} rolüne sahip herkes",
+      "someone": "şirketten ayrılan biri",
+      "none": "{{stage}}: onaylayan yok."
+    },
+    "missing": "Yeni",
+    "missingBanner": "Yeni aşamaların henüz onay kuralı yok: {{stages}}. Düzenlemeye başlayın; taslakta varsayılan kuralları alırlar. Kullanmak için ardından taslağı yayımlayın.",
+    "startDraft": "Düzenlemeye başla"
+  },
+  "reviews": {
+    "title": "Gözden geçirmeler",
+    "yourTurn": "Kararınız bekleniyor.",
+    "dueBy": "Son tarih: {{date}}",
+    "overdue": "Gecikti: {{date}}",
+    "round": "Sürüm {{version}}, gönderim {{round}}, onay kuralları sürüm {{rules}}",
+    "step": "Adım {{n}}",
+    "progress": "Onaylar: {{approved}} / {{needed}}",
+    "statuses": {
+      "waiting": "Önceki adımı bekliyor",
+      "pending": "İstendi",
+      "approved": "Onaylandı",
+      "changes_requested": "Değişiklik istedi",
+      "rejected": "Reddedildi",
+      "not_needed": "Gerekmiyor",
+      "cancelled": "Geri çekildi"
+    },
+    "reviewersTitle": "Davet edilen gözden geçirenler",
+    "reviewersHint": "Sahibin geri bildirim istediği iş arkadaşları. Yorum yaparlar ama onaylamazlar.",
+    "noReviewers": "Kimse davet edilmedi.",
+    "invitedBy": "davet eden: {{name}}",
+    "invite": "Gözden geçiren davet et",
+    "inviteButton": "Davet et",
+    "mineTitle": "Gözden geçirmemi bekleyenler",
+    "asApprover": "onaylanacak",
+    "asReviewer": "yorumlanacak"
+  },
+  "emailSettings": {
+    "title": "E-posta bildirimleri",
+    "intro": "{{company}} bildirimlerinden hangilerinin e-postayla da geleceğini seçin. Bildirimler menüsünde onları her zaman görürsünüz.",
+    "saved": "Kaydedildi.",
+    "kinds": {
+      "review_requested": "Biri sizden bir öğeyi onaylamanızı istiyor",
+      "review_reminder": "Bir gözden geçirme geciktiğinde hatırlatma",
+      "review_invited": "Biri sizi bir öğeyi gözden geçirmeye davet ediyor",
+      "item_approved": "Yazdığınız bir öğe onaylanıyor",
+      "item_changes_requested": "Biri yazdığınız bir öğede değişiklik istiyor",
+      "item_rejected": "Yazdığınız bir öğe reddediliyor",
+      "mention": "Biri bir yorumda sizden söz ediyor",
+      "ado_edit": "Sahibi olduğunuz bir öğe proje aracında değiştiriliyor",
+      "requirement_uncovered": "Yeni onaylanmış bir gereksinim, sahibi olduğunuz veya işlevsel belirtiminize dayanan teknik belirtimde kapsanmıyor",
+      "criterion_changed": "Bir kullanıcı hikâyesi, sahibi olduğunuz stratejinin test senaryolarının kontrol ettiği bir kabul ölçütünü değiştiriyor",
+      "tool_approval_needed": "Proje aracının yeniden yetkilendirilmesi gerekiyor (şirket yöneticileri)"
+    }
+  },
+  "records": {
+    "title": "Riskler, bağımlılıklar ve kararlar",
+    "intro": "Projede paylaşılır: buraya kaydettikleriniz, bundan türeyen öğelerde de görünür.",
+    "none": "Henüz bağlı bir şey yok.",
+    "inheritedTitle": "Üst öğelerden",
+    "via": "Kaynak: {{codes}}",
+    "kinds": {
+      "risk": "Risk",
+      "dependency": "Bağımlılık",
+      "decision": "Karar"
+    },
+    "add": {
+      "risk": "Risk ekle",
+      "dependency": "Bağımlılık ekle",
+      "decision": "Karar kaydet"
+    },
+    "linkExisting": "Var olanı bağla",
+    "chooseExisting": "Projenin bir kaydını seçin",
+    "link": "Bağla",
+    "unlink": "Bağı kaldır",
+    "edit": "Düzenle",
+    "close": "Kapat",
+    "reopen": "Yeniden aç",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "statuses": {
+      "open": "Açık",
+      "closed": "Kapalı"
+    },
+    "levels": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek"
+    },
+    "fields": {
+      "title": "Başlık",
+      "description": "Açıklama",
+      "owner": "Sahip",
+      "likelihood": "Olasılık",
+      "impact": "Etki",
+      "mitigation": "Önlem",
+      "dueDate": {
+        "dependency": "Gereken tarih",
+        "decision": "Karar tarihi",
+        "risk": "Yeniden gözden geçirme tarihi"
+      }
+    },
+    "riskLine": "Olasılık: {{likelihood}}, etki: {{impact}}",
+    "owner": "Sahip: {{name}}",
+    "due": {
+      "dependency": "Gereken tarih: {{date}}",
+      "decision": "Karar tarihi: {{date}}",
+      "risk": "Yeniden gözden geçirme: {{date}}"
+    },
+    "loadFailed": "Riskler, bağımlılıklar ve kararlar yüklenemedi.",
+    "mitigationLine": "Önlem: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "İş ihtiyacı",
+    "epic": "Epik",
+    "feature": "Özellik",
+    "functional_spec": "İşlevsel belirtim",
+    "user_story": "Kullanıcı hikâyeleri",
+    "ux_ui_design": "UX/UI tasarımı",
+    "technical_spec": "Teknik belirtim",
+    "development_preparation": "Geliştirmeye hazırlık",
+    "test_strategy": "Test stratejisi ve test senaryoları",
+    "implementation": "Geliştirme",
+    "qa_validation": "QA doğrulaması",
+    "acceptance_release": "Kabul ve yayın"
+  },
+  "dashboard": {
+    "title": "Proje ne durumda",
+    "totals": {
+      "items": "Öğeler",
+      "inReview": "Gözden geçiriliyor",
+      "approved": "Onaylandı",
+      "blocked": "Engellendi",
+      "overdueReviews": "Geciken gözden geçirmeler",
+      "syncFailures": "Eşitleme hataları",
+      "featuresReleased": "Yayınlanan özellikler",
+      "featuresInNoRelease": "Yayını olmayan özellikler",
+      "inTool": "{{tool}} aracında"
+    },
+    "navigator": {
+      "title": "12 aşama",
+      "later": "Sonraki bir yayın",
+      "none": "Henüz yok",
+      "approved": "Onaylanan: {{approved}} / {{total}}",
+      "filledIn": "Doldurulan: {{count}} / {{total}}",
+      "open": "Devam eden: {{count}}",
+      "blocked": "Engellenen: {{count}}",
+      "done": "Bu aşama tamamlandı"
+    },
+    "blocked": {
+      "title": "Engellendi",
+      "reason": "Gerekçe: {{reason}}",
+      "none": "Engellenen bir şey yok."
+    },
+    "overdue": {
+      "title": "Geciken gözden geçirmeler",
+      "line": "{{name}}, son tarih: {{date}}",
+      "none": "Geciken gözden geçirme yok."
+    },
+    "recent": {
+      "title": "Son değişiklikler",
+      "none": "Henüz değişiklik yok."
+    },
+    "board": "{{tool}} panosunda",
+    "connections": {
+      "title": "Bağlı araçlar",
+      "github": "GitHub",
+      "disconnected": "bağlı değil",
+      "lastRead": "Pano okundu: {{when}}",
+      "published": "Yayımlanan belgeler: {{count}}",
+      "toMerge": "Birleştirilecek pull request: {{count}}",
+      "code": "Kod: açık pull request {{open}}, birleştirilen {{merged}}, dal {{branches}}",
+      "sync": "Eşitleme durumu",
+      "failed": "Başarısız eşitleme: {{count}}. Nedenini görün",
+      "healthy": "Tüm eşitlemeler çalışıyor.",
+      "waiting": "Bekleyen: {{count}}",
+      "lastOk": "Son başarılı: {{when}}",
+      "file": "GitHub dosyası",
+      "toolItems": "{{tool}} aracındaki öğeler: {{count}}"
+    },
+    "withoutDesign": {
+      "title": "Onaylanmış UX/UI tasarımı olmayan onaylanmış hikâyeler ({{count}})",
+      "feature": "Özellik {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Hiçbir test senaryosunun kontrol etmediği kabul ölçütleri ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Hiçbir bileşenin kapsamadığı onaylanmış gereksinimler ({{count}})"
+    },
+    "openDefects": {
+      "title": "Açık kusurlar ({{count}})",
+      "counts": "Kritik: {{critical}}, önemli: {{major}}, küçük: {{minor}}"
+    },
+    "releases": {
+      "title": "Yayınlar",
+      "items": "Öğe: {{count}}, onay: {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Onaylanmış geliştirme raporu olmayan onaylanmış hikâyeler ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Son çalıştırmada sonucu olmayan test senaryoları ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Henüz hiçbir yayında olmayan onaylanmış özellikler ({{count}})"
+    }
+  },
+  "work": {
+    "title": "İşlerim",
+    "intro": "Bu şirketteki taslaklarınız, sizi bekleyen gözden geçirmeler ve sizden söz edenler. En acil olanlar üsttedir.",
+    "none": "Sizi bekleyen bir şey yok. İyi iş.",
+    "counts": "Gözden geçirme: {{reviews}}, taslak: {{drafts}}, sizden söz eden: {{mentions}}",
+    "types": {
+      "approve": "Onaylanacak",
+      "review": "Gözden geçirilecek",
+      "draft": "Taslak",
+      "rework": "Değişiklik istendi",
+      "mention": "Sizden söz edildi"
+    },
+    "mentionedBy": "{{name}} sizden söz etti",
+    "dueBy": "son tarih: {{date}}",
+    "overdue": "gecikti: {{date}}"
+  },
+  "search": {
+    "title": "Ara",
+    "words": "Başlıktan sözcükler veya bir kod",
+    "wordsHint": "Örneğin “onboarding” veya “FE-0003”",
+    "project": "Proje",
+    "type": "Tür",
+    "status": "Durum",
+    "owner": "Sahip",
+    "ownerHint": "Başka kişiler seçmek için bir proje seçin",
+    "anyone": "Herkes",
+    "me": "Ben",
+    "tag": "Etiket",
+    "blocked": "Yalnızca engellenenler",
+    "all": "Herhangi biri",
+    "go": "Ara",
+    "clear": "Temizle",
+    "count": "Bulunan öğe: {{count}}",
+    "pages": "Sonuç sayfaları",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "pageOf": "Sayfa {{page}} / {{pages}}",
+    "pageSize": "Bu sayfada"
+  },
+  "trace": {
+    "title": "İzlenebilirlik",
+    "up": "Nereden geldi",
+    "down": "Ondan neler çıktı",
+    "noUp": "Üstünde bir şey yok: zincir bu öğeyle başlıyor.",
+    "noDown": "Altında henüz bir şey yok.",
+    "uncovered": {
+      "title": "Kullanıcı hikâyesi olmayan gereksinimler: {{count}}",
+      "hint": "Her biri için bir hikâye yazın veya artık gerekmiyorsa gereksinimi kaldırın."
+    },
+    "uncoveredUseCases": {
+      "title": "Kullanıcı hikâyesi olmayan kullanım durumları: {{count}}",
+      "hint": "Her biri için bir hikâye yazın veya artık gerekmiyorsa kullanım durumunu kaldırın."
+    },
+    "links": {
+      "title": "Diğer bağlar",
+      "none": "Başka bağ yok.",
+      "start": "Bağ ekle",
+      "type": "Bağlantı",
+      "item": "Öğe",
+      "add": "Ekle",
+      "remove": "Kaldır"
+    },
+    "types": {
+      "relates_to": {
+        "out": "İlişkili olduğu",
+        "in": "İlişkili olduğu"
+      },
+      "depends_on": {
+        "out": "Bağımlı olduğu",
+        "in": "Buna ihtiyaç duyan"
+      },
+      "duplicates": {
+        "out": "Yinelediği",
+        "in": "Bunu yineleyen"
+      },
+      "replaces": {
+        "out": "Yerini aldığı",
+        "in": "Yerini alan"
+      }
+    },
+    "code": {
+      "title": "Kod",
+      "none": "Bu öğeye bağlı kod yok.",
+      "pull": "PR #{{number}}",
+      "branch": "Dal"
+    },
+    "designs": {
+      "title": "Ekranlar ve tasarım dosyaları",
+      "none": "Bu hikâyeyi henüz hiçbir UX/UI tasarımı kapsamıyor.",
+      "noScreen": "Bu hikâyeyi henüz hiçbir ekran göstermiyor.",
+      "file": "Tasarım dosyası"
+    },
+    "withoutDesign": {
+      "title": "Onaylanmış UX/UI tasarımı olmayan onaylanmış hikâyeler: {{count}}",
+      "hint": "Bir UX/UI tasarımcısı özellikten bir tasarım başlatıp bunları kapsayabilir."
+    },
+    "coverage": {
+      "title": "Gereksinim kapsamı",
+      "requirement": "Gereksinim",
+      "components": "Bunları kapsayan bileşenler",
+      "none": "Bileşen yok"
+    },
+    "notCovered": {
+      "title": "Hiçbir bileşenin kapsamadığı onaylanmış gereksinimler: {{count}}",
+      "hint": "Bir bileşen ekleyin veya gereksinimleri var olan birine atayın, ardından yeni bir sürüm gönderin."
+    },
+    "testCoverage": {
+      "title": "Test kapsamı",
+      "criterion": "Kabul ölçütü",
+      "cases": "Bunları kontrol eden test senaryoları",
+      "none": "Test senaryosu yok",
+      "toReview": "gözden geçirilecek",
+      "dropped": "artık onaylanmış hikâyede yok"
+    },
+    "casesToReview": {
+      "title": "Gözden geçirilecek test senaryoları: {{count}}",
+      "hint": "Bir hikâyenin onaylanmış sürümü, bu test senaryolarının kontrol ettiği ölçütü değiştirdi veya kaldırdı. Bunları güncelleyin, ardından stratejinin yeni bir sürümünü gönderin."
+    },
+    "parts": {
+      "screens": "ekran: {{count}}",
+      "components": "bileşen: {{count}}",
+      "tasks": "görev: {{count}}",
+      "test_cases": "test senaryosu: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Hiçbir test senaryosunun kontrol etmediği kabul ölçütleri: {{count}}",
+      "hint": "Özelliğin test stratejisinde bunlar için test senaryoları ekleyin."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Hiçbir bileşenin kapsamadığı onaylanmış gereksinimler: {{count}}",
+      "hint": "Bunları özelliğin teknik belirtimindeki bir bileşenle kapsayın."
+    },
+    "implementations": {
+      "title": "Geliştirme",
+      "plan": "kaynak: {{code}}",
+      "noPull": "Henüz listelenen pull request yok.",
+      "none": "Bu hikâye için henüz geliştirme raporu yok."
+    },
+    "openDefects": {
+      "title": "Açık kusurlar ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Onaylanmış geliştirme raporu olmayan onaylanmış hikâyeler: {{count}}",
+      "hint": "Bir geliştirici, işi hikâyenin onaylanmış geliştirme planından kaydeder."
+    },
+    "casesWithoutResult": {
+      "title": "Son çalıştırmada sonucu olmayan test senaryoları: {{count}}",
+      "hint": "QA ekibi sonuçlarını test çalıştırmasında doldurur."
+    },
+    "inNoRelease": "Bu özellik henüz onaylanmış hiçbir yayında yok."
+  },
+  "exports": {
+    "button": "Dışa aktar",
+    "titleItem": "{{code}} öğesini Markdown olarak dışa aktar",
+    "titleStage": "Aşamanın tamamını Markdown olarak dışa aktar",
+    "intro": "Dosya; projeyi, öğeyi, sürümü, dili, tarihi ve onay durumunu belirtir. Her dışa aktarma saklanır ve aynı hâliyle yeniden indirilebilir.",
+    "stage": "Aşama",
+    "language": "Belgenin dili",
+    "languageAuto": "Otomatik",
+    "languageProject": "Projenin dili ({{language}})",
+    "languageHint": "Otomatik: önce projenin dili, sonra sizin diliniz, sonra şirketin dili, sonra İngilizce.",
+    "approvedOnly": "Yalnızca onaylanmış sürümler",
+    "download": "Dışa aktar ve indir",
+    "working": "Dışa aktarılıyor…",
+    "earlier": "Önceki dışa aktarmalar",
+    "none": "Henüz dışa aktarma yok.",
+    "again": "Yeniden indir",
+    "template": "şablon {{version}}"
+  },
+  "help": {
+    "title": "Yardım",
+    "nav": "Yardım",
+    "intro": "Platform nasıl çalışır, her aşama ne ister ve kim ne yapar. Her form ayrıca her alanın yanında yardım ve yazı yazdığınız alanlar için örnek gösterir.",
+    "lifecycleTitle": "On iki aşama",
+    "lifecycle": "İş; iş ihtiyacından epiğe, özelliklerine, işlevsel belirtimlerine ve ardından kullanıcı hikâyelerine ilerler. Daha sonra her özellik bir UX/UI tasarımı, teknik belirtim ve test stratejisi, her kullanıcı hikâyesi de bir geliştirme planı alır. Onaylanan her plan bir geliştirme raporu alır; onaylanan her test stratejisinin çalıştırmaları (QA doğrulaması) olur ve çalıştırmaları onaylanan özellikler bir yayında birlikte canlıya geçer. Her öğenin kendi formu, sürümleri, gözden geçirmeleri ve onayı vardır. Bir öğe yalnızca onaylanmış bir üst öğeden türeyebilir.",
+    "guideTitle": "Kılavuz: {{stage}}",
+    "purpose": "Nedir",
+    "writer": "Kim yazar",
+    "approver": "Kim onaylar",
+    "tips": "İpuçları",
+    "next": "Sonra ne olur",
+    "showGuide": "Aşama kılavuzunu göster",
+    "hideGuide": "Kılavuzu gizle",
+    "example": "Örnek",
+    "showExample": "Örnek göster",
+    "exampleFor": "{{field}} için örnek",
+    "rolesTitle": "Roller",
+    "statusesTitle": "Durumlar",
+    "statuses": {
+      "draft": "Yazılıyor. Yalnızca sahibi ve katkıda bulunanlar değiştirebilir.",
+      "in_review": "Gönderildi: onaylayanlar ve gözden geçirenler inceliyor. Değiştirilemez.",
+      "changes_requested": "Bir onaylayan değişiklik istedi. Sahibi düzeltip yeniden gönderir.",
+      "approved": "Üzerinde anlaşıldı ve kilitlendi. Yeni bir sürüm için yeniden açın.",
+      "rejected": "Kesin olarak geri çevrildi.",
+      "superseded": "Yerini daha yeni bir onaylanmış sürüme bırakan eski bir onaylanmış sürüm."
+    },
+    "faqTitle": "Sık sorulan sorular",
+    "faq": {
+      "q1": "Sayfayı kapatırsam çalışmam kaybolur mu?",
+      "a1": "Hayır. Taslaklar, yazmayı bıraktıktan kısa süre sonra kendiliğinden kaydedilir; sayfada “Kaydedildi” görünür.",
+      "q2": "Kendi öğemi neden onaylayamıyorum?",
+      "a2": "Kimse yazdığı veya düzenlediği işi onaylamaz. Gerektiğinde platform bir vekilden onay ister.",
+      "q3": "Gönderirken neler kontrol edilir?",
+      "a3": "Zorunlu alanlar ve aşamanın denetimleri. Hatalar düzeltilmelidir; uyarılar “Yine de gönder” ile kabul edilebilir.",
+      "q4": "Zaten onaylanmış bir şeyi nasıl değiştiririm?",
+      "a4": "Sahibi yeniden açar. Yeni bir taslak başlar; onaylanmış sürüm yerinde kalır.",
+      "q5": "Fransızca yazıp İngilizce paylaşabilir miyim?",
+      "a5": "Her öğe yazıldığı dili hatırlar. Dışa aktarmalarda başlıklar seçilen dildedir; metnin kendisi çevrilmez.",
+      "q6": "Şirketimin verilerini kim görebilir?",
+      "a6": "Yalnızca şirketinizdeki kişiler, içinde oldukları projelerde. Platform desteği verileri yalnızca süreli ve salt okunur bir erişimle görebilir; bu erişim denetim kaydınıza yazılır."
+    },
+    "tools": {
+      "title": "Bağlı araçlar",
+      "intro": "Yapay zekâ yardımcısı, ekiplerin işlerini planladığı proje aracı ve belgeler ile kod için GitHub. Her birini şirket için bir şirket yöneticisi, proje için bir proje yöneticisi açar.",
+      "ai": {
+        "title": "Yapay zekâ yardımcısı",
+        "p1": "Yardımcı bir alan için metin önerir, yazdıklarınızı iyileştirir veya tamamlar, çevirir ve eksik, belirsiz ya da çelişkili olanı gösterir. Formu asla kendiliğinden değiştirmez: her öneriyi siz kabul eder, düzenler veya reddedersiniz.",
+        "p2": "Yalnızca sizin okuyabildiklerinizi okur: öğeyi, onaylanmış üst öğelerini ve projenin bilgi merkezini.",
+        "p3": "Her istek kaydedilir (kim, ne zaman, yönergelerin hangi sürümü, maliyet) ve şirketin aylık bir harcama sınırı vardır. Sınıra ulaşıldığında yardımcı, gelecek aya veya bir yönetici sınırı yükseltene kadar durur.",
+        "p4": "Bir yönetici yardımcıyı şirket veya tek bir proje için kapatabilir.",
+        "p5": "Örnek: bir özellik için kabul ölçütleri isteyin. Yardımcı “Diyelim ki müşterinin geçerli bir kimliği var, onu taradığında, o zaman alanlar doldurulur” önerir. Siz bunu korur, yeniden yazar veya reddedersiniz."
+      },
+      "projectTool": {
+        "title": "Proje araçları: ortak yönleri",
+        "p1": "Bir şirket Azure DevOps, Jira Cloud ve GitHub Issues bağlayabilir. Ardından her proje bunlardan birine gönderir. Kurulum: bir şirket yöneticisi aracı şirket ayarlarından bağlar, bir proje yöneticisi “Proje aracı” sayfasında seçer, ardından öğelerin orada nereye geleceğini belirtir.",
+        "p2": "Gönderilenler: onaylanmış epikler, özellikler ve kullanıcı hikâyeleri, onaylanmış geliştirme planlarının görevleri ve QA kusurları. Bir hikâyenin kaydı, kapsadığı gereksinimleri ve kullanım durumlarını da gösterir. Taslaklar asla gönderilmez.",
+        "p3": "Birkaç dakikada bir geri gelenler: durum, işin kime atandığı ve araçta varsa sprint ile iş yükü. Bunları öğede ve gösterge panelinde görürsünüz.",
+        "p4": "Biri onaylanmış metni araçta değiştirirse öğenin sahibi bir öneri alır: bunu onaylanacak yeni bir sürüm olarak kullanmak veya onaylanmış metni korumak; bu durumda metin yeniden gönderilir.",
+        "p5": "Proje eşlenmeden önce onaylanan öğeler kendiliğinden gönderilmez: bir proje yöneticisi önizler ve eşitleme durumu sayfasından gönderir. Ekibin zaten sahip olduğu bir kayıt, ikincisini oluşturmak yerine bir öğeye bağlanabilir.",
+        "p6": "Bir gönderim başarısız olursa eşitleme durumu sayfası nedenini ve nasıl düzeltileceğini söyler; proje yöneticilerinde “Yeniden dene” vardır. Araç meşgulse platform kendiliğinden yeniden dener.",
+        "p7": "Bir aracın bağlantısını kesmek veya başka bir araca geçmek orada hiçbir şeyi silmez: kayıtlar kalır ama artık güncellenmez."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Bağlama: bir şirket yöneticisi, şirket ayarlarında kuruluşun adresini ve platform için oluşturulan erişimi girer, ardından test eder. Gizli anahtar bir anahtar kasasında saklanır ve bir daha asla gösterilmez.",
+        "p2": "Eşleme: Azure DevOps projesini, alanını ve her aşama için iş öğesi türünü seçin. Agile ve Scrum süreçleri için bu zaten doldurulmuştur.",
+        "p3": "Onaylanmış bir öğe, üst öğesinin altında bir iş öğesi olur. Yeni bir onay aynı iş öğesini günceller. Plan görevleri hikâyenin altında Tasks, QA kusurları da Bugs olur.",
+        "p4": "Onaylanmış içeriğe platform karar verir (başlık, açıklama, kabul ölçütleri, öncelik). İşe Azure DevOps karar verir: panodaki durum, sprint, atanan kişi, iş yükü.",
+        "p5": "Kaldırdığınız bir görev veya kusur Azure DevOps’ta işaretlenir, asla silinmez.",
+        "p6": "Örnek: “Kimlik tarama” özelliği onaylanır ve 1234 numaralı iş öğesi olur. Ekip onu sprint 12’de Active durumuna taşır: öğenin sayfası Active, sprint 12 gösterir."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Bağlama: bir şirket yöneticisi şirket ayarlarında “Jira’yı bağla” düğmesine tıklar ve platformu Atlassian sayfasında yetkilendirir. Buraya parola yazılmaz. Bu amaçla oluşturulmuş bir Jira hesabı kullanın: platform Jira’da o hesabın yapabildiklerini yapabilir.",
+        "p2": "Eşleme: Jira projesini seçin. Bir özellik Jira’da Epic, bir kullanıcı hikâyesi de onun altında Story olur. Platformun epiği, özelliklerinde bir etiket ya da Jira’nızda Epic’in üstünde bir düzey varsa kendi kaydı olur.",
+        "p3": "Plan görevleri hikâyenin alt görevleri olur. QA kusurları, Jira hataları hikâyelerin yanına koyduğu için hikâyeye bağlı hatalar olur. Kabul ölçütleri açıklamadadır.",
+        "p4": "Jira, platformun dolduramayacağı bir alan isterse eşleme sayfası bunu söyler. Jira yöneticiniz alanı isteğe bağlı yapar veya ona varsayılan bir değer verir.",
+        "p5": "Jira yeniden yetkilendirme isterse şirket yöneticileri bildirim alır. Şirket ayarlarından yeniden yetkilendirin: bekleyenler ardından gönderilir.",
+        "p6": "Örnek: “Kimlik tarama” özelliği Jira’da MOB-12 Epic’i, “Kimliğimi yükleme” hikâyesi de onun altında MOB-13 Story’si olur. Ekip MOB-13’ü Done durumuna taşıdığında hikâye burada Done gösterir."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Bağlama: şirket önce GitHub’ı bağlar. Ardından GitHub kuruluşunun bir sahibi ek izinleri GitHub’da kabul eder ve bir şirket yöneticisi şirket ayarlarında “Kontrol et ve aç” düğmesine tıklar. Belgeleri yayımlamak bu olmadan da çalışır.",
+        "p2": "Eşleme: şirketin izin verdiği depolardan birini ve kullanıyorsanız bir proje panosunu seçin. Herkese açık bir deponun issue’larını internetteki herkes okuyabilir: özel bir depo kullanın.",
+        "p3": "Onaylanmış bir öğe, üst öğesinin alt issue’su olarak bağlanan bir issue olur. Kuruluşunuzun issue türünü veya tür yoksa bir etiketi alır. Öncelik ve kabul ölçütleri metindedir.",
+        "p4": "Plan görevleri ve QA kusurları, hikâyelerinin alt issue’larıdır. Plandan kaldırılan bir görev planlanmadı olarak kapatılır, asla silinmez.",
+        "p5": "Öğe panodaki durumu, pano yoksa “Açık” ve “Kapalı” gösterir. “Kod” paneli, issue’suna bağlı pull request’leri de gösterir.",
+        "p6": "Örnek: “Kimliğimi yükleme” hikâyesi panoda 57 numaralı issue olur. Bir geliştirici pull request’e “Closes #57” yazar: hikâyenin “Kod” panelinde görünür ve birleştirildiğinde issue kapanır."
+      },
+      "github": {
+        "title": "GitHub: belgeler ve kod",
+        "p1": "Onaylanan her sürüm, şirketin seçimine göre bir pull request ile veya doğrudan, projenin deposuna öğe başına bir Markdown dosyası olarak yazılır. Önceki sürümler Git geçmişinde kalır.",
+        "p2": "İsterseniz ana yapay zekâ yönergeleri ve kodlama araçları için dosyalar da yayımlanır (GitHub Copilot için).",
+        "p3": "Bir öğenin kodunu belirten dallar ve pull request’ler, örneğin feature/us-0012-sign-in, öğeye bağlanır. Öğe ve izlenebilirlik görünümü, her pull request’in açık, birleştirilmiş veya kapalı olduğunu gösterir.",
+        "p4": "Geliştiriciler bir pull request’i adresini yapıştırarak da bağlayabilir veya yanlış bir bağı kaldırabilir.",
+        "p5": "Örnek: bir geliştirici “FE-0001: card limits screen” pull request’ini açar. Birkaç dakika sonra FE-0001 onu açık olarak gösterir. Birleştirildikten sonra birleştirildi olarak gösterilir."
+      }
+    },
+    "link": "Yardım",
+    "linkLabel": "Yardım: {{topic}}"
+  },
+  "ai": {
+    "title": "Yapay zekâ yardımı",
+    "intro": "Yapay zekâ taslak, iyileştirme, denetim ve çeviri önerebilir. Öneriler her zaman yapay zekâ olarak işaretlenir ve neyin kalacağına yalnızca insanlar karar verir. Siz açana kadar yapay zekâ kapalıdır.",
+    "notConfigured": "Bu platform için henüz bir yapay zekâ sağlayıcısı ayarlanmadı; bu yüzden yapay zekâ kapalı kalıyor. Sağlayıcıyı platform ekibi ayarlar.",
+    "provider": "Sağlayıcı",
+    "region": "Verilerin işlendiği yer",
+    "dataTerms": "Veri koşulları",
+    "dataTermsLink": "Veri koşullarını oku (sürüm {{version}})",
+    "dataTermsVersion": "Sürüm {{version}}",
+    "status": "Durum",
+    "on": "Açık",
+    "off": "Kapalı",
+    "acceptedOn": "(veri koşulları sürüm {{version}}, kabul: {{date}})",
+    "termsChanged": "Sağlayıcının veri koşulları değişti. Yapay zekânın açık kalması için okuyup yeni sürümü kabul edin.",
+    "termsRead": "{{provider}} veri koşullarını (sürüm {{version}}) okudum ve biri yapay zekâ yardımı istediğinde öğelerimizin metninin bu sağlayıcıya gönderilmesini kabul ediyorum.",
+    "switchOn": "Yapay zekâyı aç",
+    "switchOff": "Yapay zekâyı kapat",
+    "switchedOn": "Yapay zekâ şirket için açık.",
+    "switchedOff": "Yapay zekâ şirket için kapalı.",
+    "test": "Bağlantıyı test et",
+    "testHint": "Test, şirket verisi içermeyen kısa bir kontrol iletisi gönderir.",
+    "testOk": "Yapay zekâ sağlayıcısı yanıt verdi.",
+    "testEmpty": "Yapay zekâ sağlayıcısı yanıt verdi ama işe yarar bir şey gelmedi. Platform ekibinden kurulumu kontrol etmesini isteyin.",
+    "projectSwitch": "Bu projede yapay zekâ yardımına izin ver",
+    "projectHintOn": "Yapay zekâ şirket için açık. Bu projede kapalı kalması için işareti kaldırın.",
+    "projectHintOff": "Yapay zekâ şirket için kapalı; bir şirket yöneticisi Ayarlar’dan açana kadar bu seçimin etkisi olmaz.",
+    "projectSaved": "Kaydedildi.",
+    "budgetTitle": "Aylık bütçe",
+    "budgetIntro": "Yapay zekâ, şirketin aylık sınırından düşer. %80’de kullanıcılar bir uyarı görür; %100’de yapay zekâ gelecek ayın 1’ine veya siz sınırı yükseltene kadar duraklatılır.",
+    "spent": "Bu ay: {{spent}} / {{limit}}",
+    "nearLimit": "Şirket bu ayki yapay zekâ bütçesinin %80’inden fazlasını kullandı.",
+    "paused": "Bu ayki yapay zekâ bütçesi doldu; bu yüzden yapay zekâ duraklatıldı. Şimdi devam etmek için sınırı yükseltin.",
+    "limit": "Aylık sınır",
+    "limitHint": "Avro olarak. 0, yapay zekâyı duraklatır.",
+    "limitInvalid": "0 veya daha yüksek bir tutar girin.",
+    "limitSaved": "Sınır kaydedildi.",
+    "reportLink": "Yapay zekâyı kimin ne için kullandığını görün",
+    "reportTitle": "Yapay zekâ kullanımı",
+    "backToSettings": "Şirket ayarları",
+    "month": "Ay",
+    "requests": "İstekler",
+    "cost": "Maliyet",
+    "tokens": "Token",
+    "noRequests": "Bu ay yapay zekâ isteği yok.",
+    "byPerson": "Kişiye göre",
+    "byProject": "Projeye göre",
+    "byPurpose": "Amaca göre",
+    "requestList": "İstekler",
+    "person": "Kişi",
+    "project": "Proje",
+    "item": "Öğe",
+    "purpose": "Amaç",
+    "prompt": "Yönerge",
+    "model": "Sağlayıcı ve model",
+    "when": "Ne zaman",
+    "outcome": "Sonuç",
+    "formerMember": "Eski üye",
+    "noProject": "Proje yok (şirket ayarları)",
+    "purposes": {
+      "connection_test": "Bağlantı testi",
+      "blind_test": "Sağlayıcıların kör testi",
+      "explain": "Bir aşamayı veya alanı açıklama",
+      "draft": "Taslak yazma",
+      "improve": "Metin iyileştirme",
+      "quality_review": "Kalite denetimi",
+      "complete": "Önerilen ölçütler ve sorular",
+      "compare_parent": "Üst öğeyle karşılaştırma",
+      "summarise_comments": "Yorumları özetleme",
+      "explain_checks": "Sonuçları açıklama",
+      "translate": "Çeviri",
+      "propose_test_cases": "Önerilen test senaryoları"
+    },
+    "outcomes": {
+      "ok": "Yanıtlandı",
+      "refused": "Sağlayıcı reddetti",
+      "truncated": "Durduruldu",
+      "failed": "Başarısız"
+    },
+    "style": {
+      "title": "Yazım stili",
+      "intro": "Yapay zekâ taslakları ve iyileştirmeleri bu stili izler. Sözlük terimleri tam yazdığınız gibi korunur.",
+      "tone": "Üslup",
+      "tones": {
+        "plain": "Sade ve doğrudan",
+        "formal": "Resmî",
+        "friendly": "Sıcak"
+      },
+      "detail": "Ayrıntı düzeyi",
+      "details": {
+        "brief": "Kısa",
+        "standard": "Normal",
+        "detailed": "Ayrıntılı"
+      },
+      "glossary": "Sözlük",
+      "glossaryHint": "Şirketinizin terimleri ve anlamları (en fazla 100).",
+      "term": "Terim",
+      "meaning": "Anlamı (isteğe bağlı)",
+      "addTerm": "Terim ekle",
+      "removeTerm": "{{term}} terimini kaldır",
+      "save": "Stili kaydet",
+      "saved": "Stil kaydedildi.",
+      "duplicate": "Her terim yalnızca bir kez listelenebilir.",
+      "noTerms": "Henüz terim yok.",
+      "translation": "Onaylanmış çeviri (isteğe bağlı)"
+    }
+  },
+  "aiHelp": {
+    "title": "Yapay zekâ yardımı",
+    "badge": "Yapay zekâ",
+    "intro": "Yapay zekâ önerir, siz karar verirsiniz. Bir öneriyi kabul edene kadar formda hiçbir şey değişmez; önce öneriyi düzenleyebilirsiniz.",
+    "working": "Çalışıyor…",
+    "close": "Kapat",
+    "paused": "Yapay zekâ yardımı duraklatıldı: bu ayki bütçe doldu. Bir şirket yöneticisi sınırı Ayarlar’dan yükseltebilir.",
+    "explain": {
+      "title": "Burada ne gerektiğini sorun",
+      "about": "Ne hakkında",
+      "wholeStage": "“{{stage}}” aşamasının tamamı",
+      "question": "Sorunuz (isteğe bağlı)",
+      "button": "Sor",
+      "source": "Bilgi merkezinin kılavuzundan"
+    },
+    "draft": {
+      "title": "Yapay zekâyla taslak yaz",
+      "what": "Ne için taslak yazılsın",
+      "allEmpty": "Tüm boş metin alanları ({{count}})",
+      "hint": "Yalnızca onaylanmış üst öğeleri ve şimdiye kadar yazdıklarınızı kullanır.",
+      "button": "Taslak yaz"
+    },
+    "improve": {
+      "title": "Metni iyileştir",
+      "field": "Alan",
+      "mode": "Nasıl olsun",
+      "noText": "Önce bir metin yazın",
+      "button": "İyileştir"
+    },
+    "modes": {
+      "clearer": "Daha anlaşılır",
+      "shorter": "Daha kısa",
+      "more_precise": "Daha ayrıntılı"
+    },
+    "suggestion": {
+      "label": "Yapay zekâ önerisi",
+      "draft": "Önerilen taslak",
+      "improve": "Önerilen yeni metin: {{mode}}",
+      "sources": "Kaynaklar:",
+      "ownText": "Kendi metniniz",
+      "check": "Yapay zekâ yazdı. Kullanmadan önce kaynaklarla karşılaştırın.",
+      "now": "Şimdi",
+      "suggested": "Öneri",
+      "empty": "Boş",
+      "edit": "Önerilen metin (düzenleyebilirsiniz)",
+      "editLines": "Her satırda bir madde (düzenleyebilirsiniz)",
+      "nothing": "Yapay zekâ malzemede önerecek bir şey bulamadı. Açık sorularına bakın.",
+      "openQuestions": "Yapay zekânın açık soruları",
+      "reject": "Reddet",
+      "again": "Yeniden sor",
+      "acceptSelected": "Seçilenleri kabul et ({{count}})",
+      "acceptAll": "Tümünü kabul et",
+      "accept": "Kabul et",
+      "complete": "Önerilen eklemeler",
+      "translate": "Çeviri: {{to}}",
+      "test_cases": "Önerilen test senaryoları"
+    },
+    "check": {
+      "title": "Yapay zekâyla kontrol et",
+      "review": "Kaliteyi kontrol et",
+      "complete": "Ölçüt ve soru öner",
+      "compare": "Üst öğeyle karşılaştır",
+      "summary": "Yorumları özetle"
+    },
+    "findings": {
+      "title": "Kaliteye ilişkin bulgular ({{count}})",
+      "none": "Yapay zekânın belirteceği bir şey yok.",
+      "wholeItem": "Öğenin tamamı",
+      "fix": "Düzeltme: {{fix}}",
+      "reason": "Neden kapatıyorsunuz?",
+      "confirm": "Kapat",
+      "dismiss": "Kapat…",
+      "kinds": {
+        "missing": "Eksik",
+        "vague": "Belirsiz",
+        "contradictory": "Çelişki",
+        "duplicate": "Yineleme",
+        "glossary": "Sözlük"
+      }
+    },
+    "compare": {
+      "title": "Onaylanmış üst öğelerle karşılaştırma",
+      "notCovered": "Üst öğede var, burada kapsanmıyor",
+      "notInParent": "Burada var, üst öğede yok",
+      "nothing": "Bir şey bulunamadı.",
+      "decide": "Farklar haklı olabilir: karar gözden geçirenindir."
+    },
+    "summary": {
+      "title": "Açık yorumların istedikleri ({{count}})",
+      "comment": "yorum {{n}}",
+      "unchanged": "Yorumların kendisi değişmez."
+    },
+    "plain": {
+      "button": "Sade sözcüklerle açıkla"
+    },
+    "translate": {
+      "title": "Çevir",
+      "into": "Şu dile çevir",
+      "hint": "Çeviriyi kullanmaya karar verene kadar özgün metin değişmez.",
+      "button": "Çevir",
+      "titleField": "Başlık",
+      "check": "Yapay zekâ çevirdi. Kullanmadan önce anlamını kontrol edin: öğenin tamamı dil değiştirir.",
+      "terms": "Onaylanmış çevirisi olmayan terimler: bir insan karar vermeli",
+      "use": "Çeviriyi kullan",
+      "newVersion": "Yeni taslak olarak kaydet",
+      "reopenComment": "Yapay zekâ çevirisini kaydetmek için yeniden açıldı.",
+      "notTranslated": "Bu alanlar kullanılamaz bir biçimde döndü ve özgün metinlerini koruyor; kendiniz çevirin veya yeniden sorun:"
+    },
+    "cases": {
+      "title": "Test senaryosu öner",
+      "story": "Ölçütlerden",
+      "allStories": "Özelliğin tüm onaylanmış hikâyeleri",
+      "hint": "Yapay zekâ, onaylanmış hikâyelerin kabul ölçütleri için test senaryoları yazar. Bir senaryoyu işaretleyip ekleyene kadar hiçbir şey eklenmez.",
+      "button": "Test senaryosu öner",
+      "pick": "Eklenecek test senaryolarını işaretleyin",
+      "priority": "öncelik {{n}}",
+      "expected": "Beklenen: {{text}}",
+      "add": "İşaretlenen test senaryolarını ekle ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Sürüm notları",
+      "hint": "Yapay zekâ bu notları, seçilen özelliklerin onaylanmış hikâyelerinden, geliştirme raporlarından ve test çalıştırmalarından yazar. Siz kabul edene kadar hiçbir şey değişmez.",
+      "button": "Sürüm notlarını yaz"
+    },
+    "runSummary": {
+      "button": "Bu test çalıştırmasını özetle",
+      "title": "Test çalıştırmasının özeti",
+      "failed": "Geçmeyenler",
+      "atRisk": "Risk altındaki hikâyeler",
+      "retest": "Yeniden test edilecekler",
+      "unchanged": "Özet hiçbir sonucu değiştirmez. Güvenmeden önce çalıştırmayla karşılaştırın."
+    }
+  },
+  "handoff": {
+    "button": "Devir paketi",
+    "title": "{{code}} için devir paketi",
+    "intro": "Bir kodlama aracısının veya kişinin başlangıç noktası olarak kullanabileceği; onaylanmış özet, bağlam, gereksinimler, veriler, kabul ölçütleri ve açık soruları içeren tek bir Markdown dosyası. Aracıyı her zaman bir insan başlatır; paket asla bir şey yayımlamaz, birleştirmez veya dağıtmaz.",
+    "fromVersion": "Onaylanmış sürüm {{number}} temel alınarak oluşturuldu. Sonraki taslaklar dahil değildir.",
+    "noApproved": "Bu öğenin henüz onaylanmış sürümü yok. Devir paketi yalnızca onaylanmış içerikten oluşturulur.",
+    "noMode": "Bu projedeki rolünüz devir paketi oluşturmanıza izin vermiyor. Rolleri bir şirket yöneticisi şirket ayarlarından seçer.",
+    "download": "Paketi indir",
+    "earlier": "Şimdiye kadar oluşturulan paketler",
+    "none": "Henüz yok.",
+    "modes": {
+      "export": "Yalnızca dışa aktarma",
+      "prepare": "Dal hazırla"
+    },
+    "prepare": {
+      "title": "Dal hazırla",
+      "hint": "Paketi projenin deposunda yeni bir dala koyar. Pull request açılmaz.",
+      "notReady": "Projenin bir GitHub deposu olduğunda kullanılabilir.",
+      "button": "Dal hazırla",
+      "done": "{{branch}} dalı {{repository}} deposunda oluşturuldu.",
+      "open": "GitHub’da aç"
+    },
+    "settings": {
+      "title": "Aracılara devir",
+      "intro": "Onaylanmış işi bir kodlama aracısına kimin devredebileceği, her yöntem için ayrı. Kişinin projede de bu role sahip olması gerekir.",
+      "exportHint": "Onaylanmış bir öğenin devir paketini indirmek.",
+      "prepareHint": "Paketi projenin GitHub deposunda yeni bir dala koymak.",
+      "separate": "Bunlar ayrı izinlerdir: hiçbiri yayımlamaya, birleştirmeye veya dağıtmaya izin vermez.",
+      "saved": "Devir rolleri kaydedildi."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Onaylanmış epikler, özellikler ve kullanıcı hikâyeleri ekiplerin panolarında görünsün diye şirketin Azure DevOps kuruluşunu bağlayın. Gizli anahtar şirketin anahtar kasasında saklanır ve bir daha asla gösterilmez.",
+      "status": {
+        "active": "Bağlı",
+        "disconnected": "Bağlantı kesildi"
+      },
+      "lastTestOk": "son test başarılı: {{when}}",
+      "lastTestFailed": "son test başarısız: {{when}}",
+      "notTested": "henüz test edilmedi",
+      "organizationUrl": "Kuruluş adresi",
+      "method": "Platform nasıl oturum açar",
+      "methods": {
+        "service_principal": "Microsoft Entra uygulaması (önerilen)",
+        "pat": "Kişisel erişim belirteci"
+      },
+      "methodHints": {
+        "service_principal": "Microsoft Entra kiracınızda, kuruluşa Basic erişimle kullanıcı olarak eklenmiş ve eşlenen projelerde iş öğesi oluşturma hakkı olan bir uygulama kaydı.",
+        "pat": "Yalnızca Entra uygulaması mümkün değilse: bu kuruluşla sınırlı, Work Items (okuma ve yazma) izinli bir belirteç. Microsoft belirteç kullanımını kısıtlıyor; bu yüzden Entra uygulamasına geçişi planlayın."
+      },
+      "entraTenantId": "Dizin (kiracı) kimliği",
+      "clientId": "Uygulama (istemci) kimliği",
+      "clientSecret": "İstemci gizli anahtarı",
+      "token": "Kişisel erişim belirteci",
+      "secretHint": "Bir anahtar kasasında saklanır; bir daha asla gösterilmez.",
+      "secretKept": "Kayıtlı bir gizli anahtar var. Korumak için boş bırakın.",
+      "save": "Bağlantıyı kaydet",
+      "test": "Bağlantıyı test et",
+      "testOk": "Bağlantı çalışıyor. Görünen projeler: {{count}}.",
+      "disconnect": "Bağlantıyı kes",
+      "saved": "Bağlantı kaydedildi. Oturum açmayı kontrol etmek için test edin.",
+      "disconnected": "Bağlantı kesildi. Gizli anahtar silindi; proje eşlemeleri korunuyor."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Öğeler {{tool}} aracında nereye gelir",
+      "intro": "Bu projenin onaylanmış epiklerinin, özelliklerinin ve kullanıcı hikâyelerinin {{tool}} aracında nereye geleceğini ve her değeri hangi alan ve önceliklerin tutacağını seçin.",
+      "notConnected": "Şirketiniz {{tool}} aracını henüz bağlamadı. Bunu bir şirket yöneticisi şirket ayarlarından yapar.",
+      "organization": "Adres: {{url}}",
+      "current": "Eşlenen proje: {{project}}.",
+      "area": "Alan yolu",
+      "process": "Süreç: {{name}}.",
+      "processHints": {
+        "agile": "Hazır Agile eşlemesiyle dolduruldu: hikâyeler User Stories olur.",
+        "scrum": "Hazır Scrum eşlemesiyle dolduruldu: hikâyeler Product Backlog Items olur.",
+        "custom": "Bu süreç özelleştirilmiş: kaydetmeden önce her türü ve her alanı kontrol edin."
+      },
+      "caption": "Her aşama için kayıt türü ve her değer için {{tool}} alanı",
+      "field": "Değer",
+      "owner": "Kim karar verir",
+      "notSynced": "Eşitlenmiyor",
+      "ownershipNote": "Her değere tek bir taraf karar verir. Platform, {{tool}} aracının karar verdiği bir değeri asla değiştirmez; platformun karar verdiği bir değer {{tool}} aracında değiştirilirse, bu onaylanacak yeni bir sürüm önerisi olarak geri gelir.",
+      "save": "Eşlemeyi kaydet",
+      "remove": "Eşlemeyi kaldır",
+      "saved": "Eşleme kaydedildi.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Bu kayıt türü projede yok.",
+        "FIELD_NOT_FOUND": "Bu kayıt türünde yok: eşitlenmeyecek.",
+        "FIELD_REQUIRED": "Eşitleme için gerekli.",
+        "FIELD_TWICE": "Zaten başka bir değer için kullanılıyor.",
+        "NOT_MAPPED": "Eşitlenmeyecek.",
+        "PRIORITY_NOT_FOUND": "Projenin önceliklerinden birini seçin.",
+        "AREA_NOT_FOUND": "Bu alan yolu projede yok.",
+        "WRONG_LEVEL": "Bu tür yanlış düzeyde: özellik epiğin bir düzey altında, hikâye özelliğin bir düzey altında, görev hikâyesinin bir düzey altında, kusur ise hikâye düzeyindedir.",
+        "FIELDS_UNFILLED": "Bu tür, platformun dolduramayacağı alanlar istiyor: {{names}}. {{tool}} yöneticinizden bunları isteğe bağlı yapmasını veya varsayılan bir değer vermesini isteyin ya da başka bir tür seçin.",
+        "BOARD_NOT_FOUND": "Bu pano kapalı veya artık yok. Başka birini seçin ya da hiçbirini seçmeyin."
+      },
+      "taskType": "Geliştirme planı görevlerinin dönüşeceği tür",
+      "noTasks": "Gönderme",
+      "taskTypeHint": "Bir geliştirme planı onaylandığında her görevi panoya, hikâyesinin altına gelir.",
+      "bugType": "QA kusurlarının dönüşeceği tür",
+      "noBugs": "Gönderme",
+      "bugTypeHint": "Bir QA doğrulaması kaydedildiğinde her kusuru, test senaryosunun hikâyesinin altında veya ona bağlı olarak panoya gelir.",
+      "noTool": "Bu projenin henüz bir aracı yok ve şirketiniz hiçbirini bağlamadı.",
+      "currentProcess": "Eşlenen proje: {{project}}, alan yolu: {{area}} ({{process}} süreci).",
+      "toolProject": "{{tool}} projesi",
+      "toolField": "{{tool}} alanı",
+      "gone": "{{name}} (projede yok)",
+      "priorities": "Öncelikler",
+      "prioritiesHint": "Platformun dört önceliğinden her birinin {{tool}} aracında hangi öncelik olacağı.",
+      "checking": "Eşleme kontrol ediliyor…",
+      "problemCount": "Kaydetmeden önce çözülecek sorunlar: {{count}}. Yukarıda işaretlendiler.",
+      "noProblems": "Sorun bulunamadı: kaydedebilirsiniz.",
+      "asLabel": "Özelliklerinde bir etiket",
+      "noType": "Bir kayıt türü seçin",
+      "inDescription": "Açıklamada",
+      "repository": "Depo",
+      "board": "Proje panosu (isteğe bağlı)",
+      "noBoard": "Pano yok",
+      "boardHint": "Bir pano seçerseniz kayıtlar ona da eklenir.",
+      "noBoards": "Kuruluşunuzun açık bir proje panosu yok. Bu, pano olmadan da çalışır.",
+      "boardsUnreadable": "Proje panoları okunamıyor: izin eksik veya bu kişisel bir hesap. Bu, pano olmadan da çalışır.",
+      "currentBoard": "Eşlenen proje: {{project}}, pano: {{board}}.",
+      "public": "Bu depo herkese açık: buraya gönderilen issue’ları internetteki herkes okuyabilir. Bilerek yapmıyorsanız özel bir depo seçin."
+    },
+    "owners": {
+      "platform": "Platform"
+    },
+    "fields": {
+      "title": "Başlık",
+      "description": "Açıklama",
+      "acceptance_criteria": "Kabul ölçütleri",
+      "priority": "Öncelik",
+      "business_value": "İş değeri",
+      "state": "Panodaki durum",
+      "sprint": "Sprint",
+      "assignee": "Atanan kişi",
+      "effort": "İş yükü",
+      "remaining_work": "Kalan iş"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "{{tool}} aracına gönderiliyor…",
+      "failed": "{{tool}} aracına gönderilmedi: eşitleme durumuna bakın"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Ekip panosunun söyledikleri. Bu bilgilere {{tool}} karar verir; yukarıdaki platform durumu onayla ilgilidir.",
+      "state": "Panodaki durum",
+      "sprint": "Sprint",
+      "assignee": "Atanan kişi",
+      "effort": "İş yükü",
+      "remaining": "Kalan iş",
+      "sent": "Gönderilen sürüm: {{version}}",
+      "read": "okundu: {{when}}",
+      "missing": "{{id}} kaydı artık {{tool}} aracında yok (silinmiş veya taşınmış).",
+      "notSent": "Henüz {{tool}} aracında değil: onaylandığında oraya gelir.",
+      "linkIntro": "İş {{tool}} aracında zaten başladı mı? İkinci bir kayıt oluşturmak yerine onun kaydını bağlayın. Onaylanmış içerik başlığının ve açıklamasının yerini alır; {{tool}} eski metni geçmişinde saklar.",
+      "link": "Bağla",
+      "proposalTitle": "{{tool}} aracında değiştirildi",
+      "proposalIntro": "{{name}}, sürüm {{version}} onaylanmış metnini {{tool}} aracında değiştirdi. Onaylanmış sürüm aynı kalır.",
+      "field": "Alan",
+      "approvedValue": "Onaylandı",
+      "applyNote": "Yeni bir sürüm başlatın: başlık, öncelik ve iş değeri onaylanacak yeni bir taslağa kopyalanır; metin değişikliklerini doğru alanlara kendiniz kopyalayın. Ya da onaylanmış metni koruyun: {{tool}} aracında geri konur.",
+      "apply": "Bu değişiklikten yeni sürüm başlat",
+      "keep": "Onaylanmış metni koru",
+      "ownerDecides": "Bununla ne yapılacağına öğenin sahibi karar verir.",
+      "ticketId": "Kaydın numarası veya anahtarı",
+      "toolValue": "Şu anda {{tool}} aracında",
+      "asLabel": "Bu projede epiğin {{tool}} aracında kendi kaydı yok: kodu, özelliklerinin kayıtlarında bir etikettir."
+    },
+    "tasks": {
+      "intro": "Planın {{tool}} panosundaki görevleri. Durumlarına, kime atandıklarına ve kalan işe {{tool}} karar verir.",
+      "task": "Görev",
+      "removed": "Kaldırıldı",
+      "missing": "Bulunamadı",
+      "none": "Görevler, plan onaylandığında panoya gelir.",
+      "sending": "Görevler {{tool}} aracına gönderiliyor…",
+      "failed": "Görevler gönderilemedi.",
+      "planIntro": "{{code}} geliştirme planının {{tool}} panosundaki görevleri. Durumlarına, kime atandıklarına ve kalan işe {{tool}} karar verir.",
+      "ticket": "Kayıt"
+    },
+    "defects": {
+      "intro": "Bu çalıştırmanın kusurları, {{tool}} panosunda her test senaryosunun hikâyesinin altında hata olarak yer alır. Durumlarına ve kime atandıklarına {{tool}} karar verir; orada kapatılan bir hata düzeltilmiş sayılır.",
+      "defect": "Kusur",
+      "fixed": "Panoda düzeltildi",
+      "none": "Her kusur, başlığı olduğunda ve kaydedildiğinde panoya hata olarak gelir.",
+      "sending": "Kusurlar {{tool}} aracına gönderiliyor…",
+      "failed": "Kusurlar gönderilemedi."
+    }
+  },
+  "sync": {
+    "link": "Eşitleme durumu",
+    "title": "Proje aracı ve GitHub ile eşitleme",
+    "back": "Proje aracına dön",
+    "intro": "Proje aracına veya GitHub’a her gönderim ve proje aracından her okuma arka planda çalışır; hizmet meşgul olduğunda veya ulaşılamadığında kendiliğinden yeniden dener. İlgilenmeniz gerekenleri burada görürsünüz.",
+    "filter": "Göster",
+    "all": "Tümü",
+    "none": "Gösterilecek bir şey yok.",
+    "refresh": "Yenile",
+    "counts": "Başarısız: {{failed}}, bekleyen: {{waiting}}, yapılan: {{done}}",
+    "status": {
+      "queued": "Bekliyor",
+      "running": "Çalışıyor",
+      "succeeded": "Yapıldı",
+      "failed": "Kaldı",
+      "resolved": "Elle düzeltildi"
+    },
+    "kind": {
+      "push_item": "{{tool}} aracına gönder",
+      "pull_changes": "{{tool}} aracından oku",
+      "link_item": "Bir kayda bağla",
+      "publish_github": "GitHub’da yayımla",
+      "publish_prompts": "Yapay zekâ yönergelerini GitHub’da yayımla",
+      "scan_code": "GitHub’da kod ara",
+      "push_tasks": "Geliştirme planı görevlerini {{tool}} aracına gönder",
+      "push_defects": "QA kusurlarını {{tool}} aracına gönder",
+      "tag_release": "Yayınlanan öğeleri {{tool}} aracında etiketle"
+    },
+    "whole": "Projenin tamamı",
+    "attempts": "Deneme {{n}} / {{max}}",
+    "nextTry": "Sonraki deneme: {{when}}",
+    "startedBy": "Başlatan: {{name}}",
+    "what": "Ne ters gitti",
+    "fix": "Nasıl düzeltilir",
+    "retry": "Yeniden dene",
+    "markFixed": "Düzeltildi olarak işaretle",
+    "note": "Ne yapıldı",
+    "notePlaceholder": "Örneğin: 1234 numaralı kayıt elle oluşturuldu",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "resolvedBy": "Düzelten: {{name}}: {{note}}",
+    "retried": "Yeniden sırada.",
+    "resolved": "Düzeltildi olarak işaretlendi.",
+    "code": {
+      "NOT_CONNECTED": "Şirket {{tool}} aracına bağlı değil.",
+      "SECRET_MISSING": "{{tool}} için gizli anahtar eksik.",
+      "SECRET_STORE_NOT_CONFIGURED": "Gizli anahtar deposu ayarlanmamış.",
+      "NOT_MAPPED": "Proje, aracının bir projesiyle eşlenmemiş.",
+      "MAPPING_INVALID": "Eşleme artık {{tool}} ile uyuşmuyor.",
+      "NO_HANDLER": "Bu tür eşitleme henüz kullanılamıyor.",
+      "INTERNAL": "Platformda bir sorun oluştu.",
+      "other": "Eşitleme başarısız oldu.",
+      "PARENT_NOT_SENT": "Üst öğe henüz {{tool}} aracında değil.",
+      "NO_ITEM": "Öğe artık {{tool}} aracına gönderilmiyor.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub, platformun uygulamasını kabul etmedi.",
+      "GITHUB_NO_ACCESS": "GitHub uygulaması bu depoya veya dala yazamıyor.",
+      "GITHUB_NOT_FOUND": "GitHub depoyu, dalı veya issue’yu bulamadı.",
+      "GITHUB_UNREACHABLE": "GitHub’a ulaşılamıyor.",
+      "GITHUB_ERROR": "GitHub meşguldü veya bir sorun yaşadı.",
+      "GITHUB_REJECTED": "GitHub değişikliği reddetti.",
+      "GITHUB_NOT_CONNECTED": "Şirket GitHub’a bağlı değil.",
+      "GITHUB_NOT_CONFIGURED": "GitHub uygulaması bu platform için ayarlanmamış.",
+      "GITHUB_NOT_MAPPED": "Projenin GitHub deposu yok.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Projenin deposu artık şirketin seçtikleri arasında değil.",
+      "TASKS_NOT_MAPPED": "Proje, geliştirme planı görevlerini göndermiyor.",
+      "BUGS_NOT_MAPPED": "Proje, QA kusurlarını göndermiyor.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} platformun oturum açmasını kabul etmedi.",
+      "TOOL_NO_ACCESS": "Platform hesabının {{tool}} aracında bunu yapma hakkı yok.",
+      "TOOL_NOT_FOUND": "{{tool}} projeyi veya kaydı bulamadı.",
+      "TOOL_UNREACHABLE": "{{tool}} aracına ulaşılamıyor.",
+      "TOOL_ERROR": "{{tool}} meşguldü veya bir sorun yaşadı.",
+      "TOOL_REJECTED": "{{tool}} değişikliği reddetti.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} için bir şirket yöneticisinin yeniden yetki vermesi gerekiyor.",
+      "JIRA_CHOOSE_SITE": "{{tool}} sitesi henüz seçilmedi."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Platform hesabına Azure DevOps’ta projede Contributor rolünü (veya alan için “Edit work items” iznini) verin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "NOT_CONNECTED": "Bir şirket yöneticisinden {{tool}} aracını şirket ayarlarından bağlamasını isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "SECRET_MISSING": "Bir şirket yöneticisinden şirket ayarlarında, {{tool}} bölümünde gizli anahtarı yeniden girmesini isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "SECRET_STORE_NOT_CONFIGURED": "Platform ekibinden anahtar kasasını ayarlamasını isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "NOT_MAPPED": "“Proje aracı” sayfasında projenin öğelerinin nereye geleceğini belirtin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "MAPPING_INVALID": "“Proje aracı” sayfasında öğelerin nereye geldiğini açın, işaretlenenleri düzeltin, kaydedin ve “Yeniden dene” düğmesine tıklayın.",
+      "NO_HANDLER": "Şimdilik yapılacak bir şey yok: düzeltildi olarak işaretleyin.",
+      "INTERNAL": "“Yeniden dene” düğmesine tıklayın. Yine başarısız olursa olayın saatini platform ekibine bildirin.",
+      "other": "“Yeniden dene” düğmesine tıklayın. Yine başarısız olursa değişikliği {{tool}} aracında elle yapın ve düzeltildi olarak işaretleyin.",
+      "PARENT_NOT_SENT": "Aşağıda üst öğenin eşitlemesine bakın ve önce onu düzeltin; ardından burada “Yeniden dene” düğmesine tıklayın.",
+      "NO_ITEM": "Yapılacak bir şey yok: düzeltildi olarak işaretleyin.",
+      "GITHUB_SIGN_IN_FAILED": "Platform ekibinden GitHub uygulamasının ayarlarını kontrol etmesini isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_NO_ACCESS": "GitHub yöneticinizden, platformun uygulamasının depo için istediği izinleri kabul etmesini isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_NOT_FOUND": "Issue silindiyse veya taşındıysa öğeyi kendi sayfasından başka bir issue’ya bağlayın. Değilse projenin GitHub sayfasında depoyu ve dalı kontrol edin: yeniden adlandırılmış veya silinmiş olabilirler. Düzeltin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_UNREACHABLE": "Kendiliğinden yeniden dener. Başarısız olmaya devam ederse GitHub’ın durum sayfasını kontrol edin ve “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_ERROR": "Kendiliğinden yeniden dener. Başarısız olmaya devam ederse daha sonra “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_REJECTED": "İletiyi okuyun. Belge için bu genellikle korumalı bir daldır: GitHub’da platformun uygulamasının bu dala yazmasına izin verin veya pull request ile yayımlayın. Issue için eşleme sayfasında projenin issue türlerini kontrol edin. Ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_NOT_CONNECTED": "Bir şirket yöneticisinden şirket ayarlarından GitHub’ı bağlamasını isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_NOT_CONFIGURED": "Platform ekibinden GitHub uygulamasını ayarlamasını isteyin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_NOT_MAPPED": "Projenin GitHub sayfasında bir depo seçin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Bir şirket yöneticisinden şirket ayarlarında depoyu yeniden seçmesini isteyin veya projenin GitHub sayfasında başka bir depo seçin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "TASKS_NOT_MAPPED": "“Proje aracı” sayfasında öğelerin nereye geldiğini açın, geliştirme planı görevleri için bir kayıt türü seçin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "TOOL_SIGN_IN_FAILED": "Bir şirket yöneticisinden şirket ayarlarında, {{tool}} bölümünde oturum açma bilgilerini yenilemesini isteyin, ardından “Test et” ve “Yeniden dene” düğmelerine tıklayın.",
+      "TOOL_NOT_FOUND": "Öğelerin {{tool}} aracında nereye geldiğini kontrol edin: proje yeniden adlandırılmış veya kayıt silinmiş olabilir. Düzeltin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "TOOL_UNREACHABLE": "Kendiliğinden yeniden dener. Başarısız olmaya devam ederse {{tool}} aracının çalıştığını kontrol edin ve “Yeniden dene” düğmesine tıklayın.",
+      "TOOL_ERROR": "Kendiliğinden yeniden dener. Başarısız olmaya devam ederse daha sonra “Yeniden dene” düğmesine tıklayın.",
+      "TOOL_REJECTED": "İletiyi okuyun: genellikle zorunlu bir alan veya {{tool}} aracının izin vermediği bir değerdir. Eşlemeyi veya öğeyi düzeltip “Yeniden dene” düğmesine tıklayın ya da değişikliği {{tool}} aracında elle yapıp düzeltildi olarak işaretleyin.",
+      "TOOL_NO_ACCESS": "Platform hesabının {{tool}} projesinde kayıt oluşturup düzenlemesine izin verin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "BUGS_NOT_MAPPED": "“Proje aracı” sayfasında öğelerin nereye geldiğini açın, QA kusurları için bir kayıt türü seçin, ardından “Yeniden dene” düğmesine tıklayın.",
+      "JIRA_APPROVAL_NEEDED": "Bir şirket yöneticisinden şirket ayarlarında {{tool}} aracını yeniden yetkilendirmesini isteyin. Ardından bu kendiliğinden gönderilir.",
+      "JIRA_CHOOSE_SITE": "Bir şirket yöneticisinden şirket ayarlarında {{tool}} sitesini seçmesini isteyin. Ardından bu kendiliğinden gönderilir."
+    },
+    "jobs": "Eşitleme geçmişi",
+    "backfill": {
+      "title": "Eşlemeden önce onaylanan öğeleri gönder",
+      "intro": "Proje eşlenmeden önce onaylanan epikler, özellikler ve hikâyeler aracına ulaşmadı. Nelerin gönderileceğini önizleyin: orada olan ve güncel olan öğelere dokunulmaz; bu yüzden iki kez çalıştırmak hiçbir şeyi çoğaltmaz.",
+      "preview": "Önizle",
+      "summary": "{{project}}: oluşturulacak {{create}}, güncellenecek {{update}}, güncel {{upToDate}}, zaten bekleyen {{waiting}}.",
+      "item": "Öğe",
+      "version": "Onaylanmış sürüm",
+      "action": "Ne olacak",
+      "send": "Öğeleri gönder ({{count}})",
+      "queued": "Sırada. Önce epikler olmak üzere arka planda gönderiliyorlar.",
+      "actions": {
+        "create": "Oluşturulacak",
+        "update": "Güncellenecek",
+        "up_to_date": "Güncel",
+        "waiting": "Zaten bekliyor"
+      }
+    },
+    "toolChanged": "proje başka bir araca geçti"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Onaylanmış belgelerin depolarınızda yayımlanabilmesi için platformun GitHub uygulamasını kuruluşunuza kurun. GitHub’da uygulamaya yalnızca ihtiyaç duyduğu depoları verin; burada platformun hangilerini kullanabileceğini seçin.",
+      "notConfigured": "GitHub uygulaması bu platform için henüz ayarlanmadı. Platform ekibine sorun.",
+      "status": {
+        "active": "Bağlı",
+        "disconnected": "Bağlantı kesildi"
+      },
+      "account": "Kuruluş: {{account}}",
+      "selection": {
+        "all": "Uygulama, kuruluşun tüm depolarına ulaşabiliyor. GitHub’da bunu sınırlamayı düşünün.",
+        "selected": "Uygulama yalnızca GitHub’da seçilen depolara ulaşabiliyor."
+      },
+      "lastTestOk": "son test başarılı: {{when}}",
+      "lastTestFailed": "son test başarısız: {{when}}",
+      "notTested": "henüz test edilmedi",
+      "install": "GitHub’da kur",
+      "reinstall": "Yeniden kur veya kuruluşu değiştir",
+      "manage": "Uygulamayı GitHub’da yönet",
+      "repositories": "Platformun kullanabileceği depolar",
+      "repositoriesHint": "Proje yöneticileri yalnızca bunları görür. Diğerleri platforma görünmez.",
+      "noRepositories": "Uygulama henüz hiçbir depoya ulaşamıyor. GitHub’da depo ekleyin, ardından yeniden yükleyin.",
+      "missing": "Önceden seçilmiş ama artık ulaşılamayan: {{names}}",
+      "private": "özel",
+      "saveRepositories": "Depoları kaydet",
+      "repositoriesSaved": "Depolar kaydedildi.",
+      "test": "Bağlantıyı test et",
+      "testOk": "Bağlantı çalışıyor. Görünen depolar: {{visible}}, seçilen: {{chosen}}.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnected": "Bağlantı kesildi. Proje klasörleri korunuyor. Uygulamayı kuruluşunuzdan kaldırmak için “Uygulamayı GitHub’da yönet” seçeneğini kullanın.",
+      "installing": "GitHub kurulumu tamamlanıyor…",
+      "installed": "GitHub bağlandı. Şimdi platformun kullanabileceği depoları seçin.",
+      "requested": "Kurulum, yetkilendirilmesi için kuruluşunuzun bir sahibine gönderildi. Yetkilendirildiğinde geri gelin.",
+      "back": "Ayarlara dön",
+      "method": "Onaylanmış dosyalar depoya nasıl gelir",
+      "methods": {
+        "pull_request": "Pull request ile (önerilen)",
+        "direct": "Doğrudan projenin dalına"
+      },
+      "methodHints": {
+        "pull_request": "Onaylanan her sürüm bir pull request açar veya günceller; onu bir insan birleştirir, böylece deponun kuralları ve gözden geçirmeleri geçerli olur.",
+        "direct": "Onaylanan her sürüm doğrudan projenin dalına commit edilir. Bunu yalnızca uygulamanın dala yazabildiği yerlerde kullanın."
+      },
+      "methodSaved": "Yayımlama yöntemi kaydedildi."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "GitHub’ı ekiplerin işlerini planladığı araç olarak kullanın: onaylanmış epikler, özellikler ve kullanıcı hikâyeleri yukarıda seçilen depolarda issue olur. Bu, belgelerin yayımlanmasından ayrıdır.",
+      "connectFirst": "Önce yukarıdaki bölümden GitHub’ı bağlayın.",
+      "on": "Açık",
+      "off": "Kapalı",
+      "withBoards": "issue’lar ve proje panoları yetkilendirildi",
+      "withoutBoards": "issue’lar yetkilendirildi, proje panoları kullanılamıyor",
+      "takenBack": "GitHub, issue izninin artık yetkili olmadığını söylüyor. Hiçbir şey kaybolmadı: yeniden kabul edin, ardından kontrol edin.",
+      "how": "Nasıl açılır",
+      "step1": "GitHub’da kuruluşun bir sahibi yeni izinleri kabul eder: Issues ve panolar için Projects. GitHub sahiplere haber verir ve isteği uygulamanın sayfasında gösterir.",
+      "step2": "Buraya dönün ve kontrol edin.",
+      "nothingElse": "Kabul edilene kadar belgelerin yayımlanması ve kod bağları eskisi gibi çalışır. Panolar kişisel hesapla değil, yalnızca bir kuruluşla kullanılabilir.",
+      "open": "Uygulamayı GitHub’da aç",
+      "turnOn": "Kontrol et ve aç",
+      "check": "İzinleri kontrol et",
+      "turnOff": "Kapat",
+      "turnedOn": "GitHub Issues açık. Artık her proje onu aracı olarak seçebilir.",
+      "checked": "İzinler tamam.",
+      "turnedOff": "GitHub Issues kapalı. Proje ayarları korunuyor.",
+      "notApproved": "Issue izni GitHub’da henüz yetkilendirilmedi. Kuruluşun bir sahibinden kabul etmesini isteyin, ardından yeniden kontrol edin."
+    },
+    "mapping": {
+      "link": "GitHub deposu",
+      "back": "Projeye dön",
+      "title": "GitHub deposu",
+      "intro": "Bu projenin onaylanmış belgelerinin nerede yayımlanacağını seçin: bir depo ve bir klasör, her aşama için bir alt klasörle.",
+      "notConnected": "GitHub henüz bağlı değil. Bir şirket yöneticisi Ayarlar’dan bağlar.",
+      "noRepositories": "Henüz kullanılabilir depo yok. Bunları bir şirket yöneticisi Ayarlar’dan seçer.",
+      "current": "Belgelerin gittiği yer: {{repository}}, dal {{branch}}, klasör {{folder}}.",
+      "open": "GitHub’da aç",
+      "repository": "Depo",
+      "branch": "Dal",
+      "branchHint": "Boş: deponun varsayılan dalı.",
+      "folder": "Klasör",
+      "folderHint": "Boş: {{folder}}",
+      "stages": "Aşama klasörleri",
+      "save": "Kaydet",
+      "saved": "Kaydedildi.",
+      "remove": "Kaldır",
+      "publishPrompts": "Yapay zekâ yönergelerini de yayımla",
+      "publishPromptsHint": "Platformun ana yönergeleri projenin klasörüne (ai-prompts), onlardan oluşturulan kodlama aracı dosyaları da GitHub Copilot’ın okuduğu .github klasörüne gider.",
+      "publishing": "Yayımlama",
+      "publishingIntro": "Onaylanan her sürüm onaylandığı anda yayımlanır. Projenin deposu olmadan önce onaylanan öğeler şimdi yayımlanabilir.",
+      "publishAll": "Onaylanmış öğeleri yayımla",
+      "publishAllDone": "Yayımlanmak üzere sırada: {{queued}}; zaten güncel: {{upToDate}}.",
+      "publishPromptsNow": "Yapay zekâ yönergelerini şimdi yayımla",
+      "promptsQueued": "Yapay zekâ yönergeleri yayımlanmak üzere sırada bekliyor.",
+      "promptsPublishedAt": "Yapay zekâ yönergelerinin son yayımlanması: {{when}}.",
+      "syncStatus": "Eşitleme durumu"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Onaylanmış sürüm {{version}} şurada yayımlandı: {{path}}.",
+      "openFile": "Dosyayı aç",
+      "pull": {
+        "open": "#{{number}} numaralı pull request’te birleştirilmeyi bekliyor.",
+        "merged": "#{{number}} numaralı pull request ile birleştirildi.",
+        "closed": "#{{number}} numaralı pull request birleştirilmeden kapatıldı."
+      },
+      "openPull": "Pull request’i aç",
+      "direct": "Doğrudan projenin dalına commit edildi.",
+      "when": "Yayımlandı: {{when}}.",
+      "notApproved": "Bir sürüm onaylandığında {{repository}} deposuna gider. Taslaklar asla yayımlanmaz.",
+      "notYet": "{{repository}} deposunda henüz yayımlanmadı.",
+      "failed": "Yayımlama başarısız oldu.",
+      "askAdmin": "Bir proje yöneticisi yeniden deneyebilir.",
+      "retrying": "Kendiliğinden yeniden dener.",
+      "queued": "Yayımlanıyor…",
+      "release": "{{tag}} sürüm taslağı GitHub’da birinin yayımlamasını bekliyor.",
+      "openRelease": "Sürüm taslağını aç"
+    },
+    "code": {
+      "title": "Kod depoları",
+      "intro": "Platform birkaç dakikada bir {{repository}} deposunda ve burada işaretlenen depolarda, bir öğenin kodunu belirten dalları ve pull request’leri arar.",
+      "legend": "Projenin kodunu içeren depolar",
+      "save": "Kod depolarını kaydet",
+      "saved": "Kod depoları kaydedildi. Platform şimdi kod arıyor.",
+      "scanned": "GitHub’da arandı: yeni bağ {{linked}}, değişen {{updated}}."
+    }
+  },
+  "code": {
+    "title": "Kod",
+    "intro": "Adında veya başlığında {{code}} geçen dallar ve pull request’ler buraya bağlanır. Depolar: {{repositories}}.",
+    "pulls": "Pull request’ler",
+    "branches": "Dallar",
+    "state": {
+      "open": "Açık",
+      "merged": "Birleştirildi",
+      "closed": "Kapatıldı",
+      "active": "Etkin",
+      "deleted": "Silindi"
+    },
+    "source": {
+      "auto": "Koduyla bulundu",
+      "manual": "Elle bağlandı",
+      "issue": "GitHub’daki issue’suna bağlı"
+    },
+    "since": "{{when}} tarihinden beri",
+    "none": "Henüz bağlı kod yok. Öğenin kodunu bir dal adına veya pull request başlığına yazın, örneğin feature/{{code}}-sign-up.",
+    "scan": "Şimdi GitHub’da ara",
+    "scannedAt": "Son arama: {{when}}",
+    "found": "Yeni kod bağları bulundu.",
+    "nothingNew": "Yeni bir şey bulunamadı.",
+    "linkIntro": "Veya bir pull request’in ya da dalın adresini yapıştırın:",
+    "url": "Bir pull request’in veya dalın adresi",
+    "link": "Bağla",
+    "remove": "Kaldır",
+    "removeLabel": "{{name}} bağını kaldır",
+    "ci": {
+      "passed": "CI geçti",
+      "failed": "CI başarısız",
+      "running": "CI çalışıyor",
+      "none": "CI denetimi yok",
+      "unknown": "CI henüz okunmadı"
+    }
+  },
+  "tools": {
+    "title": "Proje araçları",
+    "intro": "Onaylanmış öğeler, ekiplerinizin çalıştığı araca gelir. Aracı buradan bağlayın; ardından her proje bağlı bir araç seçer.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "proje aracı",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Bağlı",
+      "needs_attention": "İlgilenilmesi gerekiyor",
+      "not_connected": "Bağlı değil"
+    },
+    "notAvailable": "Henüz kullanılamıyor",
+    "connect": "{{tool}} bağla",
+    "manage": "{{tool}} yönet",
+    "project": {
+      "link": "Proje aracı",
+      "back": "Projeye dön",
+      "backToTool": "Proje aracına dön",
+      "title": "Proje aracı",
+      "intro": "Bu projenin onaylanmış öğelerinin nereye gideceğini seçin. Bir proje tek bir araca gönderir.",
+      "choices": "Bu projenin aracı",
+      "none": "Yok: onaylanmış öğeler platformda kalır",
+      "notConnected": "Şirketiniz bu aracı henüz bağlamadı. Bunu bir şirket yöneticisi şirket ayarlarından yapar.",
+      "needsAttention": "Bağlantıda sorun var. Bir şirket yöneticisi şirket ayarlarından test edebilir.",
+      "noTools": "Şirketiniz henüz bir proje aracı bağlamadı. Bunu bir şirket yöneticisi şirket ayarlarından yapar.",
+      "tickets": "Bu araçtaki kayıtlar: {{count}}",
+      "save": "Kaydet",
+      "saved": "Proje aracı kaydedildi.",
+      "setup": "{{tool}} ayarlarını yap",
+      "needsSetup": "Henüz bir şey gönderilmiyor: öğelerin {{tool}} aracında nereye geleceğini belirtin.",
+      "manage": "Öğelerin {{tool}} aracında geldiği yeri değiştir",
+      "sync": "Eşitleme durumu",
+      "confirmTitle": "{{tool}} aracına gönderme durdurulsun mu?",
+      "confirm": "Bu projenin {{tool}} aracındaki kayıtları: {{count}}. Orada kalırlar ve onlara giden bağlantılar burada görünmeye devam eder. Platform onları güncellemeyi ve ilerlemelerini okumayı bırakır; gönderilmeyi bekleyenler durdurulur.",
+      "confirmYes": "Aracı değiştir",
+      "confirmNo": "{{tool}} kalsın"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Onaylanmış öğeler ekiplerinizin çalıştığı projelere gelebilsin diye şirketin Jira Cloud sitesini bağlayın. Platformun uygulamasını Atlassian sayfasında yetkilendirirsiniz: buraya parola veya belirteç yazılmaz.",
+      "account": "Platform, Jira’da yetkilendiren kişinin haklarıyla çalışır. Bu amaçla oluşturulmuş ve eşlenen projelerde kayıt oluşturabilen bir hesap kullanın.",
+      "notConfigured": "Jira uygulaması bu platform için henüz ayarlanmadı. Platform ekibine sorun.",
+      "status": {
+        "active": "Bağlı",
+        "disconnected": "Bağlantı kesildi",
+        "attention": "İlgilenilmesi gerekiyor"
+      },
+      "site": "Site: {{name}} ({{url}})",
+      "approvalNeeded": "Jira, şirketinizin verdiği yetkiyi artık kabul etmiyor. Bağlantıyı yeniden yetkilendirin: gönderilmeyi bekleyenler saklanır ve ardından kendiliğinden gönderilir.",
+      "chooseSite": "Yetkiniz birden fazla Jira sitesini kapsıyor. Ekiplerinizin çalıştığı siteyi seçin.",
+      "siteLabel": "Jira sitesi",
+      "saveSite": "Bu siteyi kullan",
+      "siteSaved": "Jira sitesi kaydedildi.",
+      "connect": "Jira’yı bağla",
+      "approveAgain": "Yeniden yetkilendir",
+      "finishing": "Bağlantı tamamlanıyor…",
+      "connected": "Jira bağlandı. Artık bir proje yöneticisi projesini bir Jira projesiyle eşleyebilir.",
+      "lastTestOk": "son test başarılı: {{when}}",
+      "lastTestFailed": "son test başarısız: {{when}}",
+      "test": "Bağlantıyı test et",
+      "testOk": "Bağlantı çalışıyor. Görünen projeler: {{count}}.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnected": "Bağlantı kesildi. Anahtarlar silindi; proje eşlemeleri ve bağlar korunuyor. Yetkiyi de geri çekmek için uygulamayı, yetkiyi veren Atlassian hesabının bağlı uygulamalarından kaldırın.",
+      "usage": "Jira çağrıları: bu saatte {{hour}} (Jira’nın saatlik sınırından {{points}} puan), son 24 saatte {{day}}.",
+      "usageRefused": "Jira’nın son 24 saatte platformdan beklemesini isteme sayısı: {{count}}. Gönderim ardından kendiliğinden sürer."
+    }
+  }
+}
