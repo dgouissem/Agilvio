@@ -29,7 +29,9 @@ export const appConfig: ApplicationConfig = {
         defaultLang: browserLanguage(),
         fallbackLang: 'en',
         reRenderOnLangChange: true,
-        missingHandler: { useFallbackTranslation: true, logMissingKey: isDevMode() },
+        // Every offered file is complete (tested), so a page loads one language, not English as well.
+        // fallbackLang still steps in when a file can't be loaded.
+        missingHandler: { useFallbackTranslation: false, logMissingKey: isDevMode() },
         prodMode: !isDevMode(),
       },
       loader: TranslocoHttpLoader,
