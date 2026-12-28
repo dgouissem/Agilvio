@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../app-settings';
 import type { ApiError, CompanyPerson, ProjectDetail, ProjectMember, ProjectRole, ProjectSummary } from './api.models';
+import type { AppLanguage } from './languages';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsApi {
@@ -18,7 +19,7 @@ export class ProjectsApi {
   }
 
   /** US-416: the project's export language; null follows each person. */
-  setLanguage(id: string, language: 'en' | 'fr' | null) {
+  setLanguage(id: string, language: AppLanguage | null) {
     return firstValueFrom(this.http.patch<ProjectSummary>(`${this.api}/projects/${id}`, { language }));
   }
 

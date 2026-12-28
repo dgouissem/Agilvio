@@ -32,7 +32,7 @@
 }
 .proposal {
   border: 1px solid var(--mat-sys-outline-variant);
-  border-left: 4px solid var(--mat-sys-tertiary);
+  border-inline-start: 4px solid var(--mat-sys-tertiary);
   border-radius: 8px;
   padding: 8px 16px;
   margin-top: 12px;
@@ -46,7 +46,7 @@ table {
 }
 th,
 td {
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   padding: 6px 8px;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
@@ -67,11 +67,11 @@ td.text {
 table.tasks {
   border-collapse: collapse;
   width: 100%;
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--mat-sys-outline-variant); vertical-align: top; }
+  th, td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--mat-sys-outline-variant); vertical-align: top; }
   tbody th { font-weight: normal; }
   tr.removed th, tr.removed td { color: var(--mat-sys-on-surface-variant); }
   tr.removed th { text-decoration: line-through; }
   a { display: inline-block; min-height: 24px; }
-  .badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 0.8em; background: var(--mat-sys-surface-container-high); text-decoration: none; }
+  .badge { display: inline-block; margin-inline-start: 6px; padding: 0 6px; border-radius: 8px; font-size: 0.8em; background: var(--mat-sys-surface-container-high); text-decoration: none; }
   .badge.warn { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }
 }

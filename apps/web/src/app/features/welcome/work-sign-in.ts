@@ -31,7 +31,7 @@ import { SsoApi } from '../../core/sso.api';
     </form>
   `,
   styles: `
-    .work { display: flex; flex-direction: column; gap: 8px; max-width: 360px; margin: 40px auto 0; text-align: left; }
+    .work { display: flex; flex-direction: column; gap: 8px; max-width: 360px; margin: 40px auto 0; text-align: start; }
     h2 { font-size: 16px; margin: 0; }
   `,
 })

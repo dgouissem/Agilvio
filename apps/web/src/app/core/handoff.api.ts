@@ -1,3 +1,4 @@
+import type { AppLanguage } from './languages';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -11,7 +12,7 @@ export interface HandoffSummary {
   itemId: string;
   versionNumber: number;
   mode: HandoffMode;
-  language: 'en' | 'fr';
+  language: AppLanguage;
   packageVersion: number;
   sources: { itemId: string; code: string; versionNumber: number }[];
   fileName: string;
@@ -47,7 +48,7 @@ export class HandoffApi {
     return firstValueFrom(this.http.get<HandoffState>(this.url(projectId, itemId)));
   }
 
-  create(projectId: string, itemId: string, body: { mode: HandoffMode; language?: 'en' | 'fr' }) {
+  create(projectId: string, itemId: string, body: { mode: HandoffMode; language?: AppLanguage }) {
     return firstValueFrom(this.http.post<HandoffFile>(this.url(projectId, itemId), body));
   }
 

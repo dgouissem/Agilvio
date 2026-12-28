@@ -276,8 +276,28 @@
     }
   },
   "languages": {
-    "en": "English",
-    "fr": "French"
+    "en": "English (UK)",
+    "en_US": "English (US)",
+    "zh_Hans": "Chinese (Simplified)",
+    "zh_Hant": "Chinese (Traditional)",
+    "cs": "Czech",
+    "da": "Danish",
+    "nl": "Dutch",
+    "fi": "Finnish",
+    "fr": "French",
+    "de": "German",
+    "hu": "Hungarian",
+    "it": "Italian",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "nb": "Norwegian",
+    "pl": "Polish",
+    "pt_BR": "Portuguese (Brazil)",
+    "ru": "Russian",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "tr": "Turkish",
+    "ar": "Arabic"
   },
   "settings": {
     "title": "Company settings",
@@ -3076,7 +3096,7 @@
       "acceptAll": "Accept all",
       "accept": "Accept",
       "complete": "Suggested additions",
-      "translate": "Suggested translation into {{to}}",
+      "translate": "Translation: {{to}}",
       "test_cases": "Proposed test cases"
     },
     "check": {
@@ -3119,19 +3139,16 @@
     },
     "translate": {
       "title": "Translate",
-      "hint": "Ask for this item's text in {{to}}. The original stays as it is until you choose to use the translation.",
-      "button": "Translate into {{to}}",
-      "languages": {
-        "en": "English",
-        "fr": "French"
-      },
+      "into": "Translate into",
+      "hint": "The original stays as it is until you choose to use the translation.",
+      "button": "Translate",
       "titleField": "Title",
       "check": "Translated by AI. Check the meaning before you use it: the whole item will change language.",
       "terms": "Terms with no approved translation: a person should decide",
       "use": "Use this translation",
       "newVersion": "Save as a new draft version",
       "reopenComment": "Reopened to save an AI translation.",
-      "notTranslated": "These fields came back unusable and stay in {{from}}; translate them yourself or ask again:"
+      "notTranslated": "These fields came back unusable and keep their original text; translate them yourself or ask again:"
     },
     "cases": {
       "title": "Propose test cases",

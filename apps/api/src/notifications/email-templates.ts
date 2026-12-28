@@ -1,3 +1,5 @@
+import { wordsOf, type DocumentWords } from '../i18n/documents/index.js';
+import { inLanguage, LANGUAGES, type ByLanguage, type Language } from '../i18n/languages.js';
 import type { Email } from './mailer.js';
 
 export const NOTIFICATION_KINDS = [
@@ -15,11 +17,9 @@ export const NOTIFICATION_KINDS = [
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
-export type Lang = 'en' | 'fr';
-
 export interface EmailFacts {
   kind: NotificationKind;
-  lang: Lang;
+  lang: Language;
   /** The company's product name (US-114), never the brand. */
   productName: string;
   actor: string;
@@ -38,7 +38,22 @@ export interface EmailFacts {
 
 type Text = { subject: string; lines: string[] };
 
-const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) => Text>> = {
+/** The emails of a language whose texts are sentences with {{places}}. */
+function emailTexts(words: DocumentWords['email']) {
+  const make = (kind: NotificationKind) => (f: EmailFacts, due: string): Text => {
+    const facts: Record<string, string> = { actor: f.actor, code: f.code, title: f.title, tool: f.tool ?? '', due };
+    const fill = (text: string) => text.replace(/{{(\w+)}}/g, (_, name: string) => facts[name] ?? '');
+    const { subject, body } = words.kinds[kind];
+    const lines = [fill(body)];
+    if (kind === 'mention' && f.excerpt) lines.push(`"${f.excerpt}"`);
+    if (kind === 'review_requested' && due) lines.push(fill(words.decideBy));
+    if (kind === 'review_reminder' && due) lines.push(fill(words.wasDue));
+    return { subject: fill(subject), lines };
+  };
+  return Object.fromEntries(NOTIFICATION_KINDS.map((kind) => [kind, make(kind)])) as Record<NotificationKind, ReturnType<typeof make>>;
+}
+
+const TEXTS: ByLanguage<Record<NotificationKind, (f: EmailFacts, due: string) => Text>> = {
   en: {
     mention: (f) => ({
       subject: `${f.actor} mentioned you on ${f.code}`,
@@ -122,9 +137,10 @@ const TEXTS: Record<Lang, Record<NotificationKind, (f: EmailFacts, due: string) 
       lines: [`${f.tool} n'accepte plus l'approbation donnée par votre entreprise. Rien n'est perdu : ce qui attend d'être envoyé partira dès qu'un administrateur de l'entreprise aura approuvé à nouveau la connexion dans les paramètres de l'entreprise.`],
     }),
   },
+  ...wordsOf((w) => emailTexts(w.email)),
 };
 
-const COMMON: Record<Lang, { open: string; footer: (product: string) => string; settings: string }> = {
+const COMMON: ByLanguage<{ open: string; footer: (product: string) => string; settings: string }> = {
   en: {
     open: 'Open it',
     footer: (product) => `You receive this email from ${product}.`,
@@ -135,15 +151,16 @@ const COMMON: Record<Lang, { open: string; footer: (product: string) => string; 
     footer: (product) => `Vous recevez cet e-mail de ${product}.`,
     settings: 'Choisir les e-mails que vous recevez',
   },
+  ...wordsOf(({ email: e }) => ({ open: e.open, settings: e.settings, footer: (product: string) => e.footer.replace('{{product}}', () => product) })),
 };
 
 /** One notification as an email in the reader's language (US-315). */
 export function renderEmail(facts: EmailFacts, to: string): Email {
   const due = facts.dueAt
-    ? new Intl.DateTimeFormat(facts.lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(facts.dueAt)
+    ? new Intl.DateTimeFormat(LANGUAGES[facts.lang].locale, { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(facts.dueAt)
     : '';
-  const { subject, lines } = TEXTS[facts.lang][facts.kind](facts, due);
-  const common = COMMON[facts.lang];
+  const { subject, lines } = inLanguage(TEXTS, facts.lang)[facts.kind](facts, due);
+  const common = inLanguage(COMMON, facts.lang);
   const text = [...lines, '', `${common.open}: ${facts.link}`, '', '--', common.footer(facts.productName), `${common.settings}: ${facts.settingsLink}`].join('\n');
   const html = [
     ...lines.map((l) => `<p>${escape(l)}</p>`),

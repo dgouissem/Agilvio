@@ -84,7 +84,7 @@ export class ToolTasksService {
         parentId: storyTicket,
         ticketId,
         link: `${this.config.WEB_ORIGIN}/projects/${plan.projectId}/items/${plan.id}`,
-        language: version.contentLanguage === 'fr' ? 'fr' : 'en',
+        language: version.contentLanguage,
         task,
         plan: { code: plan.code, version: version.number },
         wasRemoved: row?.removedHow === 'state',

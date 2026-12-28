@@ -31,9 +31,17 @@
 
           <form class="tool" (submit)="$event.preventDefault(); translate()">
             <h3>{{ t('aiHelp.translate.title') }}</h3>
-            <p class="note">{{ t('aiHelp.translate.hint', { from: t('aiHelp.translate.languages.' + contentLanguage()), to: t('aiHelp.translate.languages.' + otherLanguage()) }) }}</p>
+            <mat-form-field>
+              <mat-label>{{ t('aiHelp.translate.into') }}</mat-label>
+              <mat-select [value]="target()" (selectionChange)="chosenTarget.set($event.value)">
+                @for (l of targets(); track l.code) {
+                  <mat-option [value]="l.code">{{ l.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <p class="note">{{ t('aiHelp.translate.hint') }}</p>
             <button mat-stroked-button type="submit" [disabled]="busy() !== null">
-              {{ busy() === 'translate' ? t('aiHelp.working') : t('aiHelp.translate.button', { to: t('aiHelp.translate.languages.' + otherLanguage()) }) }}
+              {{ busy() === 'translate' ? t('aiHelp.working') : t('aiHelp.translate.button') }}
             </button>
           </form>
 
@@ -287,7 +295,7 @@
                 s.kind === 'improve' && s.mode
                   ? t('aiHelp.suggestion.improve', { mode: t('aiHelp.modes.' + s.mode) })
                   : s.kind === 'translate'
-                  ? t('aiHelp.suggestion.translate', { to: t('aiHelp.translate.languages.' + s.mode) })
+                  ? t('aiHelp.suggestion.translate', { to: t('languages.' + s.mode) })
                   : t('aiHelp.suggestion.' + s.kind)
               }}</strong>
               <span class="note">
@@ -377,7 +385,7 @@
             @if (notTranslated(s); as left) {
               @if (left.length) {
                 <p class="note warn">
-                  {{ t('aiHelp.translate.notTranslated', { from: t('aiHelp.translate.languages.' + contentLanguage()) }) }}
+                  {{ t('aiHelp.translate.notTranslated') }}
                   @for (key of left; track key) { <span class="source">{{ t(label(key)) }}</span> }
                 </p>
               }

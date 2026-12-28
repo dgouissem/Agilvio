@@ -7,10 +7,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { APP_SETTINGS } from '../../app-settings';
+import { injectLanguageOptions } from '../../core/language-options';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey } from '../../core/projects.api';
 import { PeopleApi } from './people.api';
+import type { AppLanguage } from '../../core/languages';
 
 /** Tenant admin: invite a colleague by email (US-106). */
 @Component({
@@ -22,14 +23,14 @@ import { PeopleApi } from './people.api';
 export class InviteDialog {
   private readonly api = inject(PeopleApi);
   private readonly ref = inject(MatDialogRef<InviteDialog, boolean>);
-  protected readonly languages = APP_SETTINGS.languages;
+  protected readonly languages = injectLanguageOptions();
   protected readonly error = signal<string | null>(null);
   protected readonly saving = signal(false);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     displayName: ['', [Validators.required, Validators.maxLength(200)]],
-    language: [inject(CompanyStore).activeCompany()?.settings?.defaultLanguage ?? ('en' as 'en' | 'fr')],
+    language: [inject(CompanyStore).activeCompany()?.settings?.defaultLanguage ?? ('en' as AppLanguage)],
     tenantAdmin: [false],
   });
 

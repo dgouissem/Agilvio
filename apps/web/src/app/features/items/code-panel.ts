@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -6,6 +5,7 @@ import { MatInputModule } from '@angular/material/input';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { GitHubApi, type CodeLink, type ItemCode } from '../../core/github.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * The item's code (US-707, US-708): branches and pull requests that name
@@ -15,7 +15,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-code-panel',
-  imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
   templateUrl: './code-panel.html',
   styleUrls: ['./ticket-panel.scss', './code-panel.scss'],
 })

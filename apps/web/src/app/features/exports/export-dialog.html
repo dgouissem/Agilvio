@@ -19,8 +19,9 @@
           <mat-option value="">
             {{ data.projectLanguage ? t('exports.languageProject', { language: t('languages.' + data.projectLanguage) }) : t('exports.languageAuto') }}
           </mat-option>
-          <mat-option value="en">{{ t('languages.en') }}</mat-option>
-          <mat-option value="fr">{{ t('languages.fr') }}</mat-option>
+          @for (l of languages(); track l.code) {
+            <mat-option [value]="l.code">{{ l.name }}</mat-option>
+          }
         </mat-select>
         <mat-hint>{{ t('exports.languageHint') }}</mat-hint>
       </mat-form-field>

@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { AppConfig } from '../config.js';
 import { APP_CONFIG } from '../tokens.js';
 import { ProvisioningError, type EntraProvider, type IdentityProvisioner } from './identity-provisioner.js';
+import { LANGUAGES, type Language } from '../i18n/languages.js';
 
 /**
  * Keycloak Admin REST API with a service account that may only manage users
@@ -22,7 +23,7 @@ export class KeycloakProvisioner implements IdentityProvisioner {
     this.realm = match[2];
   }
 
-  async ensureAccount(person: { email: string; displayName: string; language: 'en' | 'fr' }): Promise<string> {
+  async ensureAccount(person: { email: string; displayName: string; language: Language }): Promise<string> {
     const found = await this.call<{ id: string }[]>('GET', `/users?email=${encodeURIComponent(person.email)}&exact=true`);
     if (found[0]) return found[0].id;
 
@@ -34,7 +35,7 @@ export class KeycloakProvisioner implements IdentityProvisioner {
       lastName: rest.join(' ') || undefined,
       enabled: true,
       emailVerified: false,
-      attributes: { locale: [person.language] },
+      attributes: { locale: [LANGUAGES[person.language].keycloak] },
     });
     const location = res.headers.get('location');
     const id = location?.split('/').pop();

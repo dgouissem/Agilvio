@@ -1,6 +1,8 @@
-import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
 import { coveredSections } from '../project-tools/covered.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
+import { ticketLabels } from '../project-tools/ticket-labels.js';
 
 /**
  * US-2003: what an approved item looks like as a GitHub issue. An issue has
@@ -17,7 +19,7 @@ const SECTIONS: Record<ApprovedItem['stage'], string[]> = {
   user_story: ['statement', 'description', 'acceptance_criteria'],
 };
 
-const WORDS = {
+const WORDS: ByLanguage<{ footer: string; given: string; when: string; then: string; more: string }> = {
   en: {
     footer: 'From the Delivery Platform: {{code}} version {{version}}, approved. Change it there: edits made here to this text come back as a proposal.',
     given: 'Given',
@@ -32,6 +34,7 @@ const WORDS = {
     then: 'alors',
     more: 'La suite est sur la plateforme.',
   },
+  ...wordsOf((w) => w.ticket),
 };
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -93,7 +96,7 @@ export const footer = (text: string, link: string, label: string) => `<sub>[${pl
 function statement(item: ApprovedItem) {
   const [persona, need, benefit] = ['persona', 'need', 'benefit'].map((k) => str(item.data[k]));
   if (!persona && !need && !benefit) return '';
-  return LABELS_V1[item.language].statement
+  return ticketLabels(item.language).statement
     .replace('{{persona}}', () => persona || '…')
     .replace('{{need}}', () => need || '…')
     .replace('{{benefit}}', () => benefit || '…');
@@ -102,7 +105,7 @@ function statement(item: ApprovedItem) {
 /** One acceptance criterion: Given, when, then in bold, or the free text; both when both are filled in. */
 function criterion(row: unknown, language: ApprovedItem['language']) {
   const r = (row && typeof row === 'object' ? row : {}) as Record<string, unknown>;
-  const steps = (['given', 'when', 'then'] as const).filter((k) => str(r[k])).map((k) => `**${WORDS[language][k]}** ${plain(str(r[k]))}`);
+  const steps = (['given', 'when', 'then'] as const).filter((k) => str(r[k])).map((k) => `**${inLanguage(WORDS, language)[k]}** ${plain(str(r[k]))}`);
   return [steps.join(' '), plain(str(r.text))].filter(Boolean).join('\n');
 }
 
@@ -110,12 +113,12 @@ function section(item: ApprovedItem, key: string): string[] {
   if (key === 'statement') return [plain(statement(item))];
   const value = item.data[key];
   const body = Array.isArray(value) ? bullets(value.map((v) => (key === 'acceptance_criteria' ? criterion(v, item.language) : plain(str(v)))).filter(Boolean)) : plain(str(value));
-  return body ? [`### ${LABELS_V1[item.language].forms[item.stage]?.fields[key]?.label ?? key}`, body] : [];
+  return body ? [`### ${ticketLabels(item.language).forms[item.stage]?.fields[key]?.label ?? key}`, body] : [];
 }
 
 /** Priority and business value: an issue has no field for them. */
 function facts(item: ApprovedItem): string {
-  const labels = LABELS_V1[item.language];
+  const labels = ticketLabels(item.language);
   const name = (key: string) => labels.forms[item.stage]?.fields[key]?.label ?? key;
   const priority = labels.choices.priority?.[str(item.data.priority)];
   const value = item.stage === 'epic' && typeof item.data.value_score === 'number' ? String(item.data.value_score) : '';
@@ -130,7 +133,7 @@ function shown(item: ApprovedItem): string[] {
 }
 
 export function issueBody(item: ApprovedItem, link: string): string {
-  const w = WORDS[item.language];
+  const w = inLanguage(WORDS, item.language);
   const parts = [...SECTIONS[item.stage].flatMap((key) => section(item, key)), facts(item), ...shown(item)].filter(Boolean);
   let room = MAX_TEXT;
   const fits = parts.findIndex((p) => (room -= p.length + 2) < 0);

@@ -6,19 +6,20 @@ import { TenantDb } from '../../db/tenant-db.service.js';
 import { FROM_PARENT } from '../../items/parents.js';
 import { AiService, parse, type AiResult, type AiSource } from '../ai.service.js';
 import { valueText } from '../drafting/fields.js';
-import { AiDraftingService, LANGUAGE_NAME, lang, refusedOrEmpty, type Editable } from '../drafting/drafting.service.js';
+import { AiDraftingService, refusedOrEmpty, type Editable } from '../drafting/drafting.service.js';
 import { styleText } from '../drafting/style.js';
 import { approvedData } from '../../forms/derived-options.js';
 import { KNOWLEDGE } from '../generated/knowledge.js';
+import { inLanguage, languageInput, languageOf, LANGUAGES } from '../../i18n/languages.js';
 
 export const FINDING_KINDS = ['missing', 'vague', 'contradictory', 'duplicate', 'glossary'] as const;
 const MAX_FINDINGS = 15;
 const MAX_POINTS = 10;
 
-const languageInput = z.object({ language: z.enum(['en', 'fr']).optional() });
+const readerInput = z.object({ language: languageInput.optional() });
 const dismissInput = z.object({ reason: z.string().trim().min(3).max(500) });
 const explainChecksInput = z.object({
-  language: z.enum(['en', 'fr']).optional(),
+  language: languageInput.optional(),
   findings: z.array(z.object({ check: z.string().max(60), field: z.string().max(60), severity: z.enum(['error', 'warning']).optional() })).min(1).max(30),
 });
 
@@ -54,9 +55,9 @@ export class AiQualityService {
 
   /** US-510: missing, vague, contradictory or duplicate requirements, each pointing to its field. */
   async review(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(languageInput, raw ?? {});
+    const input = parse(readerInput, raw ?? {});
     const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
-    const language = input.language ?? lang(e.version.contentLanguage);
+    const language = input.language ?? languageOf(e.version.contentLanguage);
     const result = await this.ai.run(ctx, {
       purpose: 'quality_review',
       promptId: 'quality-review',
@@ -66,7 +67,7 @@ export class AiQualityService {
       sources: [itemSource(e)],
       values: {
         style: styleText(await this.drafting.style(ctx)),
-        language: LANGUAGE_NAME[language],
+        language: LANGUAGES[language].name,
         stageTitle: e.knowledge.title,
         stageNotes: this.ai.stageNotes(e.item.stage),
         fields: fieldList(e),
@@ -140,13 +141,13 @@ export class AiQualityService {
 
   /** US-512: what of the approved parents is not covered, and what is not in them. */
   async compareWithParent(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(languageInput, raw ?? {});
+    const input = parse(readerInput, raw ?? {});
     const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
     if (!FROM_PARENT[e.item.stage]) throw new ConflictException({ code: 'NO_PARENT_STAGE' });
     const parents = await this.drafting.approvedParents(ctx, projectId, e.item.stage, e.version.data);
     if (!parents.length) throw new ConflictException({ code: 'NO_APPROVED_PARENT' });
-    const language = input.language ?? lang(e.version.contentLanguage);
-    const contentLanguage = lang(e.version.contentLanguage);
+    const language = input.language ?? languageOf(e.version.contentLanguage);
+    const contentLanguage = languageOf(e.version.contentLanguage);
     const sources: AiSource[] = [...parents.map((p) => p.source), itemSource(e)];
     const result = await this.ai.run(ctx, {
       purpose: 'compare_parent',
@@ -156,7 +157,7 @@ export class AiQualityService {
       stage: e.item.stage,
       sources,
       values: {
-        language: LANGUAGE_NAME[language],
+        language: LANGUAGES[language].name,
         stageTitle: e.knowledge.title,
         parents: parents.map((p) => this.drafting.materialText(p, contentLanguage)).join('\n\n'),
         code: e.item.code,
@@ -186,7 +187,7 @@ export class AiQualityService {
 
   /** US-513: the open review comments as a short list of what to fix, each point linked to its comments. */
   async summariseComments(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(languageInput, raw ?? {});
+    const input = parse(readerInput, raw ?? {});
     const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
     const comments = await this.db.withTenant(ctx, (tx) =>
       tx.comment.findMany({
@@ -206,7 +207,7 @@ export class AiQualityService {
     const lines = used.map((c) =>
       c.parentId ? `[${label.get(c.id)}] reply to ${label.get(c.parentId)}: ${c.body}` : `[${label.get(c.id)}] on ${where(c.field)}: ${c.body}`,
     );
-    const language = input.language ?? lang(e.version.contentLanguage);
+    const language = input.language ?? languageOf(e.version.contentLanguage);
     const result = await this.ai.run(ctx, {
       purpose: 'summarise_comments',
       promptId: 'summarise-comments',
@@ -214,7 +215,7 @@ export class AiQualityService {
       itemId,
       stage: e.item.stage,
       sources: [itemSource(e)],
-      values: { language: LANGUAGE_NAME[language], stageTitle: e.knowledge.title, fields: fieldList(e), comments: lines.join('\n') },
+      values: { language: LANGUAGES[language].name, stageTitle: e.knowledge.title, fields: fieldList(e), comments: lines.join('\n') },
     });
     const answer = readJson(result);
     const points = (Array.isArray(answer.points) ? answer.points : [])
@@ -235,7 +236,7 @@ export class AiQualityService {
    * run's own (others are dropped).
    */
   async summariseTestRun(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
-    const input = parse(languageInput, raw ?? {});
+    const input = parse(readerInput, raw ?? {});
     const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
     if (e.item.stage !== 'qa_validation') throw new ConflictException({ code: 'NOT_A_TEST_RUN' });
     const data = e.version.data;
@@ -264,7 +265,7 @@ export class AiQualityService {
         ? defects.map((d) => `- ${str(d.id, 20)} ${str(d.severity, 20) ?? ''} ${str(d.status, 20) ?? ''}${str(d.case, 20) ? ` on ${str(d.case, 20)}` : ''}: ${str(d.title, 300) ?? ''}`)
         : ['(none)']),
     ];
-    const language = input.language ?? lang(e.version.contentLanguage);
+    const language = input.language ?? languageOf(e.version.contentLanguage);
     const result = await this.ai.run(ctx, {
       purpose: 'summarise_test_run',
       promptId: 'summarise-test-run',
@@ -272,7 +273,7 @@ export class AiQualityService {
       itemId,
       stage: e.item.stage,
       sources: [itemSource(e), ...(strategy ? [{ kind: 'item_version' as const, id: strategy.id, code: strategy.code }] : [])] as AiSource[],
-      values: { language: LANGUAGE_NAME[language], run: lines.join('\n') },
+      values: { language: LANGUAGES[language].name, run: lines.join('\n') },
     });
     const answer = readJson(result);
     const list = (v: unknown, key: 'case' | 'story') =>
@@ -303,8 +304,8 @@ export class AiQualityService {
   async explainChecks(ctx: TenantContext, projectId: string, itemId: string, raw: unknown) {
     const input = parse(explainChecksInput, raw);
     const e = await this.drafting.loadItem(ctx, projectId, itemId, 'view');
-    const language = input.language ?? lang(e.version.contentLanguage);
-    const k = KNOWLEDGE[language][e.item.stage];
+    const language = input.language ?? languageOf(e.version.contentLanguage);
+    const k = inLanguage(KNOWLEDGE, language)[e.item.stage];
     const results = input.findings.map((f, i) => {
       const field = k.fields[f.field];
       const message = k.checks[f.check] ?? f.check;
@@ -318,7 +319,7 @@ export class AiQualityService {
       itemId,
       stage: e.item.stage,
       sources: [itemSource(e), { kind: 'knowledge_centre', code: `${e.item.stage}.checks` }],
-      values: { language: LANGUAGE_NAME[language], stageTitle: k.title, results: results.join('\n'), item: keyedText(e) },
+      values: { language: LANGUAGES[language].name, stageTitle: k.title, results: results.join('\n'), item: keyedText(e) },
     });
     const answer = readJson(result);
     const byN = new Map(

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -7,14 +6,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { APP_SETTINGS } from '../../app-settings';
 import type { CompanyPerson } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { PROJECT_TOOLS, type ProjectTool } from '../../core/project-tools.api';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 export interface AuditEventRow {
   id: string;
@@ -37,7 +36,7 @@ export const RECORD_TYPES = ['Tenant', 'TenantSettings', 'TenantMembership', 'Pr
 /** Tenant admin: who did what and when, with filters (US-112). */
 @Component({
   selector: 'app-audit-page',
-  imports: [DatePipe, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, TranslocoDirective],
+  imports: [LocalDatePipe, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, TranslocoDirective],
   templateUrl: './audit-page.html',
   styleUrl: './admin.scss',
 })
@@ -45,7 +44,6 @@ export class AuditPage {
   private readonly http = inject(HttpClient);
   private readonly projectsApi = inject(ProjectsApi);
   protected readonly store = inject(CompanyStore);
-  protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'en' });
 
   protected readonly recordTypes = RECORD_TYPES;
   protected readonly columns = ['when', 'who', 'what', 'record'];

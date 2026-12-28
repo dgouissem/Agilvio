@@ -1,10 +1,11 @@
-import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, ElementRef, input, model, output, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslocoDirective } from '@jsverse/transloco';
 import type { ItemComment, NewComment } from '../../core/comments.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 export interface Person {
   id: string;
@@ -28,7 +29,7 @@ export function mentionQuery(text: string, caret: number): string | null {
  */
 @Component({
   selector: 'app-comments',
-  imports: [DatePipe, NgTemplateOutlet, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
+  imports: [LocalDatePipe, NgTemplateOutlet, MatButtonModule, MatFormFieldModule, MatInputModule, TranslocoDirective],
   templateUrl: './comments.html',
   styleUrl: './comments.scss',
 })

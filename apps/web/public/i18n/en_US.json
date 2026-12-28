@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Loading",
+    "cancel": "Cancel",
+    "save": "Save",
+    "reload": "Reload",
+    "close": "Close"
+  },
+  "errors": {
+    "loadFailed": "Something went wrong while loading this company's data. Try again, or switch company.",
+    "NETWORK": "The server can't be reached. Check your connection and try again.",
+    "UNKNOWN": "Something went wrong. Try again.",
+    "NOT_FOUND": "This project doesn't exist or you are not a member of it.",
+    "FORBIDDEN": "You don't have the right to do this.",
+    "TENANT_FORBIDDEN": "You don't have access to this company.",
+    "VALIDATION_FAILED": "Some fields are not valid. Check them and try again.",
+    "PROJECT_KEY_TAKEN": "Another project already uses this key.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "The project admin must be an active member of the company.",
+    "NOT_IN_COMPANY": "This person is not an active member of the company.",
+    "LAST_PROJECT_ADMIN": "A project needs at least one project admin. Name another one first.",
+    "ALREADY_IN_COMPANY": "This person is already in your company (invited, active or deactivated).",
+    "SIGN_IN_SERVICE_FAILED": "The sign-in service didn't answer. Nothing was saved. Try again in a few minutes.",
+    "INVITATION_EMAIL_FAILED": "The person was added, but the email could not be sent. Use \"Send the email again\".",
+    "CANNOT_CHANGE_SELF": "You can't deactivate yourself. Ask another tenant admin.",
+    "STILL_INVITED": "This person hasn't accepted the invitation yet.",
+    "NOT_INVITED": "This person has already accepted the invitation.",
+    "ACCOUNT_MISMATCH": "This email belongs to a different sign-in account. Contact platform support.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Your work account's email domain isn't allowed for this company's Microsoft sign-in. Ask your tenant admin.",
+    "DOMAIN_TAKEN": "Another company already uses the domain {{domain}}. Contact platform support if it is yours.",
+    "ENTRA_SETUP_FAILED": "The sign-in service couldn't set up Microsoft sign-in. Check the directory ID, then try again. Nothing was saved.",
+    "ACCOUNT_LINK_REFUSED": "This email is already linked to another sign-in account. Contact platform support.",
+    "DRAFT_CHANGED": "Someone else saved this draft since you opened it. Reload to see their changes; your unsaved changes will be lost.",
+    "NOT_AN_EDITOR": "Only the owner and contributors can change this draft.",
+    "NOT_EDITABLE": "This version can't be changed any more.",
+    "FORM_NOT_AVAILABLE": "This kind of item can't be created yet.",
+    "UNKNOWN_LIST": "This list doesn't exist.",
+    "FILE_TOO_LARGE": "This file is over 25 MB. Share a link to it instead.",
+    "FILE_MISSING": "Choose a file to upload.",
+    "FILE_STORE_FAILED": "The file couldn't be stored. Try again in a few minutes.",
+    "FILE_NOT_CLEAN": "This file can't be opened yet: it hasn't passed the malware scan.",
+    "MOVE_NOT_ALLOWED": "This step is not possible from the item's current status. Reload to see where it stands.",
+    "OWNER_ONLY": "Only the item's owner can do this.",
+    "CHECKS_FAILED": "Fix the problems listed before you submit.",
+    "CHECKS_WARNINGS": "Read the warnings, then submit anyway if you wish.",
+    "RESOLVE_THREAD_START": "Resolve the first comment of the thread.",
+    "NO_ELIGIBLE_APPROVER": "Nobody can approve this item yet. See \"Who will be asked to approve\" below.",
+    "NO_APPROVAL_RULES": "Your company has no approval rules yet. Contact support.",
+    "STAGE_NEEDS_APPROVER": "Every stage needs at least one approver.",
+    "NOTHING_TO_PUBLISH": "The draft is the same as the rules in force: there is nothing to publish.",
+    "NO_DRAFT": "There are no unpublished changes.",
+    "NOT_A_MEMBER": "This person is not an active member of the company.",
+    "NOT_AN_APPROVER": "You are not asked to approve this version.",
+    "REASON_REQUIRED": "Your company asks for a reason with this decision.",
+    "NOT_OPEN_FOR_INPUT": "Reviewers can only be invited while the item is being written or reviewed.",
+    "CANNOT_INVITE_SELF": "You can not invite yourself.",
+    "CANNOT_COMMENT": "This person's role can not comment on this stage.",
+    "ALREADY_INVITED": "This person is already invited.",
+    "NO_PARENT_STAGE": "This kind of item does not start from another one.",
+    "WRONG_PARENT_STAGE": "This item cannot be started from that one.",
+    "ALREADY_LINKED": "This item is already linked to a ticket.",
+    "RISK_ONLY": "Likelihood, impact and mitigation are for risks only.",
+    "SAME_ITEM": "An item cannot be linked to itself.",
+    "NO_APPROVED_VERSION": "This item has no approved version yet. Uncheck \"Approved versions only\" to export the latest version.",
+    "AI_OFF": "AI is switched off for this company. A tenant admin can switch it on in Settings.",
+    "AI_OFF_FOR_PROJECT": "AI is switched off for this project.",
+    "AI_NOT_CONFIGURED": "No AI provider is set up for the platform yet.",
+    "AI_TERMS_NOT_ACCEPTED": "Read and accept the provider's current data terms first.",
+    "AI_REJECTED_KEY": "The AI provider did not accept the platform's key. Ask the platform team to check it.",
+    "AI_RATE_LIMITED": "The AI provider is busy. Try again in a minute.",
+    "AI_TIMEOUT": "The AI provider did not answer in time. Try again.",
+    "AI_UNREACHABLE": "The AI provider could not be reached. Try again later.",
+    "AI_PROVIDER_ERROR": "The AI provider could not answer. Try again later.",
+    "AI_LIMIT_REACHED": "This month's AI budget for the company is used up, so AI is paused until the 1st of next month. A tenant admin can raise the limit in Settings.",
+    "AI_SERVICE_REFUSED": "The AI service can't act in the platform.",
+    "NO_APPROVED_PARENT": "AI drafts only from approved parent items. Link an approved parent first.",
+    "NOTHING_TO_DRAFT": "Every text field already has text. Choose one field to draft again.",
+    "NOT_DRAFTABLE": "AI can only draft text fields.",
+    "NOT_IMPROVABLE": "AI can only improve a text field.",
+    "AI_UNREADABLE_ANSWER": "The AI answered in a way the platform could not use. Try again.",
+    "AI_REFUSED": "The AI provider declined this request.",
+    "ALREADY_DECIDED": "This suggestion was already decided.",
+    "SUGGESTION_OUTDATED": "The item has a new version since this suggestion. Ask again.",
+    "NOT_IN_SUGGESTION": "That field is not part of this suggestion.",
+    "UNKNOWN_FIELD": "That field does not exist on this form.",
+    "NO_OPEN_COMMENTS": "There are no open comments to summarize.",
+    "FINDING_CLOSED": "This finding was already dismissed or replaced by a newer check.",
+    "SAME_LANGUAGE": "The item is already in that language.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Your role may not use this hand-off mode.",
+    "GITHUB_NOT_CONNECTED": "Your company has not connected GitHub yet.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps did not accept the sign-in. Check the IDs and the secret, and that the app is a user of the organization.",
+    "ADO_NO_ACCESS": "The connection has no access to this in Azure DevOps. Ask your Azure DevOps admin to grant it.",
+    "ADO_NOT_FOUND": "Not found in Azure DevOps.",
+    "ADO_UNREACHABLE": "Azure DevOps could not be reached. Try again in a moment.",
+    "ADO_ERROR": "Azure DevOps answered with an error. Try again in a moment.",
+    "NOT_CONNECTED": "The project tool is not connected.",
+    "SECRET_MISSING": "The stored secret was not found. Enter it again in Company settings.",
+    "SECRET_STORE_NOT_CONFIGURED": "The key vault is not set up for this installation.",
+    "MAPPING_REQUIRED": "This process is customized: map each type and field first.",
+    "MAPPING_INVALID": "The mapping has problems: see the marks in the table.",
+    "SYNC_NOT_FAILED": "Only a failed sync can be retried or marked as fixed.",
+    "SYNC_ALREADY_WAITING": "The same sync is already waiting to run.",
+    "PROPOSAL_CLOSED": "This change has already been dealt with.",
+    "NOT_A_DRAFT": "Reopen the item first: the change goes into a new draft.",
+    "STAGE_NOT_SYNCED": "Items of this stage do not go to the project tool.",
+    "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform yet.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub did not accept the sign-in. Try installing again.",
+    "GITHUB_NO_ACCESS": "The GitHub app has no access to this.",
+    "GITHUB_NOT_FOUND": "Not found on GitHub, or the app cannot see it.",
+    "GITHUB_UNREACHABLE": "GitHub could not be reached. Try again later.",
+    "GITHUB_ERROR": "GitHub answered with an error. Try again later.",
+    "GITHUB_BUSY": "GitHub is busy and asks to wait. Try again in a moment.",
+    "GITHUB_STATE_INVALID": "This GitHub installation was not started here by you. Start it again from Settings.",
+    "GITHUB_STATE_EXPIRED": "The installation took too long. Start it again from Settings.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Your GitHub account cannot reach this installation.",
+    "GITHUB_INSTALLATION_IN_USE": "This installation is already used by another company. Install the app on your own organization.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "A chosen repository is not reachable by the app.",
+    "GITHUB_REPOSITORY_IN_USE": "A project still uses this repository. Move the project first.",
+    "GITHUB_REPOSITORY_MISSING": "A chosen repository is no longer reachable by the app. Add it again on GitHub or remove it here.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "This repository is not one the company chose.",
+    "GITHUB_ISSUES_OFF": "Issues cannot be created in this repository. Switch them on in its settings on GitHub, or choose another repository.",
+    "GITHUB_FOLDER_IN_USE": "Another project already uses this folder or one inside or above it.",
+    "GITHUB_NOT_MAPPED": "This project has no GitHub repository yet.",
+    "GITHUB_PROMPTS_OFF": "Publishing the AI instructions is off for this project.",
+    "GITHUB_REJECTED": "GitHub refused the change.",
+    "CODE_LINK_URL_INVALID": "This is not the address of a GitHub pull request or branch.",
+    "CODE_LINK_NOT_FOUND": "GitHub has no such pull request or branch (or the app cannot see it).",
+    "CODE_LINK_EXISTS": "This is already linked to the item.",
+    "APPROVAL_RULES_MISSING_STAGE": "This stage has no approval rules yet. Ask a company admin to publish the approval rules.",
+    "LINK_NOT_SAVED": "Save the link in the form before checking it.",
+    "NOT_A_TEST_STRATEGY": "Test cases can only be proposed for a test strategy.",
+    "STORY_NOT_IN_FEATURE": "This story is not an approved story of the Feature.",
+    "NO_CRITERIA": "The approved stories have no acceptance criteria to write cases for yet.",
+    "NOT_A_TEST_RUN": "Only a QA validation can be summarized this way.",
+    "NO_RESULTS": "The test run has no results yet.",
+    "TOOL_NOT_AVAILABLE": "This tool cannot be connected yet.",
+    "TOOL_NOT_CONNECTED": "Your company has not connected this tool.",
+    "OTHER_TOOL_CHOSEN": "This project uses another tool. Change the project tool first.",
+    "CONFIRM_TOOL_CHANGE": "This project has tickets in its current tool. Confirm the change first.",
+    "TICKET_LINKED": "That ticket is already linked to another item.",
+    "TICKET_NOT_FOUND": "No ticket with that number was found.",
+    "TICKET_WRONG_TYPE": "That ticket is not of the type this stage maps to.",
+    "TICKET_OTHER_PROJECT": "That ticket is in another project of the tool.",
+    "TOOL_PROJECT_NOT_FOUND": "That project is not visible to the connection.",
+    "JIRA_NOT_CONFIGURED": "The Jira app is not set up on this platform yet.",
+    "JIRA_APPROVAL_NEEDED": "Jira needs a new approval. A company admin gives it in Company settings.",
+    "JIRA_APPROVAL_REFUSED": "The approval was not given on the Atlassian page. Start again when you are ready.",
+    "JIRA_SIGN_IN_FAILED": "Jira did not accept the sign-in. Connect again.",
+    "JIRA_NO_ACCESS": "The account that approved the connection has no access to this in Jira.",
+    "JIRA_NOT_FOUND": "Not found in Jira, or the account that approved the connection cannot see it.",
+    "JIRA_BUSY": "Jira is busy and asks to wait. Try again in a moment.",
+    "JIRA_UNREACHABLE": "Jira could not be reached. Try again in a moment.",
+    "JIRA_ERROR": "Jira answered with an error. Try again in a moment.",
+    "JIRA_NO_SITE": "The approval covers no Jira site the platform can use. Approve again and choose a site with Jira.",
+    "JIRA_CHOOSE_SITE": "A company admin has to choose the Jira site first, in Company settings.",
+    "JIRA_SITE_IN_USE": "Projects are still mapped to the Jira site used until now. Remove those mappings first, or approve that site again.",
+    "JIRA_STATE_INVALID": "This connection was not started here by you, or you changed company in the meantime. Start it again.",
+    "JIRA_STATE_EXPIRED": "The approval took too long. Start it again."
+  },
+  "shell": {
+    "company": "Company",
+    "language": "Language",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "sections": "Sections",
+    "projects": "Projects",
+    "settings": "Company settings",
+    "audit": "Audit log",
+    "people": "People",
+    "approvalRules": "Approval rules",
+    "myWork": "My work",
+    "search": "Search",
+    "help": "Help"
+  },
+  "welcome": {
+    "title": "Welcome",
+    "body": "Sign in with your company account to see your projects.",
+    "unavailable": "The sign-in service can't be reached right now. Try again in a few minutes.",
+    "workTitle": "Or sign in with your work account",
+    "workEmail": "Work email",
+    "workContinue": "Continue",
+    "workUnknown": "Your company doesn't use Microsoft sign-in here. Use the Sign in button above."
+  },
+  "home": {
+    "projectsTitle": "Projects at {{company}}",
+    "noProjects": "No projects yet. Your tenant admin can create the first one.",
+    "chooseCompany": "Choose a company in the header to see its projects.",
+    "noCompanyTitle": "You are not part of a company yet",
+    "noCompanyBody": "Ask your company's tenant admin to invite you, then sign in again.",
+    "noProjectsAdmin": "No projects yet. Create the first one.",
+    "supportAccess": "Support access: read only, and every page you open is recorded in this company's audit log.",
+    "notMember": "Not a member (you see it as tenant admin)"
+  },
+  "projects": {
+    "back": "All projects",
+    "new": {
+      "button": "New project",
+      "title": "New project",
+      "name": "Project name",
+      "key": "Key",
+      "keyHint": "2 to 10 capital letters or digits, starting with a letter, for example MOB",
+      "projectAdmin": "Project admin",
+      "projectAdminHint": "Manages the project members and their roles",
+      "create": "Create project"
+    },
+    "language": "Export language",
+    "languageAuto": "Each person’s own language",
+    "languageSaved": "Saved",
+    "languageHint": "Documents are exported in this language unless the person picks another."
+  },
+  "members": {
+    "title": "Members",
+    "add": "Add member",
+    "addTitle": "Add a member",
+    "editTitle": "Roles of {{name}}",
+    "person": "Person",
+    "roles": "Roles",
+    "projectAdmin": "Project admin",
+    "projectAdminHint": "Can add and remove members and change their roles. It gives no right on the items themselves.",
+    "noRole": "No role yet",
+    "actions": "Actions",
+    "edit": "Change roles",
+    "remove": "Remove"
+  },
+  "roles": {
+    "requester": {
+      "name": "Requester",
+      "help": "Raises business requests and follows them"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Outcomes, priorities, scope and acceptance"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Funds the work; accountable for the business case"
+    },
+    "business_analyst": {
+      "name": "Business Analyst",
+      "help": "Functional requirements, business rules, user stories"
+    },
+    "solution_architect": {
+      "name": "Solution Architect",
+      "help": "Architecture, integrations, constraints"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Delivery Lead",
+      "help": "Runs the process, watches blockers"
+    },
+    "ux_designer": {
+      "name": "UX/UI Designer",
+      "help": "Journeys, wireframes, design"
+    },
+    "tech_lead": {
+      "name": "Tech Lead",
+      "help": "Implementation approach and standards"
+    },
+    "developer": {
+      "name": "Developer",
+      "help": "Implements and records evidence"
+    },
+    "qa_engineer": {
+      "name": "QA Engineer",
+      "help": "Test strategy, cases, results"
+    },
+    "devops_engineer": {
+      "name": "DevOps Engineer",
+      "help": "Environments, pipelines, operations"
+    },
+    "stakeholder": {
+      "name": "Stakeholder / Reviewer",
+      "help": "Gives feedback, records decisions"
+    },
+    "release_owner": {
+      "name": "Release Owner",
+      "help": "Release readiness and closure"
+    }
+  },
+  "languages": {
+    "en": "English (UK)",
+    "en_US": "English (US)",
+    "zh_Hans": "Chinese (Simplified)",
+    "zh_Hant": "Chinese (Traditional)",
+    "cs": "Czech",
+    "da": "Danish",
+    "nl": "Dutch",
+    "fi": "Finnish",
+    "fr": "French",
+    "de": "German",
+    "hu": "Hungarian",
+    "it": "Italian",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "nb": "Norwegian",
+    "pl": "Polish",
+    "pt_BR": "Portuguese (Brazil)",
+    "ru": "Russian",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "tr": "Turkish",
+    "ar": "Arabic"
+  },
+  "settings": {
+    "title": "Company settings",
+    "productName": "Product name",
+    "productNameHint": "Shown in the header and the browser tab for everyone in your company",
+    "logoUrl": "Logo link",
+    "logoUrlHint": "An https link to your logo image. Leave empty for no logo.",
+    "defaultLanguage": "Default language",
+    "defaultLanguageHint": "Used for people who have not chosen a language yet",
+    "saved": "Settings saved."
+  },
+  "audit": {
+    "title": "Audit log",
+    "intro": "Every change and every refused attempt in your company. Events can never be edited or deleted.",
+    "person": "Person",
+    "anyone": "Anyone",
+    "recordType": "Record",
+    "anything": "Any record",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply filters",
+    "when": "When",
+    "what": "What happened",
+    "record": "Record",
+    "system": "Platform (set-up script)",
+    "empty": "No events match these filters.",
+    "more": "Show more",
+    "outcomes": {
+      "denied": "refused",
+      "failure": "failed",
+      "success": "done"
+    },
+    "actions": {
+      "tenant_created": "Company created",
+      "tenant_settings_changed": "Company settings changed",
+      "project_created": "Project created",
+      "project_member_added": "Member added to a project",
+      "project_member_changed": "Member roles changed",
+      "project_member_removed": "Member removed from a project",
+      "permission_denied": "Action refused",
+      "support_access_opened": "Support access opened",
+      "support_access_closed": "Support access closed",
+      "support_view": "Page viewed by support",
+      "person_invited": "Person invited",
+      "person_invitation_resent": "Invitation sent again",
+      "person_joined": "Person accepted the invitation",
+      "person_deactivated": "Person deactivated",
+      "person_reactivated": "Person reactivated",
+      "sso_saved": "Microsoft sign-in saved",
+      "sso_removed": "Microsoft sign-in disconnected",
+      "person_joined_via_sso": "Person joined with Microsoft sign-in",
+      "item_created": "Item created",
+      "item_draft_saved": "Draft saved",
+      "list_changed": "Company list changed",
+      "file_uploaded": "File uploaded",
+      "file_opened": "File opened",
+      "item_submitted": "Item submitted",
+      "item_withdrawn": "Item withdrawn from review",
+      "item_approved": "Item approved",
+      "item_changes_requested": "Changes requested",
+      "item_rejected": "Item rejected",
+      "item_reopened": "Item reopened",
+      "item_superseded": "Version superseded",
+      "item_blocked": "Item marked as blocked",
+      "item_unblocked": "Blocked cleared",
+      "comment_added": "Comment added",
+      "comment_resolved": "Comment resolved",
+      "comment_reopened": "Comment reopened",
+      "approval_rules_draft_started": "Started changing the approval rules",
+      "approval_rules_stage_saved": "Changed a stage of the approval rules",
+      "approval_rules_stage_reset": "Reset a stage of the approval rules to the default",
+      "approval_rules_stages_added": "Added the new lifecycle stages to the approval rules draft",
+      "approval_rules_published": "Published new approval rules",
+      "approval_rules_draft_discarded": "Discarded unpublished approval rules",
+      "review_decided": "Gave a review decision",
+      "review_reviewer_invited": "Invited a reviewer",
+      "record_created": "Raised a risk, dependency or decision",
+      "record_updated": "Changed a risk, dependency or decision",
+      "record_closed": "Closed a risk, dependency or decision",
+      "record_linked": "Linked a risk, dependency or decision to an item",
+      "record_unlinked": "Unlinked a risk, dependency or decision from an item",
+      "item_link_added": "Linked two items",
+      "item_link_removed": "Removed a link between two items",
+      "export_created": "Exported an item or a stage as Markdown",
+      "project_settings_changed": "Changed project settings",
+      "tenant_ai_switched": "AI switched on or off for the company",
+      "project_ai_switched": "AI switched on or off for a project",
+      "tenant_ai_limit_changed": "Monthly AI limit changed",
+      "tenant_ai_style_changed": "AI writing style changed",
+      "ai_suggestion_decided": "AI suggestion decided",
+      "ai_finding_dismissed": "AI finding dismissed",
+      "agent_handoff_created": "Hand-off package made",
+      "tenant_handoff_roles_changed": "Hand-off roles changed",
+      "integration_connected": "{{tool}} connected",
+      "integration_updated": "{{tool}} connection changed",
+      "integration_tested": "{{tool}} connection tested",
+      "integration_disconnected": "{{tool}} disconnected",
+      "project_ado_mapped": "Project mapped to Azure DevOps",
+      "project_ado_unmapped": "Azure DevOps mapping removed",
+      "sync_job_failed": "Sync failed",
+      "sync_job_retried": "Sync retried",
+      "sync_job_resolved": "Sync failure fixed by hand",
+      "item_sent_to_ado": "Sent to Azure DevOps",
+      "item_updated_in_ado": "Updated in Azure DevOps",
+      "project_ado_backfill": "Approved items sent to Azure DevOps",
+      "ado_proposal_opened": "Edit in Azure DevOps to approved content",
+      "ado_proposal_applied": "New version started from an Azure DevOps edit",
+      "ado_proposal_kept_approved": "Approved text kept over an Azure DevOps edit",
+      "item_linked_to_ado": "Linked to an Azure DevOps work item",
+      "integration_repositories_chosen": "Repositories chosen",
+      "project_github_mapped": "Project GitHub folder set",
+      "project_github_unmapped": "Project GitHub folder removed",
+      "integration_publish_method_changed": "GitHub publishing method changed",
+      "item_published_to_github": "Published to GitHub",
+      "project_prompts_published_to_github": "AI instructions published to GitHub",
+      "project_github_publish_all": "Approved items queued for GitHub",
+      "item_code_linked": "Code linked to an item",
+      "item_code_unlinked": "Code link removed from an item",
+      "project_code_repositories_changed": "Code repositories changed",
+      "project_read_from_ado": "Board read back from Azure DevOps",
+      "tenant_branch_pattern_changed": "Branch name pattern changed",
+      "ado_task_removed": "Task marked removed in Azure DevOps",
+      "plan_tasks_sent_to_ado": "Development plan tasks sent to Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "QA defects sent to Azure DevOps",
+      "release_items_marked": "Items marked as released",
+      "release_github_draft_created": "Draft GitHub release created",
+      "release_tagged_in_ado": "Released items tagged in Azure DevOps",
+      "project_tool_chosen": "Project tool changed",
+      "item_sent_to_tool": "Sent to {{tool}}",
+      "item_updated_in_tool": "Updated in {{tool}}",
+      "item_linked_to_ticket": "Linked to a ticket in {{tool}}",
+      "project_tool_mapped": "Project mapped to {{tool}}",
+      "project_tool_unmapped": "Mapping to {{tool}} removed",
+      "project_tool_backfill": "Approved items sent to {{tool}}",
+      "project_read_from_tool": "Board read back from {{tool}}",
+      "ticket_proposal_opened": "Edit in {{tool}} to approved content",
+      "ticket_proposal_applied": "New version started from an edit in {{tool}}",
+      "ticket_proposal_kept_approved": "Approved text kept over an edit in {{tool}}",
+      "task_ticket_removed": "Task marked removed in {{tool}}",
+      "plan_tasks_sent_to_tool": "Development plan tasks sent to {{tool}}",
+      "qa_validation_defects_sent_to_tool": "QA defects sent to {{tool}}",
+      "release_tagged_in_tool": "Released items tagged in {{tool}}",
+      "integration_approval_needed": "{{tool}} needs a new approval"
+    },
+    "recordTypes": {
+      "Tenant": "Company",
+      "TenantSettings": "Company settings",
+      "Project": "Project",
+      "ProjectMembership": "Project membership",
+      "SupportAccessGrant": "Support access",
+      "Route": "Page",
+      "TenantMembership": "Company membership",
+      "SsoConnection": "Microsoft sign-in",
+      "Item": "Item",
+      "TenantList": "Company list",
+      "ItemFile": "File",
+      "Comment": "Comment",
+      "ApprovalRuleSet": "Approval rules",
+      "ProjectRecord": "Risk, dependency or decision",
+      "Export": "Export",
+      "AiSuggestion": "AI suggestion",
+      "AiFinding": "AI finding",
+      "AgentHandoff": "Hand-off package",
+      "IntegrationConnection": "Integration connection",
+      "SyncJob": "Sync job"
+    }
+  },
+  "people": {
+    "title": "People",
+    "intro": "Everyone who can use the platform in your company. Deactivated people lose access at once.",
+    "status": "Status",
+    "tenantAdmin": "Tenant admin",
+    "statuses": {
+      "invited": "Invited",
+      "active": "Active",
+      "deactivated": "Deactivated"
+    },
+    "resend": "Send the email again",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "resent": "Invitation sent again.",
+    "deactivated": "Deactivated. This person can no longer use your company's projects.",
+    "reactivated": "Reactivated.",
+    "invite": {
+      "button": "Invite a person",
+      "title": "Invite a person",
+      "intro": "They get an email with a link to choose their password. The link works for 7 days.",
+      "email": "Work email",
+      "emailInvalid": "Enter a valid email address.",
+      "name": "Full name",
+      "language": "Email language",
+      "languageHint": "Also their starting language in the platform",
+      "tenantAdminHint": "Tenant admins manage people, projects, settings and the audit log.",
+      "send": "Send invitation",
+      "sent": "Invitation sent."
+    }
+  },
+  "sso": {
+    "title": "Microsoft sign-in (Entra ID)",
+    "intro": "Let your staff sign in with their Microsoft work account. Anyone with an email at your domains then joins your company as a member, with no project roles until a project admin adds them.",
+    "status": "Status",
+    "connected": "connected for {{domains}}",
+    "notConnected": "not connected",
+    "step1": "In the Microsoft Entra admin center, register an application (single tenant).",
+    "step2": "Add this web redirect URI to the application:",
+    "step3": "Create a client secret, then copy the directory ID, the application ID and the secret below.",
+    "directoryId": "Directory (tenant) ID",
+    "directoryIdHint": "From the application overview in Entra",
+    "clientId": "Application (client) ID",
+    "clientIdHint": "From the application overview in Entra",
+    "clientSecret": "Client secret",
+    "clientSecretHint": "The secret value from Entra. It is never shown again here.",
+    "clientSecretKeep": "Leave empty to keep the current secret.",
+    "domains": "Email domains",
+    "domainsHint": "Your company email domains, separated by commas. Public domains such as gmail.com are refused.",
+    "connect": "Connect",
+    "update": "Save changes",
+    "remove": "Disconnect",
+    "saved": "Microsoft sign-in saved.",
+    "removed": "Microsoft sign-in disconnected. Your staff now use their platform password."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Business request",
+      "fields": {
+        "description": {
+          "label": "Description",
+          "help": "What is being asked, in a few sentences.",
+          "example": "Let new customers open a checking account from the mobile app, without visiting a branch."
+        },
+        "problem": {
+          "label": "Business problem or opportunity",
+          "help": "Why this matters now. At least 50 characters: \"see attached\" is not enough.",
+          "example": "Customers wait 9 days on average for a branch appointment; 30% give up before opening an account."
+        },
+        "current_situation": {
+          "label": "Current situation",
+          "help": "How it works today and what it costs.",
+          "example": "Accounts are opened in branch with paper forms; each opening takes 45 minutes of adviser time."
+        },
+        "desired_outcome": {
+          "label": "Desired outcome",
+          "help": "What will be true when this is done. A number helps reviewers.",
+          "example": "80% of new accounts opened in the app within 10 minutes, by the end of next year."
+        },
+        "success_measures": {
+          "label": "Success measures",
+          "help": "One row per measure.",
+          "columns": {
+            "measure": "Measure",
+            "today": "Today",
+            "target": "Target",
+            "by_when": "By when"
+          },
+          "example": "Accounts opened in the app | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Business value and benefits",
+          "help": "What the company gains: money, time, risk, customer satisfaction.",
+          "example": "About 20,000 adviser hours saved a year and fewer lost customers."
+        },
+        "benefit_types": {
+          "label": "Benefit type",
+          "help": "Pick every kind of benefit that applies."
+        },
+        "impacted_groups": {
+          "label": "Target users or impacted groups",
+          "help": "At least one group.",
+          "columns": {
+            "group": "Group",
+            "how_affected": "How affected",
+            "rough_size": "Rough size"
+          },
+          "example": "New retail customers | Open an account alone | 40,000 a year"
+        },
+        "in_scope": {
+          "label": "In scope",
+          "help": "At least one entry.",
+          "example": "Checking accounts for adults living in France"
+        },
+        "out_of_scope": {
+          "label": "Out of scope",
+          "help": "What this request does not cover, to avoid surprises later.",
+          "example": "Business accounts"
+        },
+        "constraints": {
+          "label": "Constraints",
+          "help": "Limits the solution must respect: law, budget, dates, systems.",
+          "example": "Identity checks must meet the anti-money-laundering rules"
+        },
+        "assumptions": {
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "Most customers have a valid ID card and a smartphone camera"
+        },
+        "urgency": {
+          "label": "Urgency",
+          "help": "How soon this is needed. High or critical needs a reason."
+        },
+        "urgency_reason": {
+          "label": "Reason for urgency",
+          "help": "Needed when urgency is high or critical.",
+          "example": "A competitor launches the same service in March."
+        },
+        "requested_by": {
+          "label": "Requested timeframe",
+          "help": "The date by which the business would like a result."
+        },
+        "requester": {
+          "label": "Requesting stakeholder",
+          "help": "The person asking for this work."
+        },
+        "business_owner": {
+          "label": "Business owner",
+          "help": "The person accountable for the result in the business."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Optional here; required on the Epic."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A business request says what the business needs and why, before anyone decides how to build it.",
+        "writer": "Written by a Requester or a Product Owner.",
+        "approver": "Approved by the Product Owner under the default rules; your company may set others.",
+        "tips": "Describe the problem, not the solution. Give numbers: how many people, how much time or money. Name what is out of scope.",
+        "next": "Once approved, the Product Owner turns it into an Epic."
+      }
+    },
+    "epic": {
+      "title": "Epic",
+      "fields": {
+        "source_requests": {
+          "label": "Source business requests",
+          "help": "At least one approved business request."
+        },
+        "objective": {
+          "label": "Objective",
+          "help": "What this Epic sets out to achieve.",
+          "example": "Offer a fully digital account opening in the mobile app."
+        },
+        "business_outcome": {
+          "label": "Business outcome",
+          "help": "The change the business will see.",
+          "example": "Most new customers join without visiting a branch."
+        },
+        "strategic_goals": {
+          "label": "Strategic alignment",
+          "help": "At least one of the company goals."
+        },
+        "alignment_note": {
+          "label": "How it supports these goals",
+          "help": "One or two sentences on how this Epic serves the chosen goals.",
+          "example": "Supports \"Digital first\" by moving our main sales journey to the app."
+        },
+        "in_scope": {
+          "label": "In scope",
+          "help": "At least one entry.",
+          "example": "Identity check, account set-up, first card order"
+        },
+        "out_of_scope": {
+          "label": "Out of scope",
+          "help": "What this Epic does not cover.",
+          "example": "Loans and savings products"
+        },
+        "expected_value": {
+          "label": "Expected value",
+          "help": "In words; add an amount if you have one.",
+          "example": "Lower cost per new account and fewer abandoned openings."
+        },
+        "expected_amount": {
+          "label": "Expected amount",
+          "help": "An estimate is enough; leave empty if unknown.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Currency",
+          "help": "The currency of the expected amount."
+        },
+        "success_measures": {
+          "label": "Success measures",
+          "help": "One row per measure.",
+          "columns": {
+            "measure": "Measure",
+            "baseline": "Baseline",
+            "target": "Target",
+            "by_when": "By when"
+          },
+          "example": "Cost per new account | €95 | €30 | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "High-level capabilities",
+          "help": "Each one usually becomes a Feature.",
+          "example": "Identity check"
+        },
+        "assumptions": {
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "The identity check provider is approved by compliance"
+        },
+        "stakeholders": {
+          "label": "Stakeholders",
+          "help": "People or groups who care about the result, and why.",
+          "columns": {
+            "who": "Person or name",
+            "role": "Role in this Epic",
+            "interest": "Interest"
+          },
+          "example": "Compliance team | Reviewer | Anti-money-laundering rules"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Required. By default the Sponsor approves the Epic."
+        },
+        "priority": {
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
+        },
+        "value_score": {
+          "label": "Value score",
+          "help": "From 1 to 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Start date",
+          "help": "When work is planned to start."
+        },
+        "target_date": {
+          "label": "Target date",
+          "help": "When the outcome should be delivered."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "An Epic is a large piece of work that delivers a business outcome. It groups the Features needed to get there.",
+        "writer": "Written by the Product Owner, from one or more approved business requests.",
+        "approver": "Approved by the Sponsor under the default rules.",
+        "tips": "Link it to the company’s strategic goals. List the capabilities: each one usually becomes a Feature. Add success measures with a baseline and a target.",
+        "next": "Once approved, its capabilities are broken down into Features."
+      }
+    },
+    "feature": {
+      "title": "Feature",
+      "fields": {
+        "parent_epic": {
+          "label": "Parent Epic",
+          "help": "One approved Epic."
+        },
+        "capability": {
+          "label": "Capability delivered",
+          "help": "One of the parent Epic’s capabilities, or a new one.",
+          "example": "Identity check"
+        },
+        "description": {
+          "label": "Description",
+          "help": "What the Feature does, in plain words.",
+          "example": "The customer photographs their ID card and takes a selfie; the app checks both match."
+        },
+        "user_value": {
+          "label": "Value for users",
+          "help": "What changes for the people who use it.",
+          "example": "Proving who you are takes two minutes instead of a branch visit."
+        },
+        "in_scope": {
+          "label": "In scope",
+          "help": "At least one entry.",
+          "example": "French ID cards and passports"
+        },
+        "out_of_scope": {
+          "label": "Out of scope",
+          "help": "What this Feature does not cover.",
+          "example": "Residence permits"
+        },
+        "business_rules": {
+          "label": "Business rules",
+          "help": "Rules the Feature must follow, one per entry.",
+          "example": "An expired document is refused"
+        },
+        "acceptance_conditions": {
+          "label": "Acceptance conditions",
+          "help": "At least one: how the business will accept this Feature.",
+          "example": "9 out of 10 test customers pass the check on the first try"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Decides scope and accepts the Feature."
+        },
+        "business_analyst": {
+          "label": "Business Analyst",
+          "help": "Writes the specification and stories."
+        },
+        "priority": {
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
+        },
+        "size": {
+          "label": "Size",
+          "help": "A rough size: S, M, L or XL."
+        },
+        "target_release": {
+          "label": "Target release",
+          "help": "The release this Feature is planned for.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A Feature is one capability users can see, small enough to deliver in a release.",
+        "writer": "Written by the Product Owner or a Business Analyst, from an approved Epic.",
+        "approver": "Approved by the Product Owner under the default rules (the Sponsor if the Product Owner wrote it).",
+        "tips": "Say what changes for users. Write acceptance conditions the business can check. Close blocking questions before Submit.",
+        "next": "Once approved, the Business Analyst writes its functional specification and user stories."
+      }
+    },
+    "functional_spec": {
+      "title": "Functional specification",
+      "fields": {
+        "features": {
+          "label": "Features covered",
+          "help": "One or more approved Features."
+        },
+        "context": {
+          "label": "Context and purpose",
+          "help": "Why this specification exists and what it covers.",
+          "example": "Describes the identity check of the mobile account opening, for Feature FE-0001."
+        },
+        "actors": {
+          "label": "Actors",
+          "help": "Everyone and everything that takes part.",
+          "columns": {
+            "actor": "Actor",
+            "description": "Description",
+            "kind": "Kind"
+          },
+          "example": "New customer | Opens the account in the app | Person"
+        },
+        "requirements": {
+          "label": "Functional requirements",
+          "help": "Numbers (FR-01, FR-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "text": "Requirement",
+            "priority": "Priority",
+            "source": "Source"
+          },
+          "example": "FR-01 | The app reads the name and birth date from the ID card | Must | Compliance"
+        },
+        "rules": {
+          "label": "Business rules",
+          "help": "Numbers (RULE-01…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "rule": "Rule",
+            "example": "Example"
+          },
+          "example": "RULE-01 | A document that expires within 30 days is refused | Card valid until next week: refused"
+        },
+        "data_items": {
+          "label": "Data items",
+          "help": "The information the solution reads or stores.",
+          "columns": {
+            "item": "Data item",
+            "meaning": "Meaning",
+            "format": "Format",
+            "mandatory": "Mandatory",
+            "source": "Source",
+            "personal": "Personal data"
+          },
+          "example": "Birth date | Date of birth on the ID | YYYY-MM-DD | Yes | ID card | Yes"
+        },
+        "process": {
+          "label": "Process and screens",
+          "help": "The steps people follow and the screens they see.",
+          "example": "1. The customer scans the card. 2. The app shows the data read. 3. The customer takes a selfie. 4. The app shows the result."
+        },
+        "use_cases": {
+          "label": "Use cases",
+          "help": "How a person reaches a goal, step by step. Numbers (UC-01, UC-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "goal": "Goal",
+            "actor": "Actor",
+            "steps": "Steps",
+            "result": "Result"
+          },
+          "example": "UC-01 | Prove my identity | New customer | 1. Scan the ID card. 2. Check the data read. 3. Take a selfie. | The identity is confirmed"
+        },
+        "exceptions": {
+          "label": "Exceptions and error cases",
+          "help": "What can go wrong, and what should happen then.",
+          "columns": {
+            "scenario": "Scenario",
+            "expected": "Expected behavior"
+          },
+          "example": "The photo is blurred | Ask the customer to try again, up to 3 times"
+        },
+        "permissions": {
+          "label": "Permissions",
+          "help": "Who may do what, and when.",
+          "columns": {
+            "actor": "Actor",
+            "action": "Action",
+            "allowed_when": "Allowed when"
+          },
+          "example": "Branch adviser | See the check result | The customer asked for help"
+        },
+        "nfrs": {
+          "label": "Non-functional requirements",
+          "help": "Speed, security, availability and other qualities.",
+          "columns": {
+            "category": "Category",
+            "requirement": "Requirement",
+            "target": "Target",
+            "consulted": "Consulted"
+          },
+          "example": "Performance | The check answers quickly | Under 5 seconds | Yes"
+        },
+        "assumptions": {
+          "label": "Assumptions",
+          "help": "What you take as true without having checked it yet.",
+          "example": "The provider returns a result for 99% of checks"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Which selfie quality is enough? | Provider | Their default threshold | Answered | No"
+        },
+        "business_analyst": {
+          "label": "Business Analyst",
+          "help": "The author of this specification."
+        },
+        "solution_architect": {
+          "label": "Solution Architect",
+          "help": "Checks that the solution fits the systems."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A functional specification describes exactly what the solution must do: actors, requirements, rules, data and error cases.",
+        "writer": "Written by a Business Analyst for one or more approved Features.",
+        "approver": "Approved by the Product Owner and the Solution Architect together under the default rules.",
+        "tips": "One requirement per row; the platform numbers them FR-01, FR-02… Give an example for each business rule. Describe who does what in the use cases (UC-01, UC-02…). Think about what can go wrong.",
+        "next": "User stories then point to its requirements and use cases, and the platform shows any that no story covers yet."
+      }
+    },
+    "user_story": {
+      "title": "User story",
+      "fields": {
+        "parent_feature": {
+          "label": "Parent Feature",
+          "help": "One approved Feature."
+        },
+        "requirements": {
+          "label": "Requirements covered",
+          "help": "From the approved specifications of the parent Feature."
+        },
+        "use_cases": {
+          "label": "Use cases covered",
+          "help": "From the approved specifications of the parent Feature."
+        },
+        "persona": {
+          "label": "As a",
+          "help": "An actor from the specification, or another person.",
+          "example": "new customer"
+        },
+        "need": {
+          "label": "I want",
+          "help": "What the person wants to do, from their point of view.",
+          "example": "to scan my ID card with my phone"
+        },
+        "benefit": {
+          "label": "So that",
+          "help": "Why it matters to them.",
+          "example": "I don’t have to type my details"
+        },
+        "statement": {
+          "label": "Story",
+          "help": "Built from the three fields above."
+        },
+        "description": {
+          "label": "Description",
+          "help": "Anything the team needs beyond the story itself.",
+          "example": "The scan screen opens the back camera and shows a frame for the card."
+        },
+        "acceptance_criteria": {
+          "label": "Acceptance criteria",
+          "help": "Given, When and Then together, or free text.",
+          "columns": {
+            "given": "Given",
+            "when": "When",
+            "then": "Then",
+            "text": "Or in your words"
+          },
+          "example": "a valid ID card | I scan it | my name and birth date are filled in"
+        },
+        "rules": {
+          "label": "Business rules applied",
+          "help": "Rules from the specification that apply to this story.",
+          "example": "FS-0001/RULE-01 (or type a rule in your words: \"An expired document is refused\")"
+        },
+        "priority": {
+          "label": "Priority",
+          "help": "1 is the most urgent, 4 the least."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "The team’s estimate of effort."
+        },
+        "ready_checklist": {
+          "label": "Definition of Ready",
+          "help": "Every entry must be checked before Submit."
+        },
+        "business_analyst": {
+          "label": "Business Analyst",
+          "help": "Writes and answers questions on this story."
+        },
+        "design_links": {
+          "label": "Design links",
+          "help": "Links to mock-ups or design files.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteration",
+          "help": "The sprint planned for this story.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A user story is a small piece of value the team can build in one sprint, told from the user’s point of view.",
+        "writer": "Written by the Product Owner or a Business Analyst, from an approved Feature.",
+        "approver": "Approved by the Product Owner under the default rules.",
+        "tips": "Use \"As a…, I want… so that…\". Write acceptance criteria as Given, When, Then. Check the Definition of Ready before Submit.",
+        "next": "Once approved, the story goes to the team’s board in the project’s tool, when it has one, ready for a sprint."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI design",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this design is part of."
+        },
+        "covered_stories": {
+          "label": "User stories covered",
+          "help": "The approved stories of this Feature that the design shows. Every one needs at least one screen."
+        },
+        "personas": {
+          "label": "Personas",
+          "help": "Who uses these screens and what they need from them.",
+          "columns": {
+            "persona": "Persona",
+            "need": "What they need"
+          },
+          "example": "First-time customer | Open an account in under 10 minutes on a phone"
+        },
+        "user_journeys": {
+          "label": "User journeys",
+          "help": "The steps a person goes through, from start to end, including the main error paths.",
+          "example": "Welcome, scan ID card, take selfie, check details, confirm. If the scan fails twice: offer a branch visit."
+        },
+        "navigation": {
+          "label": "Navigation",
+          "help": "How the screens connect: menus, back buttons, where each journey starts.",
+          "example": "Opened from the welcome screen; Back returns to the previous step without losing what was typed."
+        },
+        "screens": {
+          "label": "Screens",
+          "help": "One row per screen. Numbers (SCR-01, SCR-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "screen": "Screen",
+            "purpose": "Purpose",
+            "stories": "Stories shown"
+          },
+          "example": "SCR-01 | ID scan | Guide the person to scan the front of the ID card | US-0004"
+        },
+        "design_links": {
+          "label": "Design links",
+          "help": "Links to the design files (Figma, Adobe XD, Miro or any other tool), https only. The platform can check that each link answers; it never opens the file.",
+          "columns": {
+            "url": "Link (https)",
+            "kind": "Kind",
+            "screen": "Screen (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototype | SCR-01"
+        },
+        "interaction": {
+          "label": "Interaction and states",
+          "help": "Loading, empty, error and success states; animations and gestures that matter.",
+          "example": "While the scan runs, a progress ring shows; after 20 seconds without a result, the error state offers to try again."
+        },
+        "responsive": {
+          "label": "Screen sizes",
+          "help": "The screen sizes the design covers."
+        },
+        "accessibility_target": {
+          "label": "Accessibility target",
+          "help": "The level the screens must meet."
+        },
+        "accessibility_notes": {
+          "label": "Accessibility notes",
+          "help": "How the design meets the target: contrast, focus order, text alternatives, touch target sizes.",
+          "example": "All text has a contrast of at least 4.5:1; the camera screen gives spoken guidance for people who can't see the frame."
+        },
+        "design_system": {
+          "label": "Design system",
+          "help": "The components and styles used, and any new component this design adds.",
+          "example": "Uses the bank's design system 3.2; adds one new component: the document scan frame."
+        },
+        "ux_feedback": {
+          "label": "Feedback from users",
+          "help": "What tests or interviews found and what was decided.",
+          "columns": {
+            "source": "Source",
+            "finding": "Finding",
+            "decision": "Decision"
+          },
+          "example": "Hallway test, 5 people | 3 of 5 missed the Retry button | Button moved above the photo"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A UX/UI design shows how people will use a Feature: who they are, their journeys, the screens and how the screens meet accessibility needs.",
+        "writer": "Written by a UX Designer for one approved Feature, once its user stories are approved.",
+        "approver": "Approved by the Product Owner under the default rules.",
+        "tips": "Keep the real design in your design tool and paste its links here. Give each screen the stories it shows, so reviewers see that every story has a screen.",
+        "next": "The technical specification and the test strategy then build on the approved design."
+      }
+    },
+    "technical_spec": {
+      "title": "Technical specification",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature this specification builds. It needs an approved functional specification."
+        },
+        "context": {
+          "label": "Context and scope",
+          "help": "What this specification covers and what it leaves out.",
+          "example": "Covers the identity check of mobile account opening (FE-0001); card ordering is out of scope."
+        },
+        "architecture": {
+          "label": "Architecture overview",
+          "help": "How the parts fit together. Attach or link a diagram under Attachments.",
+          "example": "The app calls a new ID-check service, which calls the identity provider and stores the result in the customer file."
+        },
+        "components": {
+          "label": "Components",
+          "help": "One row per component. Numbers (CMP-01, CMP-02…) are given on save and never change. Pick the functional requirements each one covers: every requirement needs at least one component.",
+          "columns": {
+            "id": "No.",
+            "component": "Component",
+            "responsibility": "Responsibility",
+            "requirements": "Requirements covered"
+          },
+          "example": "CMP-01 | ID-check service | Sends the scan to the provider and keeps the result | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "APIs and integration contracts",
+          "help": "The interfaces the components offer (in) or call (out), and who owns each.",
+          "columns": {
+            "name": "Name",
+            "direction": "Direction",
+            "protocol": "Protocol",
+            "owner": "Owner"
+          },
+          "example": "Identity provider API | Out | REST over HTTPS | Partner team"
+        },
+        "data_model": {
+          "label": "Data model and flows",
+          "help": "The data stored or passed on, and where it goes.",
+          "example": "Stores the check result (passed, failed, reason) for 5 years; never stores the ID photo."
+        },
+        "security": {
+          "label": "Security",
+          "help": "Authentication, permissions, encryption, personal data and threats considered.",
+          "example": "Calls to the provider use mutual TLS; results are encrypted at rest; only the onboarding service can read them."
+        },
+        "performance": {
+          "label": "Performance targets",
+          "help": "Measurable targets the solution must meet.",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target"
+          },
+          "example": "Time to check result | Under 10 seconds for 95% of checks"
+        },
+        "observability": {
+          "label": "Logging and monitoring",
+          "help": "What is logged, measured and alerted on.",
+          "example": "Each check logs its duration and result code; an alert fires when more than 5% fail in 10 minutes."
+        },
+        "constraints": {
+          "label": "Technical constraints",
+          "help": "Limits the solution must respect: platforms, versions, hosting, budget.",
+          "example": "Must run in the bank's EU Azure region; the provider allows 20 calls per second."
+        },
+        "decisions": {
+          "label": "Technical decisions",
+          "help": "Numbers (DEC-01, DEC-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "decision": "Decision",
+            "reason": "Reason",
+            "alternatives": "Alternatives considered"
+          },
+          "example": "DEC-01 | Call the provider from the server, not the app | Keeps the API key off phones | Direct call from the app"
+        },
+        "risks": {
+          "label": "Technical risks",
+          "help": "A high-impact risk needs a mitigation.",
+          "columns": {
+            "risk": "Risk",
+            "impact": "Impact",
+            "mitigation": "Mitigation"
+          },
+          "example": "Provider outage | High | Queue checks and tell the customer we'll email the result"
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A technical specification describes how a Feature is built: components, interfaces, data, security and quality targets, with decisions and risks written down.",
+        "writer": "Written by a Solution Architect or a Tech Lead for one approved Feature, once its functional specification is approved.",
+        "approver": "Approved by the Solution Architect, or by a Tech Lead when the architect wrote it, under the default rules.",
+        "tips": "Start from the functional requirements: give each one at least one component. Write down why you chose a solution, not only what it is.",
+        "next": "The development plan then breaks the work into tasks for each user story."
+      }
+    },
+    "development_preparation": {
+      "title": "Development plan",
+      "fields": {
+        "story": {
+          "label": "User story",
+          "help": "The approved user story this plan builds. Its Feature needs an approved technical specification."
+        },
+        "approach": {
+          "label": "Implementation approach",
+          "help": "How the team will build the story, in a few sentences.",
+          "example": "Add an upload screen to the app and a new endpoint in the ID-check service; reuse the existing image compression."
+        },
+        "tasks": {
+          "label": "Technical tasks",
+          "help": "One row per task. Numbers (TSK-01, TSK-02…) are given on save and never change. Pick the component of the technical specification each task works on, and give an estimate in hours: split any task over 40 hours.",
+          "columns": {
+            "id": "No.",
+            "task": "Task",
+            "kind": "Kind",
+            "component": "Component",
+            "estimate": "Estimate (hours)"
+          },
+          "example": "TSK-01 | Build the upload screen | Development | TS-0001/CMP-01 | 12",
+          "total": "Total: {{hours}} hours"
+        },
+        "branch": {
+          "label": "Branch name",
+          "help": "The Git branch for this story. A name is suggested from the story code; the company pattern is shown in Settings.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Configuration and secrets needed",
+          "help": "Settings and secrets the work needs. Name them; never write a secret value here.",
+          "example": "A new key vault entry for the ID provider API key; a timeout setting of 10 seconds."
+        },
+        "environments": {
+          "label": "Environments",
+          "help": "Where the work is deployed before release."
+        },
+        "feature_flags": {
+          "label": "Feature flags",
+          "help": "Switches that turn the new behavior on or off.",
+          "columns": {
+            "flag": "Flag",
+            "purpose": "Purpose",
+            "default": "On by default"
+          },
+          "example": "id-upload | Lets customers upload an ID photo | No"
+        },
+        "quality": {
+          "label": "Quality expectations",
+          "help": "Code quality, test coverage or performance the team agrees on for this story.",
+          "example": "Unit tests cover the new endpoint; the screen passes the accessibility checks."
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Check each item the team agrees to meet. An item left unchecked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not checked",
+          "help": "For each unchecked item, say why it does not apply to this story.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Documentation updated | No user-facing change"
+        },
+        "dod_additions": {
+          "label": "Extra Done items for this story",
+          "help": "Items the team adds for this story only.",
+          "example": "Security team has reviewed the upload limits"
+        },
+        "dependencies": {
+          "label": "Dependencies and order",
+          "help": "What must happen first, inside or outside the team.",
+          "example": "The provider sandbox account must be ready before TSK-02."
+        },
+        "open_questions": {
+          "label": "Open questions",
+          "help": "A blocking question must be answered or closed before approval.",
+          "columns": {
+            "question": "Question",
+            "asked_of": "Asked of",
+            "answer": "Answer",
+            "state": "State",
+            "blocking": "Blocks approval"
+          },
+          "example": "Do we accept damaged cards? | Compliance | Not if the photo is unreadable | Answered | No"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A development plan splits one approved user story into technical tasks with estimates, and records the Definition of Done the team agrees on.",
+        "writer": "Written by a Tech Lead for one approved user story, once the technical specification of its Feature is approved.",
+        "approver": "Approved by the Solution Architect, or by another Tech Lead, under the default rules.",
+        "tips": "Give each component of the technical specification at least one task. Keep tasks small: split any task over 40 hours.",
+        "next": "When the plan is approved, its tasks appear on the board of the project’s tool, under the story."
+      }
+    },
+    "test_strategy": {
+      "title": "Test strategy",
+      "fields": {
+        "feature": {
+          "label": "Feature",
+          "help": "The approved Feature these tests cover. Test cases are written against the acceptance criteria of its approved user stories."
+        },
+        "objectives": {
+          "label": "Test objectives",
+          "help": "What the tests must prove, in a few sentences.",
+          "example": "Prove that customers can open an account with a valid ID card, and that expired or unreadable cards are refused."
+        },
+        "levels": {
+          "label": "Test levels",
+          "help": "The kinds of testing this Feature needs."
+        },
+        "environments": {
+          "label": "Test environments",
+          "help": "Where the tests run. The list is the company’s, in Settings."
+        },
+        "test_data": {
+          "label": "Test data",
+          "help": "The data the tests need and where it comes from. Describe it; never use real personal data.",
+          "example": "Made-up ID cards from the provider sandbox: 5 valid, 3 expired, 2 unreadable."
+        },
+        "test_cases": {
+          "label": "Test cases",
+          "help": "One row per case. Numbers (TC-01, TC-02…) are given on save and never change. Pick the story and the acceptance criterion each case checks: every criterion needs at least one case.",
+          "columns": {
+            "id": "No.",
+            "title": "Title",
+            "story": "User story",
+            "criterion": "Acceptance criterion",
+            "kind": "Kind",
+            "steps": "Steps",
+            "expected": "Expected result",
+            "priority": "Priority",
+            "automate": "To automate"
+          },
+          "example": "TC-01 | Expired card | US-0001 | US-0001/AC-2 | Negative | Upload an expired card | The card is refused with a clear message | 2 High | Yes"
+        },
+        "regression": {
+          "label": "Regression scope",
+          "help": "What already works and must be tested again.",
+          "example": "Sign-in and the existing account summary screen."
+        },
+        "non_functional": {
+          "label": "Non-functional tests",
+          "help": "How each performance target of the technical specification is tested.",
+          "columns": {
+            "measure": "Measure",
+            "target": "Target",
+            "how": "How it is tested"
+          },
+          "example": "TS-0001: Upload time | 2 seconds | Load test with 200 users"
+        },
+        "entry_criteria": {
+          "label": "Entry criteria",
+          "help": "What must be true before testing starts.",
+          "example": "The build is deployed to the test environment and the test data is loaded."
+        },
+        "exit_criteria": {
+          "label": "Exit criteria",
+          "help": "What must be true before testing ends.",
+          "example": "All priority 1 and 2 cases pass; no open critical defect."
+        },
+        "risks": {
+          "label": "Test risks",
+          "help": "What could stop or weaken the testing, and how you handle it.",
+          "columns": {
+            "risk": "Risk",
+            "mitigation": "Mitigation"
+          },
+          "example": "The provider sandbox is down | Keep recorded answers to replay"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "copy": {
+        "button": "Copy cases from another Feature",
+        "title": "Copy test cases",
+        "intro": "Pick a test strategy of this project. Its cases are added at the end of yours as new rows: they get new numbers on save, and you pick their story and criterion again.",
+        "none": "No other test strategy of this project has test cases yet.",
+        "cases": "Test cases: {{count}}",
+        "copy": "Copy",
+        "cancel": "Cancel",
+        "done": "Test cases copied: {{count}}. Link each one to a story and a criterion."
+      },
+      "guide": {
+        "purpose": "A test strategy says how one approved Feature is tested, and lists the test cases that check the acceptance criteria of its stories.",
+        "writer": "Written by a QA Engineer for one approved Feature.",
+        "approver": "Approved by the Product Owner and a Tech Lead, under the default rules.",
+        "tips": "Give every acceptance criterion at least one case, and add negative cases (what must be refused) for at least half of the stories.",
+        "next": "When the strategy is approved, the team runs its cases in the test environments, starting with the highest priority."
+      }
+    },
+    "implementation": {
+      "title": "Implementation record",
+      "fields": {
+        "plan": {
+          "label": "Development plan",
+          "help": "The approved development plan this record follows. Its story is the one that was built."
+        },
+        "pull_requests": {
+          "label": "Pull requests",
+          "help": "The pull requests that implement the story. They come from GitHub: those linked to the story, the plan or this record are offered, and the open or merged ones are filled in when the record starts. To add another, link it in the Code panel first. At least one must be merged.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Note"
+          },
+          "example": "acme-bank/mobile-app#42 Upload ID document (merged) | Main change"
+        },
+        "branch": {
+          "label": "Branch",
+          "help": "The Git branch the work was done on, from the plan.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "What was built",
+          "help": "What the code now does, in a few sentences, for the QA engineer and the Product Owner.",
+          "example": "Customers can take or choose a photo of their ID card; the app compresses it and sends it to the ID-check service, which answers within 10 seconds."
+        },
+        "open_tasks": {
+          "label": "Tasks not done on the board",
+          "help": "Tasks of the plan that are not Closed or Done on the board are listed by the checks. Explain each one here.",
+          "columns": {
+            "task": "Task",
+            "reason": "Why it is not done"
+          },
+          "example": "TSK-04 | Moved to the next story with the Product Owner's agreement"
+        },
+        "deviations": {
+          "label": "Changes from the technical specification",
+          "help": "Anything built differently from the approved technical specification: the component, what changed and why.",
+          "columns": {
+            "component": "Component",
+            "change": "What changed",
+            "reason": "Why"
+          },
+          "example": "TS-0001/CMP-02 | Images are compressed on the phone, not on the server | Faster upload on slow networks"
+        },
+        "tests_added": {
+          "label": "Automated tests added",
+          "help": "The unit, integration or end-to-end tests added or changed for this story.",
+          "example": "Unit tests for the compression and the upload endpoint; one end-to-end test for the happy path."
+        },
+        "coverage_report": {
+          "label": "Coverage report",
+          "help": "An optional link to the test coverage report.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definition of Done",
+          "help": "Starts from the plan. Check each item met; an item left unchecked needs a reason below."
+        },
+        "dod_exceptions": {
+          "label": "Definition of Done items not checked",
+          "help": "For each unchecked item, say why.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Documentation updated | No user-facing change"
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "Problems the team knows about and will fix later, with their impact.",
+          "columns": {
+            "issue": "Issue",
+            "impact": "Impact",
+            "follow_up": "Follow-up"
+          },
+          "example": "Very large photos take 15 seconds | Low | Story US-0051"
+        },
+        "release_notes_hint": {
+          "label": "For the release notes",
+          "help": "One sentence on what a user will notice.",
+          "example": "You can now upload a photo of your ID card in the app."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "An implementation record says how one approved development plan was built: its pull requests, changes from the technical specification, the tests added and the Definition of Done.",
+        "writer": "Written by a Developer or a Tech Lead once the development plan is approved.",
+        "approver": "Approved by the Tech Lead, or by the Solution Architect when a Tech Lead wrote it, under the default rules.",
+        "tips": "Link the pull requests in GitHub with the story code in their title or branch, so they are offered here. Explain every task not done and every Done item not checked.",
+        "next": "When the record is approved, the story is ready for QA validation."
+      }
+    },
+    "qa_validation": {
+      "title": "QA validation",
+      "fields": {
+        "strategy": {
+          "label": "Test strategy",
+          "help": "The approved test strategy this run follows. Its cases are listed below when the run starts."
+        },
+        "environment": {
+          "label": "Environment",
+          "help": "Where the cases were run."
+        },
+        "build": {
+          "label": "Build or version tested",
+          "help": "A tag, a version number or a commit, so anyone can find exactly what was tested.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Test results",
+          "help": "One row per case of the strategy: passed, failed, blocked or not run, with a link to the evidence. Results of automated cases can be imported from a JUnit XML report. A failed case needs a defect.",
+          "columns": {
+            "case": "Case",
+            "result": "Result",
+            "evidence": "Evidence",
+            "notes": "Notes"
+          },
+          "example": "TC-03 Expired card | Failed | https://ci.example.com/run/88 | Accepted the card"
+        },
+        "defects": {
+          "label": "Defects",
+          "help": "What does not work as the acceptance criterion says. Numbers (DEF-01, DEF-02…) are given on save and never change.",
+          "columns": {
+            "id": "No.",
+            "title": "Defect",
+            "severity": "Severity",
+            "case": "Case",
+            "status": "Status",
+            "board_link": "On the board"
+          },
+          "example": "DEF-01 | Expired ID card is accepted | Major | TC-03 | Open"
+        },
+        "non_functional": {
+          "label": "Non-functional results",
+          "help": "The strategy's measures, with the value measured and whether the target was met.",
+          "columns": {
+            "measure": "Measure",
+            "measured": "Measured",
+            "met": "Target met"
+          },
+          "example": "TS-0001: ID check response time (under 10 s) | 6.2 s | Yes"
+        },
+        "exit_criteria_met": {
+          "label": "Exit criteria met",
+          "help": "Check when the exit criteria of the test strategy are met."
+        },
+        "exit_criteria": {
+          "label": "Exit criteria notes",
+          "help": "How the run measures up to each exit criterion of the strategy.",
+          "example": "All must-have cases passed; one minor defect is accepted by the Product Owner."
+        },
+        "recommendation": {
+          "label": "Recommendation",
+          "help": "Whether the Feature can go to release. \"Ready\" is not possible while a critical or major defect is open."
+        },
+        "summary": {
+          "label": "Summary",
+          "help": "What was tested, what was found and what is left, for the Product Owner.",
+          "example": "36 of 38 cases passed. DEF-01 was fixed in rc.2 and retested; DEF-02 is minor and accepted."
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A QA validation records one test run of a Feature's approved test strategy: the result of every case, the defects found, and whether the Feature is ready to go.",
+        "writer": "Written by a QA Engineer once a story of the Feature has an approved implementation record.",
+        "approver": "Approved by the Product Owner, or by the Sponsor, under the default rules.",
+        "tips": "Import the results of automated cases from the JUnit XML report of your CI. Raise a defect from each failed case. Start another run for another environment or build.",
+        "next": "When the run is approved with \"ready\", the Feature can go into a release."
+      },
+      "tools": {
+        "import": "Import JUnit XML",
+        "imported": "{{cases}} cases filled in from {{tests}} tests.",
+        "importFailed": "The file could not be read as a JUnit XML report.",
+        "unmatched": "Tests that name no case of the strategy: {{count}}",
+        "raiseIntro": "Failed cases without a defect:",
+        "raiseLabel": "Raise a defect",
+        "raise": "Raise a defect for {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Acceptance and release",
+      "fields": {
+        "version": {
+          "label": "Release name or version",
+          "help": "How the team and users will name this release.",
+          "example": "Mobile onboarding 1.0"
+        },
+        "features": {
+          "label": "Features in this release",
+          "help": "Only Features whose latest QA validation is approved are offered."
+        },
+        "acceptance": {
+          "label": "Acceptance",
+          "help": "One row per Feature: accepted or not, with notes. A Feature not accepted must leave the release. The Product Owner’s approval of the release records who accepted.",
+          "columns": {
+            "feature": "Feature",
+            "accepted": "Accepted",
+            "notes": "Notes"
+          },
+          "example": "FE-0001 Identity check | Yes | Accepted at the demo of January 12"
+        },
+        "known_issues": {
+          "label": "Known issues",
+          "help": "The defects accepted in the QA validations of these Features, each with a workaround for users and support.",
+          "columns": {
+            "defect": "Defect",
+            "workaround": "Workaround"
+          },
+          "example": "QA-0001/DEF-02 Typo on the result page | None needed; fixed in 1.0.1"
+        },
+        "release_notes": {
+          "label": "Release notes",
+          "help": "What changes for users, in their words.",
+          "example": "You can now open an account from your phone by uploading your ID card."
+        },
+        "planned_at": {
+          "label": "Planned date",
+          "help": "The day the release goes live."
+        },
+        "planned_window": {
+          "label": "Time window",
+          "help": "When on that day, with the time zone.",
+          "example": "22:00 to 23:00 CET"
+        },
+        "environment": {
+          "label": "Target environment",
+          "help": "Where the release goes."
+        },
+        "deployment_steps": {
+          "label": "Deployment plan",
+          "help": "The steps, in order, and who does each.",
+          "example": "1. Freeze merges (Tom). 2. Deploy tag 1.0.0 with the pipeline (Dana). 3. Smoke test (Quinn)."
+        },
+        "rollback": {
+          "label": "Rollback plan",
+          "help": "How to go back if the release goes wrong, and who decides.",
+          "example": "Redeploy tag 0.9.4 with the pipeline; the Release Owner decides within 30 minutes."
+        },
+        "communication": {
+          "label": "Who is told",
+          "help": "The people to inform, how and when.",
+          "columns": {
+            "audience": "Audience",
+            "channel": "Channel",
+            "when": "When"
+          },
+          "example": "Branch staff | Email | The day before"
+        },
+        "checklist": {
+          "label": "Go-live checklist",
+          "help": "Check each item of the company’s go-live checklist, or explain below why it is not done."
+        },
+        "checklist_exceptions": {
+          "label": "Checklist items not done",
+          "help": "An item left unchecked needs a reason.",
+          "columns": {
+            "item": "Item",
+            "reason": "Reason"
+          },
+          "example": "Data backed up | No data change in this release"
+        },
+        "attachments": {
+          "label": "Attachments",
+          "help": "Upload files or link to outside documents."
+        }
+      },
+      "guide": {
+        "purpose": "A release gathers the Features that are ready, records their acceptance and plans how they go live, with a way back.",
+        "writer": "Written by the Release Owner or the Product Owner.",
+        "approver": "Approved by the Product Owner and the Sponsor, under the default rules.",
+        "tips": "Pick only Features whose test runs are approved. List every accepted defect with a workaround. Write the rollback plan before the deployment plan.",
+        "next": "When the release is approved, its documents go to GitHub and the items it covers are marked as released in it."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "benefit_type": {
+      "revenue": "Revenue",
+      "cost_saving": "Cost saving",
+      "risk_compliance": "Risk or compliance",
+      "customer_experience": "Customer experience",
+      "employee_efficiency": "Employee efficiency",
+      "other": "Other"
+    },
+    "priority": {
+      "1": "1 Critical",
+      "2": "2 High",
+      "3": "3 Medium",
+      "4": "4 Low"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Must",
+      "should": "Should",
+      "could": "Could"
+    },
+    "actor_kind": {
+      "internal": "Internal",
+      "external": "External"
+    },
+    "nfr_category": {
+      "performance": "Performance",
+      "security": "Security",
+      "privacy": "Privacy",
+      "availability": "Availability",
+      "accessibility": "Accessibility",
+      "usability": "Usability",
+      "other": "Other"
+    },
+    "question_state": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Wireframe",
+      "mockup": "Mock-up",
+      "prototype": "Prototype",
+      "other": "Other"
+    },
+    "screen_size": {
+      "phone": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 level AA",
+      "wcag22_aaa": "WCAG 2.2 level AAA",
+      "other": "Other (say which in the notes)"
+    },
+    "interface_direction": {
+      "in": "In (offered)",
+      "out": "Out (called)"
+    },
+    "risk_impact": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "task_kind": {
+      "development": "Development",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Documentation"
+    },
+    "test_level": {
+      "unit": "Unit",
+      "integration": "Integration",
+      "end_to_end": "End-to-end",
+      "performance": "Performance",
+      "security": "Security",
+      "accessibility": "Accessibility",
+      "user_acceptance": "User acceptance"
+    },
+    "test_case_kind": {
+      "functional": "Functional",
+      "negative": "Negative",
+      "edge": "Edge case"
+    },
+    "test_result": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "blocked": "Blocked",
+      "not_run": "Not run"
+    },
+    "defect_severity": {
+      "critical": "Critical",
+      "major": "Major",
+      "minor": "Minor"
+    },
+    "defect_status": {
+      "open": "Open",
+      "fixed": "Fixed",
+      "accepted": "Accepted"
+    },
+    "qa_recommendation": {
+      "ready": "Ready",
+      "ready_with_known_issues": "Ready with known issues",
+      "not_ready": "Not ready"
+    }
+  },
+  "lists": {
+    "title": "Company lists",
+    "intro": "Lists your forms use. Changes apply to drafts; submitted and approved versions keep the list they were written with.",
+    "strategic_goals": {
+      "name": "Strategic goals",
+      "help": "Epics are aligned to one or more of these goals.",
+      "empty": "No goals yet. Add your company's goals."
+    },
+    "definition_of_ready": {
+      "name": "Definition of Ready",
+      "help": "The checklist a user story must meet before work starts.",
+      "clear_user_benefit": "The story has a clear user and benefit",
+      "testable_criteria": "Acceptance criteria are testable",
+      "dependencies_known": "Dependencies are known",
+      "design_ready": "Design is attached or not needed",
+      "estimated": "The team has estimated it",
+      "fits_sprint": "It fits in one sprint"
+    },
+    "entry": "Entry",
+    "add": "Add an entry",
+    "remove": "Remove",
+    "moveUp": "Move up",
+    "saved": "List saved.",
+    "definition_of_done": {
+      "name": "Definition of Done",
+      "help": "What a story’s work must meet to be done. Development plans check from this list.",
+      "code_reviewed": "Code reviewed by another developer",
+      "unit_tests_pass": "Unit tests written and passing",
+      "acceptance_met": "Acceptance criteria met",
+      "docs_updated": "Documentation updated",
+      "deployed_test": "Deployed to the test environment"
+    },
+    "environments": {
+      "name": "Environments",
+      "help": "Where work is deployed, up to production. Development plans, test runs and releases pick from this list.",
+      "dev": "Development",
+      "test": "Test",
+      "staging": "Staging",
+      "production": "Production"
+    },
+    "branchPattern": {
+      "name": "Branch name pattern",
+      "help": "Development plans warn when a branch name breaks this pattern. Write {code} for the story code and * for lowercase words joined by dashes.",
+      "label": "Pattern",
+      "example": "Example: {{example}}",
+      "invalid": "Use letters, digits, / _ . - and the parts {code} and *, up to 100 characters."
+    },
+    "go_live_checklist": {
+      "name": "Go-live checklist",
+      "help": "What must be done before a release goes live. Release forms check from this list.",
+      "notes_ready": "Release notes written and checked",
+      "rollback_tested": "Rollback plan tested",
+      "backup_done": "Data backed up",
+      "monitoring_ready": "Monitoring and alerts ready",
+      "support_informed": "Support team informed"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "This field isn't part of the form.",
+    "WRONG_TYPE": "This value has the wrong format.",
+    "TOO_LONG": "This is too long.",
+    "TOO_MANY": "There are too many entries.",
+    "NOT_A_CHOICE": "Choose one of the options.",
+    "NOT_A_MEMBER": "Choose a member of the project.",
+    "NOT_A_DATE": "Enter a real date.",
+    "OUT_OF_RANGE": "This number is outside the allowed range.",
+    "NOT_A_WHOLE_NUMBER": "Enter a whole number.",
+    "NOT_LINKABLE": "Choose an item of this project.",
+    "NOT_A_LINK": "Enter a web address starting with https://",
+    "ROLE_CANNOT_OWN": "This person's roles can't own this kind of item."
+  },
+  "items": {
+    "title": "Items",
+    "none": "No items yet.",
+    "titleField": "Title",
+    "titleHint": "The only thing needed to save a first draft",
+    "create": "Create",
+    "code": "ID",
+    "stage": "Kind",
+    "status": "Status",
+    "owner": "Owner",
+    "updated": "Last changed",
+    "back": "Back to the project",
+    "header": {
+      "title": "Title",
+      "owner": "Owner",
+      "contributors": "Contributors",
+      "contributorsHint": "People who may edit the draft",
+      "contentLanguage": "Content language",
+      "tags": "Tags",
+      "tagsHint": "Press Enter after each tag",
+      "version": "Version {{number}}"
+    },
+    "save": "Save draft",
+    "saved": "Draft saved.",
+    "readOnly": "You can read this item but not change it.",
+    "required": "Required on Submit",
+    "addRow": "Add a row",
+    "removeRow": "Remove row",
+    "addEntry": "Add",
+    "linkLabel": "Label",
+    "linkUrl": "Link",
+    "choose": "None",
+    "yes": "Yes",
+    "no": "No",
+    "statuses": {
+      "not_started": "Not started",
+      "draft": "Draft",
+      "in_review": "In review",
+      "changes_requested": "Changes requested",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "superseded": "Superseded"
+    },
+    "stages": {
+      "business_request": "Business request",
+      "epic": "Epic",
+      "feature": "Feature",
+      "functional_spec": "Functional specification",
+      "user_story": "User story",
+      "ux_ui_design": "UX/UI design",
+      "technical_spec": "Technical specification",
+      "development_preparation": "Development preparation",
+      "test_strategy": "Test strategy and cases",
+      "implementation": "Implementation",
+      "qa_validation": "QA validation",
+      "acceptance_release": "Acceptance and release"
+    },
+    "autosave": {
+      "saving": "Saving…",
+      "saved": "Saved at {{time}}",
+      "failed": "Couldn't save. Retrying in a few seconds…",
+      "unsaved": "Not saved yet"
+    },
+    "conflict": "{{name}} saved this draft at {{time}}. Reload to see their changes; what you typed since then is not saved.",
+    "conflictSomeone": "Someone else saved this draft at {{time}}. Reload to see their changes; what you typed since then is not saved.",
+    "upload": "Upload a file",
+    "uploading": "Uploading {{name}}…",
+    "uploadHint": "Up to 25 MB. Files are checked for malware before anyone can open them.",
+    "open": "Open",
+    "scan": {
+      "pending": "Being checked for malware",
+      "clean": "Checked",
+      "malicious": "Blocked: malware found",
+      "failed": "Couldn't be checked"
+    },
+    "check": {
+      "run": "Check",
+      "hint": "Runs the checks that Submit will run",
+      "running": "Checking…",
+      "passed": "No problems found. This item is ready to submit.",
+      "errors": "{{count}} to fix before Submit",
+      "warnings": "{{count}} to consider (they will not stop Submit)",
+      "close": "Close",
+      "stale": "The draft changed since this check. Check again to update the list.",
+      "failed": "Couldn't run the checks. Try again.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Comment (optional)",
+      "reason": "Reason",
+      "submit": {
+        "button": "Submit",
+        "title": "Submit for review",
+        "text": "The checks run first. Once submitted, this version is locked while it is reviewed.",
+        "confirm": "Submit",
+        "anyway": "Submit anyway"
+      },
+      "withdraw": {
+        "button": "Withdraw",
+        "title": "Withdraw from review",
+        "text": "The version goes back to Draft so you can change it. Submit it again when ready.",
+        "confirm": "Withdraw"
+      },
+      "reopen": {
+        "button": "Reopen",
+        "title": "Reopen this item",
+        "text": "A new draft version starts from the approved one. The approved version stays on record until the new one is approved.",
+        "confirm": "Reopen"
+      },
+      "block": {
+        "button": "Mark as blocked",
+        "title": "Mark as blocked",
+        "text": "Say what is blocking this item, so everyone on the project can see it.",
+        "confirm": "Mark as blocked"
+      },
+      "approve": {
+        "button": "Approve",
+        "title": "Approve this version",
+        "text": "Your approval is recorded with the version. The item is approved once every step has enough approvals.",
+        "confirm": "Approve"
+      },
+      "request_changes": {
+        "button": "Request changes",
+        "title": "Request changes",
+        "text": "The item goes back to its writers. Say what needs to change; every step reviews again after the next Submit.",
+        "confirm": "Request changes"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Reject this item",
+        "text": "Rejected is final: the item can not be submitted again. Say why.",
+        "confirm": "Reject"
+      }
+    },
+    "blocked": {
+      "flag": "Blocked",
+      "reason": "Blocked: {{reason}}",
+      "clear": "Clear"
+    },
+    "versions": {
+      "title": "Versions",
+      "compare": "Compare versions",
+      "compareTitle": "Compare versions",
+      "back": "Back to the item",
+      "from": "Older version",
+      "to": "Newer version",
+      "onlyChanged": "Only changed fields",
+      "changed": "Changed",
+      "changedCount": "{{count}} field(s) changed"
+    },
+    "history": {
+      "title": "History",
+      "none": "No status changes yet.",
+      "someone": "Someone",
+      "submitted": "{{name}} submitted version {{number}}",
+      "withdrawn": "{{name}} withdrew version {{number}} from review",
+      "approved": "{{name}} approved version {{number}}",
+      "changes_requested": "{{name}} asked for changes to version {{number}}",
+      "rejected": "{{name}} rejected version {{number}}",
+      "reopened": "{{name}} reopened the item as version {{number}}",
+      "superseded": "Version {{number}} was replaced by a newer approved version",
+      "blocked": "{{name}} marked the item as blocked",
+      "unblocked": "{{name}} cleared Blocked"
+    },
+    "newMenu": "New item",
+    "newStage": {
+      "business_request": "New business request",
+      "epic": "New Epic",
+      "feature": "New Feature",
+      "functional_spec": "New functional specification",
+      "user_story": "New user story",
+      "ux_ui_design": "New UX/UI design",
+      "technical_spec": "New technical specification",
+      "development_preparation": "New development plan",
+      "test_strategy": "New test strategy",
+      "implementation": "New implementation record",
+      "qa_validation": "New QA validation",
+      "acceptance_release": "New release"
+    },
+    "start": {
+      "label": "Start from this item",
+      "epic": "New Epic from this request",
+      "feature": "New Feature from this Epic",
+      "functional_spec": "New specification for this Feature",
+      "user_story": "New user story for this Feature",
+      "ux_ui_design": "New design for this Feature",
+      "technical_spec": "New technical specification for this Feature",
+      "development_preparation": "New development plan for this story",
+      "test_strategy": "New test strategy for this Feature",
+      "implementation": "New implementation record for this plan",
+      "qa_validation": "New test run for this strategy"
+    },
+    "derived": {
+      "gone": "(no longer offered)",
+      "other": "Or type another",
+      "others": "Others, not in the list",
+      "none": {
+        "epic_capabilities": "Choose an approved parent Epic first to see its capabilities.",
+        "spec_requirements": "No approved specification covers the parent Feature yet.",
+        "spec_use_cases": "No approved specification of the parent Feature has use cases yet.",
+        "spec_actors": "No approved specification covers the parent Feature yet.",
+        "spec_rules": "No approved specification covers the parent Feature yet.",
+        "feature_stories": "Choose an approved Feature first to see its approved user stories."
+      }
+    },
+    "statement": "As a {{persona}}, I want {{need}} so that {{benefit}}.",
+    "statementEmpty": "Fill in \"As a\", \"I want\" and \"So that\" to see the story.",
+    "linkCheck": {
+      "column": "Link check",
+      "check": "Check link",
+      "checking": "Checking…",
+      "ok": "Answered",
+      "reasons": {
+        "NOT_HTTPS": "Not an https link",
+        "PRIVATE_ADDRESS": "Not a public address",
+        "NOT_FOUND": "Address not found",
+        "TIMEOUT": "No answer in 5 seconds",
+        "NO_ANSWER": "No answer",
+        "HTTP": "Answered with error {{status}}"
+      }
+    },
+    "releasedIn": "Released in"
+  },
+  "checks": {
+    "required": "Required: fill this in before you submit.",
+    "business_request": {
+      "problem_too_short": "Describe the problem in at least 50 characters, so reviewers understand it without the attachments.",
+      "business_owner_inactive": "The business owner is no longer an active member of the project. Choose someone else.",
+      "no_measurable_outcome": "No success measure, and the desired outcome has no number in it. Reviewers may ask how success will be measured.",
+      "date_soon": "The requested date is less than 30 days away."
+    },
+    "epic": {
+      "source_not_approved": "Every source business request must be approved.",
+      "sponsor_is_owner": "The sponsor is the Epic’s owner. The Sponsor approves the Epic by default, so this would mean approving your own work.",
+      "measure_without_date": "A success measure has no date.",
+      "too_many_capabilities": "More than 10 capabilities. This often means the Epic should be split."
+    },
+    "feature": {
+      "parent_not_approved": "The parent Epic must be approved.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "no_business_analyst": "No Business Analyst is named. Someone will need to write the specification.",
+      "size_xl": "The Feature is sized XL. This often means it should be split."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Every Feature covered must be approved.",
+      "unknown_actor": "A permission names an actor that is not in the Actors table.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "personal_data_no_privacy": "Personal data is listed but no privacy requirement is. Reviewers may ask about it.",
+      "requirement_without_source": "A requirement has no source.",
+      "use_case_unknown_actor": "A use case names an actor that is not in the Actors table.",
+      "use_case_incomplete": "A use case has no goal, actor, steps or result."
+    },
+    "user_story": {
+      "parent_not_approved": "The parent Feature must be approved.",
+      "requirement_not_in_spec": "A requirement is not in an approved specification of the parent Feature any more. Choose again.",
+      "criterion_incomplete": "An acceptance criterion has some of Given, When and Then but not all three.",
+      "not_ready": "Not every Definition of Ready entry is checked.",
+      "too_many_criteria": "More than 8 acceptance criteria. This often means the story should be split.",
+      "points_13": "13 points is large for one story. Consider splitting it.",
+      "use_case_not_in_spec": "A use case is not in an approved specification of the parent Feature any more. Choose again."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "The Feature must be approved.",
+      "story_not_in_feature": "A story covered is not an approved story of this Feature.",
+      "story_without_screen": "A story covered has no screen. Give each story at least one screen.",
+      "screen_story_not_covered": "A screen shows a story that is not in the stories covered.",
+      "link_not_https": "A design link does not start with https://.",
+      "link_unreachable": "A design link did not answer when last checked. Check that it is shared with the reviewers.",
+      "screen_without_story": "A screen shows no story."
+    },
+    "technical_spec": {
+      "feature_not_approved": "The Feature must be approved.",
+      "spec_not_approved": "The Feature has no approved functional specification yet, so there are no requirements to cover.",
+      "requirement_without_component": "A functional requirement is covered by no component. Give each requirement at least one component.",
+      "requirement_not_in_spec": "A component covers a requirement that the approved functional specification no longer has.",
+      "high_risk_no_mitigation": "A high-impact risk has no mitigation.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "security_too_short": "The security section has fewer than 20 words. Reviewers may ask for more.",
+      "interface_without_owner": "An interface has no owner."
+    },
+    "development_preparation": {
+      "story_not_approved": "The user story must be approved.",
+      "tech_spec_not_approved": "The story’s Feature has no approved technical specification yet, so there are no components to plan.",
+      "task_estimate": "A task has no estimate, or an estimate over 40 hours. Split large tasks.",
+      "component_not_in_spec": "A task works on a component that the approved technical specification no longer has.",
+      "done_unexplained": "A Definition of Done item is not checked and has no reason.",
+      "blocking_question_open": "A blocking question is still open. Answer or close it first.",
+      "component_without_task": "A component of the technical specification has no task.",
+      "branch_pattern": "The branch name does not follow the company pattern."
+    },
+    "test_strategy": {
+      "feature_not_approved": "The Feature must be approved.",
+      "no_approved_story": "The Feature has no approved user story with acceptance criteria yet, so there is nothing to test.",
+      "criterion_without_case": "An acceptance criterion of an approved story has no test case.",
+      "criterion_not_offered": "A test case points to a criterion that the approved stories no longer have.",
+      "criterion_other_story": "A test case points to a criterion of another story than its own.",
+      "case_incomplete": "A test case has no steps or no expected result.",
+      "few_negative_cases": "Negative cases cover fewer than half of the stories.",
+      "target_untested": "A performance target of the technical specification has no non-functional test."
+    },
+    "implementation": {
+      "plan_not_approved": "The development plan must be approved.",
+      "no_merged_pull_request": "No pull request in the list is merged yet.",
+      "pull_request_unlinked": "A pull request is no longer linked to the story, the plan or this record.",
+      "task_not_done": "A task of the plan is not done on the board and is not explained.",
+      "task_reason_missing": "A task not done needs a reason.",
+      "done_unexplained": "A Definition of Done item is not checked and has no reason.",
+      "component_not_in_spec": "A change names a component that the approved technical specification no longer has.",
+      "deviation_without_component": "A change from the technical specification names no component.",
+      "ci_not_passed": "The CI of a merged pull request in the list failed, is still running or is not known."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "The test strategy must be approved.",
+      "case_missing": "A case of the strategy has no row in the results.",
+      "result_missing": "A case has no result.",
+      "case_not_in_strategy": "A result names a case that the approved strategy no longer has.",
+      "failed_without_defect": "A failed case has no defect.",
+      "defect_incomplete": "A defect needs a title, a severity and a status.",
+      "ready_with_open_defect": "The recommendation is \"ready\" while a critical or major defect is open.",
+      "measure_missing": "A non-functional measure of the strategy has no result.",
+      "many_not_run": "More than 10% of the cases were not run.",
+      "target_missed": "A non-functional target was missed."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "A chosen Feature no longer has an approved latest QA validation.",
+      "acceptance_missing": "A Feature of the release has no acceptance row.",
+      "feature_not_accepted": "A Feature is marked not accepted but is still in the release.",
+      "feature_open_defect": "A Feature of the release has an open critical or major defect.",
+      "workaround_missing": "A known issue needs a defect and a workaround.",
+      "checklist_unexplained": "An item of the go-live checklist is neither checked nor explained.",
+      "accepted_defect_not_listed": "An accepted defect of these Features is not listed in the known issues.",
+      "story_without_implementation": "An approved story of a Feature in the release has no approved implementation record.",
+      "planned_soon": "The planned date is today or in the past."
+    }
+  },
+  "comments": {
+    "count": "{{count}} comment(s), {{open}} open",
+    "add": "Comment",
+    "addItem": "Comment on the whole item",
+    "itemTitle": "Comments on the whole item",
+    "none": "No comments yet.",
+    "reply": "Reply",
+    "resolve": "Resolve",
+    "reopen": "Reopen",
+    "resolvedBy": "Resolved by {{name}}",
+    "hide": "Hide comments",
+    "label": "Your comment",
+    "replyLabel": "Your reply",
+    "post": "Post",
+    "mentionHint": "Type @ and a name to mention a colleague; they will be notified.",
+    "mentionList": "People you can mention",
+    "failed": "Couldn't post the comment. Your text is kept; try again."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications {{count}} unread",
+    "readAll": "Mark all as read",
+    "none": "Nothing new.",
+    "mention": "{{name}} mentioned you on {{code}}",
+    "review_requested": "{{name}} asks you to approve {{code}}",
+    "review_invited": "{{name}} invites you to review {{code}}",
+    "review_reminder": "Reminder: {{code}} is waiting for your approval",
+    "item_approved": "{{name}} approved {{code}}",
+    "item_changes_requested": "{{name}} requested changes on {{code}}",
+    "item_rejected": "{{name}} rejected {{code}}",
+    "settingsLink": "Email settings",
+    "unread": "unread",
+    "ado_edit": "{{code}} was changed in {{tool}}",
+    "requirement_uncovered": "{{code}} misses a new requirement",
+    "criterion_changed": "{{code}} has test cases to review",
+    "tool_approval_needed": "{{tool}} needs a new approval"
+  },
+  "approvals": {
+    "askedTitle": "Who is asked to approve",
+    "wouldAskTitle": "Who will be asked to approve",
+    "blocked": "This item can not be submitted yet: nobody can approve it.",
+    "needed": "{{count}} approval(s) needed",
+    "after": "after the step before",
+    "parallel": "at the same time as the step before",
+    "standIn": "stand-in",
+    "nobody": "Nobody yet",
+    "namedPerson": "Named person",
+    "ownWork": "Nobody approves their own work: the item's owner and everyone who edited this version are never asked.",
+    "ask": "Ask {{names}} to add the right person to the project.",
+    "askAdmin": "Ask your company admin to add the right person to the project.",
+    "gapsTitle": "Some items on this project can't be approved yet",
+    "gapsHint": "A project admin can add people with these roles; a company admin can change the approval rules.",
+    "problems": {
+      "NOBODY": "Nobody on this project is a {{role}}.",
+      "NOBODYPerson": "The person named in the approval rules is not on this project.",
+      "ONLY_AUTHORS": "Every {{role}} on this project wrote or edited this version, and no stand-in is available.",
+      "ONLY_AUTHORSPerson": "The person named in the approval rules wrote or edited this version.",
+      "NOT_ENOUGH": "This step needs {{needed}} {{role}} approvals, but only {{found}} people can give one.",
+      "NOT_ENOUGHPerson": "This step needs {{needed}} approvals, but only {{found}} people can give one."
+    }
+  },
+  "rulesEditor": {
+    "title": "Approval rules",
+    "intro": "Who must approve each kind of item before it counts as Approved. Your changes are saved as a draft and apply from the next submission once you publish them. Items already in review keep the rules they were submitted under.",
+    "inForce": "Rules in force: version {{version}}",
+    "draftBanner": "You have unpublished changes (draft version {{version}}). They apply only once you publish them.",
+    "publishNote": "What changed and why",
+    "publishHint": "Shown in the history, for example \"Sponsors also sign off Features\".",
+    "publish": "Publish",
+    "discard": "Discard changes",
+    "published": "Version {{version}} is now in force.",
+    "discarded": "Unpublished changes discarded.",
+    "saved": "Saved to the draft. Publish to apply it.",
+    "resetDone": "{{stage}} is back to the default in the draft. Publish to apply it.",
+    "stage": "Stage",
+    "rule": "Rule",
+    "showing": "Showing the draft",
+    "default": "Default",
+    "customised": "Customized",
+    "edit": "Edit",
+    "reset": "Reset to default",
+    "locked": {
+      "title": "Locked rules",
+      "hint": "Built into the platform for every company. They can not be switched off.",
+      "ownWork": "Nobody approves their own work: the item's owner and everyone who edited the version under review are never asked, and don't count toward how many.",
+      "oneApprover": "Every stage needs at least one approver, and every step asks at least one person."
+    },
+    "editor": {
+      "title": "Edit: {{stage}}",
+      "step": "Step {{n}}",
+      "kind": "Who",
+      "kindRole": "A role",
+      "kindPerson": "A named person",
+      "role": "Role",
+      "person": "Person",
+      "howMany": "How many",
+      "atLeast": "At least a number of them",
+      "everyone": "Everyone with the role",
+      "count": "Number of approvals",
+      "order": "Order",
+      "parallel": "At the same time as the step before",
+      "after": "After the step before has approved",
+      "standIn": "Stand-in if they wrote the item",
+      "standInNone": "Nobody",
+      "standInRole": "Role: {{role}}",
+      "moveUp": "Move step up",
+      "moveDown": "Move step down",
+      "remove": "Remove step",
+      "addStep": "Add a step",
+      "reasonToReject": "A reason is required to reject",
+      "reasonForChanges": "A reason is required to request changes",
+      "reasonToApprove": "A reason is required to approve",
+      "reviewDays": "Working days to review before a reminder",
+      "preview": "In plain words",
+      "save": "Save to draft",
+      "needOne": "Every stage needs at least one step."
+    },
+    "try": {
+      "title": "Try it",
+      "hint": "Pick a project and an author to see who would be asked, in what order, before you publish.",
+      "project": "Project",
+      "author": "Written by",
+      "rules": "Rules",
+      "rulesDraft": "Draft",
+      "rulesPublished": "Rules in force",
+      "run": "Try",
+      "result": "Version {{version}} on {{project}}, written by {{author}}",
+      "standIn": "stand-in",
+      "first": "First",
+      "parallel": "At the same time",
+      "after": "Then",
+      "ok": "Can be approved",
+      "cannot": "Can't be approved on this project"
+    },
+    "history": {
+      "title": "History",
+      "version": "Version {{version}}",
+      "by": "Published by {{name}} on {{date}}",
+      "byUnknown": "Published on {{date}}",
+      "changed": "Changed: {{stages}}",
+      "first": "First version"
+    },
+    "sentence": {
+      "first": "{{stage}}: approved by {{who}}.",
+      "parallel": "At the same time: {{who}}.",
+      "after": "Then: {{who}}.",
+      "standIn": "If they wrote it, {{standIn}} approves instead.",
+      "count": "{{count}} people with the role {{role}}",
+      "everyone": "everyone with the role {{role}}",
+      "someone": "a person who left the company",
+      "none": "{{stage}}: no approver yet."
+    },
+    "missing": "New",
+    "missingBanner": "New stages have no approval rules yet: {{stages}}. Start editing and they get the default rules in the draft. Publish the draft to use them.",
+    "startDraft": "Start editing"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "yourTurn": "Your decision is needed.",
+    "dueBy": "Due {{date}}",
+    "overdue": "Overdue since {{date}}",
+    "round": "Version {{version}}, submission {{round}}, approval rules version {{rules}}",
+    "step": "Step {{n}}",
+    "progress": "{{approved}} of {{needed}} approval(s)",
+    "statuses": {
+      "waiting": "Waiting for the step before",
+      "pending": "Asked",
+      "approved": "Approved",
+      "changes_requested": "Requested changes",
+      "rejected": "Rejected",
+      "not_needed": "Not needed",
+      "cancelled": "Withdrawn"
+    },
+    "reviewersTitle": "Invited reviewers",
+    "reviewersHint": "Colleagues the owner asked for input. They comment but don't approve.",
+    "noReviewers": "Nobody invited.",
+    "invitedBy": "invited by {{name}}",
+    "invite": "Invite a reviewer",
+    "inviteButton": "Invite",
+    "mineTitle": "Waiting for my review",
+    "asApprover": "to approve",
+    "asReviewer": "for your comments"
+  },
+  "emailSettings": {
+    "title": "Email notifications",
+    "intro": "Choose which notifications also come by email for {{company}}. You always see them in the Notifications menu.",
+    "saved": "Saved.",
+    "kinds": {
+      "review_requested": "You are asked to approve an item",
+      "review_reminder": "Reminder when a review is overdue",
+      "review_invited": "You are invited to review an item",
+      "item_approved": "An item you wrote is approved",
+      "item_changes_requested": "Changes are requested on an item you wrote",
+      "item_rejected": "An item you wrote is rejected",
+      "mention": "Someone mentions you in a comment",
+      "ado_edit": "An item you own is changed in the project tool",
+      "requirement_uncovered": "A new approved requirement is not covered by a technical specification you own or by one built on your functional specification",
+      "criterion_changed": "A user story changes an acceptance criterion that test cases of a strategy you own check",
+      "tool_approval_needed": "A project tool needs a new approval (company admins)"
+    }
+  },
+  "records": {
+    "title": "Risks, dependencies and decisions",
+    "intro": "Shared by the project: one raised here also shows on the items that start from this one.",
+    "none": "Nothing linked yet.",
+    "inheritedTitle": "From parent items",
+    "via": "From {{codes}}",
+    "kinds": {
+      "risk": "Risk",
+      "dependency": "Dependency",
+      "decision": "Decision"
+    },
+    "add": {
+      "risk": "Add a risk",
+      "dependency": "Add a dependency",
+      "decision": "Record a decision"
+    },
+    "linkExisting": "Link an existing one",
+    "chooseExisting": "Choose a record of this project",
+    "link": "Link",
+    "unlink": "Unlink",
+    "edit": "Edit",
+    "close": "Close",
+    "reopen": "Reopen",
+    "save": "Save",
+    "cancel": "Cancel",
+    "statuses": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "levels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "owner": "Owner",
+      "likelihood": "Likelihood",
+      "impact": "Impact",
+      "mitigation": "Mitigation",
+      "dueDate": {
+        "dependency": "Needed by",
+        "decision": "Decided on",
+        "risk": "Review by"
+      }
+    },
+    "riskLine": "Likelihood {{likelihood}}, impact {{impact}}",
+    "owner": "Owner: {{name}}",
+    "due": {
+      "dependency": "Needed by {{date}}",
+      "decision": "Decided on {{date}}",
+      "risk": "Review by {{date}}"
+    },
+    "loadFailed": "Could not load the risks, dependencies and decisions.",
+    "mitigationLine": "Mitigation: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Business request",
+    "epic": "Epic",
+    "feature": "Feature",
+    "functional_spec": "Functional specification",
+    "user_story": "User stories",
+    "ux_ui_design": "UX/UI design",
+    "technical_spec": "Technical specification",
+    "development_preparation": "Development preparation",
+    "test_strategy": "Test strategy and cases",
+    "implementation": "Implementation",
+    "qa_validation": "QA validation",
+    "acceptance_release": "Acceptance and release"
+  },
+  "dashboard": {
+    "title": "Where the project stands",
+    "totals": {
+      "items": "Items",
+      "inReview": "In review",
+      "approved": "Approved",
+      "blocked": "Blocked",
+      "overdueReviews": "Overdue reviews",
+      "syncFailures": "Sync failures",
+      "featuresReleased": "Features released",
+      "featuresInNoRelease": "Features in no release",
+      "inTool": "In {{tool}}"
+    },
+    "navigator": {
+      "title": "The 12 stages",
+      "later": "Later release",
+      "none": "Nothing yet",
+      "approved": "{{approved}} of {{total}} approved",
+      "filledIn": "{{count}} of {{total}} filled in",
+      "open": "{{count}} in progress",
+      "blocked": "{{count}} blocked",
+      "done": "Stage done"
+    },
+    "blocked": {
+      "title": "Blocked",
+      "reason": "Why: {{reason}}",
+      "none": "Nothing is blocked."
+    },
+    "overdue": {
+      "title": "Overdue reviews",
+      "line": "{{name}}, due {{date}}",
+      "none": "No review is overdue."
+    },
+    "recent": {
+      "title": "Recent changes",
+      "none": "No changes yet."
+    },
+    "board": "On the {{tool}} board",
+    "connections": {
+      "title": "Connected tools",
+      "github": "GitHub",
+      "disconnected": "disconnected",
+      "lastRead": "Board read {{when}}",
+      "published": "{{count}} documents published",
+      "toMerge": "{{count}} pull requests to merge",
+      "code": "Code: {{open}} pull requests open, {{merged}} merged, {{branches}} branches",
+      "sync": "Sync health",
+      "failed": "{{count}} syncs failed: see why",
+      "healthy": "All syncs are working.",
+      "waiting": "{{count}} waiting",
+      "lastOk": "Last success {{when}}",
+      "file": "GitHub file",
+      "toolItems": "{{count}} items in {{tool}}"
+    },
+    "withoutDesign": {
+      "title": "Approved stories without an approved design ({{count}})",
+      "feature": "Feature {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptance criteria no test case checks ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Approved requirements no component covers ({{count}})"
+    },
+    "openDefects": {
+      "title": "Open defects ({{count}})",
+      "counts": "{{critical}} critical, {{major}} major, {{minor}} minor"
+    },
+    "releases": {
+      "title": "Releases",
+      "items": "{{count}} items, approved {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Approved stories with no approved implementation record ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Test cases with no result in the latest test run ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Approved Features in no release yet ({{count}})"
+    }
+  },
+  "work": {
+    "title": "My work",
+    "intro": "Your drafts, reviews waiting for you and mentions, in this company. Soonest due first.",
+    "none": "Nothing waits for you. Well done.",
+    "counts": "{{reviews}} reviews, {{drafts}} drafts, {{mentions}} mentions",
+    "types": {
+      "approve": "To approve",
+      "review": "To review",
+      "draft": "Draft",
+      "rework": "Changes requested",
+      "mention": "Mention"
+    },
+    "mentionedBy": "{{name}} mentioned you",
+    "dueBy": "due {{date}}",
+    "overdue": "overdue since {{date}}"
+  },
+  "search": {
+    "title": "Search",
+    "words": "Words in the title or code",
+    "wordsHint": "For example \"onboarding\" or \"FE-0003\"",
+    "project": "Project",
+    "type": "Type",
+    "status": "Status",
+    "owner": "Owner",
+    "ownerHint": "Choose a project to pick other people",
+    "anyone": "Anyone",
+    "me": "Me",
+    "tag": "Tag",
+    "blocked": "Blocked only",
+    "all": "All",
+    "go": "Search",
+    "clear": "Clear",
+    "count": "{{count}} items found",
+    "pages": "Result pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "pageSize": "Per page"
+  },
+  "trace": {
+    "title": "Traceability",
+    "up": "Where it came from",
+    "down": "What came of it",
+    "noUp": "Nothing above: this item starts the chain.",
+    "noDown": "Nothing below yet.",
+    "uncovered": {
+      "title": "Requirements with no user story yet: {{count}}",
+      "hint": "Write a story for each, or remove the requirement if it is no longer needed."
+    },
+    "uncoveredUseCases": {
+      "title": "Use cases with no user story yet: {{count}}",
+      "hint": "Write a story for each, or remove the use case if it is no longer needed."
+    },
+    "links": {
+      "title": "Other links",
+      "none": "No other links.",
+      "start": "Add a link",
+      "type": "Link",
+      "item": "Item",
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Relates to",
+        "in": "Relates to"
+      },
+      "depends_on": {
+        "out": "Depends on",
+        "in": "Is needed by"
+      },
+      "duplicates": {
+        "out": "Duplicates",
+        "in": "Is duplicated by"
+      },
+      "replaces": {
+        "out": "Replaces",
+        "in": "Is replaced by"
+      }
+    },
+    "code": {
+      "title": "Code",
+      "none": "No code linked to this item.",
+      "pull": "PR #{{number}}",
+      "branch": "Branch"
+    },
+    "designs": {
+      "title": "Screens and design files",
+      "none": "No design covers this story yet.",
+      "noScreen": "No screen shows this story yet.",
+      "file": "Design file"
+    },
+    "withoutDesign": {
+      "title": "Approved stories with no approved design yet: {{count}}",
+      "hint": "A UX/UI Designer can start a design from this Feature and cover them."
+    },
+    "coverage": {
+      "title": "Requirement coverage",
+      "requirement": "Requirement",
+      "components": "Components that cover it",
+      "none": "No component yet"
+    },
+    "notCovered": {
+      "title": "Approved requirements no component covers: {{count}}",
+      "hint": "Add a component, or pick these requirements for an existing one, and submit a new version."
+    },
+    "testCoverage": {
+      "title": "Test coverage",
+      "criterion": "Acceptance criterion",
+      "cases": "Test cases that check it",
+      "none": "No test case yet",
+      "toReview": "to review",
+      "dropped": "no longer in the approved story"
+    },
+    "casesToReview": {
+      "title": "Test cases to review: {{count}}",
+      "hint": "An approved version of the story changed or dropped the criterion these cases check. Update them and submit a new version of this strategy."
+    },
+    "parts": {
+      "screens": "screens: {{count}}",
+      "components": "components: {{count}}",
+      "tasks": "tasks: {{count}}",
+      "test_cases": "test cases: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Acceptance criteria no test case checks: {{count}}",
+      "hint": "Add test cases for them to a test strategy of this Feature."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Approved requirements no component covers: {{count}}",
+      "hint": "Cover them with a component in a technical specification of this Feature."
+    },
+    "implementations": {
+      "title": "Implementation",
+      "plan": "from {{code}}",
+      "noPull": "No pull request listed yet.",
+      "none": "No implementation record for this story yet."
+    },
+    "openDefects": {
+      "title": "Open defects ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Approved stories with no approved implementation record: {{count}}",
+      "hint": "A developer records the work from the story's approved development plan."
+    },
+    "casesWithoutResult": {
+      "title": "Test cases with no result in the latest test run: {{count}}",
+      "hint": "QA fills in their results in the test run."
+    },
+    "inNoRelease": "No approved release covers this Feature yet."
+  },
+  "exports": {
+    "button": "Export",
+    "titleItem": "Export {{code}} as Markdown",
+    "titleStage": "Export a whole stage as Markdown",
+    "intro": "The file states the project, item, version, language, date and approval status. Every export is kept and can be downloaded again exactly as it was.",
+    "stage": "Stage",
+    "language": "Document language",
+    "languageAuto": "Automatic",
+    "languageProject": "Project language ({{language}})",
+    "languageHint": "Automatic: the project’s language, then yours, then the company’s, then English.",
+    "approvedOnly": "Approved versions only",
+    "download": "Export and download",
+    "working": "Exporting…",
+    "earlier": "Earlier exports",
+    "none": "No exports yet.",
+    "again": "Download again",
+    "template": "template {{version}}"
+  },
+  "help": {
+    "title": "Help",
+    "nav": "Help",
+    "intro": "How the platform works, what each stage asks for, and who does what. Each form also shows help next to every field, and an example for the fields you type into.",
+    "lifecycleTitle": "The twelve stages",
+    "lifecycle": "Work flows from a business request to an Epic, its Features, their functional specifications and the user stories. Then each Feature gets its UX/UI design, its technical specification and its test strategy, and each user story its development plan. Each approved plan gets an implementation record, each approved test strategy its test runs (QA validation), and Features whose test runs are approved go out together in a release. Each item has its own form, versions, reviews and approval. An item can start only from an approved parent.",
+    "guideTitle": "Guide: {{stage}}",
+    "purpose": "What it is",
+    "writer": "Who writes it",
+    "approver": "Who approves it",
+    "tips": "Tips",
+    "next": "What comes next",
+    "showGuide": "Show the guide for this stage",
+    "hideGuide": "Hide the guide",
+    "example": "Example",
+    "showExample": "Show an example",
+    "exampleFor": "Example for {{field}}",
+    "rolesTitle": "Roles",
+    "statusesTitle": "Statuses",
+    "statuses": {
+      "draft": "Being written. Only the owner and contributors can change it.",
+      "in_review": "Submitted: approvers and reviewers are looking at it. It cannot change.",
+      "changes_requested": "An approver asked for changes. The owner edits and submits again.",
+      "approved": "Agreed and locked. Reopen it to make a new version.",
+      "rejected": "Turned down for good.",
+      "superseded": "An older approved version, replaced by a newer approved one."
+    },
+    "faqTitle": "Questions people ask",
+    "faq": {
+      "q1": "Do I lose my work if I close the page?",
+      "a1": "No. Drafts save automatically a moment after you stop typing; the page shows \"Saved\".",
+      "q2": "Why can’t I approve my own item?",
+      "a2": "Nobody approves work they wrote or edited. The platform asks a stand-in approver when needed.",
+      "q3": "What does Submit check?",
+      "a3": "Required fields and the stage’s checks. Errors must be fixed; warnings can be accepted with Submit anyway.",
+      "q4": "How do I change something that was approved?",
+      "a4": "The owner reopens it. That makes a new draft version; the approved one stays on record.",
+      "q5": "Can I write in French and share in English?",
+      "a5": "Each item records the language it is written in. Exports print the labels in the language you choose; the text itself is not translated.",
+      "q6": "Who can see my company’s data?",
+      "a6": "Only people in your company, on the projects they belong to. Platform support can look only through time-limited, read-only access that is recorded in your audit log."
+    },
+    "tools": {
+      "title": "Connected tools",
+      "intro": "The AI assistant, the project tool your teams plan their work in, and GitHub for documents and code. A tenant admin turns each one on for the company, and a project admin for the project.",
+      "ai": {
+        "title": "AI assistant",
+        "p1": "The assistant suggests text for a field, improves or completes what you wrote, translates, and points out what is missing, vague or contradictory. It never changes a form by itself: you accept, edit or reject each suggestion.",
+        "p2": "It reads only what you can read: the item, its approved parents and the project’s knowledge center.",
+        "p3": "Every request is logged (who, when, which prompt version, cost), and the company has a monthly spending limit. When the limit is reached, the assistant stops until the next month or until an admin raises it.",
+        "p4": "An admin can turn the assistant off for the company or for one project.",
+        "p5": "Example: on a Feature, ask for acceptance criteria. The assistant proposes \"Given a customer with a valid ID, when they scan it, then the fields are filled in\". You keep it, reword it, or discard it."
+      },
+      "projectTool": {
+        "title": "Project tools: what they have in common",
+        "p1": "The company can connect Azure DevOps, Jira Cloud and GitHub Issues. Each project then sends to one of them. To set it up: a company admin connects the tool in Company settings, a project admin chooses it on the project’s Project tool page, then says where the items go there.",
+        "p2": "What goes out: approved Epics, Features and user stories, the tasks of approved development plans, and QA defects. A story’s ticket also shows the requirements and use cases it covers. Drafts are never sent.",
+        "p3": "What comes back every few minutes: the state, the person assigned and, where the tool has them, the sprint and the effort. They show on the item and the dashboard.",
+        "p4": "If someone changes approved text in the tool, the item’s owner gets a proposal: apply it as a new version, which needs approval, or keep the approved text, which is sent back.",
+        "p5": "Items approved before the project was mapped are not sent by themselves: a project admin previews and sends them from the sync status page. A ticket the team already has can be linked to an item instead of making a new one.",
+        "p6": "If a send fails, the sync status page says why and how to fix it, with a Retry button for project admins. When a tool is busy, the platform tries again by itself.",
+        "p7": "Disconnecting a tool or changing to another deletes nothing there: the tickets stay, but they are no longer updated."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Connect: a company admin enters the organization’s address and a sign-in made for the platform in Company settings, then tests it. The secret is kept in a key vault and never shown again.",
+        "p2": "Map: choose the Azure DevOps project, its area, and the work item type of each stage. For the Agile and Scrum processes this is filled in already.",
+        "p3": "An approved item becomes a work item under its parent’s. A new approval updates the same work item. Plan tasks become Tasks under the story, and QA defects become Bugs.",
+        "p4": "The platform is in charge of the approved content (title, description, acceptance criteria, priority). Azure DevOps is in charge of the work: board state, sprint, assignee, effort.",
+        "p5": "A task or defect that is dropped is marked in Azure DevOps, never deleted.",
+        "p6": "Example: the Feature \"Scan ID card\" is approved and becomes work item 1234. The team moves it to Active in sprint 12: the item page shows Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Connect: a company admin presses Connect Jira in Company settings and approves the platform on Atlassian’s own page. No password is typed here. Use a Jira account made for this: the platform can do in Jira what that account can do.",
+        "p2": "Map: choose the Jira project. A Feature becomes a Jira Epic and a user story a Jira Story under it. The platform’s Epic is a label on its Features, or an issue of its own if your Jira has a level above Epic.",
+        "p3": "Plan tasks become sub-tasks of the story. QA defects become bugs linked to the story, because Jira puts bugs beside stories. Acceptance criteria are in the description.",
+        "p4": "If Jira requires a field the platform cannot fill in, the mapping page names it. Your Jira admin makes it optional or gives it a default value.",
+        "p5": "If Jira asks for a new approval, the company’s admins get a notification. Approve again in Company settings: what was waiting is then sent.",
+        "p6": "Example: the Feature \"Scan ID card\" becomes the Jira Epic MOB-12, and its story \"Upload my ID card\" the Story MOB-13 under it. When the team moves MOB-13 to Done, the story shows Done here."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Connect: the company first connects GitHub. An owner of the GitHub organization then accepts the extra permissions on GitHub, and a company admin presses Check and turn on in Company settings. Publishing documents works without this.",
+        "p2": "Map: choose one of the repositories the company allows and, if you use one, a project board. Issues in a public repository can be read by anyone on the internet: use a private one.",
+        "p3": "An approved item becomes an issue, linked as a sub-issue of its parent’s. It gets your organization’s issue type, or a label where there is none. Priority and acceptance criteria are in its text.",
+        "p4": "Plan tasks and QA defects are sub-issues of their story. A task dropped from the plan is closed as not planned, never deleted.",
+        "p5": "The item shows the board’s status, or Open and Closed without a board. Its Code panel also shows the pull requests linked to its issue.",
+        "p6": "Example: the story \"Upload my ID card\" becomes issue 57 on the board. A developer writes \"Closes #57\" in a pull request: it shows in the story’s Code panel, and once it is merged the issue is Closed."
+      },
+      "github": {
+        "title": "GitHub: documents and code",
+        "p1": "Each approved version is written as a Markdown file in the project’s repository, one file per item, through a pull request or directly, as the company chose. Older versions stay in the Git history.",
+        "p2": "Optionally, the AI master prompts and coding-tool files (for GitHub Copilot) are published too.",
+        "p3": "Branches and pull requests that name an item code, like feature/us-0012-sign-in, are linked to that item. The item and the traceability view show whether each pull request is open, merged or closed.",
+        "p4": "Developers can also link a pull request by pasting its address, or remove a wrong link.",
+        "p5": "Example: a developer opens the pull request \"FE-0001: card limits screen\". A few minutes later, FE-0001 shows it as Open. Once it is merged, it shows Merged."
+      }
+    },
+    "link": "Help",
+    "linkLabel": "Help on {{topic}}"
+  },
+  "ai": {
+    "title": "AI help",
+    "intro": "AI can suggest drafts, improvements, checks and translations. Suggestions are always marked as AI, and only people decide what stays. AI is off until you switch it on.",
+    "notConfigured": "No AI provider is set up for the platform yet, so AI stays off. The platform team sets the provider.",
+    "provider": "Provider",
+    "region": "Where data is processed",
+    "dataTerms": "Data terms",
+    "dataTermsLink": "Read the data terms (version {{version}})",
+    "dataTermsVersion": "Version {{version}}",
+    "status": "Status",
+    "on": "On",
+    "off": "Off",
+    "acceptedOn": "(data terms version {{version}} accepted on {{date}})",
+    "termsChanged": "The provider's data terms have changed. Read them and accept the new version to keep AI on.",
+    "termsRead": "I have read the data terms of {{provider}} (version {{version}}) and agree that our item text is sent to this provider when people ask for AI help.",
+    "switchOn": "Switch AI on",
+    "switchOff": "Switch AI off",
+    "switchedOn": "AI is on for the company.",
+    "switchedOff": "AI is off for the company.",
+    "test": "Test the connection",
+    "testHint": "The test sends a short check message, with none of the company's data.",
+    "testOk": "The AI provider answered.",
+    "testEmpty": "The AI provider answered, but with nothing usable. Ask the platform team to check the set-up.",
+    "projectSwitch": "Allow AI help in this project",
+    "projectHintOn": "AI is on for the company. Uncheck to keep it out of this project.",
+    "projectHintOff": "AI is off for the company, so this setting has no effect until a tenant admin switches it on in Settings.",
+    "projectSaved": "Saved.",
+    "budgetTitle": "Monthly budget",
+    "budgetIntro": "AI is included up to a monthly limit for the company. People are warned at 80%, and AI pauses at 100% until the 1st of next month or until you raise the limit.",
+    "spent": "This month: {{spent}} of {{limit}}",
+    "nearLimit": "The company has used over 80% of this month's AI budget.",
+    "paused": "This month's AI budget is used up, so AI is paused. Raise the limit to resume it now.",
+    "limit": "Monthly limit",
+    "limitHint": "In euros. 0 pauses AI.",
+    "limitInvalid": "Enter an amount of 0 or more.",
+    "limitSaved": "Limit saved.",
+    "reportLink": "See who used AI on what",
+    "reportTitle": "AI use",
+    "backToSettings": "Company settings",
+    "month": "Month",
+    "requests": "Requests",
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "noRequests": "No AI requests this month.",
+    "byPerson": "By person",
+    "byProject": "By project",
+    "byPurpose": "By purpose",
+    "requestList": "Requests",
+    "person": "Person",
+    "project": "Project",
+    "item": "Item",
+    "purpose": "Purpose",
+    "prompt": "Prompt",
+    "model": "Provider and model",
+    "when": "When",
+    "outcome": "Outcome",
+    "formerMember": "Former member",
+    "noProject": "No project (company set-up)",
+    "purposes": {
+      "connection_test": "Connection test",
+      "blind_test": "Provider blind test",
+      "explain": "Explain a stage or field",
+      "draft": "Draft",
+      "improve": "Improve a text",
+      "quality_review": "Quality check",
+      "complete": "Suggested criteria and questions",
+      "compare_parent": "Comparison with parent",
+      "summarise_comments": "Comment summary",
+      "explain_checks": "Check results explained",
+      "translate": "Translation",
+      "propose_test_cases": "Proposed test cases"
+    },
+    "outcomes": {
+      "ok": "Answered",
+      "refused": "Declined by the provider",
+      "truncated": "Cut short",
+      "failed": "Failed"
+    },
+    "style": {
+      "title": "Writing style",
+      "intro": "AI drafts and rewrites follow this style. Glossary terms are kept exactly as written.",
+      "tone": "Tone",
+      "tones": {
+        "plain": "Plain and direct",
+        "formal": "Formal",
+        "friendly": "Friendly"
+      },
+      "detail": "Level of detail",
+      "details": {
+        "brief": "Brief",
+        "standard": "Standard",
+        "detailed": "Detailed"
+      },
+      "glossary": "Glossary",
+      "glossaryHint": "Company terms and what they mean (up to 100).",
+      "term": "Term",
+      "meaning": "Meaning (optional)",
+      "addTerm": "Add a term",
+      "removeTerm": "Remove {{term}}",
+      "save": "Save style",
+      "saved": "Style saved.",
+      "duplicate": "Each term may appear only once.",
+      "noTerms": "No terms yet.",
+      "translation": "Approved translation (optional)"
+    }
+  },
+  "aiHelp": {
+    "title": "AI help",
+    "badge": "AI",
+    "intro": "AI suggests; you decide. Nothing changes in the form until you accept a suggestion, and you can edit it first.",
+    "working": "Working…",
+    "close": "Close",
+    "paused": "AI help is paused: this month's AI budget is used up. A tenant admin can raise the limit in Settings.",
+    "explain": {
+      "title": "Ask what this needs",
+      "about": "About",
+      "wholeStage": "The whole {{stage}}",
+      "question": "Your question (optional)",
+      "button": "Ask",
+      "source": "From the knowledge center guidance"
+    },
+    "draft": {
+      "title": "Draft with AI",
+      "what": "What to draft",
+      "allEmpty": "Every empty text field ({{count}})",
+      "hint": "Uses only the approved parent items and what you have written so far.",
+      "button": "Draft"
+    },
+    "improve": {
+      "title": "Improve a text",
+      "field": "Field",
+      "mode": "Make it",
+      "noText": "Write some text first",
+      "button": "Improve"
+    },
+    "modes": {
+      "clearer": "Clearer",
+      "shorter": "Shorter",
+      "more_precise": "More precise"
+    },
+    "suggestion": {
+      "label": "AI suggestion",
+      "draft": "Suggested draft",
+      "improve": "Suggested rewrite: {{mode}}",
+      "sources": "Sources:",
+      "ownText": "your own text",
+      "check": "Written by AI. Check it against the sources before you use it.",
+      "now": "Now",
+      "suggested": "Suggested",
+      "empty": "Empty",
+      "edit": "Suggested text (you can edit it)",
+      "editLines": "One entry per line (you can edit it)",
+      "nothing": "The AI had nothing to suggest from the material. See its open questions.",
+      "openQuestions": "Open questions from the AI",
+      "reject": "Reject",
+      "again": "Ask again",
+      "acceptSelected": "Accept checked ({{count}})",
+      "acceptAll": "Accept all",
+      "accept": "Accept",
+      "complete": "Suggested additions",
+      "translate": "Translation: {{to}}",
+      "test_cases": "Proposed test cases"
+    },
+    "check": {
+      "title": "Check with AI",
+      "review": "Check quality",
+      "complete": "Suggest criteria and questions",
+      "compare": "Compare with parent",
+      "summary": "Summarize comments"
+    },
+    "findings": {
+      "title": "Quality findings ({{count}})",
+      "none": "The AI found nothing to point out.",
+      "wholeItem": "Whole item",
+      "fix": "Fix: {{fix}}",
+      "reason": "Why dismiss it?",
+      "confirm": "Dismiss",
+      "dismiss": "Dismiss…",
+      "kinds": {
+        "missing": "Missing",
+        "vague": "Vague",
+        "contradictory": "Contradicts",
+        "duplicate": "Duplicate",
+        "glossary": "Glossary"
+      }
+    },
+    "compare": {
+      "title": "Compared with the approved parent items",
+      "notCovered": "In the parent, not covered here",
+      "notInParent": "Here, not in the parent",
+      "nothing": "Nothing found.",
+      "decide": "Differences can be right: the reviewer decides."
+    },
+    "summary": {
+      "title": "What the open comments ask for ({{count}} comments)",
+      "comment": "comment {{n}}",
+      "unchanged": "The comments themselves are not changed."
+    },
+    "plain": {
+      "button": "Explain in plain words"
+    },
+    "translate": {
+      "title": "Translate",
+      "into": "Translate into",
+      "hint": "The original stays as it is until you choose to use the translation.",
+      "button": "Translate",
+      "titleField": "Title",
+      "check": "Translated by AI. Check the meaning before you use it: the whole item will change language.",
+      "terms": "Terms with no approved translation: a person should decide",
+      "use": "Use this translation",
+      "newVersion": "Save as a new draft version",
+      "reopenComment": "Reopened to save an AI translation.",
+      "notTranslated": "These fields came back unusable and keep their original text; translate them yourself or ask again:"
+    },
+    "cases": {
+      "title": "Propose test cases",
+      "story": "From the criteria of",
+      "allStories": "Every approved story of the Feature",
+      "hint": "The AI writes cases for the acceptance criteria of the approved stories. Nothing is added until you check a case and add it.",
+      "button": "Propose cases",
+      "pick": "Check the cases to add",
+      "priority": "priority {{n}}",
+      "expected": "Expected: {{text}}",
+      "add": "Add checked cases ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Release notes",
+      "hint": "AI drafts the notes from the approved stories, implementation records and test runs of the chosen Features. Nothing changes until you accept it.",
+      "button": "Draft the release notes"
+    },
+    "runSummary": {
+      "button": "Summarize this test run",
+      "title": "Test run summary",
+      "failed": "What failed",
+      "atRisk": "Stories at risk",
+      "retest": "What to retest",
+      "unchanged": "This summary changes no result. Check it against the run before you rely on it."
+    }
+  },
+  "handoff": {
+    "button": "Hand-off package",
+    "title": "Hand-off package for {{code}}",
+    "intro": "One Markdown file with the approved brief, context, requirements, data items, acceptance criteria and open questions, for a coding agent or a person to start from. A person always starts the agent; the package never publishes, merges or deploys anything.",
+    "fromVersion": "Made from approved version {{number}}. Later drafts are not included.",
+    "noApproved": "This item has no approved version yet. A hand-off package is made from approved content only.",
+    "noMode": "Your role on this project may not make hand-off packages. Your company admin chooses the roles in Company settings.",
+    "download": "Download the package",
+    "earlier": "Packages already made",
+    "none": "None yet.",
+    "modes": {
+      "export": "Export only",
+      "prepare": "Prepare a branch"
+    },
+    "prepare": {
+      "title": "Prepare a branch",
+      "hint": "Puts the package on a new branch of the project's repository. It opens no pull request.",
+      "notReady": "Available once this project has a GitHub repository.",
+      "button": "Prepare the branch",
+      "done": "Branch {{branch}} created in {{repository}}.",
+      "open": "Open on GitHub"
+    },
+    "settings": {
+      "title": "Agent hand-off",
+      "intro": "Who may give approved work to a coding agent, mode by mode. A role must be on the project too.",
+      "exportHint": "Download the hand-off package of an approved item.",
+      "prepareHint": "Put the package on a new branch of the project's GitHub repository.",
+      "separate": "These are separate rights: neither mode lets anyone publish, merge or deploy.",
+      "saved": "Hand-off roles saved."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Connect your company's Azure DevOps organization so approved Epics, Features and User Stories can appear on your teams' boards. The secret is kept in the company's key vault and never shown again.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected"
+      },
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "notTested": "not tested yet",
+      "organizationUrl": "Organization address",
+      "method": "How the platform signs in",
+      "methods": {
+        "service_principal": "Microsoft Entra app (recommended)",
+        "pat": "Personal access token"
+      },
+      "methodHints": {
+        "service_principal": "An app registration of your Microsoft Entra tenant, added as a user of the organization with Basic access and the right to create work items in the mapped projects.",
+        "pat": "Only if an Entra app is not possible: a token scoped to this organization with Work Items (read and write). Microsoft is restricting tokens, so plan to move to an Entra app."
+      },
+      "entraTenantId": "Directory (tenant) ID",
+      "clientId": "Application (client) ID",
+      "clientSecret": "Client secret",
+      "token": "Personal access token",
+      "secretHint": "Kept in the key vault; never shown again.",
+      "secretKept": "A secret is stored. Leave empty to keep it.",
+      "save": "Save connection",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{count}} project(s) visible.",
+      "disconnect": "Disconnect",
+      "saved": "Connection saved. Test it to check the sign-in.",
+      "disconnected": "Disconnected. The secret was removed; project mappings are kept."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Where items go in {{tool}}",
+      "intro": "Choose where this project’s approved Epics, Features and User Stories land in {{tool}}, and which of its fields and priorities hold each value.",
+      "notConnected": "Your company has not connected {{tool}} yet. A company admin does this in Company settings.",
+      "organization": "Address: {{url}}",
+      "current": "Mapped to {{project}}.",
+      "area": "Area",
+      "process": "Process: {{name}}.",
+      "processHints": {
+        "agile": "The ready-made Agile mapping is filled in: stories become User Stories.",
+        "scrum": "The ready-made Scrum mapping is filled in: stories become Product Backlog Items.",
+        "custom": "This is a customized process: check each type and field below before saving."
+      },
+      "caption": "Ticket type of each stage, and the {{tool}} field of each value",
+      "field": "Value",
+      "owner": "In charge",
+      "notSynced": "Not synced",
+      "ownershipNote": "Each value has one side in charge. The platform never changes the values {{tool}} is in charge of; a change made in {{tool}} to a platform value comes back as a proposed new version for approval.",
+      "save": "Save mapping",
+      "remove": "Remove mapping",
+      "saved": "Mapping saved.",
+      "problems": {
+        "TYPE_NOT_FOUND": "This ticket type is not in the project.",
+        "FIELD_NOT_FOUND": "Not on this ticket type: it will not be synced.",
+        "FIELD_REQUIRED": "Needed for the sync.",
+        "FIELD_TWICE": "Already used for another value.",
+        "NOT_MAPPED": "Not synced.",
+        "PRIORITY_NOT_FOUND": "Choose a priority of the project.",
+        "AREA_NOT_FOUND": "This area is not in the project.",
+        "WRONG_LEVEL": "This type is not on the right level: a Feature goes one level under the Epic, a story one under the Feature, a task one under its story, and a defect on the level of the story.",
+        "FIELDS_UNFILLED": "This type requires fields the platform cannot fill in: {{names}}. Ask your {{tool}} admin to make them optional or give them a default value, or choose another type.",
+        "BOARD_NOT_FOUND": "This board is closed or gone. Choose another one, or none."
+      },
+      "taskType": "Development plan tasks become",
+      "noTasks": "Not sent",
+      "taskTypeHint": "When a development plan is approved, each task goes to the board under its story.",
+      "bugType": "QA defects become",
+      "noBugs": "Not sent",
+      "bugTypeHint": "When a QA validation is saved, each defect goes to the board, under the story of its case or linked to it.",
+      "noTool": "This project has no tool yet, and your company has connected none.",
+      "currentProcess": "Mapped to {{project}}, area {{area}} ({{process}} process).",
+      "toolProject": "{{tool}} project",
+      "toolField": "{{tool}} field",
+      "gone": "{{name}} (not in the project)",
+      "priorities": "Priorities",
+      "prioritiesHint": "Which {{tool}} priority each of the platform’s four priorities becomes.",
+      "checking": "Checking the mapping…",
+      "problemCount": "{{count}} problem(s) to fix before saving. They are marked above.",
+      "noProblems": "No problem found: you can save.",
+      "asLabel": "A label on its Features",
+      "noType": "Choose a ticket type",
+      "inDescription": "In the description",
+      "repository": "Repository",
+      "board": "Project board (optional)",
+      "noBoard": "No board",
+      "boardHint": "Tickets are also placed on the board, if you choose one.",
+      "noBoards": "Your organization has no open project board. It works without one.",
+      "boardsUnreadable": "Project boards cannot be read: the permission for them is missing, or this is a personal account. It works without a board.",
+      "currentBoard": "Mapped to {{project}}, on the board {{board}}.",
+      "public": "This repository is public: anyone on the internet can read the issues sent there. Choose a private one, unless that is what you want."
+    },
+    "owners": {
+      "platform": "Platform"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "acceptance_criteria": "Acceptance criteria",
+      "priority": "Priority",
+      "business_value": "Business value",
+      "state": "Board state",
+      "sprint": "Sprint",
+      "assignee": "Assigned to",
+      "effort": "Effort",
+      "remaining_work": "Remaining work"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Sending to {{tool}}…",
+      "failed": "Not sent to {{tool}}: see the sync status"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "What the team’s board says. {{tool}} is in charge of these; the platform status above is about approval.",
+      "state": "Board state",
+      "sprint": "Sprint",
+      "assignee": "Assigned to",
+      "effort": "Effort",
+      "remaining": "Remaining work",
+      "sent": "Version {{version}} sent",
+      "read": "read {{when}}",
+      "missing": "Ticket {{id}} can no longer be found in {{tool}} (deleted or moved).",
+      "notSent": "Not in {{tool}} yet: it goes there when approved.",
+      "linkIntro": "Work already started in {{tool}}? Link its ticket instead of creating a new one. The approved content then replaces its title and description; {{tool}} keeps the old text in its history.",
+      "link": "Link",
+      "proposalTitle": "Changed in {{tool}}",
+      "proposalIntro": "{{name}} changed approved text of version {{version}} in {{tool}}. The approved version has not changed.",
+      "field": "Field",
+      "approvedValue": "Approved",
+      "applyNote": "Start a new version: title, priority and business value are copied into a new draft, which needs approval; copy any text change into the right fields yourself. Or keep the approved text: it is put back in {{tool}}.",
+      "apply": "Start a new version from it",
+      "keep": "Keep the approved text",
+      "ownerDecides": "The item’s owner decides what to do with it.",
+      "ticketId": "Ticket number or key",
+      "toolValue": "Now in {{tool}}",
+      "asLabel": "In this project an Epic has no ticket of its own in {{tool}}: its code is a label on the tickets of its Features."
+    },
+    "tasks": {
+      "intro": "The plan’s tasks on the {{tool}} board. {{tool}} is in charge of their state, assignee and remaining work.",
+      "task": "Task",
+      "removed": "Removed",
+      "missing": "Not found",
+      "none": "The tasks go to the board when the plan is approved.",
+      "sending": "Sending the tasks to {{tool}}…",
+      "failed": "The tasks could not be sent.",
+      "planIntro": "The tasks of development plan {{code}} on the {{tool}} board. {{tool}} is in charge of their state, assignee and remaining work.",
+      "ticket": "Ticket"
+    },
+    "defects": {
+      "intro": "The run’s defects as bugs on the {{tool}} board, under the story of each case. {{tool}} is in charge of their state and assignee; a bug closed there counts as fixed.",
+      "defect": "Defect",
+      "fixed": "Fixed on the board",
+      "none": "Each defect goes to the board as a bug once it has a title and is saved.",
+      "sending": "Sending the defects to {{tool}}…",
+      "failed": "The defects could not be sent."
+    }
+  },
+  "sync": {
+    "link": "Sync status",
+    "title": "Sync with the project tool and GitHub",
+    "back": "Back to the project tool",
+    "intro": "Every send to the project tool or GitHub, and every read from the project tool, runs in the background and is tried again on its own when the service is busy or out of reach. What needs you is listed here.",
+    "filter": "Show",
+    "all": "All",
+    "none": "Nothing to show.",
+    "refresh": "Refresh",
+    "counts": "{{failed}} failed, {{waiting}} waiting, {{done}} done",
+    "status": {
+      "queued": "Waiting",
+      "running": "Running",
+      "succeeded": "Done",
+      "failed": "Failed",
+      "resolved": "Fixed by hand"
+    },
+    "kind": {
+      "push_item": "Send to {{tool}}",
+      "pull_changes": "Read back from {{tool}}",
+      "link_item": "Link to a ticket",
+      "publish_github": "Publish to GitHub",
+      "publish_prompts": "Publish AI instructions to GitHub",
+      "scan_code": "Look for code on GitHub",
+      "push_tasks": "Send development plan tasks to {{tool}}",
+      "push_defects": "Send QA defects to {{tool}}",
+      "tag_release": "Tag released items in {{tool}}"
+    },
+    "whole": "Whole project",
+    "attempts": "Try {{n}} of {{max}}",
+    "nextTry": "Next try {{when}}",
+    "startedBy": "Started by {{name}}",
+    "what": "What went wrong",
+    "fix": "How to fix it",
+    "retry": "Retry",
+    "markFixed": "Mark as fixed",
+    "note": "What you did",
+    "notePlaceholder": "For example: created ticket 1234 by hand",
+    "save": "Save",
+    "cancel": "Cancel",
+    "resolvedBy": "Fixed by {{name}}: {{note}}",
+    "retried": "Queued again.",
+    "resolved": "Marked as fixed.",
+    "code": {
+      "NOT_CONNECTED": "The company is not connected to {{tool}}.",
+      "SECRET_MISSING": "The secret of {{tool}} is missing.",
+      "SECRET_STORE_NOT_CONFIGURED": "The secret store is not set up.",
+      "NOT_MAPPED": "This project is not mapped to a project of its tool.",
+      "MAPPING_INVALID": "The mapping no longer matches {{tool}}.",
+      "NO_HANDLER": "This kind of sync is not available yet.",
+      "INTERNAL": "Something went wrong on the platform.",
+      "other": "The sync failed.",
+      "PARENT_NOT_SENT": "Its parent has not reached {{tool}} yet.",
+      "NO_ITEM": "The item no longer goes to {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub did not accept the platform's app.",
+      "GITHUB_NO_ACCESS": "The GitHub app may not write to this repository or branch.",
+      "GITHUB_NOT_FOUND": "GitHub could not find the repository, branch or issue.",
+      "GITHUB_UNREACHABLE": "GitHub could not be reached.",
+      "GITHUB_ERROR": "GitHub was busy or had a problem.",
+      "GITHUB_REJECTED": "GitHub refused the change.",
+      "GITHUB_NOT_CONNECTED": "The company is not connected to GitHub.",
+      "GITHUB_NOT_CONFIGURED": "The GitHub app is not set up on this platform.",
+      "GITHUB_NOT_MAPPED": "This project has no GitHub repository.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "The project's repository is no longer one the company chose.",
+      "TASKS_NOT_MAPPED": "The project sends no development plan tasks.",
+      "BUGS_NOT_MAPPED": "The project sends no QA defects.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} did not accept the platform’s sign-in.",
+      "TOOL_NO_ACCESS": "The platform’s account may not do this in {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}} could not find the project or ticket.",
+      "TOOL_UNREACHABLE": "{{tool}} could not be reached.",
+      "TOOL_ERROR": "{{tool}} was busy or had a problem.",
+      "TOOL_REJECTED": "{{tool}} refused the change.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} needs a new approval from a company admin.",
+      "JIRA_CHOOSE_SITE": "The {{tool}} site has not been chosen yet."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "In Azure DevOps, give the platform’s account the Contributor role on the project (or “Edit work items” in this area), then Retry.",
+      "NOT_CONNECTED": "Ask a company admin to connect {{tool}} in Company settings, then Retry.",
+      "SECRET_MISSING": "Ask a company admin to enter the secret again in Company settings, {{tool}}, then Retry.",
+      "SECRET_STORE_NOT_CONFIGURED": "Ask your platform team to set up the Key Vault, then Retry.",
+      "NOT_MAPPED": "Say where this project’s items go on its project tool page, then Retry.",
+      "MAPPING_INVALID": "On the project tool page, open where the items go, fix what is marked, save, then Retry.",
+      "NO_HANDLER": "Nothing to do yet: mark it as fixed.",
+      "INTERNAL": "Retry. If it fails again, tell your platform team the time it happened.",
+      "other": "Retry. If it fails again, make the change in {{tool}} by hand and mark it as fixed.",
+      "PARENT_NOT_SENT": "Look at the parent’s sync below and fix it first, then Retry this one.",
+      "NO_ITEM": "Nothing to do: mark it as fixed.",
+      "GITHUB_SIGN_IN_FAILED": "Ask your platform team to check the GitHub app's settings, then Retry.",
+      "GITHUB_NO_ACCESS": "Ask your GitHub admin to accept the permissions the platform’s app asks for on the repository, then Retry.",
+      "GITHUB_NOT_FOUND": "If the issue was deleted or moved, link the item to another one on its page. Otherwise check the repository and branch on the project’s GitHub page: one may have been renamed or deleted. Fix it, then Retry.",
+      "GITHUB_UNREACHABLE": "It is tried again on its own. If it keeps failing, check GitHub's status page, then Retry.",
+      "GITHUB_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
+      "GITHUB_REJECTED": "Read the message. For a document it is often a protected branch: on GitHub, let the platform’s app write to the branch, or publish through pull requests. For an issue, check the project’s issue types on its mapping page. Then Retry.",
+      "GITHUB_NOT_CONNECTED": "Ask a company admin to connect GitHub in Company settings, then Retry.",
+      "GITHUB_NOT_CONFIGURED": "Ask your platform team to set up the GitHub app, then Retry.",
+      "GITHUB_NOT_MAPPED": "Choose the repository on the project’s GitHub page, then Retry.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Ask a company admin to choose the repository again in Company settings, or pick another one on the project's GitHub page, then Retry.",
+      "TASKS_NOT_MAPPED": "On the project tool page, open where the items go and pick a ticket type for development plan tasks, then Retry.",
+      "TOOL_SIGN_IN_FAILED": "Ask a company admin to renew the sign-in in Company settings, {{tool}}, then press Test and Retry.",
+      "TOOL_NOT_FOUND": "Check where the items go in {{tool}}: the project may have been renamed or the ticket deleted. Fix it, then Retry.",
+      "TOOL_UNREACHABLE": "It is tried again on its own. If it keeps failing, check whether {{tool}} is working, then Retry.",
+      "TOOL_ERROR": "It is tried again on its own. If it keeps failing, Retry later.",
+      "TOOL_REJECTED": "Read the message: usually a required field or a value {{tool}} does not allow. Fix the mapping or the item, then Retry, or make the change in {{tool}} by hand and mark it as fixed.",
+      "TOOL_NO_ACCESS": "In {{tool}}, let the platform’s account create and edit tickets in the project, then Retry.",
+      "BUGS_NOT_MAPPED": "On the project tool page, open where the items go and pick a ticket type for QA defects, then Retry.",
+      "JIRA_APPROVAL_NEEDED": "Ask a company admin to approve {{tool}} again in Company settings. This is then sent by itself.",
+      "JIRA_CHOOSE_SITE": "Ask a company admin to choose the {{tool}} site in Company settings. This is then sent by itself."
+    },
+    "jobs": "Sync history",
+    "backfill": {
+      "title": "Send items approved before the mapping",
+      "intro": "Epics, Features and stories approved before this project was mapped have not gone to its tool. Preview what would be sent: items already there and up to date are left alone, so running it twice creates nothing twice.",
+      "preview": "Preview",
+      "summary": "In {{project}}: {{create}} to create, {{update}} to update, {{upToDate}} up to date, {{waiting}} already waiting.",
+      "item": "Item",
+      "version": "Approved version",
+      "action": "What happens",
+      "send": "Send {{count}} items",
+      "queued": "Queued. They are sent in the background, Epics first.",
+      "actions": {
+        "create": "Will be created",
+        "update": "Will be updated",
+        "up_to_date": "Up to date",
+        "waiting": "Already waiting"
+      }
+    },
+    "toolChanged": "the project changed its tool"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Install the platform's GitHub app on your organization so approved documents can be published to your repositories. On GitHub, give the app only the repositories it needs; here, choose which of those the platform may use.",
+      "notConfigured": "The GitHub app is not set up on this platform yet. Ask the platform team.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected"
+      },
+      "account": "Organization: {{account}}",
+      "selection": {
+        "all": "The app can reach every repository of the organization. Consider limiting it on GitHub.",
+        "selected": "The app can reach only the repositories chosen on GitHub."
+      },
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "notTested": "not tested yet",
+      "install": "Install on GitHub",
+      "reinstall": "Install again or change organization",
+      "manage": "Manage the app on GitHub",
+      "repositories": "Repositories the platform may use",
+      "repositoriesHint": "Only these appear to project admins. Others stay invisible to the platform.",
+      "noRepositories": "The app reaches no repository yet. Add some on GitHub, then reload.",
+      "missing": "Chosen earlier but no longer reachable: {{names}}",
+      "private": "private",
+      "saveRepositories": "Save repositories",
+      "repositoriesSaved": "Repositories saved.",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{visible}} repository(ies) visible, {{chosen}} chosen.",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected. Project folders are kept. To remove the app from your organization, use Manage the app on GitHub.",
+      "installing": "Finishing the GitHub installation…",
+      "installed": "GitHub connected. Now choose the repositories the platform may use.",
+      "requested": "The installation was sent to an owner of the organization for approval. Come back once they have approved it.",
+      "back": "Back to settings",
+      "method": "How approved files reach the repository",
+      "methods": {
+        "pull_request": "Through a pull request (recommended)",
+        "direct": "Committed straight to the project's branch"
+      },
+      "methodHints": {
+        "pull_request": "Each approved version opens or updates a pull request; a person merges it, so the repository's rules and reviews apply.",
+        "direct": "Each approved version is committed straight to the project's branch. Use it only where the branch allows the app to push."
+      },
+      "methodSaved": "Publishing method saved."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Use GitHub as the tool your teams plan their work in: approved Epics, Features and User Stories become issues in the repositories chosen above. This is separate from publishing documents.",
+      "connectFirst": "Connect GitHub first, in the section above.",
+      "on": "On",
+      "off": "Off",
+      "withBoards": "issues and project boards approved",
+      "withoutBoards": "issues approved, project boards not available",
+      "takenBack": "GitHub says the permission for issues is no longer approved. Nothing is lost: accept it again, then check.",
+      "how": "How to turn it on",
+      "step1": "On GitHub, an owner of your organization accepts the new permissions: Issues, and Projects for the boards. GitHub notifies the owners and shows the request on the app's page.",
+      "step2": "Come back here and check.",
+      "nothingElse": "Until they are accepted, publishing documents and links to code go on as today. Boards can be used with an organization only, not with a personal account.",
+      "open": "Open the app on GitHub",
+      "turnOn": "Check and turn on",
+      "check": "Check the permissions",
+      "turnOff": "Turn off",
+      "turnedOn": "GitHub Issues is on. Each project can now choose it as its tool.",
+      "checked": "The permissions are in place.",
+      "turnedOff": "GitHub Issues is off. What projects were set to is kept.",
+      "notApproved": "The permission for issues is not approved on GitHub yet. Ask an owner of your organization to accept it, then check again."
+    },
+    "mapping": {
+      "link": "GitHub repository",
+      "back": "Back to the project",
+      "title": "GitHub repository",
+      "intro": "Choose where this project's approved documents are published: one repository and one folder, with a subfolder per stage.",
+      "notConnected": "GitHub is not connected yet. A tenant admin connects it in Settings.",
+      "noRepositories": "No repository is available yet. A tenant admin chooses them in Settings.",
+      "current": "Documents go to {{repository}}, branch {{branch}}, folder {{folder}}.",
+      "open": "Open on GitHub",
+      "repository": "Repository",
+      "branch": "Branch",
+      "branchHint": "Empty: the repository's default branch.",
+      "folder": "Folder",
+      "folderHint": "Empty: {{folder}}",
+      "stages": "Stage folders",
+      "save": "Save",
+      "saved": "Saved.",
+      "remove": "Remove",
+      "publishPrompts": "Also publish the AI instructions",
+      "publishPromptsHint": "The platform's master prompts go to the project folder (ai-prompts), and the coding-tool files generated from them to .github, where GitHub Copilot reads them.",
+      "publishing": "Publishing",
+      "publishingIntro": "Each approved version is published on approval. Items approved before this project had a repository can be published now.",
+      "publishAll": "Publish approved items",
+      "publishAllDone": "{{queued}} item(s) queued for publishing; {{upToDate}} already up to date.",
+      "publishPromptsNow": "Publish AI instructions now",
+      "promptsQueued": "AI instructions queued for publishing.",
+      "promptsPublishedAt": "AI instructions last published on {{when}}.",
+      "syncStatus": "Sync status"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Approved version {{version}} is published as {{path}}.",
+      "openFile": "Open the file",
+      "pull": {
+        "open": "Waiting in pull request #{{number}} to be merged.",
+        "merged": "Merged with pull request #{{number}}.",
+        "closed": "Pull request #{{number}} was closed without merging."
+      },
+      "openPull": "Open the pull request",
+      "direct": "Committed straight to the project's branch.",
+      "when": "Published on {{when}}.",
+      "notApproved": "Published to {{repository}} once a version is approved. Drafts are never published.",
+      "notYet": "Not published yet to {{repository}}.",
+      "failed": "Publishing failed.",
+      "askAdmin": "A project admin can retry it.",
+      "retrying": "Publishing will be tried again on its own.",
+      "queued": "Publishing…",
+      "release": "Draft release {{tag}} is waiting on GitHub for a person to publish it.",
+      "openRelease": "Open the draft release"
+    },
+    "code": {
+      "title": "Code repositories",
+      "intro": "The platform looks in {{repository}} and in the repositories you check here for branches and pull requests that name an item code, every few minutes.",
+      "legend": "Repositories with this project’s code",
+      "save": "Save code repositories",
+      "saved": "Code repositories saved. The platform is looking for code now.",
+      "scanned": "Looked on GitHub: {{linked}} new links, {{updated}} changed."
+    }
+  },
+  "code": {
+    "title": "Code",
+    "intro": "Branches and pull requests whose name or title holds {{code}} are linked here, from {{repositories}}.",
+    "pulls": "Pull requests",
+    "branches": "Branches",
+    "state": {
+      "open": "Open",
+      "merged": "Merged",
+      "closed": "Closed",
+      "active": "Active",
+      "deleted": "Deleted"
+    },
+    "source": {
+      "auto": "Found by its code",
+      "manual": "Linked by hand",
+      "issue": "Linked to its issue on GitHub"
+    },
+    "since": "since {{when}}",
+    "none": "No code is linked yet. Put the item code in a branch name or pull request title, for example feature/{{code}}-sign-up.",
+    "scan": "Look on GitHub now",
+    "scannedAt": "Last looked {{when}}",
+    "found": "New code links found.",
+    "nothingNew": "Nothing new found.",
+    "linkIntro": "Or paste the address of a pull request or branch:",
+    "url": "Pull request or branch address",
+    "link": "Link",
+    "remove": "Remove",
+    "removeLabel": "Remove the link to {{name}}",
+    "ci": {
+      "passed": "CI passed",
+      "failed": "CI failed",
+      "running": "CI running",
+      "none": "No CI checks",
+      "unknown": "CI not read yet"
+    }
+  },
+  "tools": {
+    "title": "Project tools",
+    "intro": "Approved items go to the tool your teams work in. Connect it here; each project then chooses one connected tool.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "the project tool",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Connected",
+      "needs_attention": "Needs attention",
+      "not_connected": "Not connected"
+    },
+    "notAvailable": "Not available yet",
+    "connect": "Connect {{tool}}",
+    "manage": "Manage {{tool}}",
+    "project": {
+      "link": "Project tool",
+      "back": "Back to the project",
+      "backToTool": "Back to the project tool",
+      "title": "Project tool",
+      "intro": "Choose where this project’s approved items go. A project sends to one tool.",
+      "choices": "Tool of this project",
+      "none": "None: approved items stay in the platform",
+      "notConnected": "Your company has not connected this tool yet. A company admin does this in Company settings.",
+      "needsAttention": "This connection has a problem. A company admin can test it in Company settings.",
+      "noTools": "Your company has not connected a project tool yet. A company admin does this in Company settings.",
+      "tickets": "Tickets there: {{count}}",
+      "save": "Save",
+      "saved": "Project tool saved.",
+      "setup": "Set up {{tool}}",
+      "needsSetup": "Nothing is sent yet: say where the items go in {{tool}}.",
+      "manage": "Change where items go in {{tool}}",
+      "sync": "Sync status",
+      "confirmTitle": "Stop sending to {{tool}}?",
+      "confirm": "This project has {{count}} ticket(s) in {{tool}}. They stay there, and their links stay visible here. The platform will no longer update them or read their progress, and sends that are waiting are stopped.",
+      "confirmYes": "Change the tool",
+      "confirmNo": "Keep {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Connect your company's Jira Cloud site so that approved items can go to the projects your teams work in. You approve the platform's app on Atlassian's own page: no password or token is typed here.",
+      "account": "The platform acts in Jira with the rights of the person who approves. Use an account made for this, which can create issues in the projects you want to map.",
+      "notConfigured": "The Jira app is not set up on this platform yet. Ask the platform team.",
+      "status": {
+        "active": "Connected",
+        "disconnected": "Disconnected",
+        "attention": "Needs attention"
+      },
+      "site": "Site: {{name}} ({{url}})",
+      "approvalNeeded": "Jira no longer accepts the approval your company gave. Approve the connection again: what waits to be sent is kept, and goes out by itself afterwards.",
+      "chooseSite": "Your approval covers several Jira sites. Choose the one your teams work in.",
+      "siteLabel": "Jira site",
+      "saveSite": "Use this site",
+      "siteSaved": "Jira site saved.",
+      "connect": "Connect Jira",
+      "approveAgain": "Approve again",
+      "finishing": "Finishing the connection…",
+      "connected": "Jira connected. A project admin can now map a project to a Jira project.",
+      "lastTestOk": "last test passed on {{when}}",
+      "lastTestFailed": "last test failed on {{when}}",
+      "test": "Test the connection",
+      "testOk": "Connection works: {{count}} project(s) visible.",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected. The keys were removed; project mappings and links are kept. To withdraw the approval as well, remove the app from the connected apps of the Atlassian account that approved it.",
+      "usage": "Calls to Jira: {{hour}} this hour ({{points}} points of Jira’s hourly allowance), {{day}} in the last 24 hours.",
+      "usageRefused": "Times Jira asked the platform to wait in the last 24 hours: {{count}}. Sends go out by themselves afterwards."
+    }
+  }
+}

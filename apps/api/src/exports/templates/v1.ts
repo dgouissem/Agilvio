@@ -1,6 +1,7 @@
 import type { ColumnField, FieldDefinition } from '../../forms/types.js';
 import type { ExportInput, ExportItem, ExportTemplate, Words } from '../model.js';
 import type { Labels } from '../labels.js';
+import { inLanguage } from '../../i18n/languages.js';
 import { LABELS_V1 } from './labels-v1.js';
 
 /**
@@ -74,8 +75,8 @@ const cell = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|').repla
 const line = (s: string) => s.replace(/\r?\n+/g, ' ').trim();
 
 function render(input: ExportInput, template: ExportTemplate): string {
-  const words = template.words[input.language];
-  const labels = template.labels[input.language];
+  const words = inLanguage(template.words, input.language);
+  const labels = inLanguage(template.labels, input.language);
   const out: string[] = [];
   const stageName = labels.forms[input.stage]?.title ?? input.stage;
   const project = `${input.project.key} ${line(input.project.name)}`;

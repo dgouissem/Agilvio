@@ -32,11 +32,11 @@
   justify-content: space-between;
 }
 .actions {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 .ai .actions > * + * {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 .sso {
   margin-top: 40px;
@@ -105,7 +105,7 @@
 }
 .draft-banner {
   border: 1px solid var(--mat-sys-outline-variant);
-  border-left: 4px solid var(--mat-sys-primary);
+  border-inline-start: 4px solid var(--mat-sys-primary);
   border-radius: 8px;
   padding: 8px 16px;
   margin: 16px 0;
@@ -128,7 +128,7 @@
   margin: 16px 0;
   th,
   td {
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     padding: 8px;
     border-bottom: 1px solid var(--mat-sys-outline-variant);
@@ -189,7 +189,7 @@
   }
 }
 .history ul {
-  padding-left: 20px;
+  padding-inline-start: 20px;
   li {
     margin: 8px 0;
   }
@@ -243,16 +243,16 @@
   flex-wrap: wrap;
 }
 .ai-usage .num {
-  text-align: right;
+  text-align: end;
 }
 .ai-usage .month {
   margin: 8px 0 24px;
 }
 .ai-usage th {
-  text-align: left;
+  text-align: start;
 }
 .ai-usage th.num {
-  text-align: right;
+  text-align: end;
 }
 .ai-usage td,
 .ai-usage th {

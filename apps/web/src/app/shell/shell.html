@@ -37,13 +37,14 @@
 
     <span class="spacer"></span>
 
-    <nav class="languages" [attr.aria-label]="t('shell.language')">
-      @for (lang of languages; track lang) {
-        <button mat-button type="button" (click)="setLanguage(lang)" [attr.aria-pressed]="activeLang() === lang">
-          {{ lang.toUpperCase() }}
-        </button>
-      }
-    </nav>
+    <mat-form-field class="language" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ t('shell.language') }}</mat-label>
+      <mat-select [value]="activeLang()" (selectionChange)="setLanguage($event.value)">
+        @for (l of languages; track l.code) {
+          <mat-option [value]="l.code"><span [lang]="l.locale">{{ l.name }}</span></mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
 
     @if (auth.signedIn() && store.activeCompany()) {
       <app-notification-bell />

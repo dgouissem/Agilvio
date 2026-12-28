@@ -57,7 +57,7 @@ h3 {
   margin: 12px 0;
   padding: 12px;
   border-radius: 8px;
-  border-left: 4px solid var(--mat-sys-tertiary);
+  border-inline-start: 4px solid var(--mat-sys-tertiary);
   background: var(--mat-sys-surface-container-low);
 }
 .answer-head,
@@ -68,13 +68,13 @@ h3 {
   gap: 8px;
 }
 .answer-head button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .answer-text {
   white-space: pre-wrap;
 }
 .source {
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 0 6px;
   border-radius: 4px;
   background: var(--mat-sys-secondary-container);
@@ -168,7 +168,7 @@ h3 {
   flex-basis: 100%;
 }
 .comment-link {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   font-size: 13px;
 }
 h4 {

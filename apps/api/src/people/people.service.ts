@@ -5,12 +5,13 @@ import type { TenantContext } from '../common/request-context.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { IDENTITY_PROVISIONER } from '../tokens.js';
 import type { IdentityProvisioner } from './identity-provisioner.js';
+import { languageInput } from '../i18n/languages.js';
 
 export const inviteInput = z.object({
   email: z.email().max(254).transform((e) => e.trim().toLowerCase()),
   displayName: z.string().trim().min(1).max(200),
   tenantAdmin: z.boolean().default(false),
-  language: z.enum(['en', 'fr']).optional(),
+  language: languageInput.optional(),
 });
 
 export const statusInput = z.object({ status: z.enum(['active', 'deactivated']) });

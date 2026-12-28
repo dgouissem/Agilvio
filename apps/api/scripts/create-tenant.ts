@@ -11,6 +11,7 @@
 import { parseArgs } from 'node:util';
 import { createTenant } from '../src/tenancy/create-tenant.js';
 import { ownerClient } from './owner-client.js';
+import type { Language } from '../src/i18n/languages.js';
 
 const { values } = parseArgs({
   options: {
@@ -30,7 +31,7 @@ try {
     name: values.name ?? '',
     adminEmail: values['admin-email'] ?? '',
     adminName: values['admin-name'] ?? '',
-    defaultLanguage: values.language as 'en' | 'fr',
+    defaultLanguage: values.language as Language,
     productName: values['product-name'],
   });
   console.log(`Created company "${tenant.name}" (${tenant.slug}), id ${tenant.id}`);

@@ -5,10 +5,12 @@
  */
 import type { Labels } from './labels.js';
 import type { Language } from './model.js';
+import { wordsOf } from '../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../i18n/languages.js';
 
 type Data = Record<string, unknown>;
 
-const WORDS: Record<Language, { title: string; from: string; criteria: string; none: string; yes: string; no: string }> = {
+const WORDS: ByLanguage<{ title: string; from: string; criteria: string; none: string; yes: string; no: string }> = {
   en: {
     title: 'Test cases',
     from: 'Approved version {{version}} of {{code}} "{{strategy}}", approved on {{date}}.',
@@ -25,6 +27,7 @@ const WORDS: Record<Language, { title: string; from: string; criteria: string; n
     yes: 'Oui',
     no: 'Non',
   },
+  ...wordsOf((w) => w.testCases),
 };
 
 export interface TestCasesInput {
@@ -37,7 +40,7 @@ export interface TestCasesInput {
 }
 
 export function renderTestCases(input: TestCasesInput): string {
-  const w = WORDS[input.language];
+  const w = inLanguage(WORDS, input.language);
   const form = input.labels.forms.test_strategy;
   const col = (k: string) => form?.fields.test_cases?.columns?.[k] ?? k;
   const choice = (list: string, v: unknown) => (typeof v === 'string' && v ? (input.labels.choices[list]?.[v] ?? v) : '');

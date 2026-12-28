@@ -1,8 +1,10 @@
-import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import type { PatchOp } from './ado-client.js';
 import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
 import { coveredSections } from '../project-tools/covered.js';
 import { PLATFORM_FIELDS, toolPriority, type MappedField, type PriorityMapping, type SyncedStage, type TypeMapping } from '../project-tools/mapping.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
+import { ticketLabels } from '../project-tools/ticket-labels.js';
 
 /**
  * F6.2 (US-604, US-606): what an approved item looks like in Azure DevOps.
@@ -32,7 +34,7 @@ const DESCRIPTION: Record<SyncedStage, string[]> = {
   user_story: ['statement', 'description'],
 };
 
-const WORDS: Record<Lang, { footer: string; given: string; when: string; then: string }> = {
+const WORDS: ByLanguage<{ footer: string; given: string; when: string; then: string }> = {
   en: {
     footer: 'From the Delivery Platform: {{code}} version {{version}}, approved. Change it there: edits made here to this text come back as a proposal.',
     given: 'Given',
@@ -45,6 +47,7 @@ const WORDS: Record<Lang, { footer: string; given: string; when: string; then: s
     when: 'quand',
     then: 'alors',
   },
+  ...wordsOf((w) => w.ticket),
 };
 
 export function escapeHtml(s: string) {
@@ -54,12 +57,12 @@ const text = (s: string) => escapeHtml(s.trim()).replace(/\r?\n/g, '<br>');
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const strings = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []);
 const ul = (lines: string[]) => (lines.length ? `<ul>${lines.map((l) => `<li>${l}</li>`).join('')}</ul>` : '');
-const label = (lang: Lang, stage: string, key: string) => LABELS_V1[lang].forms[stage]?.fields[key]?.label ?? key;
+const label = (lang: Lang, stage: string, key: string) => ticketLabels(lang).forms[stage]?.fields[key]?.label ?? key;
 
 function statement(item: ApprovedItem) {
   const [persona, need, benefit] = ['persona', 'need', 'benefit'].map((k) => str(item.data[k]));
   if (!persona && !need && !benefit) return '';
-  return LABELS_V1[item.language].statement.replace('{{persona}}', persona || '…').replace('{{need}}', need || '…').replace('{{benefit}}', benefit || '…');
+  return ticketLabels(item.language).statement.replace('{{persona}}', persona || '…').replace('{{need}}', need || '…').replace('{{benefit}}', benefit || '…');
 }
 
 function section(item: ApprovedItem, key: string) {
@@ -80,7 +83,7 @@ function shown(item: ApprovedItem) {
 function acceptance(item: ApprovedItem) {
   if (item.stage === 'feature') return ul(strings(item.data.acceptance_conditions).map(text));
   if (item.stage !== 'user_story' || !Array.isArray(item.data.acceptance_criteria)) return '';
-  const w = WORDS[item.language];
+  const w = inLanguage(WORDS, item.language);
   const rows = (item.data.acceptance_criteria as unknown[]).map((row) => {
     const r = (row && typeof row === 'object' ? row : {}) as Data;
     const [given, when, then, free] = [str(r.given), str(r.when), str(r.then), str(r.text)];
@@ -94,7 +97,7 @@ const date = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.tes
 const tag = (s: string) => s.replace(/[;,]/g, ' ').trim().slice(0, 100);
 
 export function platformValues(item: ApprovedItem, itemLink: string): PlatformValues {
-  const w = WORDS[item.language];
+  const w = inLanguage(WORDS, item.language);
   const footer = `<p><i><a href="${escapeHtml(itemLink)}">${escapeHtml(w.footer.replace('{{code}}', item.code).replace('{{version}}', String(item.version)))}</a></i></p>`;
   const priority = Number(str(item.data.priority));
   const value = item.stage === 'epic' && typeof item.data.value_score === 'number' ? item.data.value_score : null;

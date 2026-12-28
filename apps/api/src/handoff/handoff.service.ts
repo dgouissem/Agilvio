@@ -14,6 +14,7 @@ import { parentIds } from '../items/parents.js';
 import { GitHubPublishService } from '../integrations/github/publish.service.js';
 import { RecordsService } from '../records/records.service.js';
 import { PACKAGE_VERSION, renderPackage, type PackageRecord } from './package.js';
+import { languageInput } from '../i18n/languages.js';
 
 /** Release 2 hand-off modes (decision Q6). Implement and review come later. */
 export const HANDOFF_MODES = ['export', 'prepare'] as const;
@@ -33,7 +34,7 @@ export const DEFAULT_HANDOFF_ROLES: HandoffRoles = {
 const createInput = z.object({
   mode: z.enum(HANDOFF_MODES),
   /** The package's language; the item's own language when not given. */
-  language: z.enum(['en', 'fr']).optional(),
+  language: languageInput.optional(),
 });
 
 const LIST_FIELDS = {

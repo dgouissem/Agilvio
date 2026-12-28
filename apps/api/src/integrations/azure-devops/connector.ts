@@ -17,6 +17,8 @@ import { AdoError, PARENT_LINK, workItemApiUrl, workItemUrl, type AdoClient, typ
 import { AzureDevOpsService, type AdoSettings } from './azure-devops.service.js';
 import { escapeHtml, fieldOps, plainText, platformValues } from './content.js';
 import { defaultTypes, processKind } from './model.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
 
 const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Azure DevOps reads at most this many work items in one call. */
@@ -43,30 +45,31 @@ const ACTIVITY: Record<string, string> = { development: 'Development', test: 'Te
 /** The platform's severities, as the Bug's Severity field of the Agile, Scrum and CMMI processes. */
 const SEVERITY: Record<string, string> = { critical: '1 - Critical', major: '2 - High', minor: '3 - Medium' };
 
-const WORDS = {
+const WORDS: ByLanguage<Record<'component' | 'estimate' | 'hours' | 'plan' | 'case' | 'severity' | 'build' | 'environment' | 'run', string>> = {
   en: {
     component: 'Component',
     estimate: 'Estimate',
     hours: 'hours',
-    planFooter: 'From development plan {{code}}, approved version {{version}}',
+    plan: 'From development plan {{code}}, approved version {{version}}',
     case: 'Test case',
     severity: 'Severity',
     build: 'Build',
     environment: 'Environment',
-    runFooter: 'From QA validation {{code}}',
+    run: 'From QA validation {{code}}',
   },
   fr: {
     component: 'Composant',
     estimate: 'Estimation',
     hours: 'heures',
-    planFooter: 'Issu du plan de développement {{code}}, version approuvée {{version}}',
+    plan: 'Issu du plan de développement {{code}}, version approuvée {{version}}',
     case: 'Cas de test',
     severity: 'Gravité',
     build: 'Build',
     environment: 'Environnement',
-    runFooter: 'Issu de la validation QA {{code}}',
+    run: 'Issu de la validation QA {{code}}',
   },
-} as const;
+  ...wordsOf((w) => w.ticket),
+};
 
 const set = (field: string, value: unknown): PatchOp => ({ op: 'add', path: `/fields/${field}`, value });
 const tagsOf = (v: unknown) =>
@@ -225,9 +228,9 @@ class AdoSession implements ToolSession {
 
   async sendTask(input: SendTask) {
     const { task, plan, ticketId } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     const can = await this.fieldsOf(input.type);
-    const footer = w.planFooter.replace('{{code}}', plan.code).replace('{{version}}', String(plan.version));
+    const footer = w.plan.replace('{{code}}', plan.code).replace('{{version}}', String(plan.version));
     const ops = [
       set(F.title, `${task.key} ${task.task}`.slice(0, 255)),
       set(
@@ -258,7 +261,7 @@ class AdoSession implements ToolSession {
 
   async sendDefect(input: SendDefect) {
     const { defect, run, ticketId } = input;
-    const w = WORDS[input.language];
+    const w = inLanguage(WORDS, input.language);
     const can = await this.fieldsOf(input.type);
     const line = (label: string, v: string | null) => (v ? `<p><b>${label}</b>: ${escapeHtml(v)}</p>` : '');
     const ops = [
@@ -270,7 +273,7 @@ class AdoSession implements ToolSession {
           line(w.severity, defect.severity),
           line(w.build, run.build),
           line(w.environment, run.environment),
-          `<p><i><a href="${escapeHtml(input.link)}">${escapeHtml(w.runFooter.replace('{{code}}', run.code))}</a></i></p>`,
+          `<p><i><a href="${escapeHtml(input.link)}">${escapeHtml(w.run.replace('{{code}}', run.code))}</a></i></p>`,
         ].join(''),
       ),
     ];

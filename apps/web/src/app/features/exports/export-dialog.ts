@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +8,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ExportsApi, saveFile, type ExportSummary } from '../../core/exports.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
+import type { AppLanguage } from '../../core/languages';
+import { injectLanguageOptions } from '../../core/language-options';
 
 export interface ExportDialogData {
   projectId: string;
@@ -17,23 +19,24 @@ export interface ExportDialogData {
   itemCode?: string;
   stages?: string[];
   /** The project's export language, if it has one (US-416). */
-  projectLanguage?: 'en' | 'fr' | null;
+  projectLanguage?: AppLanguage | null;
 }
 
 /** Exports an item or a whole stage as Markdown, and lists earlier exports (US-415 to US-417). */
 @Component({
   selector: 'app-export-dialog',
-  imports: [DatePipe, ReactiveFormsModule, MatButtonModule, MatCheckboxModule, MatDialogModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
+  imports: [LocalDatePipe, ReactiveFormsModule, MatButtonModule, MatCheckboxModule, MatDialogModule, MatFormFieldModule, MatSelectModule, TranslocoDirective],
   templateUrl: './export-dialog.html',
   styleUrl: './export-dialog.scss',
 })
 export class ExportDialog {
+  protected readonly languages = injectLanguageOptions();
   protected readonly data = inject<ExportDialogData>(MAT_DIALOG_DATA);
   private readonly api = inject(ExportsApi);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     stage: this.data.stages?.[0] ?? '',
-    language: '' as '' | 'en' | 'fr',
+    language: '' as '' | AppLanguage,
     approvedOnly: false,
   });
   protected readonly busy = signal(false);

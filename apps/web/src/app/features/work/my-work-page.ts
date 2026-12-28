@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
@@ -6,6 +5,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey } from '../../core/projects.api';
 import { WorkApi, type WorkEntry } from '../../core/work.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * My work (US-410): my drafts and items sent back to me, reviews waiting
@@ -13,7 +13,7 @@ import { WorkApi, type WorkEntry } from '../../core/work.api';
  */
 @Component({
   selector: 'app-my-work-page',
-  imports: [DatePipe, MatListModule, RouterLink, TranslocoDirective],
+  imports: [LocalDatePipe, MatListModule, RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       <h1>{{ t('work.title') }}</h1>
@@ -45,7 +45,7 @@ import { WorkApi, type WorkEntry } from '../../core/work.api';
   `,
   styles: `
     .intro, .counts { color: var(--mat-sys-on-surface-variant); }
-    .type { font-size: 12px; padding: 0 8px; margin-right: 4px; border-radius: 12px; background: var(--mat-sys-secondary-container); }
+    .type { font-size: 12px; padding: 0 8px; margin-inline-end: 4px; border-radius: 12px; background: var(--mat-sys-secondary-container); }
     .type-approve, .type-rework { background: var(--mat-sys-primary-container); }
     .overdue { color: var(--mat-sys-error); font-weight: 500; }
     .error { color: var(--mat-sys-error); }

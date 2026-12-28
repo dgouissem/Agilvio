@@ -1,30 +1,28 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { AiApi, type AiStatus } from '../../core/ai.api';
 import { CompanyStore } from '../../core/company.store';
 import { EurPipe } from '../../core/eur.pipe';
 import { AiStyleSection } from './ai-style-section';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /** Tenant admin: switch AI help on or off after reading the provider's data terms (US-503), the monthly limit (US-519) and the writing style (US-509). */
 @Component({
   selector: 'app-ai-section',
-  imports: [AiStyleSection, EurPipe, DatePipe, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, RouterLink, TranslocoDirective],
+  imports: [AiStyleSection, EurPipe, LocalDatePipe, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressBarModule, RouterLink, TranslocoDirective],
   templateUrl: './ai-section.html',
   styleUrl: './admin.scss',
 })
 export class AiSection implements OnInit {
   private readonly api = inject(AiApi);
   private readonly store = inject(CompanyStore);
-  protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'en' });
   protected readonly status = signal<AiStatus | null>(null);
   protected readonly termsRead = signal(false);
   protected readonly busy = signal(false);

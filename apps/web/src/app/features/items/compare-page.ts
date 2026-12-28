@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +11,7 @@ import { ItemsApi } from '../../core/items.api';
 import type { FieldContext, FieldDefinition, ItemDetail, VersionDetail } from '../../core/items.models';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { FormField } from './form-field';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 const CONTRIBUTORS: FieldDefinition = { key: 'contributors', type: 'people' };
 const TAGS: FieldDefinition = { key: 'tags', type: 'tags' };
@@ -28,7 +28,7 @@ interface Row {
 /** Two versions of an item side by side; changed fields highlighted (US-214). */
 @Component({
   selector: 'app-compare-page',
-  imports: [DatePipe, FormField, MatButtonModule, MatFormFieldModule, MatProgressBarModule, MatSelectModule, MatSlideToggleModule, RouterLink, TranslocoDirective],
+  imports: [LocalDatePipe, FormField, MatButtonModule, MatFormFieldModule, MatProgressBarModule, MatSelectModule, MatSlideToggleModule, RouterLink, TranslocoDirective],
   templateUrl: './compare-page.html',
   styleUrl: './compare-page.scss',
 })

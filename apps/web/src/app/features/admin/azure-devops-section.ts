@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,6 +6,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AzureDevOpsApi, type AdoConnection, type AuthMethod } from '../../core/azure-devops.api';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 /**
  * Tenant admin: the company's Azure DevOps organisation (US-601). The
@@ -14,7 +14,7 @@ import { errorKey } from '../../core/projects.api';
  */
 @Component({
   selector: 'app-azure-devops-section',
-  imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule, TranslocoDirective],
+  imports: [LocalDatePipe, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule, TranslocoDirective],
   templateUrl: './azure-devops-section.html',
   styleUrl: './admin.scss',
 })

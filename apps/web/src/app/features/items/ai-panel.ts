@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,6 +11,8 @@ import { AiApi, type AiAvailability, type AiCommentSummary, type AiComparison, t
 import type { DerivedOption, FieldDefinition } from '../../core/items.models';
 import { errorKey } from '../../core/projects.api';
 import { TITLE_KEY, draftableKeys, editKind, fromEditText, improvableKeys, isEmptyValue, tableRows, toEditText, type EditKind } from './ai-values';
+import { LANGUAGE_CODES, type AppLanguage } from '../../core/languages';
+import { injectLanguageOptions } from '../../core/language-options';
 
 /** What the person has ticked and changed on one suggestion. */
 interface Choice {
@@ -40,7 +43,7 @@ export class AiPanel {
   readonly data = input.required<Record<string, unknown>>();
   readonly canEdit = input.required<boolean>();
   /** The language the item is written in (US-515). */
-  readonly contentLanguage = input.required<'en' | 'fr'>();
+  readonly contentLanguage = input.required<AppLanguage>();
   /** Whether this person may save a translation: an editor, or the owner of an approved item (who reopens it). */
   readonly canSaveTranslation = input.required<boolean>();
   /** A test strategy's approved stories, to propose test cases for one of them (US-1309). */
@@ -48,7 +51,7 @@ export class AiPanel {
   /** Accepted values, for the item page to put into the form. */
   readonly apply = output<Record<string, unknown>>();
   /** An accepted translation: the values with the title, the new language, and whether to reopen first. */
-  readonly translated = output<{ values: Record<string, unknown>; contentLanguage: 'en' | 'fr'; newVersion: boolean }>();
+  readonly translated = output<{ values: Record<string, unknown>; contentLanguage: AppLanguage; newVersion: boolean }>();
   /** Whether AI help is offered here, for the item page's own AI buttons. */
   readonly available = output<boolean>();
 
@@ -78,8 +81,18 @@ export class AiPanel {
   protected readonly runSummary = signal<AiTestRunSummary | null>(null);
   /** Stages that come from a parent item (US-512). */
   protected readonly hasParent = computed(() => this.stage() !== 'business_request');
-  /** The language a translation goes into: the other one. */
-  protected readonly otherLanguage = computed(() => (this.contentLanguage() === 'fr' ? 'en' : 'fr'));
+  private readonly activeLang = toSignal(this.transloco.langChanges$, { initialValue: this.transloco.getActiveLang() });
+  private readonly allLanguages = injectLanguageOptions(LANGUAGE_CODES);
+  /** The languages a translation can go into: all but the item's own. */
+  protected readonly targets = computed(() => this.allLanguages().filter((l) => l.code !== this.contentLanguage()));
+  protected readonly chosenTarget = signal<AppLanguage | null>(null);
+  /** The one picked, else the reader's own, else English (or French for an English item). */
+  protected readonly target = computed<AppLanguage>(() => {
+    const own = this.contentLanguage();
+    const reader = this.activeLang() as AppLanguage;
+    return [this.chosenTarget(), reader, 'en' as const].find((l): l is AppLanguage => !!l && l !== own) ?? 'fr';
+  });
+
 
   protected readonly draftable = computed(() => draftableKeys(this.fields()));
   protected readonly improvable = computed(() => improvableKeys(this.fields()));
@@ -263,7 +276,7 @@ export class AiPanel {
 
   /** US-515 */
   protected async translate() {
-    await this.run('translate', async () => this.add(await this.api.translate(this.projectId(), this.itemId(), { to: this.otherLanguage() })));
+    await this.run('translate', async () => this.add(await this.api.translate(this.projectId(), this.itemId(), { to: this.target() })));
   }
 
   /** US-511 */
@@ -334,7 +347,7 @@ export class AiPanel {
     await this.run(`again-${s.id}`, async () => {
       const next =
         s.kind === 'translate'
-          ? await this.api.translate(this.projectId(), this.itemId(), { to: s.mode === 'fr' ? 'fr' : 'en', replaces: s.id })
+          ? await this.api.translate(this.projectId(), this.itemId(), { to: s.mode as AppLanguage, replaces: s.id })
           : s.kind === 'complete'
           ? await this.api.complete(this.projectId(), this.itemId(), { replaces: s.id })
           : s.kind === 'test_cases'

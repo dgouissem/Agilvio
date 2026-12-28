@@ -1,3 +1,5 @@
+import type { ByLanguage } from '../i18n/languages.js';
+
 /**
  * The words an export template prints for forms, choices and statuses
  * (US-417). They come from the web app's translation files, but a template
@@ -21,7 +23,8 @@ export interface Labels {
   statement: string;
 }
 
-export type LabelSet = Record<'en' | 'fr', Labels>;
+/** Templates 1 to 10 have English and French only. */
+export type LabelSet = ByLanguage<Labels> & { fr: Labels };
 
 type Json = Record<string, unknown>;
 const obj = (v: unknown): Json => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : {});

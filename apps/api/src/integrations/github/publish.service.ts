@@ -22,6 +22,7 @@ import { SyncError, type SyncJobRun } from '../sync/handlers.js';
 import { enqueueSyncJob } from '../sync/sync-jobs.service.js';
 import { GitHubError, type GitHubClient, type GitHubFile, type GitHubPull } from './github-client.js';
 import { GitHubService, STAGE_FOLDERS, type GitHubSettings } from './github.service.js';
+import { inLanguage } from '../../i18n/languages.js';
 
 const SYSTEM = 'github';
 export const PUBLISH_METHODS = ['pull_request', 'direct'] as const;
@@ -469,7 +470,7 @@ async function testCasesFile(
   }
   const content = renderTestCases({
     language,
-    labels: LATEST_TEMPLATE.labels[language],
+    labels: inLanguage(LATEST_TEMPLATE.labels, language),
     feature,
     strategy: { code: item.code, title: item.title, version: version.number, approvedAt: version.decidedAt ?? version.createdAt, data },
     criteria,
@@ -492,7 +493,7 @@ async function releaseNotesFile(
   const name = releaseName(data, item.code);
   const content = renderReleaseNotes({
     language,
-    labels: LATEST_TEMPLATE.labels[language],
+    labels: inLanguage(LATEST_TEMPLATE.labels, language),
     release: { code: item.code, version: version.number, approvedAt: version.decidedAt ?? version.createdAt, data },
     features,
   });

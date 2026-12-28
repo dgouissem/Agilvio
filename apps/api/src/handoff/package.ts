@@ -4,6 +4,8 @@ import type { Labels } from '../exports/labels.js';
 import type { ExportItem, Language } from '../exports/model.js';
 import { LATEST_TEMPLATE } from '../exports/templates/index.js';
 import { fieldLines } from '../exports/templates/v1.js';
+import { wordsOf } from '../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../i18n/languages.js';
 
 /**
  * The agent hand-off package (US-520): one Markdown file that any coding
@@ -89,7 +91,7 @@ export interface PackageInput {
   createdBy: string;
 }
 
-const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'from' | 'records' | 'none' | 'approved' | 'by' | 'plan', string>> = {
+const WORDS: ByLanguage<Record<Section | 'intro' | 'rules' | 'about' | 'from' | 'records' | 'none' | 'approved' | 'by' | 'plan', string>> = {
   en: {
     intro: 'Hand-off package',
     about:
@@ -128,9 +130,10 @@ const WORDS: Record<Language, Record<Section | 'intro' | 'rules' | 'about' | 'fr
     by: 'Créé',
     plan: 'Plan de développement',
   },
+  ...wordsOf((w) => w.handoff),
 };
 
-const RULES: Record<Language, string[]> = {
+const RULES: ByLanguage<string[]> = {
   en: [
     'Build only what the approved content above asks for. Anything else is a change to agree with the item owner first.',
     'Open questions are not answered yet: do not guess an answer; ask the item owner.',
@@ -143,6 +146,7 @@ const RULES: Record<Language, string[]> = {
     'Chaque critère d’acceptation doit être couvert par un test, et le code doit citer le code de l’élément ci-dessus (par exemple dans la branche ou la pull request).',
     'Ce dossier ne permet ni de publier, ni de fusionner, ni de déployer : ce sont des décisions séparées, prises par les personnes qui en ont le droit.',
   ],
+  ...wordsOf((w) => w.handoffRules),
 };
 
 const SECTIONS: Section[] = ['brief', 'context', 'requirements', 'data', 'acceptance', 'questions', 'details'];
@@ -157,9 +161,9 @@ export function sectionOf(field: FieldDefinition): Section | null {
 
 /** The package file. The same input gives the same bytes. */
 export function renderPackage(input: PackageInput): string {
-  const w = WORDS[input.language];
-  const labels = LATEST_TEMPLATE.labels[input.language];
-  const exportWords = LATEST_TEMPLATE.words[input.language];
+  const w = inLanguage(WORDS, input.language);
+  const labels = inLanguage(LATEST_TEMPLATE.labels, input.language);
+  const exportWords = inLanguage(LATEST_TEMPLATE.words, input.language);
   const { item } = input;
   const stageName = (stage: Stage) => labels.forms[stage]?.title ?? stage;
   const out: string[] = [];
@@ -225,12 +229,12 @@ export function renderPackage(input: PackageInput): string {
     // US-1108: how the story is built, after what it must do.
     if (section === 'acceptance' && input.plans) out.push('', `## ${w.plan}`, ...planLines(input.plans, w, labels, exportWords, stageName));
   }
-  out.push('', `## ${w.rules}`, '', ...RULES[input.language].map((r) => `- ${r}`));
+  out.push('', `## ${w.rules}`, '', ...inLanguage(RULES, input.language).map((r) => `- ${r}`));
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
 /** Each approved plan with all its fields, under the plan it comes from. */
-function planLines(plans: ExportItem[], w: (typeof WORDS)[Language], labels: Labels, exportWords: (typeof LATEST_TEMPLATE.words)[Language], stageName: (s: Stage) => string) {
+function planLines(plans: ExportItem[], w: (typeof WORDS)['en'], labels: Labels, exportWords: (typeof LATEST_TEMPLATE.words)['en'], stageName: (s: Stage) => string) {
   if (!plans.length) return ['', w.none];
   const out: string[] = [];
   for (const p of plans) {

@@ -6,6 +6,7 @@ import { NoPermissionNeeded, Requires } from '../access/requires.decorator.js';
 import { Ctx, type RequestContext, type TenantContext } from '../common/request-context.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { TenantGuard } from './tenant.guard.js';
+import { languageInput } from '../i18n/languages.js';
 
 @Controller()
 export class TenancyController {
@@ -109,7 +110,7 @@ export class TenancyController {
   }
 }
 
-const preferencesInput = z.object({ preferredLanguage: z.enum(['en', 'fr']).nullable() });
+const preferencesInput = z.object({ preferredLanguage: languageInput.nullable() });
 
 const settingsInput = z.object({
   productName: z.string().trim().min(1).max(100),
@@ -118,7 +119,7 @@ const settingsInput = z.object({
     .url({ protocol: /^https$/ })
     .max(500)
     .nullable(),
-  defaultLanguage: z.enum(['en', 'fr']),
+  defaultLanguage: languageInput,
 });
 
 function parse<T extends z.ZodType>(schema: T, raw: unknown): z.output<T> {

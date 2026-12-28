@@ -20,6 +20,7 @@ import { validateFormData } from '../forms/validate.js';
 import { canMove, EDITABLE } from './moves.js';
 import { childStages, FROM_PARENT } from './parents.js';
 import { releasedIn } from './releases.js';
+import { languageInput, type Language } from '../i18n/languages.js';
 
 const createInput = z.object({
   stage: z.enum(STAGES),
@@ -34,7 +35,7 @@ const saveInput = z.object({
   title: z.string().trim().min(1).max(120),
   ownerId: z.string().uuid(),
   contributorIds: z.array(z.string().uuid()).max(50).default([]),
-  contentLanguage: z.enum(['en', 'fr']),
+  contentLanguage: languageInput,
   tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
   data: z.record(z.string(), z.unknown()),
 });
@@ -596,7 +597,7 @@ export class ItemsService {
     return `${prefix}-${String(last).padStart(4, '0')}`;
   }
 
-  private async languageFor(tx: Tx, ctx: TenantContext): Promise<'en' | 'fr'> {
+  private async languageFor(tx: Tx, ctx: TenantContext): Promise<Language> {
     const [user, settings] = await Promise.all([
       tx.user.findUnique({ where: { id: ctx.userId }, select: { preferredLanguage: true } }),
       tx.tenantSettings.findUnique({ where: { tenantId: ctx.tenantId }, select: { defaultLanguage: true } }),

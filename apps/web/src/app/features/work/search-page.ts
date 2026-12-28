@@ -1,5 +1,4 @@
 import { STAGES } from '../../core/approvals.api';
-import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,6 +13,7 @@ import type { ProjectMember } from '../../core/api.models';
 import { CompanyStore } from '../../core/company.store';
 import { errorKey, ProjectsApi } from '../../core/projects.api';
 import { WorkApi, type SearchQuery, type SearchResult } from '../../core/work.api';
+import { LocalDatePipe } from '../../core/local-format.pipes';
 
 const STATUSES = ['draft', 'in_review', 'changes_requested', 'approved', 'rejected', 'superseded'];
 
@@ -24,7 +24,7 @@ const STATUSES = ['draft', 'in_review', 'changes_requested', 'approved', 'reject
  */
 @Component({
   selector: 'app-search-page',
-  imports: [DatePipe, FormsModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, RouterLink, TranslocoDirective],
+  imports: [LocalDatePipe, FormsModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, RouterLink, TranslocoDirective],
   templateUrl: './search-page.html',
   styleUrl: './search-page.scss',
 })

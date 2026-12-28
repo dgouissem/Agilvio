@@ -1,6 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -10,18 +8,18 @@ import { AiApi, type AiReport } from '../../core/ai.api';
 import { CompanyStore } from '../../core/company.store';
 import { EurPipe } from '../../core/eur.pipe';
 import { errorKey } from '../../core/projects.api';
+import { LocalDatePipe, LocalNumberPipe } from '../../core/local-format.pipes';
 
 /** Tenant admin: who used AI on what, month by month (US-517). */
 @Component({
   selector: 'app-ai-usage-page',
-  imports: [EurPipe, DatePipe, DecimalPipe, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, TranslocoDirective],
+  imports: [EurPipe, LocalDatePipe, LocalNumberPipe, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, TranslocoDirective],
   templateUrl: './ai-usage-page.html',
   styleUrl: './admin.scss',
 })
 export class AiUsagePage {
   private readonly api = inject(AiApi);
   protected readonly store = inject(CompanyStore);
-  protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'en' });
   protected readonly month = signal(new Date().toISOString().slice(0, 7));
   protected readonly report = signal<AiReport | null>(null);
   protected readonly error = signal<string | null>(null);

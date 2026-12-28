@@ -19,14 +19,14 @@
   width: 100%;
 }
 .mapping caption {
-  text-align: left;
+  text-align: start;
   font-weight: 500;
   padding: 8px 0;
 }
 .mapping th,
 .mapping td {
   padding: 6px 8px;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }

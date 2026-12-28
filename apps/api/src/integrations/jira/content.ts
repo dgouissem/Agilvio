@@ -1,7 +1,9 @@
-import { LABELS_V1 } from '../../exports/templates/labels-v1.js';
 import { identityTag, type ApprovedItem } from '../project-tools/connector.js';
 import { coveredSections } from '../project-tools/covered.js';
 import { bulletList, doc, EM, heading, inline, linkTo, paragraph, STRONG, type AdfDoc, type AdfNode } from './adf.js';
+import { wordsOf } from '../../i18n/documents/index.js';
+import { inLanguage, type ByLanguage } from '../../i18n/languages.js';
+import { ticketLabels } from '../project-tools/ticket-labels.js';
 
 /**
  * US-1905: what an approved item looks like in Jira. Jira has no standard
@@ -24,7 +26,7 @@ const SECTIONS: Record<ApprovedItem['stage'], string[]> = {
   user_story: ['statement', 'description', 'acceptance_criteria'],
 };
 
-const WORDS = {
+const WORDS: ByLanguage<{ footer: string; given: string; when: string; then: string }> = {
   en: {
     footer: 'From the Delivery Platform: {{code}} version {{version}}, approved. Change it there: edits made here to this text come back as a proposal.',
     given: 'Given',
@@ -37,6 +39,7 @@ const WORDS = {
     when: 'quand',
     then: 'alors',
   },
+  ...wordsOf((w) => w.ticket),
 };
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -45,7 +48,7 @@ function statement(item: ApprovedItem) {
   const [persona, need, benefit] = ['persona', 'need', 'benefit'].map((k) => str(item.data[k]));
   if (!persona && !need && !benefit) return '';
   // Functions, so that a "$&" typed by a person is not read as a replacement pattern.
-  return LABELS_V1[item.language].statement
+  return ticketLabels(item.language).statement
     .replace('{{persona}}', () => persona || '…')
     .replace('{{need}}', () => need || '…')
     .replace('{{benefit}}', () => benefit || '…');
@@ -54,7 +57,7 @@ function statement(item: ApprovedItem) {
 /** One acceptance criterion: Given, when, then in bold, or the free text; both when both are filled in. */
 function criterion(row: unknown, language: ApprovedItem['language']): AdfNode[] {
   const r = (row && typeof row === 'object' ? row : {}) as Data;
-  const w = WORDS[language];
+  const w = inLanguage(WORDS, language);
   const parts = (['given', 'when', 'then'] as const).filter((k) => str(r[k]));
   const nodes = parts.flatMap((k, i) => [...(i ? inline(' ') : []), ...inline(w[k], [STRONG]), ...inline(` ${str(r[k])}`)]);
   const free = str(r.text);
@@ -75,7 +78,7 @@ function section(item: ApprovedItem, key: string): AdfNode[] {
   } else if (str(value)) {
     body = [paragraph(inline(str(value)))];
   }
-  return body.length ? [heading(3, LABELS_V1[item.language].forms[item.stage]?.fields[key]?.label ?? key), ...body] : [];
+  return body.length ? [heading(3, ticketLabels(item.language).forms[item.stage]?.fields[key]?.label ?? key), ...body] : [];
 }
 
 /** F21.2: requirements and use cases, their numbers in bold. */
@@ -94,7 +97,7 @@ export const jiraLabel = (s: string) => s.trim().replace(/\s+/g, '-').slice(0, 2
  * no issue of its own (decision Q1: it becomes a label).
  */
 export function jiraContent(item: ApprovedItem, itemLink: string, epicCode?: string): JiraContent {
-  const footer = WORDS[item.language].footer.replace('{{code}}', item.code).replace('{{version}}', String(item.version));
+  const footer = inLanguage(WORDS, item.language).footer.replace('{{code}}', item.code).replace('{{version}}', String(item.version));
   const priority = Number(str(item.data.priority));
   return {
     summary: item.title.replace(/\s+/g, ' ').trim().slice(0, 255),

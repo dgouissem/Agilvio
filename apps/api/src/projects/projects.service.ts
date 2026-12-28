@@ -7,6 +7,7 @@ import { AuditService } from '../audit/audit.service.js';
 import type { TenantContext } from '../common/request-context.js';
 import { TenantDb } from '../db/tenant-db.service.js';
 import { latestForm } from '../forms/registry.js';
+import { languageInput } from '../i18n/languages.js';
 
 export const createProjectInput = z.object({
   key: z.string().regex(/^[A-Z][A-Z0-9]{1,9}$/, 'two to ten capital letters or digits, starting with a letter'),
@@ -20,7 +21,7 @@ export const setMemberInput = z.object({
 });
 
 /** US-416: the language this project's documents are exported in; null follows each person. */
-export const projectSettingsInput = z.object({ language: z.enum(['en', 'fr']).nullable() });
+export const projectSettingsInput = z.object({ language: languageInput.nullable() });
 
 const PROJECT_FIELDS = { id: true, key: true, name: true, language: true, aiEnabled: true, createdAt: true } as const;
 
