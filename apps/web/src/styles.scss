@@ -16,6 +16,9 @@ body {
   font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
+  /* Some languages have very long words: break them rather than run over the next box. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 /* Choices in a table cell: as wide as their words, up to a readable width. */

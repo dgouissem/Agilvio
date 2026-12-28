@@ -40,7 +40,7 @@ export const LANGUAGE_CODES = Object.keys(LANGUAGES) as AppLanguage[];
  * texts are translated. A language joins this list with its translation file;
  * i18n.spec.ts checks that nothing is missing in it.
  */
-export const INTERFACE_LANGUAGES: readonly AppLanguage[] = ['en', 'en_US', 'fr'];
+export const INTERFACE_LANGUAGES: readonly AppLanguage[] = ['en', 'en_US', 'fr', 'de'];
 
 /** Right-to-left languages turn the whole page around. */
 export const directionOf = (language: string): 'ltr' | 'rtl' => (language === 'ar' ? 'rtl' : 'ltr');

@@ -64,8 +64,9 @@ describe.each(Object.entries(DOCUMENT_WORDS))('documents in %s', (_lang, words) 
     const texts = new Map(flatten(words));
     expect([...texts].filter(([, text]) => !text.trim())).toEqual([]);
     for (const [kind, { subject, body }] of Object.entries(words.email.kinds)) {
-      expect(placeholders(subject), kind).toContain('{{code}}');
-      expect(placeholders(body), kind).toContain('{{title}}');
+      const [inSubject, inBody] = kind === 'tool_approval_needed' ? ['{{tool}}', '{{tool}}'] : ['{{code}}', '{{title}}'];
+      expect(placeholders(subject), kind).toContain(inSubject);
+      expect(placeholders(body), kind).toContain(inBody);
     }
     expect(placeholders(words.ticket.moreRows)).toEqual(['{{count}}']);
   });

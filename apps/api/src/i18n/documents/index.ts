@@ -1,3 +1,4 @@
+import { de } from './de.js';
 import type { NotificationKind } from '../../notifications/email-templates.js';
 import type { Words as ExportWords } from '../../exports/model.js';
 import type { Language } from '../languages.js';
@@ -65,7 +66,7 @@ export interface DocumentWords {
   };
 }
 
-export const DOCUMENT_WORDS: Partial<Record<Language, DocumentWords>> = {};
+export const DOCUMENT_WORDS: Partial<Record<Language, DocumentWords>> = { de };
 
 /** One part of these words, for each language that has them. */
 export function wordsOf<T>(pick: (words: DocumentWords) => T): Partial<Record<Language, T>> {

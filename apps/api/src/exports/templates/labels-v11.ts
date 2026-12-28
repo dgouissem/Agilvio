@@ -3155,5 +3155,1056 @@ export const LABELS_V11: LabelSet = {
       "ar": "Arabe"
     },
     "statement": "En tant que {{persona}}, je veux {{need}} afin de {{benefit}}."
+  },
+  "de": {
+    "forms": {
+      "business_request": {
+        "title": "Geschäftsanforderung",
+        "fields": {
+          "description": {
+            "label": "Beschreibung"
+          },
+          "problem": {
+            "label": "Geschäftliches Problem oder Chance"
+          },
+          "current_situation": {
+            "label": "Aktuelle Situation"
+          },
+          "desired_outcome": {
+            "label": "Gewünschtes Ergebnis"
+          },
+          "success_measures": {
+            "label": "Erfolgskennzahlen",
+            "columns": {
+              "measure": "Kennzahl",
+              "today": "Heute",
+              "target": "Ziel",
+              "by_when": "Bis wann"
+            }
+          },
+          "business_value": {
+            "label": "Geschäftswert und Nutzen"
+          },
+          "benefit_types": {
+            "label": "Art des Nutzens"
+          },
+          "impacted_groups": {
+            "label": "Zielnutzer oder betroffene Gruppen",
+            "columns": {
+              "group": "Gruppe",
+              "how_affected": "Wie betroffen",
+              "rough_size": "Ungefähre Größe"
+            }
+          },
+          "in_scope": {
+            "label": "Im Umfang"
+          },
+          "out_of_scope": {
+            "label": "Nicht im Umfang"
+          },
+          "constraints": {
+            "label": "Rahmenbedingungen"
+          },
+          "assumptions": {
+            "label": "Annahmen"
+          },
+          "urgency": {
+            "label": "Dringlichkeit"
+          },
+          "urgency_reason": {
+            "label": "Grund für die Dringlichkeit"
+          },
+          "requested_by": {
+            "label": "Gewünschter Zeitrahmen"
+          },
+          "requester": {
+            "label": "Anfordernder Stakeholder"
+          },
+          "business_owner": {
+            "label": "Fachlich Verantwortlicher"
+          },
+          "sponsor": {
+            "label": "Sponsor"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "epic": {
+        "title": "Epic",
+        "fields": {
+          "source_requests": {
+            "label": "Zugrunde liegende Geschäftsanforderungen"
+          },
+          "objective": {
+            "label": "Ziel"
+          },
+          "business_outcome": {
+            "label": "Geschäftsergebnis"
+          },
+          "strategic_goals": {
+            "label": "Strategische Ausrichtung"
+          },
+          "alignment_note": {
+            "label": "Wie es diese Ziele unterstützt"
+          },
+          "in_scope": {
+            "label": "Im Umfang"
+          },
+          "out_of_scope": {
+            "label": "Nicht im Umfang"
+          },
+          "expected_value": {
+            "label": "Erwarteter Wert"
+          },
+          "expected_amount": {
+            "label": "Erwarteter Betrag"
+          },
+          "expected_currency": {
+            "label": "Währung"
+          },
+          "success_measures": {
+            "label": "Erfolgskennzahlen",
+            "columns": {
+              "measure": "Kennzahl",
+              "baseline": "Ausgangswert",
+              "target": "Ziel",
+              "by_when": "Bis wann"
+            }
+          },
+          "capabilities": {
+            "label": "Fähigkeiten im Überblick"
+          },
+          "assumptions": {
+            "label": "Annahmen"
+          },
+          "stakeholders": {
+            "label": "Stakeholder",
+            "columns": {
+              "who": "Person oder Name",
+              "role": "Rolle in diesem Epic",
+              "interest": "Interesse"
+            }
+          },
+          "sponsor": {
+            "label": "Sponsor"
+          },
+          "priority": {
+            "label": "Priorität"
+          },
+          "value_score": {
+            "label": "Wertpunkte"
+          },
+          "start_date": {
+            "label": "Startdatum"
+          },
+          "target_date": {
+            "label": "Zieldatum"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "feature": {
+        "title": "Feature",
+        "fields": {
+          "parent_epic": {
+            "label": "Übergeordnetes Epic"
+          },
+          "capability": {
+            "label": "Gelieferte Fähigkeit"
+          },
+          "description": {
+            "label": "Beschreibung"
+          },
+          "user_value": {
+            "label": "Wert für die Nutzer"
+          },
+          "in_scope": {
+            "label": "Im Umfang"
+          },
+          "out_of_scope": {
+            "label": "Nicht im Umfang"
+          },
+          "business_rules": {
+            "label": "Geschäftsregeln"
+          },
+          "acceptance_conditions": {
+            "label": "Abnahmebedingungen"
+          },
+          "open_questions": {
+            "label": "Offene Fragen",
+            "columns": {
+              "question": "Frage",
+              "asked_of": "Gestellt an",
+              "answer": "Antwort",
+              "state": "Stand",
+              "blocking": "Blockiert die Genehmigung"
+            }
+          },
+          "product_owner": {
+            "label": "Product Owner"
+          },
+          "business_analyst": {
+            "label": "Business Analyst"
+          },
+          "priority": {
+            "label": "Priorität"
+          },
+          "size": {
+            "label": "Größe"
+          },
+          "target_release": {
+            "label": "Ziel-Release"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "functional_spec": {
+        "title": "Funktionale Spezifikation",
+        "fields": {
+          "features": {
+            "label": "Abgedeckte Features"
+          },
+          "context": {
+            "label": "Kontext und Zweck"
+          },
+          "actors": {
+            "label": "Akteure",
+            "columns": {
+              "actor": "Akteur",
+              "description": "Beschreibung",
+              "kind": "Art"
+            }
+          },
+          "requirements": {
+            "label": "Funktionale Anforderungen",
+            "columns": {
+              "id": "Nr.",
+              "text": "Anforderung",
+              "priority": "Priorität",
+              "source": "Quelle"
+            }
+          },
+          "rules": {
+            "label": "Geschäftsregeln",
+            "columns": {
+              "id": "Nr.",
+              "rule": "Regel",
+              "example": "Beispiel"
+            }
+          },
+          "data_items": {
+            "label": "Datenelemente",
+            "columns": {
+              "item": "Datenelement",
+              "meaning": "Bedeutung",
+              "format": "Format",
+              "mandatory": "Pflicht",
+              "source": "Quelle",
+              "personal": "Personenbezogen"
+            }
+          },
+          "process": {
+            "label": "Ablauf und Bildschirme"
+          },
+          "use_cases": {
+            "label": "Anwendungsfälle",
+            "columns": {
+              "id": "Nr.",
+              "goal": "Ziel",
+              "actor": "Akteur",
+              "steps": "Schritte",
+              "result": "Ergebnis"
+            }
+          },
+          "exceptions": {
+            "label": "Ausnahmen und Fehlerfälle",
+            "columns": {
+              "scenario": "Szenario",
+              "expected": "Erwartetes Verhalten"
+            }
+          },
+          "permissions": {
+            "label": "Berechtigungen",
+            "columns": {
+              "actor": "Akteur",
+              "action": "Aktion",
+              "allowed_when": "Erlaubt, wenn"
+            }
+          },
+          "nfrs": {
+            "label": "Nicht-funktionale Anforderungen",
+            "columns": {
+              "category": "Kategorie",
+              "requirement": "Anforderung",
+              "target": "Ziel",
+              "consulted": "Konsultiert"
+            }
+          },
+          "assumptions": {
+            "label": "Annahmen"
+          },
+          "open_questions": {
+            "label": "Offene Fragen",
+            "columns": {
+              "question": "Frage",
+              "asked_of": "Gestellt an",
+              "answer": "Antwort",
+              "state": "Stand",
+              "blocking": "Blockiert die Genehmigung"
+            }
+          },
+          "business_analyst": {
+            "label": "Business Analyst"
+          },
+          "solution_architect": {
+            "label": "Solution Architect"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "user_story": {
+        "title": "User Story",
+        "fields": {
+          "parent_feature": {
+            "label": "Übergeordnetes Feature"
+          },
+          "requirements": {
+            "label": "Abgedeckte Anforderungen"
+          },
+          "use_cases": {
+            "label": "Abgedeckte Anwendungsfälle"
+          },
+          "persona": {
+            "label": "Als"
+          },
+          "need": {
+            "label": "Möchte ich"
+          },
+          "benefit": {
+            "label": "Damit"
+          },
+          "statement": {
+            "label": "Story"
+          },
+          "description": {
+            "label": "Beschreibung"
+          },
+          "acceptance_criteria": {
+            "label": "Abnahmekriterien",
+            "columns": {
+              "given": "Gegeben",
+              "when": "Wann",
+              "then": "Dann",
+              "text": "Oder in Ihren Worten"
+            }
+          },
+          "rules": {
+            "label": "Angewendete Geschäftsregeln"
+          },
+          "priority": {
+            "label": "Priorität"
+          },
+          "story_points": {
+            "label": "Story Points"
+          },
+          "ready_checklist": {
+            "label": "Definition of Ready"
+          },
+          "business_analyst": {
+            "label": "Business Analyst"
+          },
+          "design_links": {
+            "label": "Design-Links"
+          },
+          "iteration": {
+            "label": "Iteration"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "ux_ui_design": {
+        "title": "UX/UI-Design",
+        "fields": {
+          "feature": {
+            "label": "Feature"
+          },
+          "covered_stories": {
+            "label": "Abgedeckte User Stories"
+          },
+          "personas": {
+            "label": "Personas",
+            "columns": {
+              "persona": "Persona",
+              "need": "Was sie braucht"
+            }
+          },
+          "user_journeys": {
+            "label": "User Journeys"
+          },
+          "navigation": {
+            "label": "Navigation"
+          },
+          "screens": {
+            "label": "Bildschirme",
+            "columns": {
+              "id": "Nr.",
+              "screen": "Bildschirm",
+              "purpose": "Zweck",
+              "stories": "Gezeigte Stories"
+            }
+          },
+          "design_links": {
+            "label": "Design-Links",
+            "columns": {
+              "url": "Link (https)",
+              "kind": "Art",
+              "screen": "Bildschirm (SCR-…)"
+            }
+          },
+          "interaction": {
+            "label": "Interaktion und Zustände"
+          },
+          "responsive": {
+            "label": "Bildschirmgrößen"
+          },
+          "accessibility_target": {
+            "label": "Ziel der Barrierefreiheit"
+          },
+          "accessibility_notes": {
+            "label": "Hinweise zur Barrierefreiheit"
+          },
+          "design_system": {
+            "label": "Designsystem"
+          },
+          "ux_feedback": {
+            "label": "Rückmeldungen von Nutzern",
+            "columns": {
+              "source": "Quelle",
+              "finding": "Befund",
+              "decision": "Entscheidung"
+            }
+          },
+          "open_questions": {
+            "label": "Offene Fragen",
+            "columns": {
+              "question": "Frage",
+              "asked_of": "Gestellt an",
+              "answer": "Antwort",
+              "state": "Stand",
+              "blocking": "Blockiert die Genehmigung"
+            }
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "technical_spec": {
+        "title": "Technische Spezifikation",
+        "fields": {
+          "feature": {
+            "label": "Feature"
+          },
+          "context": {
+            "label": "Kontext und Umfang"
+          },
+          "architecture": {
+            "label": "Architekturüberblick"
+          },
+          "components": {
+            "label": "Komponenten",
+            "columns": {
+              "id": "Nr.",
+              "component": "Komponente",
+              "responsibility": "Verantwortung",
+              "requirements": "Abgedeckte Anforderungen"
+            }
+          },
+          "interfaces": {
+            "label": "APIs und Integrationsverträge",
+            "columns": {
+              "name": "Name",
+              "direction": "Richtung",
+              "protocol": "Protokoll",
+              "owner": "Besitzer"
+            }
+          },
+          "data_model": {
+            "label": "Datenmodell und Datenflüsse"
+          },
+          "security": {
+            "label": "Sicherheit"
+          },
+          "performance": {
+            "label": "Leistungsziele",
+            "columns": {
+              "measure": "Messgröße",
+              "target": "Ziel"
+            }
+          },
+          "observability": {
+            "label": "Protokollierung und Überwachung"
+          },
+          "constraints": {
+            "label": "Technische Rahmenbedingungen"
+          },
+          "decisions": {
+            "label": "Technische Entscheidungen",
+            "columns": {
+              "id": "Nr.",
+              "decision": "Entscheidung",
+              "reason": "Grund",
+              "alternatives": "Erwogene Alternativen"
+            }
+          },
+          "risks": {
+            "label": "Technische Risiken",
+            "columns": {
+              "risk": "Risiko",
+              "impact": "Auswirkung",
+              "mitigation": "Gegenmaßnahme"
+            }
+          },
+          "open_questions": {
+            "label": "Offene Fragen",
+            "columns": {
+              "question": "Frage",
+              "asked_of": "Gestellt an",
+              "answer": "Antwort",
+              "state": "Stand",
+              "blocking": "Blockiert die Genehmigung"
+            }
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "development_preparation": {
+        "title": "Entwicklungsplan",
+        "fields": {
+          "story": {
+            "label": "User Story"
+          },
+          "approach": {
+            "label": "Umsetzungsansatz"
+          },
+          "tasks": {
+            "label": "Technische Aufgaben",
+            "columns": {
+              "id": "Nr.",
+              "task": "Aufgabe",
+              "kind": "Art",
+              "component": "Komponente",
+              "estimate": "Schätzung (Stunden)"
+            }
+          },
+          "branch": {
+            "label": "Branch-Name"
+          },
+          "configuration": {
+            "label": "Benötigte Konfiguration und Geheimnisse"
+          },
+          "environments": {
+            "label": "Umgebungen"
+          },
+          "feature_flags": {
+            "label": "Feature-Flags",
+            "columns": {
+              "flag": "Flag",
+              "purpose": "Zweck",
+              "default": "Standardmäßig ein"
+            }
+          },
+          "quality": {
+            "label": "Qualitätserwartungen"
+          },
+          "definition_of_done": {
+            "label": "Definition of Done"
+          },
+          "dod_exceptions": {
+            "label": "Nicht abgehakte Punkte der Definition of Done",
+            "columns": {
+              "item": "Element",
+              "reason": "Grund"
+            }
+          },
+          "dod_additions": {
+            "label": "Zusätzliche Done-Punkte für diese Story"
+          },
+          "dependencies": {
+            "label": "Abhängigkeiten und Reihenfolge"
+          },
+          "open_questions": {
+            "label": "Offene Fragen",
+            "columns": {
+              "question": "Frage",
+              "asked_of": "Gestellt an",
+              "answer": "Antwort",
+              "state": "Stand",
+              "blocking": "Blockiert die Genehmigung"
+            }
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "test_strategy": {
+        "title": "Teststrategie",
+        "fields": {
+          "feature": {
+            "label": "Feature"
+          },
+          "objectives": {
+            "label": "Testziele"
+          },
+          "levels": {
+            "label": "Teststufen"
+          },
+          "environments": {
+            "label": "Testumgebungen"
+          },
+          "test_data": {
+            "label": "Testdaten"
+          },
+          "test_cases": {
+            "label": "Testfälle",
+            "columns": {
+              "id": "Nr.",
+              "title": "Titel",
+              "story": "User Story",
+              "criterion": "Abnahmekriterium",
+              "kind": "Art",
+              "steps": "Schritte",
+              "expected": "Erwartetes Ergebnis",
+              "priority": "Priorität",
+              "automate": "Zu automatisieren"
+            }
+          },
+          "regression": {
+            "label": "Umfang der Regressionstests"
+          },
+          "non_functional": {
+            "label": "Nicht-funktionale Tests",
+            "columns": {
+              "measure": "Messgröße",
+              "target": "Ziel",
+              "how": "Wie es getestet wird"
+            }
+          },
+          "entry_criteria": {
+            "label": "Eingangskriterien"
+          },
+          "exit_criteria": {
+            "label": "Ausgangskriterien"
+          },
+          "risks": {
+            "label": "Testrisiken",
+            "columns": {
+              "risk": "Risiko",
+              "mitigation": "Gegenmaßnahme"
+            }
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "implementation": {
+        "title": "Umsetzungsnachweis",
+        "fields": {
+          "plan": {
+            "label": "Entwicklungsplan"
+          },
+          "pull_requests": {
+            "label": "Pull Requests",
+            "columns": {
+              "pull_request": "Pull Request",
+              "note": "Notiz"
+            }
+          },
+          "branch": {
+            "label": "Branch"
+          },
+          "summary": {
+            "label": "Was umgesetzt wurde"
+          },
+          "open_tasks": {
+            "label": "Auf dem Board nicht erledigte Aufgaben",
+            "columns": {
+              "task": "Aufgabe",
+              "reason": "Warum nicht erledigt"
+            }
+          },
+          "deviations": {
+            "label": "Abweichungen von der technischen Spezifikation",
+            "columns": {
+              "component": "Komponente",
+              "change": "Was sich geändert hat",
+              "reason": "Warum"
+            }
+          },
+          "tests_added": {
+            "label": "Hinzugefügte automatisierte Tests"
+          },
+          "coverage_report": {
+            "label": "Abdeckungsbericht"
+          },
+          "definition_of_done": {
+            "label": "Definition of Done"
+          },
+          "dod_exceptions": {
+            "label": "Nicht abgehakte Punkte der Definition of Done",
+            "columns": {
+              "item": "Element",
+              "reason": "Grund"
+            }
+          },
+          "known_issues": {
+            "label": "Bekannte Probleme",
+            "columns": {
+              "issue": "Problem",
+              "impact": "Auswirkung",
+              "follow_up": "Weiteres Vorgehen"
+            }
+          },
+          "release_notes_hint": {
+            "label": "Für die Release Notes"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "qa_validation": {
+        "title": "QA-Validierung",
+        "fields": {
+          "strategy": {
+            "label": "Teststrategie"
+          },
+          "environment": {
+            "label": "Umgebung"
+          },
+          "build": {
+            "label": "Getesteter Build oder getestete Version"
+          },
+          "results": {
+            "label": "Testergebnisse",
+            "columns": {
+              "case": "Fall",
+              "result": "Ergebnis",
+              "evidence": "Nachweis",
+              "notes": "Notizen"
+            }
+          },
+          "defects": {
+            "label": "Fehler",
+            "columns": {
+              "id": "Nr.",
+              "title": "Fehler",
+              "severity": "Schweregrad",
+              "case": "Fall",
+              "status": "Status",
+              "board_link": "Auf dem Board"
+            }
+          },
+          "non_functional": {
+            "label": "Nicht-funktionale Ergebnisse",
+            "columns": {
+              "measure": "Messgröße",
+              "measured": "Gemessen",
+              "met": "Ziel erreicht"
+            }
+          },
+          "exit_criteria_met": {
+            "label": "Ausgangskriterien erfüllt"
+          },
+          "exit_criteria": {
+            "label": "Notizen zu den Ausgangskriterien"
+          },
+          "recommendation": {
+            "label": "Empfehlung"
+          },
+          "summary": {
+            "label": "Zusammenfassung"
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      },
+      "acceptance_release": {
+        "title": "Abnahme und Release",
+        "fields": {
+          "version": {
+            "label": "Name oder Version des Release"
+          },
+          "features": {
+            "label": "Features in diesem Release"
+          },
+          "acceptance": {
+            "label": "Abnahme",
+            "columns": {
+              "feature": "Feature",
+              "accepted": "Abgenommen",
+              "notes": "Notizen"
+            }
+          },
+          "known_issues": {
+            "label": "Bekannte Probleme",
+            "columns": {
+              "defect": "Fehler",
+              "workaround": "Umgehungslösung"
+            }
+          },
+          "release_notes": {
+            "label": "Release Notes"
+          },
+          "planned_at": {
+            "label": "Geplantes Datum"
+          },
+          "planned_window": {
+            "label": "Zeitfenster"
+          },
+          "environment": {
+            "label": "Zielumgebung"
+          },
+          "deployment_steps": {
+            "label": "Bereitstellungsplan"
+          },
+          "rollback": {
+            "label": "Rollback-Plan"
+          },
+          "communication": {
+            "label": "Wer informiert wird",
+            "columns": {
+              "audience": "Zielgruppe",
+              "channel": "Kanal",
+              "when": "Wann"
+            }
+          },
+          "checklist": {
+            "label": "Go-live-Checkliste"
+          },
+          "checklist_exceptions": {
+            "label": "Nicht erledigte Punkte der Checkliste",
+            "columns": {
+              "item": "Punkt",
+              "reason": "Grund"
+            }
+          },
+          "attachments": {
+            "label": "Anhänge"
+          }
+        }
+      }
+    },
+    "choices": {
+      "urgency": {
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "high": "Hoch",
+        "critical": "Kritisch"
+      },
+      "benefit_type": {
+        "revenue": "Umsatz",
+        "cost_saving": "Kosteneinsparung",
+        "risk_compliance": "Risiko oder Compliance",
+        "customer_experience": "Kundenerlebnis",
+        "employee_efficiency": "Effizienz der Mitarbeitenden",
+        "other": "Sonstiges"
+      },
+      "priority": {
+        "1": "1 Kritisch",
+        "2": "2 Hoch",
+        "3": "3 Mittel",
+        "4": "4 Niedrig"
+      },
+      "size": {
+        "xs": "XS",
+        "s": "S",
+        "m": "M",
+        "l": "L",
+        "xl": "XL"
+      },
+      "story_points": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "5": "5",
+        "8": "8",
+        "13": "13"
+      },
+      "requirement_priority": {
+        "must": "Muss",
+        "should": "Soll",
+        "could": "Kann"
+      },
+      "actor_kind": {
+        "internal": "Intern",
+        "external": "Extern"
+      },
+      "nfr_category": {
+        "performance": "Leistung",
+        "security": "Sicherheit",
+        "privacy": "Datenschutz",
+        "availability": "Verfügbarkeit",
+        "accessibility": "Barrierefreiheit",
+        "usability": "Benutzerfreundlichkeit",
+        "other": "Sonstiges"
+      },
+      "question_state": {
+        "open": "Offen",
+        "closed": "Geschlossen"
+      },
+      "currency": {
+        "EUR": "EUR",
+        "USD": "USD",
+        "GBP": "GBP",
+        "CHF": "CHF"
+      },
+      "design_link_kind": {
+        "wireframe": "Wireframe",
+        "mockup": "Mock-up",
+        "prototype": "Prototyp",
+        "other": "Sonstiges"
+      },
+      "screen_size": {
+        "phone": "Handy",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      },
+      "accessibility_target": {
+        "wcag22_aa": "WCAG 2.2 Stufe AA",
+        "wcag22_aaa": "WCAG 2.2 Stufe AAA",
+        "other": "Andere (welche, steht in den Hinweisen)"
+      },
+      "interface_direction": {
+        "in": "Ein (angeboten)",
+        "out": "Aus (aufgerufen)"
+      },
+      "risk_impact": {
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "high": "Hoch"
+      },
+      "task_kind": {
+        "development": "Entwicklung",
+        "test": "Test",
+        "devops": "DevOps",
+        "documentation": "Dokumentation"
+      },
+      "test_level": {
+        "unit": "Unit",
+        "integration": "Integration",
+        "end_to_end": "End-to-End",
+        "performance": "Leistung",
+        "security": "Sicherheit",
+        "accessibility": "Barrierefreiheit",
+        "user_acceptance": "Benutzerabnahme"
+      },
+      "test_case_kind": {
+        "functional": "Funktional",
+        "negative": "Negativ",
+        "edge": "Grenzfall"
+      },
+      "test_result": {
+        "passed": "Bestanden",
+        "failed": "Nicht bestanden",
+        "blocked": "Blockiert",
+        "not_run": "Nicht ausgeführt"
+      },
+      "defect_severity": {
+        "critical": "Kritisch",
+        "major": "Schwer",
+        "minor": "Leicht"
+      },
+      "defect_status": {
+        "open": "Offen",
+        "fixed": "Behoben",
+        "accepted": "Abgenommen"
+      },
+      "qa_recommendation": {
+        "ready": "Bereit",
+        "ready_with_known_issues": "Bereit mit bekannten Problemen",
+        "not_ready": "Nicht bereit"
+      }
+    },
+    "lists": {
+      "strategic_goals": {},
+      "definition_of_ready": {
+        "clear_user_benefit": "Die Story hat einen klaren Nutzer und einen klaren Nutzen",
+        "testable_criteria": "Die Abnahmekriterien sind testbar",
+        "dependencies_known": "Die Abhängigkeiten sind bekannt",
+        "design_ready": "Das Design liegt bei oder ist nicht nötig",
+        "estimated": "Das Team hat sie geschätzt",
+        "fits_sprint": "Sie passt in einen Sprint"
+      },
+      "definition_of_done": {
+        "code_reviewed": "Code von einem anderen Entwickler geprüft",
+        "unit_tests_pass": "Unit-Tests geschrieben und bestanden",
+        "acceptance_met": "Abnahmekriterien erfüllt",
+        "docs_updated": "Dokumentation aktualisiert",
+        "deployed_test": "In der Testumgebung bereitgestellt"
+      },
+      "environments": {
+        "dev": "Entwicklung",
+        "test": "Test",
+        "staging": "Staging",
+        "production": "Produktion"
+      },
+      "go_live_checklist": {
+        "notes_ready": "Release Notes geschrieben und geprüft",
+        "rollback_tested": "Rollback-Plan getestet",
+        "backup_done": "Daten gesichert",
+        "monitoring_ready": "Überwachung und Alarme bereit",
+        "support_informed": "Support-Team informiert"
+      }
+    },
+    "statuses": {
+      "not_started": "Nicht begonnen",
+      "draft": "Entwurf",
+      "in_review": "In Prüfung",
+      "changes_requested": "Änderungen angefordert",
+      "approved": "Genehmigt",
+      "rejected": "Abgelehnt",
+      "superseded": "Ersetzt"
+    },
+    "languages": {
+      "en": "Englisch (Vereinigtes Königreich)",
+      "en_US": "Englisch (USA)",
+      "zh_Hans": "Chinesisch (Vereinfacht)",
+      "zh_Hant": "Chinesisch (Traditionell)",
+      "cs": "Tschechisch",
+      "da": "Dänisch",
+      "nl": "Niederländisch",
+      "fi": "Finnisch",
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "hu": "Ungarisch",
+      "it": "Italienisch",
+      "ja": "Japanisch",
+      "ko": "Koreanisch",
+      "nb": "Norwegisch",
+      "pl": "Polnisch",
+      "pt_BR": "Portugiesisch (Brasilien)",
+      "ru": "Russisch",
+      "es": "Spanisch",
+      "sv": "Schwedisch",
+      "tr": "Türkisch",
+      "ar": "Arabisch"
+    },
+    "statement": "Als {{persona}} möchte ich {{need}}, damit {{benefit}}."
   }
 };
