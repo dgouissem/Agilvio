@@ -1,4 +1,22 @@
+import { ar } from './ar.js';
+import { zh_Hans } from './zh_Hans.js';
+import { zh_Hant } from './zh_Hant.js';
+import { cs } from './cs.js';
+import { da } from './da.js';
+import { nl } from './nl.js';
+import { fi } from './fi.js';
 import { de } from './de.js';
+import { hu } from './hu.js';
+import { it } from './it.js';
+import { ja } from './ja.js';
+import { ko } from './ko.js';
+import { nb } from './nb.js';
+import { pl } from './pl.js';
+import { pt_BR } from './pt_BR.js';
+import { ru } from './ru.js';
+import { es } from './es.js';
+import { sv } from './sv.js';
+import { tr } from './tr.js';
 import type { NotificationKind } from '../../notifications/email-templates.js';
 import type { Words as ExportWords } from '../../exports/model.js';
 import type { Language } from '../languages.js';
@@ -66,7 +84,7 @@ export interface DocumentWords {
   };
 }
 
-export const DOCUMENT_WORDS: Partial<Record<Language, DocumentWords>> = { de };
+export const DOCUMENT_WORDS: Partial<Record<Language, DocumentWords>> = { ar, zh_Hans, zh_Hant, cs, da, nl, fi, de, hu, it, ja, ko, nb, pl, pt_BR, ru, es, sv, tr };
 
 /** One part of these words, for each language that has them. */
 export function wordsOf<T>(pick: (words: DocumentWords) => T): Partial<Record<Language, T>> {

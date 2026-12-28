@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Wczytywanie",
+    "cancel": "Anuluj",
+    "save": "Zapisz",
+    "reload": "Wczytaj ponownie",
+    "close": "Zamknij"
+  },
+  "errors": {
+    "loadFailed": "Coś poszło nie tak podczas wczytywania danych firmy. Spróbuj ponownie lub zmień firmę.",
+    "NETWORK": "Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+    "UNKNOWN": "Coś poszło nie tak. Spróbuj ponownie.",
+    "NOT_FOUND": "Ten projekt nie istnieje lub nie należysz do niego.",
+    "FORBIDDEN": "Nie masz uprawnień do wykonania tej czynności.",
+    "TENANT_FORBIDDEN": "Nie masz dostępu do tej firmy.",
+    "VALIDATION_FAILED": "Niektóre pola są nieprawidłowe. Sprawdź je i spróbuj ponownie.",
+    "PROJECT_KEY_TAKEN": "Inny projekt używa już tego klucza.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "Administrator projektu musi być aktywnym członkiem firmy.",
+    "NOT_IN_COMPANY": "Ta osoba nie jest aktywnym członkiem firmy.",
+    "LAST_PROJECT_ADMIN": "Projekt musi mieć co najmniej jednego administratora. Najpierw wyznacz kogoś innego.",
+    "ALREADY_IN_COMPANY": "Ta osoba jest już w Twojej firmie (zaproszona, aktywna lub dezaktywowana).",
+    "SIGN_IN_SERVICE_FAILED": "Usługa logowania nie odpowiedziała. Nic nie zapisano. Spróbuj ponownie za kilka minut.",
+    "INVITATION_EMAIL_FAILED": "Osoba została dodana, ale nie udało się wysłać wiadomości e-mail. Użyj opcji „Wyślij e-mail ponownie”.",
+    "CANNOT_CHANGE_SELF": "Nie możesz dezaktywować własnego konta. Poproś innego administratora firmy.",
+    "STILL_INVITED": "Ta osoba jeszcze nie przyjęła zaproszenia.",
+    "NOT_INVITED": "Ta osoba już przyjęła zaproszenie.",
+    "ACCOUNT_MISMATCH": "Ten adres e-mail należy do innego konta logowania. Skontaktuj się z pomocą techniczną platformy.",
+    "SSO_DOMAIN_NOT_ALLOWED": "Domena e-mail Twojego konta służbowego nie jest dozwolona dla logowania Microsoft tej firmy. Zapytaj administratora firmy.",
+    "DOMAIN_TAKEN": "Domena {{domain}} jest już używana przez inną firmę. Jeśli należy do Was, skontaktuj się z pomocą techniczną platformy.",
+    "ENTRA_SETUP_FAILED": "Usługa logowania nie mogła skonfigurować logowania Microsoft. Sprawdź identyfikator katalogu i spróbuj ponownie. Nic nie zapisano.",
+    "ACCOUNT_LINK_REFUSED": "Ten adres e-mail jest już powiązany z innym kontem logowania. Skontaktuj się z pomocą techniczną platformy.",
+    "DRAFT_CHANGED": "Ktoś inny zapisał ten szkic po tym, jak go otwarto u Ciebie. Wczytaj ponownie, aby zobaczyć te zmiany; Twoje niezapisane zmiany zostaną utracone.",
+    "NOT_AN_EDITOR": "Tylko właściciel i współautorzy mogą zmieniać ten szkic.",
+    "NOT_EDITABLE": "Tej wersji nie można już zmienić.",
+    "FORM_NOT_AVAILABLE": "Tego rodzaju elementu nie można jeszcze utworzyć.",
+    "UNKNOWN_LIST": "Ta lista nie istnieje.",
+    "FILE_TOO_LARGE": "Plik jest większy niż 25 MB. Zamiast niego udostępnij link.",
+    "FILE_MISSING": "Wybierz plik do przesłania.",
+    "FILE_STORE_FAILED": "Nie udało się zapisać pliku. Spróbuj ponownie za kilka minut.",
+    "FILE_NOT_CLEAN": "Tego pliku nie można jeszcze otworzyć: nie przeszedł skanowania pod kątem złośliwego oprogramowania.",
+    "MOVE_NOT_ALLOWED": "Ten krok nie jest możliwy w obecnym statusie elementu. Wczytaj ponownie, aby zobaczyć, na jakim jest etapie.",
+    "OWNER_ONLY": "Tylko właściciel elementu może to zrobić.",
+    "CHECKS_FAILED": "Popraw wymienione problemy przed wysłaniem.",
+    "CHECKS_WARNINGS": "Przeczytaj ostrzeżenia, a potem mimo to wyślij, jeśli chcesz.",
+    "RESOLVE_THREAD_START": "Rozwiąż pierwszy komentarz w wątku.",
+    "NO_ELIGIBLE_APPROVER": "Nikt jeszcze nie może zatwierdzić tego elementu. Zobacz poniżej „Kto zostanie poproszony o zatwierdzenie”.",
+    "NO_APPROVAL_RULES": "Twoja firma nie ma jeszcze reguł zatwierdzania. Skontaktuj się z pomocą techniczną.",
+    "STAGE_NEEDS_APPROVER": "Każdy etap musi mieć co najmniej jedną osobę zatwierdzającą.",
+    "NOTHING_TO_PUBLISH": "Ten szkic jest taki sam jak obowiązujące reguły: nie ma nic do opublikowania.",
+    "NO_DRAFT": "Nie ma nieopublikowanych zmian.",
+    "NOT_A_MEMBER": "Ta osoba nie jest aktywnym członkiem firmy.",
+    "NOT_AN_APPROVER": "Nie poproszono Cię o zatwierdzenie tej wersji.",
+    "REASON_REQUIRED": "Twoja firma wymaga podania powodu tej decyzji.",
+    "NOT_OPEN_FOR_INPUT": "Recenzentów można zapraszać tylko wtedy, gdy element jest pisany lub recenzowany.",
+    "CANNOT_INVITE_SELF": "Nie możesz zaprosić siebie.",
+    "CANNOT_COMMENT": "Rola tej osoby nie pozwala jej komentować na tym etapie.",
+    "ALREADY_INVITED": "Ta osoba została już zaproszona.",
+    "NO_PARENT_STAGE": "Ten rodzaj elementu nie wywodzi się z innego.",
+    "WRONG_PARENT_STAGE": "Ten element nie może wywodzić się z tamtego elementu.",
+    "ALREADY_LINKED": "Ten element jest już powiązany ze zgłoszeniem.",
+    "RISK_ONLY": "Prawdopodobieństwo, wpływ i działanie zaradcze dotyczą tylko ryzyk.",
+    "SAME_ITEM": "Elementu nie można powiązać z nim samym.",
+    "NO_APPROVED_VERSION": "Ten element nie ma jeszcze zatwierdzonej wersji. Aby wyeksportować najnowszą wersję, odznacz „Tylko wersje zatwierdzone”.",
+    "AI_OFF": "AI jest wyłączona w tej firmie. Administrator firmy może ją włączyć w Ustawieniach.",
+    "AI_OFF_FOR_PROJECT": "AI jest wyłączona w tym projekcie.",
+    "AI_NOT_CONFIGURED": "Dla tej platformy nie skonfigurowano jeszcze dostawcy AI.",
+    "AI_TERMS_NOT_ACCEPTED": "Najpierw przeczytaj i zaakceptuj aktualne warunki przetwarzania danych dostawcy.",
+    "AI_REJECTED_KEY": "Dostawca AI nie przyjął klucza platformy. Poproś zespół platformy o jego sprawdzenie.",
+    "AI_RATE_LIMITED": "Dostawca AI jest zajęty. Spróbuj ponownie za minutę.",
+    "AI_TIMEOUT": "Dostawca AI nie odpowiedział na czas. Spróbuj ponownie.",
+    "AI_UNREACHABLE": "Nie udało się połączyć z dostawcą AI. Spróbuj ponownie później.",
+    "AI_PROVIDER_ERROR": "Dostawca AI nie mógł odpowiedzieć. Spróbuj ponownie później.",
+    "AI_LIMIT_REACHED": "Budżet AI firmy na ten miesiąc został wykorzystany, więc AI jest wstrzymana do 1. dnia następnego miesiąca. Administrator firmy może podnieść limit w Ustawieniach.",
+    "AI_SERVICE_REFUSED": "Usługa AI nie może wykonywać czynności na platformie.",
+    "NO_APPROVED_PARENT": "AI pisze szkice tylko na podstawie zatwierdzonych elementów nadrzędnych. Najpierw powiąż zatwierdzony element nadrzędny.",
+    "NOTHING_TO_DRAFT": "Wszystkie pola tekstowe zawierają już tekst. Wybierz pole do ponownego napisania.",
+    "NOT_DRAFTABLE": "AI może pisać szkice tylko w polach tekstowych.",
+    "NOT_IMPROVABLE": "AI może ulepszać tylko pola tekstowe.",
+    "AI_UNREADABLE_ANSWER": "AI odpowiedziała w postaci, której platforma nie mogła użyć. Spróbuj ponownie.",
+    "AI_REFUSED": "Dostawca AI odmówił wykonania tego żądania.",
+    "ALREADY_DECIDED": "Decyzja o tej propozycji już zapadła.",
+    "SUGGESTION_OUTDATED": "Od czasu tej propozycji element otrzymał nową wersję. Zapytaj ponownie.",
+    "NOT_IN_SUGGESTION": "Tego pola nie ma w tej propozycji.",
+    "UNKNOWN_FIELD": "W tym formularzu nie ma takiego pola.",
+    "NO_OPEN_COMMENTS": "Nie ma otwartych komentarzy do podsumowania.",
+    "FINDING_CLOSED": "Ta uwaga została już odrzucona lub zastąpiona nowszym sprawdzeniem.",
+    "SAME_LANGUAGE": "Ten element jest już w tym języku.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Twoja rola nie pozwala na ten sposób przekazania.",
+    "GITHUB_NOT_CONNECTED": "Twoja firma nie połączyła jeszcze GitHub.",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps nie przyjął logowania. Sprawdź identyfikatory i klucz tajny oraz to, czy aplikacja jest użytkownikiem organizacji.",
+    "ADO_NO_ACCESS": "Połączenie nie ma do tego dostępu w Azure DevOps. Poproś o niego administratora Azure DevOps.",
+    "ADO_NOT_FOUND": "Nie znaleziono w Azure DevOps.",
+    "ADO_UNREACHABLE": "Nie udało się połączyć z Azure DevOps. Spróbuj ponownie za chwilę.",
+    "ADO_ERROR": "Azure DevOps odpowiedział błędem. Spróbuj ponownie za chwilę.",
+    "NOT_CONNECTED": "To narzędzie projektowe nie jest połączone.",
+    "SECRET_MISSING": "Nie znaleziono zapisanego klucza tajnego. Wpisz go ponownie w ustawieniach firmy.",
+    "SECRET_STORE_NOT_CONFIGURED": "W tej instalacji nie skonfigurowano magazynu kluczy.",
+    "MAPPING_REQUIRED": "Ten proces jest niestandardowy: najpierw zmapuj każdy typ i każde pole.",
+    "MAPPING_INVALID": "Mapowanie zawiera problemy: zobacz oznaczenia w tabeli.",
+    "SYNC_NOT_FAILED": "Tylko nieudaną synchronizację można ponowić lub oznaczyć jako rozwiązaną.",
+    "SYNC_ALREADY_WAITING": "Ta sama synchronizacja już czeka na uruchomienie.",
+    "PROPOSAL_CLOSED": "Tą zmianą już się zajęto.",
+    "NOT_A_DRAFT": "Najpierw otwórz element ponownie: zmiana trafi wtedy do nowego szkicu.",
+    "STAGE_NOT_SYNCED": "Elementy tego etapu nie są wysyłane do narzędzia projektowego.",
+    "GITHUB_NOT_CONFIGURED": "Aplikacja GitHub nie jest jeszcze skonfigurowana dla tej platformy.",
+    "GITHUB_SIGN_IN_FAILED": "GitHub nie przyjął logowania. Spróbuj zainstalować ponownie.",
+    "GITHUB_NO_ACCESS": "Aplikacja GitHub nie ma do tego dostępu.",
+    "GITHUB_NOT_FOUND": "Nie znaleziono w GitHub lub aplikacja tego nie widzi.",
+    "GITHUB_UNREACHABLE": "Nie udało się połączyć z GitHub. Spróbuj ponownie później.",
+    "GITHUB_ERROR": "GitHub odpowiedział błędem. Spróbuj ponownie później.",
+    "GITHUB_BUSY": "GitHub jest zajęty i prosi o odczekanie. Spróbuj ponownie za chwilę.",
+    "GITHUB_STATE_INVALID": "Ta instalacja GitHub nie została rozpoczęta tutaj przez Ciebie. Rozpocznij ją ponownie w Ustawieniach.",
+    "GITHUB_STATE_EXPIRED": "Instalacja trwała zbyt długo. Rozpocznij ją ponownie w Ustawieniach.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Twoje konto GitHub nie ma dostępu do tej instalacji.",
+    "GITHUB_INSTALLATION_IN_USE": "Tej instalacji używa już inna firma. Zainstalujcie aplikację we własnej organizacji.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Aplikacja nie ma dostępu do jednego z wybranych repozytoriów.",
+    "GITHUB_REPOSITORY_IN_USE": "Projekt nadal używa tego repozytorium. Najpierw przenieś projekt.",
+    "GITHUB_REPOSITORY_MISSING": "Aplikacja nie ma już dostępu do jednego z wybranych repozytoriów. Dodaj je ponownie w GitHub lub usuń je tutaj.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Tego repozytorium nie ma wśród wybranych przez firmę.",
+    "GITHUB_ISSUES_OFF": "W tym repozytorium nie można tworzyć issues. Włącz je w jego ustawieniach w GitHub lub wybierz inne repozytorium.",
+    "GITHUB_FOLDER_IN_USE": "Tego folderu albo folderu wewnątrz niego lub nad nim używa już inny projekt.",
+    "GITHUB_NOT_MAPPED": "Projekt nie ma jeszcze repozytorium GitHub.",
+    "GITHUB_PROMPTS_OFF": "Publikowanie instrukcji AI jest wyłączone w tym projekcie.",
+    "GITHUB_REJECTED": "GitHub odrzucił tę zmianę.",
+    "CODE_LINK_URL_INVALID": "To nie jest adres pull requesta ani gałęzi w GitHub.",
+    "CODE_LINK_NOT_FOUND": "GitHub nie ma tego pull requesta ani tej gałęzi (lub aplikacja ich nie widzi).",
+    "CODE_LINK_EXISTS": "To jest już powiązane z elementem.",
+    "APPROVAL_RULES_MISSING_STAGE": "Ten etap nie ma jeszcze reguł zatwierdzania. Poproś administratora firmy o opublikowanie reguł zatwierdzania.",
+    "LINK_NOT_SAVED": "Zapisz link w formularzu, zanim go sprawdzisz.",
+    "NOT_A_TEST_STRATEGY": "Przypadki testowe można proponować tylko dla strategii testów.",
+    "STORY_NOT_IN_FEATURE": "Ta historyjka nie jest zatwierdzoną historyjką użytkownika tej funkcji.",
+    "NO_CRITERIA": "Zatwierdzone historyjki nie mają jeszcze kryteriów akceptacji, dla których można pisać przypadki testowe.",
+    "NOT_A_TEST_RUN": "W ten sposób można podsumować tylko walidację QA.",
+    "NO_RESULTS": "Ten przebieg testów nie ma jeszcze wyników.",
+    "TOOL_NOT_AVAILABLE": "Tego narzędzia nie można jeszcze połączyć.",
+    "TOOL_NOT_CONNECTED": "Twoja firma nie połączyła tego narzędzia.",
+    "OTHER_TOOL_CHOSEN": "Projekt używa innego narzędzia. Najpierw zmień narzędzie projektowe.",
+    "CONFIRM_TOOL_CHANGE": "Projekt ma zgłoszenia w obecnym narzędziu. Najpierw potwierdź zmianę.",
+    "TICKET_LINKED": "To zgłoszenie jest już powiązane z innym elementem.",
+    "TICKET_NOT_FOUND": "Nie znaleziono zgłoszenia o tym numerze.",
+    "TICKET_WRONG_TYPE": "To zgłoszenie nie jest typu zmapowanego dla tego etapu.",
+    "TICKET_OTHER_PROJECT": "To zgłoszenie jest w innym projekcie narzędzia.",
+    "TOOL_PROJECT_NOT_FOUND": "Połączenie nie widzi tego projektu.",
+    "JIRA_NOT_CONFIGURED": "Aplikacja Jira nie jest jeszcze skonfigurowana dla tej platformy.",
+    "JIRA_APPROVAL_NEEDED": "Jira wymaga nowej autoryzacji. Administrator firmy udziela jej w ustawieniach firmy.",
+    "JIRA_APPROVAL_REFUSED": "Nie udzielono autoryzacji na stronie Atlassian. Zacznij ponownie w dowolnej chwili.",
+    "JIRA_SIGN_IN_FAILED": "Jira nie przyjęła logowania. Połącz ponownie.",
+    "JIRA_NO_ACCESS": "Konto, które autoryzowało połączenie, nie ma do tego dostępu w Jira.",
+    "JIRA_NOT_FOUND": "Nie znaleziono w Jira lub konto, które autoryzowało połączenie, tego nie widzi.",
+    "JIRA_BUSY": "Jira jest zajęta i prosi o odczekanie. Spróbuj ponownie za chwilę.",
+    "JIRA_UNREACHABLE": "Nie udało się połączyć z Jira. Spróbuj ponownie za chwilę.",
+    "JIRA_ERROR": "Jira odpowiedziała błędem. Spróbuj ponownie za chwilę.",
+    "JIRA_NO_SITE": "Ta autoryzacja nie obejmuje żadnej witryny Jira, której platforma mogłaby użyć. Autoryzuj ponownie i wybierz witrynę z Jira.",
+    "JIRA_CHOOSE_SITE": "Administrator firmy musi najpierw wybrać witrynę Jira w ustawieniach firmy.",
+    "JIRA_SITE_IN_USE": "Są jeszcze projekty zmapowane na dotychczas używaną witrynę Jira. Najpierw usuń te mapowania lub autoryzuj tę witrynę ponownie.",
+    "JIRA_STATE_INVALID": "To połączenie nie zostało rozpoczęte tutaj przez Ciebie albo w międzyczasie zmieniono firmę. Zacznij ponownie.",
+    "JIRA_STATE_EXPIRED": "Autoryzacja trwała zbyt długo. Zacznij ponownie."
+  },
+  "shell": {
+    "company": "Firma",
+    "language": "Język",
+    "signIn": "Zaloguj się",
+    "signOut": "Wyloguj się",
+    "sections": "Sekcje",
+    "projects": "Projekty",
+    "settings": "Ustawienia firmy",
+    "audit": "Dziennik audytu",
+    "people": "Osoby",
+    "approvalRules": "Reguły zatwierdzania",
+    "myWork": "Moja praca",
+    "search": "Szukaj",
+    "help": "Pomoc"
+  },
+  "welcome": {
+    "title": "Witamy",
+    "body": "Zaloguj się na konto firmowe, aby zobaczyć swoje projekty.",
+    "unavailable": "Nie można teraz połączyć się z usługą logowania. Spróbuj ponownie za kilka minut.",
+    "workTitle": "Lub zaloguj się na konto służbowe",
+    "workEmail": "Służbowy adres e-mail",
+    "workContinue": "Dalej",
+    "workUnknown": "Twoja firma nie używa tutaj logowania Microsoft. Użyj przycisku „Zaloguj się” powyżej."
+  },
+  "home": {
+    "projectsTitle": "Projekty firmy {{company}}",
+    "noProjects": "Nie ma jeszcze projektów. Administrator firmy może utworzyć pierwszy.",
+    "chooseCompany": "Wybierz firmę u góry strony, aby zobaczyć jej projekty.",
+    "noCompanyTitle": "Nie należysz jeszcze do żadnej firmy",
+    "noCompanyBody": "Poproś administratora firmy o zaproszenie, a potem zaloguj się ponownie.",
+    "noProjectsAdmin": "Nie ma jeszcze projektów. Utwórz pierwszy.",
+    "supportAccess": "Dostęp pomocy technicznej: tylko do odczytu, a każda otwarta strona jest zapisywana w dzienniku audytu firmy.",
+    "notMember": "Nie należysz do projektu (widoczny, ponieważ jesteś administratorem firmy)"
+  },
+  "projects": {
+    "back": "Wszystkie projekty",
+    "new": {
+      "button": "Nowy projekt",
+      "title": "Nowy projekt",
+      "name": "Nazwa projektu",
+      "key": "Klucz",
+      "keyHint": "Od 2 do 10 wielkich liter lub cyfr, na początku litera, na przykład MOB",
+      "projectAdmin": "Administrator projektu",
+      "projectAdminHint": "Zarządza członkami projektu i ich rolami",
+      "create": "Utwórz projekt"
+    },
+    "language": "Język eksportu",
+    "languageAuto": "Własny język każdej osoby",
+    "languageSaved": "Zapisano",
+    "languageHint": "Dokumenty są eksportowane w tym języku, chyba że dana osoba wybierze inny."
+  },
+  "members": {
+    "title": "Członkowie",
+    "add": "Dodaj członka",
+    "addTitle": "Dodaj członka",
+    "editTitle": "Role: {{name}}",
+    "person": "Osoba",
+    "roles": "Role",
+    "projectAdmin": "Administrator projektu",
+    "projectAdminHint": "Może dodawać i usuwać członków oraz zmieniać ich role. Nie daje praw do samych elementów.",
+    "noRole": "Brak roli",
+    "actions": "Czynności",
+    "edit": "Zmień role",
+    "remove": "Usuń"
+  },
+  "roles": {
+    "requester": {
+      "name": "Zamawiający",
+      "help": "Zgłasza potrzeby biznesowe i śledzi ich postęp"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Wyniki, priorytety, zakres i akceptacja"
+    },
+    "sponsor": {
+      "name": "Sponsor",
+      "help": "Finansuje prace; odpowiada za uzasadnienie biznesowe"
+    },
+    "business_analyst": {
+      "name": "Analityk biznesowy",
+      "help": "Wymagania funkcjonalne, reguły biznesowe, historyjki użytkownika"
+    },
+    "solution_architect": {
+      "name": "Architekt rozwiązań",
+      "help": "Architektura, integracje, ograniczenia"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Kierownik dostarczania",
+      "help": "Prowadzi proces i pilnuje przeszkód"
+    },
+    "ux_designer": {
+      "name": "Projektant UX/UI",
+      "help": "Ścieżki użytkownika, makiety, projekt interfejsu"
+    },
+    "tech_lead": {
+      "name": "Lider techniczny",
+      "help": "Podejście do wdrożenia i standardy"
+    },
+    "developer": {
+      "name": "Programista",
+      "help": "Wdraża i dokumentuje dowody"
+    },
+    "qa_engineer": {
+      "name": "Inżynier QA",
+      "help": "Strategia testów, przypadki testowe, wyniki"
+    },
+    "devops_engineer": {
+      "name": "Inżynier DevOps",
+      "help": "Środowiska, potoki, utrzymanie"
+    },
+    "stakeholder": {
+      "name": "Interesariusz / Recenzent",
+      "help": "Przekazuje opinie i zapisuje decyzje"
+    },
+    "release_owner": {
+      "name": "Menedżer wydań",
+      "help": "Przygotowanie i zamknięcie wydania"
+    }
+  },
+  "languages": {
+    "en": "Angielski (Wielka Brytania)",
+    "en_US": "Angielski (USA)",
+    "zh_Hans": "Chiński (uproszczony)",
+    "zh_Hant": "Chiński (tradycyjny)",
+    "cs": "Czeski",
+    "da": "Duński",
+    "nl": "Niderlandzki",
+    "fi": "Fiński",
+    "fr": "Francuski",
+    "de": "Niemiecki",
+    "hu": "Węgierski",
+    "it": "Włoski",
+    "ja": "Japoński",
+    "ko": "Koreański",
+    "nb": "Norweski",
+    "pl": "Polski",
+    "pt_BR": "Portugalski (Brazylia)",
+    "ru": "Rosyjski",
+    "es": "Hiszpański",
+    "sv": "Szwedzki",
+    "tr": "Turecki",
+    "ar": "Arabski"
+  },
+  "settings": {
+    "title": "Ustawienia firmy",
+    "productName": "Nazwa produktu",
+    "productNameHint": "Widoczna w nagłówku i na karcie przeglądarki dla wszystkich w Twojej firmie",
+    "logoUrl": "Link do logo",
+    "logoUrlHint": "Link https do obrazu z logo. Pozostaw puste, jeśli nie chcecie logo.",
+    "defaultLanguage": "Język domyślny",
+    "defaultLanguageHint": "Używany dla osób, które nie wybrały jeszcze języka",
+    "saved": "Zapisano ustawienia."
+  },
+  "audit": {
+    "title": "Dziennik audytu",
+    "intro": "Każda zmiana i każda odrzucona próba w Twojej firmie. Zdarzeń nigdy nie można zmienić ani usunąć.",
+    "person": "Osoba",
+    "anyone": "Dowolna osoba",
+    "recordType": "Rekord",
+    "anything": "Dowolny rekord",
+    "from": "Od",
+    "to": "Do",
+    "apply": "Zastosuj filtry",
+    "when": "Kiedy",
+    "what": "Co się stało",
+    "record": "Rekord",
+    "system": "Platforma (skrypt konfiguracyjny)",
+    "empty": "Żadne zdarzenie nie pasuje do tych filtrów.",
+    "more": "Pokaż więcej",
+    "outcomes": {
+      "denied": "odmowa",
+      "failure": "niepowodzenie",
+      "success": "wykonano"
+    },
+    "actions": {
+      "tenant_created": "Utworzono firmę",
+      "tenant_settings_changed": "Zmieniono ustawienia firmy",
+      "project_created": "Utworzono projekt",
+      "project_member_added": "Dodano członka do projektu",
+      "project_member_changed": "Zmieniono role członka",
+      "project_member_removed": "Usunięto członka z projektu",
+      "permission_denied": "Odmówiono wykonania czynności",
+      "support_access_opened": "Otwarto dostęp pomocy technicznej",
+      "support_access_closed": "Zamknięto dostęp pomocy technicznej",
+      "support_view": "Strona wyświetlona przez pomoc techniczną",
+      "person_invited": "Zaproszono osobę",
+      "person_invitation_resent": "Wysłano zaproszenie ponownie",
+      "person_joined": "Osoba przyjęła zaproszenie",
+      "person_deactivated": "Dezaktywowano osobę",
+      "person_reactivated": "Ponownie aktywowano osobę",
+      "sso_saved": "Zapisano logowanie Microsoft",
+      "sso_removed": "Odłączono logowanie Microsoft",
+      "person_joined_via_sso": "Osoba dołączyła przez logowanie Microsoft",
+      "item_created": "Utworzono element",
+      "item_draft_saved": "Zapisano szkic",
+      "list_changed": "Zmieniono listę firmy",
+      "file_uploaded": "Przesłano plik",
+      "file_opened": "Otwarto plik",
+      "item_submitted": "Wysłano element",
+      "item_withdrawn": "Wycofano element z recenzji",
+      "item_approved": "Zatwierdzono element",
+      "item_changes_requested": "Poproszono o zmiany",
+      "item_rejected": "Odrzucono element",
+      "item_reopened": "Ponownie otwarto element",
+      "item_superseded": "Zastąpiono wersję",
+      "item_blocked": "Oznaczono element jako zablokowany",
+      "item_unblocked": "Usunięto blokadę",
+      "comment_added": "Dodano komentarz",
+      "comment_resolved": "Rozwiązano komentarz",
+      "comment_reopened": "Ponownie otwarto komentarz",
+      "approval_rules_draft_started": "Rozpoczęto zmianę reguł zatwierdzania",
+      "approval_rules_stage_saved": "Zmieniono etap w regułach zatwierdzania",
+      "approval_rules_stage_reset": "Przywrócono domyślne reguły zatwierdzania etapu",
+      "approval_rules_stages_added": "Dodano nowe etapy cyklu do szkicu reguł zatwierdzania",
+      "approval_rules_published": "Opublikowano nowe reguły zatwierdzania",
+      "approval_rules_draft_discarded": "Odrzucono nieopublikowane reguły zatwierdzania",
+      "review_decided": "Podjęto decyzję w recenzji",
+      "review_reviewer_invited": "Zaproszono recenzenta",
+      "record_created": "Zapisano ryzyko, zależność lub decyzję",
+      "record_updated": "Zmieniono ryzyko, zależność lub decyzję",
+      "record_closed": "Zamknięto ryzyko, zależność lub decyzję",
+      "record_linked": "Powiązano ryzyko, zależność lub decyzję z elementem",
+      "record_unlinked": "Odłączono ryzyko, zależność lub decyzję od elementu",
+      "item_link_added": "Powiązano dwa elementy",
+      "item_link_removed": "Usunięto powiązanie dwóch elementów",
+      "export_created": "Wyeksportowano element lub etap jako Markdown",
+      "project_settings_changed": "Zmieniono ustawienia projektu",
+      "tenant_ai_switched": "Włączono lub wyłączono AI w firmie",
+      "project_ai_switched": "Włączono lub wyłączono AI w projekcie",
+      "tenant_ai_limit_changed": "Zmieniono miesięczny limit AI",
+      "tenant_ai_style_changed": "Zmieniono styl pisania AI",
+      "ai_suggestion_decided": "Podjęto decyzję o propozycji AI",
+      "ai_finding_dismissed": "Odrzucono uwagę AI",
+      "agent_handoff_created": "Utworzono pakiet przekazania",
+      "tenant_handoff_roles_changed": "Zmieniono role przekazywania",
+      "integration_connected": "Połączono {{tool}}",
+      "integration_updated": "Zmieniono połączenie z {{tool}}",
+      "integration_tested": "Przetestowano połączenie z {{tool}}",
+      "integration_disconnected": "Rozłączono {{tool}}",
+      "project_ado_mapped": "Zmapowano projekt na Azure DevOps",
+      "project_ado_unmapped": "Usunięto mapowanie na Azure DevOps",
+      "sync_job_failed": "Synchronizacja nie powiodła się",
+      "sync_job_retried": "Ponowiono synchronizację",
+      "sync_job_resolved": "Rozwiązano ręcznie błąd synchronizacji",
+      "item_sent_to_ado": "Wysłano do Azure DevOps",
+      "item_updated_in_ado": "Zaktualizowano w Azure DevOps",
+      "project_ado_backfill": "Wysłano zatwierdzone elementy do Azure DevOps",
+      "ado_proposal_opened": "Zmieniono zatwierdzoną treść w Azure DevOps",
+      "ado_proposal_applied": "Rozpoczęto nową wersję na podstawie zmiany w Azure DevOps",
+      "ado_proposal_kept_approved": "Zachowano zatwierdzony tekst mimo zmiany w Azure DevOps",
+      "item_linked_to_ado": "Powiązano z elementem roboczym w Azure DevOps",
+      "integration_repositories_chosen": "Wybrano repozytoria",
+      "project_github_mapped": "Ustawiono folder GitHub projektu",
+      "project_github_unmapped": "Usunięto folder GitHub projektu",
+      "integration_publish_method_changed": "Zmieniono sposób publikowania w GitHub",
+      "item_published_to_github": "Opublikowano w GitHub",
+      "project_prompts_published_to_github": "Opublikowano instrukcje AI w GitHub",
+      "project_github_publish_all": "Dodano zatwierdzone elementy do kolejki GitHub",
+      "item_code_linked": "Powiązano kod z elementem",
+      "item_code_unlinked": "Usunięto powiązanie kodu z elementem",
+      "project_code_repositories_changed": "Zmieniono repozytoria kodu",
+      "project_read_from_ado": "Odczytano tablicę z Azure DevOps",
+      "tenant_branch_pattern_changed": "Zmieniono wzór nazwy gałęzi",
+      "ado_task_removed": "Oznaczono zadanie jako usunięte w Azure DevOps",
+      "plan_tasks_sent_to_ado": "Wysłano zadania planu rozwoju do Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "Wysłano defekty QA do Azure DevOps",
+      "release_items_marked": "Oznaczono elementy jako wydane",
+      "release_github_draft_created": "Utworzono szkic wydania w GitHub",
+      "release_tagged_in_ado": "Oznaczono wydane elementy tagiem w Azure DevOps",
+      "project_tool_chosen": "Zmieniono narzędzie projektowe",
+      "item_sent_to_tool": "Wysłano do {{tool}}",
+      "item_updated_in_tool": "Zaktualizowano w {{tool}}",
+      "item_linked_to_ticket": "Powiązano ze zgłoszeniem w {{tool}}",
+      "project_tool_mapped": "Zmapowano projekt na {{tool}}",
+      "project_tool_unmapped": "Usunięto mapowanie na {{tool}}",
+      "project_tool_backfill": "Wysłano zatwierdzone elementy do {{tool}}",
+      "project_read_from_tool": "Odczytano tablicę z {{tool}}",
+      "ticket_proposal_opened": "Zmieniono zatwierdzoną treść w {{tool}}",
+      "ticket_proposal_applied": "Rozpoczęto nową wersję na podstawie zmiany w {{tool}}",
+      "ticket_proposal_kept_approved": "Zachowano zatwierdzony tekst mimo zmiany w {{tool}}",
+      "task_ticket_removed": "Oznaczono zadanie jako usunięte w {{tool}}",
+      "plan_tasks_sent_to_tool": "Wysłano zadania planu rozwoju do {{tool}}",
+      "qa_validation_defects_sent_to_tool": "Wysłano defekty QA do {{tool}}",
+      "release_tagged_in_tool": "Oznaczono wydane elementy tagiem w {{tool}}",
+      "integration_approval_needed": "{{tool}} wymaga nowej autoryzacji"
+    },
+    "recordTypes": {
+      "Tenant": "Firma",
+      "TenantSettings": "Ustawienia firmy",
+      "Project": "Projekt",
+      "ProjectMembership": "Członkostwo w projekcie",
+      "SupportAccessGrant": "Dostęp pomocy technicznej",
+      "Route": "Strona",
+      "TenantMembership": "Członkostwo w firmie",
+      "SsoConnection": "Logowanie Microsoft",
+      "Item": "Element",
+      "TenantList": "Lista firmy",
+      "ItemFile": "Plik",
+      "Comment": "Komentarz",
+      "ApprovalRuleSet": "Reguły zatwierdzania",
+      "ProjectRecord": "Ryzyko, zależność lub decyzja",
+      "Export": "Eksport",
+      "AiSuggestion": "Propozycja AI",
+      "AiFinding": "Uwaga AI",
+      "AgentHandoff": "Pakiet przekazania",
+      "IntegrationConnection": "Połączenie integracji",
+      "SyncJob": "Zadanie synchronizacji"
+    }
+  },
+  "people": {
+    "title": "Osoby",
+    "intro": "Wszyscy, którzy mogą korzystać z platformy w Twojej firmie. Osoby dezaktywowane natychmiast tracą dostęp.",
+    "status": "Status",
+    "tenantAdmin": "Administrator firmy",
+    "statuses": {
+      "invited": "Zaproszona",
+      "active": "Aktywna",
+      "deactivated": "Dezaktywowana"
+    },
+    "resend": "Wyślij e-mail ponownie",
+    "deactivate": "Dezaktywuj",
+    "reactivate": "Aktywuj ponownie",
+    "resent": "Zaproszenie wysłano ponownie.",
+    "deactivated": "Dezaktywowano. Ta osoba nie może już korzystać z projektów firmy.",
+    "reactivated": "Aktywowano ponownie.",
+    "invite": {
+      "button": "Zaproś osobę",
+      "title": "Zaproś osobę",
+      "intro": "Osoba otrzyma wiadomość e-mail z linkiem do ustawienia hasła. Link działa przez 7 dni.",
+      "email": "Służbowy adres e-mail",
+      "emailInvalid": "Wpisz prawidłowy adres e-mail.",
+      "name": "Imię i nazwisko",
+      "language": "Język wiadomości e-mail",
+      "languageHint": "Także pierwszy język tej osoby na platformie",
+      "tenantAdminHint": "Administratorzy firmy zarządzają osobami, projektami, ustawieniami i dziennikiem audytu.",
+      "send": "Wyślij zaproszenie",
+      "sent": "Wysłano zaproszenie."
+    }
+  },
+  "sso": {
+    "title": "Logowanie Microsoft (Entra ID)",
+    "intro": "Pozwól pracownikom logować się ich służbowym kontem Microsoft. Każda osoba z adresem e-mail w Waszych domenach dołącza do firmy jako członek, bez ról w projektach, dopóki administrator projektu jej nie doda.",
+    "status": "Status",
+    "connected": "połączono dla {{domains}}",
+    "notConnected": "niepołączone",
+    "step1": "Zarejestruj aplikację w centrum administracyjnym Microsoft Entra (jedna dzierżawa).",
+    "step2": "Dodaj do aplikacji ten identyfikator URI przekierowania (sieć Web):",
+    "step3": "Utwórz klucz tajny klienta, a następnie skopiuj poniżej identyfikator katalogu, identyfikator aplikacji i klucz tajny.",
+    "directoryId": "Identyfikator katalogu (dzierżawy)",
+    "directoryIdHint": "Na stronie przeglądu aplikacji w Entra",
+    "clientId": "Identyfikator aplikacji (klienta)",
+    "clientIdHint": "Na stronie przeglądu aplikacji w Entra",
+    "clientSecret": "Klucz tajny klienta",
+    "clientSecretHint": "Wartość klucza tajnego z Entra. Nigdy więcej nie zostanie tu wyświetlona.",
+    "clientSecretKeep": "Pozostaw puste, aby zachować obecny klucz tajny.",
+    "domains": "Domeny e-mail",
+    "domainsHint": "Domeny e-mail firmy, oddzielone przecinkami. Domeny publiczne, takie jak gmail.com, są odrzucane.",
+    "connect": "Połącz",
+    "update": "Zapisz zmiany",
+    "remove": "Rozłącz",
+    "saved": "Zapisano logowanie Microsoft.",
+    "removed": "Odłączono logowanie Microsoft. Pracownicy używają teraz hasła platformy."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Potrzeba biznesowa",
+      "fields": {
+        "description": {
+          "label": "Opis",
+          "help": "O co chodzi, w kilku zdaniach.",
+          "example": "Umożliwić nowym klientom otwarcie konta osobistego w aplikacji mobilnej, bez wizyty w oddziale."
+        },
+        "problem": {
+          "label": "Problem biznesowy lub szansa",
+          "help": "Dlaczego to ważne teraz. Co najmniej 50 znaków: „zob. załącznik” nie wystarczy.",
+          "example": "Klienci czekają na wizytę w oddziale średnio 9 dni; 30% rezygnuje przed otwarciem konta."
+        },
+        "current_situation": {
+          "label": "Obecna sytuacja",
+          "help": "Jak to działa dzisiaj i ile kosztuje.",
+          "example": "Konta otwiera się w oddziale na papierowych formularzach; każde otwarcie zajmuje doradcy 45 minut."
+        },
+        "desired_outcome": {
+          "label": "Oczekiwany wynik",
+          "help": "Co będzie prawdą, gdy to zostanie zrobione. Liczba pomaga recenzentom.",
+          "example": "80% nowych kont otwieranych w aplikacji w mniej niż 10 minut, przed końcem przyszłego roku."
+        },
+        "success_measures": {
+          "label": "Miary sukcesu",
+          "help": "Jeden wiersz na miarę.",
+          "columns": {
+            "measure": "Miara",
+            "today": "Dzisiaj",
+            "target": "Cel",
+            "by_when": "Termin"
+          },
+          "example": "Konta otwarte w aplikacji | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Wartość biznesowa i korzyści",
+          "help": "Co zyskuje firma: pieniądze, czas, mniejsze ryzyko, zadowolenie klientów.",
+          "example": "Około 20 000 zaoszczędzonych godzin doradców rocznie i mniej utraconych klientów."
+        },
+        "benefit_types": {
+          "label": "Rodzaj korzyści",
+          "help": "Zaznacz wszystkie właściwe rodzaje korzyści."
+        },
+        "impacted_groups": {
+          "label": "Użytkownicy docelowi lub grupy, których to dotyczy",
+          "help": "Co najmniej jedna grupa.",
+          "columns": {
+            "group": "Grupa",
+            "how_affected": "Jak ich to dotyczy",
+            "rough_size": "Przybliżona wielkość"
+          },
+          "example": "Nowi klienci indywidualni | Samodzielnie otwierają konto | 40 000 rocznie"
+        },
+        "in_scope": {
+          "label": "W zakresie",
+          "help": "Co najmniej jedna pozycja.",
+          "example": "Konta osobiste dla dorosłych mieszkających we Francji"
+        },
+        "out_of_scope": {
+          "label": "Poza zakresem",
+          "help": "Czego ta potrzeba nie obejmuje, aby uniknąć późniejszych niespodzianek.",
+          "example": "Konta firmowe"
+        },
+        "constraints": {
+          "label": "Ograniczenia",
+          "help": "Granice, których rozwiązanie musi przestrzegać: prawo, budżet, terminy, systemy.",
+          "example": "Weryfikacja tożsamości musi być zgodna z przepisami o przeciwdziałaniu praniu pieniędzy"
+        },
+        "assumptions": {
+          "label": "Założenia",
+          "help": "Co uważasz za prawdę, ale jeszcze nie zostało sprawdzone.",
+          "example": "Większość klientów ma ważny dokument tożsamości i telefon z aparatem"
+        },
+        "urgency": {
+          "label": "Pilność",
+          "help": "Jak szybko jest to potrzebne. Wysoka lub krytyczna wymaga podania powodu."
+        },
+        "urgency_reason": {
+          "label": "Powód pilności",
+          "help": "Wymagany, gdy pilność jest wysoka lub krytyczna.",
+          "example": "Konkurent uruchamia taką samą usługę w marcu."
+        },
+        "requested_by": {
+          "label": "Oczekiwany termin",
+          "help": "Data, do której biznes chciałby zobaczyć wynik."
+        },
+        "requester": {
+          "label": "Interesariusz zamawiający",
+          "help": "Osoba, która prosi o tę pracę."
+        },
+        "business_owner": {
+          "label": "Właściciel biznesowy",
+          "help": "Osoba odpowiedzialna za wynik po stronie biznesu."
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Tutaj opcjonalne; wymagane w epiku."
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Potrzeba biznesowa mówi, czego potrzebuje biznes i dlaczego, zanim ktokolwiek zdecyduje, jak to zbudować.",
+        "writer": "Pisze ją zamawiający lub Product Owner.",
+        "approver": "Zatwierdza ją Product Owner, według reguł domyślnych; Twoja firma może ustalić inne.",
+        "tips": "Opisz problem, a nie rozwiązanie. Podaj liczby: ile osób, ile czasu lub pieniędzy. Powiedz, co jest poza zakresem.",
+        "next": "Po zatwierdzeniu Product Owner przekształca ją w epik."
+      }
+    },
+    "epic": {
+      "title": "Epik",
+      "fields": {
+        "source_requests": {
+          "label": "Źródłowe potrzeby biznesowe",
+          "help": "Co najmniej jedna zatwierdzona potrzeba biznesowa."
+        },
+        "objective": {
+          "label": "Cel ogólny",
+          "help": "Co epik ma osiągnąć.",
+          "example": "Zaoferować w pełni cyfrowe otwieranie konta w aplikacji mobilnej."
+        },
+        "business_outcome": {
+          "label": "Wynik biznesowy",
+          "help": "Zmiana, którą zobaczy biznes.",
+          "example": "Większość nowych klientów zaczyna bez wizyty w oddziale."
+        },
+        "strategic_goals": {
+          "label": "Zgodność ze strategią",
+          "help": "Co najmniej jeden z celów firmy."
+        },
+        "alignment_note": {
+          "label": "Jak wspiera cele",
+          "help": "Jedno lub dwa zdania o tym, jak epik wspiera wybrane cele.",
+          "example": "Wspiera cel „Najpierw cyfrowo”, przenosząc naszą główną ścieżkę sprzedaży do aplikacji."
+        },
+        "in_scope": {
+          "label": "W zakresie",
+          "help": "Co najmniej jedna pozycja.",
+          "example": "Weryfikacja tożsamości, założenie konta, zamówienie pierwszej karty"
+        },
+        "out_of_scope": {
+          "label": "Poza zakresem",
+          "help": "Czego epik nie obejmuje.",
+          "example": "Kredyty i produkty oszczędnościowe"
+        },
+        "expected_value": {
+          "label": "Oczekiwana wartość",
+          "help": "Słowami; dodaj kwotę, jeśli ją znasz.",
+          "example": "Niższy koszt nowego konta i mniej porzuconych wniosków."
+        },
+        "expected_amount": {
+          "label": "Oczekiwana kwota",
+          "help": "Wystarczy oszacowanie; pozostaw puste, jeśli nieznana.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Waluta",
+          "help": "Waluta oczekiwanej kwoty."
+        },
+        "success_measures": {
+          "label": "Miary sukcesu",
+          "help": "Jeden wiersz na miarę.",
+          "columns": {
+            "measure": "Miara",
+            "baseline": "Punkt wyjścia",
+            "target": "Cel",
+            "by_when": "Termin"
+          },
+          "example": "Koszt nowego konta | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Główne możliwości",
+          "help": "Każda możliwość staje się zwykle jedną funkcją.",
+          "example": "Weryfikacja tożsamości"
+        },
+        "assumptions": {
+          "label": "Założenia",
+          "help": "Co uważasz za prawdę, ale jeszcze nie zostało sprawdzone.",
+          "example": "Dostawca weryfikacji tożsamości zatwierdzony przez dział Compliance"
+        },
+        "stakeholders": {
+          "label": "Interesariusze",
+          "help": "Osoby lub grupy, którym zależy na wyniku, i dlaczego.",
+          "columns": {
+            "who": "Osoba lub nazwa",
+            "role": "Rola w epiku",
+            "interest": "Interes"
+          },
+          "example": "Zespół Compliance | Recenzent | Przepisy o przeciwdziałaniu praniu pieniędzy"
+        },
+        "sponsor": {
+          "label": "Sponsor",
+          "help": "Wymagane. Domyślnie epik zatwierdza sponsor."
+        },
+        "priority": {
+          "label": "Priorytet",
+          "help": "1 to najpilniejsze, 4 najmniej pilne."
+        },
+        "value_score": {
+          "label": "Ocena wartości",
+          "help": "Od 1 do 100.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Data rozpoczęcia",
+          "help": "Kiedy praca ma się rozpocząć."
+        },
+        "target_date": {
+          "label": "Data docelowa",
+          "help": "Kiedy wynik ma być dostarczony."
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Epik to duża część pracy, która daje jeden wynik biznesowy. Grupuje funkcje potrzebne do jego osiągnięcia.",
+        "writer": "Pisze go Product Owner na podstawie jednej lub kilku zatwierdzonych potrzeb biznesowych.",
+        "approver": "Zatwierdza go sponsor, według reguł domyślnych.",
+        "tips": "Powiąż go ze strategicznymi celami firmy. Wypisz możliwości: każda staje się zwykle jedną funkcją. Dodaj miary sukcesu z punktem wyjścia i celem.",
+        "next": "Po zatwierdzeniu jego możliwości dzieli się na funkcje."
+      }
+    },
+    "feature": {
+      "title": "Funkcja",
+      "fields": {
+        "parent_epic": {
+          "label": "Epik nadrzędny",
+          "help": "Zatwierdzony epik."
+        },
+        "capability": {
+          "label": "Dostarczana możliwość",
+          "help": "Jedna z możliwości epiku nadrzędnego lub nowa.",
+          "example": "Weryfikacja tożsamości"
+        },
+        "description": {
+          "label": "Opis",
+          "help": "Co robi ta funkcja, prostymi słowami.",
+          "example": "Klient fotografuje swój dokument tożsamości i robi selfie; aplikacja sprawdza, czy do siebie pasują."
+        },
+        "user_value": {
+          "label": "Wartość dla użytkowników",
+          "help": "Co się zmienia dla osób, które z niej korzystają.",
+          "example": "Potwierdzenie tożsamości zajmuje dwie minuty zamiast wizyty w oddziale."
+        },
+        "in_scope": {
+          "label": "W zakresie",
+          "help": "Co najmniej jedna pozycja.",
+          "example": "Francuskie dowody osobiste i paszporty"
+        },
+        "out_of_scope": {
+          "label": "Poza zakresem",
+          "help": "Czego ta funkcja nie obejmuje.",
+          "example": "Karty pobytu"
+        },
+        "business_rules": {
+          "label": "Reguły biznesowe",
+          "help": "Reguły, których funkcja musi przestrzegać, po jednej na pozycję.",
+          "example": "Nieważny dokument jest odrzucany"
+        },
+        "acceptance_conditions": {
+          "label": "Warunki akceptacji",
+          "help": "Co najmniej jeden: jak biznes zaakceptuje tę funkcję.",
+          "example": "9 na 10 klientów testowych przechodzi weryfikację za pierwszym razem"
+        },
+        "open_questions": {
+          "label": "Otwarte pytania",
+          "help": "Na pytanie blokujące trzeba odpowiedzieć lub je zamknąć przed zatwierdzeniem.",
+          "columns": {
+            "question": "Pytanie",
+            "asked_of": "Skierowane do",
+            "answer": "Odpowiedź",
+            "state": "Stan",
+            "blocking": "Blokuje zatwierdzenie"
+          },
+          "example": "Czy przyjmujemy uszkodzone dokumenty? | Compliance | Nie, jeśli zdjęcie jest nieczytelne | Odpowiedziano | Nie"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Decyduje o zakresie i akceptuje funkcję."
+        },
+        "business_analyst": {
+          "label": "Analityk biznesowy",
+          "help": "Pisze specyfikację i historyjki."
+        },
+        "priority": {
+          "label": "Priorytet",
+          "help": "1 to najpilniejsze, 4 najmniej pilne."
+        },
+        "size": {
+          "label": "Rozmiar",
+          "help": "Przybliżony rozmiar: S, M, L lub XL."
+        },
+        "target_release": {
+          "label": "Wydanie docelowe",
+          "help": "Wydanie, na które zaplanowano tę funkcję.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Funkcja to jedna możliwość widoczna dla użytkowników, na tyle mała, że można ją dostarczyć w jednym wydaniu.",
+        "writer": "Pisze ją Product Owner lub analityk biznesowy na podstawie zatwierdzonego epiku.",
+        "approver": "Zatwierdza ją Product Owner, według reguł domyślnych (sponsor, jeśli napisał ją Product Owner).",
+        "tips": "Powiedz, co się zmienia dla użytkowników. Napisz warunki akceptacji, które biznes może sprawdzić. Zamknij pytania blokujące przed wysłaniem.",
+        "next": "Po zatwierdzeniu analityk biznesowy pisze jej specyfikację funkcjonalną i historyjki użytkownika."
+      }
+    },
+    "functional_spec": {
+      "title": "Specyfikacja funkcjonalna",
+      "fields": {
+        "features": {
+          "label": "Objęte funkcje",
+          "help": "Jedna lub kilka zatwierdzonych funkcji."
+        },
+        "context": {
+          "label": "Kontekst i cel",
+          "help": "Dlaczego powstała ta specyfikacja i co obejmuje.",
+          "example": "Opisuje weryfikację tożsamości przy mobilnym otwieraniu konta, dla funkcji FE-0001."
+        },
+        "actors": {
+          "label": "Aktorzy",
+          "help": "Wszyscy i wszystko, co bierze udział.",
+          "columns": {
+            "actor": "Aktor",
+            "description": "Opis",
+            "kind": "Rodzaj"
+          },
+          "example": "Nowy klient | Otwiera konto w aplikacji | Osoba"
+        },
+        "requirements": {
+          "label": "Wymagania funkcjonalne",
+          "help": "Numery (FR-01, FR-02…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "text": "Wymaganie",
+            "priority": "Priorytet",
+            "source": "Źródło"
+          },
+          "example": "FR-01 | Aplikacja odczytuje imię i nazwisko oraz datę urodzenia z dokumentu | Konieczne | Compliance"
+        },
+        "rules": {
+          "label": "Reguły biznesowe",
+          "help": "Numery (RULE-01…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "rule": "Reguła",
+            "example": "Przykład"
+          },
+          "example": "RULE-01 | Dokument tracący ważność w ciągu 30 dni jest odrzucany | Dowód ważny do przyszłego tygodnia: odrzucony"
+        },
+        "data_items": {
+          "label": "Dane",
+          "help": "Informacje, które rozwiązanie odczytuje lub zapisuje.",
+          "columns": {
+            "item": "Informacja",
+            "meaning": "Znaczenie",
+            "format": "Format",
+            "mandatory": "Wymagane",
+            "source": "Źródło",
+            "personal": "Dane osobowe"
+          },
+          "example": "Data urodzenia | Data urodzenia z dokumentu | RRRR-MM-DD | Tak | Dokument tożsamości | Tak"
+        },
+        "process": {
+          "label": "Proces i ekrany",
+          "help": "Kroki, które wykonują ludzie, i ekrany, które widzą.",
+          "example": "1. Klient skanuje dokument. 2. Aplikacja pokazuje odczytane dane. 3. Klient robi selfie. 4. Aplikacja pokazuje wynik."
+        },
+        "use_cases": {
+          "label": "Przypadki użycia",
+          "help": "Jak osoba osiąga jeden cel, krok po kroku. Numery (UC-01, UC-02…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "goal": "Cel",
+            "actor": "Aktor",
+            "steps": "Kroki",
+            "result": "Rezultat"
+          },
+          "example": "UC-01 | Potwierdzić swoją tożsamość | Nowy klient | 1. Zeskanować dokument. 2. Sprawdzić odczytane dane. 3. Zrobić selfie. | Tożsamość jest potwierdzona"
+        },
+        "exceptions": {
+          "label": "Wyjątki i przypadki błędów",
+          "help": "Co może pójść nie tak i co powinno się wtedy stać.",
+          "columns": {
+            "scenario": "Scenariusz",
+            "expected": "Oczekiwane zachowanie"
+          },
+          "example": "Zdjęcie jest nieostre | Poprosić klienta o ponowną próbę, najwyżej 3 razy"
+        },
+        "permissions": {
+          "label": "Uprawnienia",
+          "help": "Kto może co zrobić i kiedy.",
+          "columns": {
+            "actor": "Aktor",
+            "action": "Czynność",
+            "allowed_when": "Dozwolone, gdy"
+          },
+          "example": "Doradca w oddziale | Zobaczyć wynik weryfikacji | Klient poprosił o pomoc"
+        },
+        "nfrs": {
+          "label": "Wymagania niefunkcjonalne",
+          "help": "Szybkość, bezpieczeństwo, dostępność i inne cechy jakości.",
+          "columns": {
+            "category": "Kategoria",
+            "requirement": "Wymaganie",
+            "target": "Cel",
+            "consulted": "Konsultowano z"
+          },
+          "example": "Wydajność | Weryfikacja odpowiada szybko | Poniżej 5 sekund | Tak"
+        },
+        "assumptions": {
+          "label": "Założenia",
+          "help": "Co uważasz za prawdę, ale jeszcze nie zostało sprawdzone.",
+          "example": "Dostawca zwraca wynik dla 99% weryfikacji"
+        },
+        "open_questions": {
+          "label": "Otwarte pytania",
+          "help": "Na pytanie blokujące trzeba odpowiedzieć lub je zamknąć przed zatwierdzeniem.",
+          "columns": {
+            "question": "Pytanie",
+            "asked_of": "Skierowane do",
+            "answer": "Odpowiedź",
+            "state": "Stan",
+            "blocking": "Blokuje zatwierdzenie"
+          },
+          "example": "Jaka jakość selfie wystarczy? | Dostawca | Ich domyślny próg | Odpowiedziano | Nie"
+        },
+        "business_analyst": {
+          "label": "Analityk biznesowy",
+          "help": "Autor specyfikacji."
+        },
+        "solution_architect": {
+          "label": "Architekt rozwiązań",
+          "help": "Sprawdza, czy rozwiązanie pasuje do systemów."
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Specyfikacja funkcjonalna dokładnie opisuje, co musi robić rozwiązanie: aktorów, wymagania, reguły, dane i przypadki błędów.",
+        "writer": "Pisze ją analityk biznesowy dla jednej lub kilku zatwierdzonych funkcji.",
+        "approver": "Zatwierdzają ją wspólnie Product Owner i architekt rozwiązań, według reguł domyślnych.",
+        "tips": "Jedno wymaganie w wierszu; platforma numeruje je FR-01, FR-02… Podaj przykład dla każdej reguły biznesowej. Opisz, kto co robi, w postaci przypadków użycia (UC-01, UC-02…). Pomyśl, co może pójść nie tak.",
+        "next": "Historyjki użytkownika odwołują się potem do wymagań i przypadków użycia, a platforma pokazuje te, których nie obejmuje jeszcze żadna historyjka."
+      }
+    },
+    "user_story": {
+      "title": "Historyjka użytkownika",
+      "fields": {
+        "parent_feature": {
+          "label": "Funkcja nadrzędna",
+          "help": "Zatwierdzona funkcja."
+        },
+        "requirements": {
+          "label": "Objęte wymagania",
+          "help": "Z zatwierdzonych specyfikacji funkcji nadrzędnej."
+        },
+        "use_cases": {
+          "label": "Objęte przypadki użycia",
+          "help": "Z zatwierdzonych specyfikacji funkcji nadrzędnej."
+        },
+        "persona": {
+          "label": "Jako",
+          "help": "Aktor ze specyfikacji lub ktoś inny.",
+          "example": "nowy klient"
+        },
+        "need": {
+          "label": "Chcę",
+          "help": "Co ta osoba chce zrobić, z jej punktu widzenia.",
+          "example": "zeskanować dokument tożsamości telefonem"
+        },
+        "benefit": {
+          "label": "Aby",
+          "help": "Dlaczego to dla niej ważne.",
+          "example": "nie wpisywać swoich danych"
+        },
+        "statement": {
+          "label": "Historyjka",
+          "help": "Powstaje z trzech pól powyżej."
+        },
+        "description": {
+          "label": "Opis",
+          "help": "Wszystko, czego zespół potrzebuje poza samą historyjką.",
+          "example": "Ekran skanowania otwiera tylny aparat i pokazuje ramkę na dokument."
+        },
+        "acceptance_criteria": {
+          "label": "Kryteria akceptacji",
+          "help": "Mając, Gdy i Wtedy razem lub dowolny tekst.",
+          "columns": {
+            "given": "Mając",
+            "when": "Gdy",
+            "then": "Wtedy",
+            "text": "Lub własnymi słowami"
+          },
+          "example": "ważny dokument tożsamości | skanuję go | moje imię, nazwisko i data urodzenia zostają wypełnione"
+        },
+        "rules": {
+          "label": "Stosowane reguły biznesowe",
+          "help": "Reguły ze specyfikacji, które dotyczą tej historyjki.",
+          "example": "FS-0001/RULE-01 (lub napisz regułę własnymi słowami: „Nieważny dokument jest odrzucany”)"
+        },
+        "priority": {
+          "label": "Priorytet",
+          "help": "1 to najpilniejsze, 4 najmniej pilne."
+        },
+        "story_points": {
+          "label": "Story points",
+          "help": "Oszacowanie nakładu pracy przez zespół."
+        },
+        "ready_checklist": {
+          "label": "Definicja gotowości (DoR)",
+          "help": "Każda pozycja musi być zaznaczona przed wysłaniem."
+        },
+        "business_analyst": {
+          "label": "Analityk biznesowy",
+          "help": "Pisze historyjkę i odpowiada na pytania o nią."
+        },
+        "design_links": {
+          "label": "Linki do projektów interfejsu",
+          "help": "Linki do makiet lub plików projektowych.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteracja",
+          "help": "Sprint zaplanowany dla tej historyjki.",
+          "example": "Sprint 14"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Historyjka użytkownika to mała część wartości, którą zespół może zbudować w jednym sprincie, opowiedziana z punktu widzenia użytkownika.",
+        "writer": "Pisze ją Product Owner lub analityk biznesowy na podstawie zatwierdzonej funkcji.",
+        "approver": "Zatwierdza ją Product Owner, według reguł domyślnych.",
+        "tips": "Użyj formy „Jako…, chcę…, aby…”. Napisz kryteria akceptacji jako Mając, Gdy, Wtedy. Zaznacz pozycje definicji gotowości przed wysłaniem.",
+        "next": "Po zatwierdzeniu historyjka trafia na tablicę zespołu w narzędziu projektowym, jeśli takie jest, gotowa do sprintu."
+      }
+    },
+    "ux_ui_design": {
+      "title": "Projekt UX/UI",
+      "fields": {
+        "feature": {
+          "label": "Funkcja",
+          "help": "Zatwierdzona funkcja, do której należy ten projekt."
+        },
+        "covered_stories": {
+          "label": "Objęte historyjki użytkownika",
+          "help": "Zatwierdzone historyjki funkcji, które pokazuje ten projekt. Każda potrzebuje co najmniej jednego ekranu."
+        },
+        "personas": {
+          "label": "Persony",
+          "help": "Kto korzysta z ekranów i czego od nich potrzebuje.",
+          "columns": {
+            "persona": "Persona",
+            "need": "Czego potrzebuje"
+          },
+          "example": "Nowy klient | Otworzyć konto na telefonie w mniej niż 10 minut"
+        },
+        "user_journeys": {
+          "label": "Ścieżki użytkownika",
+          "help": "Kroki, które wykonuje osoba, od początku do końca, wraz z głównymi ścieżkami błędów.",
+          "example": "Powitanie, skan dokumentu, selfie, sprawdzenie danych, potwierdzenie. Jeśli skan dwa razy się nie uda, zaproponuj wizytę w oddziale."
+        },
+        "navigation": {
+          "label": "Nawigacja",
+          "help": "Jak ekrany są połączone: menu, przyciski powrotu, gdzie zaczyna się każda ścieżka.",
+          "example": "Otwierany z ekranu powitalnego; Wstecz wraca do poprzedniego kroku bez utraty wpisanych danych."
+        },
+        "screens": {
+          "label": "Ekrany",
+          "help": "Jeden wiersz na ekran. Numery (SCR-01, SCR-02…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "screen": "Ekran",
+            "purpose": "Cel",
+            "stories": "Pokazane historyjki"
+          },
+          "example": "SCR-01 | Skan dokumentu | Poprowadzić osobę przez skanowanie przedniej strony dokumentu | US-0004"
+        },
+        "design_links": {
+          "label": "Linki do projektów",
+          "help": "Linki do plików projektowych (Figma, Adobe XD, Miro lub inne narzędzie), tylko https. Platforma może sprawdzić, czy każdy link odpowiada; nigdy nie otwiera pliku.",
+          "columns": {
+            "url": "Link (https)",
+            "kind": "Rodzaj",
+            "screen": "Ekran (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototyp | SCR-01"
+        },
+        "interaction": {
+          "label": "Interakcje i stany",
+          "help": "Stany wczytywania, pusty, błędu i powodzenia; ważne animacje i gesty.",
+          "example": "Podczas skanowania widać pierścień postępu; po 20 sekundach bez wyniku stan błędu proponuje ponowną próbę."
+        },
+        "responsive": {
+          "label": "Rozmiary ekranów",
+          "help": "Rozmiary ekranów, które obejmuje projekt."
+        },
+        "accessibility_target": {
+          "label": "Cel dostępności",
+          "help": "Poziom, który ekrany muszą spełniać."
+        },
+        "accessibility_notes": {
+          "label": "Uwagi o dostępności",
+          "help": "Jak projekt spełnia cel: kontrast, kolejność fokusu, teksty alternatywne, rozmiary pól dotykowych.",
+          "example": "Cały tekst ma kontrast co najmniej 4,5:1; ekran aparatu podaje wskazówki głosowe osobom, które nie widzą ramki."
+        },
+        "design_system": {
+          "label": "System projektowy",
+          "help": "Użyte komponenty i style oraz ewentualne nowe komponenty dodane przez ten projekt.",
+          "example": "Używa systemu projektowego banku 3.2; dodaje jeden nowy komponent: ramkę skanowania dokumentu."
+        },
+        "ux_feedback": {
+          "label": "Opinie użytkowników",
+          "help": "Co pokazały testy lub wywiady i co postanowiono.",
+          "columns": {
+            "source": "Źródło",
+            "finding": "Ustalenie",
+            "decision": "Decyzja"
+          },
+          "example": "Szybki test, 5 osób | 3 z 5 nie zauważyły przycisku „Spróbuj ponownie” | Przycisk przeniesiono nad zdjęcie"
+        },
+        "open_questions": {
+          "label": "Otwarte pytania",
+          "help": "Na pytanie blokujące trzeba odpowiedzieć lub je zamknąć przed zatwierdzeniem.",
+          "columns": {
+            "question": "Pytanie",
+            "asked_of": "Skierowane do",
+            "answer": "Odpowiedź",
+            "state": "Stan",
+            "blocking": "Blokuje zatwierdzenie"
+          },
+          "example": "Czy przyjmujemy uszkodzone dokumenty? | Compliance | Nie, jeśli zdjęcie jest nieczytelne | Odpowiedziano | Nie"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Projekt UX/UI pokazuje, jak ludzie będą korzystać z funkcji: kim są, jakie są ich ścieżki, ekrany i jak spełniają one potrzeby dostępności.",
+        "writer": "Pisze go projektant UX dla zatwierdzonej funkcji, gdy jej historyjki użytkownika są zatwierdzone.",
+        "approver": "Zatwierdza go Product Owner, według reguł domyślnych.",
+        "tips": "Sam projekt trzymaj w narzędziu projektowym, a tutaj wklej linki. Przy każdym ekranie wskaż historyjki, które pokazuje, aby recenzenci widzieli, że każda historyjka ma ekran.",
+        "next": "Na zatwierdzonym projekcie opierają się potem specyfikacja techniczna i strategia testów."
+      }
+    },
+    "technical_spec": {
+      "title": "Specyfikacja techniczna",
+      "fields": {
+        "feature": {
+          "label": "Funkcja",
+          "help": "Zatwierdzona funkcja, którą realizuje ta specyfikacja. Potrzebuje zatwierdzonej specyfikacji funkcjonalnej."
+        },
+        "context": {
+          "label": "Kontekst i zakres",
+          "help": "Co obejmuje ta specyfikacja, a co pomija.",
+          "example": "Obejmuje weryfikację tożsamości przy mobilnym otwieraniu konta (FE-0001); zamawianie karty jest poza zakresem."
+        },
+        "architecture": {
+          "label": "Przegląd architektury",
+          "help": "Jak części pasują do siebie. Dołącz diagram lub dodaj link w sekcji „Załączniki”.",
+          "example": "Aplikacja wywołuje nową usługę weryfikacji tożsamości, która wywołuje dostawcę i zapisuje wynik w kartotece klienta."
+        },
+        "components": {
+          "label": "Komponenty",
+          "help": "Jeden wiersz na komponent. Numery (CMP-01, CMP-02…) są nadawane przy zapisie i nigdy się nie zmieniają. Wybierz wymagania funkcjonalne objęte każdym z nich: każde wymaganie potrzebuje co najmniej jednego komponentu.",
+          "columns": {
+            "id": "Nr",
+            "component": "Komponent",
+            "responsibility": "Odpowiedzialność",
+            "requirements": "Objęte wymagania"
+          },
+          "example": "CMP-01 | Usługa weryfikacji tożsamości | Wysyła skan do dostawcy i przechowuje wynik | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API i kontrakty integracyjne",
+          "help": "Interfejsy, które komponenty udostępniają (przychodzące) lub wywołują (wychodzące), i kto jest ich właścicielem.",
+          "columns": {
+            "name": "Nazwa",
+            "direction": "Kierunek",
+            "protocol": "Protokół",
+            "owner": "Właściciel"
+          },
+          "example": "API dostawcy tożsamości | Wychodzący | REST przez HTTPS | Zespół partnerski"
+        },
+        "data_model": {
+          "label": "Model i przepływy danych",
+          "help": "Dane zapisywane lub przekazywane i dokąd trafiają.",
+          "example": "Przechowuje wynik weryfikacji (pozytywny, negatywny, powód) przez 5 lat; nigdy nie przechowuje zdjęcia dokumentu."
+        },
+        "security": {
+          "label": "Bezpieczeństwo",
+          "help": "Uwierzytelnianie, uprawnienia, szyfrowanie, dane osobowe i rozważone zagrożenia.",
+          "example": "Wywołania dostawcy używają wzajemnego TLS; wyniki są szyfrowane w spoczynku; odczytać je może tylko usługa onboardingu."
+        },
+        "performance": {
+          "label": "Cele wydajności",
+          "help": "Mierzalne cele, które rozwiązanie musi osiągnąć.",
+          "columns": {
+            "measure": "Miara",
+            "target": "Cel"
+          },
+          "example": "Czas do wyniku | Poniżej 10 sekund dla 95% weryfikacji"
+        },
+        "observability": {
+          "label": "Logowanie i monitorowanie",
+          "help": "Co jest zapisywane, mierzone i zgłaszane alarmem.",
+          "example": "Każda weryfikacja zapisuje czas trwania i kod wyniku; alarm uruchamia się, gdy w ciągu 10 minut nie powiedzie się ponad 5%."
+        },
+        "constraints": {
+          "label": "Ograniczenia techniczne",
+          "help": "Granice, których rozwiązanie musi przestrzegać: platformy, wersje, hosting, budżet.",
+          "example": "Musi działać w regionie Azure banku w UE; dostawca dopuszcza 20 wywołań na sekundę."
+        },
+        "decisions": {
+          "label": "Decyzje techniczne",
+          "help": "Numery (DEC-01, DEC-02…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "decision": "Decyzja",
+            "reason": "Uzasadnienie",
+            "alternatives": "Rozważone alternatywy"
+          },
+          "example": "DEC-01 | Wywoływać dostawcę z serwera, a nie z aplikacji | Klucz API nie trafia na telefony | Bezpośrednie wywołania z aplikacji"
+        },
+        "risks": {
+          "label": "Ryzyka techniczne",
+          "help": "Ryzyko o wysokim wpływie wymaga działania zaradczego.",
+          "columns": {
+            "risk": "Ryzyko",
+            "impact": "Wpływ",
+            "mitigation": "Działanie zaradcze"
+          },
+          "example": "Awaria u dostawcy | Wysoki | Umieścić weryfikacje w kolejce i poinformować klienta, że wynik przyjdzie e-mailem"
+        },
+        "open_questions": {
+          "label": "Otwarte pytania",
+          "help": "Na pytanie blokujące trzeba odpowiedzieć lub je zamknąć przed zatwierdzeniem.",
+          "columns": {
+            "question": "Pytanie",
+            "asked_of": "Skierowane do",
+            "answer": "Odpowiedź",
+            "state": "Stan",
+            "blocking": "Blokuje zatwierdzenie"
+          },
+          "example": "Czy przyjmujemy uszkodzone dokumenty? | Compliance | Nie, jeśli zdjęcie jest nieczytelne | Odpowiedziano | Nie"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Specyfikacja techniczna opisuje, jak zostanie zbudowana funkcja: komponenty, interfejsy, dane, bezpieczeństwo i cele jakości, wraz z zapisanymi decyzjami i ryzykami.",
+        "writer": "Pisze ją architekt rozwiązań lub lider techniczny dla zatwierdzonej funkcji, gdy jej specyfikacja funkcjonalna jest zatwierdzona.",
+        "approver": "Zatwierdza ją architekt rozwiązań albo lider techniczny, jeśli napisał ją architekt, według reguł domyślnych.",
+        "tips": "Zacznij od wymagań funkcjonalnych: przypisz każdemu wymaganiu co najmniej jeden komponent. Napisz, dlaczego wybrano rozwiązanie, a nie tylko jakie.",
+        "next": "Plan rozwoju dzieli potem pracę na zadania dla każdej historyjki użytkownika."
+      }
+    },
+    "development_preparation": {
+      "title": "Plan rozwoju",
+      "fields": {
+        "story": {
+          "label": "Historyjka użytkownika",
+          "help": "Zatwierdzona historyjka użytkownika, którą realizuje ten plan. Jej funkcja potrzebuje zatwierdzonej specyfikacji technicznej."
+        },
+        "approach": {
+          "label": "Podejście do wdrożenia",
+          "help": "Jak zespół zbuduje tę historyjkę, w kilku zdaniach.",
+          "example": "Dodać do aplikacji ekran przesyłania i nowy punkt końcowy w usłudze weryfikacji tożsamości; ponownie użyć istniejącej kompresji obrazów."
+        },
+        "tasks": {
+          "label": "Zadania techniczne",
+          "help": "Jeden wiersz na zadanie. Numery (TSK-01, TSK-02…) są nadawane przy zapisie i nigdy się nie zmieniają. Wybierz komponent specyfikacji technicznej, którego dotyczy zadanie, i podaj oszacowanie w godzinach: podziel zadania powyżej 40 godzin.",
+          "columns": {
+            "id": "Nr",
+            "task": "Zadanie",
+            "kind": "Rodzaj",
+            "component": "Komponent",
+            "estimate": "Oszacowanie (godziny)"
+          },
+          "example": "TSK-01 | Zbudować ekran przesyłania | Programowanie | TS-0001/CMP-01 | 12",
+          "total": "Razem: {{hours}} godz."
+        },
+        "branch": {
+          "label": "Nazwa gałęzi",
+          "help": "Gałąź Git dla tej historyjki. Nazwa jest proponowana na podstawie kodu historyjki; wzór firmy znajduje się w Ustawieniach.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Potrzebna konfiguracja i klucze tajne",
+          "help": "Ustawienia i klucze tajne potrzebne do pracy. Podaj ich nazwy; nigdy nie wpisuj tu wartości klucza tajnego.",
+          "example": "Nowy wpis w magazynie kluczy dla klucza API dostawcy tożsamości; limit czasu 10 sekund."
+        },
+        "environments": {
+          "label": "Środowiska",
+          "help": "Gdzie praca jest wdrażana przed wydaniem."
+        },
+        "feature_flags": {
+          "label": "Flagi funkcji",
+          "help": "Przełączniki, które włączają lub wyłączają nowe zachowanie.",
+          "columns": {
+            "flag": "Flaga",
+            "purpose": "Cel",
+            "default": "Domyślnie włączona"
+          },
+          "example": "id-upload | Pozwala klientom przesłać zdjęcie dokumentu | Nie"
+        },
+        "quality": {
+          "label": "Oczekiwania dotyczące jakości",
+          "help": "Jakość kodu, pokrycie testami lub wydajność uzgodnione przez zespół dla tej historyjki.",
+          "example": "Testy jednostkowe obejmują nowy punkt końcowy; ekran przechodzi kontrole dostępności."
+        },
+        "definition_of_done": {
+          "label": "Definicja ukończenia (DoD)",
+          "help": "Zaznacz każdą pozycję, którą zespół zgadza się spełnić. Niezaznaczona pozycja wymaga podania powodu poniżej."
+        },
+        "dod_exceptions": {
+          "label": "Niezaznaczone pozycje definicji ukończenia",
+          "help": "Przy każdej niezaznaczonej pozycji napisz, dlaczego nie dotyczy tej historyjki.",
+          "columns": {
+            "item": "Element",
+            "reason": "Uzasadnienie"
+          },
+          "example": "Dokumentacja zaktualizowana | Brak zmian widocznych dla użytkownika"
+        },
+        "dod_additions": {
+          "label": "Dodatkowe pozycje ukończenia dla tej historyjki",
+          "help": "Pozycje, które zespół dodaje tylko dla tej historyjki.",
+          "example": "Zespół bezpieczeństwa sprawdził limity przesyłania"
+        },
+        "dependencies": {
+          "label": "Zależności i kolejność",
+          "help": "Co musi wydarzyć się najpierw, w zespole lub poza nim.",
+          "example": "Konto testowe dostawcy musi być gotowe przed TSK-02."
+        },
+        "open_questions": {
+          "label": "Otwarte pytania",
+          "help": "Na pytanie blokujące trzeba odpowiedzieć lub je zamknąć przed zatwierdzeniem.",
+          "columns": {
+            "question": "Pytanie",
+            "asked_of": "Skierowane do",
+            "answer": "Odpowiedź",
+            "state": "Stan",
+            "blocking": "Blokuje zatwierdzenie"
+          },
+          "example": "Czy przyjmujemy uszkodzone dokumenty? | Compliance | Nie, jeśli zdjęcie jest nieczytelne | Odpowiedziano | Nie"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Plan rozwoju dzieli jedną zatwierdzoną historyjkę użytkownika na oszacowane zadania techniczne i zapisuje uzgodnioną przez zespół definicję ukończenia.",
+        "writer": "Pisze go lider techniczny dla zatwierdzonej historyjki użytkownika, gdy specyfikacja techniczna jej funkcji jest zatwierdzona.",
+        "approver": "Zatwierdza go architekt rozwiązań lub inny lider techniczny, według reguł domyślnych.",
+        "tips": "Przypisz każdemu komponentowi specyfikacji technicznej co najmniej jedno zadanie. Zadania powinny być małe: podziel wszystko powyżej 40 godzin.",
+        "next": "Po zatwierdzeniu planu jego zadania pojawiają się na tablicy narzędzia projektowego, pod historyjką."
+      }
+    },
+    "test_strategy": {
+      "title": "Strategia testów",
+      "fields": {
+        "feature": {
+          "label": "Funkcja",
+          "help": "Zatwierdzona funkcja, którą obejmują testy. Przypadki testowe pisze się na podstawie kryteriów akceptacji jej zatwierdzonych historyjek użytkownika."
+        },
+        "objectives": {
+          "label": "Cele testów",
+          "help": "Co muszą wykazać testy, w kilku zdaniach.",
+          "example": "Wykazać, że klienci mogą otworzyć konto z ważnym dokumentem, a dokumenty nieważne lub nieczytelne są odrzucane."
+        },
+        "levels": {
+          "label": "Poziomy testów",
+          "help": "Rodzaje testów potrzebne dla tej funkcji."
+        },
+        "environments": {
+          "label": "Środowiska testowe",
+          "help": "Gdzie uruchamiane są testy. Lista jest ustalana przez firmę w Ustawieniach."
+        },
+        "test_data": {
+          "label": "Dane testowe",
+          "help": "Dane potrzebne do testów i skąd pochodzą. Opisz je; nigdy nie używaj prawdziwych danych osobowych.",
+          "example": "Fikcyjne dokumenty z piaskownicy dostawcy: 5 ważnych, 3 nieważne, 2 nieczytelne."
+        },
+        "test_cases": {
+          "label": "Przypadki testowe",
+          "help": "Jeden wiersz na przypadek testowy. Numery (TC-01, TC-02…) są nadawane przy zapisie i nigdy się nie zmieniają. Wybierz historyjkę i kryterium akceptacji, które sprawdza każdy przypadek: każde kryterium potrzebuje co najmniej jednego przypadku testowego.",
+          "columns": {
+            "id": "Nr",
+            "title": "Tytuł",
+            "story": "Historyjka użytkownika",
+            "criterion": "Kryterium akceptacji",
+            "kind": "Rodzaj",
+            "steps": "Kroki",
+            "expected": "Oczekiwany wynik",
+            "priority": "Priorytet",
+            "automate": "Do automatyzacji"
+          },
+          "example": "TC-01 | Nieważny dokument | US-0001 | US-0001/AC-2 | Negatywny | Przesłać nieważny dokument | Dokument zostaje odrzucony z jasnym komunikatem | 2 Wysoki | Tak"
+        },
+        "regression": {
+          "label": "Zakres regresji",
+          "help": "Co już działa i trzeba przetestować ponownie.",
+          "example": "Logowanie i obecny ekran przeglądu kont."
+        },
+        "non_functional": {
+          "label": "Testy niefunkcjonalne",
+          "help": "Jak będzie testowany każdy cel wydajności ze specyfikacji technicznej.",
+          "columns": {
+            "measure": "Miara",
+            "target": "Cel",
+            "how": "Jak to przetestować"
+          },
+          "example": "TS-0001: Czas przesyłania | 2 sekundy | Test obciążenia z 200 użytkownikami"
+        },
+        "entry_criteria": {
+          "label": "Kryteria wejścia",
+          "help": "Co musi być spełnione przed rozpoczęciem testów.",
+          "example": "Kompilacja jest wdrożona w środowisku testowym, a dane testowe są wczytane."
+        },
+        "exit_criteria": {
+          "label": "Kryteria wyjścia",
+          "help": "Co musi być spełnione przed zakończeniem testów.",
+          "example": "Wszystkie przypadki o priorytecie 1 i 2 zaliczone; brak otwartych defektów krytycznych."
+        },
+        "risks": {
+          "label": "Ryzyka testów",
+          "help": "Co może zatrzymać lub osłabić testy i jak sobie z tym poradzicie.",
+          "columns": {
+            "risk": "Ryzyko",
+            "mitigation": "Działanie zaradcze"
+          },
+          "example": "Piaskownica dostawcy nie działa | Zachować nagrane odpowiedzi do odtworzenia"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "copy": {
+        "button": "Skopiuj przypadki testowe z innej funkcji",
+        "title": "Skopiuj przypadki testowe",
+        "intro": "Wybierz strategię testów tego projektu. Jej przypadki testowe zostaną dodane na końcu Twoich jako nowe wiersze: otrzymają nowe numery przy zapisie, a ich historyjkę i kryterium wybierzesz ponownie.",
+        "none": "Żadna inna strategia testów w tym projekcie nie ma jeszcze przypadków testowych.",
+        "cases": "Przypadki testowe: {{count}}",
+        "copy": "Kopiuj",
+        "cancel": "Anuluj",
+        "done": "Skopiowane przypadki testowe: {{count}}. Powiąż każdy z historyjką i kryterium."
+      },
+      "guide": {
+        "purpose": "Strategia testów mówi, jak będzie testowana zatwierdzona funkcja, i zawiera listę przypadków testowych sprawdzających kryteria akceptacji jej historyjek.",
+        "writer": "Pisze ją inżynier QA dla zatwierdzonej funkcji.",
+        "approver": "Zatwierdzają ją Product Owner i lider techniczny, według reguł domyślnych.",
+        "tips": "Przypisz każdemu kryterium akceptacji co najmniej jeden przypadek testowy i dodaj przypadki negatywne (co ma być odrzucone) dla co najmniej połowy historyjek.",
+        "next": "Po zatwierdzeniu strategii zespół wykonuje jej przypadki testowe w środowiskach testowych, zaczynając od najwyższego priorytetu."
+      }
+    },
+    "implementation": {
+      "title": "Raport z wdrożenia",
+      "fields": {
+        "plan": {
+          "label": "Plan rozwoju",
+          "help": "Zatwierdzony plan rozwoju, którego dotyczy ten raport. Zbudowano historyjkę z tego planu."
+        },
+        "pull_requests": {
+          "label": "Pull requesty",
+          "help": "Pull requesty, które wdrażają tę historyjkę. Pochodzą z GitHub: proponowane są te powiązane z historyjką, planem lub tym raportem, a otwarte i scalone zostają wypełnione przy rozpoczęciu raportu. Aby dodać kolejny, najpierw powiąż go w panelu „Kod”. Co najmniej jeden musi być scalony.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Notatka"
+          },
+          "example": "acme-bank/mobile-app#42 Przesyłanie dokumentu (scalony) | Główna zmiana"
+        },
+        "branch": {
+          "label": "Gałąź",
+          "help": "Gałąź Git, w której wykonano pracę, z planu.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Co zbudowano",
+          "help": "Co teraz robi kod, w kilku zdaniach, dla inżyniera QA i Product Ownera.",
+          "example": "Klienci mogą zrobić lub wybrać zdjęcie dokumentu; aplikacja kompresuje je i wysyła do usługi weryfikacji tożsamości, która odpowiada w ciągu 10 sekund."
+        },
+        "open_tasks": {
+          "label": "Zadania nieukończone na tablicy",
+          "help": "Kontrole wymieniają zadania planu, które na tablicy nie mają stanu „Closed” ani „Done”. Wyjaśnij tu każde z nich.",
+          "columns": {
+            "task": "Zadanie",
+            "reason": "Dlaczego nie jest ukończone"
+          },
+          "example": "TSK-04 | Przeniesione do następnej historyjki w uzgodnieniu z Product Ownerem"
+        },
+        "deviations": {
+          "label": "Odstępstwa od specyfikacji technicznej",
+          "help": "Wszystko, co zbudowano inaczej niż w zatwierdzonej specyfikacji technicznej: komponent, co się zmieniło i dlaczego.",
+          "columns": {
+            "component": "Komponent",
+            "change": "Co się zmieniło",
+            "reason": "Dlaczego"
+          },
+          "example": "TS-0001/CMP-02 | Obrazy są kompresowane na telefonie, a nie na serwerze | Szybsze przesyłanie w wolnych sieciach"
+        },
+        "tests_added": {
+          "label": "Dodane testy automatyczne",
+          "help": "Testy jednostkowe, integracyjne lub end-to-end dodane albo zmienione dla tej historyjki.",
+          "example": "Testy jednostkowe kompresji i punktu końcowego przesyłania; jeden test end-to-end typowego przebiegu."
+        },
+        "coverage_report": {
+          "label": "Raport pokrycia",
+          "help": "Opcjonalny link do raportu pokrycia testami.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "Definicja ukończenia (DoD)",
+          "help": "Zaczyna od planu. Zaznacz każdą spełnioną pozycję; niezaznaczona pozycja wymaga podania powodu poniżej."
+        },
+        "dod_exceptions": {
+          "label": "Niezaznaczone pozycje definicji ukończenia",
+          "help": "Przy każdej niezaznaczonej pozycji napisz dlaczego.",
+          "columns": {
+            "item": "Element",
+            "reason": "Uzasadnienie"
+          },
+          "example": "Dokumentacja zaktualizowana | Brak zmian widocznych dla użytkownika"
+        },
+        "known_issues": {
+          "label": "Znane problemy",
+          "help": "Problemy, o których zespół wie i które rozwiąże później, wraz z ich wpływem.",
+          "columns": {
+            "issue": "Problem",
+            "impact": "Wpływ",
+            "follow_up": "Dalsze działanie"
+          },
+          "example": "Bardzo duże zdjęcia zajmują 15 sekund | Niski | Historyjka US-0051"
+        },
+        "release_notes_hint": {
+          "label": "Do informacji o wydaniu",
+          "help": "Jedno zdanie o tym, co zauważy użytkownik.",
+          "example": "W aplikacji można teraz przesłać zdjęcie dokumentu tożsamości."
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Raport z wdrożenia mówi, jak zbudowano zatwierdzony plan rozwoju: jego pull requesty, odstępstwa od specyfikacji technicznej, dodane testy i definicję ukończenia.",
+        "writer": "Pisze go programista lub lider techniczny, gdy plan rozwoju jest zatwierdzony.",
+        "approver": "Zatwierdza go lider techniczny albo architekt rozwiązań, jeśli napisał go lider techniczny, według reguł domyślnych.",
+        "tips": "Powiąż pull requesty w GitHub, umieszczając kod historyjki w tytule lub nazwie gałęzi, aby były tu proponowane. Wyjaśnij każde nieukończone zadanie i każdą niezaznaczoną pozycję definicji ukończenia.",
+        "next": "Po zatwierdzeniu raportu historyjka jest gotowa do walidacji QA."
+      }
+    },
+    "qa_validation": {
+      "title": "Walidacja QA",
+      "fields": {
+        "strategy": {
+          "label": "Strategia testów",
+          "help": "Zatwierdzona strategia testów, według której odbywa się ten przebieg. Jej przypadki testowe pojawiają się poniżej po rozpoczęciu przebiegu."
+        },
+        "environment": {
+          "label": "Środowisko",
+          "help": "Gdzie wykonano przypadki testowe."
+        },
+        "build": {
+          "label": "Testowana kompilacja lub wersja",
+          "help": "Tag, numer wersji lub commit, aby każdy mógł znaleźć dokładnie to, co testowano.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Wyniki testów",
+          "help": "Jeden wiersz na przypadek testowy strategii: zaliczony, niezaliczony, zablokowany lub niewykonany, z linkiem do dowodu. Wyniki automatycznych przypadków można zaimportować z raportu JUnit XML. Niezaliczony przypadek wymaga defektu.",
+          "columns": {
+            "case": "Przypadek testowy",
+            "result": "Rezultat",
+            "evidence": "Dowód",
+            "notes": "Uwagi"
+          },
+          "example": "TC-03 Nieważny dokument | Niezaliczony | https://ci.example.com/run/88 | Dokument został przyjęty"
+        },
+        "defects": {
+          "label": "Defekty",
+          "help": "Co nie działa tak, jak mówi kryterium akceptacji. Numery (DEF-01, DEF-02…) są nadawane przy zapisie i nigdy się nie zmieniają.",
+          "columns": {
+            "id": "Nr",
+            "title": "Defekt",
+            "severity": "Ważność",
+            "case": "Przypadek testowy",
+            "status": "Status",
+            "board_link": "Na tablicy"
+          },
+          "example": "DEF-01 | Nieważny dokument jest przyjmowany | Poważny | TC-03 | Otwarty"
+        },
+        "non_functional": {
+          "label": "Wyniki niefunkcjonalne",
+          "help": "Miary ze strategii, zmierzona wartość i czy osiągnięto cel.",
+          "columns": {
+            "measure": "Miara",
+            "measured": "Zmierzono",
+            "met": "Cel osiągnięty"
+          },
+          "example": "TS-0001: Czas odpowiedzi weryfikacji tożsamości (poniżej 10 s) | 6,2 s | Tak"
+        },
+        "exit_criteria_met": {
+          "label": "Kryteria wyjścia spełnione",
+          "help": "Zaznacz, gdy kryteria wyjścia strategii testów są spełnione."
+        },
+        "exit_criteria": {
+          "label": "Uwagi o kryteriach wyjścia",
+          "help": "Jak ten przebieg spełnia każde kryterium wyjścia strategii.",
+          "example": "Wszystkie konieczne przypadki zaliczone; jeden drobny defekt zaakceptowany przez Product Ownera."
+        },
+        "recommendation": {
+          "label": "Rekomendacja",
+          "help": "Czy funkcja może przejść do wydania. „Gotowa” nie jest możliwe, dopóki otwarty jest defekt krytyczny lub poważny."
+        },
+        "summary": {
+          "label": "Podsumowanie",
+          "help": "Co przetestowano, co znaleziono i co pozostało, dla Product Ownera.",
+          "example": "36 z 38 przypadków testowych zaliczonych. DEF-01 poprawiono w rc.2 i przetestowano ponownie; DEF-02 jest drobny i zaakceptowany."
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Walidacja QA dokumentuje jeden przebieg zatwierdzonej strategii testów funkcji: wynik każdego przypadku testowego, znalezione defekty i to, czy funkcja jest gotowa.",
+        "writer": "Pisze ją inżynier QA, gdy jedna z historyjek funkcji ma zatwierdzony raport z wdrożenia.",
+        "approver": "Zatwierdza ją Product Owner lub sponsor, według reguł domyślnych.",
+        "tips": "Zaimportuj wyniki automatycznych przypadków z raportu JUnit XML z Waszego CI. Zapisz defekt dla każdego niezaliczonego przypadku. Dla innego środowiska lub innej kompilacji rozpocznij nowy przebieg.",
+        "next": "Gdy przebieg zostanie zatwierdzony z rekomendacją „Gotowa”, funkcja może wejść do wydania."
+      },
+      "tools": {
+        "import": "Importuj JUnit XML",
+        "imported": "Wypełnione przypadki testowe: {{cases}}, na podstawie testów: {{tests}}.",
+        "importFailed": "Nie udało się odczytać tego pliku jako raportu JUnit XML.",
+        "unmatched": "Testy, które nie wymieniają żadnego przypadku testowego strategii: {{count}}",
+        "raiseIntro": "Niezaliczone przypadki testowe bez defektu:",
+        "raiseLabel": "Zapisz defekt",
+        "raise": "Zapisz defekt dla {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Akceptacja i wydanie",
+      "fields": {
+        "version": {
+          "label": "Nazwa lub wersja wydania",
+          "help": "Jak zespół i użytkownicy będą nazywać to wydanie.",
+          "example": "Mobilny onboarding 1.0"
+        },
+        "features": {
+          "label": "Funkcje w tym wydaniu",
+          "help": "Proponowane są tylko funkcje, których ostatnia walidacja QA jest zatwierdzona."
+        },
+        "acceptance": {
+          "label": "Akceptacja",
+          "help": "Jeden wiersz na funkcję: zaakceptowana lub nie, z uwagami. Funkcja niezaakceptowana musi opuścić wydanie. Gdy Product Owner zatwierdza wydanie, zapisuje się, kto zaakceptował.",
+          "columns": {
+            "feature": "Funkcja",
+            "accepted": "Zaakceptowana",
+            "notes": "Uwagi"
+          },
+          "example": "FE-0001 Weryfikacja tożsamości | Tak | Zaakceptowana na pokazie 12 stycznia"
+        },
+        "known_issues": {
+          "label": "Znane problemy",
+          "help": "Defekty zaakceptowane w walidacjach QA funkcji, każdy z obejściem dla użytkowników i pomocy technicznej.",
+          "columns": {
+            "defect": "Defekt",
+            "workaround": "Obejście"
+          },
+          "example": "QA-0001/DEF-02 Literówka na stronie wyniku | Niepotrzebne; poprawiono w 1.0.1"
+        },
+        "release_notes": {
+          "label": "Informacje o wydaniu",
+          "help": "Co się zmienia dla użytkowników, ich słowami.",
+          "example": "Teraz można otworzyć konto na telefonie, przesyłając dokument tożsamości."
+        },
+        "planned_at": {
+          "label": "Planowana data",
+          "help": "Dzień uruchomienia produkcyjnego."
+        },
+        "planned_window": {
+          "label": "Okno czasowe",
+          "help": "O jakiej porze tego dnia, ze strefą czasową.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Środowisko docelowe",
+          "help": "Dokąd trafia wydanie."
+        },
+        "deployment_steps": {
+          "label": "Plan wdrożenia produkcyjnego",
+          "help": "Kroki po kolei i kto wykonuje każdy z nich.",
+          "example": "1. Wstrzymać scalanie (Tom). 2. Wdrożyć tag 1.0.0 potokiem (Dana). 3. Szybki test (Quinn)."
+        },
+        "rollback": {
+          "label": "Plan wycofania",
+          "help": "Jak wrócić do poprzedniego stanu, jeśli wydanie się nie powiedzie, i kto o tym decyduje.",
+          "example": "Ponownie wdrożyć tag 0.9.4 potokiem; menedżer wydań decyduje w ciągu 30 minut."
+        },
+        "communication": {
+          "label": "Kogo poinformować",
+          "help": "Osoby, które muszą się dowiedzieć, jak i kiedy.",
+          "columns": {
+            "audience": "Odbiorcy",
+            "channel": "Kanał",
+            "when": "Kiedy"
+          },
+          "example": "Pracownicy oddziałów | E-mail | Dzień wcześniej"
+        },
+        "checklist": {
+          "label": "Lista kontrolna uruchomienia",
+          "help": "Zaznacz każdą pozycję firmowej listy kontrolnej uruchomienia lub wyjaśnij poniżej, dlaczego nie została wykonana."
+        },
+        "checklist_exceptions": {
+          "label": "Niewykonane pozycje listy kontrolnej",
+          "help": "Niezaznaczona pozycja wymaga podania powodu.",
+          "columns": {
+            "item": "Pozycja",
+            "reason": "Uzasadnienie"
+          },
+          "example": "Kopia zapasowa danych | W tym wydaniu dane się nie zmieniają"
+        },
+        "attachments": {
+          "label": "Załączniki",
+          "help": "Prześlij pliki lub dodaj linki do dokumentów w innych miejscach."
+        }
+      },
+      "guide": {
+        "purpose": "Wydanie grupuje gotowe funkcje, zapisuje ich akceptację i planuje uruchomienie wraz z drogą powrotu.",
+        "writer": "Pisze je menedżer wydań lub Product Owner.",
+        "approver": "Zatwierdzają je Product Owner i sponsor, według reguł domyślnych.",
+        "tips": "Wybieraj tylko funkcje z zatwierdzonymi przebiegami testów. Wymień każdy zaakceptowany defekt wraz z obejściem. Napisz plan wycofania przed planem wdrożenia.",
+        "next": "Po zatwierdzeniu wydania jego dokumenty trafiają do GitHub, a objęte nim elementy zostają oznaczone jako w nim wydane."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki",
+      "critical": "Krytyczny"
+    },
+    "benefit_type": {
+      "revenue": "Przychody",
+      "cost_saving": "Oszczędność kosztów",
+      "risk_compliance": "Ryzyko lub zgodność",
+      "customer_experience": "Doświadczenie klienta",
+      "employee_efficiency": "Efektywność pracowników",
+      "other": "Inne"
+    },
+    "priority": {
+      "1": "1 Krytyczny",
+      "2": "2 Wysoki",
+      "3": "3 Średni",
+      "4": "4 Niski"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Konieczne",
+      "should": "Ważne",
+      "could": "Opcjonalne"
+    },
+    "actor_kind": {
+      "internal": "Wewnętrzny",
+      "external": "Zewnętrzny"
+    },
+    "nfr_category": {
+      "performance": "Wydajność",
+      "security": "Bezpieczeństwo",
+      "privacy": "Prywatność",
+      "availability": "Niezawodność działania",
+      "accessibility": "Dostępność dla wszystkich",
+      "usability": "Użyteczność",
+      "other": "Inne"
+    },
+    "question_state": {
+      "open": "Otwarte",
+      "closed": "Zamknięte"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Szkic ekranu",
+      "mockup": "Makieta",
+      "prototype": "Prototyp",
+      "other": "Inne"
+    },
+    "screen_size": {
+      "phone": "Telefon",
+      "tablet": "Tablet",
+      "desktop": "Komputer"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 poziom AA",
+      "wcag22_aaa": "WCAG 2.2 poziom AAA",
+      "other": "Inny (podaj w uwagach)"
+    },
+    "interface_direction": {
+      "in": "Przychodzący (udostępniany)",
+      "out": "Wychodzący (wywoływany)"
+    },
+    "risk_impact": {
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki"
+    },
+    "task_kind": {
+      "development": "Programowanie",
+      "test": "Test",
+      "devops": "DevOps",
+      "documentation": "Dokumentacja"
+    },
+    "test_level": {
+      "unit": "Jednostkowe",
+      "integration": "Integracyjne",
+      "end_to_end": "End-to-end",
+      "performance": "Wydajność",
+      "security": "Bezpieczeństwo",
+      "accessibility": "Dostępność dla wszystkich",
+      "user_acceptance": "Akceptacja użytkownika"
+    },
+    "test_case_kind": {
+      "functional": "Funkcjonalny",
+      "negative": "Negatywny",
+      "edge": "Przypadek graniczny"
+    },
+    "test_result": {
+      "passed": "Zaliczony",
+      "failed": "Niezaliczony",
+      "blocked": "Zablokowany",
+      "not_run": "Niewykonany"
+    },
+    "defect_severity": {
+      "critical": "Krytyczny",
+      "major": "Poważny",
+      "minor": "Drobny"
+    },
+    "defect_status": {
+      "open": "Otwarte",
+      "fixed": "Naprawiony",
+      "accepted": "Zaakceptowana"
+    },
+    "qa_recommendation": {
+      "ready": "Gotowa",
+      "ready_with_known_issues": "Gotowa, ze znanymi problemami",
+      "not_ready": "Niegotowa"
+    }
+  },
+  "lists": {
+    "title": "Listy firmy",
+    "intro": "Listy używane w Waszych formularzach. Zmiany dotyczą szkiców; wersje wysłane i zatwierdzone zachowują listę, z którą powstały.",
+    "strategic_goals": {
+      "name": "Cele strategiczne",
+      "help": "Epiki są powiązane z co najmniej jednym z tych celów.",
+      "empty": "Nie ma jeszcze celów. Dodaj cele firmy."
+    },
+    "definition_of_ready": {
+      "name": "Definicja gotowości (DoR)",
+      "help": "Lista kontrolna, którą historyjka użytkownika musi przejść przed rozpoczęciem pracy.",
+      "clear_user_benefit": "Historyjka ma jasno określonego użytkownika i korzyść",
+      "testable_criteria": "Kryteria akceptacji można przetestować",
+      "dependencies_known": "Zależności są znane",
+      "design_ready": "Projekt jest dołączony lub niepotrzebny",
+      "estimated": "Zespół ją oszacował",
+      "fits_sprint": "Mieści się w jednym sprincie"
+    },
+    "entry": "Pozycja",
+    "add": "Dodaj pozycję",
+    "remove": "Usuń",
+    "moveUp": "Przenieś w górę",
+    "saved": "Zapisano listę.",
+    "definition_of_done": {
+      "name": "Definicja ukończenia (DoD)",
+      "help": "Co musi spełniać praca nad historyjką, aby była ukończona. W planach rozwoju zaznacza się pozycje tej listy.",
+      "code_reviewed": "Kod sprawdzony przez innego programistę",
+      "unit_tests_pass": "Testy jednostkowe napisane i zaliczone",
+      "acceptance_met": "Kryteria akceptacji spełnione",
+      "docs_updated": "Dokumentacja zaktualizowana",
+      "deployed_test": "Wdrożono w środowisku testowym"
+    },
+    "environments": {
+      "name": "Środowiska",
+      "help": "Gdzie praca jest wdrażana, aż do produkcji. Plany rozwoju, przebiegi testów i wydania korzystają z tej listy.",
+      "dev": "Programowanie",
+      "test": "Test",
+      "staging": "Staging",
+      "production": "Produkcja"
+    },
+    "branchPattern": {
+      "name": "Wzór nazwy gałęzi",
+      "help": "Plany rozwoju ostrzegają, gdy nazwa gałęzi nie jest zgodna z tym wzorem. Wpisz {code} w miejscu kodu historyjki i * w miejscu słów pisanych małymi literami i połączonych łącznikami.",
+      "label": "Wzór",
+      "example": "Przykład: {{example}}",
+      "invalid": "Użyj liter, cyfr, / _ . - oraz części {code} i *, najwyżej 100 znaków."
+    },
+    "go_live_checklist": {
+      "name": "Lista kontrolna uruchomienia",
+      "help": "Co musi być zrobione przed uruchomieniem wydania. W formularzach wydań zaznacza się pozycje tej listy.",
+      "notes_ready": "Informacje o wydaniu napisane i sprawdzone",
+      "rollback_tested": "Plan wycofania przećwiczony",
+      "backup_done": "Kopia zapasowa danych wykonana",
+      "monitoring_ready": "Monitorowanie i alarmy gotowe",
+      "support_informed": "Zespół pomocy technicznej poinformowany"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Tego pola nie ma w formularzu.",
+    "WRONG_TYPE": "Ta wartość ma nieprawidłowy format.",
+    "TOO_LONG": "Tekst jest za długi.",
+    "TOO_MANY": "Jest za dużo pozycji.",
+    "NOT_A_CHOICE": "Wybierz jedną z opcji.",
+    "NOT_A_MEMBER": "Wybierz członka projektu.",
+    "NOT_A_DATE": "Wpisz prawdziwą datę.",
+    "OUT_OF_RANGE": "Ta liczba jest poza dozwolonym zakresem.",
+    "NOT_A_WHOLE_NUMBER": "Wpisz liczbę całkowitą.",
+    "NOT_LINKABLE": "Wybierz element projektu.",
+    "NOT_A_LINK": "Wpisz adres internetowy zaczynający się od https://",
+    "ROLE_CANNOT_OWN": "Role tej osoby nie pozwalają jej być właścicielem tego rodzaju elementu."
+  },
+  "items": {
+    "title": "Elementy",
+    "none": "Nie ma jeszcze elementów.",
+    "titleField": "Tytuł",
+    "titleHint": "Tylko to jest potrzebne, aby zapisać pierwszy szkic",
+    "create": "Utwórz",
+    "code": "ID",
+    "stage": "Rodzaj",
+    "status": "Status",
+    "owner": "Właściciel",
+    "updated": "Ostatnia zmiana",
+    "back": "Wróć do projektu",
+    "header": {
+      "title": "Tytuł",
+      "owner": "Właściciel",
+      "contributors": "Współautorzy",
+      "contributorsHint": "Osoby, które mogą edytować szkic",
+      "contentLanguage": "Język treści",
+      "tags": "Etykiety",
+      "tagsHint": "Naciśnij Enter po każdej etykiecie",
+      "version": "Wersja {{number}}"
+    },
+    "save": "Zapisz szkic",
+    "saved": "Zapisano szkic.",
+    "readOnly": "Możesz przeczytać ten element, ale nie możesz go zmienić.",
+    "required": "Wymagane do wysłania",
+    "addRow": "Dodaj wiersz",
+    "removeRow": "Usuń wiersz",
+    "addEntry": "Dodaj",
+    "linkLabel": "Etykieta",
+    "linkUrl": "Link",
+    "choose": "Brak",
+    "yes": "Tak",
+    "no": "Nie",
+    "statuses": {
+      "not_started": "Nierozpoczęte",
+      "draft": "Szkic",
+      "in_review": "W recenzji",
+      "changes_requested": "Poproszono o zmiany",
+      "approved": "Zatwierdzone",
+      "rejected": "Odrzucone",
+      "superseded": "Zastąpione"
+    },
+    "stages": {
+      "business_request": "Potrzeba biznesowa",
+      "epic": "Epik",
+      "feature": "Funkcja",
+      "functional_spec": "Specyfikacja funkcjonalna",
+      "user_story": "Historyjka użytkownika",
+      "ux_ui_design": "Projekt UX/UI",
+      "technical_spec": "Specyfikacja techniczna",
+      "development_preparation": "Gotowość do rozwoju",
+      "test_strategy": "Strategia testów i przypadki testowe",
+      "implementation": "Wdrożenie",
+      "qa_validation": "Walidacja QA",
+      "acceptance_release": "Akceptacja i wydanie"
+    },
+    "autosave": {
+      "saving": "Zapisywanie…",
+      "saved": "Zapisano o {{time}}",
+      "failed": "Nie udało się zapisać. Ponowna próba za kilka sekund…",
+      "unsaved": "Jeszcze nie zapisano"
+    },
+    "conflict": "{{name}}: szkic zapisany o {{time}}. Wczytaj ponownie, aby zobaczyć zmiany; to, co zostało od tej pory wpisane u Ciebie, nie jest zapisane.",
+    "conflictSomeone": "Ktoś inny zapisał ten szkic o {{time}}. Wczytaj ponownie, aby zobaczyć zmiany; to, co zostało od tej pory wpisane u Ciebie, nie jest zapisane.",
+    "upload": "Prześlij plik",
+    "uploading": "Przesyłanie {{name}}…",
+    "uploadHint": "Do 25 MB. Pliki są skanowane pod kątem złośliwego oprogramowania, zanim ktokolwiek będzie mógł je otworzyć.",
+    "open": "Otwórz",
+    "scan": {
+      "pending": "Skanowanie pod kątem złośliwego oprogramowania",
+      "clean": "Przeskanowano",
+      "malicious": "Zablokowano: znaleziono złośliwe oprogramowanie",
+      "failed": "Nie udało się przeskanować"
+    },
+    "check": {
+      "run": "Sprawdź",
+      "hint": "Uruchom kontrole wykonywane przy wysyłaniu",
+      "running": "Sprawdzanie…",
+      "passed": "Nie znaleziono problemów. Element jest gotowy do wysłania.",
+      "errors": "Do poprawienia przed wysłaniem: {{count}}",
+      "warnings": "Do rozważenia: {{count}} (nie blokuje wysłania)",
+      "close": "Zamknij",
+      "stale": "Szkic zmienił się od czasu tej kontroli. Sprawdź ponownie, aby zaktualizować listę.",
+      "failed": "Nie udało się uruchomić kontroli. Spróbuj ponownie.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Komentarz (opcjonalnie)",
+      "reason": "Powód",
+      "submit": {
+        "button": "Wyślij",
+        "title": "Wyślij do recenzji",
+        "text": "Najpierw uruchamiane są kontrole. Po wysłaniu wersja jest zablokowana na czas recenzji.",
+        "confirm": "Wyślij",
+        "anyway": "Wyślij mimo to"
+      },
+      "withdraw": {
+        "button": "Wycofaj",
+        "title": "Wycofaj z recenzji",
+        "text": "Wersja ponownie staje się szkicem, aby można było ją zmienić. Wyślij ją ponownie, gdy będzie gotowa.",
+        "confirm": "Wycofaj"
+      },
+      "reopen": {
+        "button": "Otwórz ponownie",
+        "title": "Otwórz element ponownie",
+        "text": "Nowy szkic zaczyna się od zatwierdzonej wersji. Zatwierdzona wersja obowiązuje do czasu zatwierdzenia nowej.",
+        "confirm": "Otwórz ponownie"
+      },
+      "block": {
+        "button": "Oznacz jako zablokowany",
+        "title": "Oznacz jako zablokowany",
+        "text": "Napisz, co blokuje ten element, aby widzieli to wszyscy w projekcie.",
+        "confirm": "Oznacz jako zablokowany"
+      },
+      "approve": {
+        "button": "Zatwierdź",
+        "title": "Zatwierdź tę wersję",
+        "text": "Twoje zatwierdzenie zostanie zapisane przy tej wersji. Element jest zatwierdzony, gdy każdy krok ma wystarczającą liczbę zatwierdzeń.",
+        "confirm": "Zatwierdź"
+      },
+      "request_changes": {
+        "button": "Poproś o zmiany",
+        "title": "Poproś o zmiany",
+        "text": "Element wraca do autorów. Napisz, co trzeba zmienić; po następnym wysłaniu wszystkie kroki sprawdzają go ponownie.",
+        "confirm": "Poproś o zmiany"
+      },
+      "reject": {
+        "button": "Odrzuć",
+        "title": "Odrzuć ten element",
+        "text": "Odrzucenie jest ostateczne: elementu nie można wysłać ponownie. Napisz dlaczego.",
+        "confirm": "Odrzuć"
+      }
+    },
+    "blocked": {
+      "flag": "Zablokowany",
+      "reason": "Zablokowany: {{reason}}",
+      "clear": "Usuń blokadę"
+    },
+    "versions": {
+      "title": "Wersje",
+      "compare": "Porównaj wersje",
+      "compareTitle": "Porównaj wersje",
+      "back": "Wróć do elementu",
+      "from": "Starsza wersja",
+      "to": "Nowsza wersja",
+      "onlyChanged": "Tylko zmienione pola",
+      "changed": "Zmieniono",
+      "changedCount": "Zmienione pola: {{count}}"
+    },
+    "history": {
+      "title": "Historia",
+      "none": "Nie ma jeszcze zmian statusu.",
+      "someone": "Ktoś",
+      "submitted": "{{name}}: wysłano wersję {{number}}",
+      "withdrawn": "{{name}}: wycofano wersję {{number}} z recenzji",
+      "approved": "{{name}}: zatwierdzono wersję {{number}}",
+      "changes_requested": "{{name}}: poproszono o zmiany w wersji {{number}}",
+      "rejected": "{{name}}: odrzucono wersję {{number}}",
+      "reopened": "{{name}}: ponownie otwarto element jako wersję {{number}}",
+      "superseded": "Nowsza zatwierdzona wersja zastąpiła wersję {{number}}",
+      "blocked": "{{name}}: oznaczono element jako zablokowany",
+      "unblocked": "{{name}}: usunięto blokadę"
+    },
+    "newMenu": "Nowy element",
+    "newStage": {
+      "business_request": "Nowa potrzeba biznesowa",
+      "epic": "Nowy epik",
+      "feature": "Nowa funkcja",
+      "functional_spec": "Nowa specyfikacja funkcjonalna",
+      "user_story": "Nowa historyjka użytkownika",
+      "ux_ui_design": "Nowy projekt UX/UI",
+      "technical_spec": "Nowa specyfikacja techniczna",
+      "development_preparation": "Nowy plan rozwoju",
+      "test_strategy": "Nowa strategia testów",
+      "implementation": "Nowy raport z wdrożenia",
+      "qa_validation": "Nowa walidacja QA",
+      "acceptance_release": "Nowe wydanie"
+    },
+    "start": {
+      "label": "Zacznij od tego elementu",
+      "epic": "Nowy epik z tej potrzeby",
+      "feature": "Nowa funkcja z tego epiku",
+      "functional_spec": "Nowa specyfikacja dla tej funkcji",
+      "user_story": "Nowa historyjka użytkownika dla tej funkcji",
+      "ux_ui_design": "Nowy projekt UX/UI dla tej funkcji",
+      "technical_spec": "Nowa specyfikacja techniczna dla tej funkcji",
+      "development_preparation": "Nowy plan rozwoju dla tej historyjki",
+      "test_strategy": "Nowa strategia testów dla tej funkcji",
+      "implementation": "Nowy raport z wdrożenia dla tego planu",
+      "qa_validation": "Nowy przebieg testów dla tej strategii"
+    },
+    "derived": {
+      "gone": "(już niedostępne)",
+      "other": "Lub wpisz inną wartość",
+      "others": "Inne, spoza listy",
+      "none": {
+        "epic_capabilities": "Najpierw wybierz zatwierdzony epik nadrzędny, aby zobaczyć jego możliwości.",
+        "spec_requirements": "Żadna zatwierdzona specyfikacja nie obejmuje jeszcze funkcji nadrzędnej.",
+        "spec_use_cases": "Żadna zatwierdzona specyfikacja funkcji nadrzędnej nie ma jeszcze przypadków użycia.",
+        "spec_actors": "Żadna zatwierdzona specyfikacja nie obejmuje jeszcze funkcji nadrzędnej.",
+        "spec_rules": "Żadna zatwierdzona specyfikacja nie obejmuje jeszcze funkcji nadrzędnej.",
+        "feature_stories": "Najpierw wybierz zatwierdzoną funkcję, aby zobaczyć jej zatwierdzone historyjki użytkownika."
+      }
+    },
+    "statement": "Jako {{persona}} chcę {{need}}, aby {{benefit}}.",
+    "statementEmpty": "Wypełnij „Jako”, „Chcę” i „Aby”, aby zobaczyć historyjkę.",
+    "linkCheck": {
+      "column": "Sprawdzanie linku",
+      "check": "Sprawdź link",
+      "checking": "Sprawdzanie…",
+      "ok": "Odpowiedział",
+      "reasons": {
+        "NOT_HTTPS": "To nie jest link https",
+        "PRIVATE_ADDRESS": "To nie jest publiczny adres",
+        "NOT_FOUND": "Nie znaleziono adresu",
+        "TIMEOUT": "Brak odpowiedzi w ciągu 5 sekund",
+        "NO_ANSWER": "Brak odpowiedzi",
+        "HTTP": "Odpowiedź z błędem {{status}}"
+      }
+    },
+    "releasedIn": "Wydano w"
+  },
+  "checks": {
+    "required": "Wymagane: wypełnij przed wysłaniem.",
+    "business_request": {
+      "problem_too_short": "Opisz problem w co najmniej 50 znakach, aby recenzenci zrozumieli go bez załączników.",
+      "business_owner_inactive": "Właściciel biznesowy nie jest już aktywnym członkiem projektu. Wybierz inną osobę.",
+      "no_measurable_outcome": "Nie ma miary sukcesu, a oczekiwany wynik nie zawiera liczby. Recenzenci mogą zapytać, jak będzie mierzony sukces.",
+      "date_soon": "Do oczekiwanej daty zostało mniej niż 30 dni."
+    },
+    "epic": {
+      "source_not_approved": "Każda źródłowa potrzeba biznesowa musi być zatwierdzona.",
+      "sponsor_is_owner": "Sponsor jest właścicielem tego epiku. Domyślnie to sponsor zatwierdza epik, więc zatwierdzałby własną pracę.",
+      "measure_without_date": "Miara sukcesu nie ma daty.",
+      "too_many_capabilities": "Więcej niż 10 możliwości. Często oznacza to, że epik należy podzielić."
+    },
+    "feature": {
+      "parent_not_approved": "Epik nadrzędny musi być zatwierdzony.",
+      "blocking_question_open": "Pytanie blokujące jest nadal otwarte. Najpierw odpowiedz na nie lub je zamknij.",
+      "no_business_analyst": "Nie wskazano analityka biznesowego. Ktoś musi napisać specyfikację.",
+      "size_xl": "Funkcja ma rozmiar XL. Często oznacza to, że należy ją podzielić."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Każda objęta funkcja musi być zatwierdzona.",
+      "unknown_actor": "Uprawnienie wymienia aktora, którego nie ma w tabeli Aktorzy.",
+      "blocking_question_open": "Pytanie blokujące jest nadal otwarte. Najpierw odpowiedz na nie lub je zamknij.",
+      "personal_data_no_privacy": "Są dane osobowe, ale nie ma wymagania dotyczącego prywatności. Recenzenci mogą o to zapytać.",
+      "requirement_without_source": "Wymaganie nie ma źródła.",
+      "use_case_unknown_actor": "Przypadek użycia wymienia aktora, którego nie ma w tabeli Aktorzy.",
+      "use_case_incomplete": "W przypadku użycia brakuje celu, aktora, kroków lub rezultatu."
+    },
+    "user_story": {
+      "parent_not_approved": "Funkcja nadrzędna musi być zatwierdzona.",
+      "requirement_not_in_spec": "Wymagania nie ma już w żadnej zatwierdzonej specyfikacji funkcji nadrzędnej. Wybierz ponownie.",
+      "criterion_incomplete": "Kryterium akceptacji zawiera część z Mając, Gdy i Wtedy, ale nie wszystkie trzy.",
+      "not_ready": "Nie wszystkie pozycje definicji gotowości są zaznaczone.",
+      "too_many_criteria": "Więcej niż 8 kryteriów akceptacji. Często oznacza to, że historyjkę należy podzielić.",
+      "points_13": "13 punktów to dużo jak na jedną historyjkę. Rozważ jej podział.",
+      "use_case_not_in_spec": "Przypadku użycia nie ma już w żadnej zatwierdzonej specyfikacji funkcji nadrzędnej. Wybierz ponownie."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "Funkcja musi być zatwierdzona.",
+      "story_not_in_feature": "Objęta historyjka nie jest zatwierdzoną historyjką użytkownika tej funkcji.",
+      "story_without_screen": "Objęta historyjka nie ma ekranu. Przypisz każdej historyjce co najmniej jeden ekran.",
+      "screen_story_not_covered": "Ekran pokazuje historyjkę, której nie ma wśród objętych historyjek użytkownika.",
+      "link_not_https": "Link do projektu nie zaczyna się od https://.",
+      "link_unreachable": "Link do projektu nie odpowiedział przy ostatnim sprawdzeniu. Upewnij się, że jest udostępniony recenzentom.",
+      "screen_without_story": "Ekran nie pokazuje żadnej historyjki."
+    },
+    "technical_spec": {
+      "feature_not_approved": "Funkcja musi być zatwierdzona.",
+      "spec_not_approved": "Funkcja nie ma jeszcze zatwierdzonej specyfikacji funkcjonalnej, więc nie ma wymagań do objęcia.",
+      "requirement_without_component": "Żaden komponent nie obejmuje wymagania funkcjonalnego. Przypisz każdemu wymaganiu co najmniej jeden komponent.",
+      "requirement_not_in_spec": "Komponent obejmuje wymaganie, którego nie ma już w zatwierdzonej specyfikacji funkcjonalnej.",
+      "high_risk_no_mitigation": "Ryzyko o wysokim wpływie nie ma działania zaradczego.",
+      "blocking_question_open": "Pytanie blokujące jest nadal otwarte. Najpierw odpowiedz na nie lub je zamknij.",
+      "security_too_short": "Sekcja o bezpieczeństwie ma mniej niż 20 słów. Recenzenci mogą poprosić o więcej.",
+      "interface_without_owner": "Interfejs nie ma właściciela."
+    },
+    "development_preparation": {
+      "story_not_approved": "Historyjka użytkownika musi być zatwierdzona.",
+      "tech_spec_not_approved": "Funkcja tej historyjki nie ma jeszcze zatwierdzonej specyfikacji technicznej, więc nie ma komponentów, dla których można planować.",
+      "task_estimate": "Zadanie nie ma oszacowania lub przekracza ono 40 godzin. Podziel duże zadania.",
+      "component_not_in_spec": "Zadanie dotyczy komponentu, którego nie ma już w zatwierdzonej specyfikacji technicznej.",
+      "done_unexplained": "Pozycja definicji ukończenia nie jest ani zaznaczona, ani uzasadniona.",
+      "blocking_question_open": "Pytanie blokujące jest nadal otwarte. Najpierw odpowiedz na nie lub je zamknij.",
+      "component_without_task": "Komponent specyfikacji technicznej nie ma zadania.",
+      "branch_pattern": "Nazwa gałęzi nie jest zgodna z wzorem firmy."
+    },
+    "test_strategy": {
+      "feature_not_approved": "Funkcja musi być zatwierdzona.",
+      "no_approved_story": "Funkcja nie ma jeszcze zatwierdzonej historyjki użytkownika z kryteriami akceptacji, więc nie ma czego testować.",
+      "criterion_without_case": "Kryterium akceptacji zatwierdzonej historyjki nie ma przypadku testowego.",
+      "criterion_not_offered": "Przypadek testowy wskazuje kryterium, którego nie ma już w zatwierdzonych historyjkach.",
+      "criterion_other_story": "Przypadek testowy wskazuje kryterium innej historyjki niż jego własna.",
+      "case_incomplete": "Przypadek testowy nie ma kroków lub oczekiwanego wyniku.",
+      "few_negative_cases": "Negatywne przypadki testowe obejmują mniej niż połowę historyjek.",
+      "target_untested": "Cel wydajności specyfikacji technicznej nie ma testu niefunkcjonalnego."
+    },
+    "implementation": {
+      "plan_not_approved": "Plan rozwoju musi być zatwierdzony.",
+      "no_merged_pull_request": "Na liście nie ma jeszcze scalonego pull requesta.",
+      "pull_request_unlinked": "Pull request nie jest już powiązany z historyjką, planem ani raportem.",
+      "task_not_done": "Zadanie planu nie jest ani ukończone na tablicy, ani wyjaśnione.",
+      "task_reason_missing": "Nieukończone zadanie wymaga podania powodu.",
+      "done_unexplained": "Pozycja definicji ukończenia nie jest ani zaznaczona, ani uzasadniona.",
+      "component_not_in_spec": "Odstępstwo wymienia komponent, którego nie ma już w zatwierdzonej specyfikacji technicznej.",
+      "deviation_without_component": "Odstępstwo od specyfikacji technicznej nie wymienia komponentu.",
+      "ci_not_passed": "CI scalonego pull requesta z listy zakończyło się błędem, nadal trwa lub jest nieznane."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "Strategia testów musi być zatwierdzona.",
+      "case_missing": "Przypadek testowy strategii nie ma wiersza w wynikach.",
+      "result_missing": "Przypadek testowy nie ma wyniku.",
+      "case_not_in_strategy": "Wynik wymienia przypadek testowy, którego nie ma już w zatwierdzonej strategii.",
+      "failed_without_defect": "Niezaliczony przypadek testowy nie ma defektu.",
+      "defect_incomplete": "Defekt wymaga tytułu, ważności i statusu.",
+      "ready_with_open_defect": "Rekomendacja to „Gotowa”, mimo że otwarty jest defekt krytyczny lub poważny.",
+      "measure_missing": "Miara niefunkcjonalna strategii nie ma wyniku.",
+      "many_not_run": "Nie wykonano ponad 10% przypadków testowych.",
+      "target_missed": "Nie osiągnięto celu niefunkcjonalnego."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Ostatnia walidacja QA wybranej funkcji nie jest już zatwierdzona.",
+      "acceptance_missing": "Funkcja w wydaniu nie ma wiersza akceptacji.",
+      "feature_not_accepted": "Funkcja jest oznaczona jako niezaakceptowana, ale nadal jest w wydaniu.",
+      "feature_open_defect": "Funkcja w wydaniu ma otwarty defekt krytyczny lub poważny.",
+      "workaround_missing": "Znany problem wymaga defektu i obejścia.",
+      "checklist_unexplained": "Pozycja listy kontrolnej uruchomienia nie jest ani zaznaczona, ani wyjaśniona.",
+      "accepted_defect_not_listed": "Zaakceptowanego defektu funkcji nie ma wśród znanych problemów.",
+      "story_without_implementation": "Zatwierdzona historyjka jednej z funkcji wydania nie ma zatwierdzonego raportu z wdrożenia.",
+      "planned_soon": "Planowana data przypada dzisiaj lub już minęła."
+    }
+  },
+  "comments": {
+    "count": "Komentarze: {{count}}, otwarte: {{open}}",
+    "add": "Skomentuj",
+    "addItem": "Skomentuj cały element",
+    "itemTitle": "Komentarze do całego elementu",
+    "none": "Nie ma jeszcze komentarzy.",
+    "reply": "Odpowiedz",
+    "resolve": "Rozwiąż",
+    "reopen": "Otwórz ponownie",
+    "resolvedBy": "Rozwiązane przez: {{name}}",
+    "hide": "Ukryj komentarze",
+    "label": "Twój komentarz",
+    "replyLabel": "Twoja odpowiedź",
+    "post": "Opublikuj",
+    "mentionHint": "Wpisz @ i imię lub nazwisko, aby wspomnieć współpracownika; otrzyma powiadomienie.",
+    "mentionList": "Osoby, o których możesz wspomnieć",
+    "failed": "Nie udało się opublikować komentarza. Tekst został zachowany; spróbuj ponownie."
+  },
+  "notifications": {
+    "title": "Powiadomienia",
+    "open": "Nieprzeczytane powiadomienia: {{count}}",
+    "readAll": "Oznacz wszystkie jako przeczytane",
+    "none": "Nic nowego.",
+    "mention": "{{name}} wspomina o Tobie w {{code}}",
+    "review_requested": "{{name}} prosi Cię o zatwierdzenie {{code}}",
+    "review_invited": "{{name}} zaprasza Cię do recenzji {{code}}",
+    "review_reminder": "Przypomnienie: {{code}} czeka na Twoje zatwierdzenie",
+    "item_approved": "{{name}}: zatwierdzono {{code}}",
+    "item_changes_requested": "{{name}}: poproszono o zmiany w {{code}}",
+    "item_rejected": "{{name}}: odrzucono {{code}}",
+    "settingsLink": "Ustawienia e-mail",
+    "unread": "nieprzeczytane",
+    "ado_edit": "{{code}}: zmiana w {{tool}}",
+    "requirement_uncovered": "{{code}}: brakuje nowego wymagania",
+    "criterion_changed": "{{code}}: przypadki testowe do sprawdzenia",
+    "tool_approval_needed": "{{tool}} wymaga nowej autoryzacji"
+  },
+  "approvals": {
+    "askedTitle": "Kogo poproszono o zatwierdzenie",
+    "wouldAskTitle": "Kto zostanie poproszony o zatwierdzenie",
+    "blocked": "Tego elementu nie można jeszcze wysłać: nikt nie może go zatwierdzić.",
+    "needed": "Potrzebne zatwierdzenia: {{count}}",
+    "after": "po poprzednim kroku",
+    "parallel": "równocześnie z poprzednim krokiem",
+    "standIn": "zastępstwo",
+    "nobody": "Jeszcze nikt",
+    "namedPerson": "Wskazana osoba",
+    "ownWork": "Nikt nie zatwierdza własnej pracy: właściciel elementu i wszyscy, którzy edytowali tę wersję, nigdy nie są proszeni.",
+    "ask": "Poproś {{names}} o dodanie właściwej osoby do projektu.",
+    "askAdmin": "Poproś administratora firmy o dodanie właściwej osoby do projektu.",
+    "gapsTitle": "Niektórych elementów tego projektu nie można jeszcze zatwierdzić",
+    "gapsHint": "Administrator projektu może dodać osoby z tymi rolami; administrator firmy może zmienić reguły zatwierdzania.",
+    "problems": {
+      "NOBODY": "Nikt w tym projekcie nie ma roli {{role}}.",
+      "NOBODYPerson": "Osoby wskazanej w regułach zatwierdzania nie ma w tym projekcie.",
+      "ONLY_AUTHORS": "Wszyscy z rolą {{role}} w tym projekcie pisali lub edytowali tę wersję, a nie ma dostępnego zastępstwa.",
+      "ONLY_AUTHORSPerson": "Osoba wskazana w regułach zatwierdzania pisała lub edytowała tę wersję.",
+      "NOT_ENOUGH": "Potrzebne zatwierdzenia od roli {{role}}: {{needed}}, ale liczba osób, które mogą ich udzielić, to {{found}}.",
+      "NOT_ENOUGHPerson": "Potrzebne zatwierdzenia: {{needed}}, ale liczba osób, które mogą ich udzielić, to {{found}}."
+    }
+  },
+  "rulesEditor": {
+    "title": "Reguły zatwierdzania",
+    "intro": "Kto musi zatwierdzić każdy rodzaj elementu, zanim będzie uznany za zatwierdzony. Twoje zmiany są zapisywane jako szkic i obowiązują od następnego wysłania po ich opublikowaniu. Elementy będące już w recenzji zachowują reguły, z którymi je wysłano.",
+    "inForce": "Obowiązujące reguły: wersja {{version}}",
+    "draftBanner": "Masz nieopublikowane zmiany (szkic wersji {{version}}). Zaczną obowiązywać dopiero po opublikowaniu.",
+    "publishNote": "Co się zmieniło i dlaczego",
+    "publishHint": "Widoczne w historii, na przykład „Sponsorzy zatwierdzają też funkcje”.",
+    "publish": "Opublikuj",
+    "discard": "Odrzuć zmiany",
+    "published": "Wersja {{version}} obowiązuje od teraz.",
+    "discarded": "Odrzucono nieopublikowane zmiany.",
+    "saved": "Zapisano w szkicu. Opublikuj, aby zaczęło obowiązywać.",
+    "resetDone": "{{stage}}: w szkicu przywrócono ustawienia domyślne. Opublikuj, aby zaczęło obowiązywać.",
+    "stage": "Etap",
+    "rule": "Reguła",
+    "showing": "Wyświetlany jest szkic",
+    "default": "Domyślne",
+    "customised": "Dostosowane",
+    "edit": "Edytuj",
+    "reset": "Przywróć domyślne",
+    "locked": {
+      "title": "Stałe reguły",
+      "hint": "Wbudowane w platformę dla każdej firmy. Nie można ich wyłączyć.",
+      "ownWork": "Nikt nie zatwierdza własnej pracy: właściciel elementu i wszyscy, którzy edytowali recenzowaną wersję, nigdy nie są proszeni i nie wliczają się do potrzebnej liczby.",
+      "oneApprover": "Każdy etap potrzebuje co najmniej jednej osoby zatwierdzającej, a każdy krok prosi co najmniej jedną osobę."
+    },
+    "editor": {
+      "title": "Edytuj: {{stage}}",
+      "step": "Krok {{n}}",
+      "kind": "Kto",
+      "kindRole": "Rola",
+      "kindPerson": "Wskazana osoba",
+      "role": "Rola",
+      "person": "Osoba",
+      "howMany": "Ile osób",
+      "atLeast": "Co najmniej określona liczba z nich",
+      "everyone": "Wszyscy z tą rolą",
+      "count": "Liczba zatwierdzeń",
+      "order": "Kolejność",
+      "parallel": "Równocześnie z poprzednim krokiem",
+      "after": "Po zatwierdzeniu poprzedniego kroku",
+      "standIn": "Zastępstwo, jeśli to oni napisali element",
+      "standInNone": "Brak",
+      "standInRole": "Rola: {{role}}",
+      "moveUp": "Przenieś krok w górę",
+      "moveDown": "Przenieś krok w dół",
+      "remove": "Usuń krok",
+      "addStep": "Dodaj krok",
+      "reasonToReject": "Odrzucenie wymaga podania powodu",
+      "reasonForChanges": "Prośba o zmiany wymaga podania powodu",
+      "reasonToApprove": "Zatwierdzenie wymaga podania powodu",
+      "reviewDays": "Dni robocze na recenzję przed przypomnieniem",
+      "preview": "Prostymi słowami",
+      "save": "Zapisz w szkicu",
+      "needOne": "Każdy etap potrzebuje co najmniej jednego kroku."
+    },
+    "try": {
+      "title": "Wypróbuj",
+      "hint": "Wybierz projekt i autora, aby przed publikacją zobaczyć, kto zostałby poproszony i w jakiej kolejności.",
+      "project": "Projekt",
+      "author": "Autor",
+      "rules": "Reguły",
+      "rulesDraft": "Szkic",
+      "rulesPublished": "Obowiązujące reguły",
+      "run": "Wypróbuj",
+      "result": "Wersja {{version}} w projekcie {{project}}, autor: {{author}}",
+      "standIn": "zastępstwo",
+      "first": "Najpierw",
+      "parallel": "Równocześnie",
+      "after": "Potem",
+      "ok": "Można zatwierdzić",
+      "cannot": "Nie można zatwierdzić w tym projekcie"
+    },
+    "history": {
+      "title": "Historia",
+      "version": "Wersja {{version}}",
+      "by": "Opublikowano {{date}}, {{name}}",
+      "byUnknown": "Opublikowano {{date}}",
+      "changed": "Zmieniono: {{stages}}",
+      "first": "Pierwsza wersja"
+    },
+    "sentence": {
+      "first": "{{stage}}: zatwierdza {{who}}.",
+      "parallel": "Równocześnie: {{who}}.",
+      "after": "Potem: {{who}}.",
+      "standIn": "Jeśli to oni są autorami, zamiast nich zatwierdza {{standIn}}.",
+      "count": "{{count}} os. z rolą {{role}}",
+      "everyone": "wszyscy z rolą {{role}}",
+      "someone": "osoba, która odeszła z firmy",
+      "none": "{{stage}}: brak osoby zatwierdzającej."
+    },
+    "missing": "Nowe",
+    "missingBanner": "Nowe etapy nie mają jeszcze reguł zatwierdzania: {{stages}}. Rozpocznij edycję, a otrzymają w szkicu reguły domyślne. Potem opublikuj szkic, aby ich używać.",
+    "startDraft": "Rozpocznij edycję"
+  },
+  "reviews": {
+    "title": "Recenzje",
+    "yourTurn": "Potrzebna jest Twoja decyzja.",
+    "dueBy": "Termin: {{date}}",
+    "overdue": "Po terminie od {{date}}",
+    "round": "Wersja {{version}}, wysłanie {{round}}, reguły zatwierdzania w wersji {{rules}}",
+    "step": "Krok {{n}}",
+    "progress": "Zatwierdzenia: {{approved}} z {{needed}}",
+    "statuses": {
+      "waiting": "Czeka na poprzedni krok",
+      "pending": "Poproszono",
+      "approved": "Zatwierdzone",
+      "changes_requested": "Poproszono o zmiany",
+      "rejected": "Odrzucone",
+      "not_needed": "Niepotrzebne",
+      "cancelled": "Wycofano"
+    },
+    "reviewersTitle": "Zaproszeni recenzenci",
+    "reviewersHint": "Współpracownicy, których właściciel poprosił o opinię. Komentują, ale nie zatwierdzają.",
+    "noReviewers": "Nikogo nie zaproszono.",
+    "invitedBy": "zaprasza: {{name}}",
+    "invite": "Zaproś recenzenta",
+    "inviteButton": "Zaproś",
+    "mineTitle": "Czeka na moją recenzję",
+    "asApprover": "do zatwierdzenia",
+    "asReviewer": "do skomentowania"
+  },
+  "emailSettings": {
+    "title": "Powiadomienia e-mail",
+    "intro": "Wybierz, które powiadomienia firmy {{company}} mają przychodzić także e-mailem. Zawsze widzisz je w menu Powiadomienia.",
+    "saved": "Zapisano.",
+    "kinds": {
+      "review_requested": "Ktoś prosi Cię o zatwierdzenie elementu",
+      "review_reminder": "Przypomnienie, gdy recenzja jest po terminie",
+      "review_invited": "Ktoś zaprasza Cię do recenzji elementu",
+      "item_approved": "Napisany przez Ciebie element zostaje zatwierdzony",
+      "item_changes_requested": "Ktoś prosi o zmiany w napisanym przez Ciebie elemencie",
+      "item_rejected": "Napisany przez Ciebie element zostaje odrzucony",
+      "mention": "Ktoś wspomina o Tobie w komentarzu",
+      "ado_edit": "Element, którego jesteś właścicielem, zostaje zmieniony w narzędziu projektowym",
+      "requirement_uncovered": "Nowe zatwierdzone wymaganie nie jest objęte specyfikacją techniczną, której jesteś właścicielem lub która opiera się na Twojej specyfikacji funkcjonalnej",
+      "criterion_changed": "Historyjka użytkownika zmienia kryterium akceptacji sprawdzane przez przypadki testowe strategii, której jesteś właścicielem",
+      "tool_approval_needed": "Narzędzie projektowe wymaga nowej autoryzacji (administratorzy firmy)"
+    }
+  },
+  "records": {
+    "title": "Ryzyka, zależności i decyzje",
+    "intro": "Wspólne dla projektu: to, co tu zapiszesz, widać też w elementach, które wywodzą się z tego.",
+    "none": "Nic jeszcze nie powiązano.",
+    "inheritedTitle": "Z elementów nadrzędnych",
+    "via": "Z {{codes}}",
+    "kinds": {
+      "risk": "Ryzyko",
+      "dependency": "Zależność",
+      "decision": "Decyzja"
+    },
+    "add": {
+      "risk": "Dodaj ryzyko",
+      "dependency": "Dodaj zależność",
+      "decision": "Zapisz decyzję"
+    },
+    "linkExisting": "Powiąż istniejący",
+    "chooseExisting": "Wybierz rekord projektu",
+    "link": "Powiąż",
+    "unlink": "Odłącz",
+    "edit": "Edytuj",
+    "close": "Zamknij",
+    "reopen": "Otwórz ponownie",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "statuses": {
+      "open": "Otwarte",
+      "closed": "Zamknięte"
+    },
+    "levels": {
+      "low": "Niski",
+      "medium": "Średni",
+      "high": "Wysoki"
+    },
+    "fields": {
+      "title": "Tytuł",
+      "description": "Opis",
+      "owner": "Właściciel",
+      "likelihood": "Prawdopodobieństwo",
+      "impact": "Wpływ",
+      "mitigation": "Działanie zaradcze",
+      "dueDate": {
+        "dependency": "Potrzebne do",
+        "decision": "Data decyzji",
+        "risk": "Ponowny przegląd do"
+      }
+    },
+    "riskLine": "Prawdopodobieństwo {{likelihood}}, wpływ {{impact}}",
+    "owner": "Właściciel: {{name}}",
+    "due": {
+      "dependency": "Potrzebne do {{date}}",
+      "decision": "Decyzja z {{date}}",
+      "risk": "Ponowny przegląd do {{date}}"
+    },
+    "loadFailed": "Nie udało się wczytać ryzyk, zależności i decyzji.",
+    "mitigationLine": "Działanie zaradcze: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Potrzeba biznesowa",
+    "epic": "Epik",
+    "feature": "Funkcja",
+    "functional_spec": "Specyfikacja funkcjonalna",
+    "user_story": "Historyjki użytkownika",
+    "ux_ui_design": "Projekt UX/UI",
+    "technical_spec": "Specyfikacja techniczna",
+    "development_preparation": "Gotowość do rozwoju",
+    "test_strategy": "Strategia testów i przypadki testowe",
+    "implementation": "Wdrożenie",
+    "qa_validation": "Walidacja QA",
+    "acceptance_release": "Akceptacja i wydanie"
+  },
+  "dashboard": {
+    "title": "Na czym stoi projekt",
+    "totals": {
+      "items": "Elementy",
+      "inReview": "W recenzji",
+      "approved": "Zatwierdzone",
+      "blocked": "Zablokowane",
+      "overdueReviews": "Recenzje po terminie",
+      "syncFailures": "Błędy synchronizacji",
+      "featuresReleased": "Wydane funkcje",
+      "featuresInNoRelease": "Funkcje bez wydania",
+      "inTool": "W {{tool}}"
+    },
+    "navigator": {
+      "title": "12 etapów",
+      "later": "Późniejsze wydanie",
+      "none": "Jeszcze nic",
+      "approved": "Zatwierdzono {{approved}} z {{total}}",
+      "filledIn": "Wypełniono {{count}} z {{total}}",
+      "open": "W toku: {{count}}",
+      "blocked": "Zablokowane: {{count}}",
+      "done": "Ten etap jest ukończony"
+    },
+    "blocked": {
+      "title": "Zablokowane",
+      "reason": "Powód: {{reason}}",
+      "none": "Nic nie jest zablokowane."
+    },
+    "overdue": {
+      "title": "Recenzje po terminie",
+      "line": "{{name}}, termin {{date}}",
+      "none": "Żadna recenzja nie jest po terminie."
+    },
+    "recent": {
+      "title": "Ostatnie zmiany",
+      "none": "Nie ma jeszcze zmian."
+    },
+    "board": "Na tablicy {{tool}}",
+    "connections": {
+      "title": "Połączone narzędzia",
+      "github": "GitHub",
+      "disconnected": "niepołączone",
+      "lastRead": "Odczyt tablicy: {{when}}",
+      "published": "Opublikowane dokumenty: {{count}}",
+      "toMerge": "Pull requesty do scalenia: {{count}}",
+      "code": "Kod: otwarte pull requesty {{open}}, scalone {{merged}}, gałęzie {{branches}}",
+      "sync": "Stan synchronizacji",
+      "failed": "Nieudane synchronizacje: {{count}}. Zobacz dlaczego",
+      "healthy": "Wszystkie synchronizacje działają.",
+      "waiting": "Oczekujące: {{count}}",
+      "lastOk": "Ostatnia udana: {{when}}",
+      "file": "Plik GitHub",
+      "toolItems": "Elementy w {{tool}}: {{count}}"
+    },
+    "withoutDesign": {
+      "title": "Zatwierdzone historyjki bez zatwierdzonego projektu UX/UI ({{count}})",
+      "feature": "Funkcja {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Kryteria akceptacji, których nie sprawdza żaden przypadek testowy ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Zatwierdzone wymagania, których nie obejmuje żaden komponent ({{count}})"
+    },
+    "openDefects": {
+      "title": "Otwarte defekty ({{count}})",
+      "counts": "Krytyczne: {{critical}}, poważne: {{major}}, drobne: {{minor}}"
+    },
+    "releases": {
+      "title": "Wydania",
+      "items": "Elementy: {{count}}, zatwierdzono {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Zatwierdzone historyjki bez zatwierdzonego raportu z wdrożenia ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Przypadki testowe bez wyniku w ostatnim przebiegu ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Zatwierdzone funkcje, których nie ma jeszcze w żadnym wydaniu ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Moja praca",
+    "intro": "Twoje szkice, recenzje czekające na Ciebie i wzmianki w tej firmie. Najpilniejsze są na górze.",
+    "none": "Nic na Ciebie nie czeka. Dobra robota.",
+    "counts": "Recenzje: {{reviews}}, szkice: {{drafts}}, wzmianki: {{mentions}}",
+    "types": {
+      "approve": "Do zatwierdzenia",
+      "review": "Do recenzji",
+      "draft": "Szkic",
+      "rework": "Poproszono o zmiany",
+      "mention": "Wzmianka"
+    },
+    "mentionedBy": "{{name}} wspomina o Tobie",
+    "dueBy": "termin {{date}}",
+    "overdue": "po terminie od {{date}}"
+  },
+  "search": {
+    "title": "Szukaj",
+    "words": "Słowa z tytułu lub kod",
+    "wordsHint": "Na przykład „onboarding” lub „FE-0003”",
+    "project": "Projekt",
+    "type": "Rodzaj",
+    "status": "Status",
+    "owner": "Właściciel",
+    "ownerHint": "Wybierz projekt, aby wybrać inne osoby",
+    "anyone": "Dowolna osoba",
+    "me": "Ja",
+    "tag": "Etykieta",
+    "blocked": "Tylko zablokowane",
+    "all": "Dowolny",
+    "go": "Szukaj",
+    "clear": "Wyczyść",
+    "count": "Znalezione elementy: {{count}}",
+    "pages": "Strony wyników",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "pageOf": "Strona {{page}} z {{pages}}",
+    "pageSize": "Na stronie"
+  },
+  "trace": {
+    "title": "Śledzenie powiązań",
+    "up": "Skąd pochodzi",
+    "down": "Co z tego powstało",
+    "noUp": "Nic powyżej: łańcuch zaczyna się od tego elementu.",
+    "noDown": "Jeszcze nic poniżej.",
+    "uncovered": {
+      "title": "Wymagania bez historyjki użytkownika: {{count}}",
+      "hint": "Napisz historyjkę dla każdego z nich lub usuń wymaganie, jeśli nie jest już potrzebne."
+    },
+    "uncoveredUseCases": {
+      "title": "Przypadki użycia bez historyjki użytkownika: {{count}}",
+      "hint": "Napisz historyjkę dla każdego z nich lub usuń przypadek użycia, jeśli nie jest już potrzebny."
+    },
+    "links": {
+      "title": "Inne powiązania",
+      "none": "Brak innych powiązań.",
+      "start": "Dodaj powiązanie",
+      "type": "Link",
+      "item": "Element",
+      "add": "Dodaj",
+      "remove": "Usuń"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Związane z",
+        "in": "Związane z"
+      },
+      "depends_on": {
+        "out": "Zależy od",
+        "in": "Potrzebne dla"
+      },
+      "duplicates": {
+        "out": "Duplikuje",
+        "in": "Zduplikowane przez"
+      },
+      "replaces": {
+        "out": "Zastępuje",
+        "in": "Zastąpione przez"
+      }
+    },
+    "code": {
+      "title": "Kod",
+      "none": "Z tym elementem nie powiązano kodu.",
+      "pull": "PR #{{number}}",
+      "branch": "Gałąź"
+    },
+    "designs": {
+      "title": "Ekrany i pliki projektowe",
+      "none": "Żaden projekt UX/UI nie obejmuje jeszcze tej historyjki.",
+      "noScreen": "Żaden ekran nie pokazuje jeszcze tej historyjki.",
+      "file": "Plik projektowy"
+    },
+    "withoutDesign": {
+      "title": "Zatwierdzone historyjki bez zatwierdzonego projektu UX/UI: {{count}}",
+      "hint": "Projektant UX/UI może rozpocząć projekt od funkcji i je objąć."
+    },
+    "coverage": {
+      "title": "Pokrycie wymagań",
+      "requirement": "Wymaganie",
+      "components": "Komponenty, które je obejmują",
+      "none": "Brak komponentu"
+    },
+    "notCovered": {
+      "title": "Zatwierdzone wymagania, których nie obejmuje żaden komponent: {{count}}",
+      "hint": "Dodaj komponent lub przypisz wymagania istniejącemu, a potem wyślij nową wersję."
+    },
+    "testCoverage": {
+      "title": "Pokrycie testami",
+      "criterion": "Kryterium akceptacji",
+      "cases": "Przypadki testowe, które je sprawdzają",
+      "none": "Brak przypadku testowego",
+      "toReview": "do sprawdzenia",
+      "dropped": "nie ma już w zatwierdzonej historyjce"
+    },
+    "casesToReview": {
+      "title": "Przypadki testowe do sprawdzenia: {{count}}",
+      "hint": "Zatwierdzona wersja historyjki zmieniła lub usunęła kryterium sprawdzane przez te przypadki testowe. Zaktualizuj je, a potem wyślij nową wersję strategii."
+    },
+    "parts": {
+      "screens": "ekrany: {{count}}",
+      "components": "komponenty: {{count}}",
+      "tasks": "zadania: {{count}}",
+      "test_cases": "przypadki testowe: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Kryteria akceptacji, których nie sprawdza żaden przypadek testowy: {{count}}",
+      "hint": "Dodaj dla nich przypadki testowe w strategii testów funkcji."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Zatwierdzone wymagania, których nie obejmuje żaden komponent: {{count}}",
+      "hint": "Obejmij je komponentem w specyfikacji technicznej funkcji."
+    },
+    "implementations": {
+      "title": "Wdrożenie",
+      "plan": "z {{code}}",
+      "noPull": "Na liście nie ma jeszcze pull requesta.",
+      "none": "Ta historyjka nie ma jeszcze raportu z wdrożenia."
+    },
+    "openDefects": {
+      "title": "Otwarte defekty ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Zatwierdzone historyjki bez zatwierdzonego raportu z wdrożenia: {{count}}",
+      "hint": "Programista dokumentuje pracę na podstawie zatwierdzonego planu rozwoju historyjki."
+    },
+    "casesWithoutResult": {
+      "title": "Przypadki testowe bez wyniku w ostatnim przebiegu: {{count}}",
+      "hint": "Zespół QA wpisuje wyniki w przebiegu testów."
+    },
+    "inNoRelease": "Żadne zatwierdzone wydanie nie zawiera jeszcze tej funkcji."
+  },
+  "exports": {
+    "button": "Eksportuj",
+    "titleItem": "Eksportuj {{code}} jako Markdown",
+    "titleStage": "Eksportuj cały etap jako Markdown",
+    "intro": "Plik podaje projekt, element, wersję, język, datę i status zatwierdzenia. Każdy eksport jest przechowywany i można go pobrać ponownie dokładnie w tej samej postaci.",
+    "stage": "Etap",
+    "language": "Język dokumentu",
+    "languageAuto": "Automatycznie",
+    "languageProject": "Język projektu ({{language}})",
+    "languageHint": "Automatycznie: język projektu, potem Twój, potem firmy, a na końcu angielski.",
+    "approvedOnly": "Tylko wersje zatwierdzone",
+    "download": "Eksportuj i pobierz",
+    "working": "Eksportowanie…",
+    "earlier": "Poprzednie eksporty",
+    "none": "Nie ma jeszcze eksportów.",
+    "again": "Pobierz ponownie",
+    "template": "szablon {{version}}"
+  },
+  "help": {
+    "title": "Pomoc",
+    "nav": "Pomoc",
+    "intro": "Jak działa platforma, czego wymaga każdy etap i kto co robi. Każdy formularz pokazuje też pomoc obok każdego pola i przykład dla pól, w których się pisze.",
+    "lifecycleTitle": "Dwanaście etapów",
+    "lifecycle": "Praca przechodzi od potrzeby biznesowej do epiku, jego funkcji, ich specyfikacji funkcjonalnych, a potem do historyjek użytkownika. Każda funkcja otrzymuje następnie projekt UX/UI, specyfikację techniczną i strategię testów, a każda historyjka użytkownika plan rozwoju. Każdy zatwierdzony plan otrzymuje raport z wdrożenia; każda zatwierdzona strategia testów ma swoje przebiegi (walidacja QA), a funkcje z zatwierdzonymi przebiegami są uruchamiane razem w wydaniu. Każdy element ma własny formularz, wersje, recenzje i zatwierdzenie. Element może wywodzić się tylko z zatwierdzonego elementu nadrzędnego.",
+    "guideTitle": "Przewodnik: {{stage}}",
+    "purpose": "Co to jest",
+    "writer": "Kto to pisze",
+    "approver": "Kto to zatwierdza",
+    "tips": "Wskazówki",
+    "next": "Co dzieje się potem",
+    "showGuide": "Pokaż przewodnik po etapie",
+    "hideGuide": "Ukryj przewodnik",
+    "example": "Przykład",
+    "showExample": "Pokaż przykład",
+    "exampleFor": "Przykład dla pola {{field}}",
+    "rolesTitle": "Role",
+    "statusesTitle": "Statusy",
+    "statuses": {
+      "draft": "Jest pisany. Tylko właściciel i współautorzy mogą go zmieniać.",
+      "in_review": "Wysłany: oglądają go osoby zatwierdzające i recenzenci. Nie można go zmienić.",
+      "changes_requested": "Osoba zatwierdzająca poprosiła o zmiany. Właściciel poprawia go i wysyła ponownie.",
+      "approved": "Uzgodniony i zablokowany. Otwórz go ponownie, aby utworzyć nową wersję.",
+      "rejected": "Ostatecznie odrzucony.",
+      "superseded": "Starsza zatwierdzona wersja, zastąpiona nowszą zatwierdzoną wersją."
+    },
+    "faqTitle": "Częste pytania",
+    "faq": {
+      "q1": "Czy stracę pracę, jeśli zamknę stronę?",
+      "a1": "Nie. Szkice zapisują się same chwilę po zakończeniu pisania; na stronie widać wtedy „Zapisano”.",
+      "q2": "Dlaczego nie mogę zatwierdzić własnego elementu?",
+      "a2": "Nikt nie zatwierdza pracy, którą napisał lub edytował. W razie potrzeby platforma prosi zastępstwo.",
+      "q3": "Co jest sprawdzane przy wysyłaniu?",
+      "a3": "Wymagane pola i kontrole etapu. Błędy trzeba poprawić; ostrzeżenia można przyjąć opcją „Wyślij mimo to”.",
+      "q4": "Jak zmienić coś, co jest już zatwierdzone?",
+      "a4": "Właściciel otwiera to ponownie. Powstaje nowy szkic; zatwierdzona wersja zostaje zachowana.",
+      "q5": "Czy mogę pisać po francusku, a udostępniać po angielsku?",
+      "a5": "Każdy element pamięta język, w którym jest napisany. W eksportach nagłówki są w wybranym języku; sam tekst nie jest tłumaczony.",
+      "q6": "Kto widzi dane mojej firmy?",
+      "a6": "Tylko osoby z Twojej firmy, w projektach, do których należą. Pomoc techniczna platformy może je oglądać tylko w ramach ograniczonego w czasie dostępu do odczytu, zapisywanego w Waszym dzienniku audytu."
+    },
+    "tools": {
+      "title": "Połączone narzędzia",
+      "intro": "Asystent AI, narzędzie projektowe, w którym zespoły planują pracę, oraz GitHub dla dokumentów i kodu. Administrator firmy włącza każde z nich dla firmy, a administrator projektu dla projektu.",
+      "ai": {
+        "title": "Asystent AI",
+        "p1": "Asystent proponuje tekst do pola, ulepsza lub uzupełnia to, co zostało napisane, tłumaczy i wskazuje, czego brakuje, co jest niejasne lub sprzeczne. Nigdy sam nie zmienia formularza: to Ty przyjmujesz, edytujesz lub odrzucasz każdą propozycję.",
+        "p2": "Czyta tylko to, do czego masz prawo: element, jego zatwierdzone elementy nadrzędne i centrum wiedzy projektu.",
+        "p3": "Każde żądanie jest zapisywane (kto, kiedy, która wersja instrukcji, koszt), a firma ma miesięczny limit wydatków. Po jego osiągnięciu asystent zatrzymuje się do następnego miesiąca lub do podniesienia limitu przez administratora.",
+        "p4": "Administrator może wyłączyć asystenta dla firmy lub dla jednego projektu.",
+        "p5": "Przykład: poproś o kryteria akceptacji dla funkcji. Asystent proponuje „Mając klienta z ważnym dokumentem, gdy go skanuje, wtedy pola zostają wypełnione”. Możesz to zachować, przepisać lub odrzucić."
+      },
+      "projectTool": {
+        "title": "Narzędzia projektowe: co je łączy",
+        "p1": "Firma może połączyć Azure DevOps, Jira Cloud i GitHub Issues. Każdy projekt wysyła potem do jednego z nich. Konfiguracja: administrator firmy łączy narzędzie w ustawieniach firmy, administrator projektu wybiera je na stronie „Narzędzie projektowe”, a potem wskazuje, gdzie trafiają tam elementy.",
+        "p2": "Co jest wysyłane: zatwierdzone epiki, funkcje i historyjki użytkownika, zadania zatwierdzonych planów rozwoju i defekty QA. Zgłoszenie historyjki pokazuje też objęte nią wymagania i przypadki użycia. Szkice nigdy nie są wysyłane.",
+        "p3": "Co wraca, co kilka minut: status, przypisana osoba oraz, jeśli narzędzie je ma, sprint i nakład pracy. Widać je na elemencie i na pulpicie.",
+        "p4": "Jeśli ktoś zmieni zatwierdzony tekst w narzędziu, właściciel elementu otrzymuje propozycję: użyć go jako nowej wersji, która wymaga zatwierdzenia, albo zachować zatwierdzony tekst, który zostanie wtedy wysłany ponownie.",
+        "p5": "Elementy zatwierdzone przed zmapowaniem projektu nie są wysyłane same: administrator projektu wyświetla ich podgląd i wysyła je ze strony stanu synchronizacji. Zgłoszenie, które zespół już ma, można powiązać z elementem zamiast tworzyć drugie.",
+        "p6": "Jeśli wysłanie się nie powiedzie, strona stanu synchronizacji mówi dlaczego i jak to naprawić, a administratorzy projektu mają przycisk „Spróbuj ponownie”. Gdy narzędzie jest zajęte, platforma sama ponawia próbę.",
+        "p7": "Rozłączenie narzędzia lub zmiana na inne niczego tam nie usuwa: zgłoszenia zostają, ale nie są już aktualizowane."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Połącz: administrator firmy podaje w ustawieniach firmy adres organizacji i dostęp utworzony dla platformy, a potem go testuje. Klucz tajny jest przechowywany w magazynie kluczy i nigdy więcej nie jest wyświetlany.",
+        "p2": "Zmapuj: wybierz projekt Azure DevOps, jego obszar i typ elementu roboczego dla każdego etapu. Dla procesów Agile i Scrum jest to już wypełnione.",
+        "p3": "Zatwierdzony element staje się elementem roboczym pod elementem nadrzędnym. Nowe zatwierdzenie aktualizuje ten sam element roboczy. Zadania planu stają się Tasks pod historyjką, a defekty QA stają się Bugs.",
+        "p4": "Platforma decyduje o zatwierdzonej treści (tytuł, opis, kryteria akceptacji, priorytet). Azure DevOps decyduje o pracy: status na tablicy, sprint, przypisana osoba, nakład pracy.",
+        "p5": "Usunięte zadanie lub defekt jest w Azure DevOps oznaczane, nigdy kasowane.",
+        "p6": "Przykład: funkcja „Skanowanie dokumentu” zostaje zatwierdzona i staje się elementem roboczym 1234. Zespół przenosi go do Active w sprincie 12: strona elementu pokazuje Active, sprint 12."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Połącz: administrator firmy klika „Połącz Jira” w ustawieniach firmy i autoryzuje platformę na stronie Atlassian. Nie wpisuje się tu hasła. Użyj konta Jira utworzonego w tym celu: platforma może robić w Jira to, co może to konto.",
+        "p2": "Zmapuj: wybierz projekt Jira. Funkcja staje się w Jira elementem Epic, a historyjka użytkownika elementem Story pod nim. Epik platformy jest etykietą na swoich funkcjach albo osobnym zgłoszeniem, jeśli Wasza Jira ma poziom ponad Epic.",
+        "p3": "Zadania planu stają się podzadaniami historyjki. Defekty QA stają się błędami powiązanymi z historyjką, ponieważ Jira umieszcza błędy obok historyjek. Kryteria akceptacji są w opisie.",
+        "p4": "Jeśli Jira wymaga pola, którego platforma nie może wypełnić, strona mapowania to pokaże. Wasz administrator Jira ustawia je jako opcjonalne lub nadaje mu wartość domyślną.",
+        "p5": "Jeśli Jira prosi o nową autoryzację, administratorzy firmy otrzymują powiadomienie. Autoryzuj ponownie w ustawieniach firmy: to, co czekało, zostanie wtedy wysłane.",
+        "p6": "Przykład: funkcja „Skanowanie dokumentu” staje się w Jira elementem Epic MOB-12, a jej historyjka „Przesłanie mojego dokumentu” elementem Story MOB-13 pod nim. Gdy zespół przeniesie MOB-13 do Done, historyjka pokaże tu Done."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Połącz: firma najpierw łączy GitHub. Potem właściciel organizacji GitHub akceptuje dodatkowe uprawnienia w GitHub, a administrator firmy klika „Sprawdź i włącz” w ustawieniach firmy. Publikowanie dokumentów działa bez tego.",
+        "p2": "Zmapuj: wybierz jedno z repozytoriów dozwolonych przez firmę i, jeśli jej używacie, tablicę projektu. Issues w publicznym repozytorium może czytać każdy w internecie: użyjcie prywatnego.",
+        "p3": "Zatwierdzony element staje się issue, powiązanym jako podrzędne issue elementu nadrzędnego. Otrzymuje typ issue Waszej organizacji lub etykietę, jeśli typu nie ma. Priorytet i kryteria akceptacji są w tekście.",
+        "p4": "Zadania planu i defekty QA są podrzędnymi issues swojej historyjki. Zadanie usunięte z planu zostaje zamknięte jako nieplanowane, nigdy usunięte.",
+        "p5": "Element pokazuje status z tablicy, a bez tablicy „Otwarte” i „Zamknięte”. Jego panel „Kod” pokazuje też pull requesty powiązane z jego issue.",
+        "p6": "Przykład: historyjka „Przesłanie mojego dokumentu” staje się issue 57 na tablicy. Programista pisze „Closes #57” w pull requeście: pojawia się on w panelu „Kod” historyjki, a po scaleniu issue jest zamknięte."
+      },
+      "github": {
+        "title": "GitHub: dokumenty i kod",
+        "p1": "Każda zatwierdzona wersja jest zapisywana jako plik Markdown w repozytorium projektu, jeden plik na element, przez pull request lub bezpośrednio, zależnie od wyboru firmy. Poprzednie wersje zostają w historii Git.",
+        "p2": "Jeśli chcecie, publikowane są też główne instrukcje AI i pliki dla narzędzi do kodowania (dla GitHub Copilot).",
+        "p3": "Gałęzie i pull requesty, które wymieniają kod elementu, na przykład feature/us-0012-sign-in, są z nim powiązywane. Element i widok śledzenia powiązań pokazują, czy każdy pull request jest otwarty, scalony czy zamknięty.",
+        "p4": "Programiści mogą też powiązać pull request, wklejając jego adres, lub usunąć błędne powiązanie.",
+        "p5": "Przykład: programista otwiera pull request „FE-0001: card limits screen”. Kilka minut później FE-0001 pokazuje go jako otwarty. Po scaleniu widać go jako scalony."
+      }
+    },
+    "link": "Pomoc",
+    "linkLabel": "Pomoc: {{topic}}"
+  },
+  "ai": {
+    "title": "Pomoc AI",
+    "intro": "AI może proponować szkice, ulepszenia, sprawdzenia i tłumaczenia. Propozycje są zawsze oznaczone jako AI i tylko ludzie decydują, co zostanie. AI jest wyłączona, dopóki jej nie włączysz.",
+    "notConfigured": "Dla tej platformy nie skonfigurowano jeszcze dostawcy AI, więc AI pozostaje wyłączona. Dostawcę konfiguruje zespół platformy.",
+    "provider": "Dostawca",
+    "region": "Gdzie przetwarzane są dane",
+    "dataTerms": "Warunki przetwarzania danych",
+    "dataTermsLink": "Przeczytaj warunki przetwarzania danych (wersja {{version}})",
+    "dataTermsVersion": "Wersja {{version}}",
+    "status": "Status",
+    "on": "Włączona",
+    "off": "Wyłączona",
+    "acceptedOn": "(warunki przetwarzania danych w wersji {{version}} zaakceptowano {{date}})",
+    "termsChanged": "Warunki przetwarzania danych dostawcy się zmieniły. Przeczytaj je i zaakceptuj nową wersję, aby AI pozostała włączona.",
+    "termsRead": "Znam warunki przetwarzania danych dostawcy {{provider}} (wersja {{version}}) i zgadzam się, aby tekst naszych elementów był do niego wysyłany, gdy ktoś poprosi o pomoc AI.",
+    "switchOn": "Włącz AI",
+    "switchOff": "Wyłącz AI",
+    "switchedOn": "AI jest włączona w firmie.",
+    "switchedOff": "AI jest wyłączona w firmie.",
+    "test": "Przetestuj połączenie",
+    "testHint": "Test wysyła krótką wiadomość kontrolną bez danych firmy.",
+    "testOk": "Dostawca AI odpowiedział.",
+    "testEmpty": "Dostawca AI odpowiedział, ale bez niczego użytecznego. Poproś zespół platformy o sprawdzenie konfiguracji.",
+    "projectSwitch": "Zezwól na pomoc AI w tym projekcie",
+    "projectHintOn": "AI jest włączona w firmie. Odznacz, aby nie działała w tym projekcie.",
+    "projectHintOff": "AI jest wyłączona w firmie, więc to ustawienie nie działa, dopóki administrator firmy nie włączy jej w Ustawieniach.",
+    "projectSaved": "Zapisano.",
+    "budgetTitle": "Budżet miesięczny",
+    "budgetIntro": "AI jest wliczona do miesięcznego limitu firmy. Przy 80% użytkownicy widzą ostrzeżenie, a przy 100% AI jest wstrzymana do 1. dnia następnego miesiąca lub do podniesienia limitu.",
+    "spent": "W tym miesiącu: {{spent}} z {{limit}}",
+    "nearLimit": "Firma wykorzystała ponad 80% budżetu AI na ten miesiąc.",
+    "paused": "Budżet AI na ten miesiąc został wykorzystany, więc AI jest wstrzymana. Podnieś limit, aby kontynuować teraz.",
+    "limit": "Limit miesięczny",
+    "limitHint": "W euro. 0 wstrzymuje AI.",
+    "limitInvalid": "Wpisz kwotę równą 0 lub większą.",
+    "limitSaved": "Zapisano limit.",
+    "reportLink": "Zobacz, kto i do czego używa AI",
+    "reportTitle": "Użycie AI",
+    "backToSettings": "Ustawienia firmy",
+    "month": "Miesiąc",
+    "requests": "Żądania",
+    "cost": "Koszt",
+    "tokens": "Tokeny",
+    "noRequests": "Brak żądań AI w tym miesiącu.",
+    "byPerson": "Według osoby",
+    "byProject": "Według projektu",
+    "byPurpose": "Według celu",
+    "requestList": "Żądania",
+    "person": "Osoba",
+    "project": "Projekt",
+    "item": "Element",
+    "purpose": "Cel",
+    "prompt": "Instrukcja",
+    "model": "Dostawca i model",
+    "when": "Kiedy",
+    "outcome": "Wynik",
+    "formerMember": "Były członek",
+    "noProject": "Brak projektu (ustawienia firmy)",
+    "purposes": {
+      "connection_test": "Test połączenia",
+      "blind_test": "Ślepy test dostawców",
+      "explain": "Wyjaśnienie etapu lub pola",
+      "draft": "Pisanie szkicu",
+      "improve": "Ulepszanie tekstu",
+      "quality_review": "Kontrola jakości",
+      "complete": "Proponowane kryteria i pytania",
+      "compare_parent": "Porównanie z elementem nadrzędnym",
+      "summarise_comments": "Podsumowanie komentarzy",
+      "explain_checks": "Wyjaśnienie wyników",
+      "translate": "Tłumaczenie",
+      "propose_test_cases": "Proponowane przypadki testowe"
+    },
+    "outcomes": {
+      "ok": "Odpowiedziano",
+      "refused": "Odmowa dostawcy",
+      "truncated": "Przerwano",
+      "failed": "Niepowodzenie"
+    },
+    "style": {
+      "title": "Styl pisania",
+      "intro": "Szkice i poprawki AI są pisane w tym stylu. Terminy ze słownika są zachowywane dokładnie tak, jak je zapisano.",
+      "tone": "Ton",
+      "tones": {
+        "plain": "Prosty i bezpośredni",
+        "formal": "Oficjalny",
+        "friendly": "Ciepły"
+      },
+      "detail": "Poziom szczegółowości",
+      "details": {
+        "brief": "Krótki",
+        "standard": "Normalny",
+        "detailed": "Szczegółowy"
+      },
+      "glossary": "Słownik",
+      "glossaryHint": "Terminy firmy i ich znaczenie (najwyżej 100).",
+      "term": "Termin",
+      "meaning": "Znaczenie (opcjonalnie)",
+      "addTerm": "Dodaj termin",
+      "removeTerm": "Usuń {{term}}",
+      "save": "Zapisz styl",
+      "saved": "Zapisano styl.",
+      "duplicate": "Każdy termin może wystąpić tylko raz.",
+      "noTerms": "Nie ma jeszcze terminów.",
+      "translation": "Zatwierdzone tłumaczenie (opcjonalnie)"
+    }
+  },
+  "aiHelp": {
+    "title": "Pomoc AI",
+    "badge": "AI",
+    "intro": "AI proponuje, Ty decydujesz. Nic w formularzu się nie zmienia, dopóki nie przyjmiesz propozycji, a przedtem możesz ją edytować.",
+    "working": "Praca w toku…",
+    "close": "Zamknij",
+    "paused": "Pomoc AI jest wstrzymana: budżet na ten miesiąc został wykorzystany. Administrator firmy może podnieść limit w Ustawieniach.",
+    "explain": {
+      "title": "Zapytaj, co jest tu potrzebne",
+      "about": "O czym",
+      "wholeStage": "Cały etap „{{stage}}”",
+      "question": "Twoje pytanie (opcjonalnie)",
+      "button": "Zapytaj",
+      "source": "Ze wskazówek centrum wiedzy"
+    },
+    "draft": {
+      "title": "Napisz szkic z AI",
+      "what": "Czego dotyczy szkic",
+      "allEmpty": "Wszystkie puste pola tekstowe ({{count}})",
+      "hint": "Korzysta tylko z zatwierdzonych elementów nadrzędnych i tego, co zostało napisane do tej pory.",
+      "button": "Napisz szkic"
+    },
+    "improve": {
+      "title": "Ulepsz tekst",
+      "field": "Pole",
+      "mode": "Jaki ma być tekst",
+      "noText": "Najpierw wpisz trochę tekstu",
+      "button": "Ulepsz"
+    },
+    "modes": {
+      "clearer": "Jaśniejszy",
+      "shorter": "Krótszy",
+      "more_precise": "Dokładniejszy"
+    },
+    "suggestion": {
+      "label": "Propozycja AI",
+      "draft": "Proponowany szkic",
+      "improve": "Proponowana nowa wersja tekstu: {{mode}}",
+      "sources": "Źródła:",
+      "ownText": "Twój własny tekst",
+      "check": "Napisane przez AI. Sprawdź ze źródłami przed użyciem.",
+      "now": "Teraz",
+      "suggested": "Propozycja",
+      "empty": "Puste",
+      "edit": "Proponowany tekst (możesz go edytować)",
+      "editLines": "Jedna pozycja w wierszu (możesz je edytować)",
+      "nothing": "AI nie znalazła w materiale niczego do zaproponowania. Zobacz jej otwarte pytania.",
+      "openQuestions": "Otwarte pytania AI",
+      "reject": "Odrzuć",
+      "again": "Zapytaj ponownie",
+      "acceptSelected": "Przyjmij zaznaczone ({{count}})",
+      "acceptAll": "Przyjmij wszystkie",
+      "accept": "Przyjmij",
+      "complete": "Proponowane uzupełnienia",
+      "translate": "Tłumaczenie: {{to}}",
+      "test_cases": "Proponowane przypadki testowe"
+    },
+    "check": {
+      "title": "Sprawdź z AI",
+      "review": "Sprawdź jakość",
+      "complete": "Zaproponuj kryteria i pytania",
+      "compare": "Porównaj z elementem nadrzędnym",
+      "summary": "Podsumuj komentarze"
+    },
+    "findings": {
+      "title": "Uwagi o jakości ({{count}})",
+      "none": "AI nie ma żadnych uwag.",
+      "wholeItem": "Cały element",
+      "fix": "Poprawka: {{fix}}",
+      "reason": "Dlaczego ją odrzucasz?",
+      "confirm": "Odrzuć",
+      "dismiss": "Odrzuć…",
+      "kinds": {
+        "missing": "Brakuje",
+        "vague": "Niejasne",
+        "contradictory": "Sprzeczne",
+        "duplicate": "Duplikat",
+        "glossary": "Słownik"
+      }
+    },
+    "compare": {
+      "title": "Porównanie z zatwierdzonymi elementami nadrzędnymi",
+      "notCovered": "W elemencie nadrzędnym, tutaj nieobjęte",
+      "notInParent": "Tutaj, ale nie w elemencie nadrzędnym",
+      "nothing": "Niczego nie znaleziono.",
+      "decide": "Różnice mogą być uzasadnione: decyduje recenzent."
+    },
+    "summary": {
+      "title": "O co proszą otwarte komentarze ({{count}})",
+      "comment": "komentarz {{n}}",
+      "unchanged": "Same komentarze nie są zmieniane."
+    },
+    "plain": {
+      "button": "Wyjaśnij prostymi słowami"
+    },
+    "translate": {
+      "title": "Przetłumacz",
+      "into": "Przetłumacz na",
+      "hint": "Oryginał pozostaje bez zmian, dopóki nie zdecydujesz się użyć tłumaczenia.",
+      "button": "Przetłumacz",
+      "titleField": "Tytuł",
+      "check": "Przetłumaczone przez AI. Sprawdź sens przed użyciem: cały element zmieni język.",
+      "terms": "Terminy bez zatwierdzonego tłumaczenia: powinien zdecydować człowiek",
+      "use": "Użyj tłumaczenia",
+      "newVersion": "Zapisz jako nowy szkic",
+      "reopenComment": "Otwarto ponownie, aby zapisać tłumaczenie AI.",
+      "notTranslated": "Te pola wróciły w postaci nie do użycia i zachowują oryginalny tekst; przetłumacz je samodzielnie lub zapytaj ponownie:"
+    },
+    "cases": {
+      "title": "Zaproponuj przypadki testowe",
+      "story": "Z kryteriów",
+      "allStories": "Wszystkie zatwierdzone historyjki funkcji",
+      "hint": "AI pisze przypadki testowe dla kryteriów akceptacji zatwierdzonych historyjek. Nic nie zostanie dodane, dopóki nie zaznaczysz przypadku i go nie dodasz.",
+      "button": "Zaproponuj przypadki testowe",
+      "pick": "Zaznacz przypadki testowe do dodania",
+      "priority": "priorytet {{n}}",
+      "expected": "Oczekiwane: {{text}}",
+      "add": "Dodaj zaznaczone przypadki testowe ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Informacje o wydaniu",
+      "hint": "AI pisze te informacje na podstawie zatwierdzonych historyjek, raportów z wdrożenia i przebiegów testów wybranych funkcji. Nic się nie zmieni, dopóki ich nie przyjmiesz.",
+      "button": "Napisz informacje o wydaniu"
+    },
+    "runSummary": {
+      "button": "Podsumuj ten przebieg testów",
+      "title": "Podsumowanie przebiegu testów",
+      "failed": "Co nie zostało zaliczone",
+      "atRisk": "Zagrożone historyjki",
+      "retest": "Co przetestować ponownie",
+      "unchanged": "Podsumowanie nie zmienia żadnego wyniku. Porównaj je z przebiegiem, zanim na nim polegasz."
+    }
+  },
+  "handoff": {
+    "button": "Pakiet przekazania",
+    "title": "Pakiet przekazania dla {{code}}",
+    "intro": "Jeden plik Markdown z zatwierdzonym podsumowaniem, kontekstem, wymaganiami, danymi, kryteriami akceptacji i otwartymi pytaniami, od którego może zacząć agent kodujący lub człowiek. Agenta zawsze uruchamia człowiek; pakiet nigdy niczego nie publikuje, nie scala ani nie wdraża.",
+    "fromVersion": "Utworzono z zatwierdzonej wersji {{number}}. Późniejsze szkice nie są uwzględnione.",
+    "noApproved": "Ten element nie ma jeszcze zatwierdzonej wersji. Pakiet przekazania powstaje tylko z zatwierdzonej treści.",
+    "noMode": "Twoja rola w tym projekcie nie pozwala tworzyć pakietów przekazania. Role wybiera administrator firmy w ustawieniach firmy.",
+    "download": "Pobierz pakiet",
+    "earlier": "Utworzone już pakiety",
+    "none": "Jeszcze żadnych.",
+    "modes": {
+      "export": "Tylko eksport",
+      "prepare": "Przygotuj gałąź"
+    },
+    "prepare": {
+      "title": "Przygotuj gałąź",
+      "hint": "Umieszcza pakiet w nowej gałęzi w repozytorium projektu. Nie jest otwierany żaden pull request.",
+      "notReady": "Dostępne, gdy projekt ma repozytorium GitHub.",
+      "button": "Przygotuj gałąź",
+      "done": "W repozytorium {{repository}} utworzono gałąź {{branch}}.",
+      "open": "Otwórz w GitHub"
+    },
+    "settings": {
+      "title": "Przekazywanie agentom",
+      "intro": "Kto może przekazać zatwierdzoną pracę agentowi kodującemu, osobno dla każdego sposobu. Rolę trzeba mieć także w projekcie.",
+      "exportHint": "Pobrać pakiet przekazania zatwierdzonego elementu.",
+      "prepareHint": "Umieścić pakiet w nowej gałęzi w repozytorium GitHub projektu.",
+      "separate": "To odrębne uprawnienia: żaden z tych sposobów nie pozwala publikować, scalać ani wdrażać.",
+      "saved": "Zapisano role przekazywania."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Połącz organizację Azure DevOps firmy, aby zatwierdzone epiki, funkcje i historyjki użytkownika pojawiały się na tablicach zespołów. Klucz tajny jest przechowywany w firmowym magazynie kluczy i nigdy więcej nie jest wyświetlany.",
+      "status": {
+        "active": "Połączono",
+        "disconnected": "Rozłączono"
+      },
+      "lastTestOk": "ostatni test udany: {{when}}",
+      "lastTestFailed": "ostatni test nieudany: {{when}}",
+      "notTested": "jeszcze nie testowano",
+      "organizationUrl": "Adres organizacji",
+      "method": "Jak loguje się platforma",
+      "methods": {
+        "service_principal": "Aplikacja Microsoft Entra (zalecane)",
+        "pat": "Osobisty token dostępu"
+      },
+      "methodHints": {
+        "service_principal": "Rejestracja aplikacji w Waszej dzierżawie Microsoft Entra, dodana jako użytkownik organizacji z dostępem Basic i uprawnieniem do tworzenia elementów roboczych w zmapowanych projektach.",
+        "pat": "Tylko gdy aplikacja Entra nie jest możliwa: token ograniczony do tej organizacji z uprawnieniem Work Items (odczyt i zapis). Microsoft ogranicza używanie tokenów, więc zaplanujcie przejście na aplikację Entra."
+      },
+      "entraTenantId": "Identyfikator katalogu (dzierżawy)",
+      "clientId": "Identyfikator aplikacji (klienta)",
+      "clientSecret": "Klucz tajny klienta",
+      "token": "Osobisty token dostępu",
+      "secretHint": "Przechowywany w magazynie kluczy; nigdy więcej nie jest wyświetlany.",
+      "secretKept": "Klucz tajny jest zapisany. Pozostaw puste, aby go zachować.",
+      "save": "Zapisz połączenie",
+      "test": "Przetestuj połączenie",
+      "testOk": "Połączenie działa. Widoczne projekty: {{count}}.",
+      "disconnect": "Rozłącz",
+      "saved": "Zapisano połączenie. Przetestuj je, aby sprawdzić logowanie.",
+      "disconnected": "Rozłączono. Klucz tajny usunięto; mapowania projektów zostały zachowane."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "Gdzie trafiają elementy w {{tool}}",
+      "intro": "Wybierz, gdzie w {{tool}} trafiają zatwierdzone epiki, funkcje i historyjki użytkownika tego projektu oraz które pola i priorytety narzędzia przechowują poszczególne wartości.",
+      "notConnected": "Twoja firma nie połączyła jeszcze {{tool}}. Robi to administrator firmy w ustawieniach firmy.",
+      "organization": "Adres: {{url}}",
+      "current": "Zmapowano na {{project}}.",
+      "area": "Obszar",
+      "process": "Proces: {{name}}.",
+      "processHints": {
+        "agile": "Wypełniono gotowe mapowanie Agile: historyjki stają się User Stories.",
+        "scrum": "Wypełniono gotowe mapowanie Scrum: historyjki stają się Product Backlog Items.",
+        "custom": "To proces niestandardowy: sprawdź każdy typ i każde pole przed zapisaniem."
+      },
+      "caption": "Typ zgłoszenia dla każdego etapu i pole {{tool}} dla każdej wartości",
+      "field": "Wartość",
+      "owner": "Kto decyduje",
+      "notSynced": "Bez synchronizacji",
+      "ownershipNote": "O każdej wartości decyduje jedna strona. Platforma nigdy nie zmienia wartości, o których decyduje {{tool}}; zmiana w {{tool}} wartości, o której decyduje platforma, wraca jako propozycja nowej wersji do zatwierdzenia.",
+      "save": "Zapisz mapowanie",
+      "remove": "Usuń mapowanie",
+      "saved": "Zapisano mapowanie.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Tego typu zgłoszenia nie ma w projekcie.",
+        "FIELD_NOT_FOUND": "Nie ma w tym typie zgłoszenia: nie będzie synchronizowane.",
+        "FIELD_REQUIRED": "Potrzebne do synchronizacji.",
+        "FIELD_TWICE": "Używane już dla innej wartości.",
+        "NOT_MAPPED": "Nie będzie synchronizowane.",
+        "PRIORITY_NOT_FOUND": "Wybierz jeden z priorytetów projektu.",
+        "AREA_NOT_FOUND": "Tego obszaru nie ma w projekcie.",
+        "WRONG_LEVEL": "Ten typ jest na niewłaściwym poziomie: funkcja znajduje się poziom pod epikiem, historyjka poziom pod funkcją, zadanie poziom pod swoją historyjką, a defekt na poziomie historyjki.",
+        "FIELDS_UNFILLED": "Ten typ wymaga pól, których platforma nie może wypełnić: {{names}}. Poproś administratora {{tool}}, aby ustawił je jako opcjonalne lub nadał im wartość domyślną, albo wybierz inny typ.",
+        "BOARD_NOT_FOUND": "Ta tablica jest zamknięta lub już nie istnieje. Wybierz inną lub żadną."
+      },
+      "taskType": "Zadania planu rozwoju stają się",
+      "noTasks": "Nie wysyłaj",
+      "taskTypeHint": "Po zatwierdzeniu planu rozwoju każde z jego zadań trafia na tablicę pod swoją historyjką.",
+      "bugType": "Defekty QA stają się",
+      "noBugs": "Nie wysyłaj",
+      "bugTypeHint": "Po zapisaniu walidacji QA każdy z jej defektów trafia na tablicę, pod historyjką swojego przypadku testowego lub powiązany z nią.",
+      "noTool": "Ten projekt nie ma jeszcze narzędzia, a Twoja firma żadnego nie połączyła.",
+      "currentProcess": "Zmapowano na {{project}}, obszar {{area}} (proces {{process}}).",
+      "toolProject": "Projekt {{tool}}",
+      "toolField": "Pole {{tool}}",
+      "gone": "{{name}} (nie ma w projekcie)",
+      "priorities": "Priorytety",
+      "prioritiesHint": "Jakim priorytetem w {{tool}} staje się każdy z czterech priorytetów platformy.",
+      "checking": "Sprawdzanie mapowania…",
+      "problemCount": "Problemy do rozwiązania przed zapisaniem: {{count}}. Są oznaczone powyżej.",
+      "noProblems": "Nie znaleziono problemów: możesz zapisać.",
+      "asLabel": "Etykieta na jego funkcjach",
+      "noType": "Wybierz typ zgłoszenia",
+      "inDescription": "W opisie",
+      "repository": "Repozytorium",
+      "board": "Tablica projektu (opcjonalnie)",
+      "noBoard": "Bez tablicy",
+      "boardHint": "Jeśli wybierzesz tablicę, zgłoszenia trafią także na nią.",
+      "noBoards": "Wasza organizacja nie ma otwartej tablicy projektu. To działa także bez niej.",
+      "boardsUnreadable": "Nie można odczytać tablic projektów: brakuje uprawnienia lub jest to konto osobiste. To działa także bez tablicy.",
+      "currentBoard": "Zmapowano na {{project}}, na tablicy {{board}}.",
+      "public": "To repozytorium jest publiczne: każdy w internecie może czytać wysłane tam issues. Wybierz prywatne, chyba że właśnie tego chcesz."
+    },
+    "owners": {
+      "platform": "Platforma"
+    },
+    "fields": {
+      "title": "Tytuł",
+      "description": "Opis",
+      "acceptance_criteria": "Kryteria akceptacji",
+      "priority": "Priorytet",
+      "business_value": "Wartość biznesowa",
+      "state": "Status na tablicy",
+      "sprint": "Sprint",
+      "assignee": "Przypisano do",
+      "effort": "Nakład pracy",
+      "remaining_work": "Pozostała praca"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Wysyłanie do {{tool}}…",
+      "failed": "Nie wysłano do {{tool}}: zobacz stan synchronizacji"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Co mówi tablica zespołu. O tych danych decyduje {{tool}}; status platformy powyżej dotyczy zatwierdzenia.",
+      "state": "Status na tablicy",
+      "sprint": "Sprint",
+      "assignee": "Przypisano do",
+      "effort": "Nakład pracy",
+      "remaining": "Pozostała praca",
+      "sent": "Wysłano wersję {{version}}",
+      "read": "odczyt: {{when}}",
+      "missing": "Zgłoszenia {{id}} nie ma już w {{tool}} (usunięto je lub przeniesiono).",
+      "notSent": "Jeszcze nie w {{tool}}: trafi tam po zatwierdzeniu.",
+      "linkIntro": "Praca już się zaczęła w {{tool}}? Powiąż jej zgłoszenie zamiast tworzyć drugie. Zatwierdzona treść zastąpi wtedy tytuł i opis; {{tool}} zachowa stary tekst w swojej historii.",
+      "link": "Powiąż",
+      "proposalTitle": "Zmieniono w {{tool}}",
+      "proposalIntro": "{{name}}: zmiana zatwierdzonego tekstu wersji {{version}} w {{tool}}. Zatwierdzona wersja pozostaje bez zmian.",
+      "field": "Pole",
+      "approvedValue": "Zatwierdzone",
+      "applyNote": "Rozpocznij nową wersję: tytuł, priorytet i wartość biznesowa zostaną skopiowane do nowego szkicu, który wymaga zatwierdzenia; ewentualne zmiany tekstu skopiuj samodzielnie do właściwych pól. Albo zachowaj zatwierdzony tekst: zostanie przywrócony w {{tool}}.",
+      "apply": "Rozpocznij nową wersję z tej zmiany",
+      "keep": "Zachowaj zatwierdzony tekst",
+      "ownerDecides": "O tym, co z tym zrobić, decyduje właściciel elementu.",
+      "ticketId": "Numer lub klucz zgłoszenia",
+      "toolValue": "Teraz w {{tool}}",
+      "asLabel": "W tym projekcie epik nie ma własnego zgłoszenia w {{tool}}: jego kod jest etykietą na zgłoszeniach jego funkcji."
+    },
+    "tasks": {
+      "intro": "Zadania planu na tablicy {{tool}}. O ich statusie, przypisanej osobie i pozostałej pracy decyduje {{tool}}.",
+      "task": "Zadanie",
+      "removed": "Usunięte",
+      "missing": "Nie znaleziono",
+      "none": "Zadania trafią na tablicę po zatwierdzeniu planu.",
+      "sending": "Wysyłanie zadań do {{tool}}…",
+      "failed": "Nie udało się wysłać zadań.",
+      "planIntro": "Zadania planu rozwoju {{code}} na tablicy {{tool}}. O ich statusie, przypisanej osobie i pozostałej pracy decyduje {{tool}}.",
+      "ticket": "Zgłoszenie"
+    },
+    "defects": {
+      "intro": "Defekty tego przebiegu jako błędy na tablicy {{tool}}, pod historyjką każdego przypadku testowego. O ich statusie i przypisanej osobie decyduje {{tool}}; błąd tam zamknięty liczy się jako naprawiony.",
+      "defect": "Defekt",
+      "fixed": "Naprawiono na tablicy",
+      "none": "Każdy defekt trafia na tablicę jako błąd, gdy ma tytuł i zostanie zapisany.",
+      "sending": "Wysyłanie defektów do {{tool}}…",
+      "failed": "Nie udało się wysłać defektów."
+    }
+  },
+  "sync": {
+    "link": "Stan synchronizacji",
+    "title": "Synchronizacja z narzędziem projektowym i GitHub",
+    "back": "Wróć do narzędzia projektowego",
+    "intro": "Każde wysłanie do narzędzia projektowego lub GitHub i każdy odczyt z narzędzia projektowego odbywa się w tle i jest samoczynnie powtarzane, gdy usługa jest zajęta lub nieosiągalna. Tutaj widać to, co wymaga Twojej uwagi.",
+    "filter": "Pokaż",
+    "all": "Wszystko",
+    "none": "Nie ma nic do pokazania.",
+    "refresh": "Odśwież",
+    "counts": "Nieudane: {{failed}}, oczekujące: {{waiting}}, wykonane: {{done}}",
+    "status": {
+      "queued": "Oczekuje",
+      "running": "W trakcie",
+      "succeeded": "Wykonano",
+      "failed": "Niezaliczony",
+      "resolved": "Rozwiązano ręcznie"
+    },
+    "kind": {
+      "push_item": "Wyślij do {{tool}}",
+      "pull_changes": "Odczytaj z {{tool}}",
+      "link_item": "Powiąż ze zgłoszeniem",
+      "publish_github": "Opublikuj w GitHub",
+      "publish_prompts": "Opublikuj instrukcje AI w GitHub",
+      "scan_code": "Szukaj kodu w GitHub",
+      "push_tasks": "Wyślij zadania planu rozwoju do {{tool}}",
+      "push_defects": "Wyślij defekty QA do {{tool}}",
+      "tag_release": "Oznacz wydane elementy tagiem w {{tool}}"
+    },
+    "whole": "Cały projekt",
+    "attempts": "Próba {{n}} z {{max}}",
+    "nextTry": "Następna próba: {{when}}",
+    "startedBy": "Uruchomiono przez: {{name}}",
+    "what": "Co się nie powiodło",
+    "fix": "Jak to naprawić",
+    "retry": "Spróbuj ponownie",
+    "markFixed": "Oznacz jako rozwiązane",
+    "note": "Co zostało zrobione",
+    "notePlaceholder": "Na przykład: zgłoszenie 1234 utworzono ręcznie",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "resolvedBy": "Rozwiązane przez: {{name}}: {{note}}",
+    "retried": "Z powrotem w kolejce.",
+    "resolved": "Oznaczono jako rozwiązane.",
+    "code": {
+      "NOT_CONNECTED": "Firma nie jest połączona z {{tool}}.",
+      "SECRET_MISSING": "Brakuje klucza tajnego dla {{tool}}.",
+      "SECRET_STORE_NOT_CONFIGURED": "Magazyn kluczy tajnych nie jest skonfigurowany.",
+      "NOT_MAPPED": "Projekt nie jest zmapowany na projekt swojego narzędzia.",
+      "MAPPING_INVALID": "Mapowanie nie pasuje już do {{tool}}.",
+      "NO_HANDLER": "Ten rodzaj synchronizacji nie jest jeszcze dostępny.",
+      "INTERNAL": "Coś poszło nie tak na platformie.",
+      "other": "Synchronizacja nie powiodła się.",
+      "PARENT_NOT_SENT": "Element nadrzędny nie dotarł jeszcze do {{tool}}.",
+      "NO_ITEM": "Element nie jest już wysyłany do {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "GitHub nie przyjął aplikacji platformy.",
+      "GITHUB_NO_ACCESS": "Aplikacja GitHub nie może zapisywać w tym repozytorium lub gałęzi.",
+      "GITHUB_NOT_FOUND": "GitHub nie znalazł repozytorium, gałęzi lub issue.",
+      "GITHUB_UNREACHABLE": "Nie udało się połączyć z GitHub.",
+      "GITHUB_ERROR": "GitHub był zajęty lub miał problem.",
+      "GITHUB_REJECTED": "GitHub odrzucił tę zmianę.",
+      "GITHUB_NOT_CONNECTED": "Firma nie jest połączona z GitHub.",
+      "GITHUB_NOT_CONFIGURED": "Aplikacja GitHub nie jest skonfigurowana dla tej platformy.",
+      "GITHUB_NOT_MAPPED": "Projekt nie ma repozytorium GitHub.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Repozytorium projektu nie jest już jednym z wybranych przez firmę.",
+      "TASKS_NOT_MAPPED": "Projekt nie wysyła zadań planu rozwoju.",
+      "BUGS_NOT_MAPPED": "Projekt nie wysyła defektów QA.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}}: logowanie platformy nie zostało przyjęte.",
+      "TOOL_NO_ACCESS": "Konto platformy nie ma prawa tego zrobić w {{tool}}.",
+      "TOOL_NOT_FOUND": "{{tool}}: nie znaleziono projektu lub zgłoszenia.",
+      "TOOL_UNREACHABLE": "{{tool}}: nie udało się połączyć.",
+      "TOOL_ERROR": "{{tool}}: narzędzie było zajęte lub miało problem.",
+      "TOOL_REJECTED": "{{tool}}: zmiana została odrzucona.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} wymaga nowej autoryzacji od administratora firmy.",
+      "JIRA_CHOOSE_SITE": "{{tool}}: nie wybrano jeszcze witryny."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Nadaj kontu platformy rolę Contributor w projekcie w Azure DevOps (lub „Edit work items” dla obszaru), a potem kliknij „Spróbuj ponownie”.",
+      "NOT_CONNECTED": "Poproś administratora firmy o połączenie {{tool}} w ustawieniach firmy, a potem kliknij „Spróbuj ponownie”.",
+      "SECRET_MISSING": "Poproś administratora firmy o ponowne wpisanie klucza tajnego w ustawieniach firmy, {{tool}}, a potem kliknij „Spróbuj ponownie”.",
+      "SECRET_STORE_NOT_CONFIGURED": "Poproś zespół platformy o skonfigurowanie magazynu kluczy, a potem kliknij „Spróbuj ponownie”.",
+      "NOT_MAPPED": "Na stronie „Narzędzie projektowe” wskaż, dokąd mają trafiać elementy projektu, a potem kliknij „Spróbuj ponownie”.",
+      "MAPPING_INVALID": "Na stronie „Narzędzie projektowe” otwórz mapowanie elementów, popraw to, co oznaczono, zapisz i kliknij „Spróbuj ponownie”.",
+      "NO_HANDLER": "Na razie nie trzeba nic robić: oznacz jako rozwiązane.",
+      "INTERNAL": "Kliknij „Spróbuj ponownie”. Jeśli znowu się nie uda, podaj zespołowi platformy godzinę zdarzenia.",
+      "other": "Kliknij „Spróbuj ponownie”. Jeśli znowu się nie uda, wprowadź zmianę ręcznie w {{tool}} i oznacz jako rozwiązane.",
+      "PARENT_NOT_SENT": "Sprawdź poniżej synchronizację elementu nadrzędnego i najpierw ją napraw; potem kliknij tutaj „Spróbuj ponownie”.",
+      "NO_ITEM": "Nie trzeba nic robić: oznacz jako rozwiązane.",
+      "GITHUB_SIGN_IN_FAILED": "Poproś zespół platformy o sprawdzenie ustawień aplikacji GitHub, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_NO_ACCESS": "Poproś administratora GitHub o zaakceptowanie uprawnień, o które aplikacja platformy prosi dla repozytorium, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_NOT_FOUND": "Jeśli issue usunięto lub przeniesiono, powiąż element z innym na jego stronie. W przeciwnym razie sprawdź repozytorium i gałąź na stronie GitHub projektu: mogły zmienić nazwę lub zostać usunięte. Popraw to, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_UNREACHABLE": "Samo ponawia próbę. Jeśli nadal się nie udaje, sprawdź stronę stanu GitHub i kliknij „Spróbuj ponownie”.",
+      "GITHUB_ERROR": "Samo ponawia próbę. Jeśli nadal się nie udaje, kliknij „Spróbuj ponownie” później.",
+      "GITHUB_REJECTED": "Przeczytaj komunikat. W przypadku dokumentu to często chroniona gałąź: zezwól aplikacji platformy na zapis w tej gałęzi w GitHub lub publikuj przez pull requesty. W przypadku issue sprawdź typy issues projektu na stronie mapowania. Potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_NOT_CONNECTED": "Poproś administratora firmy o połączenie GitHub w ustawieniach firmy, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_NOT_CONFIGURED": "Poproś zespół platformy o skonfigurowanie aplikacji GitHub, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_NOT_MAPPED": "Wybierz repozytorium na stronie GitHub projektu, a potem kliknij „Spróbuj ponownie”.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Poproś administratora firmy o ponowne wybranie repozytorium w ustawieniach firmy lub wybierz inne na stronie GitHub projektu, a potem kliknij „Spróbuj ponownie”.",
+      "TASKS_NOT_MAPPED": "Na stronie „Narzędzie projektowe” otwórz mapowanie elementów, wybierz typ zgłoszenia dla zadań planu rozwoju, a potem kliknij „Spróbuj ponownie”.",
+      "TOOL_SIGN_IN_FAILED": "Poproś administratora firmy o odnowienie logowania w ustawieniach firmy, {{tool}}, a potem kliknij „Testuj” i „Spróbuj ponownie”.",
+      "TOOL_NOT_FOUND": "Sprawdź, gdzie trafiają elementy w {{tool}}: projekt mógł zmienić nazwę lub zgłoszenie mogło zostać usunięte. Popraw to, a potem kliknij „Spróbuj ponownie”.",
+      "TOOL_UNREACHABLE": "Samo ponawia próbę. Jeśli nadal się nie udaje, sprawdź, czy {{tool}} działa, i kliknij „Spróbuj ponownie”.",
+      "TOOL_ERROR": "Samo ponawia próbę. Jeśli nadal się nie udaje, kliknij „Spróbuj ponownie” później.",
+      "TOOL_REJECTED": "Przeczytaj komunikat: często chodzi o wymagane pole lub wartość, na którą {{tool}} nie pozwala. Popraw mapowanie lub element i kliknij „Spróbuj ponownie” albo wprowadź zmianę ręcznie w {{tool}} i oznacz jako rozwiązane.",
+      "TOOL_NO_ACCESS": "Zezwól kontu platformy na tworzenie i edytowanie zgłoszeń w projekcie {{tool}}, a potem kliknij „Spróbuj ponownie”.",
+      "BUGS_NOT_MAPPED": "Na stronie „Narzędzie projektowe” otwórz mapowanie elementów, wybierz typ zgłoszenia dla defektów QA, a potem kliknij „Spróbuj ponownie”.",
+      "JIRA_APPROVAL_NEEDED": "Poproś administratora firmy o ponowną autoryzację {{tool}} w ustawieniach firmy. Potem zostanie to wysłane samo.",
+      "JIRA_CHOOSE_SITE": "Poproś administratora firmy o wybranie witryny {{tool}} w ustawieniach firmy. Potem zostanie to wysłane samo."
+    },
+    "jobs": "Historia synchronizacji",
+    "backfill": {
+      "title": "Wyślij elementy zatwierdzone przed mapowaniem",
+      "intro": "Epiki, funkcje i historyjki zatwierdzone przed zmapowaniem projektu nie dotarły do jego narzędzia. Wyświetl podgląd tego, co zostałoby wysłane: elementy, które już tam są i są aktualne, pozostają nietknięte, więc dwukrotne uruchomienie niczego nie zdubluje.",
+      "preview": "Podgląd",
+      "summary": "W {{project}}: do utworzenia {{create}}, do aktualizacji {{update}}, aktualne {{upToDate}}, już oczekujące {{waiting}}.",
+      "item": "Element",
+      "version": "Zatwierdzona wersja",
+      "action": "Co się stanie",
+      "send": "Wyślij elementy ({{count}})",
+      "queued": "W kolejce. Są wysyłane w tle, najpierw epiki.",
+      "actions": {
+        "create": "Zostanie utworzony",
+        "update": "Zostanie zaktualizowany",
+        "up_to_date": "Aktualny",
+        "waiting": "Już oczekuje"
+      }
+    },
+    "toolChanged": "projekt przeszedł na inne narzędzie"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Zainstaluj aplikację GitHub platformy w Waszej organizacji, aby można było publikować zatwierdzone dokumenty w Waszych repozytoriach. W GitHub daj aplikacji tylko potrzebne jej repozytoria; tutaj wybierz, z których może korzystać platforma.",
+      "notConfigured": "Aplikacja GitHub nie jest jeszcze skonfigurowana dla tej platformy. Zapytaj zespół platformy.",
+      "status": {
+        "active": "Połączono",
+        "disconnected": "Rozłączono"
+      },
+      "account": "Organizacja: {{account}}",
+      "selection": {
+        "all": "Aplikacja ma dostęp do wszystkich repozytoriów organizacji. Rozważ ograniczenie tego w GitHub.",
+        "selected": "Aplikacja ma dostęp tylko do repozytoriów wybranych w GitHub."
+      },
+      "lastTestOk": "ostatni test udany: {{when}}",
+      "lastTestFailed": "ostatni test nieudany: {{when}}",
+      "notTested": "jeszcze nie testowano",
+      "install": "Zainstaluj w GitHub",
+      "reinstall": "Zainstaluj ponownie lub zmień organizację",
+      "manage": "Zarządzaj aplikacją w GitHub",
+      "repositories": "Repozytoria, z których może korzystać platforma",
+      "repositoriesHint": "Administratorzy projektów widzą tylko te. Pozostałe są dla platformy niewidoczne.",
+      "noRepositories": "Aplikacja nie ma jeszcze dostępu do żadnego repozytorium. Dodaj repozytoria w GitHub, a potem wczytaj ponownie.",
+      "missing": "Wybrane wcześniej, ale już niedostępne: {{names}}",
+      "private": "prywatne",
+      "saveRepositories": "Zapisz repozytoria",
+      "repositoriesSaved": "Zapisano repozytoria.",
+      "test": "Przetestuj połączenie",
+      "testOk": "Połączenie działa. Widoczne repozytoria: {{visible}}, wybrane: {{chosen}}.",
+      "disconnect": "Rozłącz",
+      "disconnected": "Rozłączono. Foldery projektów zostały zachowane. Aby usunąć aplikację z organizacji, użyj „Zarządzaj aplikacją w GitHub”.",
+      "installing": "Kończenie instalacji GitHub…",
+      "installed": "Połączono GitHub. Teraz wybierz repozytoria, z których może korzystać platforma.",
+      "requested": "Instalację wysłano do autoryzacji do właściciela organizacji. Wróć, gdy zostanie autoryzowana.",
+      "back": "Wróć do ustawień",
+      "method": "Jak zatwierdzone pliki trafiają do repozytorium",
+      "methods": {
+        "pull_request": "Przez pull request (zalecane)",
+        "direct": "Bezpośrednio do gałęzi projektu"
+      },
+      "methodHints": {
+        "pull_request": "Każda zatwierdzona wersja otwiera lub aktualizuje pull request; scala go człowiek, więc obowiązują reguły i recenzje repozytorium.",
+        "direct": "Każda zatwierdzona wersja jest zapisywana commitem bezpośrednio w gałęzi projektu. Używaj tego tylko tam, gdzie aplikacja może zapisywać w gałęzi."
+      },
+      "methodSaved": "Zapisano sposób publikowania."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Używajcie GitHub jako narzędzia, w którym zespoły planują pracę: zatwierdzone epiki, funkcje i historyjki użytkownika stają się issues w wybranych powyżej repozytoriach. Jest to niezależne od publikowania dokumentów.",
+      "connectFirst": "Najpierw połącz GitHub w sekcji powyżej.",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "withBoards": "autoryzowano issues i tablice projektów",
+      "withoutBoards": "autoryzowano issues, tablice projektów niedostępne",
+      "takenBack": "GitHub zgłasza, że uprawnienie do issues nie jest już autoryzowane. Nic nie przepadło: zaakceptuj je ponownie, a potem sprawdź.",
+      "how": "Jak to włączyć",
+      "step1": "W GitHub właściciel organizacji akceptuje nowe uprawnienia: Issues oraz Projects dla tablic. GitHub powiadamia właścicieli i pokazuje prośbę na stronie aplikacji.",
+      "step2": "Wróć tutaj i sprawdź.",
+      "nothingElse": "Do czasu akceptacji publikowanie dokumentów i powiązania kodu działają jak dotąd. Tablic można używać tylko z organizacją, a nie z kontem osobistym.",
+      "open": "Otwórz aplikację w GitHub",
+      "turnOn": "Sprawdź i włącz",
+      "check": "Sprawdź uprawnienia",
+      "turnOff": "Wyłącz",
+      "turnedOn": "GitHub Issues jest włączone. Każdy projekt może teraz wybrać je jako swoje narzędzie.",
+      "checked": "Uprawnienia są w porządku.",
+      "turnedOff": "GitHub Issues jest wyłączone. Ustawienia projektów zostały zachowane.",
+      "notApproved": "Uprawnienie do issues nie jest jeszcze autoryzowane w GitHub. Poproś właściciela organizacji o jego zaakceptowanie, a potem sprawdź ponownie."
+    },
+    "mapping": {
+      "link": "Repozytorium GitHub",
+      "back": "Wróć do projektu",
+      "title": "Repozytorium GitHub",
+      "intro": "Wybierz, gdzie publikowane są zatwierdzone dokumenty tego projektu: repozytorium i folder, z podfolderem dla każdego etapu.",
+      "notConnected": "GitHub nie jest jeszcze połączony. Łączy go administrator firmy w Ustawieniach.",
+      "noRepositories": "Nie ma jeszcze dostępnych repozytoriów. Wybiera je administrator firmy w Ustawieniach.",
+      "current": "Dokumenty trafiają do {{repository}}, gałąź {{branch}}, folder {{folder}}.",
+      "open": "Otwórz w GitHub",
+      "repository": "Repozytorium",
+      "branch": "Gałąź",
+      "branchHint": "Puste: domyślna gałąź repozytorium.",
+      "folder": "Folder",
+      "folderHint": "Puste: {{folder}}",
+      "stages": "Foldery etapów",
+      "save": "Zapisz",
+      "saved": "Zapisano.",
+      "remove": "Usuń",
+      "publishPrompts": "Publikuj też instrukcje AI",
+      "publishPromptsHint": "Główne instrukcje platformy trafiają do folderu projektu (ai-prompts), a utworzone z nich pliki dla narzędzi do kodowania do .github, skąd odczytuje je GitHub Copilot.",
+      "publishing": "Publikowanie",
+      "publishingIntro": "Każda zatwierdzona wersja jest publikowana w chwili zatwierdzenia. Elementy zatwierdzone, zanim projekt miał repozytorium, można opublikować teraz.",
+      "publishAll": "Opublikuj zatwierdzone elementy",
+      "publishAllDone": "W kolejce do publikacji: {{queued}}; już aktualne: {{upToDate}}.",
+      "publishPromptsNow": "Opublikuj teraz instrukcje AI",
+      "promptsQueued": "Instrukcje AI czekają w kolejce do publikacji.",
+      "promptsPublishedAt": "Ostatnia publikacja instrukcji AI: {{when}}.",
+      "syncStatus": "Stan synchronizacji"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "Zatwierdzona wersja {{version}} jest opublikowana jako {{path}}.",
+      "openFile": "Otwórz plik",
+      "pull": {
+        "open": "Czeka na scalenie w pull requeście #{{number}}.",
+        "merged": "Scalono pull requestem #{{number}}.",
+        "closed": "Pull request #{{number}} zamknięto bez scalenia."
+      },
+      "openPull": "Otwórz pull request",
+      "direct": "Zapisano commitem bezpośrednio w gałęzi projektu.",
+      "when": "Opublikowano: {{when}}.",
+      "notApproved": "Trafi do {{repository}} po zatwierdzeniu wersji. Szkice nigdy nie są publikowane.",
+      "notYet": "Jeszcze nie opublikowano w {{repository}}.",
+      "failed": "Publikowanie nie powiodło się.",
+      "askAdmin": "Administrator projektu może spróbować ponownie.",
+      "retrying": "Publikowanie samo ponowi próbę.",
+      "queued": "Publikowanie…",
+      "release": "Szkic wydania {{tag}} czeka w GitHub, aż ktoś go opublikuje.",
+      "openRelease": "Otwórz szkic wydania"
+    },
+    "code": {
+      "title": "Repozytoria kodu",
+      "intro": "Co kilka minut platforma szuka w {{repository}} i w zaznaczonych tu repozytoriach gałęzi i pull requestów, które wymieniają kod elementu.",
+      "legend": "Repozytoria z kodem projektu",
+      "save": "Zapisz repozytoria kodu",
+      "saved": "Zapisano repozytoria kodu. Platforma szuka teraz kodu.",
+      "scanned": "Wyszukiwanie w GitHub: nowe powiązania {{linked}}, zmienione {{updated}}."
+    }
+  },
+  "code": {
+    "title": "Kod",
+    "intro": "Powiązywane są tu gałęzie i pull requesty z {{code}} w nazwie lub tytule, z repozytoriów {{repositories}}.",
+    "pulls": "Pull requesty",
+    "branches": "Gałęzie",
+    "state": {
+      "open": "Otwarte",
+      "merged": "Scalony",
+      "closed": "Zamknięty",
+      "active": "Aktywna",
+      "deleted": "Usunięty"
+    },
+    "source": {
+      "auto": "Znaleziono po kodzie",
+      "manual": "Powiązano ręcznie",
+      "issue": "Powiązano z jego issue w GitHub"
+    },
+    "since": "od {{when}}",
+    "none": "Nie powiązano jeszcze kodu. Umieść kod elementu w nazwie gałęzi lub tytule pull requesta, na przykład feature/{{code}}-sign-up.",
+    "scan": "Szukaj teraz w GitHub",
+    "scannedAt": "Ostatnie wyszukiwanie: {{when}}",
+    "found": "Znaleziono nowe powiązania kodu.",
+    "nothingNew": "Nie znaleziono nic nowego.",
+    "linkIntro": "Lub wklej adres pull requesta albo gałęzi:",
+    "url": "Adres pull requesta lub gałęzi",
+    "link": "Powiąż",
+    "remove": "Usuń",
+    "removeLabel": "Usuń powiązanie z {{name}}",
+    "ci": {
+      "passed": "CI: zaliczone",
+      "failed": "CI: niepowodzenie",
+      "running": "CI: w trakcie",
+      "none": "Brak kontroli CI",
+      "unknown": "CI: jeszcze nie odczytano"
+    }
+  },
+  "tools": {
+    "title": "Narzędzia projektowe",
+    "intro": "Zatwierdzone elementy trafiają do narzędzia, w którym pracują Wasze zespoły. Połącz je tutaj; każdy projekt wybiera potem jedno połączone narzędzie.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "narzędzie projektowe",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Połączono",
+      "needs_attention": "Wymaga uwagi",
+      "not_connected": "Niepołączone"
+    },
+    "notAvailable": "Jeszcze niedostępne",
+    "connect": "Połącz {{tool}}",
+    "manage": "Zarządzaj {{tool}}",
+    "project": {
+      "link": "Narzędzie projektowe",
+      "back": "Wróć do projektu",
+      "backToTool": "Wróć do narzędzia projektowego",
+      "title": "Narzędzie projektowe",
+      "intro": "Wybierz, dokąd trafiają zatwierdzone elementy tego projektu. Projekt wysyła do jednego narzędzia.",
+      "choices": "Narzędzie dla tego projektu",
+      "none": "Brak: zatwierdzone elementy zostają na platformie",
+      "notConnected": "Twoja firma nie połączyła jeszcze tego narzędzia. Robi to administrator firmy w ustawieniach firmy.",
+      "needsAttention": "Połączenie ma problem. Administrator firmy może je przetestować w ustawieniach firmy.",
+      "noTools": "Twoja firma nie połączyła jeszcze narzędzia projektowego. Robi to administrator firmy w ustawieniach firmy.",
+      "tickets": "Zgłoszenia w tym narzędziu: {{count}}",
+      "save": "Zapisz",
+      "saved": "Zapisano narzędzie projektowe.",
+      "setup": "Skonfiguruj {{tool}}",
+      "needsSetup": "Nic nie jest jeszcze wysyłane: wskaż, gdzie elementy trafiają w {{tool}}.",
+      "manage": "Zmień, gdzie elementy trafiają w {{tool}}",
+      "sync": "Stan synchronizacji",
+      "confirmTitle": "Przestać wysyłać do {{tool}}?",
+      "confirm": "Zgłoszenia tego projektu w {{tool}}: {{count}}. Pozostaną tam, a linki do nich nadal będą tu widoczne. Platforma przestanie je aktualizować i odczytywać ich postęp, a to, co czeka na wysłanie, zostanie zatrzymane.",
+      "confirmYes": "Zmień narzędzie",
+      "confirmNo": "Zachowaj {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Połącz witrynę Jira Cloud firmy, aby zatwierdzone elementy mogły trafiać do projektów, w których pracują Wasze zespoły. Aplikację platformy autoryzujesz na stronie Atlassian: nie wpisuje się tu hasła ani tokenu.",
+      "account": "Platforma działa w Jira z prawami osoby, która udziela autoryzacji. Użyj konta utworzonego w tym celu, które może tworzyć zgłoszenia w mapowanych projektach.",
+      "notConfigured": "Aplikacja Jira nie jest jeszcze skonfigurowana dla tej platformy. Zapytaj zespół platformy.",
+      "status": {
+        "active": "Połączono",
+        "disconnected": "Rozłączono",
+        "attention": "Wymaga uwagi"
+      },
+      "site": "Witryna: {{name}} ({{url}})",
+      "approvalNeeded": "Jira nie przyjmuje już autoryzacji udzielonej przez Twoją firmę. Autoryzuj połączenie ponownie: to, co czeka na wysłanie, jest zachowane i zostanie potem wysłane samo.",
+      "chooseSite": "Twoja autoryzacja obejmuje kilka witryn Jira. Wybierz tę, w której pracują Wasze zespoły.",
+      "siteLabel": "Witryna Jira",
+      "saveSite": "Użyj tej witryny",
+      "siteSaved": "Zapisano witrynę Jira.",
+      "connect": "Połącz Jira",
+      "approveAgain": "Autoryzuj ponownie",
+      "finishing": "Kończenie łączenia…",
+      "connected": "Połączono Jira. Administrator projektu może teraz zmapować projekt na projekt Jira.",
+      "lastTestOk": "ostatni test udany: {{when}}",
+      "lastTestFailed": "ostatni test nieudany: {{when}}",
+      "test": "Przetestuj połączenie",
+      "testOk": "Połączenie działa. Widoczne projekty: {{count}}.",
+      "disconnect": "Rozłącz",
+      "disconnected": "Rozłączono. Klucze usunięto; mapowania projektów i powiązania zostały zachowane. Aby cofnąć także autoryzację, usuń aplikację z połączonych aplikacji konta Atlassian, które jej udzieliło.",
+      "usage": "Wywołania Jira: {{hour}} w tej godzinie ({{points}} punktów z godzinnego limitu Jira), {{day}} w ciągu ostatnich 24 godzin.",
+      "usageRefused": "Ile razy w ciągu ostatnich 24 godzin Jira poprosiła platformę o odczekanie: {{count}}. Wysyłanie jest potem samo wznawiane."
+    }
+  }
+}

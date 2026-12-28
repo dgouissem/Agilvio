@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "Betöltés",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "reload": "Újratöltés",
+    "close": "Bezárás"
+  },
+  "errors": {
+    "loadFailed": "Hiba történt a cég adatainak betöltésekor. Próbálja újra, vagy váltson céget.",
+    "NETWORK": "A kiszolgáló nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.",
+    "UNKNOWN": "Valami hiba történt. Próbálja újra.",
+    "NOT_FOUND": "Ez a projekt nem létezik, vagy Ön nem tagja.",
+    "FORBIDDEN": "Ehhez a művelethez nincs jogosultsága.",
+    "TENANT_FORBIDDEN": "Ehhez a céghez nincs hozzáférése.",
+    "VALIDATION_FAILED": "Néhány mező érvénytelen. Ellenőrizze őket, és próbálja újra.",
+    "PROJECT_KEY_TAKEN": "Ezt a kulcsot már egy másik projekt használja.",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "A projektadminisztrátornak a cég aktív tagjának kell lennie.",
+    "NOT_IN_COMPANY": "Ez a személy nem aktív tagja a cégnek.",
+    "LAST_PROJECT_ADMIN": "Egy projektnek legalább egy adminisztrátorra van szüksége. Előbb jelöljön ki valaki mást.",
+    "ALREADY_IN_COMPANY": "Ez a személy már szerepel a cégében (meghívott, aktív vagy inaktivált).",
+    "SIGN_IN_SERVICE_FAILED": "A bejelentkezési szolgáltatás nem válaszolt. Semmi sem lett elmentve. Próbálja újra néhány perc múlva.",
+    "INVITATION_EMAIL_FAILED": "A személy fel lett véve, de az e-mailt nem sikerült elküldeni. Használja az „E-mail újraküldése” lehetőséget.",
+    "CANNOT_CHANGE_SELF": "A saját fiókját nem inaktiválhatja. Kérjen meg egy másik cégadminisztrátort.",
+    "STILL_INVITED": "Ez a személy még nem fogadta el a meghívót.",
+    "NOT_INVITED": "Ez a személy már elfogadta a meghívót.",
+    "ACCOUNT_MISMATCH": "Ez az e-mail-cím egy másik bejelentkezési fiókhoz tartozik. Forduljon a platform ügyfélszolgálatához.",
+    "SSO_DOMAIN_NOT_ALLOWED": "A munkahelyi fiókja e-mail-tartománya nem engedélyezett ennek a cégnek a Microsoft-bejelentkezéséhez. Kérdezze meg a cégadminisztrátort.",
+    "DOMAIN_TAKEN": "A(z) {{domain}} tartományt már egy másik cég használja. Ha az Önöké, forduljon a platform ügyfélszolgálatához.",
+    "ENTRA_SETUP_FAILED": "A bejelentkezési szolgáltatás nem tudta beállítani a Microsoft-bejelentkezést. Ellenőrizze a címtárazonosítót, és próbálja újra. Semmi sem lett elmentve.",
+    "ACCOUNT_LINK_REFUSED": "Ez az e-mail-cím már egy másik bejelentkezési fiókhoz van kapcsolva. Forduljon a platform ügyfélszolgálatához.",
+    "DRAFT_CHANGED": "Valaki más elmentette ezt a piszkozatot, miután Ön megnyitotta. Töltse újra az oldalt a módosítások megtekintéséhez; az Ön el nem mentett módosításai elvesznek.",
+    "NOT_AN_EDITOR": "Ezt a piszkozatot csak a tulajdonos és a közreműködők módosíthatják.",
+    "NOT_EDITABLE": "Ez a verzió már nem módosítható.",
+    "FORM_NOT_AVAILABLE": "Ilyen elem még nem hozható létre.",
+    "UNKNOWN_LIST": "Ez a lista nem létezik.",
+    "FILE_TOO_LARGE": "A fájl nagyobb, mint 25 MB. Osszon meg helyette hivatkozást.",
+    "FILE_MISSING": "Válassza ki a feltöltendő fájlt.",
+    "FILE_STORE_FAILED": "A fájlt nem sikerült tárolni. Próbálja újra néhány perc múlva.",
+    "FILE_NOT_CLEAN": "Ez a fájl még nem nyitható meg: nem ment át a kártevő-ellenőrzésen.",
+    "MOVE_NOT_ALLOWED": "Ez a lépés az elem jelenlegi állapotában nem lehetséges. Töltse újra az oldalt, hogy lássa, hol tart.",
+    "OWNER_ONLY": "Ezt csak az elem tulajdonosa teheti meg.",
+    "CHECKS_FAILED": "Beküldés előtt javítsa ki a felsorolt problémákat.",
+    "CHECKS_WARNINGS": "Olvassa el a figyelmeztetéseket, majd ha szeretné, küldje be mégis.",
+    "RESOLVE_THREAD_START": "A szál első megjegyzését oldja meg.",
+    "NO_ELIGIBLE_APPROVER": "Ezt az elemet egyelőre senki sem hagyhatja jóvá. Lásd lent: „Kitől kérünk jóváhagyást”.",
+    "NO_APPROVAL_RULES": "A cégének még nincsenek jóváhagyási szabályai. Forduljon az ügyfélszolgálathoz.",
+    "STAGE_NEEDS_APPROVER": "Minden szakaszhoz legalább egy jóváhagyó kell.",
+    "NOTHING_TO_PUBLISH": "Ez a piszkozat megegyezik az érvényes szabályokkal: nincs mit közzétenni.",
+    "NO_DRAFT": "Nincsenek közzé nem tett módosítások.",
+    "NOT_A_MEMBER": "Ez a személy nem aktív tagja a cégnek.",
+    "NOT_AN_APPROVER": "Ennek a verziónak a jóváhagyását nem Öntől kértük.",
+    "REASON_REQUIRED": "A cége indoklást kér ehhez a döntéshez.",
+    "NOT_OPEN_FOR_INPUT": "Véleményezőt csak az elem írása vagy véleményezése közben lehet meghívni.",
+    "CANNOT_INVITE_SELF": "Saját magát nem hívhatja meg.",
+    "CANNOT_COMMENT": "Ennek a személynek a szerepköre nem engedi, hogy ebben a szakaszban megjegyzést írjon.",
+    "ALREADY_INVITED": "Ez a személy már meg van hívva.",
+    "NO_PARENT_STAGE": "Ez az elemtípus nem származik másik elemből.",
+    "WRONG_PARENT_STAGE": "Ez az elem nem származhat abból az elemből.",
+    "ALREADY_LINKED": "Ez az elem már kapcsolódik egy jegyhez.",
+    "RISK_ONLY": "A valószínűség, a hatás és az intézkedés csak kockázatokra vonatkozik.",
+    "SAME_ITEM": "Egy elem nem kapcsolható önmagához.",
+    "NO_APPROVED_VERSION": "Ennek az elemnek még nincs jóváhagyott verziója. A legújabb verzió exportálásához törölje a „Csak jóváhagyott verziók” jelölését.",
+    "AI_OFF": "Az AI ki van kapcsolva ennél a cégnél. Cégadminisztrátor kapcsolhatja be a Beállításokban.",
+    "AI_OFF_FOR_PROJECT": "Az AI ki van kapcsolva ennél a projektnél.",
+    "AI_NOT_CONFIGURED": "Ehhez a platformhoz még nincs AI-szolgáltató beállítva.",
+    "AI_TERMS_NOT_ACCEPTED": "Előbb olvassa el és fogadja el a szolgáltató érvényes adatkezelési feltételeit.",
+    "AI_REJECTED_KEY": "Az AI-szolgáltató nem fogadta el a platform kulcsát. Kérje meg a platform csapatát, hogy ellenőrizze.",
+    "AI_RATE_LIMITED": "Az AI-szolgáltató túlterhelt. Próbálja újra egy perc múlva.",
+    "AI_TIMEOUT": "Az AI-szolgáltató nem válaszolt időben. Próbálja újra.",
+    "AI_UNREACHABLE": "Az AI-szolgáltató nem érhető el. Próbálja újra később.",
+    "AI_PROVIDER_ERROR": "Az AI-szolgáltató nem tudott válaszolni. Próbálja újra később.",
+    "AI_LIMIT_REACHED": "A cég e havi AI-kerete elfogyott, ezért az AI a következő hónap 1. napjáig szünetel. Cégadminisztrátor megemelheti a keretet a Beállításokban.",
+    "AI_SERVICE_REFUSED": "Az AI-szolgáltatás nem végezhet műveleteket a platformon.",
+    "NO_APPROVED_PARENT": "Az AI csak jóváhagyott fölérendelt elemekből ír piszkozatot. Előbb kapcsoljon hozzá egy jóváhagyott fölérendelt elemet.",
+    "NOTHING_TO_DRAFT": "Már minden szövegmezőben van szöveg. Válassza ki, melyiket írja újra.",
+    "NOT_DRAFTABLE": "Az AI csak szövegmezőkbe írhat piszkozatot.",
+    "NOT_IMPROVABLE": "Az AI csak szövegmezőket javíthat.",
+    "AI_UNREADABLE_ANSWER": "Az AI olyan formában válaszolt, amelyet a platform nem tudott használni. Próbálja újra.",
+    "AI_REFUSED": "Az AI-szolgáltató elutasította ezt a kérést.",
+    "ALREADY_DECIDED": "Erről a javaslatról már született döntés.",
+    "SUGGESTION_OUTDATED": "Az elemnek a javaslat óta új verziója van. Kérdezzen újra.",
+    "NOT_IN_SUGGESTION": "Ez a mező nem szerepel ebben a javaslatban.",
+    "UNKNOWN_FIELD": "Nincs ilyen mező ezen az űrlapon.",
+    "NO_OPEN_COMMENTS": "Nincsenek összefoglalható nyitott megjegyzések.",
+    "FINDING_CLOSED": "Ezt az észrevételt már elvetették, vagy egy újabb ellenőrzés felváltotta.",
+    "SAME_LANGUAGE": "Ez az elem már ezen a nyelven van.",
+    "HANDOFF_MODE_NOT_ALLOWED": "Az Ön szerepköre nem engedi ezt az átadási módot.",
+    "GITHUB_NOT_CONNECTED": "A cége még nem kapcsolta össze a GitHubot.",
+    "ADO_SIGN_IN_FAILED": "Az Azure DevOps nem fogadta el a bejelentkezést. Ellenőrizze az azonosítókat és a titkos kulcsot, valamint azt, hogy az alkalmazás a szervezet felhasználója-e.",
+    "ADO_NO_ACCESS": "A kapcsolatnak ehhez nincs hozzáférése az Azure DevOpsban. Kérje az Azure DevOps rendszergazdájától.",
+    "ADO_NOT_FOUND": "Nem található az Azure DevOpsban.",
+    "ADO_UNREACHABLE": "Az Azure DevOps nem érhető el. Próbálja újra hamarosan.",
+    "ADO_ERROR": "Az Azure DevOps hibával válaszolt. Próbálja újra hamarosan.",
+    "NOT_CONNECTED": "Ez a projekteszköz nincs összekapcsolva.",
+    "SECRET_MISSING": "A tárolt titkos kulcs nem található. Írja be újra a cégbeállításokban.",
+    "SECRET_STORE_NOT_CONFIGURED": "Ebben a telepítésben nincs beállítva kulcstároló.",
+    "MAPPING_REQUIRED": "Ez a folyamat testre szabott: előbb rendelje hozzá minden típust és minden mezőt.",
+    "MAPPING_INVALID": "A hozzárendelésben problémák vannak: lásd a jelöléseket a táblázatban.",
+    "SYNC_NOT_FAILED": "Csak sikertelen szinkronizálás próbálható újra vagy jelölhető megoldottnak.",
+    "SYNC_ALREADY_WAITING": "Ugyanez a szinkronizálás már futásra vár.",
+    "PROPOSAL_CLOSED": "Ezt a módosítást már elintézték.",
+    "NOT_A_DRAFT": "Előbb nyissa meg újra az elemet: a módosítás ezután az új piszkozatba kerül.",
+    "STAGE_NOT_SYNCED": "Ennek a szakasznak az elemeit nem küldjük el a projekteszközbe.",
+    "GITHUB_NOT_CONFIGURED": "A GitHub-alkalmazás még nincs beállítva ehhez a platformhoz.",
+    "GITHUB_SIGN_IN_FAILED": "A GitHub nem fogadta el a bejelentkezést. Próbálja meg újra a telepítést.",
+    "GITHUB_NO_ACCESS": "A GitHub-alkalmazásnak ehhez nincs hozzáférése.",
+    "GITHUB_NOT_FOUND": "Nem található a GitHubon, vagy az alkalmazás nem látja.",
+    "GITHUB_UNREACHABLE": "A GitHub nem érhető el. Próbálja újra később.",
+    "GITHUB_ERROR": "A GitHub hibával válaszolt. Próbálja újra később.",
+    "GITHUB_BUSY": "A GitHub túlterhelt, és várakozást kér. Próbálja újra hamarosan.",
+    "GITHUB_STATE_INVALID": "Ezt a GitHub-telepítést nem Ön indította itt. Kezdje újra a Beállításokban.",
+    "GITHUB_STATE_EXPIRED": "A telepítés túl sokáig tartott. Kezdje újra a Beállításokban.",
+    "GITHUB_INSTALLATION_NOT_YOURS": "Az Ön GitHub-fiókjának nincs hozzáférése ehhez a telepítéshez.",
+    "GITHUB_INSTALLATION_IN_USE": "Ezt a telepítést már egy másik cég használja. Telepítsék az alkalmazást a saját szervezetükben.",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "Az alkalmazás nem éri el az egyik kiválasztott adattárat.",
+    "GITHUB_REPOSITORY_IN_USE": "Egy projekt még használja ezt az adattárat. Előbb helyezze át a projektet.",
+    "GITHUB_REPOSITORY_MISSING": "Az alkalmazás már nem éri el az egyik kiválasztott adattárat. Adja hozzá újra a GitHubon, vagy távolítsa el itt.",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "Ez az adattár nincs a cég által kiválasztottak között.",
+    "GITHUB_ISSUES_OFF": "Ebben az adattárban nem hozhatók létre issue-k. Kapcsolja be őket az adattár GitHub-beállításaiban, vagy válasszon másik adattárat.",
+    "GITHUB_FOLDER_IN_USE": "Ezt a mappát, vagy egy benne vagy fölötte lévő mappát, már egy másik projekt használja.",
+    "GITHUB_NOT_MAPPED": "A projektnek még nincs GitHub-adattára.",
+    "GITHUB_PROMPTS_OFF": "Az AI-utasítások közzététele ki van kapcsolva ennél a projektnél.",
+    "GITHUB_REJECTED": "A GitHub elutasította a módosítást.",
+    "CODE_LINK_URL_INVALID": "Ez nem egy GitHubon lévő pull request vagy ág címe.",
+    "CODE_LINK_NOT_FOUND": "A GitHubon nincs ilyen pull request vagy ág (vagy az alkalmazás nem látja).",
+    "CODE_LINK_EXISTS": "Ez már kapcsolódik az elemhez.",
+    "APPROVAL_RULES_MISSING_STAGE": "Ennek a szakasznak még nincsenek jóváhagyási szabályai. Kérje meg a cégadminisztrátort, hogy tegye közzé a jóváhagyási szabályokat.",
+    "LINK_NOT_SAVED": "Az ellenőrzés előtt mentse el a hivatkozást az űrlapon.",
+    "NOT_A_TEST_STRATEGY": "Teszteseteket csak tesztstratégiához lehet javasoltatni.",
+    "STORY_NOT_IN_FEATURE": "Ez a történet nem jóváhagyott felhasználói története ennek a funkciónak.",
+    "NO_CRITERIA": "A jóváhagyott történeteknek még nincsenek elfogadási feltételeik, amelyekhez teszteseteket lehetne írni.",
+    "NOT_A_TEST_RUN": "Így csak QA-validálás foglalható össze.",
+    "NO_RESULTS": "Ennek a tesztfuttatásnak még nincsenek eredményei.",
+    "TOOL_NOT_AVAILABLE": "Ez az eszköz még nem kapcsolható össze.",
+    "TOOL_NOT_CONNECTED": "A cége nem kapcsolta össze ezt az eszközt.",
+    "OTHER_TOOL_CHOSEN": "A projekt másik eszközt használ. Előbb módosítsa a projekteszközt.",
+    "CONFIRM_TOOL_CHANGE": "A projektnek jegyei vannak a jelenlegi eszközben. Előbb erősítse meg a váltást.",
+    "TICKET_LINKED": "Ez a jegy már egy másik elemhez kapcsolódik.",
+    "TICKET_NOT_FOUND": "Nem található ilyen számú jegy.",
+    "TICKET_WRONG_TYPE": "Ez a jegy nem az ehhez a szakaszhoz rendelt típusú.",
+    "TICKET_OTHER_PROJECT": "Ez a jegy az eszköz egy másik projektjében van.",
+    "TOOL_PROJECT_NOT_FOUND": "A kapcsolat nem látja ezt a projektet.",
+    "JIRA_NOT_CONFIGURED": "A Jira-alkalmazás még nincs beállítva ehhez a platformhoz.",
+    "JIRA_APPROVAL_NEEDED": "A Jira új engedélyt kér. Egy cégadminisztrátor adhatja meg a cégbeállításokban.",
+    "JIRA_APPROVAL_REFUSED": "Az Atlassian oldalán nem adtak engedélyt. Kezdje újra, amikor szeretné.",
+    "JIRA_SIGN_IN_FAILED": "A Jira nem fogadta el a bejelentkezést. Kapcsolja össze újra.",
+    "JIRA_NO_ACCESS": "A kapcsolatot engedélyező fióknak ehhez nincs hozzáférése a Jirában.",
+    "JIRA_NOT_FOUND": "Nem található a Jirában, vagy a kapcsolatot engedélyező fiók nem látja.",
+    "JIRA_BUSY": "A Jira túlterhelt, és várakozást kér. Próbálja újra hamarosan.",
+    "JIRA_UNREACHABLE": "A Jira nem érhető el. Próbálja újra hamarosan.",
+    "JIRA_ERROR": "A Jira hibával válaszolt. Próbálja újra hamarosan.",
+    "JIRA_NO_SITE": "Ez az engedély nem terjed ki olyan Jira-webhelyre, amelyet a platform használhatna. Engedélyezze újra, és válasszon Jirát tartalmazó webhelyet.",
+    "JIRA_CHOOSE_SITE": "Egy cégadminisztrátornak előbb ki kell választania a Jira-webhelyet a cégbeállításokban.",
+    "JIRA_SITE_IN_USE": "Egyes projektek még az eddig használt Jira-webhelyhez vannak rendelve. Előbb távolítsa el ezeket a hozzárendeléseket, vagy engedélyezze újra a webhelyet.",
+    "JIRA_STATE_INVALID": "Ezt az összekapcsolást nem Ön indította itt, vagy közben céget váltott. Kezdje újra.",
+    "JIRA_STATE_EXPIRED": "Az engedélyezés túl sokáig tartott. Kezdje újra."
+  },
+  "shell": {
+    "company": "Cég",
+    "language": "Nyelv",
+    "signIn": "Bejelentkezés",
+    "signOut": "Kijelentkezés",
+    "sections": "Részek",
+    "projects": "Projektek",
+    "settings": "Cégbeállítások",
+    "audit": "Naplózás",
+    "people": "Személyek",
+    "approvalRules": "Jóváhagyási szabályok",
+    "myWork": "Saját munkám",
+    "search": "Keresés",
+    "help": "Súgó"
+  },
+  "welcome": {
+    "title": "Üdvözöljük",
+    "body": "Jelentkezzen be céges fiókjával a projektjei megtekintéséhez.",
+    "unavailable": "A bejelentkezési szolgáltatás most nem érhető el. Próbálja újra néhány perc múlva.",
+    "workTitle": "Vagy jelentkezzen be munkahelyi fiókjával",
+    "workEmail": "Munkahelyi e-mail-cím",
+    "workContinue": "Tovább",
+    "workUnknown": "A cége itt nem használ Microsoft-bejelentkezést. Használja a fenti „Bejelentkezés” gombot."
+  },
+  "home": {
+    "projectsTitle": "A(z) {{company}} projektjei",
+    "noProjects": "Még nincsenek projektek. Az elsőt egy cégadminisztrátor hozhatja létre.",
+    "chooseCompany": "Válasszon céget az oldal tetején a projektjei megtekintéséhez.",
+    "noCompanyTitle": "Ön még egyetlen céghez sem tartozik",
+    "noCompanyBody": "Kérjen meghívót egy cégadminisztrátortól, majd jelentkezzen be újra.",
+    "noProjectsAdmin": "Még nincsenek projektek. Hozza létre az elsőt.",
+    "supportAccess": "Ügyfélszolgálati hozzáférés: csak olvasható, és minden megnyitott oldal bekerül a cég naplójába.",
+    "notMember": "Nem tag (azért látja, mert cégadminisztrátor)"
+  },
+  "projects": {
+    "back": "Összes projekt",
+    "new": {
+      "button": "Új projekt",
+      "title": "Új projekt",
+      "name": "Projekt neve",
+      "key": "Kulcs",
+      "keyHint": "2–10 nagybetű vagy számjegy, betűvel kezdve, például MOB",
+      "projectAdmin": "Projektadminisztrátor",
+      "projectAdminHint": "Kezeli a projekt tagjait és szerepköreiket",
+      "create": "Projekt létrehozása"
+    },
+    "language": "Exportálás nyelve",
+    "languageAuto": "Mindenkinek a saját nyelve",
+    "languageSaved": "Mentve",
+    "languageHint": "A dokumentumok ezen a nyelven készülnek, hacsak valaki nem választ másikat."
+  },
+  "members": {
+    "title": "Tagok",
+    "add": "Tag hozzáadása",
+    "addTitle": "Tag hozzáadása",
+    "editTitle": "{{name}} szerepkörei",
+    "person": "Személy",
+    "roles": "Szerepkörök",
+    "projectAdmin": "Projektadminisztrátor",
+    "projectAdminHint": "Tagokat vehet fel és távolíthat el, és módosíthatja szerepköreiket. Magukhoz az elemekhez nem ad jogot.",
+    "noRole": "Nincs szerepkör",
+    "actions": "Műveletek",
+    "edit": "Szerepkörök módosítása",
+    "remove": "Eltávolítás"
+  },
+  "roles": {
+    "requester": {
+      "name": "Igénylő",
+      "help": "Üzleti igényeket nyújt be, és követi az alakulásukat"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "Eredmények, prioritások, terjedelem és elfogadás"
+    },
+    "sponsor": {
+      "name": "Szponzor",
+      "help": "Finanszírozza a munkát; ő felel az üzleti indoklásért"
+    },
+    "business_analyst": {
+      "name": "Üzleti elemző",
+      "help": "Funkcionális követelmények, üzleti szabályok, felhasználói történetek"
+    },
+    "solution_architect": {
+      "name": "Megoldástervező",
+      "help": "Architektúra, integrációk, korlátok"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / Szállítási vezető",
+      "help": "Vezeti a folyamatot, és figyeli az akadályokat"
+    },
+    "ux_designer": {
+      "name": "UX/UI-tervező",
+      "help": "Felhasználói útvonalak, drótvázak, felülettervezés"
+    },
+    "tech_lead": {
+      "name": "Műszaki vezető",
+      "help": "Megvalósítási megközelítés és szabványok"
+    },
+    "developer": {
+      "name": "Fejlesztő",
+      "help": "Megvalósít, és rögzíti a bizonyítékokat"
+    },
+    "qa_engineer": {
+      "name": "QA-mérnök",
+      "help": "Tesztstratégia, tesztesetek, eredmények"
+    },
+    "devops_engineer": {
+      "name": "DevOps-mérnök",
+      "help": "Környezetek, folyamatláncok, üzemeltetés"
+    },
+    "stakeholder": {
+      "name": "Érintett / Véleményező",
+      "help": "Visszajelzést ad, és rögzíti a döntéseket"
+    },
+    "release_owner": {
+      "name": "Kiadáskezelő",
+      "help": "Kiadási készültség és lezárás"
+    }
+  },
+  "languages": {
+    "en": "Angol (UK)",
+    "en_US": "Angol (USA)",
+    "zh_Hans": "Kínai (Egyszerűsített)",
+    "zh_Hant": "Kínai (Hagyományos)",
+    "cs": "Cseh",
+    "da": "Dán",
+    "nl": "Holland",
+    "fi": "Finn",
+    "fr": "Francia",
+    "de": "Német",
+    "hu": "Magyar",
+    "it": "Olasz",
+    "ja": "Japán",
+    "ko": "Koreai",
+    "nb": "Norvég",
+    "pl": "Lengyel",
+    "pt_BR": "Portugál (Brazília)",
+    "ru": "Orosz",
+    "es": "Spanyol",
+    "sv": "Svéd",
+    "tr": "Török",
+    "ar": "Arab"
+  },
+  "settings": {
+    "title": "Cégbeállítások",
+    "productName": "Terméknév",
+    "productNameHint": "A cégében mindenkinek megjelenik a fejlécben és a böngészőlapon",
+    "logoUrl": "Logó hivatkozása",
+    "logoUrlHint": "Egy https-hivatkozás a logó képére. Hagyja üresen, ha nem szeretne logót.",
+    "defaultLanguage": "Alapértelmezett nyelv",
+    "defaultLanguageHint": "Azoknál használjuk, akik még nem választottak nyelvet",
+    "saved": "Beállítások mentve."
+  },
+  "audit": {
+    "title": "Naplózás",
+    "intro": "Minden módosítás és minden megtagadott kísérlet a cégében. Az eseményeket soha nem lehet módosítani vagy törölni.",
+    "person": "Személy",
+    "anyone": "Bárki",
+    "recordType": "Rekord",
+    "anything": "Bármely rekord",
+    "from": "Ettől",
+    "to": "Eddig",
+    "apply": "Szűrők alkalmazása",
+    "when": "Mikor",
+    "what": "Mi történt",
+    "record": "Rekord",
+    "system": "Platform (telepítő szkript)",
+    "empty": "Egyetlen esemény sem felel meg ezeknek a szűrőknek.",
+    "more": "Továbbiak megjelenítése",
+    "outcomes": {
+      "denied": "megtagadva",
+      "failure": "sikertelen",
+      "success": "kész"
+    },
+    "actions": {
+      "tenant_created": "Cég létrehozva",
+      "tenant_settings_changed": "Cégbeállítások módosítva",
+      "project_created": "Projekt létrehozva",
+      "project_member_added": "Tag felvéve a projektbe",
+      "project_member_changed": "Tag szerepkörei módosítva",
+      "project_member_removed": "Tag eltávolítva a projektből",
+      "permission_denied": "Művelet megtagadva",
+      "support_access_opened": "Ügyfélszolgálati hozzáférés megnyitva",
+      "support_access_closed": "Ügyfélszolgálati hozzáférés lezárva",
+      "support_view": "Az ügyfélszolgálat megtekintett egy oldalt",
+      "person_invited": "Személy meghívva",
+      "person_invitation_resent": "Meghívó újraküldve",
+      "person_joined": "A személy elfogadta a meghívót",
+      "person_deactivated": "Személy inaktiválva",
+      "person_reactivated": "Személy újraaktiválva",
+      "sso_saved": "Microsoft-bejelentkezés mentve",
+      "sso_removed": "Microsoft-bejelentkezés leválasztva",
+      "person_joined_via_sso": "Személy csatlakozott Microsoft-bejelentkezéssel",
+      "item_created": "Elem létrehozva",
+      "item_draft_saved": "Piszkozat mentve",
+      "list_changed": "Céges lista módosítva",
+      "file_uploaded": "Fájl feltöltve",
+      "file_opened": "Fájl megnyitva",
+      "item_submitted": "Elem beküldve",
+      "item_withdrawn": "Elem visszavonva a véleményezésből",
+      "item_approved": "Elem jóváhagyva",
+      "item_changes_requested": "Módosítás kérve",
+      "item_rejected": "Elem elutasítva",
+      "item_reopened": "Elem újranyitva",
+      "item_superseded": "Verzió felváltva",
+      "item_blocked": "Elem blokkoltnak jelölve",
+      "item_unblocked": "Blokkolás megszüntetve",
+      "comment_added": "Megjegyzés hozzáadva",
+      "comment_resolved": "Megjegyzés megoldva",
+      "comment_reopened": "Megjegyzés újranyitva",
+      "approval_rules_draft_started": "Jóváhagyási szabályok módosítása megkezdve",
+      "approval_rules_stage_saved": "Szakasz módosítva a jóváhagyási szabályokban",
+      "approval_rules_stage_reset": "Szakasz visszaállítva az alapértelmezett jóváhagyási szabályokra",
+      "approval_rules_stages_added": "Új életciklus-szakaszok hozzáadva a jóváhagyási szabályok piszkozatához",
+      "approval_rules_published": "Új jóváhagyási szabályok közzétéve",
+      "approval_rules_draft_discarded": "Közzé nem tett jóváhagyási szabályok elvetve",
+      "review_decided": "Döntés egy véleményezésben",
+      "review_reviewer_invited": "Véleményező meghívva",
+      "record_created": "Kockázat, függőség vagy döntés rögzítve",
+      "record_updated": "Kockázat, függőség vagy döntés módosítva",
+      "record_closed": "Kockázat, függőség vagy döntés lezárva",
+      "record_linked": "Kockázat, függőség vagy döntés elemhez kapcsolva",
+      "record_unlinked": "Kockázat, függőség vagy döntés leválasztva egy elemről",
+      "item_link_added": "Két elem összekapcsolva",
+      "item_link_removed": "Két elem közötti kapcsolat eltávolítva",
+      "export_created": "Elem vagy szakasz exportálva Markdownként",
+      "project_settings_changed": "Projektbeállítások módosítva",
+      "tenant_ai_switched": "AI be- vagy kikapcsolva a cégnél",
+      "project_ai_switched": "AI be- vagy kikapcsolva a projektnél",
+      "tenant_ai_limit_changed": "Havi AI-keret módosítva",
+      "tenant_ai_style_changed": "AI írásstílusa módosítva",
+      "ai_suggestion_decided": "Döntés egy AI-javaslatról",
+      "ai_finding_dismissed": "AI-észrevétel elvetve",
+      "agent_handoff_created": "Átadási csomag létrehozva",
+      "tenant_handoff_roles_changed": "Átadási szerepkörök módosítva",
+      "integration_connected": "{{tool}} összekapcsolva",
+      "integration_updated": "{{tool}}: kapcsolat módosítva",
+      "integration_tested": "{{tool}}: kapcsolat tesztelve",
+      "integration_disconnected": "{{tool}} leválasztva",
+      "project_ado_mapped": "Projekt hozzárendelve az Azure DevOpshoz",
+      "project_ado_unmapped": "Azure DevOps-hozzárendelés eltávolítva",
+      "sync_job_failed": "Szinkronizálás sikertelen",
+      "sync_job_retried": "Szinkronizálás újra megkísérelve",
+      "sync_job_resolved": "Szinkronizálási hiba kézzel megoldva",
+      "item_sent_to_ado": "Elküldve az Azure DevOpsba",
+      "item_updated_in_ado": "Frissítve az Azure DevOpsban",
+      "project_ado_backfill": "Jóváhagyott elemek elküldve az Azure DevOpsba",
+      "ado_proposal_opened": "Jóváhagyott tartalom módosítva az Azure DevOpsban",
+      "ado_proposal_applied": "Új verzió indítva egy Azure DevOps-módosításból",
+      "ado_proposal_kept_approved": "Jóváhagyott szöveg megtartva egy Azure DevOps-módosítással szemben",
+      "item_linked_to_ado": "Kapcsolva egy munkaelemhez az Azure DevOpsban",
+      "integration_repositories_chosen": "Adattárak kiválasztva",
+      "project_github_mapped": "A projekt GitHub-mappája beállítva",
+      "project_github_unmapped": "A projekt GitHub-mappája eltávolítva",
+      "integration_publish_method_changed": "GitHub-közzététel módja módosítva",
+      "item_published_to_github": "Közzétéve a GitHubon",
+      "project_prompts_published_to_github": "AI-utasítások közzétéve a GitHubon",
+      "project_github_publish_all": "Jóváhagyott elemek sorba állítva a GitHubhoz",
+      "item_code_linked": "Kód elemhez kapcsolva",
+      "item_code_unlinked": "Kódkapcsolat eltávolítva egy elemről",
+      "project_code_repositories_changed": "Kódadattárak módosítva",
+      "project_read_from_ado": "Tábla beolvasva az Azure DevOpsból",
+      "tenant_branch_pattern_changed": "Ágnévminta módosítva",
+      "ado_task_removed": "Feladat eltávolítottnak jelölve az Azure DevOpsban",
+      "plan_tasks_sent_to_ado": "Fejlesztési terv feladatai elküldve az Azure DevOpsba",
+      "qa_validation_defects_sent_to_ado": "QA-hibák elküldve az Azure DevOpsba",
+      "release_items_marked": "Elemek kiadottnak jelölve",
+      "release_github_draft_created": "Kiadáspiszkozat létrehozva a GitHubon",
+      "release_tagged_in_ado": "Kiadott elemek címkézve az Azure DevOpsban",
+      "project_tool_chosen": "Projekteszköz módosítva",
+      "item_sent_to_tool": "{{tool}}: elküldve",
+      "item_updated_in_tool": "{{tool}}: frissítve",
+      "item_linked_to_ticket": "{{tool}}: jegyhez kapcsolva",
+      "project_tool_mapped": "{{tool}}: projekt hozzárendelve",
+      "project_tool_unmapped": "{{tool}}: hozzárendelés eltávolítva",
+      "project_tool_backfill": "{{tool}}: jóváhagyott elemek elküldve",
+      "project_read_from_tool": "{{tool}}: tábla beolvasva",
+      "ticket_proposal_opened": "{{tool}}: jóváhagyott tartalom módosítva",
+      "ticket_proposal_applied": "{{tool}}: új verzió indítva egy ottani módosításból",
+      "ticket_proposal_kept_approved": "{{tool}}: jóváhagyott szöveg megtartva egy ottani módosítással szemben",
+      "task_ticket_removed": "{{tool}}: feladat eltávolítottnak jelölve",
+      "plan_tasks_sent_to_tool": "{{tool}}: fejlesztési terv feladatai elküldve",
+      "qa_validation_defects_sent_to_tool": "{{tool}}: QA-hibák elküldve",
+      "release_tagged_in_tool": "{{tool}}: kiadott elemek címkézve",
+      "integration_approval_needed": "{{tool}}: új engedély szükséges"
+    },
+    "recordTypes": {
+      "Tenant": "Cég",
+      "TenantSettings": "Cégbeállítások",
+      "Project": "Projekt",
+      "ProjectMembership": "Projekttagság",
+      "SupportAccessGrant": "Ügyfélszolgálati hozzáférés",
+      "Route": "Oldal",
+      "TenantMembership": "Cégtagság",
+      "SsoConnection": "Microsoft-bejelentkezés",
+      "Item": "Elem",
+      "TenantList": "Céges lista",
+      "ItemFile": "Fájl",
+      "Comment": "Megjegyzés",
+      "ApprovalRuleSet": "Jóváhagyási szabályok",
+      "ProjectRecord": "Kockázat, függőség vagy döntés",
+      "Export": "Exportálás",
+      "AiSuggestion": "AI-javaslat",
+      "AiFinding": "AI-észrevétel",
+      "AgentHandoff": "Átadási csomag",
+      "IntegrationConnection": "Integrációs kapcsolat",
+      "SyncJob": "Szinkronizálási feladat"
+    }
+  },
+  "people": {
+    "title": "Személyek",
+    "intro": "Mindenki, aki a cégében használhatja a platformot. Az inaktivált személyek azonnal elveszítik a hozzáférésüket.",
+    "status": "Állapot",
+    "tenantAdmin": "Cégadminisztrátor",
+    "statuses": {
+      "invited": "Meghívva",
+      "active": "Aktív",
+      "deactivated": "Inaktiválva"
+    },
+    "resend": "E-mail újraküldése",
+    "deactivate": "Inaktiválás",
+    "reactivate": "Újraaktiválás",
+    "resent": "Meghívó újraküldve.",
+    "deactivated": "Inaktiválva. Ez a személy már nem használhatja a cég projektjeit.",
+    "reactivated": "Újraaktiválva.",
+    "invite": {
+      "button": "Személy meghívása",
+      "title": "Személy meghívása",
+      "intro": "A személy e-mailt kap egy hivatkozással a jelszava beállításához. A hivatkozás 7 napig érvényes.",
+      "email": "Munkahelyi e-mail-cím",
+      "emailInvalid": "Érvényes e-mail-címet írjon be.",
+      "name": "Név",
+      "language": "Az e-mail nyelve",
+      "languageHint": "Egyben az első nyelve a platformon",
+      "tenantAdminHint": "A cégadminisztrátorok kezelik a személyeket, a projekteket, a beállításokat és a naplót.",
+      "send": "Meghívó küldése",
+      "sent": "Meghívó elküldve."
+    }
+  },
+  "sso": {
+    "title": "Microsoft-bejelentkezés (Entra ID)",
+    "intro": "Tegye lehetővé, hogy a munkatársak munkahelyi Microsoft-fiókjukkal jelentkezzenek be. Bárki, akinek az e-mail-címe az Önök tartományaiba tartozik, a cég tagja lesz, projektszerepkörök nélkül, amíg egy projektadminisztrátor fel nem veszi.",
+    "status": "Állapot",
+    "connected": "összekapcsolva: {{domains}}",
+    "notConnected": "nincs összekapcsolva",
+    "step1": "Regisztráljon egy alkalmazást a Microsoft Entra felügyeleti központban (egybérlős).",
+    "step2": "Adja hozzá ezt az átirányítási URI-t (web) az alkalmazáshoz:",
+    "step3": "Hozzon létre titkos ügyfélkulcsot, majd másolja be alább a címtárazonosítót, az alkalmazásazonosítót és a titkos kulcsot.",
+    "directoryId": "Címtár- (bérlő-) azonosító",
+    "directoryIdHint": "Az alkalmazás áttekintő oldalán az Entrában",
+    "clientId": "Alkalmazás- (ügyfél-) azonosító",
+    "clientIdHint": "Az alkalmazás áttekintő oldalán az Entrában",
+    "clientSecret": "Titkos ügyfélkulcs",
+    "clientSecretHint": "A titkos kulcs értéke az Entrából. Többé nem jelenik meg.",
+    "clientSecretKeep": "Hagyja üresen a jelenlegi titkos kulcs megtartásához.",
+    "domains": "E-mail-tartományok",
+    "domainsHint": "A cég e-mail-tartományai vesszővel elválasztva. Nyilvános tartományokat, például gmail.com, nem fogadunk el.",
+    "connect": "Összekapcsolás",
+    "update": "Módosítások mentése",
+    "remove": "Leválasztás",
+    "saved": "Microsoft-bejelentkezés mentve.",
+    "removed": "Microsoft-bejelentkezés leválasztva. A munkatársak most a platform jelszavát használják."
+  },
+  "forms": {
+    "business_request": {
+      "title": "Üzleti igény",
+      "fields": {
+        "description": {
+          "label": "Leírás",
+          "help": "Miről szól, néhány mondatban.",
+          "example": "Az új ügyfelek a mobilalkalmazásban, fióklátogatás nélkül nyithassanak személyes számlát."
+        },
+        "problem": {
+          "label": "Üzleti probléma vagy lehetőség",
+          "help": "Miért fontos ez most. Legalább 50 karakter: a „lásd a mellékletet” nem elég.",
+          "example": "Az ügyfelek átlagosan 9 napot várnak fióki időpontra; 30%-uk feladja, mielőtt számlát nyitna."
+        },
+        "current_situation": {
+          "label": "Jelenlegi helyzet",
+          "help": "Hogyan működik ma, és mibe kerül.",
+          "example": "A számlákat a fiókban, papírűrlapokon nyitják; mindegyik 45 percet vesz el a tanácsadó idejéből."
+        },
+        "desired_outcome": {
+          "label": "Várt eredmény",
+          "help": "Mi lesz igaz, ha elkészült. Egy szám segíti a véleményezőket.",
+          "example": "Az új számlák 80%-át 10 perc alatt az alkalmazásban nyitják meg, a jövő év végéig."
+        },
+        "success_measures": {
+          "label": "Sikermutatók",
+          "help": "Mutatónként egy sor.",
+          "columns": {
+            "measure": "Mutató",
+            "today": "Ma",
+            "target": "Cél",
+            "by_when": "Határidő"
+          },
+          "example": "Az alkalmazásban nyitott számlák | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "Üzleti érték és előnyök",
+          "help": "Mit nyer a cég: pénz, idő, kisebb kockázat, elégedettebb ügyfelek.",
+          "example": "Évente körülbelül 20 000 megtakarított tanácsadói óra és kevesebb elvesztett ügyfél."
+        },
+        "benefit_types": {
+          "label": "Az előny típusa",
+          "help": "Jelölje be az összes érvényes előnytípust."
+        },
+        "impacted_groups": {
+          "label": "Célfelhasználók vagy érintett csoportok",
+          "help": "Legalább egy csoport.",
+          "columns": {
+            "group": "Csoport",
+            "how_affected": "Hogyan érinti őket",
+            "rough_size": "Hozzávetőleges méret"
+          },
+          "example": "Új lakossági ügyfelek | Maguk nyitják meg a számlájukat | évi 40 000"
+        },
+        "in_scope": {
+          "label": "Terjedelembe tartozik",
+          "help": "Legalább egy tétel.",
+          "example": "Személyes számlák Franciaországban élő felnőtteknek"
+        },
+        "out_of_scope": {
+          "label": "Terjedelmen kívül",
+          "help": "Amire ez az igény nem terjed ki, hogy később ne érjen senkit meglepetés.",
+          "example": "Céges számlák"
+        },
+        "constraints": {
+          "label": "Korlátok",
+          "help": "Határok, amelyeket a megoldásnak tiszteletben kell tartania: jog, költségvetés, dátumok, rendszerek.",
+          "example": "A személyazonosság ellenőrzésének meg kell felelnie a pénzmosás elleni szabályoknak"
+        },
+        "assumptions": {
+          "label": "Feltételezések",
+          "help": "Amit igaznak gondol, de még nem ellenőriztek.",
+          "example": "A legtöbb ügyfélnek van érvényes igazolványa és kamerás telefonja"
+        },
+        "urgency": {
+          "label": "Sürgősség",
+          "help": "Milyen hamar van rá szükség. A magas vagy kritikus sürgősséghez indoklás kell."
+        },
+        "urgency_reason": {
+          "label": "A sürgősség oka",
+          "help": "Kötelező, ha a sürgősség magas vagy kritikus.",
+          "example": "Egy versenytárs márciusban indítja ugyanezt a szolgáltatást."
+        },
+        "requested_by": {
+          "label": "Várt dátum",
+          "help": "Az a nap, amelyre az üzlet szeretné látni az eredményt."
+        },
+        "requester": {
+          "label": "Kérelmező érintett",
+          "help": "Az a személy, aki ezt a munkát kéri."
+        },
+        "business_owner": {
+          "label": "Üzleti felelős",
+          "help": "Az a személy, aki az üzlet oldalán felel az eredményért."
+        },
+        "sponsor": {
+          "label": "Szponzor",
+          "help": "Itt nem kötelező; az epikben kötelező."
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "Az üzleti igény elmondja, mire van szüksége az üzletnek és miért, mielőtt bárki eldöntené, hogyan építsék meg.",
+        "writer": "Az igénylő vagy a Product Owner írja.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner hagyja jóvá; a cége mást is beállíthat.",
+        "tips": "A problémát írja le, ne a megoldást. Adjon meg számokat: hány ember, mennyi idő vagy pénz. Mondja el, mi van a terjedelmen kívül.",
+        "next": "Jóváhagyás után a Product Owner epiket készít belőle."
+      }
+    },
+    "epic": {
+      "title": "Epik",
+      "fields": {
+        "source_requests": {
+          "label": "Kiinduló üzleti igények",
+          "help": "Legalább egy jóváhagyott üzleti igény."
+        },
+        "objective": {
+          "label": "Cél",
+          "help": "Mit kell elérnie az epiknek.",
+          "example": "Teljesen digitális számlanyitás a mobilalkalmazásban."
+        },
+        "business_outcome": {
+          "label": "Üzleti eredmény",
+          "help": "Az a változás, amelyet az üzlet látni fog.",
+          "example": "A legtöbb új ügyfél fióki időpont nélkül kezd."
+        },
+        "strategic_goals": {
+          "label": "Stratégiai illeszkedés",
+          "help": "A cég céljai közül legalább egy."
+        },
+        "alignment_note": {
+          "label": "Hogyan támogatja a célokat",
+          "help": "Egy-két mondat arról, hogyan támogatja az epik a kiválasztott célokat.",
+          "example": "A „Digitális az első” célt támogatja azzal, hogy a fő értékesítési útvonalunkat az alkalmazásba helyezi."
+        },
+        "in_scope": {
+          "label": "Terjedelembe tartozik",
+          "help": "Legalább egy tétel.",
+          "example": "Személyazonosság ellenőrzése, számla létrehozása, első kártya rendelése"
+        },
+        "out_of_scope": {
+          "label": "Terjedelmen kívül",
+          "help": "Amire az epik nem terjed ki.",
+          "example": "Hitelek és megtakarítási termékek"
+        },
+        "expected_value": {
+          "label": "Várt érték",
+          "help": "Szavakban; ha ismeri az összeget, adja meg azt is.",
+          "example": "Alacsonyabb költség új számlánként és kevesebb félbehagyott igénylés."
+        },
+        "expected_amount": {
+          "label": "Várt összeg",
+          "help": "Elég egy becslés; hagyja üresen, ha nem ismert.",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "Pénznem",
+          "help": "A várt összeg pénzneme."
+        },
+        "success_measures": {
+          "label": "Sikermutatók",
+          "help": "Mutatónként egy sor.",
+          "columns": {
+            "measure": "Mutató",
+            "baseline": "Kiindulási érték",
+            "target": "Cél",
+            "by_when": "Határidő"
+          },
+          "example": "Költség új számlánként | 95 € | 30 € | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "Fő képességek",
+          "help": "Egy képességből általában egy funkció lesz.",
+          "example": "Személyazonosság ellenőrzése"
+        },
+        "assumptions": {
+          "label": "Feltételezések",
+          "help": "Amit igaznak gondol, de még nem ellenőriztek.",
+          "example": "A Compliance által jóváhagyott személyazonosság-ellenőrző szolgáltató"
+        },
+        "stakeholders": {
+          "label": "Érintettek",
+          "help": "Személyek vagy csoportok, akiknek fontos az eredmény, és hogy miért.",
+          "columns": {
+            "who": "Személy vagy név",
+            "role": "Szerep az epikben",
+            "interest": "Érdek"
+          },
+          "example": "Compliance csapat | Véleményező | Pénzmosás elleni szabályok"
+        },
+        "sponsor": {
+          "label": "Szponzor",
+          "help": "Kötelező. Alapértelmezés szerint a szponzor hagyja jóvá az epiket."
+        },
+        "priority": {
+          "label": "Prioritás",
+          "help": "Az 1 a legsürgősebb, a 4 a legkevésbé sürgős."
+        },
+        "value_score": {
+          "label": "Értékpontszám",
+          "help": "1 és 100 között.",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "Kezdő dátum",
+          "help": "Mikor kell elkezdődnie a munkának."
+        },
+        "target_date": {
+          "label": "Céldátum",
+          "help": "Mikorra kell átadni az eredményt."
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "Az epik egy nagy munkadarab, amely egy üzleti eredményt hoz. Összefogja az eléréséhez szükséges funkciókat.",
+        "writer": "A Product Owner írja egy vagy több jóváhagyott üzleti igény alapján.",
+        "approver": "Az alapértelmezett szabályok szerint a szponzor hagyja jóvá.",
+        "tips": "Kapcsolja a cég stratégiai céljaihoz. Sorolja fel a képességeket: mindegyikből általában egy funkció lesz. A sikermutatóknak adjon kiindulási értéket és célt.",
+        "next": "Jóváhagyás után a képességeit funkciókra bontják."
+      }
+    },
+    "feature": {
+      "title": "Funkció",
+      "fields": {
+        "parent_epic": {
+          "label": "Fölérendelt epik",
+          "help": "Egy jóváhagyott epik."
+        },
+        "capability": {
+          "label": "Megvalósított képesség",
+          "help": "A fölérendelt epik egyik képessége, vagy egy új.",
+          "example": "Személyazonosság ellenőrzése"
+        },
+        "description": {
+          "label": "Leírás",
+          "help": "Mit csinál ez a funkció, egyszerű szavakkal.",
+          "example": "Az ügyfél lefotózza az igazolványát, és szelfit készít; az alkalmazás ellenőrzi, hogy egyeznek-e."
+        },
+        "user_value": {
+          "label": "Érték a felhasználóknak",
+          "help": "Mi változik azoknak, akik használják.",
+          "example": "A személyazonosság igazolása két perc, fióklátogatás helyett."
+        },
+        "in_scope": {
+          "label": "Terjedelembe tartozik",
+          "help": "Legalább egy tétel.",
+          "example": "Francia személyi igazolványok és útlevelek"
+        },
+        "out_of_scope": {
+          "label": "Terjedelmen kívül",
+          "help": "Amire ez a funkció nem terjed ki.",
+          "example": "Tartózkodási engedélyek"
+        },
+        "business_rules": {
+          "label": "Üzleti szabályok",
+          "help": "Szabályok, amelyeket a funkciónak követnie kell, tételenként egy.",
+          "example": "A lejárt igazolványt el kell utasítani"
+        },
+        "acceptance_conditions": {
+          "label": "Átvételi feltételek",
+          "help": "Legalább egy: hogyan fogadja el az üzlet ezt a funkciót.",
+          "example": "10 tesztügyfélből 9 elsőre átmegy az ellenőrzésen"
+        },
+        "open_questions": {
+          "label": "Nyitott kérdések",
+          "help": "Egy blokkoló kérdést jóváhagyás előtt meg kell válaszolni vagy le kell zárni.",
+          "columns": {
+            "question": "Kérdés",
+            "asked_of": "Kinek szól",
+            "answer": "Válasz",
+            "state": "Helyzet",
+            "blocking": "Blokkolja a jóváhagyást"
+          },
+          "example": "Elfogadunk sérült igazolványt? | Compliance | Nem, ha a fotó olvashatatlan | Megválaszolva | Nem"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "Dönt a terjedelemről, és elfogadja a funkciót."
+        },
+        "business_analyst": {
+          "label": "Üzleti elemző",
+          "help": "Megírja a specifikációt és a történeteket."
+        },
+        "priority": {
+          "label": "Prioritás",
+          "help": "Az 1 a legsürgősebb, a 4 a legkevésbé sürgős."
+        },
+        "size": {
+          "label": "Méret",
+          "help": "Hozzávetőleges méret: S, M, L vagy XL."
+        },
+        "target_release": {
+          "label": "Célkiadás",
+          "help": "Az a kiadás, amelyre ezt a funkciót tervezik.",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A funkció egy, a felhasználók által látható képesség, amely elég kicsi ahhoz, hogy egy kiadásban elkészüljön.",
+        "writer": "A Product Owner vagy az üzleti elemző írja egy jóváhagyott epik alapján.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner hagyja jóvá (a szponzor, ha a Product Owner írta).",
+        "tips": "Mondja el, mi változik a felhasználóknak. Olyan átvételi feltételeket írjon, amelyeket az üzlet ellenőrizni tud. Beküldés előtt zárja le a blokkoló kérdéseket.",
+        "next": "Jóváhagyás után az üzleti elemző megírja a funkcionális specifikációját és a felhasználói történeteit."
+      }
+    },
+    "functional_spec": {
+      "title": "Funkcionális specifikáció",
+      "fields": {
+        "features": {
+          "label": "Lefedett funkciók",
+          "help": "Egy vagy több jóváhagyott funkció."
+        },
+        "context": {
+          "label": "Háttér és cél",
+          "help": "Miért létezik ez a specifikáció, és mire terjed ki.",
+          "example": "A mobil számlanyitás személyazonosság-ellenőrzését írja le, az FE-0001 funkcióhoz."
+        },
+        "actors": {
+          "label": "Szereplők",
+          "help": "Mindenki és minden, ami részt vesz.",
+          "columns": {
+            "actor": "Szereplő",
+            "description": "Leírás",
+            "kind": "Típus"
+          },
+          "example": "Új ügyfél | Számlát nyit az alkalmazásban | Személy"
+        },
+        "requirements": {
+          "label": "Funkcionális követelmények",
+          "help": "A számokat (FR-01, FR-02…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "text": "Követelmény",
+            "priority": "Prioritás",
+            "source": "Forrás"
+          },
+          "example": "FR-01 | Az alkalmazás leolvassa a nevet és a születési dátumot az igazolványról | Kötelező | Compliance"
+        },
+        "rules": {
+          "label": "Üzleti szabályok",
+          "help": "A számokat (RULE-01…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "rule": "Szabály",
+            "example": "Példa"
+          },
+          "example": "RULE-01 | A 30 napon belül lejáró igazolványt el kell utasítani | Jövő hétig érvényes igazolvány: elutasítva"
+        },
+        "data_items": {
+          "label": "Adatok",
+          "help": "Az információk, amelyeket a megoldás olvas vagy tárol.",
+          "columns": {
+            "item": "Információ",
+            "meaning": "Jelentés",
+            "format": "Formátum",
+            "mandatory": "Kötelező",
+            "source": "Forrás",
+            "personal": "Személyes adat"
+          },
+          "example": "Születési dátum | Az igazolványon szereplő születési dátum | ÉÉÉÉ-HH-NN | Igen | Igazolvány | Igen"
+        },
+        "process": {
+          "label": "Folyamat és képernyők",
+          "help": "A lépések, amelyeket az emberek megtesznek, és a képernyők, amelyeket látnak.",
+          "example": "1. Az ügyfél beolvassa az igazolványt. 2. Az alkalmazás megmutatja a leolvasott adatokat. 3. Az ügyfél szelfit készít. 4. Az alkalmazás megmutatja az eredményt."
+        },
+        "use_cases": {
+          "label": "Használati esetek",
+          "help": "Hogyan ér el egy személy egy célt, lépésről lépésre. A számokat (UC-01, UC-02…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "goal": "Cél",
+            "actor": "Szereplő",
+            "steps": "Lépések",
+            "result": "Eredmény"
+          },
+          "example": "UC-01 | Igazolni a személyazonosságát | Új ügyfél | 1. Beolvasni az igazolványt. 2. Ellenőrizni a leolvasott adatokat. 3. Szelfit készíteni. | A személyazonosság igazolva"
+        },
+        "exceptions": {
+          "label": "Kivételek és hibaesetek",
+          "help": "Mi romolhat el, és mi történjen akkor.",
+          "columns": {
+            "scenario": "Eset",
+            "expected": "Elvárt viselkedés"
+          },
+          "example": "A fotó homályos | Kérni kell az ügyfelet, hogy próbálja újra, legfeljebb 3-szor"
+        },
+        "permissions": {
+          "label": "Jogosultságok",
+          "help": "Ki mit tehet, és mikor.",
+          "columns": {
+            "actor": "Szereplő",
+            "action": "Művelet",
+            "allowed_when": "Megengedett, ha"
+          },
+          "example": "Fióki tanácsadó | Látja az ellenőrzés eredményét | Az ügyfél segítséget kért"
+        },
+        "nfrs": {
+          "label": "Nem funkcionális követelmények",
+          "help": "Sebesség, biztonság, akadálymentesség és más minőségi jellemzők.",
+          "columns": {
+            "category": "Kategória",
+            "requirement": "Követelmény",
+            "target": "Cél",
+            "consulted": "Egyeztetve ezzel"
+          },
+          "example": "Teljesítmény | Az ellenőrzés gyorsan válaszol | 5 másodperc alatt | Igen"
+        },
+        "assumptions": {
+          "label": "Feltételezések",
+          "help": "Amit igaznak gondol, de még nem ellenőriztek.",
+          "example": "A szolgáltató az ellenőrzések 99%-ánál ad eredményt"
+        },
+        "open_questions": {
+          "label": "Nyitott kérdések",
+          "help": "Egy blokkoló kérdést jóváhagyás előtt meg kell válaszolni vagy le kell zárni.",
+          "columns": {
+            "question": "Kérdés",
+            "asked_of": "Kinek szól",
+            "answer": "Válasz",
+            "state": "Helyzet",
+            "blocking": "Blokkolja a jóváhagyást"
+          },
+          "example": "Milyen szelfiminőség elég? | Szolgáltató | Az alapértelmezett küszöbük | Megválaszolva | Nem"
+        },
+        "business_analyst": {
+          "label": "Üzleti elemző",
+          "help": "A specifikáció szerzője."
+        },
+        "solution_architect": {
+          "label": "Megoldástervező",
+          "help": "Ellenőrzi, hogy a megoldás illeszkedik-e a rendszerekhez."
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A funkcionális specifikáció pontosan leírja, mit kell tennie a megoldásnak: szereplők, követelmények, szabályok, adatok és hibaesetek.",
+        "writer": "Az üzleti elemző írja egy vagy több jóváhagyott funkcióhoz.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner és a megoldástervező együtt hagyja jóvá.",
+        "tips": "Soronként egy követelmény; a platform számozza őket: FR-01, FR-02… Minden üzleti szabályhoz adjon példát. Írja le, ki mit csinál, használati esetekként (UC-01, UC-02…). Gondoljon arra, mi romolhat el.",
+        "next": "A felhasználói történetek ezután a követelményekre és a használati esetekre hivatkoznak, a platform pedig megmutatja azokat, amelyeket még egy történet sem fed le."
+      }
+    },
+    "user_story": {
+      "title": "Felhasználói történet",
+      "fields": {
+        "parent_feature": {
+          "label": "Fölérendelt funkció",
+          "help": "Egy jóváhagyott funkció."
+        },
+        "requirements": {
+          "label": "Lefedett követelmények",
+          "help": "A fölérendelt funkció jóváhagyott specifikációiból."
+        },
+        "use_cases": {
+          "label": "Lefedett használati esetek",
+          "help": "A fölérendelt funkció jóváhagyott specifikációiból."
+        },
+        "persona": {
+          "label": "Mint",
+          "help": "A specifikáció egyik szereplője, vagy valaki más.",
+          "example": "új ügyfél"
+        },
+        "need": {
+          "label": "Szeretném",
+          "help": "Mit szeretne tenni a személy, az ő szemszögéből.",
+          "example": "a telefonommal beolvasni az igazolványomat"
+        },
+        "benefit": {
+          "label": "Hogy",
+          "help": "Miért fontos ez neki.",
+          "example": "ne kelljen begépelnem az adataimat"
+        },
+        "statement": {
+          "label": "Történet",
+          "help": "A fenti három mezőből áll össze."
+        },
+        "description": {
+          "label": "Leírás",
+          "help": "Minden, amire a csapatnak a történeten túl szüksége van.",
+          "example": "A beolvasó képernyő megnyitja a hátlapi kamerát, és keretet mutat az igazolványnak."
+        },
+        "acceptance_criteria": {
+          "label": "Elfogadási feltételek",
+          "help": "Adott, Amikor és Akkor együtt, vagy szabad szöveg.",
+          "columns": {
+            "given": "Adott",
+            "when": "Amikor",
+            "then": "Akkor",
+            "text": "Vagy saját szavaival"
+          },
+          "example": "egy érvényes igazolvány | beolvasom | a nevem és a születési dátumom kitöltődik"
+        },
+        "rules": {
+          "label": "Alkalmazott üzleti szabályok",
+          "help": "A specifikáció szabályai, amelyek erre a történetre vonatkoznak.",
+          "example": "FS-0001/RULE-01 (vagy írja le a szabályt saját szavaival: „A lejárt igazolványt el kell utasítani”)"
+        },
+        "priority": {
+          "label": "Prioritás",
+          "help": "Az 1 a legsürgősebb, a 4 a legkevésbé sürgős."
+        },
+        "story_points": {
+          "label": "Sztoripontok",
+          "help": "A csapat ráfordításbecslése."
+        },
+        "ready_checklist": {
+          "label": "A készenlét definíciója (DoR)",
+          "help": "Beküldés előtt minden tételt be kell jelölni."
+        },
+        "business_analyst": {
+          "label": "Üzleti elemző",
+          "help": "Megírja a történetet, és válaszol a kérdésekre."
+        },
+        "design_links": {
+          "label": "Felületterv-hivatkozások",
+          "help": "Hivatkozások makettekre vagy tervfájlokra.",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "Iteráció",
+          "help": "A történethez tervezett sprint.",
+          "example": "14. sprint"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A felhasználói történet egy kis értékdarab, amelyet a csapat egy sprint alatt meg tud építeni, a felhasználó szemszögéből elmesélve.",
+        "writer": "A Product Owner vagy az üzleti elemző írja egy jóváhagyott funkció alapján.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner hagyja jóvá.",
+        "tips": "Használja a „Mint…, szeretném…, hogy…” formát. Az elfogadási feltételeket Adott, Amikor, Akkor formában írja. Beküldés előtt jelölje be a készenlét definíciójának tételeit.",
+        "next": "Jóváhagyás után a történet a csapat táblájára kerül a projekteszközben, ha van ilyen, sprintre készen."
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI-terv",
+      "fields": {
+        "feature": {
+          "label": "Funkció",
+          "help": "Az a jóváhagyott funkció, amelyhez ez a terv tartozik."
+        },
+        "covered_stories": {
+          "label": "Lefedett felhasználói történetek",
+          "help": "A funkció jóváhagyott történetei, amelyeket ez a terv bemutat. Mindegyikhez legalább egy képernyő kell."
+        },
+        "personas": {
+          "label": "Perszónák",
+          "help": "Kik használják a képernyőket, és mire van szükségük.",
+          "columns": {
+            "persona": "Perszóna",
+            "need": "Amire szüksége van"
+          },
+          "example": "Új ügyfél | Számlát nyitni a telefonon 10 perc alatt"
+        },
+        "user_journeys": {
+          "label": "Felhasználói útvonalak",
+          "help": "A lépések, amelyeket egy személy az elejétől a végéig megtesz, a fő hibaágakkal együtt.",
+          "example": "Üdvözlés, igazolvány beolvasása, szelfi, adatok ellenőrzése, megerősítés. Ha a beolvasás kétszer sikertelen, fióki időpont felajánlása."
+        },
+        "navigation": {
+          "label": "Navigáció",
+          "help": "Hogyan kapcsolódnak a képernyők: menük, vissza gombok, hol kezdődnek az útvonalak.",
+          "example": "Az üdvözlőképernyőről nyílik; a Vissza az előző lépésre visz, a beírt adatok elvesztése nélkül."
+        },
+        "screens": {
+          "label": "Képernyők",
+          "help": "Képernyőnként egy sor. A számokat (SCR-01, SCR-02…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "screen": "Képernyő",
+            "purpose": "Cél",
+            "stories": "Bemutatott történetek"
+          },
+          "example": "SCR-01 | Igazolvány beolvasása | Végigvezetni a személyt az igazolvány elejének beolvasásán | US-0004"
+        },
+        "design_links": {
+          "label": "Tervhivatkozások",
+          "help": "Hivatkozások a tervfájlokra (Figma, Adobe XD, Miro vagy más eszköz), csak https. A platform ellenőrizni tudja, hogy a hivatkozások válaszolnak-e; a fájlt soha nem nyitja meg.",
+          "columns": {
+            "url": "Hivatkozás (https)",
+            "kind": "Típus",
+            "screen": "Képernyő (SCR-…)"
+          },
+          "example": "https://www.figma.com/file/… | Prototípus | SCR-01"
+        },
+        "interaction": {
+          "label": "Interakciók és állapotok",
+          "help": "Betöltési, üres, hiba- és sikerállapotok; fontos animációk és gesztusok.",
+          "example": "Beolvasás közben egy folyamatkör látszik; ha 20 másodpercig nincs eredmény, a hibaállapot újrapróbálást kínál."
+        },
+        "responsive": {
+          "label": "Képernyőméretek",
+          "help": "A képernyőméretek, amelyekre a terv kiterjed."
+        },
+        "accessibility_target": {
+          "label": "Akadálymentességi cél",
+          "help": "Az a szint, amelyet a képernyőknek teljesíteniük kell."
+        },
+        "accessibility_notes": {
+          "label": "Akadálymentességi megjegyzések",
+          "help": "Hogyan teljesíti a terv a célt: kontraszt, fókuszsorrend, szöveges alternatívák, érintési méretek.",
+          "example": "Minden szöveg kontrasztja legalább 4,5:1; a kameraképernyő hangos útmutatást ad azoknak, akik nem látják a keretet."
+        },
+        "design_system": {
+          "label": "Tervezési rendszer",
+          "help": "A használt komponensek és stílusok, és az új komponensek, amelyeket ez a terv ad hozzá.",
+          "example": "A bank 3.2-es tervezési rendszerét használja; egy új komponenst ad hozzá: az igazolványbeolvasó keretet."
+        },
+        "ux_feedback": {
+          "label": "Felhasználói visszajelzés",
+          "help": "Mit mutattak a tesztek vagy interjúk, és mi volt a döntés.",
+          "columns": {
+            "source": "Forrás",
+            "finding": "Megállapítás",
+            "decision": "Döntés"
+          },
+          "example": "Gyorsteszt, 5 fő | 5-ből 3 nem vette észre az „Újra” gombot | A gomb a fotó fölé került"
+        },
+        "open_questions": {
+          "label": "Nyitott kérdések",
+          "help": "Egy blokkoló kérdést jóváhagyás előtt meg kell válaszolni vagy le kell zárni.",
+          "columns": {
+            "question": "Kérdés",
+            "asked_of": "Kinek szól",
+            "answer": "Válasz",
+            "state": "Helyzet",
+            "blocking": "Blokkolja a jóváhagyást"
+          },
+          "example": "Elfogadunk sérült igazolványt? | Compliance | Nem, ha a fotó olvashatatlan | Megválaszolva | Nem"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "Az UX/UI-terv megmutatja, hogyan fogják az emberek használni a funkciót: kik ők, milyen útvonalaik és képernyőik vannak, és ezek hogyan felelnek meg az akadálymentességi igényeknek.",
+        "writer": "Az UX-tervező írja egy jóváhagyott funkcióhoz, amikor a felhasználói történetei jóvá vannak hagyva.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner hagyja jóvá.",
+        "tips": "Magát a tervet tartsa a tervezőeszközben, ide a hivatkozásokat illessze be. Minden képernyőnél nevezze meg a bemutatott történeteket, hogy a véleményezők lássák, minden történetnek van képernyője.",
+        "next": "A jóváhagyott tervre épül a műszaki specifikáció és a tesztstratégia."
+      }
+    },
+    "technical_spec": {
+      "title": "Műszaki specifikáció",
+      "fields": {
+        "feature": {
+          "label": "Funkció",
+          "help": "Az a jóváhagyott funkció, amelyet ez a specifikáció megépít. Jóváhagyott funkcionális specifikáció kell hozzá."
+        },
+        "context": {
+          "label": "Háttér és terjedelem",
+          "help": "Mire terjed ki ez a specifikáció, és mit hagy ki.",
+          "example": "A mobil számlanyitás személyazonosság-ellenőrzésére terjed ki (FE-0001); a kártyarendelés kívül esik rajta."
+        },
+        "architecture": {
+          "label": "Architektúra áttekintése",
+          "help": "Hogyan illeszkednek egymáshoz a részek. Csatoljon ábrát, vagy adjon meg hivatkozást a „Mellékletek” részben.",
+          "example": "Az alkalmazás egy új személyazonosság-szolgáltatást hív, amely meghívja a szolgáltatót, és az eredményt az ügyfélrekordban tárolja."
+        },
+        "components": {
+          "label": "Komponensek",
+          "help": "Komponensenként egy sor. A számokat (CMP-01, CMP-02…) mentéskor osztjuk ki, és soha nem változnak. Válassza ki, mely funkcionális követelményeket fedi le mindegyik: minden követelményhez legalább egy komponens kell.",
+          "columns": {
+            "id": "Sz.",
+            "component": "Komponens",
+            "responsibility": "Felelősség",
+            "requirements": "Lefedett követelmények"
+          },
+          "example": "CMP-01 | Személyazonosság-szolgáltatás | Elküldi a beolvasást a szolgáltatónak, és megőrzi az eredményt | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API-k és integrációs szerződések",
+          "help": "Az interfészek, amelyeket a komponensek nyújtanak (bejövő) vagy hívnak (kimenő), és hogy ki a tulajdonosuk.",
+          "columns": {
+            "name": "Név",
+            "direction": "Irány",
+            "protocol": "Protokoll",
+            "owner": "Tulajdonos"
+          },
+          "example": "A személyazonosság-szolgáltató API-ja | Kimenő | REST HTTPS-en | Partneri csapat"
+        },
+        "data_model": {
+          "label": "Adatmodell és adatfolyamok",
+          "help": "A tárolt vagy mozgatott adatok, és hogy hová kerülnek.",
+          "example": "Az ellenőrzés eredményét (sikeres, sikertelen, ok) 5 évig őrzi; az igazolvány fotóját soha nem tárolja."
+        },
+        "security": {
+          "label": "Biztonság",
+          "help": "Bejelentkezés, jogosultságok, titkosítás, személyes adatok és a mérlegelt fenyegetések.",
+          "example": "A szolgáltató hívásai kölcsönös TLS-t használnak; az eredmények titkosítva vannak tárolva; csak az onboarding szolgáltatás olvashatja őket."
+        },
+        "performance": {
+          "label": "Teljesítménycélok",
+          "help": "Mérhető célok, amelyeket a megoldásnak el kell érnie.",
+          "columns": {
+            "measure": "Mérték",
+            "target": "Cél"
+          },
+          "example": "Eredményig eltelt idő | 10 másodperc alatt az ellenőrzések 95%-ánál"
+        },
+        "observability": {
+          "label": "Naplózás és felügyelet",
+          "help": "Mit rögzítünk, mit mérünk, és mire jön riasztás.",
+          "example": "Minden ellenőrzés naplózza az időtartamot és az eredménykódot; riasztás indul, ha 10 perc alatt 5%-nál több sikertelen."
+        },
+        "constraints": {
+          "label": "Műszaki korlátok",
+          "help": "Határok, amelyeket a megoldásnak tiszteletben kell tartania: platformok, verziók, üzemeltetés, költségvetés.",
+          "example": "A bank EU-s Azure-régiójában kell futnia; a szolgáltató másodpercenként 20 hívást enged."
+        },
+        "decisions": {
+          "label": "Műszaki döntések",
+          "help": "A számokat (DEC-01, DEC-02…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "decision": "Döntés",
+            "reason": "Indoklás",
+            "alternatives": "Mérlegelt alternatívák"
+          },
+          "example": "DEC-01 | A szolgáltatót a kiszolgálóról hívjuk, nem az alkalmazásból | Az API-kulcs nem kerül telefonokra | Közvetlen hívások az alkalmazásból"
+        },
+        "risks": {
+          "label": "Műszaki kockázatok",
+          "help": "A nagy hatású kockázathoz intézkedés kell.",
+          "columns": {
+            "risk": "Kockázat",
+            "impact": "Hatás",
+            "mitigation": "Intézkedés"
+          },
+          "example": "Kiesés a szolgáltatónál | Nagy | Sorba állítani az ellenőrzéseket, és közölni az ügyféllel, hogy az eredmény e-mailben érkezik"
+        },
+        "open_questions": {
+          "label": "Nyitott kérdések",
+          "help": "Egy blokkoló kérdést jóváhagyás előtt meg kell válaszolni vagy le kell zárni.",
+          "columns": {
+            "question": "Kérdés",
+            "asked_of": "Kinek szól",
+            "answer": "Válasz",
+            "state": "Helyzet",
+            "blocking": "Blokkolja a jóváhagyást"
+          },
+          "example": "Elfogadunk sérült igazolványt? | Compliance | Nem, ha a fotó olvashatatlan | Megválaszolva | Nem"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A műszaki specifikáció elmondja, hogyan épül meg egy funkció: komponensek, interfészek, adatok, biztonság és minőségi célok, a döntésekkel és kockázatokkal együtt.",
+        "writer": "A megoldástervező vagy a műszaki vezető írja egy jóváhagyott funkcióhoz, amikor a funkcionális specifikációja jóvá van hagyva.",
+        "approver": "Az alapértelmezett szabályok szerint a megoldástervező hagyja jóvá, vagy a műszaki vezető, ha a megoldástervező írta.",
+        "tips": "Induljon ki a funkcionális követelményekből: minden követelményhez legalább egy komponenst adjon meg. Írja le, miért ezt a megoldást választották, ne csak azt, hogy mit.",
+        "next": "A fejlesztési terv ezután felhasználói történetenként feladatokra bontja a munkát."
+      }
+    },
+    "development_preparation": {
+      "title": "Fejlesztési terv",
+      "fields": {
+        "story": {
+          "label": "Felhasználói történet",
+          "help": "Az a jóváhagyott felhasználói történet, amelyet ez a terv megépít. A funkciójához jóváhagyott műszaki specifikáció kell."
+        },
+        "approach": {
+          "label": "Megvalósítási megközelítés",
+          "help": "Hogyan építi meg a csapat ezt a történetet, néhány mondatban.",
+          "example": "Feltöltő képernyő hozzáadása az alkalmazáshoz és egy új végpont a személyazonosság-szolgáltatáshoz; a meglévő képtömörítés újrafelhasználása."
+        },
+        "tasks": {
+          "label": "Műszaki feladatok",
+          "help": "Feladatonként egy sor. A számokat (TSK-01, TSK-02…) mentéskor osztjuk ki, és soha nem változnak. Válassza ki a műszaki specifikáció érintett komponensét, és adja meg a becslést órában: a 40 óránál hosszabb feladatokat bontsa fel.",
+          "columns": {
+            "id": "Sz.",
+            "task": "Feladat",
+            "kind": "Típus",
+            "component": "Komponens",
+            "estimate": "Becslés (óra)"
+          },
+          "example": "TSK-01 | Feltöltő képernyő megépítése | Fejlesztés | TS-0001/CMP-01 | 12",
+          "total": "Összesen: {{hours}} óra"
+        },
+        "branch": {
+          "label": "Ágnév",
+          "help": "A történet Git-ága. A nevet a történet kódja alapján javasoljuk; a cég mintája a Beállításokban van.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "Szükséges konfiguráció és titkos kulcsok",
+          "help": "A munkához szükséges beállítások és titkos kulcsok. A nevüket adja meg; a titkos kulcs értékét soha ne írja ide.",
+          "example": "Új bejegyzés a kulcstárolóban a személyazonosság-szolgáltató API-kulcsához; 10 másodperces időkorlát."
+        },
+        "environments": {
+          "label": "Környezetek",
+          "help": "Hová telepítik a munkát a kiadás előtt."
+        },
+        "feature_flags": {
+          "label": "Funkciókapcsolók",
+          "help": "Kapcsolók, amelyek be- vagy kikapcsolják az új viselkedést.",
+          "columns": {
+            "flag": "Kapcsoló",
+            "purpose": "Cél",
+            "default": "Alapból bekapcsolva"
+          },
+          "example": "id-upload | Lehetővé teszi, hogy az ügyfelek feltöltsék az igazolványuk fotóját | Nem"
+        },
+        "quality": {
+          "label": "Minőségi elvárások",
+          "help": "Kódminőség, tesztlefedettség vagy teljesítmény, amelyben a csapat ehhez a történethez megállapodott.",
+          "example": "Az egységtesztek lefedik az új végpontot; a képernyő megfelel az akadálymentességi ellenőrzéseknek."
+        },
+        "definition_of_done": {
+          "label": "A kész definíciója (DoD)",
+          "help": "Jelöljön be minden tételt, amelynek teljesítését a csapat vállalja. A be nem jelölt tételhez alább indoklás kell."
+        },
+        "dod_exceptions": {
+          "label": "A kész definíciójának be nem jelölt tételei",
+          "help": "Minden be nem jelölt tételnél írja le, miért nem vonatkozik erre a történetre.",
+          "columns": {
+            "item": "Elem",
+            "reason": "Indoklás"
+          },
+          "example": "Dokumentáció frissítve | Nincs a felhasználó által látható változás"
+        },
+        "dod_additions": {
+          "label": "További tételek a készhez ennél a történetnél",
+          "help": "Tételek, amelyeket a csapat csak ehhez a történethez ad hozzá.",
+          "example": "A biztonsági csapat ellenőrizte a feltöltési korlátokat"
+        },
+        "dependencies": {
+          "label": "Függőségek és sorrend",
+          "help": "Aminek előbb meg kell történnie, a csapaton belül vagy kívül.",
+          "example": "A szolgáltató tesztfiókjának a TSK-02 előtt készen kell állnia."
+        },
+        "open_questions": {
+          "label": "Nyitott kérdések",
+          "help": "Egy blokkoló kérdést jóváhagyás előtt meg kell válaszolni vagy le kell zárni.",
+          "columns": {
+            "question": "Kérdés",
+            "asked_of": "Kinek szól",
+            "answer": "Válasz",
+            "state": "Helyzet",
+            "blocking": "Blokkolja a jóváhagyást"
+          },
+          "example": "Elfogadunk sérült igazolványt? | Compliance | Nem, ha a fotó olvashatatlan | Megválaszolva | Nem"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A fejlesztési terv egy jóváhagyott felhasználói történetet becsült műszaki feladatokra bont, és rögzíti a kész definícióját, amelyben a csapat megállapodott.",
+        "writer": "A műszaki vezető írja egy jóváhagyott felhasználói történethez, amikor a funkció műszaki specifikációja jóvá van hagyva.",
+        "approver": "Az alapértelmezett szabályok szerint a megoldástervező vagy egy másik műszaki vezető hagyja jóvá.",
+        "tips": "A műszaki specifikáció minden komponenséhez adjon legalább egy feladatot. A feladatok legyenek kicsik: ami 40 óránál több, bontsa fel.",
+        "next": "A terv jóváhagyása után a feladatai megjelennek a projekteszköz tábláján, a történet alatt."
+      }
+    },
+    "test_strategy": {
+      "title": "Tesztstratégia",
+      "fields": {
+        "feature": {
+          "label": "Funkció",
+          "help": "Az a jóváhagyott funkció, amelyet a tesztek lefednek. A teszteseteket a jóváhagyott felhasználói történeteinek elfogadási feltételei alapján írják."
+        },
+        "objectives": {
+          "label": "Tesztelési célok",
+          "help": "Mit kell bizonyítania a tesztelésnek, néhány mondatban.",
+          "example": "Bizonyítani, hogy az ügyfelek érvényes igazolvánnyal számlát nyithatnak, a lejárt vagy olvashatatlan igazolványokat pedig elutasítjuk."
+        },
+        "levels": {
+          "label": "Tesztszintek",
+          "help": "A funkcióhoz szükséges teszttípusok."
+        },
+        "environments": {
+          "label": "Tesztkörnyezetek",
+          "help": "Hol futnak a tesztek. A listát a cég állítja be a Beállításokban."
+        },
+        "test_data": {
+          "label": "Tesztadatok",
+          "help": "A tesztekhez szükséges adatok és a forrásuk. Írja le őket; valódi személyes adatokat soha ne használjon.",
+          "example": "Kitalált igazolványok a szolgáltató tesztkörnyezetéből: 5 érvényes, 3 lejárt, 2 olvashatatlan."
+        },
+        "test_cases": {
+          "label": "Tesztesetek",
+          "help": "Tesztesetenként egy sor. A számokat (TC-01, TC-02…) mentéskor osztjuk ki, és soha nem változnak. Válassza ki, melyik történetet és elfogadási feltételt ellenőrzi az eset: minden feltételhez legalább egy teszteset kell.",
+          "columns": {
+            "id": "Sz.",
+            "title": "Cím",
+            "story": "Felhasználói történet",
+            "criterion": "Elfogadási feltétel",
+            "kind": "Típus",
+            "steps": "Lépések",
+            "expected": "Várt eredmény",
+            "priority": "Prioritás",
+            "automate": "Automatizálandó"
+          },
+          "example": "TC-01 | Lejárt igazolvány | US-0001 | US-0001/AC-2 | Negatív | Lejárt igazolvány feltöltése | Az igazolványt világos üzenettel elutasítjuk | 2 Magas | Igen"
+        },
+        "regression": {
+          "label": "Regressziós terjedelem",
+          "help": "Ami már működik, és újra tesztelni kell.",
+          "example": "Bejelentkezés és a meglévő számlaáttekintő képernyő."
+        },
+        "non_functional": {
+          "label": "Nem funkcionális tesztek",
+          "help": "Hogyan tesztelik a műszaki specifikáció egyes teljesítménycéljait.",
+          "columns": {
+            "measure": "Mérték",
+            "target": "Cél",
+            "how": "Hogyan tesztelik"
+          },
+          "example": "TS-0001: Feltöltési idő | 2 másodperc | Terheléses teszt 200 felhasználóval"
+        },
+        "entry_criteria": {
+          "label": "Belépési feltételek",
+          "help": "Minek kell teljesülnie a tesztelés megkezdése előtt.",
+          "example": "A build telepítve van a tesztkörnyezetben, és a tesztadatok be vannak töltve."
+        },
+        "exit_criteria": {
+          "label": "Kilépési feltételek",
+          "help": "Minek kell teljesülnie a tesztelés befejezése előtt.",
+          "example": "Minden 1-es és 2-es prioritású eset megfelelt; nincs nyitott kritikus hiba."
+        },
+        "risks": {
+          "label": "Tesztelési kockázatok",
+          "help": "Mi állíthatja meg vagy gyengítheti a tesztelést, és hogyan kezelik.",
+          "columns": {
+            "risk": "Kockázat",
+            "mitigation": "Kezelés"
+          },
+          "example": "A szolgáltató tesztkörnyezete nem érhető el | Rögzített válaszok készen tartása visszajátszásra"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "copy": {
+        "button": "Tesztesetek másolása másik funkcióból",
+        "title": "Tesztesetek másolása",
+        "intro": "Válassza ki a projekt egyik tesztstratégiáját. A tesztesetei új sorokként az Önéi után kerülnek: mentéskor új számot kapnak, a történetüket és a feltételüket pedig újra ki kell választania.",
+        "none": "Ebben a projektben még egyetlen másik tesztstratégiának sincsenek tesztesetei.",
+        "cases": "Tesztesetek: {{count}}",
+        "copy": "Másolás",
+        "cancel": "Mégse",
+        "done": "Átmásolt tesztesetek: {{count}}. Mindegyiket kapcsolja egy történethez és egy feltételhez."
+      },
+      "guide": {
+        "purpose": "A tesztstratégia elmondja, hogyan tesztelnek egy jóváhagyott funkciót, és felsorolja azokat a teszteseteket, amelyek a történetei elfogadási feltételeit ellenőrzik.",
+        "writer": "A QA-mérnök írja egy jóváhagyott funkcióhoz.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner és a műszaki vezető hagyja jóvá.",
+        "tips": "Minden elfogadási feltételhez adjon legalább egy tesztesetet, és a történetek legalább feléhez adjon negatív eseteket (amit el kell utasítani).",
+        "next": "A stratégia jóváhagyása után a csapat a tesztkörnyezetekben futtatja a teszteseteit, a legmagasabb prioritással kezdve."
+      }
+    },
+    "implementation": {
+      "title": "Megvalósítási jelentés",
+      "fields": {
+        "plan": {
+          "label": "Fejlesztési terv",
+          "help": "Az a jóváhagyott fejlesztési terv, amelyről a jelentés szól. A terv történetét építették meg."
+        },
+        "pull_requests": {
+          "label": "Pull requestek",
+          "help": "A történetet megvalósító pull requestek. A GitHubról származnak: azokat ajánljuk fel, amelyek a történethez, a tervhez vagy ehhez a jelentéshez kapcsolódnak, a nyitott és egyesített pull requestek pedig a jelentés indításakor kitöltődnek. Újat úgy adhat hozzá, hogy előbb a „Kód” panelen hozzákapcsolja. Legalább egynek egyesítve kell lennie.",
+          "columns": {
+            "pull_request": "Pull request",
+            "note": "Megjegyzés"
+          },
+          "example": "acme-bank/mobile-app#42 Igazolvány feltöltése (egyesítve) | Fő módosítás"
+        },
+        "branch": {
+          "label": "Ág",
+          "help": "Az a Git-ág, amelyen a munka készült, a terv szerint.",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "Mi készült el",
+          "help": "Mit csinál most a kód, néhány mondatban, a QA-mérnöknek és a Product Ownernek.",
+          "example": "Az ügyfelek lefotózhatják vagy kiválaszthatják az igazolványuk képét; az alkalmazás tömöríti, és elküldi a személyazonosság-szolgáltatásnak, amely 10 másodpercen belül válaszol."
+        },
+        "open_tasks": {
+          "label": "A táblán be nem fejezett feladatok",
+          "help": "Az ellenőrzések felsorolják a terv azon feladatait, amelyek a táblán nem „Closed” vagy „Done” állapotúak. Itt mindegyiket magyarázza meg.",
+          "columns": {
+            "task": "Feladat",
+            "reason": "Miért nincs kész"
+          },
+          "example": "TSK-04 | A következő történetbe került, a Product Ownerrel egyeztetve"
+        },
+        "deviations": {
+          "label": "Eltérések a műszaki specifikációtól",
+          "help": "Minden, ami másképp épült, mint ahogy a jóváhagyott műszaki specifikáció mondja: a komponens, mi változott és miért.",
+          "columns": {
+            "component": "Komponens",
+            "change": "Mi változott",
+            "reason": "Miért"
+          },
+          "example": "TS-0001/CMP-02 | A képeket a telefon tömöríti, nem a kiszolgáló | Gyorsabb feltöltés lassú hálózaton"
+        },
+        "tests_added": {
+          "label": "Hozzáadott automatikus tesztek",
+          "help": "Az ehhez a történethez hozzáadott vagy módosított egység-, integrációs vagy végponttól végpontig tartó tesztek.",
+          "example": "Egységtesztek a tömörítéshez és a feltöltési végponthoz; egy végponttól végpontig tartó teszt a szokásos útvonalra."
+        },
+        "coverage_report": {
+          "label": "Lefedettségi jelentés",
+          "help": "Nem kötelező hivatkozás a tesztlefedettségi jelentésre.",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "A kész definíciója (DoD)",
+          "help": "A tervből indul. Jelöljön be minden teljesült tételt; a be nem jelölt tételhez alább indoklás kell."
+        },
+        "dod_exceptions": {
+          "label": "A kész definíciójának be nem jelölt tételei",
+          "help": "Minden be nem jelölt tételnél írja le, miért.",
+          "columns": {
+            "item": "Elem",
+            "reason": "Indoklás"
+          },
+          "example": "Dokumentáció frissítve | Nincs a felhasználó által látható változás"
+        },
+        "known_issues": {
+          "label": "Ismert problémák",
+          "help": "Problémák, amelyekről a csapat tud, és később kezeli őket, a hatásukkal együtt.",
+          "columns": {
+            "issue": "Probléma",
+            "impact": "Hatás",
+            "follow_up": "További teendő"
+          },
+          "example": "A nagyon nagy fotók 15 másodpercig tartanak | Alacsony | US-0051 történet"
+        },
+        "release_notes_hint": {
+          "label": "A kiadási megjegyzésekhez",
+          "help": "Egy mondat arról, mit vesz észre a felhasználó.",
+          "example": "Most már feltöltheti az igazolványa fotóját az alkalmazásban."
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A megvalósítási jelentés elmondja, hogyan építették meg a jóváhagyott fejlesztési tervet: a pull requestjeit, az eltéréseket a műszaki specifikációtól, a hozzáadott teszteket és a kész definícióját.",
+        "writer": "A fejlesztő vagy a műszaki vezető írja, amikor a fejlesztési terv jóvá van hagyva.",
+        "approver": "Az alapértelmezett szabályok szerint a műszaki vezető hagyja jóvá, vagy a megoldástervező, ha a műszaki vezető írta.",
+        "tips": "A pull requesteket a GitHubon a történet kódjával kapcsolja össze, a címben vagy az ágnévben, hogy itt felajánljuk őket. Magyarázzon meg minden be nem fejezett feladatot és a kész definíciójának minden be nem jelölt tételét.",
+        "next": "A jelentés jóváhagyása után a történet készen áll a QA-validálásra."
+      }
+    },
+    "qa_validation": {
+      "title": "QA-validálás",
+      "fields": {
+        "strategy": {
+          "label": "Tesztstratégia",
+          "help": "Az a jóváhagyott tesztstratégia, amelyet ez a futtatás követ. A tesztesetei a futtatás indításakor jelennek meg alább."
+        },
+        "environment": {
+          "label": "Környezet",
+          "help": "Hol hajtották végre a teszteseteket."
+        },
+        "build": {
+          "label": "Tesztelt build vagy verzió",
+          "help": "A címke, a verziószám vagy a commit, hogy bárki pontosan megtalálja, mit teszteltek.",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "Teszteredmények",
+          "help": "Egy sor a stratégia minden tesztesetéhez: megfelelt, nem felelt meg, blokkolva vagy nem futott, a bizonyíték hivatkozásával. Az automatikus esetek eredményei JUnit XML-jelentésből importálhatók. A sikertelen esethez hibabejegyzés kell.",
+          "columns": {
+            "case": "Teszteset",
+            "result": "Eredmény",
+            "evidence": "Bizonyíték",
+            "notes": "Megjegyzések"
+          },
+          "example": "TC-03 Lejárt igazolvány | Nem felelt meg | https://ci.example.com/run/88 | Az igazolványt elfogadta"
+        },
+        "defects": {
+          "label": "Hibák",
+          "help": "Ami nem úgy működik, ahogy egy elfogadási feltétel mondja. A számokat (DEF-01, DEF-02…) mentéskor osztjuk ki, és soha nem változnak.",
+          "columns": {
+            "id": "Sz.",
+            "title": "Hiba",
+            "severity": "Súlyosság",
+            "case": "Teszteset",
+            "status": "Állapot",
+            "board_link": "A táblán"
+          },
+          "example": "DEF-01 | A lejárt igazolványt elfogadja | Súlyos | TC-03 | Nyitott"
+        },
+        "non_functional": {
+          "label": "Nem funkcionális eredmények",
+          "help": "A stratégia mutatói, a mért érték, és hogy teljesült-e a cél.",
+          "columns": {
+            "measure": "Mérték",
+            "measured": "Mért érték",
+            "met": "Cél teljesült"
+          },
+          "example": "TS-0001: A személyazonosság-ellenőrzés válaszideje (10 mp alatt) | 6,2 mp | Igen"
+        },
+        "exit_criteria_met": {
+          "label": "Kilépési feltételek teljesültek",
+          "help": "Jelölje be, ha a tesztstratégia kilépési feltételei teljesültek."
+        },
+        "exit_criteria": {
+          "label": "Megjegyzések a kilépési feltételekhez",
+          "help": "Hogyan teljesíti ez a futtatás a stratégia egyes kilépési feltételeit.",
+          "example": "Minden kötelező eset megfelelt; egy kisebb hibát a Product Owner elfogadott."
+        },
+        "recommendation": {
+          "label": "Ajánlás",
+          "help": "Mehet-e a funkció kiadásba. A „Készen áll” nem választható, amíg kritikus vagy súlyos hiba van nyitva."
+        },
+        "summary": {
+          "label": "Összefoglaló",
+          "help": "Mit teszteltek, mit találtak és mi maradt, a Product Ownernek.",
+          "example": "38 tesztesetből 36 megfelelt. A DEF-01 az rc.2-ben javítva és újratesztelve; a DEF-02 kisebb hiba, elfogadva."
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A QA-validálás a funkció jóváhagyott tesztstratégiájának egy futtatását rögzíti: minden teszteset eredményét, a talált hibákat és azt, hogy a funkció készen áll-e.",
+        "writer": "A QA-mérnök írja, amikor a funkció egyik történetének jóváhagyott megvalósítási jelentése van.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner vagy a szponzor hagyja jóvá.",
+        "tips": "Importálja az automatikus esetek eredményeit a CI-ből származó JUnit XML-jelentésből. Minden sikertelen esethez rögzítsen hibát. Másik környezethez vagy másik buildhez indítson új futtatást.",
+        "next": "Ha egy futtatást „Készen áll” ajánlással jóváhagytak, a funkció kiadásba kerülhet."
+      },
+      "tools": {
+        "import": "JUnit XML importálása",
+        "imported": "Kitöltött tesztesetek: {{cases}}, {{tests}} teszt alapján.",
+        "importFailed": "Ezt a fájlt nem sikerült JUnit XML-jelentésként beolvasni.",
+        "unmatched": "Tesztek, amelyek a stratégia egyetlen tesztesetét sem nevezik meg: {{count}}",
+        "raiseIntro": "Sikertelen tesztesetek hibabejegyzés nélkül:",
+        "raiseLabel": "Hiba rögzítése",
+        "raise": "Hiba rögzítése ehhez: {{case}}"
+      }
+    },
+    "acceptance_release": {
+      "title": "Elfogadás és kiadás",
+      "fields": {
+        "version": {
+          "label": "A kiadás neve vagy verziója",
+          "help": "Hogyan hívja majd a csapat és a felhasználók ezt a kiadást.",
+          "example": "Mobil onboarding 1.0"
+        },
+        "features": {
+          "label": "Funkciók ebben a kiadásban",
+          "help": "Csak azokat a funkciókat ajánljuk fel, amelyek legutóbbi QA-validálása jóvá van hagyva."
+        },
+        "acceptance": {
+          "label": "Elfogadás",
+          "help": "Funkciónként egy sor: elfogadva vagy sem, megjegyzésekkel. Az el nem fogadott funkciónak ki kell kerülnie a kiadásból. Amikor a Product Owner jóváhagyja a kiadást, rögzítjük, ki fogadta el.",
+          "columns": {
+            "feature": "Funkció",
+            "accepted": "Elfogadva",
+            "notes": "Megjegyzések"
+          },
+          "example": "FE-0001 Személyazonosság ellenőrzése | Igen | Elfogadva a január 12-i bemutatón"
+        },
+        "known_issues": {
+          "label": "Ismert problémák",
+          "help": "A funkciók QA-validálásaiban elfogadott hibák, mindegyikhez egy kerülőmegoldással a felhasználóknak és az ügyfélszolgálatnak.",
+          "columns": {
+            "defect": "Hiba",
+            "workaround": "Kerülőmegoldás"
+          },
+          "example": "QA-0001/DEF-02 Elírás az eredményoldalon | Nem szükséges; az 1.0.1-ben javítva"
+        },
+        "release_notes": {
+          "label": "Kiadási megjegyzések",
+          "help": "Mi változik a felhasználóknak, az ő szavaikkal.",
+          "example": "Mostantól a telefonján is számlát nyithat, ha feltölti az igazolványát."
+        },
+        "planned_at": {
+          "label": "Tervezett dátum",
+          "help": "Az éles indulás napja."
+        },
+        "planned_window": {
+          "label": "Időablak",
+          "help": "A nap mely szakában, időzónával.",
+          "example": "22:00–23:00 CET"
+        },
+        "environment": {
+          "label": "Célkörnyezet",
+          "help": "Hová kerül a kiadás."
+        },
+        "deployment_steps": {
+          "label": "Éles indulási terv",
+          "help": "A lépések sorrendben, és hogy ki végzi őket.",
+          "example": "1. Egyesítések leállítása (Tom). 2. Az 1.0.0 címke telepítése a folyamatlánccal (Dana). 3. Gyorsteszt (Quinn)."
+        },
+        "rollback": {
+          "label": "Visszaállítási terv",
+          "help": "Hogyan lehet visszatérni, ha a kiadás sikertelen, és ki dönt erről.",
+          "example": "A 0.9.4 címke újratelepítése a folyamatlánccal; a kiadáskezelő 30 percen belül dönt."
+        },
+        "communication": {
+          "label": "Kit kell tájékoztatni",
+          "help": "Akiknek tudniuk kell róla, hogyan és mikor.",
+          "columns": {
+            "audience": "Célközönség",
+            "channel": "Csatorna",
+            "when": "Mikor"
+          },
+          "example": "Fióki munkatársak | E-mail | Egy nappal előtte"
+        },
+        "checklist": {
+          "label": "Indulási ellenőrzőlista",
+          "help": "Jelölje be a cég indulási ellenőrzőlistájának minden tételét, vagy alább indokolja meg, miért nem készült el."
+        },
+        "checklist_exceptions": {
+          "label": "El nem végzett ellenőrzőlista-tételek",
+          "help": "A be nem jelölt tételhez indoklás kell.",
+          "columns": {
+            "item": "Tétel",
+            "reason": "Indoklás"
+          },
+          "example": "Adatmentés | Ebben a kiadásban nem változnak adatok"
+        },
+        "attachments": {
+          "label": "Mellékletek",
+          "help": "Töltsön fel fájlokat, vagy adjon meg hivatkozásokat máshol lévő dokumentumokra."
+        }
+      },
+      "guide": {
+        "purpose": "A kiadás összefogja a kész funkciókat, rögzíti az elfogadásukat, és megtervezi az indulást a visszaúttal együtt.",
+        "writer": "A kiadáskezelő vagy a Product Owner írja.",
+        "approver": "Az alapértelmezett szabályok szerint a Product Owner és a szponzor hagyja jóvá.",
+        "tips": "Csak jóváhagyott tesztfuttatású funkciókat válasszon. Sorolja fel az összes elfogadott hibát a kerülőmegoldásával. A visszaállítási tervet a telepítési terv előtt írja meg.",
+        "next": "A kiadás jóváhagyása után a dokumentumai a GitHubra kerülnek, a benne lévő elemeket pedig az adott kiadásban kiadottnak jelöljük."
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Magas",
+      "critical": "Kritikus"
+    },
+    "benefit_type": {
+      "revenue": "Bevétel",
+      "cost_saving": "Költségmegtakarítás",
+      "risk_compliance": "Kockázat vagy megfelelés",
+      "customer_experience": "Ügyfélélmény",
+      "employee_efficiency": "Munkatársi hatékonyság",
+      "other": "Egyéb"
+    },
+    "priority": {
+      "1": "1 Kritikus",
+      "2": "2 Magas",
+      "3": "3 Közepes",
+      "4": "4 Alacsony"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "Kötelező",
+      "should": "Fontos",
+      "could": "Lehetséges"
+    },
+    "actor_kind": {
+      "internal": "Belső",
+      "external": "Külső"
+    },
+    "nfr_category": {
+      "performance": "Teljesítmény",
+      "security": "Biztonság",
+      "privacy": "Adatvédelem",
+      "availability": "Rendelkezésre állás",
+      "accessibility": "Akadálymentesség",
+      "usability": "Használhatóság",
+      "other": "Egyéb"
+    },
+    "question_state": {
+      "open": "Nyitott",
+      "closed": "Lezárt"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "Drótváz",
+      "mockup": "Makett",
+      "prototype": "Prototípus",
+      "other": "Egyéb"
+    },
+    "screen_size": {
+      "phone": "Telefon",
+      "tablet": "Táblagép",
+      "desktop": "Asztali gép"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 AA szint",
+      "wcag22_aaa": "WCAG 2.2 AAA szint",
+      "other": "Más (írja le a megjegyzésekben)"
+    },
+    "interface_direction": {
+      "in": "Bejövő (nyújtott)",
+      "out": "Kimenő (hívott)"
+    },
+    "risk_impact": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Nagy"
+    },
+    "task_kind": {
+      "development": "Fejlesztés",
+      "test": "Tesztelés",
+      "devops": "DevOps",
+      "documentation": "Dokumentáció"
+    },
+    "test_level": {
+      "unit": "Egységteszt",
+      "integration": "Integrációs teszt",
+      "end_to_end": "Végponttól végpontig",
+      "performance": "Teljesítmény",
+      "security": "Biztonság",
+      "accessibility": "Akadálymentesség",
+      "user_acceptance": "Felhasználói elfogadás"
+    },
+    "test_case_kind": {
+      "functional": "Funkcionális",
+      "negative": "Negatív",
+      "edge": "Határeset"
+    },
+    "test_result": {
+      "passed": "Megfelelt",
+      "failed": "Nem felelt meg",
+      "blocked": "Blokkolva",
+      "not_run": "Nem futott"
+    },
+    "defect_severity": {
+      "critical": "Kritikus",
+      "major": "Súlyos",
+      "minor": "Kisebb"
+    },
+    "defect_status": {
+      "open": "Nyitott",
+      "fixed": "Javítva",
+      "accepted": "Elfogadva"
+    },
+    "qa_recommendation": {
+      "ready": "Készen áll",
+      "ready_with_known_issues": "Készen áll, ismert problémákkal",
+      "not_ready": "Nem áll készen"
+    }
+  },
+  "lists": {
+    "title": "Céges listák",
+    "intro": "Az űrlapjaikon használt listák. A módosítások a piszkozatokra érvényesek; a beküldött és jóváhagyott verziók megtartják azt a listát, amellyel készültek.",
+    "strategic_goals": {
+      "name": "Stratégiai célok",
+      "help": "Az epikek ezek közül legalább egy célhoz kapcsolódnak.",
+      "empty": "Még nincsenek célok. Adja hozzá a cég céljait."
+    },
+    "definition_of_ready": {
+      "name": "A készenlét definíciója (DoR)",
+      "help": "Az ellenőrzőlista, amelynek egy felhasználói történet a munka megkezdése előtt megfelel.",
+      "clear_user_benefit": "A történetnek világos felhasználója és haszna van",
+      "testable_criteria": "Az elfogadási feltételek tesztelhetők",
+      "dependencies_known": "A függőségek ismertek",
+      "design_ready": "A terv csatolva van, vagy nem szükséges",
+      "estimated": "A csapat megbecsülte",
+      "fits_sprint": "Belefér egy sprintbe"
+    },
+    "entry": "Tétel",
+    "add": "Tétel hozzáadása",
+    "remove": "Eltávolítás",
+    "moveUp": "Mozgatás feljebb",
+    "saved": "Lista mentve.",
+    "definition_of_done": {
+      "name": "A kész definíciója (DoD)",
+      "help": "Minek kell teljesülnie, hogy egy történet munkája kész legyen. A fejlesztési tervek ennek a listának a tételeit jelölik be.",
+      "code_reviewed": "A kódot egy másik fejlesztő átnézte",
+      "unit_tests_pass": "Az egységtesztek elkészültek és megfeleltek",
+      "acceptance_met": "Az elfogadási feltételek teljesültek",
+      "docs_updated": "Dokumentáció frissítve",
+      "deployed_test": "Telepítve egy tesztkörnyezetben"
+    },
+    "environments": {
+      "name": "Környezetek",
+      "help": "Hová telepítik a munkát, egészen az éles rendszerig. A fejlesztési tervek, a tesztfuttatások és a kiadások ezt a listát használják.",
+      "dev": "Fejlesztés",
+      "test": "Tesztelés",
+      "staging": "Előkészítő",
+      "production": "Éles"
+    },
+    "branchPattern": {
+      "name": "Ágnévminta",
+      "help": "A fejlesztési tervek figyelmeztetnek, ha egy ágnév nem követi ezt a mintát. Írja be a {code} jelet a történet kódja helyére, és a * jelet a kisbetűs, kötőjellel összekötött szavak helyére.",
+      "label": "Minta",
+      "example": "Példa: {{example}}",
+      "invalid": "Betűket, számjegyeket, / _ . - jeleket, valamint a {code} és a * részt használja, legfeljebb 100 karakterrel."
+    },
+    "go_live_checklist": {
+      "name": "Indulási ellenőrzőlista",
+      "help": "Minek kell elkészülnie egy kiadás indulása előtt. A kiadási űrlapok ennek a listának a tételeit jelölik be.",
+      "notes_ready": "A kiadási megjegyzések elkészültek és átnézték őket",
+      "rollback_tested": "A visszaállítási tervet kipróbálták",
+      "backup_done": "Adatmentés elkészült",
+      "monitoring_ready": "A felügyelet és a riasztások készen állnak",
+      "support_informed": "Az ügyfélszolgálat tájékoztatva"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "Ez a mező nincs az űrlapon.",
+    "WRONG_TYPE": "Ennek az értéknek nem megfelelő a formátuma.",
+    "TOO_LONG": "A szöveg túl hosszú.",
+    "TOO_MANY": "Túl sok a tétel.",
+    "NOT_A_CHOICE": "Válasszon egyet a lehetőségek közül.",
+    "NOT_A_MEMBER": "Válasszon egy projekttagot.",
+    "NOT_A_DATE": "Valós dátumot írjon be.",
+    "OUT_OF_RANGE": "Ez a szám kívül esik a megengedett tartományon.",
+    "NOT_A_WHOLE_NUMBER": "Egész számot írjon be.",
+    "NOT_LINKABLE": "Válassza ki a projekt egyik elemét.",
+    "NOT_A_LINK": "https:// kezdetű webcímet írjon be",
+    "ROLE_CANNOT_OWN": "Ennek a személynek a szerepkörei nem engedik, hogy ilyen elemnek a tulajdonosa legyen."
+  },
+  "items": {
+    "title": "Elemek",
+    "none": "Még nincsenek elemek.",
+    "titleField": "Cím",
+    "titleHint": "Az első piszkozat mentéséhez csak ennyi kell",
+    "create": "Létrehozás",
+    "code": "Azonosító",
+    "stage": "Típus",
+    "status": "Állapot",
+    "owner": "Tulajdonos",
+    "updated": "Utolsó módosítás",
+    "back": "Vissza a projekthez",
+    "header": {
+      "title": "Cím",
+      "owner": "Tulajdonos",
+      "contributors": "Közreműködők",
+      "contributorsHint": "Akik szerkeszthetik a piszkozatot",
+      "contentLanguage": "A tartalom nyelve",
+      "tags": "Címkék",
+      "tagsHint": "Minden címke után nyomjon Entert",
+      "version": "{{number}}. verzió"
+    },
+    "save": "Piszkozat mentése",
+    "saved": "Piszkozat mentve.",
+    "readOnly": "Ezt az elemet elolvashatja, de nem módosíthatja.",
+    "required": "Beküldéshez kötelező",
+    "addRow": "Sor hozzáadása",
+    "removeRow": "Sor eltávolítása",
+    "addEntry": "Hozzáadás",
+    "linkLabel": "Címke",
+    "linkUrl": "Hivatkozás",
+    "choose": "Nincs",
+    "yes": "Igen",
+    "no": "Nem",
+    "statuses": {
+      "not_started": "Nincs elkezdve",
+      "draft": "Piszkozat",
+      "in_review": "Véleményezés alatt",
+      "changes_requested": "Módosítás kérve",
+      "approved": "Jóváhagyva",
+      "rejected": "Elutasítva",
+      "superseded": "Felváltva"
+    },
+    "stages": {
+      "business_request": "Üzleti igény",
+      "epic": "Epik",
+      "feature": "Funkció",
+      "functional_spec": "Funkcionális specifikáció",
+      "user_story": "Felhasználói történet",
+      "ux_ui_design": "UX/UI-terv",
+      "technical_spec": "Műszaki specifikáció",
+      "development_preparation": "Fejlesztési készenlét",
+      "test_strategy": "Tesztstratégia és tesztesetek",
+      "implementation": "Megvalósítás",
+      "qa_validation": "QA-validálás",
+      "acceptance_release": "Elfogadás és kiadás"
+    },
+    "autosave": {
+      "saving": "Mentés…",
+      "saved": "Mentve: {{time}}",
+      "failed": "Nem sikerült menteni. Újrapróbálás néhány másodperc múlva…",
+      "unsaved": "Még nincs mentve"
+    },
+    "conflict": "{{name}} elmentette ezt a piszkozatot ekkor: {{time}}. Töltse újra az oldalt a módosítások megtekintéséhez; amit azóta beírt, nincs elmentve.",
+    "conflictSomeone": "Valaki más elmentette ezt a piszkozatot ekkor: {{time}}. Töltse újra az oldalt a módosítások megtekintéséhez; amit azóta beírt, nincs elmentve.",
+    "upload": "Fájl feltöltése",
+    "uploading": "{{name}} feltöltése…",
+    "uploadHint": "Legfeljebb 25 MB. A fájlokon kártevő-ellenőrzés fut, mielőtt bárki megnyithatná őket.",
+    "open": "Megnyitás",
+    "scan": {
+      "pending": "Kártevő-ellenőrzés folyamatban",
+      "clean": "Ellenőrizve",
+      "malicious": "Letiltva: kártevőt találtunk",
+      "failed": "Nem sikerült ellenőrizni"
+    },
+    "check": {
+      "run": "Ellenőrzés",
+      "hint": "A beküldéskor futó ellenőrzések indítása",
+      "running": "Ellenőrzés…",
+      "passed": "Nem találtunk problémát. Az elem beküldhető.",
+      "errors": "Javítandó beküldés előtt: {{count}}",
+      "warnings": "Megfontolandó: {{count}} (nem akadályozza a beküldést)",
+      "close": "Bezárás",
+      "stale": "A piszkozat az ellenőrzés óta megváltozott. Ellenőrizze újra a lista frissítéséhez.",
+      "failed": "Az ellenőrzéseket nem sikerült futtatni. Próbálja újra.",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "Megjegyzés (nem kötelező)",
+      "reason": "Indoklás",
+      "submit": {
+        "button": "Beküldés",
+        "title": "Beküldés véleményezésre",
+        "text": "Előbb lefutnak az ellenőrzések. Beküldés után a verzió zárolva van a véleményezés idejére.",
+        "confirm": "Beküldés",
+        "anyway": "Beküldés mégis"
+      },
+      "withdraw": {
+        "button": "Visszavonás",
+        "title": "Visszavonás a véleményezésből",
+        "text": "A verzió újra piszkozat lesz, hogy módosítható legyen. Küldje be újra, amikor készen áll.",
+        "confirm": "Visszavonás"
+      },
+      "reopen": {
+        "button": "Újranyitás",
+        "title": "Az elem újranyitása",
+        "text": "Új piszkozat indul a jóváhagyott verzióból. A jóváhagyott verzió érvényben marad az új jóváhagyásáig.",
+        "confirm": "Újranyitás"
+      },
+      "block": {
+        "button": "Blokkoltnak jelölés",
+        "title": "Blokkoltnak jelölés",
+        "text": "Írja le, mi blokkolja az elemet, hogy a projektben mindenki lássa.",
+        "confirm": "Blokkoltnak jelölés"
+      },
+      "approve": {
+        "button": "Jóváhagyás",
+        "title": "A verzió jóváhagyása",
+        "text": "A jóváhagyását ehhez a verzióhoz rögzítjük. Az elem akkor jóváhagyott, ha minden lépésben elég jóváhagyás van.",
+        "confirm": "Jóváhagyás"
+      },
+      "request_changes": {
+        "button": "Módosítás kérése",
+        "title": "Módosítás kérése",
+        "text": "Az elem visszakerül a szerzőihez. Írja le, mit kell módosítani; a következő beküldés után minden lépés újra véleményezi.",
+        "confirm": "Módosítás kérése"
+      },
+      "reject": {
+        "button": "Elutasítás",
+        "title": "Az elem elutasítása",
+        "text": "Az elutasítás végleges: az elem nem küldhető be újra. Írja le, miért.",
+        "confirm": "Elutasítás"
+      }
+    },
+    "blocked": {
+      "flag": "Blokkolva",
+      "reason": "Blokkolva: {{reason}}",
+      "clear": "Blokkolás megszüntetése"
+    },
+    "versions": {
+      "title": "Verziók",
+      "compare": "Verziók összehasonlítása",
+      "compareTitle": "Verziók összehasonlítása",
+      "back": "Vissza az elemhez",
+      "from": "Régebbi verzió",
+      "to": "Újabb verzió",
+      "onlyChanged": "Csak a módosított mezők",
+      "changed": "Módosítva",
+      "changedCount": "Módosított mezők: {{count}}"
+    },
+    "history": {
+      "title": "Előzmények",
+      "none": "Még nem volt állapotváltozás.",
+      "someone": "Valaki",
+      "submitted": "{{name}} beküldte a(z) {{number}}. verziót",
+      "withdrawn": "{{name}} visszavonta a(z) {{number}}. verziót a véleményezésből",
+      "approved": "{{name}} jóváhagyta a(z) {{number}}. verziót",
+      "changes_requested": "{{name}} módosítást kért a(z) {{number}}. verzióban",
+      "rejected": "{{name}} elutasította a(z) {{number}}. verziót",
+      "reopened": "{{name}} újranyitotta az elemet {{number}}. verzióként",
+      "superseded": "Egy újabb jóváhagyott verzió felváltotta a(z) {{number}}. verziót",
+      "blocked": "{{name}} blokkoltnak jelölte az elemet",
+      "unblocked": "{{name}} megszüntette a blokkolást"
+    },
+    "newMenu": "Új elem",
+    "newStage": {
+      "business_request": "Új üzleti igény",
+      "epic": "Új epik",
+      "feature": "Új funkció",
+      "functional_spec": "Új funkcionális specifikáció",
+      "user_story": "Új felhasználói történet",
+      "ux_ui_design": "Új UX/UI-terv",
+      "technical_spec": "Új műszaki specifikáció",
+      "development_preparation": "Új fejlesztési terv",
+      "test_strategy": "Új tesztstratégia",
+      "implementation": "Új megvalósítási jelentés",
+      "qa_validation": "Új QA-validálás",
+      "acceptance_release": "Új kiadás"
+    },
+    "start": {
+      "label": "Indítás ebből az elemből",
+      "epic": "Új epik ebből az igényből",
+      "feature": "Új funkció ebből az epikből",
+      "functional_spec": "Új specifikáció ehhez a funkcióhoz",
+      "user_story": "Új felhasználói történet ehhez a funkcióhoz",
+      "ux_ui_design": "Új UX/UI-terv ehhez a funkcióhoz",
+      "technical_spec": "Új műszaki specifikáció ehhez a funkcióhoz",
+      "development_preparation": "Új fejlesztési terv ehhez a történethez",
+      "test_strategy": "Új tesztstratégia ehhez a funkcióhoz",
+      "implementation": "Új megvalósítási jelentés ehhez a tervhez",
+      "qa_validation": "Új tesztfuttatás ehhez a stratégiához"
+    },
+    "derived": {
+      "gone": "(már nem érhető el)",
+      "other": "Vagy írjon be másikat",
+      "others": "Más, a listán nem szereplő",
+      "none": {
+        "epic_capabilities": "Előbb válasszon jóváhagyott fölérendelt epiket a képességei megtekintéséhez.",
+        "spec_requirements": "A fölérendelt funkciót még egyetlen jóváhagyott specifikáció sem fedi le.",
+        "spec_use_cases": "A fölérendelt funkció egyetlen jóváhagyott specifikációjában sincsenek még használati esetek.",
+        "spec_actors": "A fölérendelt funkciót még egyetlen jóváhagyott specifikáció sem fedi le.",
+        "spec_rules": "A fölérendelt funkciót még egyetlen jóváhagyott specifikáció sem fedi le.",
+        "feature_stories": "Előbb válassza ki a jóváhagyott funkciót a jóváhagyott felhasználói történetei megtekintéséhez."
+      }
+    },
+    "statement": "Mint {{persona}}, szeretném: {{need}}, hogy {{benefit}}.",
+    "statementEmpty": "Töltse ki a „Mint”, a „Szeretném” és a „Hogy” mezőt a történet megtekintéséhez.",
+    "linkCheck": {
+      "column": "Hivatkozás ellenőrzése folyamatban",
+      "check": "Hivatkozás ellenőrzése",
+      "checking": "Ellenőrzés…",
+      "ok": "Válaszolt",
+      "reasons": {
+        "NOT_HTTPS": "Nem https-hivatkozás",
+        "PRIVATE_ADDRESS": "Nem nyilvános cím",
+        "NOT_FOUND": "A cím nem található",
+        "TIMEOUT": "Nem válaszolt 5 másodpercen belül",
+        "NO_ANSWER": "Nem válaszolt",
+        "HTTP": "{{status}} hibával válaszolt"
+      }
+    },
+    "releasedIn": "Kiadva ebben"
+  },
+  "checks": {
+    "required": "Kötelező: töltse ki beküldés előtt.",
+    "business_request": {
+      "problem_too_short": "Legalább 50 karakterben írja le a problémát, hogy a véleményezők a mellékletek nélkül is megértsék.",
+      "business_owner_inactive": "Az üzleti felelős már nem aktív tagja a projektnek. Válasszon valaki mást.",
+      "no_measurable_outcome": "Nincs sikermutató, és a várt eredményben nincs szám. A véleményezők megkérdezhetik, hogyan mérik majd a sikert.",
+      "date_soon": "A várt dátum 30 napon belül van."
+    },
+    "epic": {
+      "source_not_approved": "Minden kiinduló üzleti igénynek jóváhagyottnak kell lennie.",
+      "sponsor_is_owner": "A szponzor a tulajdonosa ennek az epiknek. Alapértelmezés szerint a szponzor hagyja jóvá az epiket, így a saját munkáját hagyná jóvá.",
+      "measure_without_date": "Egy sikermutatónak nincs dátuma.",
+      "too_many_capabilities": "Több mint 10 képesség. Ez gyakran azt jelenti, hogy az epiket fel kellene bontani."
+    },
+    "feature": {
+      "parent_not_approved": "A fölérendelt epiknek jóváhagyottnak kell lennie.",
+      "blocking_question_open": "Egy blokkoló kérdés még nyitva van. Előbb válaszolja meg vagy zárja le.",
+      "no_business_analyst": "Nincs megnevezve üzleti elemző. Valakinek meg kell írnia a specifikációt.",
+      "size_xl": "A funkció XL méretű. Ez gyakran azt jelenti, hogy fel kellene bontani."
+    },
+    "functional_spec": {
+      "feature_not_approved": "Minden lefedett funkciónak jóváhagyottnak kell lennie.",
+      "unknown_actor": "Egy jogosultság olyan szereplőt nevez meg, aki nincs a Szereplők táblázatban.",
+      "blocking_question_open": "Egy blokkoló kérdés még nyitva van. Előbb válaszolja meg vagy zárja le.",
+      "personal_data_no_privacy": "Vannak személyes adatok, de nincs adatvédelmi követelmény. A véleményezők rákérdezhetnek.",
+      "requirement_without_source": "Egy követelménynek nincs forrása.",
+      "use_case_unknown_actor": "Egy használati eset olyan szereplőt nevez meg, aki nincs a Szereplők táblázatban.",
+      "use_case_incomplete": "Egy használati esetből hiányzik a cél, a szereplő, a lépések vagy az eredmény."
+    },
+    "user_story": {
+      "parent_not_approved": "A fölérendelt funkciónak jóváhagyottnak kell lennie.",
+      "requirement_not_in_spec": "Egy követelmény már nem szerepel a fölérendelt funkció egyetlen jóváhagyott specifikációjában sem. Válasszon újra.",
+      "criterion_incomplete": "Egy elfogadási feltételben az Adott, Amikor és Akkor közül csak néhány van meg, nem mind a három.",
+      "not_ready": "A készenlét definíciójának nem minden tétele van bejelölve.",
+      "too_many_criteria": "Több mint 8 elfogadási feltétel. Ez gyakran azt jelenti, hogy a történetet fel kellene bontani.",
+      "points_13": "13 pont sok egy történethez. Fontolja meg a felbontását.",
+      "use_case_not_in_spec": "Egy használati eset már nem szerepel a fölérendelt funkció egyetlen jóváhagyott specifikációjában sem. Válasszon újra."
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "A funkciónak jóváhagyottnak kell lennie.",
+      "story_not_in_feature": "Egy lefedett történet nem jóváhagyott felhasználói története ennek a funkciónak.",
+      "story_without_screen": "Egy lefedett történetnek nincs képernyője. Minden történethez adjon legalább egy képernyőt.",
+      "screen_story_not_covered": "Egy képernyő olyan történetet mutat, amely nincs a lefedett felhasználói történetek között.",
+      "link_not_https": "Egy tervhivatkozás nem https:// kezdetű.",
+      "link_unreachable": "Egy tervhivatkozás a legutóbbi ellenőrzéskor nem válaszolt. Győződjön meg róla, hogy meg van osztva a véleményezőkkel.",
+      "screen_without_story": "Egy képernyő nem mutat egyetlen történetet sem."
+    },
+    "technical_spec": {
+      "feature_not_approved": "A funkciónak jóváhagyottnak kell lennie.",
+      "spec_not_approved": "A funkciónak még nincs jóváhagyott funkcionális specifikációja, így nincsenek lefedhető követelmények.",
+      "requirement_without_component": "Egy funkcionális követelményt egyetlen komponens sem fed le. Minden követelményhez adjon legalább egy komponenst.",
+      "requirement_not_in_spec": "Egy komponens olyan követelményt fed le, amely már nincs a jóváhagyott funkcionális specifikációban.",
+      "high_risk_no_mitigation": "Egy nagy hatású kockázathoz nincs intézkedés.",
+      "blocking_question_open": "Egy blokkoló kérdés még nyitva van. Előbb válaszolja meg vagy zárja le.",
+      "security_too_short": "A biztonsági rész 20 szónál rövidebb. A véleményezők többet kérhetnek.",
+      "interface_without_owner": "Egy interfésznek nincs tulajdonosa."
+    },
+    "development_preparation": {
+      "story_not_approved": "A felhasználói történetnek jóváhagyottnak kell lennie.",
+      "tech_spec_not_approved": "A történet funkciójának még nincs jóváhagyott műszaki specifikációja, így nincsenek tervezhető komponensek.",
+      "task_estimate": "Egy feladatnak nincs becslése, vagy 40 óránál hosszabb. A nagy feladatokat bontsa fel.",
+      "component_not_in_spec": "Egy feladat olyan komponensen dolgozik, amely már nincs a jóváhagyott műszaki specifikációban.",
+      "done_unexplained": "A kész definíciójának egy tétele nincs sem bejelölve, sem megindokolva.",
+      "blocking_question_open": "Egy blokkoló kérdés még nyitva van. Előbb válaszolja meg vagy zárja le.",
+      "component_without_task": "A műszaki specifikáció egy komponenséhez nincs feladat.",
+      "branch_pattern": "Az ágnév nem követi a cég mintáját."
+    },
+    "test_strategy": {
+      "feature_not_approved": "A funkciónak jóváhagyottnak kell lennie.",
+      "no_approved_story": "A funkciónak még nincs elfogadási feltételekkel rendelkező jóváhagyott felhasználói története, így nincs mit tesztelni.",
+      "criterion_without_case": "Egy jóváhagyott történet elfogadási feltételéhez nincs teszteset.",
+      "criterion_not_offered": "Egy teszteset olyan feltételt nevez meg, amely már nincs a jóváhagyott történetekben.",
+      "criterion_other_story": "Egy teszteset nem a saját történetének feltételét nevezi meg.",
+      "case_incomplete": "Egy tesztesetnek nincsenek lépései vagy várt eredménye.",
+      "few_negative_cases": "A történeteknek kevesebb mint a feléhez van negatív teszteset.",
+      "target_untested": "A műszaki specifikáció egy teljesítménycéljához nincs nem funkcionális teszt."
+    },
+    "implementation": {
+      "plan_not_approved": "A fejlesztési tervnek jóváhagyottnak kell lennie.",
+      "no_merged_pull_request": "Még nincs felsorolva egyesített pull request.",
+      "pull_request_unlinked": "Egy pull request már nem kapcsolódik a történethez, a tervhez vagy a jelentéshez.",
+      "task_not_done": "A terv egy feladata a táblán nincs befejezve, és nincs is megmagyarázva.",
+      "task_reason_missing": "Egy be nem fejezett feladathoz indoklás kell.",
+      "done_unexplained": "A kész definíciójának egy tétele nincs sem bejelölve, sem megindokolva.",
+      "component_not_in_spec": "Egy eltérés olyan komponenst nevez meg, amely már nincs a jóváhagyott műszaki specifikációban.",
+      "deviation_without_component": "A műszaki specifikációtól való egyik eltérésnél nincs megnevezve komponens.",
+      "ci_not_passed": "Egy felsorolt egyesített pull request CI-futása sikertelen, még tart, vagy nem ismert."
+    },
+    "qa_validation": {
+      "strategy_not_approved": "A tesztstratégiának jóváhagyottnak kell lennie.",
+      "case_missing": "A stratégia egy tesztesetének nincs sora az eredmények között.",
+      "result_missing": "Egy tesztesetnek nincs eredménye.",
+      "case_not_in_strategy": "Egy eredmény olyan tesztesetet nevez meg, amely már nincs a jóváhagyott stratégiában.",
+      "failed_without_defect": "Egy sikertelen tesztesethez nincs hiba rögzítve.",
+      "defect_incomplete": "Egy hibához cím, súlyosság és állapot kell.",
+      "ready_with_open_defect": "Az ajánlás „Készen áll”, pedig kritikus vagy súlyos hiba van nyitva.",
+      "measure_missing": "A stratégia egy nem funkcionális mutatójának nincs eredménye.",
+      "many_not_run": "A tesztesetek több mint 10%-a nem futott le.",
+      "target_missed": "Egy nem funkcionális cél nem teljesült."
+    },
+    "acceptance_release": {
+      "feature_not_ready": "Egy kiválasztott funkció legutóbbi QA-validálása már nincs jóváhagyva.",
+      "acceptance_missing": "A kiadás egyik funkciójának nincs elfogadási sora.",
+      "feature_not_accepted": "Egy funkció nem elfogadottként van jelölve, de még a kiadásban van.",
+      "feature_open_defect": "A kiadás egyik funkciójának nyitott kritikus vagy súlyos hibája van.",
+      "workaround_missing": "Egy ismert problémához hiba és kerülőmegoldás kell.",
+      "checklist_unexplained": "Az indulási ellenőrzőlista egy tétele nincs sem bejelölve, sem megmagyarázva.",
+      "accepted_defect_not_listed": "Egy funkció elfogadott hibája nem szerepel az ismert problémák között.",
+      "story_without_implementation": "A kiadás egyik funkciójának egy jóváhagyott történetéhez nincs jóváhagyott megvalósítási jelentés.",
+      "planned_soon": "A tervezett dátum ma van, vagy már elmúlt."
+    }
+  },
+  "comments": {
+    "count": "Megjegyzések: {{count}}, nyitott: {{open}}",
+    "add": "Megjegyzés írása",
+    "addItem": "Megjegyzés az egész elemhez",
+    "itemTitle": "Megjegyzések az egész elemhez",
+    "none": "Még nincsenek megjegyzések.",
+    "reply": "Válasz",
+    "resolve": "Megoldás",
+    "reopen": "Újranyitás",
+    "resolvedBy": "Megoldotta: {{name}}",
+    "hide": "Megjegyzések elrejtése",
+    "label": "Az Ön megjegyzése",
+    "replyLabel": "Az Ön válasza",
+    "post": "Közzététel",
+    "mentionHint": "Munkatárs megemlítéséhez írjon @ jelet és egy nevet; értesítést kap.",
+    "mentionList": "Megemlíthető személyek",
+    "failed": "A megjegyzést nem sikerült közzétenni. A szövege megmaradt; próbálja újra."
+  },
+  "notifications": {
+    "title": "Értesítések",
+    "open": "Olvasatlan értesítések: {{count}}",
+    "readAll": "Összes megjelölése olvasottként",
+    "none": "Nincs új értesítés.",
+    "mention": "{{name}} megemlítette Önt itt: {{code}}",
+    "review_requested": "{{name}} a jóváhagyását kéri: {{code}}",
+    "review_invited": "{{name}} véleményezésre hívta meg: {{code}}",
+    "review_reminder": "Emlékeztető: {{code}} az Ön jóváhagyására vár",
+    "item_approved": "{{name}} jóváhagyta: {{code}}",
+    "item_changes_requested": "{{name}} módosítást kért itt: {{code}}",
+    "item_rejected": "{{name}} elutasította: {{code}}",
+    "settingsLink": "E-mail-beállítások",
+    "unread": "olvasatlan",
+    "ado_edit": "{{code}}: módosítás itt: {{tool}}",
+    "requirement_uncovered": "{{code}}: hiányzik egy új követelmény",
+    "criterion_changed": "{{code}}: ellenőrizendő tesztesetek",
+    "tool_approval_needed": "{{tool}}: új engedély szükséges"
+  },
+  "approvals": {
+    "askedTitle": "Kitől kértünk jóváhagyást",
+    "wouldAskTitle": "Kitől kérünk jóváhagyást",
+    "blocked": "Ez az elem még nem küldhető be: senki sem hagyhatja jóvá.",
+    "needed": "Szükséges jóváhagyások: {{count}}",
+    "after": "az előző lépés után",
+    "parallel": "az előző lépéssel egy időben",
+    "standIn": "helyettes",
+    "nobody": "Még senki",
+    "namedPerson": "Megnevezett személy",
+    "ownWork": "Senki sem hagyja jóvá a saját munkáját: az elem tulajdonosát és azokat, akik ezt a verziót szerkesztették, soha nem kérjük fel.",
+    "ask": "Kérje meg {{names}} személyt, hogy vegye fel a megfelelő embert a projektbe.",
+    "askAdmin": "Kérjen meg egy cégadminisztrátort, hogy vegye fel a megfelelő személyt a projektbe.",
+    "gapsTitle": "A projekt néhány eleme még nem hagyható jóvá",
+    "gapsHint": "Projektadminisztrátor felvehet embereket ezekkel a szerepkörökkel; cégadminisztrátor módosíthatja a jóváhagyási szabályokat.",
+    "problems": {
+      "NOBODY": "Ebben a projektben senkinek nincs {{role}} szerepköre.",
+      "NOBODYPerson": "A jóváhagyási szabályokban megnevezett személy nincs ebben a projektben.",
+      "ONLY_AUTHORS": "A projektben mindenki, akinek {{role}} szerepköre van, írta vagy szerkesztette ezt a verziót, és nincs elérhető helyettes.",
+      "ONLY_AUTHORSPerson": "A jóváhagyási szabályokban megnevezett személy írta vagy szerkesztette ezt a verziót.",
+      "NOT_ENOUGH": "Szükséges jóváhagyások a(z) {{role}} szerepkörtől: {{needed}}, de csak ennyi személy adhat: {{found}}.",
+      "NOT_ENOUGHPerson": "Szükséges jóváhagyások: {{needed}}, de csak ennyi személy adhat: {{found}}."
+    }
+  },
+  "rulesEditor": {
+    "title": "Jóváhagyási szabályok",
+    "intro": "Kinek kell jóváhagynia az egyes elemtípusokat, mielőtt jóváhagyottnak számítanak. A módosításait piszkozatként mentjük, és a közzétételük utáni következő beküldéstől érvényesek. A már véleményezés alatt lévő elemek megtartják azokat a szabályokat, amelyekkel beküldték őket.",
+    "inForce": "Érvényes szabályok: {{version}}. verzió",
+    "draftBanner": "Közzé nem tett módosításai vannak ({{version}}. verzió piszkozata). Csak közzététel után lépnek érvénybe.",
+    "publishNote": "Mi változott és miért",
+    "publishHint": "Megjelenik az előzményekben, például „A szponzorok a funkciókat is jóváhagyják”.",
+    "publish": "Közzététel",
+    "discard": "Módosítások elvetése",
+    "published": "Mostantól a(z) {{version}}. verzió érvényes.",
+    "discarded": "Közzé nem tett módosítások elvetve.",
+    "saved": "Elmentve a piszkozatba. Tegye közzé, hogy érvénybe lépjen.",
+    "resetDone": "{{stage}}: a piszkozatban visszaállítva az alapértelmezettre. Tegye közzé, hogy érvénybe lépjen.",
+    "stage": "Szakasz",
+    "rule": "Szabály",
+    "showing": "A piszkozat látható",
+    "default": "Alapértelmezett",
+    "customised": "Testre szabva",
+    "edit": "Szerkesztés",
+    "reset": "Visszaállítás alapértelmezettre",
+    "locked": {
+      "title": "Rögzített szabályok",
+      "hint": "Minden cégnél be vannak építve a platformba. Nem kapcsolhatók ki.",
+      "ownWork": "Senki sem hagyja jóvá a saját munkáját: az elem tulajdonosát és azokat, akik a véleményezett verziót szerkesztették, soha nem kérjük fel, és nem számítanak bele a szükséges létszámba.",
+      "oneApprover": "Minden szakaszhoz legalább egy jóváhagyó kell, és minden lépés legalább egy személyt kér fel."
+    },
+    "editor": {
+      "title": "Szerkesztés: {{stage}}",
+      "step": "{{n}}. lépés",
+      "kind": "Ki",
+      "kindRole": "Egy szerepkör",
+      "kindPerson": "Egy megnevezett személy",
+      "role": "Szerepkör",
+      "person": "Személy",
+      "howMany": "Hány ember",
+      "atLeast": "Közülük legalább ennyi",
+      "everyone": "Mindenki, akinek ez a szerepköre",
+      "count": "A jóváhagyások száma",
+      "order": "Sorrend",
+      "parallel": "Az előző lépéssel egy időben",
+      "after": "Az előző lépés jóváhagyása után",
+      "standIn": "Helyettes, ha ők írták az elemet",
+      "standInNone": "Nincs",
+      "standInRole": "Szerepkör: {{role}}",
+      "moveUp": "Lépés feljebb",
+      "moveDown": "Lépés lejjebb",
+      "remove": "Lépés eltávolítása",
+      "addStep": "Lépés hozzáadása",
+      "reasonToReject": "Az elutasításhoz indoklás kell",
+      "reasonForChanges": "A módosításkéréshez indoklás kell",
+      "reasonToApprove": "A jóváhagyáshoz indoklás kell",
+      "reviewDays": "Munkanapok a véleményezésre az emlékeztető előtt",
+      "preview": "Egyszerű szavakkal",
+      "save": "Mentés a piszkozatba",
+      "needOne": "Minden szakaszhoz legalább egy lépés kell."
+    },
+    "try": {
+      "title": "Próbálja ki",
+      "hint": "Válasszon projektet és szerzőt, hogy közzététel előtt lássa, kit és milyen sorrendben kérnénk fel.",
+      "project": "Projekt",
+      "author": "Szerző",
+      "rules": "Szabályok",
+      "rulesDraft": "Piszkozat",
+      "rulesPublished": "Az érvényes szabályok",
+      "run": "Kipróbálás",
+      "result": "{{version}}. verzió, projekt: {{project}}, szerző: {{author}}",
+      "standIn": "helyettes",
+      "first": "Először",
+      "parallel": "Egy időben",
+      "after": "Ezután",
+      "ok": "Jóváhagyható",
+      "cannot": "Ebben a projektben nem hagyható jóvá"
+    },
+    "history": {
+      "title": "Előzmények",
+      "version": "{{version}}. verzió",
+      "by": "Közzétéve: {{date}}, {{name}}",
+      "byUnknown": "Közzétéve: {{date}}",
+      "changed": "Módosítva: {{stages}}",
+      "first": "Első verzió"
+    },
+    "sentence": {
+      "first": "{{stage}}: jóváhagyja {{who}}.",
+      "parallel": "Egy időben: {{who}}.",
+      "after": "Ezután: {{who}}.",
+      "standIn": "Ha ők a szerzők, helyettük {{standIn}} hagyja jóvá.",
+      "count": "{{count}} fő ezzel a szerepkörrel: {{role}}",
+      "everyone": "mindenki ezzel a szerepkörrel: {{role}}",
+      "someone": "valaki, aki távozott a cégtől",
+      "none": "{{stage}}: nincs jóváhagyó."
+    },
+    "missing": "Új",
+    "missingBanner": "Az új szakaszoknak még nincsenek jóváhagyási szabályaik: {{stages}}. Kezdje el a szerkesztést, és a piszkozatban megkapják az alapértelmezett szabályokat. Ezután tegye közzé a piszkozatot a használatukhoz.",
+    "startDraft": "Szerkesztés megkezdése"
+  },
+  "reviews": {
+    "title": "Véleményezések",
+    "yourTurn": "Az Ön döntésére várunk.",
+    "dueBy": "Határidő: {{date}}",
+    "overdue": "Lejárt: {{date}}",
+    "round": "{{version}}. verzió, {{round}}. beküldés, jóváhagyási szabályok {{rules}}. verziója",
+    "step": "{{n}}. lépés",
+    "progress": "Jóváhagyások: {{approved}} / {{needed}}",
+    "statuses": {
+      "waiting": "Az előző lépésre vár",
+      "pending": "Felkérve",
+      "approved": "Jóváhagyva",
+      "changes_requested": "Módosítást kért",
+      "rejected": "Elutasítva",
+      "not_needed": "Nem szükséges",
+      "cancelled": "Visszavonva"
+    },
+    "reviewersTitle": "Meghívott véleményezők",
+    "reviewersHint": "Munkatársak, akiktől a tulajdonos véleményt kért. Megjegyzést írnak, de nem hagynak jóvá.",
+    "noReviewers": "Senki sincs meghívva.",
+    "invitedBy": "meghívta: {{name}}",
+    "invite": "Véleményező meghívása",
+    "inviteButton": "Meghívás",
+    "mineTitle": "Véleményezésemre vár",
+    "asApprover": "jóváhagyandó",
+    "asReviewer": "véleményezendő"
+  },
+  "emailSettings": {
+    "title": "E-mail-értesítések",
+    "intro": "Válassza ki, hogy a(z) {{company}} mely értesítései érkezzenek e-mailben is. Az Értesítések menüben mindig látja őket.",
+    "saved": "Mentve.",
+    "kinds": {
+      "review_requested": "Valaki jóváhagyást kér Öntől egy elemhez",
+      "review_reminder": "Emlékeztető, ha egy véleményezés határideje lejárt",
+      "review_invited": "Valaki véleményezésre hívja meg egy elemhez",
+      "item_approved": "Egy Ön által írt elemet jóváhagynak",
+      "item_changes_requested": "Valaki módosítást kér egy Ön által írt elemben",
+      "item_rejected": "Egy Ön által írt elemet elutasítanak",
+      "mention": "Valaki megemlíti Önt egy megjegyzésben",
+      "ado_edit": "Egy Önhöz tartozó elemet módosítanak a projekteszközben",
+      "requirement_uncovered": "Egy új jóváhagyott követelményt nem fed le az Ön műszaki specifikációja, vagy az, amelyik az Ön funkcionális specifikációjára épül",
+      "criterion_changed": "Egy felhasználói történet módosít egy elfogadási feltételt, amelyet az Ön stratégiájának tesztesetei ellenőriznek",
+      "tool_approval_needed": "A projekteszköz új engedélyt kér (cégadminisztrátorok)"
+    }
+  },
+  "records": {
+    "title": "Kockázatok, függőségek és döntések",
+    "intro": "Közös a projektben: amit itt rögzít, az ebből származó elemeknél is látszik.",
+    "none": "Még nincs semmi hozzákapcsolva.",
+    "inheritedTitle": "A fölérendelt elemekből",
+    "via": "Innen: {{codes}}",
+    "kinds": {
+      "risk": "Kockázat",
+      "dependency": "Függőség",
+      "decision": "Döntés"
+    },
+    "add": {
+      "risk": "Kockázat hozzáadása",
+      "dependency": "Függőség hozzáadása",
+      "decision": "Döntés rögzítése"
+    },
+    "linkExisting": "Meglévő hozzákapcsolása",
+    "chooseExisting": "Válasszon egy projektrekordot",
+    "link": "Összekapcsolás",
+    "unlink": "Leválasztás",
+    "edit": "Szerkesztés",
+    "close": "Lezárás",
+    "reopen": "Újranyitás",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "statuses": {
+      "open": "Nyitott",
+      "closed": "Lezárt"
+    },
+    "levels": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Nagy"
+    },
+    "fields": {
+      "title": "Cím",
+      "description": "Leírás",
+      "owner": "Tulajdonos",
+      "likelihood": "Valószínűség",
+      "impact": "Hatás",
+      "mitigation": "Intézkedés",
+      "dueDate": {
+        "dependency": "Szükséges eddig",
+        "decision": "A döntés dátuma",
+        "risk": "Felülvizsgálat eddig"
+      }
+    },
+    "riskLine": "Valószínűség: {{likelihood}}, hatás: {{impact}}",
+    "owner": "Tulajdonos: {{name}}",
+    "due": {
+      "dependency": "Szükséges eddig: {{date}}",
+      "decision": "Döntés dátuma: {{date}}",
+      "risk": "Felülvizsgálat eddig: {{date}}"
+    },
+    "loadFailed": "A kockázatokat, függőségeket és döntéseket nem sikerült betölteni.",
+    "mitigationLine": "Intézkedés: {{text}}"
+  },
+  "lifecycle": {
+    "business_request": "Üzleti igény",
+    "epic": "Epik",
+    "feature": "Funkció",
+    "functional_spec": "Funkcionális specifikáció",
+    "user_story": "Felhasználói történetek",
+    "ux_ui_design": "UX/UI-terv",
+    "technical_spec": "Műszaki specifikáció",
+    "development_preparation": "Fejlesztési készenlét",
+    "test_strategy": "Tesztstratégia és tesztesetek",
+    "implementation": "Megvalósítás",
+    "qa_validation": "QA-validálás",
+    "acceptance_release": "Elfogadás és kiadás"
+  },
+  "dashboard": {
+    "title": "Hol tart a projekt",
+    "totals": {
+      "items": "Elemek",
+      "inReview": "Véleményezés alatt",
+      "approved": "Jóváhagyva",
+      "blocked": "Blokkolva",
+      "overdueReviews": "Lejárt véleményezések",
+      "syncFailures": "Szinkronizálási hibák",
+      "featuresReleased": "Kiadott funkciók",
+      "featuresInNoRelease": "Kiadás nélküli funkciók",
+      "inTool": "Itt: {{tool}}"
+    },
+    "navigator": {
+      "title": "A 12 szakasz",
+      "later": "Későbbi kiadás",
+      "none": "Még semmi",
+      "approved": "Jóváhagyva: {{approved}} / {{total}}",
+      "filledIn": "Kitöltve: {{count}} / {{total}}",
+      "open": "Folyamatban: {{count}}",
+      "blocked": "Blokkolva: {{count}}",
+      "done": "Ez a szakasz elkészült"
+    },
+    "blocked": {
+      "title": "Blokkolva",
+      "reason": "Indoklás: {{reason}}",
+      "none": "Semmi sincs blokkolva."
+    },
+    "overdue": {
+      "title": "Lejárt véleményezések",
+      "line": "{{name}}, határidő: {{date}}",
+      "none": "Nincs lejárt véleményezés."
+    },
+    "recent": {
+      "title": "Legutóbbi módosítások",
+      "none": "Még nincsenek módosítások."
+    },
+    "board": "{{tool}}: a táblán",
+    "connections": {
+      "title": "Összekapcsolt eszközök",
+      "github": "GitHub",
+      "disconnected": "nincs összekapcsolva",
+      "lastRead": "Tábla beolvasva: {{when}}",
+      "published": "Közzétett dokumentumok: {{count}}",
+      "toMerge": "Egyesítendő pull requestek: {{count}}",
+      "code": "Kód: nyitott pull request {{open}}, egyesített {{merged}}, ág {{branches}}",
+      "sync": "Szinkronizálás állapota",
+      "failed": "Sikertelen szinkronizálások: {{count}}. Nézze meg, miért",
+      "healthy": "Minden szinkronizálás működik.",
+      "waiting": "Várakozik: {{count}}",
+      "lastOk": "Utolsó sikeres: {{when}}",
+      "file": "GitHub-fájl",
+      "toolItems": "Elemek itt: {{tool}} ({{count}})"
+    },
+    "withoutDesign": {
+      "title": "Jóváhagyott történetek jóváhagyott UX/UI-terv nélkül ({{count}})",
+      "feature": "{{code}} funkció"
+    },
+    "criteriaWithoutCase": {
+      "title": "Elfogadási feltételek, amelyeket egyetlen teszteset sem ellenőriz ({{count}})"
+    },
+    "requirementsWithoutComponent": {
+      "title": "Jóváhagyott követelmények, amelyeket egyetlen komponens sem fed le ({{count}})"
+    },
+    "openDefects": {
+      "title": "Nyitott hibák ({{count}})",
+      "counts": "Kritikus: {{critical}}, súlyos: {{major}}, kisebb: {{minor}}"
+    },
+    "releases": {
+      "title": "Kiadások",
+      "items": "Elemek: {{count}}, jóváhagyva: {{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Jóváhagyott történetek jóváhagyott megvalósítási jelentés nélkül ({{count}})"
+    },
+    "casesWithoutResult": {
+      "title": "Tesztesetek eredmény nélkül a legutóbbi futtatásban ({{count}})"
+    },
+    "featuresInNoRelease": {
+      "title": "Jóváhagyott funkciók, amelyek még egyetlen kiadásban sincsenek ({{count}})"
+    }
+  },
+  "work": {
+    "title": "Saját munkám",
+    "intro": "Az Ön piszkozatai, az Önre váró véleményezések és az említései ebben a cégben. A legsürgősebbek vannak felül.",
+    "none": "Semmi sem vár Önre. Szép munka.",
+    "counts": "Véleményezések: {{reviews}}, piszkozatok: {{drafts}}, említések: {{mentions}}",
+    "types": {
+      "approve": "Jóváhagyandó",
+      "review": "Véleményezendő",
+      "draft": "Piszkozat",
+      "rework": "Módosítás kérve",
+      "mention": "Említés"
+    },
+    "mentionedBy": "{{name}} megemlítette Önt",
+    "dueBy": "határidő: {{date}}",
+    "overdue": "lejárt: {{date}}"
+  },
+  "search": {
+    "title": "Keresés",
+    "words": "Szavak a címből, vagy egy kód",
+    "wordsHint": "Például „onboarding” vagy „FE-0003”",
+    "project": "Projekt",
+    "type": "Típus",
+    "status": "Állapot",
+    "owner": "Tulajdonos",
+    "ownerHint": "Más személyek választásához válasszon projektet",
+    "anyone": "Bárki",
+    "me": "Én",
+    "tag": "Címke",
+    "blocked": "Csak a blokkoltak",
+    "all": "Bármely",
+    "go": "Keresés",
+    "clear": "Törlés",
+    "count": "Talált elemek: {{count}}",
+    "pages": "Találati oldalak",
+    "previous": "Előző",
+    "next": "Következő",
+    "pageOf": "{{page}}. oldal / {{pages}}",
+    "pageSize": "Ezen az oldalon"
+  },
+  "trace": {
+    "title": "Nyomon követhetőség",
+    "up": "Miből származik",
+    "down": "Mi készült belőle",
+    "noUp": "Fölötte nincs semmi: a lánc ezzel az elemmel kezdődik.",
+    "noDown": "Alatta még nincs semmi.",
+    "uncovered": {
+      "title": "Követelmények felhasználói történet nélkül: {{count}}",
+      "hint": "Mindegyikhez írjon történetet, vagy távolítsa el a követelményt, ha már nincs rá szükség."
+    },
+    "uncoveredUseCases": {
+      "title": "Használati esetek felhasználói történet nélkül: {{count}}",
+      "hint": "Mindegyikhez írjon történetet, vagy távolítsa el a használati esetet, ha már nincs rá szükség."
+    },
+    "links": {
+      "title": "Egyéb kapcsolatok",
+      "none": "Nincsenek egyéb kapcsolatok.",
+      "start": "Kapcsolat hozzáadása",
+      "type": "Hivatkozás",
+      "item": "Elem",
+      "add": "Hozzáadás",
+      "remove": "Eltávolítás"
+    },
+    "types": {
+      "relates_to": {
+        "out": "Kapcsolódik ehhez",
+        "in": "Kapcsolódik ehhez"
+      },
+      "depends_on": {
+        "out": "Ettől függ",
+        "in": "Ennek van rá szüksége"
+      },
+      "duplicates": {
+        "out": "Ezt ismétli",
+        "in": "Ez ismétli"
+      },
+      "replaces": {
+        "out": "Ezt váltja fel",
+        "in": "Ez váltja fel"
+      }
+    },
+    "code": {
+      "title": "Kód",
+      "none": "Ehhez az elemhez nem kapcsolódik kód.",
+      "pull": "PR #{{number}}",
+      "branch": "Ág"
+    },
+    "designs": {
+      "title": "Képernyők és tervfájlok",
+      "none": "Ezt a történetet még egyetlen UX/UI-terv sem fedi le.",
+      "noScreen": "Ezt a történetet még egyetlen képernyő sem mutatja.",
+      "file": "Tervfájl"
+    },
+    "withoutDesign": {
+      "title": "Jóváhagyott történetek jóváhagyott UX/UI-terv nélkül: {{count}}",
+      "hint": "Egy UX/UI-tervező a funkcióból tervet indíthat, és lefedheti őket."
+    },
+    "coverage": {
+      "title": "Követelmények lefedettsége",
+      "requirement": "Követelmény",
+      "components": "Az őket lefedő komponensek",
+      "none": "Nincs komponens"
+    },
+    "notCovered": {
+      "title": "Jóváhagyott követelmények, amelyeket egyetlen komponens sem fed le: {{count}}",
+      "hint": "Adjon hozzá komponenst, vagy rendelje a követelményeket egy meglévőhöz, majd küldjön be új verziót."
+    },
+    "testCoverage": {
+      "title": "Tesztlefedettség",
+      "criterion": "Elfogadási feltétel",
+      "cases": "Az őket ellenőrző tesztesetek",
+      "none": "Nincs teszteset",
+      "toReview": "ellenőrizendő",
+      "dropped": "már nincs a jóváhagyott történetben"
+    },
+    "casesToReview": {
+      "title": "Ellenőrizendő tesztesetek: {{count}}",
+      "hint": "Egy történet jóváhagyott verziója módosította vagy törölte azt a feltételt, amelyet ezek a tesztesetek ellenőriznek. Frissítse őket, majd küldje be a stratégia új verzióját."
+    },
+    "parts": {
+      "screens": "képernyők: {{count}}",
+      "components": "komponensek: {{count}}",
+      "tasks": "feladatok: {{count}}",
+      "test_cases": "tesztesetek: {{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "Elfogadási feltételek, amelyeket egyetlen teszteset sem ellenőriz: {{count}}",
+      "hint": "Adjon hozzájuk teszteseteket a funkció tesztstratégiájában."
+    },
+    "requirementsWithoutComponent": {
+      "title": "Jóváhagyott követelmények, amelyeket egyetlen komponens sem fed le: {{count}}",
+      "hint": "Fedje le őket egy komponenssel a funkció műszaki specifikációjában."
+    },
+    "implementations": {
+      "title": "Megvalósítás",
+      "plan": "innen: {{code}}",
+      "noPull": "Még nincs felsorolva pull request.",
+      "none": "Ehhez a történethez még nincs megvalósítási jelentés."
+    },
+    "openDefects": {
+      "title": "Nyitott hibák ({{count}})"
+    },
+    "storiesWithoutImplementation": {
+      "title": "Jóváhagyott történetek jóváhagyott megvalósítási jelentés nélkül: {{count}}",
+      "hint": "Egy fejlesztő a történet jóváhagyott fejlesztési tervéből rögzíti a munkát."
+    },
+    "casesWithoutResult": {
+      "title": "Tesztesetek eredmény nélkül a legutóbbi futtatásban: {{count}}",
+      "hint": "A QA csapat a tesztfuttatásban tölti ki az eredményeiket."
+    },
+    "inNoRelease": "Ez a funkció még egyetlen jóváhagyott kiadásban sincs benne."
+  },
+  "exports": {
+    "button": "Exportálás",
+    "titleItem": "{{code}} exportálása Markdownként",
+    "titleStage": "A teljes szakasz exportálása Markdownként",
+    "intro": "A fájl megadja a projektet, az elemet, a verziót, a nyelvet, a dátumot és a jóváhagyási állapotot. Minden exportot megőrzünk, és pontosan ugyanúgy újra letölthető.",
+    "stage": "Szakasz",
+    "language": "A dokumentum nyelve",
+    "languageAuto": "Automatikus",
+    "languageProject": "A projekt nyelve ({{language}})",
+    "languageHint": "Automatikus: a projekt nyelve, aztán az Öné, aztán a cégé, végül az angol.",
+    "approvedOnly": "Csak jóváhagyott verziók",
+    "download": "Exportálás és letöltés",
+    "working": "Exportálás…",
+    "earlier": "Korábbi exportok",
+    "none": "Még nincsenek exportok.",
+    "again": "Letöltés újra",
+    "template": "{{version}} sablon"
+  },
+  "help": {
+    "title": "Súgó",
+    "nav": "Súgó",
+    "intro": "Hogyan működik a platform, mit kérnek az egyes szakaszok, és ki mit csinál. Minden űrlap súgót is mutat az egyes mezők mellett, és példát a beírandó mezőkhöz.",
+    "lifecycleTitle": "A tizenkét szakasz",
+    "lifecycle": "A munka az üzleti igénytől az epiken, a funkcióin és azok funkcionális specifikációin át a felhasználói történetekig halad. Ezután minden funkció UX/UI-tervet, műszaki specifikációt és tesztstratégiát kap, minden felhasználói történet pedig fejlesztési tervet. Minden jóváhagyott terv megvalósítási jelentést kap; minden jóváhagyott tesztstratégiának megvannak a futtatásai (QA-validálás), a jóváhagyott futtatású funkciók pedig együtt indulnak egy kiadásban. Minden elemnek saját űrlapja, verziói, véleményezései és jóváhagyása van. Egy elem csak jóváhagyott fölérendelt elemből származhat.",
+    "guideTitle": "Útmutató: {{stage}}",
+    "purpose": "Mi ez",
+    "writer": "Ki írja",
+    "approver": "Ki hagyja jóvá",
+    "tips": "Tippek",
+    "next": "Mi történik utána",
+    "showGuide": "Szakaszútmutató megjelenítése",
+    "hideGuide": "Útmutató elrejtése",
+    "example": "Példa",
+    "showExample": "Példa megjelenítése",
+    "exampleFor": "Példa a(z) {{field}} mezőhöz",
+    "rolesTitle": "Szerepkörök",
+    "statusesTitle": "Állapotok",
+    "statuses": {
+      "draft": "Írás alatt. Csak a tulajdonos és a közreműködők módosíthatják.",
+      "in_review": "Beküldve: a jóváhagyók és a véleményezők nézik. Nem módosítható.",
+      "changes_requested": "Egy jóváhagyó módosítást kért. A tulajdonos kijavítja, és újra beküldi.",
+      "approved": "Elfogadva és zárolva. Új verzióhoz nyissa meg újra.",
+      "rejected": "Véglegesen elutasítva.",
+      "superseded": "Egy régebbi jóváhagyott verzió, amelyet egy újabb jóváhagyott verzió felváltott."
+    },
+    "faqTitle": "Gyakori kérdések",
+    "faq": {
+      "q1": "Elveszik a munkám, ha bezárom az oldalt?",
+      "a1": "Nem. A piszkozatok maguktól mentődnek egy pillanattal az írás befejezése után; ilyenkor az oldalon a „Mentve” felirat látszik.",
+      "q2": "Miért nem hagyhatom jóvá a saját elememet?",
+      "a2": "Senki sem hagyja jóvá azt a munkát, amelyet írt vagy szerkesztett. Szükség esetén a platform helyettest kér fel.",
+      "q3": "Mit ellenőriznek a beküldéskor?",
+      "a3": "A kötelező mezőket és a szakasz ellenőrzéseit. A hibákat ki kell javítani; a figyelmeztetések a „Beküldés mégis” gombbal elfogadhatók.",
+      "q4": "Hogyan módosíthatok valamit, ami már jóvá van hagyva?",
+      "a4": "A tulajdonos újranyitja. Új piszkozat indul; a jóváhagyott verzió a helyén marad.",
+      "q5": "Írhatok franciául, és megoszthatom angolul?",
+      "a5": "Minden elem megjegyzi, milyen nyelven írták. Az exportokban a címsorok a választott nyelven jelennek meg; magát a szöveget nem fordítjuk le.",
+      "q6": "Ki láthatja a cégem adatait?",
+      "a6": "Csak a cége munkatársai, azokban a projektekben, amelyekhez tartoznak. A platform ügyfélszolgálata csak időben korlátozott, olvasási hozzáféréssel nézheti meg, amely bekerül az Önök naplójába."
+    },
+    "tools": {
+      "title": "Összekapcsolt eszközök",
+      "intro": "Az AI-asszisztens, a projekteszköz, amelyben a csapatok a munkájukat tervezik, valamint a GitHub a dokumentumokhoz és a kódhoz. Mindegyiket cégadminisztrátor kapcsolja be a cégnek, projektadminisztrátor pedig a projektnek.",
+      "ai": {
+        "title": "Az AI-asszisztens",
+        "p1": "Az asszisztens szöveget javasol egy mezőhöz, javítja vagy kiegészíti, amit írt, fordít, és rámutat arra, ami hiányzik, nem világos vagy ellentmondásos. Soha nem módosítja magától az űrlapot: minden javaslatot Ön fogad el, szerkeszt vagy vet el.",
+        "p2": "Csak azt olvassa, amit Ön is olvashat: az elemet, a jóváhagyott fölérendelt elemeit és a projekt tudásközpontját.",
+        "p3": "Minden kérést rögzítünk (ki, mikor, az utasítások melyik verziója, költség), és a cégnek havi költési kerete van. Ha elfogy, az asszisztens a következő hónapig leáll, vagy amíg egy adminisztrátor meg nem emeli a keretet.",
+        "p4": "Adminisztrátor kikapcsolhatja az asszisztenst a cégnél vagy egy projektnél.",
+        "p5": "Példa: kérjen elfogadási feltételeket egy funkcióhoz. Az asszisztens ezt javasolja: „Adott egy ügyfél érvényes igazolvánnyal, amikor beolvassa, akkor a mezők kitöltődnek”. Ön megtartja, átírja vagy elveti."
+      },
+      "projectTool": {
+        "title": "Projekteszközök: mi a közös bennük",
+        "p1": "Egy cég összekapcsolhatja az Azure DevOpsot, a Jira Cloudot és a GitHub Issuest. Ezután minden projekt az egyikbe küld. A beállítás: egy cégadminisztrátor összekapcsolja az eszközt a cégbeállításokban, egy projektadminisztrátor kiválasztja a „Projekteszköz” oldalon, majd megadja, hová kerüljenek ott az elemek.",
+        "p2": "Amit elküldünk: jóváhagyott epikek, funkciók és felhasználói történetek, a jóváhagyott fejlesztési tervek feladatai és a QA-hibák. Egy történet jegye a lefedett követelményeket és használati eseteket is mutatja. Piszkozatokat soha nem küldünk.",
+        "p3": "Ami néhány percenként visszajön: az állapot, a felelős, valamint ha az eszközben van ilyen, a sprint és a ráfordítás. Ezeket az elemen és az irányítópulton látja.",
+        "p4": "Ha valaki az eszközben módosítja a jóváhagyott szöveget, az elem tulajdonosa javaslatot kap: használja új verzióként, amelyet jóvá kell hagyni, vagy tartsa meg a jóváhagyott szöveget, amelyet ekkor újra elküldünk.",
+        "p5": "A projekt hozzárendelése előtt jóváhagyott elemeket nem küldjük el maguktól: projektadminisztrátor megtekinti az előnézetüket, és a szinkronizálási állapot oldaláról elküldi őket. A csapat meglévő jegye egy elemhez kapcsolható, így nem kell másodikat létrehozni.",
+        "p6": "Ha egy küldés sikertelen, a szinkronizálási állapot oldala megmondja, miért, és hogyan javítható, a projektadminisztrátoroknak pedig van „Újrapróbálás” gombjuk. Ha az eszköz túlterhelt, a platform magától újrapróbálja.",
+        "p7": "Az eszköz leválasztása vagy másikra váltás ott semmit sem töröl: a jegyek megmaradnak, de már nem frissülnek."
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "Összekapcsolás: egy cégadminisztrátor a cégbeállításokban megadja a szervezet címét és a platformhoz létrehozott hozzáférést, majd teszteli. A titkos kulcsot kulcstárolóban őrizzük, és többé nem jelenik meg.",
+        "p2": "Hozzárendelés: válassza ki az Azure DevOps-projektet, a területét és a munkaelemtípust minden szakaszhoz. Az Agile és a Scrum folyamatnál ez már ki van töltve.",
+        "p3": "A jóváhagyott elemből munkaelem lesz a fölérendelt eleme alatt. Az új jóváhagyás ugyanazt a munkaelemet frissíti. A terv feladataiból Tasks lesznek a történet alatt, a QA-hibákból pedig Bugs.",
+        "p4": "A jóváhagyott tartalomról a platform dönt (cím, leírás, elfogadási feltételek, prioritás). A munkáról az Azure DevOps dönt: állapot a táblán, sprint, felelős, ráfordítás.",
+        "p5": "Az eltávolított feladatot vagy hibát az Azure DevOpsban megjelöljük, soha nem töröljük.",
+        "p6": "Példa: az „Igazolvány beolvasása” funkciót jóváhagyják, és az 1234-es munkaelem lesz belőle. A csapat a 12. sprintben Active állapotba teszi: az elem oldalán Active, 12. sprint látszik."
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "Összekapcsolás: egy cégadminisztrátor a „Jira összekapcsolása” gombra kattint a cégbeállításokban, és az Atlassian oldalán engedélyezi a platformot. Itt nem kell jelszót beírni. Használjon erre a célra létrehozott Jira-fiókot: a platform azt teheti meg a Jirában, amit az a fiók.",
+        "p2": "Hozzárendelés: válassza ki a Jira-projektet. Egy funkcióból a Jirában Epic lesz, egy felhasználói történetből pedig Story alatta. A platform epikje címke a funkcióin, vagy külön jegy, ha a Jirájukban van az Epic fölötti szint.",
+        "p3": "A terv feladataiból a történet alfeladatai lesznek. A QA-hibákból a történethez kapcsolt hibák lesznek, mert a Jira a hibákat a történetek mellé teszi. Az elfogadási feltételek a leírásban vannak.",
+        "p4": "Ha a Jira olyan mezőt kér, amelyet a platform nem tud kitölteni, a hozzárendelés oldala jelzi. A Jira-rendszergazdájuk nem kötelezővé teszi, vagy alapértelmezett értéket ad neki.",
+        "p5": "Ha a Jira új engedélyt kér, a cégadminisztrátorok értesítést kapnak. Engedélyezze újra a cégbeállításokban: ami várakozott, ezután elmegy.",
+        "p6": "Példa: az „Igazolvány beolvasása” funkcióból a Jirában a MOB-12 Epic lesz, az „Igazolványom feltöltése” történetéből pedig a MOB-13 Story alatta. Amikor a csapat a MOB-13-at Done állapotba teszi, a történet itt is Done állapotot mutat."
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "Összekapcsolás: a cég előbb a GitHubot kapcsolja össze. Ezután a GitHub-szervezet egy tulajdonosa elfogadja a további jogosultságokat a GitHubon, és egy cégadminisztrátor az „Ellenőrzés és bekapcsolás” gombra kattint a cégbeállításokban. A dokumentumok közzététele enélkül is működik.",
+        "p2": "Hozzárendelés: válasszon egyet a cég által engedélyezett adattárak közül, és ha használnak ilyet, egy projekttáblát. Egy nyilvános adattár issue-jait az interneten bárki elolvashatja: használjanak privátot.",
+        "p3": "A jóváhagyott elemből issue lesz, a fölérendelt eleme alárendelt issue-jaként kapcsolva. A szervezetük issue-típusát kapja, vagy címkét, ha nincs típus. A prioritás és az elfogadási feltételek a szövegben vannak.",
+        "p4": "A terv feladatai és a QA-hibák a történetük alárendelt issue-jai. A tervből eltávolított feladat nem tervezettként lezárul, soha nem töröljük.",
+        "p5": "Az elem a tábla állapotát mutatja, tábla nélkül pedig azt, hogy „Nyitott” vagy „Lezárt”. A „Kód” panelje az issue-jához kapcsolt pull requesteket is mutatja.",
+        "p6": "Példa: az „Igazolványom feltöltése” történetből az 57-es issue lesz a táblán. Egy fejlesztő „Closes #57” szöveget ír egy pull requestbe: ez megjelenik a történet „Kód” paneljén, és az egyesítés után az issue lezárul."
+      },
+      "github": {
+        "title": "GitHub: dokumentumok és kód",
+        "p1": "Minden jóváhagyott verzió Markdown-fájlként a projekt adattárába kerül, elemenként egy fájl, pull requesten keresztül vagy közvetlenül, ahogy a cég választja. A korábbi verziók a Git-előzményekben maradnak.",
+        "p2": "Ha szeretnék, a fő AI-utasítások és a programozóeszközök fájljai is közzétehetők (a GitHub Copilothoz).",
+        "p3": "Az elem kódját megnevező ágak és pull requestek, például feature/us-0012-sign-in, az elemhez kapcsolódnak. Az elem és a nyomon követhetőségi nézet megmutatja, hogy az egyes pull requestek nyitottak, egyesítettek vagy lezártak.",
+        "p4": "A fejlesztők a címe beillesztésével is hozzákapcsolhatnak egy pull requestet, vagy eltávolíthatnak egy téves kapcsolatot.",
+        "p5": "Példa: egy fejlesztő megnyitja az „FE-0001: card limits screen” pull requestet. Néhány perc múlva az FE-0001 nyitottként mutatja. Egyesítés után egyesítettként látszik."
+      }
+    },
+    "link": "Súgó",
+    "linkLabel": "Súgó: {{topic}}"
+  },
+  "ai": {
+    "title": "AI-segítség",
+    "intro": "Az AI piszkozatokat, javításokat, ellenőrzéseket és fordításokat javasolhat. A javaslatok mindig AI jelölést kapnak, és csak emberek döntik el, mi marad. Az AI ki van kapcsolva, amíg be nem kapcsolja.",
+    "notConfigured": "Ehhez a platformhoz még nincs AI-szolgáltató beállítva, így az AI kikapcsolva marad. A szolgáltatót a platform csapata állítja be.",
+    "provider": "Szolgáltató",
+    "region": "Hol dolgozzák fel az adatokat",
+    "dataTerms": "Adatkezelési feltételek",
+    "dataTermsLink": "Az adatkezelési feltételek elolvasása ({{version}} verzió)",
+    "dataTermsVersion": "{{version}}. verzió",
+    "status": "Állapot",
+    "on": "Bekapcsolva",
+    "off": "Kikapcsolva",
+    "acceptedOn": "(az adatkezelési feltételek {{version}} verziója elfogadva: {{date}})",
+    "termsChanged": "A szolgáltató adatkezelési feltételei megváltoztak. Olvassa el, és fogadja el az új verziót, hogy az AI bekapcsolva maradjon.",
+    "termsRead": "Elolvastam a(z) {{provider}} adatkezelési feltételeit ({{version}} verzió), és elfogadom, hogy az elemeink szövegét elküldjük neki, amikor valaki AI-segítséget kér.",
+    "switchOn": "AI bekapcsolása",
+    "switchOff": "AI kikapcsolása",
+    "switchedOn": "Az AI be van kapcsolva a cégnél.",
+    "switchedOff": "Az AI ki van kapcsolva a cégnél.",
+    "test": "Kapcsolat tesztelése",
+    "testHint": "A teszt egy rövid ellenőrző üzenetet küld, céges adatok nélkül.",
+    "testOk": "Az AI-szolgáltató válaszolt.",
+    "testEmpty": "Az AI-szolgáltató válaszolt, de nem használhatóan. Kérje meg a platform csapatát, hogy ellenőrizze a beállítást.",
+    "projectSwitch": "AI-segítség engedélyezése ebben a projektben",
+    "projectHintOn": "Az AI be van kapcsolva a cégnél. Törölje a jelölést, ha ebben a projektben nem szeretné használni.",
+    "projectHintOff": "Az AI ki van kapcsolva a cégnél, ezért ennek a választásnak nincs hatása, amíg egy cégadminisztrátor be nem kapcsolja a Beállításokban.",
+    "projectSaved": "Mentve.",
+    "budgetTitle": "Havi keret",
+    "budgetIntro": "Az AI beleszámít a cég havi keretébe. 80%-nál a felhasználók figyelmeztetést látnak; 100%-nál az AI a következő hónap 1. napjáig szünetel, vagy amíg meg nem emeli a keretet.",
+    "spent": "Ebben a hónapban: {{spent}} / {{limit}}",
+    "nearLimit": "A cég az e havi AI-keret több mint 80%-át elhasználta.",
+    "paused": "Az e havi AI-keret elfogyott, ezért az AI szünetel. Emelje meg a keretet, ha most folytatni szeretné.",
+    "limit": "Havi keret",
+    "limitHint": "Euróban. A 0 szünetelteti az AI-t.",
+    "limitInvalid": "0 vagy nagyobb összeget írjon be.",
+    "limitSaved": "Keret mentve.",
+    "reportLink": "Nézze meg, ki mire használja az AI-t",
+    "reportTitle": "AI-használat",
+    "backToSettings": "Cégbeállítások",
+    "month": "Hónap",
+    "requests": "Kérések",
+    "cost": "Költség",
+    "tokens": "Tokenek",
+    "noRequests": "Ebben a hónapban nem volt AI-kérés.",
+    "byPerson": "Személyenként",
+    "byProject": "Projektenként",
+    "byPurpose": "Cél szerint",
+    "requestList": "Kérések",
+    "person": "Személy",
+    "project": "Projekt",
+    "item": "Elem",
+    "purpose": "Cél",
+    "prompt": "Utasítás",
+    "model": "Szolgáltató és modell",
+    "when": "Mikor",
+    "outcome": "Eredmény",
+    "formerMember": "Korábbi tag",
+    "noProject": "Nincs projekt (cégbeállítások)",
+    "purposes": {
+      "connection_test": "Kapcsolatteszt",
+      "blind_test": "A szolgáltatók vaktesztje",
+      "explain": "Szakasz vagy mező magyarázata",
+      "draft": "Piszkozat írása",
+      "improve": "Szöveg javítása",
+      "quality_review": "Minőség-ellenőrzés",
+      "complete": "Javasolt feltételek és kérdések",
+      "compare_parent": "Összehasonlítás a fölérendelt elemmel",
+      "summarise_comments": "Megjegyzések összefoglalása",
+      "explain_checks": "Eredmények magyarázata",
+      "translate": "Fordítás",
+      "propose_test_cases": "Javasolt tesztesetek"
+    },
+    "outcomes": {
+      "ok": "Megválaszolva",
+      "refused": "A szolgáltató elutasította",
+      "truncated": "Megszakítva",
+      "failed": "Sikertelen"
+    },
+    "style": {
+      "title": "Írásstílus",
+      "intro": "Az AI piszkozatai és javításai ezt a stílust követik. A szójegyzék kifejezései pontosan úgy maradnak, ahogy beírta őket.",
+      "tone": "Hangnem",
+      "tones": {
+        "plain": "Egyszerű és közvetlen",
+        "formal": "Hivatalos",
+        "friendly": "Barátságos"
+      },
+      "detail": "Részletesség",
+      "details": {
+        "brief": "Rövid",
+        "standard": "Normál",
+        "detailed": "Részletes"
+      },
+      "glossary": "Szójegyzék",
+      "glossaryHint": "A cég kifejezései és jelentésük (legfeljebb 100).",
+      "term": "Kifejezés",
+      "meaning": "Jelentés (nem kötelező)",
+      "addTerm": "Kifejezés hozzáadása",
+      "removeTerm": "{{term}} eltávolítása",
+      "save": "Stílus mentése",
+      "saved": "Stílus mentve.",
+      "duplicate": "Minden kifejezés csak egyszer szerepelhet.",
+      "noTerms": "Még nincsenek kifejezések.",
+      "translation": "Jóváhagyott fordítás (nem kötelező)"
+    }
+  },
+  "aiHelp": {
+    "title": "AI-segítség",
+    "badge": "AI",
+    "intro": "Az AI javasol, Ön dönt. Az űrlapon semmi sem változik, amíg el nem fogad egy javaslatot, és előtte szerkesztheti is.",
+    "working": "Dolgozik…",
+    "close": "Bezárás",
+    "paused": "Az AI-segítség szünetel: az e havi keret elfogyott. Cégadminisztrátor megemelheti a keretet a Beállításokban.",
+    "explain": {
+      "title": "Kérdezze meg, mire van itt szükség",
+      "about": "Miről",
+      "wholeStage": "A teljes szakaszról: „{{stage}}”",
+      "question": "Az Ön kérdése (nem kötelező)",
+      "button": "Kérdés",
+      "source": "A tudásközpont útmutatójából"
+    },
+    "draft": {
+      "title": "Piszkozat írása AI-val",
+      "what": "Mihez készüljön piszkozat",
+      "allEmpty": "Minden üres szövegmező ({{count}})",
+      "hint": "Csak a jóváhagyott fölérendelt elemeket használja, és azt, amit eddig írt.",
+      "button": "Piszkozat írása"
+    },
+    "improve": {
+      "title": "Szöveg javítása",
+      "field": "Mező",
+      "mode": "Mi legyen a szöveggel",
+      "noText": "Előbb írjon be valamit",
+      "button": "Javítás"
+    },
+    "modes": {
+      "clearer": "Világosabb",
+      "shorter": "Rövidebb",
+      "more_precise": "Pontosabb"
+    },
+    "suggestion": {
+      "label": "AI-javaslat",
+      "draft": "Javasolt piszkozat",
+      "improve": "Javasolt új szöveg: {{mode}}",
+      "sources": "Források:",
+      "ownText": "Az Ön saját szövege",
+      "check": "AI írta. Használat előtt vesse össze a forrásokkal.",
+      "now": "Most",
+      "suggested": "Javaslat",
+      "empty": "Üres",
+      "edit": "Javasolt szöveg (szerkesztheti)",
+      "editLines": "Soronként egy tétel (szerkesztheti őket)",
+      "nothing": "Az AI semmit sem talált az anyagban, amit javasolhatna. Nézze meg a nyitott kérdéseit.",
+      "openQuestions": "Az AI nyitott kérdései",
+      "reject": "Elvetés",
+      "again": "Kérdezzen újra",
+      "acceptSelected": "Kijelöltek elfogadása ({{count}})",
+      "acceptAll": "Összes elfogadása",
+      "accept": "Elfogadás",
+      "complete": "Javasolt kiegészítések",
+      "translate": "Fordítás: {{to}}",
+      "test_cases": "Javasolt tesztesetek"
+    },
+    "check": {
+      "title": "Ellenőrzés AI-val",
+      "review": "Minőség ellenőrzése",
+      "complete": "Feltételek és kérdések javaslása",
+      "compare": "Összehasonlítás a fölérendelt elemmel",
+      "summary": "Megjegyzések összefoglalása"
+    },
+    "findings": {
+      "title": "Minőségi észrevételek ({{count}})",
+      "none": "Az AI-nak nincs észrevétele.",
+      "wholeItem": "Teljes elem",
+      "fix": "Javítás: {{fix}}",
+      "reason": "Miért veti el?",
+      "confirm": "Elvetés",
+      "dismiss": "Elvetés…",
+      "kinds": {
+        "missing": "Hiányzik",
+        "vague": "Nem világos",
+        "contradictory": "Ellentmondás",
+        "duplicate": "Ismétlés",
+        "glossary": "Szójegyzék"
+      }
+    },
+    "compare": {
+      "title": "Összehasonlítás a jóváhagyott fölérendelt elemekkel",
+      "notCovered": "A fölérendelt elemben van, itt nincs lefedve",
+      "notInParent": "Itt van, de a fölérendelt elemben nincs",
+      "nothing": "Nincs találat.",
+      "decide": "Az eltérések indokoltak lehetnek: a véleményező dönt."
+    },
+    "summary": {
+      "title": "Mit kérnek a nyitott megjegyzések ({{count}})",
+      "comment": "{{n}}. megjegyzés",
+      "unchanged": "Maguk a megjegyzések nem változnak."
+    },
+    "plain": {
+      "button": "Magyarázat egyszerű szavakkal"
+    },
+    "translate": {
+      "title": "Fordítás",
+      "into": "Fordítás erre a nyelvre",
+      "hint": "Az eredeti változatlan marad, amíg úgy nem dönt, hogy a fordítást használja.",
+      "button": "Fordítás",
+      "titleField": "Cím",
+      "check": "AI fordította. Használat előtt ellenőrizze a jelentését: az egész elem nyelvet vált.",
+      "terms": "Kifejezések jóváhagyott fordítás nélkül: embernek kell döntenie",
+      "use": "A fordítás használata",
+      "newVersion": "Mentés új piszkozatként",
+      "reopenComment": "Újranyitva az AI-fordítás mentéséhez.",
+      "notTranslated": "Ezek a mezők használhatatlan formában jöttek vissza, és megtartják az eredeti szövegüket; fordítsa le őket saját maga, vagy kérdezzen újra:"
+    },
+    "cases": {
+      "title": "Tesztesetek javaslása",
+      "story": "A feltételekből",
+      "allStories": "A funkció összes jóváhagyott történetéből",
+      "hint": "Az AI a jóváhagyott történetek elfogadási feltételeiből ír teszteseteket. Semmi sem kerül be, amíg be nem jelöl egy esetet, és hozzá nem adja.",
+      "button": "Tesztesetek javaslása",
+      "pick": "Jelölje be a hozzáadandó teszteseteket",
+      "priority": "{{n}}. prioritás",
+      "expected": "Várt: {{text}}",
+      "add": "Bejelölt tesztesetek hozzáadása ({{count}})"
+    },
+    "releaseNotes": {
+      "title": "Kiadási megjegyzések",
+      "hint": "Az AI a kiválasztott funkciók jóváhagyott történeteiből, megvalósítási jelentéseiből és tesztfuttatásaiból írja ezeket a megjegyzéseket. Semmi sem változik, amíg el nem fogadja őket.",
+      "button": "Kiadási megjegyzések írása"
+    },
+    "runSummary": {
+      "button": "A tesztfuttatás összefoglalása",
+      "title": "A tesztfuttatás összefoglalója",
+      "failed": "Ami nem felelt meg",
+      "atRisk": "Veszélyeztetett történetek",
+      "retest": "Mit kell újratesztelni",
+      "unchanged": "Az összefoglaló egyetlen eredményt sem módosít. Mielőtt támaszkodna rá, vesse össze a futtatással."
+    }
+  },
+  "handoff": {
+    "button": "Átadási csomag",
+    "title": "Átadási csomag ehhez: {{code}}",
+    "intro": "Egyetlen Markdown-fájl a jóváhagyott összefoglalóval, háttérrel, követelményekkel, adatokkal, elfogadási feltételekkel és nyitott kérdésekkel, amelyből egy programozó ügynök vagy egy ember elindulhat. Az ügynököt mindig ember indítja; a csomag soha nem tesz közzé, nem egyesít és nem telepít semmit.",
+    "fromVersion": "A(z) {{number}}. jóváhagyott verzióból készült. A későbbi piszkozatok nincsenek benne.",
+    "noApproved": "Ennek az elemnek még nincs jóváhagyott verziója. Átadási csomag csak jóváhagyott tartalomból készül.",
+    "noMode": "A projektbeli szerepköre nem engedi átadási csomag készítését. A szerepköröket cégadminisztrátor választja ki a cégbeállításokban.",
+    "download": "Csomag letöltése",
+    "earlier": "Eddig készült csomagok",
+    "none": "Még egy sincs.",
+    "modes": {
+      "export": "Csak exportálás",
+      "prepare": "Ág előkészítése"
+    },
+    "prepare": {
+      "title": "Ág előkészítése",
+      "hint": "A csomagot egy új ágba teszi a projekt adattárában. Nem nyílik pull request.",
+      "notReady": "Akkor érhető el, ha a projektnek van GitHub-adattára.",
+      "button": "Ág előkészítése",
+      "done": "A(z) {{branch}} ág létrejött a(z) {{repository}} adattárban.",
+      "open": "Megnyitás a GitHubon"
+    },
+    "settings": {
+      "title": "Átadás ügynököknek",
+      "intro": "Ki adhat át jóváhagyott munkát programozó ügynöknek, módonként külön. A személynek a projektben is rendelkeznie kell a szerepkörrel.",
+      "exportHint": "Egy jóváhagyott elem átadási csomagjának letöltése.",
+      "prepareHint": "A csomag elhelyezése egy új ágban a projekt GitHub-adattárában.",
+      "separate": "Ezek külön jogosultságok: egyik mód sem enged közzétenni, egyesíteni vagy telepíteni.",
+      "saved": "Átadási szerepkörök mentve."
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "Kapcsolja össze a cég Azure DevOps-szervezetét, hogy a jóváhagyott epikek, funkciók és felhasználói történetek megjelenjenek a csapatok tábláin. A titkos kulcsot a cég kulcstárolójában őrizzük, és többé nem jelenik meg.",
+      "status": {
+        "active": "Összekapcsolva",
+        "disconnected": "Leválasztva"
+      },
+      "lastTestOk": "utolsó teszt sikeres: {{when}}",
+      "lastTestFailed": "utolsó teszt sikertelen: {{when}}",
+      "notTested": "még nem tesztelték",
+      "organizationUrl": "Szervezet címe",
+      "method": "Hogyan jelentkezik be a platform",
+      "methods": {
+        "service_principal": "Microsoft Entra-alkalmazás (ajánlott)",
+        "pat": "Személyes hozzáférési token"
+      },
+      "methodHints": {
+        "service_principal": "Egy alkalmazásregisztráció a Microsoft Entra-bérlőjükben, a szervezet felhasználójaként hozzáadva Basic hozzáféréssel és munkaelemek létrehozásának jogával a hozzárendelt projektekben.",
+        "pat": "Csak ha az Entra-alkalmazás nem lehetséges: erre a szervezetre korlátozott token, Work Items (olvasás és írás) joggal. A Microsoft korlátozza a tokenek használatát, ezért tervezzék be az átállást Entra-alkalmazásra."
+      },
+      "entraTenantId": "Címtár- (bérlő-) azonosító",
+      "clientId": "Alkalmazás- (ügyfél-) azonosító",
+      "clientSecret": "Titkos ügyfélkulcs",
+      "token": "Személyes hozzáférési token",
+      "secretHint": "Kulcstárolóban őrizzük; többé nem jelenik meg.",
+      "secretKept": "Van tárolt titkos kulcs. Hagyja üresen a megtartásához.",
+      "save": "Kapcsolat mentése",
+      "test": "Kapcsolat tesztelése",
+      "testOk": "A kapcsolat működik. Látható projektek: {{count}}.",
+      "disconnect": "Leválasztás",
+      "saved": "Kapcsolat mentve. Tesztelje a bejelentkezés ellenőrzéséhez.",
+      "disconnected": "Leválasztva. A titkos kulcsot töröltük; a projekt-hozzárendelések megmaradtak."
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "{{tool}}: hová kerülnek az elemek",
+      "intro": "{{tool}}: válassza ki, hová kerüljenek a projekt jóváhagyott epikjei, funkciói és felhasználói történetei, és az eszköz mely mezői és prioritásai tárolják az egyes értékeket.",
+      "notConnected": "A cége még nem kapcsolta össze ezt: {{tool}}. Egy cégadminisztrátor teheti meg a cégbeállításokban.",
+      "organization": "Cím: {{url}}",
+      "current": "Hozzárendelve: {{project}}.",
+      "area": "Terület",
+      "process": "Folyamat: {{name}}.",
+      "processHints": {
+        "agile": "Kitöltve a kész Agile-hozzárendeléssel: a történetekből User Stories lesznek.",
+        "scrum": "Kitöltve a kész Scrum-hozzárendeléssel: a történetekből Product Backlog Items lesznek.",
+        "custom": "Ez a folyamat testre szabott: mentés előtt ellenőrizzen minden típust és minden mezőt."
+      },
+      "caption": "{{tool}}: jegytípus minden szakaszhoz és mező minden értékhez",
+      "field": "Érték",
+      "owner": "Ki dönt",
+      "notSynced": "Nincs szinkronizálva",
+      "ownershipNote": "Minden értékről egy oldal dönt. A platform soha nem módosít olyan értéket, amelyről a(z) {{tool}} dönt; ha a(z) {{tool}} módosít egy értéket, amelyről a platform dönt, az jóváhagyandó új verzió javaslataként jön vissza.",
+      "save": "Hozzárendelés mentése",
+      "remove": "Hozzárendelés eltávolítása",
+      "saved": "Hozzárendelés mentve.",
+      "problems": {
+        "TYPE_NOT_FOUND": "Ez a jegytípus nincs a projektben.",
+        "FIELD_NOT_FOUND": "Nincs ezen a jegytípuson: nem lesz szinkronizálva.",
+        "FIELD_REQUIRED": "Szükséges a szinkronizáláshoz.",
+        "FIELD_TWICE": "Már egy másik értékhez használják.",
+        "NOT_MAPPED": "Nem lesz szinkronizálva.",
+        "PRIORITY_NOT_FOUND": "Válasszon a projekt prioritásai közül.",
+        "AREA_NOT_FOUND": "Ez a terület nincs a projektben.",
+        "WRONG_LEVEL": "Ez a típus rossz szinten van: a funkció egy szinttel az epik alatt van, a történet egy szinttel a funkció alatt, a feladat egy szinttel a története alatt, a hiba pedig a történet szintjén.",
+        "FIELDS_UNFILLED": "Ez a típus olyan mezőket kér, amelyeket a platform nem tud kitölteni: {{names}}. Kérje meg az eszköz ({{tool}}) rendszergazdáját, hogy tegye őket nem kötelezővé, vagy adjon nekik alapértelmezett értéket, illetve válasszon másik típust.",
+        "BOARD_NOT_FOUND": "Ez a tábla le van zárva, vagy már nem létezik. Válasszon másikat, vagy egyet se."
+      },
+      "taskType": "A fejlesztési terv feladataiból ez lesz",
+      "noTasks": "Ne küldje el",
+      "taskTypeHint": "A fejlesztési terv jóváhagyása után minden feladata a táblára kerül, a története alá.",
+      "bugType": "A QA-hibákból ez lesz",
+      "noBugs": "Ne küldje el",
+      "bugTypeHint": "A QA-validálás mentése után minden hibája a táblára kerül, a tesztesete története alá vagy ahhoz kapcsolva.",
+      "noTool": "Ennek a projektnek még nincs eszköze, és a cége sem kapcsolt össze egyet sem.",
+      "currentProcess": "Hozzárendelve: {{project}}, terület: {{area}} ({{process}} folyamat).",
+      "toolProject": "{{tool}}-projekt",
+      "toolField": "{{tool}}-mező",
+      "gone": "{{name}} (nincs a projektben)",
+      "priorities": "Prioritások",
+      "prioritiesHint": "{{tool}}: melyik prioritás lesz a platform négy prioritásából.",
+      "checking": "Hozzárendelés ellenőrzése…",
+      "problemCount": "Mentés előtt megoldandó problémák: {{count}}. Fent meg vannak jelölve.",
+      "noProblems": "Nem találtunk problémát: mentheti.",
+      "asLabel": "Címke a funkcióin",
+      "noType": "Válasszon jegytípust",
+      "inDescription": "A leírásban",
+      "repository": "Adattár",
+      "board": "Projekttábla (nem kötelező)",
+      "noBoard": "Nincs tábla",
+      "boardHint": "Ha táblát választ, a jegyek arra is felkerülnek.",
+      "noBoards": "A szervezetüknek nincs nyitott projekttáblája. Enélkül is működik.",
+      "boardsUnreadable": "A projekttáblák nem olvashatók: hiányzik a jogosultság, vagy személyes fiókról van szó. Tábla nélkül is működik.",
+      "currentBoard": "Hozzárendelve: {{project}}, tábla: {{board}}.",
+      "public": "Ez az adattár nyilvános: az ide küldött issue-kat az interneten bárki elolvashatja. Válasszon privátot, hacsak nem ez a szándéka."
+    },
+    "owners": {
+      "platform": "Platform"
+    },
+    "fields": {
+      "title": "Cím",
+      "description": "Leírás",
+      "acceptance_criteria": "Elfogadási feltételek",
+      "priority": "Prioritás",
+      "business_value": "Üzleti érték",
+      "state": "Állapot a táblán",
+      "sprint": "Sprint",
+      "assignee": "Felelős",
+      "effort": "Ráfordítás",
+      "remaining_work": "Hátralévő munka"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "Küldés ide: {{tool}}…",
+      "failed": "Nem lett elküldve ide: {{tool}}. Lásd a szinkronizálás állapotát"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "Amit a csapat táblája mond. Ezekről az adatokról a(z) {{tool}} dönt; a platform fenti állapota a jóváhagyásról szól.",
+      "state": "Állapot a táblán",
+      "sprint": "Sprint",
+      "assignee": "Felelős",
+      "effort": "Ráfordítás",
+      "remaining": "Hátralévő munka",
+      "sent": "Elküldve: {{version}}. verzió",
+      "read": "beolvasva: {{when}}",
+      "missing": "A(z) {{id}} jegy már nincs itt: {{tool}} (törölték vagy áthelyezték).",
+      "notSent": "Még nincs itt: {{tool}}. Jóváhagyáskor kerül oda.",
+      "linkIntro": "{{tool}}: már elkezdődött ott a munka? Kapcsolja hozzá a jegyét, ahelyett hogy másodikat hozna létre. A jóváhagyott tartalom ekkor felváltja a címét és a leírását; a régi szöveget a(z) {{tool}} megőrzi az előzményeiben.",
+      "link": "Összekapcsolás",
+      "proposalTitle": "Módosítva itt: {{tool}}",
+      "proposalIntro": "{{name}} módosította a(z) {{version}}. verzió jóváhagyott szövegét itt: {{tool}}. A jóváhagyott verzió változatlan marad.",
+      "field": "Mező",
+      "approvedValue": "Jóváhagyva",
+      "applyNote": "Indítson új verziót: a cím, a prioritás és az üzleti érték átkerül egy új piszkozatba, amelyet jóvá kell hagyni; az esetleges szövegmódosításokat saját kezűleg másolja a megfelelő mezőkbe. Vagy tartsa meg a jóváhagyott szöveget: visszaállítjuk itt: {{tool}}.",
+      "apply": "Új verzió indítása ebből a módosításból",
+      "keep": "A jóváhagyott szöveg megtartása",
+      "ownerDecides": "Az elem tulajdonosa dönti el, mi legyen vele.",
+      "ticketId": "A jegy száma vagy kulcsa",
+      "toolValue": "Most itt: {{tool}}",
+      "asLabel": "Ebben a projektben az epiknek nincs saját jegye itt: {{tool}}. A kódja címke a funkciói jegyein."
+    },
+    "tasks": {
+      "intro": "A terv feladatai a táblán ({{tool}}). Az állapotukról, a felelősükről és a hátralévő munkáról a(z) {{tool}} dönt.",
+      "task": "Feladat",
+      "removed": "Eltávolítva",
+      "missing": "Nem található",
+      "none": "A feladatok a terv jóváhagyása után kerülnek a táblára.",
+      "sending": "Feladatok küldése ide: {{tool}}…",
+      "failed": "A feladatokat nem sikerült elküldeni.",
+      "planIntro": "A(z) {{code}} fejlesztési terv feladatai a táblán ({{tool}}). Az állapotukról, a felelősükről és a hátralévő munkáról a(z) {{tool}} dönt.",
+      "ticket": "Jegy"
+    },
+    "defects": {
+      "intro": "A futtatás hibái hibajegyként a táblán ({{tool}}), az egyes tesztesetek története alatt. Az állapotukról és a felelősükről a(z) {{tool}} dönt; az ott lezárt hibajegy javítottnak számít.",
+      "defect": "Hiba",
+      "fixed": "Javítva a táblán",
+      "none": "Minden hiba hibajegyként a táblára kerül, amint van címe, és elmentették.",
+      "sending": "Hibák küldése ide: {{tool}}…",
+      "failed": "A hibákat nem sikerült elküldeni."
+    }
+  },
+  "sync": {
+    "link": "Szinkronizálás állapota",
+    "title": "Szinkronizálás a projekteszközzel és a GitHubbal",
+    "back": "Vissza a projekteszközhöz",
+    "intro": "Minden küldés a projekteszközbe vagy a GitHubra, és minden beolvasás a projekteszközből a háttérben fut, és magától újrapróbálkozik, ha a szolgáltatás túlterhelt vagy nem érhető el. Itt látja, ami a figyelmét igényli.",
+    "filter": "Megjelenítés",
+    "all": "Minden",
+    "none": "Nincs megjeleníthető tétel.",
+    "refresh": "Frissítés",
+    "counts": "Sikertelen: {{failed}}, várakozik: {{waiting}}, kész: {{done}}",
+    "status": {
+      "queued": "Várakozik",
+      "running": "Folyamatban",
+      "succeeded": "Kész",
+      "failed": "Nem felelt meg",
+      "resolved": "Kézzel megoldva"
+    },
+    "kind": {
+      "push_item": "Küldés ide: {{tool}}",
+      "pull_changes": "Beolvasás innen: {{tool}}",
+      "link_item": "Összekapcsolás egy jeggyel",
+      "publish_github": "Közzététel a GitHubon",
+      "publish_prompts": "AI-utasítások közzététele a GitHubon",
+      "scan_code": "Kód keresése a GitHubon",
+      "push_tasks": "Fejlesztési terv feladatainak küldése ide: {{tool}}",
+      "push_defects": "QA-hibák küldése ide: {{tool}}",
+      "tag_release": "Kiadott elemek címkézése itt: {{tool}}"
+    },
+    "whole": "Teljes projekt",
+    "attempts": "{{n}}. próbálkozás / {{max}}",
+    "nextTry": "Következő próbálkozás: {{when}}",
+    "startedBy": "Indította: {{name}}",
+    "what": "Mi romlott el",
+    "fix": "Hogyan javítható",
+    "retry": "Újrapróbálás",
+    "markFixed": "Megjelölés megoldottként",
+    "note": "Mit végeztek el",
+    "notePlaceholder": "Például: az 1234-es jegy kézzel létrehozva",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "resolvedBy": "Megoldotta {{name}}: {{note}}",
+    "retried": "Újra a sorban.",
+    "resolved": "Megoldottként megjelölve.",
+    "code": {
+      "NOT_CONNECTED": "A cég nincs összekapcsolva ezzel: {{tool}}.",
+      "SECRET_MISSING": "Hiányzik a titkos kulcs ehhez: {{tool}}.",
+      "SECRET_STORE_NOT_CONFIGURED": "A titkos kulcsok tárolója nincs beállítva.",
+      "NOT_MAPPED": "A projekt nincs hozzárendelve az eszköze egyik projektjéhez.",
+      "MAPPING_INVALID": "A hozzárendelés már nem egyezik ezzel: {{tool}}.",
+      "NO_HANDLER": "Ez a szinkronizálástípus még nem érhető el.",
+      "INTERNAL": "Hiba történt a platformon.",
+      "other": "A szinkronizálás sikertelen.",
+      "PARENT_NOT_SENT": "A fölérendelt elem még nincs itt: {{tool}}.",
+      "NO_ITEM": "Az elemet már nem küldjük ide: {{tool}}.",
+      "GITHUB_SIGN_IN_FAILED": "A GitHub nem fogadta el a platform alkalmazását.",
+      "GITHUB_NO_ACCESS": "A GitHub-alkalmazás nem írhat ebbe az adattárba vagy ágba.",
+      "GITHUB_NOT_FOUND": "A GitHub nem találta az adattárat, az ágat vagy az issue-t.",
+      "GITHUB_UNREACHABLE": "A GitHub nem érhető el.",
+      "GITHUB_ERROR": "A GitHub túlterhelt volt, vagy hibába ütközött.",
+      "GITHUB_REJECTED": "A GitHub elutasította a módosítást.",
+      "GITHUB_NOT_CONNECTED": "A cég nincs összekapcsolva a GitHubbal.",
+      "GITHUB_NOT_CONFIGURED": "A GitHub-alkalmazás nincs beállítva ehhez a platformhoz.",
+      "GITHUB_NOT_MAPPED": "A projektnek nincs GitHub-adattára.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "A projekt adattára már nincs a cég által kiválasztottak között.",
+      "TASKS_NOT_MAPPED": "A projekt nem küldi el a fejlesztési terv feladatait.",
+      "BUGS_NOT_MAPPED": "A projekt nem küldi el a QA-hibákat.",
+      "TOOL_SIGN_IN_FAILED": "{{tool}}: a platform bejelentkezését nem fogadta el.",
+      "TOOL_NO_ACCESS": "{{tool}}: a platform fiókjának ehhez nincs joga.",
+      "TOOL_NOT_FOUND": "{{tool}}: a projekt vagy a jegy nem található.",
+      "TOOL_UNREACHABLE": "{{tool}}: nem érhető el.",
+      "TOOL_ERROR": "{{tool}}: túlterhelt volt, vagy hibába ütközött.",
+      "TOOL_REJECTED": "{{tool}}: a módosítást elutasította.",
+      "JIRA_APPROVAL_NEEDED": "{{tool}}: új engedélyt kér egy cégadminisztrátortól.",
+      "JIRA_CHOOSE_SITE": "{{tool}}: még nincs kiválasztva a webhelye."
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "Adja meg a platform fiókjának a Contributor szerepkört a projektben az Azure DevOpsban (vagy az „Edit work items” jogot a területen), majd kattintson az „Újrapróbálás” gombra.",
+      "NOT_CONNECTED": "Kérjen meg egy cégadminisztrátort, hogy kapcsolja össze a cégbeállításokban ezt: {{tool}}, majd kattintson az „Újrapróbálás” gombra.",
+      "SECRET_MISSING": "Kérjen meg egy cégadminisztrátort, hogy írja be újra a titkos kulcsot a cégbeállításokban ({{tool}}), majd kattintson az „Újrapróbálás” gombra.",
+      "SECRET_STORE_NOT_CONFIGURED": "Kérje meg a platform csapatát, hogy állítsa be a kulcstárolót, majd kattintson az „Újrapróbálás” gombra.",
+      "NOT_MAPPED": "A „Projekteszköz” oldalon adja meg, hová kerüljenek a projekt elemei, majd kattintson az „Újrapróbálás” gombra.",
+      "MAPPING_INVALID": "A „Projekteszköz” oldalon nyissa meg, hová kerülnek az elemek, javítsa ki a megjelölt részeket, mentse, és kattintson az „Újrapróbálás” gombra.",
+      "NO_HANDLER": "Egyelőre nincs teendő: jelölje megoldottnak.",
+      "INTERNAL": "Kattintson az „Újrapróbálás” gombra. Ha megint sikertelen, közölje a platform csapatával az időpontot.",
+      "other": "Kattintson az „Újrapróbálás” gombra. Ha megint sikertelen, végezze el a módosítást kézzel itt: {{tool}}, és jelölje megoldottnak.",
+      "PARENT_NOT_SENT": "Nézze meg alább a fölérendelt elem szinkronizálását, és előbb azt javítsa ki; ezután itt kattintson az „Újrapróbálás” gombra.",
+      "NO_ITEM": "Nincs teendő: jelölje megoldottnak.",
+      "GITHUB_SIGN_IN_FAILED": "Kérje meg a platform csapatát, hogy ellenőrizze a GitHub-alkalmazás beállításait, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_NO_ACCESS": "Kérje meg a GitHub rendszergazdáját, hogy fogadja el a platform alkalmazása által az adattárhoz kért jogosultságokat, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_NOT_FOUND": "Ha az issue-t törölték vagy áthelyezték, kapcsolja az elemet egy másikhoz az oldalán. Egyébként ellenőrizze az adattárat és az ágat a projekt GitHub oldalán: lehet, hogy átnevezték vagy törölték őket. Javítsa ki, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_UNREACHABLE": "Magától újrapróbálkozik. Ha továbbra is sikertelen, nézze meg a GitHub állapotoldalát, és kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_ERROR": "Magától újrapróbálkozik. Ha továbbra is sikertelen, később kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_REJECTED": "Olvassa el az üzenetet. Dokumentumnál gyakran védett ágról van szó: engedélyezze a GitHubon, hogy a platform alkalmazása írjon ebbe az ágba, vagy pull requesten keresztül tegyen közzé. Issue-nál ellenőrizze a projekt issue-típusait a hozzárendelés oldalán. Ezután kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_NOT_CONNECTED": "Kérjen meg egy cégadminisztrátort, hogy kapcsolja össze a GitHubot a cégbeállításokban, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_NOT_CONFIGURED": "Kérje meg a platform csapatát, hogy állítsa be a GitHub-alkalmazást, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_NOT_MAPPED": "Válasszon adattárat a projekt GitHub oldalán, majd kattintson az „Újrapróbálás” gombra.",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "Kérjen meg egy cégadminisztrátort, hogy válassza ki újra az adattárat a cégbeállításokban, vagy válasszon másikat a projekt GitHub oldalán, majd kattintson az „Újrapróbálás” gombra.",
+      "TASKS_NOT_MAPPED": "A „Projekteszköz” oldalon nyissa meg, hová kerülnek az elemek, válasszon jegytípust a fejlesztési terv feladataihoz, majd kattintson az „Újrapróbálás” gombra.",
+      "TOOL_SIGN_IN_FAILED": "Kérjen meg egy cégadminisztrátort, hogy újítsa meg a bejelentkezést a cégbeállításokban ({{tool}}), majd kattintson a „Tesztelés” és az „Újrapróbálás” gombra.",
+      "TOOL_NOT_FOUND": "Ellenőrizze, hová kerülnek az elemek itt: {{tool}}. Lehet, hogy a projektet átnevezték, vagy a jegyet törölték. Javítsa ki, majd kattintson az „Újrapróbálás” gombra.",
+      "TOOL_UNREACHABLE": "Magától újrapróbálkozik. Ha továbbra is sikertelen, ellenőrizze, hogy a(z) {{tool}} működik-e, és kattintson az „Újrapróbálás” gombra.",
+      "TOOL_ERROR": "Magától újrapróbálkozik. Ha továbbra is sikertelen, később kattintson az „Újrapróbálás” gombra.",
+      "TOOL_REJECTED": "Olvassa el az üzenetet: gyakran kötelező mezőről vagy olyan értékről van szó, amelyet a(z) {{tool}} nem enged. Javítsa ki a hozzárendelést vagy az elemet, és kattintson az „Újrapróbálás” gombra, vagy végezze el kézzel a módosítást itt: {{tool}}, és jelölje megoldottnak.",
+      "TOOL_NO_ACCESS": "Engedélyezze a platform fiókjának, hogy jegyeket hozzon létre és szerkesszen a projektben ({{tool}}), majd kattintson az „Újrapróbálás” gombra.",
+      "BUGS_NOT_MAPPED": "A „Projekteszköz” oldalon nyissa meg, hová kerülnek az elemek, válasszon jegytípust a QA-hibákhoz, majd kattintson az „Újrapróbálás” gombra.",
+      "JIRA_APPROVAL_NEEDED": "Kérjen meg egy cégadminisztrátort, hogy engedélyezze újra a cégbeállításokban ezt: {{tool}}. Ezután magától elmegy.",
+      "JIRA_CHOOSE_SITE": "Kérjen meg egy cégadminisztrátort, hogy válassza ki a webhelyet a cégbeállításokban ({{tool}}). Ezután magától elmegy."
+    },
+    "jobs": "Szinkronizálási előzmények",
+    "backfill": {
+      "title": "A hozzárendelés előtt jóváhagyott elemek küldése",
+      "intro": "A projekt hozzárendelése előtt jóváhagyott epikek, funkciók és történetek nem jutottak el az eszközébe. Nézze meg előnézetben, mi menne el: a már ott lévő, naprakész elemekhez nem nyúlunk, így ha kétszer futtatja, semmi sem kettőződik meg.",
+      "preview": "Előnézet",
+      "summary": "{{project}}: létrehozandó {{create}}, frissítendő {{update}}, naprakész {{upToDate}}, már várakozik {{waiting}}.",
+      "item": "Elem",
+      "version": "Jóváhagyott verzió",
+      "action": "Mi fog történni",
+      "send": "Elemek küldése ({{count}})",
+      "queued": "Sorba állítva. A háttérben mennek el, először az epikek.",
+      "actions": {
+        "create": "Létrejön",
+        "update": "Frissül",
+        "up_to_date": "Naprakész",
+        "waiting": "Már várakozik"
+      }
+    },
+    "toolChanged": "a projekt másik eszközre váltott"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "Telepítse a platform GitHub-alkalmazását a szervezetükben, hogy a jóváhagyott dokumentumok megjelenhessenek az adattáraikban. A GitHubon csak azokat az adattárakat adja meg az alkalmazásnak, amelyekre szüksége van; itt válassza ki, melyeket használhatja a platform.",
+      "notConfigured": "A GitHub-alkalmazás még nincs beállítva ehhez a platformhoz. Kérdezze a platform csapatát.",
+      "status": {
+        "active": "Összekapcsolva",
+        "disconnected": "Leválasztva"
+      },
+      "account": "Szervezet: {{account}}",
+      "selection": {
+        "all": "Az alkalmazás a szervezet minden adattárát eléri. Fontolja meg a korlátozását a GitHubon.",
+        "selected": "Az alkalmazás csak a GitHubon kiválasztott adattárakat éri el."
+      },
+      "lastTestOk": "utolsó teszt sikeres: {{when}}",
+      "lastTestFailed": "utolsó teszt sikertelen: {{when}}",
+      "notTested": "még nem tesztelték",
+      "install": "Telepítés a GitHubon",
+      "reinstall": "Újratelepítés vagy szervezetváltás",
+      "manage": "Az alkalmazás kezelése a GitHubon",
+      "repositories": "A platform által használható adattárak",
+      "repositoriesHint": "A projektadminisztrátorok csak ezeket látják. A többi láthatatlan marad a platform számára.",
+      "noRepositories": "Az alkalmazás még egyetlen adattárat sem ér el. Adjon hozzá adattárakat a GitHubon, majd töltse újra az oldalt.",
+      "missing": "Korábban kiválasztva, de már nem érhető el: {{names}}",
+      "private": "privát",
+      "saveRepositories": "Adattárak mentése",
+      "repositoriesSaved": "Adattárak mentve.",
+      "test": "Kapcsolat tesztelése",
+      "testOk": "A kapcsolat működik. Látható adattárak: {{visible}}, kiválasztva: {{chosen}}.",
+      "disconnect": "Leválasztás",
+      "disconnected": "Leválasztva. A projektek mappái megmaradtak. Az alkalmazás szervezetből való eltávolításához használja „Az alkalmazás kezelése a GitHubon” lehetőséget.",
+      "installing": "A GitHub-telepítés befejezése…",
+      "installed": "A GitHub összekapcsolva. Most válassza ki, mely adattárakat használhatja a platform.",
+      "requested": "A telepítést elküldtük a szervezet egyik tulajdonosának engedélyezésre. Térjen vissza, ha engedélyezte.",
+      "back": "Vissza a beállításokhoz",
+      "method": "Hogyan kerülnek a jóváhagyott fájlok az adattárba",
+      "methods": {
+        "pull_request": "Pull requesten keresztül (ajánlott)",
+        "direct": "Közvetlenül a projekt ágára"
+      },
+      "methodHints": {
+        "pull_request": "Minden jóváhagyott verzió megnyit vagy frissít egy pull requestet; ember egyesíti, így az adattár szabályai és véleményezései érvényesek.",
+        "direct": "Minden jóváhagyott verzió közvetlenül commitként kerül a projekt ágára. Csak ott használja, ahol az alkalmazás írhat az ágba."
+      },
+      "methodSaved": "Közzétételi mód mentve."
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "Használják a GitHubot arra, hogy a csapatok ott tervezzék a munkát: a jóváhagyott epikekből, funkciókból és felhasználói történetekből issue-k lesznek a fent kiválasztott adattárakban. Ez független a dokumentumok közzétételétől.",
+      "connectFirst": "Előbb kapcsolja össze a GitHubot a fenti részben.",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "withBoards": "issue-k és projekttáblák engedélyezve",
+      "withoutBoards": "issue-k engedélyezve, projekttáblák nem érhetők el",
+      "takenBack": "A GitHub szerint az issue-jogosultság már nincs engedélyezve. Semmi sem veszett el: fogadja el újra, majd ellenőrizze.",
+      "how": "Hogyan kapcsolható be",
+      "step1": "A GitHubon a szervezet egyik tulajdonosa elfogadja az új jogosultságokat: Issues, a táblákhoz pedig Projects. A GitHub értesíti a tulajdonosokat, és az alkalmazás oldalán mutatja a kérést.",
+      "step2": "Térjen vissza ide, és ellenőrizze.",
+      "nothingElse": "Amíg nem fogadják el, a dokumentumok közzététele és a kódkapcsolatok ugyanúgy működnek, mint eddig. A táblák csak szervezettel használhatók, személyes fiókkal nem.",
+      "open": "Alkalmazás megnyitása a GitHubon",
+      "turnOn": "Ellenőrzés és bekapcsolás",
+      "check": "Jogosultságok ellenőrzése",
+      "turnOff": "Kikapcsolás",
+      "turnedOn": "A GitHub Issues be van kapcsolva. Mostantól minden projekt kiválaszthatja eszközének.",
+      "checked": "A jogosultságok rendben vannak.",
+      "turnedOff": "A GitHub Issues ki van kapcsolva. A projektek beállításai megmaradtak.",
+      "notApproved": "Az issue-jogosultság még nincs engedélyezve a GitHubon. Kérje meg a szervezet egyik tulajdonosát, hogy fogadja el, majd ellenőrizze újra."
+    },
+    "mapping": {
+      "link": "GitHub-adattár",
+      "back": "Vissza a projekthez",
+      "title": "GitHub-adattár",
+      "intro": "Válassza ki, hol jelenjenek meg a projekt jóváhagyott dokumentumai: egy adattár és egy mappa, minden szakaszhoz almappával.",
+      "notConnected": "A GitHub még nincs összekapcsolva. Cégadminisztrátor kapcsolja össze a Beállításokban.",
+      "noRepositories": "Még nincs elérhető adattár. Cégadminisztrátor választja ki őket a Beállításokban.",
+      "current": "A dokumentumok ide kerülnek: {{repository}}, ág: {{branch}}, mappa: {{folder}}.",
+      "open": "Megnyitás a GitHubon",
+      "repository": "Adattár",
+      "branch": "Ág",
+      "branchHint": "Üres: az adattár alapértelmezett ága.",
+      "folder": "Mappa",
+      "folderHint": "Üres: {{folder}}",
+      "stages": "Szakaszok mappái",
+      "save": "Mentés",
+      "saved": "Mentve.",
+      "remove": "Eltávolítás",
+      "publishPrompts": "AI-utasítások közzététele is",
+      "publishPromptsHint": "A platform fő utasításai a projekt mappájába (ai-prompts) kerülnek, a belőlük készült programozóeszköz-fájlok pedig a .github mappába, ahol a GitHub Copilot olvassa őket.",
+      "publishing": "Közzététel",
+      "publishingIntro": "Minden jóváhagyott verzió megjelenik, amint jóváhagyják. A projekt adattára előtt jóváhagyott elemek most tehetők közzé.",
+      "publishAll": "Jóváhagyott elemek közzététele",
+      "publishAllDone": "Közzétételre sorba állítva: {{queued}}; már naprakész: {{upToDate}}.",
+      "publishPromptsNow": "AI-utasítások közzététele most",
+      "promptsQueued": "Az AI-utasítások közzétételre várnak a sorban.",
+      "promptsPublishedAt": "AI-utasítások utoljára közzétéve: {{when}}.",
+      "syncStatus": "Szinkronizálás állapota"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "A(z) {{version}}. jóváhagyott verzió itt jelent meg: {{path}}.",
+      "openFile": "Fájl megnyitása",
+      "pull": {
+        "open": "Egyesítésre vár a(z) #{{number}} pull requestben.",
+        "merged": "Egyesítve a(z) #{{number}} pull requesttel.",
+        "closed": "A(z) #{{number}} pull requestet egyesítés nélkül lezárták."
+      },
+      "openPull": "Pull request megnyitása",
+      "direct": "Közvetlenül a projekt ágára került commitként.",
+      "when": "Közzétéve: {{when}}.",
+      "notApproved": "Ide kerül, ha egy verziót jóváhagynak: {{repository}}. Piszkozatokat soha nem teszünk közzé.",
+      "notYet": "Itt még nem jelent meg: {{repository}}.",
+      "failed": "A közzététel sikertelen.",
+      "askAdmin": "Projektadminisztrátor újrapróbálhatja.",
+      "retrying": "Magától újrapróbálkozik.",
+      "queued": "Közzététel…",
+      "release": "A(z) {{tag}} kiadáspiszkozat a GitHubon várja, hogy valaki közzétegye.",
+      "openRelease": "Kiadáspiszkozat megnyitása"
+    },
+    "code": {
+      "title": "Kódadattárak",
+      "intro": "A platform néhány percenként olyan ágakat és pull requesteket keres, amelyek egy elem kódját megnevezik, itt: {{repository}}, és az itt bejelölt adattárakban.",
+      "legend": "A projekt kódját tartalmazó adattárak",
+      "save": "Kódadattárak mentése",
+      "saved": "Kódadattárak mentve. A platform most kódot keres.",
+      "scanned": "Keresés a GitHubon kész: új kapcsolat {{linked}}, módosult {{updated}}."
+    }
+  },
+  "code": {
+    "title": "Kód",
+    "intro": "Azok az ágak és pull requestek kapcsolódnak ide, amelyek nevében szerepel: {{code}}. Adattárak: {{repositories}}.",
+    "pulls": "Pull requestek",
+    "branches": "Ágak",
+    "state": {
+      "open": "Nyitott",
+      "merged": "Egyesítve",
+      "closed": "Lezárva",
+      "active": "Aktív",
+      "deleted": "Törölve"
+    },
+    "source": {
+      "auto": "Kód alapján találva",
+      "manual": "Kézzel kapcsolva",
+      "issue": "A GitHub issue-jához kapcsolva"
+    },
+    "since": "ekkortól: {{when}}",
+    "none": "Még nincs kapcsolt kód. Írja az elem kódját egy ágnévbe vagy egy pull request címébe, például feature/{{code}}-sign-up.",
+    "scan": "Keresés a GitHubon most",
+    "scannedAt": "Utolsó keresés: {{when}}",
+    "found": "Új kódkapcsolatokat találtunk.",
+    "nothingNew": "Nem találtunk újat.",
+    "linkIntro": "Vagy illessze be egy pull request vagy ág címét:",
+    "url": "Egy pull request vagy ág címe",
+    "link": "Összekapcsolás",
+    "remove": "Eltávolítás",
+    "removeLabel": "{{name}} kapcsolatának eltávolítása",
+    "ci": {
+      "passed": "CI sikeres",
+      "failed": "CI sikertelen",
+      "running": "CI fut",
+      "none": "Nincs CI-ellenőrzés",
+      "unknown": "CI még nincs beolvasva"
+    }
+  },
+  "tools": {
+    "title": "Projekteszközök",
+    "intro": "A jóváhagyott elemek abba az eszközbe érkeznek, ahol a csapataik dolgoznak. Itt kapcsolja össze; ezután minden projekt egy összekapcsolt eszközt választ.",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "projekteszköz",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "Összekapcsolva",
+      "needs_attention": "Figyelmet igényel",
+      "not_connected": "Nincs összekapcsolva"
+    },
+    "notAvailable": "Még nem érhető el",
+    "connect": "{{tool}} összekapcsolása",
+    "manage": "{{tool}} kezelése",
+    "project": {
+      "link": "Projekteszköz",
+      "back": "Vissza a projekthez",
+      "backToTool": "Vissza a projekteszközhöz",
+      "title": "Projekteszköz",
+      "intro": "Válassza ki, hová kerüljenek a projekt jóváhagyott elemei. Egy projekt egy eszközbe küld.",
+      "choices": "A projekt eszköze",
+      "none": "Nincs: a jóváhagyott elemek a platformon maradnak",
+      "notConnected": "A cége még nem kapcsolta össze ezt az eszközt. Cégadminisztrátor teheti meg a cégbeállításokban.",
+      "needsAttention": "A kapcsolattal gond van. Cégadminisztrátor tesztelheti a cégbeállításokban.",
+      "noTools": "A cége még nem kapcsolt össze projekteszközt. Cégadminisztrátor teheti meg a cégbeállításokban.",
+      "tickets": "Jegyek ebben az eszközben: {{count}}",
+      "save": "Mentés",
+      "saved": "Projekteszköz mentve.",
+      "setup": "{{tool}} beállítása",
+      "needsSetup": "Még semmit sem küldünk: adja meg, hová kerüljenek az elemek itt: {{tool}}.",
+      "manage": "{{tool}}: az elemek helyének módosítása",
+      "sync": "Szinkronizálás állapota",
+      "confirmTitle": "Leállítja a küldést ide: {{tool}}?",
+      "confirm": "A projekt jegyei itt: {{tool}} ({{count}}). Ott maradnak, és a rájuk mutató hivatkozások itt továbbra is látszanak. A platform nem frissíti őket többé, nem olvassa az előrehaladásukat, és a küldésre várók leállnak.",
+      "confirmYes": "Eszköz módosítása",
+      "confirmNo": "{{tool}} megtartása"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "Kapcsolja össze a cég Jira Cloud-webhelyét, hogy a jóváhagyott elemek a csapataik projektjeibe érkezhessenek. A platform alkalmazását az Atlassian oldalán engedélyezi: itt nem kell jelszót vagy tokent beírni.",
+      "account": "A platform az engedélyező személy jogaival dolgozik a Jirában. Használjon erre a célra létrehozott fiókot, amely jegyeket hozhat létre a hozzárendelt projektekben.",
+      "notConfigured": "A Jira-alkalmazás még nincs beállítva ehhez a platformhoz. Kérdezze a platform csapatát.",
+      "status": {
+        "active": "Összekapcsolva",
+        "disconnected": "Leválasztva",
+        "attention": "Figyelmet igényel"
+      },
+      "site": "Webhely: {{name}} ({{url}})",
+      "approvalNeeded": "A Jira már nem fogadja el a cége által adott engedélyt. Engedélyezze újra a kapcsolatot: ami küldésre vár, megmarad, és ezután magától elmegy.",
+      "chooseSite": "Az engedélye több Jira-webhelyre terjed ki. Válassza ki azt, ahol a csapataik dolgoznak.",
+      "siteLabel": "Jira-webhely",
+      "saveSite": "Ennek a webhelynek a használata",
+      "siteSaved": "Jira-webhely mentve.",
+      "connect": "Jira összekapcsolása",
+      "approveAgain": "Újraengedélyezés",
+      "finishing": "Az összekapcsolás befejezése…",
+      "connected": "A Jira összekapcsolva. Egy projektadminisztrátor most hozzárendelheti a projektjét egy Jira-projekthez.",
+      "lastTestOk": "utolsó teszt sikeres: {{when}}",
+      "lastTestFailed": "utolsó teszt sikertelen: {{when}}",
+      "test": "Kapcsolat tesztelése",
+      "testOk": "A kapcsolat működik. Látható projektek: {{count}}.",
+      "disconnect": "Leválasztás",
+      "disconnected": "Leválasztva. A kulcsokat töröltük; a projekt-hozzárendelések és a kapcsolatok megmaradtak. Az engedély visszavonásához távolítsa el az alkalmazást az engedélyező Atlassian-fiók összekapcsolt alkalmazásai közül.",
+      "usage": "Jira-hívások: {{hour}} ebben az órában ({{points}} pont a Jira óránkénti keretéből), {{day}} az elmúlt 24 órában.",
+      "usageRefused": "Ennyiszer kérte a Jira az elmúlt 24 órában, hogy a platform várjon: {{count}}. A küldés ezután magától folytatódik."
+    }
+  }
+}

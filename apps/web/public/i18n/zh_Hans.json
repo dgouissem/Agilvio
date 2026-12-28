@@ -1,0 +1,3736 @@
+{
+  "common": {
+    "loading": "正在加载",
+    "cancel": "取消",
+    "save": "保存",
+    "reload": "重新加载",
+    "close": "关闭"
+  },
+  "errors": {
+    "loadFailed": "加载该公司的数据时出了问题。请重试，或切换公司。",
+    "NETWORK": "无法连接服务器。请检查网络连接后重试。",
+    "UNKNOWN": "出了问题。请重试。",
+    "NOT_FOUND": "该项目不存在，或您不是其成员。",
+    "FORBIDDEN": "您没有执行此操作的权限。",
+    "TENANT_FORBIDDEN": "您无权访问该公司。",
+    "VALIDATION_FAILED": "有些字段无效。请检查后重试。",
+    "PROJECT_KEY_TAKEN": "该代号已被其他项目使用。",
+    "PROJECT_ADMIN_NOT_IN_COMPANY": "项目管理员必须是公司的有效成员。",
+    "NOT_IN_COMPANY": "此人不是公司的有效成员。",
+    "LAST_PROJECT_ADMIN": "项目至少需要一名项目管理员。请先指定另一名。",
+    "ALREADY_IN_COMPANY": "此人已在您的公司中（已邀请、有效或已停用）。",
+    "SIGN_IN_SERVICE_FAILED": "登录服务没有响应。未保存任何内容。请几分钟后重试。",
+    "INVITATION_EMAIL_FAILED": "已添加此人，但邮件未能发送。请使用“重新发送邮件”。",
+    "CANNOT_CHANGE_SELF": "您不能停用自己。请让其他公司管理员操作。",
+    "STILL_INVITED": "此人尚未接受邀请。",
+    "NOT_INVITED": "此人已接受邀请。",
+    "ACCOUNT_MISMATCH": "该邮箱属于另一个登录账号。请联系平台支持。",
+    "SSO_DOMAIN_NOT_ALLOWED": "您工作账号的邮箱域名不允许用于该公司的 Microsoft 登录。请咨询公司管理员。",
+    "DOMAIN_TAKEN": "域名 {{domain}} 已被其他公司使用。如果它属于您，请联系平台支持。",
+    "ENTRA_SETUP_FAILED": "登录服务未能设置 Microsoft 登录。请检查目录 ID 后重试。未保存任何内容。",
+    "ACCOUNT_LINK_REFUSED": "该邮箱已关联到另一个登录账号。请联系平台支持。",
+    "DRAFT_CHANGED": "您打开后，有其他人保存了这份草稿。重新加载可查看其修改；您未保存的修改将会丢失。",
+    "NOT_AN_EDITOR": "只有负责人和协作者可以修改这份草稿。",
+    "NOT_EDITABLE": "该版本已不能再修改。",
+    "FORM_NOT_AVAILABLE": "目前还不能创建这种条目。",
+    "UNKNOWN_LIST": "该列表不存在。",
+    "FILE_TOO_LARGE": "文件超过 25 MB。请改为分享链接。",
+    "FILE_MISSING": "请选择要上传的文件。",
+    "FILE_STORE_FAILED": "文件未能存储。请几分钟后重试。",
+    "FILE_NOT_CLEAN": "该文件暂时无法打开：尚未通过恶意软件扫描。",
+    "MOVE_NOT_ALLOWED": "条目当前的状态不允许此操作。请重新加载以查看最新状态。",
+    "OWNER_ONLY": "只有条目的负责人可以执行此操作。",
+    "CHECKS_FAILED": "提交前请先解决列出的问题。",
+    "CHECKS_WARNINGS": "请阅读警告，如有需要仍可提交。",
+    "RESOLVE_THREAD_START": "请将讨论中的第一条评论标记为已解决。",
+    "NO_ELIGIBLE_APPROVER": "目前没有人可以批准该条目。请查看下方的“将请求谁批准”。",
+    "NO_APPROVAL_RULES": "您的公司还没有批准规则。请联系支持。",
+    "STAGE_NEEDS_APPROVER": "每个阶段至少需要一名批准人。",
+    "NOTHING_TO_PUBLISH": "草稿与现行规则相同：没有可发布的内容。",
+    "NO_DRAFT": "没有未发布的修改。",
+    "NOT_A_MEMBER": "此人不是公司的有效成员。",
+    "NOT_AN_APPROVER": "您未被要求批准该版本。",
+    "REASON_REQUIRED": "您的公司要求为此决定填写理由。",
+    "NOT_OPEN_FOR_INPUT": "只有在条目编写或评审期间才能邀请评审人。",
+    "CANNOT_INVITE_SELF": "您不能邀请自己。",
+    "CANNOT_COMMENT": "此人的角色不能在该阶段发表评论。",
+    "ALREADY_INVITED": "此人已被邀请。",
+    "NO_PARENT_STAGE": "这种条目不从其他条目开始。",
+    "WRONG_PARENT_STAGE": "该条目不能从那个条目开始。",
+    "ALREADY_LINKED": "该条目已关联工单。",
+    "RISK_ONLY": "可能性、影响和缓解措施仅用于风险。",
+    "SAME_ITEM": "条目不能关联到自身。",
+    "NO_APPROVED_VERSION": "该条目还没有已批准的版本。如需导出最新版本，请取消勾选“仅已批准的版本”。",
+    "AI_OFF": "该公司已关闭 AI。公司管理员可以在设置中开启。",
+    "AI_OFF_FOR_PROJECT": "该项目已关闭 AI。",
+    "AI_NOT_CONFIGURED": "平台尚未设置 AI 提供商。",
+    "AI_TERMS_NOT_ACCEPTED": "请先阅读并接受提供商当前的数据条款。",
+    "AI_REJECTED_KEY": "AI 提供商不接受平台的密钥。请让平台团队检查。",
+    "AI_RATE_LIMITED": "AI 提供商繁忙。请一分钟后重试。",
+    "AI_TIMEOUT": "AI 提供商未及时响应。请重试。",
+    "AI_UNREACHABLE": "无法连接 AI 提供商。请稍后重试。",
+    "AI_PROVIDER_ERROR": "AI 提供商无法回答。请稍后重试。",
+    "AI_LIMIT_REACHED": "公司本月的 AI 预算已用完，AI 将暂停至下月 1 日。公司管理员可以在设置中提高上限。",
+    "AI_SERVICE_REFUSED": "AI 服务不能在平台中执行操作。",
+    "NO_APPROVED_PARENT": "AI 只根据已批准的上级条目起草。请先关联已批准的上级条目。",
+    "NOTHING_TO_DRAFT": "所有文本字段都已有内容。请选择一个字段重新起草。",
+    "NOT_DRAFTABLE": "AI 只能为文本字段起草。",
+    "NOT_IMPROVABLE": "AI 只能改进文本字段。",
+    "AI_UNREADABLE_ANSWER": "AI 的回答格式平台无法使用。请重试。",
+    "AI_REFUSED": "AI 提供商拒绝了该请求。",
+    "ALREADY_DECIDED": "该建议已有决定。",
+    "SUGGESTION_OUTDATED": "在该建议之后，条目有了新版本。请重新请求。",
+    "NOT_IN_SUGGESTION": "该字段不在此建议中。",
+    "UNKNOWN_FIELD": "该表单上没有这个字段。",
+    "NO_OPEN_COMMENTS": "没有可总结的未解决评论。",
+    "FINDING_CLOSED": "该发现已被忽略，或已被更新的检查取代。",
+    "SAME_LANGUAGE": "条目已经是该语言。",
+    "HANDOFF_MODE_NOT_ALLOWED": "您的角色不能使用这种交接方式。",
+    "GITHUB_NOT_CONNECTED": "您的公司尚未连接 GitHub。",
+    "ADO_SIGN_IN_FAILED": "Azure DevOps 不接受登录。请检查 ID 和密钥，并确认该应用是组织的用户。",
+    "ADO_NO_ACCESS": "该连接在 Azure DevOps 中没有相应的访问权限。请让 Azure DevOps 管理员授予。",
+    "ADO_NOT_FOUND": "在 Azure DevOps 中未找到。",
+    "ADO_UNREACHABLE": "无法连接 Azure DevOps。请稍后重试。",
+    "ADO_ERROR": "Azure DevOps 返回了错误。请稍后重试。",
+    "NOT_CONNECTED": "该项目工具未连接。",
+    "SECRET_MISSING": "未找到已存储的密钥。请在公司设置中重新输入。",
+    "SECRET_STORE_NOT_CONFIGURED": "此安装环境尚未设置密钥保管库。",
+    "MAPPING_REQUIRED": "该流程经过自定义：请先映射每个类型和字段。",
+    "MAPPING_INVALID": "映射存在问题：请查看表格中的标记。",
+    "SYNC_NOT_FAILED": "只有失败的同步才能重试或标记为已解决。",
+    "SYNC_ALREADY_WAITING": "相同的同步已在等待运行。",
+    "PROPOSAL_CLOSED": "该更改已处理。",
+    "NOT_A_DRAFT": "请先重新打开条目：更改会进入新的草稿。",
+    "STAGE_NOT_SYNCED": "该阶段的条目不会发送到项目工具。",
+    "GITHUB_NOT_CONFIGURED": "该平台尚未设置 GitHub 应用。",
+    "GITHUB_SIGN_IN_FAILED": "GitHub 不接受登录。请重新安装。",
+    "GITHUB_NO_ACCESS": "GitHub 应用没有相应的访问权限。",
+    "GITHUB_NOT_FOUND": "在 GitHub 上未找到，或应用无法看到。",
+    "GITHUB_UNREACHABLE": "无法连接 GitHub。请稍后重试。",
+    "GITHUB_ERROR": "GitHub 返回了错误。请稍后重试。",
+    "GITHUB_BUSY": "GitHub 繁忙，要求等待。请稍后重试。",
+    "GITHUB_STATE_INVALID": "此 GitHub 安装不是由您在这里发起的。请从设置中重新开始。",
+    "GITHUB_STATE_EXPIRED": "安装耗时过长。请从设置中重新开始。",
+    "GITHUB_INSTALLATION_NOT_YOURS": "您的 GitHub 账号无法访问此安装。",
+    "GITHUB_INSTALLATION_IN_USE": "此安装已被其他公司使用。请将应用安装到您自己的组织。",
+    "GITHUB_REPOSITORY_NOT_VISIBLE": "应用无法访问所选的某个仓库。",
+    "GITHUB_REPOSITORY_IN_USE": "仍有项目在使用该仓库。请先迁移项目。",
+    "GITHUB_REPOSITORY_MISSING": "应用已无法访问所选的某个仓库。请在 GitHub 上重新添加，或在这里移除。",
+    "GITHUB_REPOSITORY_NOT_ALLOWED": "该仓库不在公司选定的仓库之中。",
+    "GITHUB_ISSUES_OFF": "无法在该仓库中创建 Issue。请在 GitHub 的仓库设置中开启，或选择其他仓库。",
+    "GITHUB_FOLDER_IN_USE": "其他项目已在使用该文件夹，或其内部或上级的文件夹。",
+    "GITHUB_NOT_MAPPED": "该项目还没有 GitHub 仓库。",
+    "GITHUB_PROMPTS_OFF": "该项目已关闭 AI 指令的发布。",
+    "GITHUB_REJECTED": "GitHub 拒绝了该更改。",
+    "CODE_LINK_URL_INVALID": "这不是 GitHub 拉取请求或分支的地址。",
+    "CODE_LINK_NOT_FOUND": "GitHub 上没有这个拉取请求或分支（或应用无法看到）。",
+    "CODE_LINK_EXISTS": "它已关联到该条目。",
+    "APPROVAL_RULES_MISSING_STAGE": "该阶段还没有批准规则。请让公司管理员发布批准规则。",
+    "LINK_NOT_SAVED": "检查前请先在表单中保存链接。",
+    "NOT_A_TEST_STRATEGY": "只能为测试策略建议测试用例。",
+    "STORY_NOT_IN_FEATURE": "该故事不是此特性的已批准故事。",
+    "NO_CRITERIA": "已批准的故事还没有可据以编写用例的验收标准。",
+    "NOT_A_TEST_RUN": "只有 QA 验证可以这样总结。",
+    "NO_RESULTS": "该测试运行还没有结果。",
+    "TOOL_NOT_AVAILABLE": "该工具暂时无法连接。",
+    "TOOL_NOT_CONNECTED": "您的公司尚未连接该工具。",
+    "OTHER_TOOL_CHOSEN": "该项目使用另一个工具。请先更改项目工具。",
+    "CONFIRM_TOOL_CHANGE": "该项目在当前工具中有工单。请先确认更改。",
+    "TICKET_LINKED": "该工单已关联到另一个条目。",
+    "TICKET_NOT_FOUND": "未找到该编号的工单。",
+    "TICKET_WRONG_TYPE": "该工单的类型与此阶段映射的类型不符。",
+    "TICKET_OTHER_PROJECT": "该工单位于工具的另一个项目中。",
+    "TOOL_PROJECT_NOT_FOUND": "该连接无法看到那个项目。",
+    "JIRA_NOT_CONFIGURED": "该平台尚未设置 Jira 应用。",
+    "JIRA_APPROVAL_NEEDED": "Jira 需要重新授权。由公司管理员在公司设置中操作。",
+    "JIRA_APPROVAL_REFUSED": "未在 Atlassian 页面上授权。准备好后请重新开始。",
+    "JIRA_SIGN_IN_FAILED": "Jira 不接受登录。请重新连接。",
+    "JIRA_NO_ACCESS": "授权该连接的账号在 Jira 中没有相应的访问权限。",
+    "JIRA_NOT_FOUND": "在 Jira 中未找到，或授权该连接的账号无法看到。",
+    "JIRA_BUSY": "Jira 繁忙，要求等待。请稍后重试。",
+    "JIRA_UNREACHABLE": "无法连接 Jira。请稍后重试。",
+    "JIRA_ERROR": "Jira 返回了错误。请稍后重试。",
+    "JIRA_NO_SITE": "该授权不包含平台可以使用的 Jira 站点。请重新授权，并选择有 Jira 的站点。",
+    "JIRA_CHOOSE_SITE": "公司管理员需要先在公司设置中选择 Jira 站点。",
+    "JIRA_SITE_IN_USE": "仍有项目映射到此前使用的 Jira 站点。请先移除这些映射，或重新授权该站点。",
+    "JIRA_STATE_INVALID": "此连接不是由您在这里发起的，或您在此期间切换了公司。请重新开始。",
+    "JIRA_STATE_EXPIRED": "授权耗时过长。请重新开始。"
+  },
+  "shell": {
+    "company": "公司",
+    "language": "语言",
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "sections": "栏目",
+    "projects": "项目",
+    "settings": "公司设置",
+    "audit": "审计日志",
+    "people": "人员",
+    "approvalRules": "批准规则",
+    "myWork": "我的工作",
+    "search": "搜索",
+    "help": "帮助"
+  },
+  "welcome": {
+    "title": "欢迎",
+    "body": "使用公司账号登录即可查看您的项目。",
+    "unavailable": "目前无法连接登录服务。请几分钟后重试。",
+    "workTitle": "或使用工作账号登录",
+    "workEmail": "工作邮箱",
+    "workContinue": "继续",
+    "workUnknown": "您的公司在此未使用 Microsoft 登录。请使用上方的“登录”按钮。"
+  },
+  "home": {
+    "projectsTitle": "{{company}} 的项目",
+    "noProjects": "还没有项目。公司管理员可以创建第一个项目。",
+    "chooseCompany": "请在页面顶部选择公司以查看其项目。",
+    "noCompanyTitle": "您还不属于任何公司",
+    "noCompanyBody": "请让公司管理员邀请您，然后重新登录。",
+    "noProjectsAdmin": "还没有项目。创建第一个吧。",
+    "supportAccess": "支持访问：仅可查看，打开的每个页面都会记录在该公司的审计日志中。",
+    "notMember": "不是成员（您以公司管理员身份看到它）"
+  },
+  "projects": {
+    "back": "所有项目",
+    "new": {
+      "button": "新建项目",
+      "title": "新建项目",
+      "name": "项目名称",
+      "key": "代号",
+      "keyHint": "2 到 10 个大写字母或数字，以字母开头，例如 MOB",
+      "projectAdmin": "项目管理员",
+      "projectAdminHint": "管理项目成员及其角色",
+      "create": "创建项目"
+    },
+    "language": "导出语言",
+    "languageAuto": "各自的语言",
+    "languageSaved": "已保存",
+    "languageHint": "除非个人选择其他语言，文档将以该语言导出。"
+  },
+  "members": {
+    "title": "成员",
+    "add": "添加成员",
+    "addTitle": "添加一名成员",
+    "editTitle": "{{name}} 的角色",
+    "person": "人员",
+    "roles": "角色",
+    "projectAdmin": "项目管理员",
+    "projectAdminHint": "可以添加和移除成员，并更改其角色。不赋予对条目本身的权限。",
+    "noRole": "尚无角色",
+    "actions": "操作",
+    "edit": "更改角色",
+    "remove": "移除"
+  },
+  "roles": {
+    "requester": {
+      "name": "请求人",
+      "help": "提出业务请求并跟进进展"
+    },
+    "product_owner": {
+      "name": "Product Owner",
+      "help": "成果、优先级、范围和验收"
+    },
+    "sponsor": {
+      "name": "发起人",
+      "help": "为工作出资；对商业论证负责"
+    },
+    "business_analyst": {
+      "name": "业务分析师",
+      "help": "功能需求、业务规则、用户故事"
+    },
+    "solution_architect": {
+      "name": "解决方案架构师",
+      "help": "架构、集成、约束"
+    },
+    "scrum_master": {
+      "name": "Scrum Master / 交付负责人",
+      "help": "推动流程，关注阻碍"
+    },
+    "ux_designer": {
+      "name": "UX/UI 设计师",
+      "help": "用户旅程、线框图、界面设计"
+    },
+    "tech_lead": {
+      "name": "技术负责人",
+      "help": "实现方法和标准"
+    },
+    "developer": {
+      "name": "开发人员",
+      "help": "实现并记录证据"
+    },
+    "qa_engineer": {
+      "name": "QA 工程师",
+      "help": "测试策略、用例、结果"
+    },
+    "devops_engineer": {
+      "name": "DevOps 工程师",
+      "help": "环境、流水线、运维"
+    },
+    "stakeholder": {
+      "name": "利益相关方 / 评审人",
+      "help": "提供反馈，记录决策"
+    },
+    "release_owner": {
+      "name": "发行负责人",
+      "help": "发行的准备与收尾"
+    }
+  },
+  "languages": {
+    "en": "英语（英国）",
+    "en_US": "英语（美国）",
+    "zh_Hans": "中文（简体）",
+    "zh_Hant": "中文（繁体）",
+    "cs": "捷克语",
+    "da": "丹麦语",
+    "nl": "荷兰语",
+    "fi": "芬兰语",
+    "fr": "法语",
+    "de": "德语",
+    "hu": "匈牙利语",
+    "it": "意大利语",
+    "ja": "日语",
+    "ko": "韩语",
+    "nb": "挪威语",
+    "pl": "波兰语",
+    "pt_BR": "葡萄牙语（巴西）",
+    "ru": "俄语",
+    "es": "西班牙语",
+    "sv": "瑞典语",
+    "tr": "土耳其语",
+    "ar": "阿拉伯语"
+  },
+  "settings": {
+    "title": "公司设置",
+    "productName": "产品名称",
+    "productNameHint": "向公司所有人显示在页面顶部和浏览器标签页中",
+    "logoUrl": "徽标链接",
+    "logoUrlHint": "徽标图片的 https 链接。留空则不显示徽标。",
+    "defaultLanguage": "默认语言",
+    "defaultLanguageHint": "用于尚未选择语言的人",
+    "saved": "设置已保存。"
+  },
+  "audit": {
+    "title": "审计日志",
+    "intro": "公司中的每次更改和每次被拒绝的尝试。事件永远不能修改或删除。",
+    "person": "人员",
+    "anyone": "所有人",
+    "recordType": "记录",
+    "anything": "所有记录",
+    "from": "从",
+    "to": "到",
+    "apply": "应用筛选",
+    "when": "时间",
+    "what": "发生了什么",
+    "record": "记录",
+    "system": "平台（安装脚本）",
+    "empty": "没有符合这些筛选条件的事件。",
+    "more": "显示更多",
+    "outcomes": {
+      "denied": "已拒绝",
+      "failure": "失败",
+      "success": "完成"
+    },
+    "actions": {
+      "tenant_created": "公司已创建",
+      "tenant_settings_changed": "公司设置已更改",
+      "project_created": "项目已创建",
+      "project_member_added": "成员已加入项目",
+      "project_member_changed": "成员角色已更改",
+      "project_member_removed": "成员已从项目中移除",
+      "permission_denied": "操作被拒绝",
+      "support_access_opened": "支持访问已开启",
+      "support_access_closed": "支持访问已关闭",
+      "support_view": "支持人员查看了页面",
+      "person_invited": "已邀请人员",
+      "person_invitation_resent": "已重新发送邀请",
+      "person_joined": "人员已接受邀请",
+      "person_deactivated": "人员已停用",
+      "person_reactivated": "人员已重新启用",
+      "sso_saved": "Microsoft 登录已保存",
+      "sso_removed": "Microsoft 登录已断开",
+      "person_joined_via_sso": "人员通过 Microsoft 登录加入",
+      "item_created": "条目已创建",
+      "item_draft_saved": "草稿已保存",
+      "list_changed": "公司列表已更改",
+      "file_uploaded": "文件已上传",
+      "file_opened": "文件已打开",
+      "item_submitted": "条目已提交",
+      "item_withdrawn": "条目已撤回评审",
+      "item_approved": "条目已批准",
+      "item_changes_requested": "已请求修改",
+      "item_rejected": "条目已驳回",
+      "item_reopened": "条目已重新打开",
+      "item_superseded": "版本已被取代",
+      "item_blocked": "条目已标记为受阻",
+      "item_unblocked": "受阻标记已清除",
+      "comment_added": "评论已添加",
+      "comment_resolved": "评论已解决",
+      "comment_reopened": "评论已重新打开",
+      "approval_rules_draft_started": "开始更改批准规则",
+      "approval_rules_stage_saved": "更改了批准规则中的一个阶段",
+      "approval_rules_stage_reset": "将批准规则中的一个阶段恢复为默认",
+      "approval_rules_stages_added": "将新的生命周期阶段加入批准规则草稿",
+      "approval_rules_published": "发布了新的批准规则",
+      "approval_rules_draft_discarded": "放弃了未发布的批准规则",
+      "review_decided": "作出了评审决定",
+      "review_reviewer_invited": "邀请了评审人",
+      "record_created": "登记了风险、依赖关系或决策",
+      "record_updated": "更改了风险、依赖关系或决策",
+      "record_closed": "关闭了风险、依赖关系或决策",
+      "record_linked": "将风险、依赖关系或决策关联到条目",
+      "record_unlinked": "取消了风险、依赖关系或决策与条目的关联",
+      "item_link_added": "关联了两个条目",
+      "item_link_removed": "移除了两个条目之间的关联",
+      "export_created": "将条目或阶段导出为 Markdown",
+      "project_settings_changed": "更改了项目设置",
+      "tenant_ai_switched": "为公司开启或关闭了 AI",
+      "project_ai_switched": "为项目开启或关闭了 AI",
+      "tenant_ai_limit_changed": "每月 AI 上限已更改",
+      "tenant_ai_style_changed": "AI 写作风格已更改",
+      "ai_suggestion_decided": "AI 建议已有决定",
+      "ai_finding_dismissed": "AI 发现已忽略",
+      "agent_handoff_created": "交接包已生成",
+      "tenant_handoff_roles_changed": "交接角色已更改",
+      "integration_connected": "{{tool}} 已连接",
+      "integration_updated": "{{tool}} 连接已更改",
+      "integration_tested": "{{tool}} 连接已测试",
+      "integration_disconnected": "{{tool}} 已断开",
+      "project_ado_mapped": "项目已映射到 Azure DevOps",
+      "project_ado_unmapped": "Azure DevOps 映射已移除",
+      "sync_job_failed": "同步失败",
+      "sync_job_retried": "同步已重试",
+      "sync_job_resolved": "同步失败已手动解决",
+      "item_sent_to_ado": "已发送到 Azure DevOps",
+      "item_updated_in_ado": "已在 Azure DevOps 中更新",
+      "project_ado_backfill": "已批准的条目已发送到 Azure DevOps",
+      "ado_proposal_opened": "已批准的内容在 Azure DevOps 中被修改",
+      "ado_proposal_applied": "根据 Azure DevOps 中的修改开始了新版本",
+      "ado_proposal_kept_approved": "保留已批准的文本，未采用 Azure DevOps 中的修改",
+      "item_linked_to_ado": "已关联到 Azure DevOps 工作项",
+      "integration_repositories_chosen": "已选择仓库",
+      "project_github_mapped": "已设置项目的 GitHub 文件夹",
+      "project_github_unmapped": "已移除项目的 GitHub 文件夹",
+      "integration_publish_method_changed": "GitHub 发布方式已更改",
+      "item_published_to_github": "已发布到 GitHub",
+      "project_prompts_published_to_github": "AI 指令已发布到 GitHub",
+      "project_github_publish_all": "已批准的条目已排队等待发布到 GitHub",
+      "item_code_linked": "代码已关联到条目",
+      "item_code_unlinked": "代码与条目的关联已移除",
+      "project_code_repositories_changed": "代码仓库已更改",
+      "project_read_from_ado": "已从 Azure DevOps 读取看板",
+      "tenant_branch_pattern_changed": "分支名称模式已更改",
+      "ado_task_removed": "任务已在 Azure DevOps 中标记为已移除",
+      "plan_tasks_sent_to_ado": "开发计划任务已发送到 Azure DevOps",
+      "qa_validation_defects_sent_to_ado": "QA 缺陷已发送到 Azure DevOps",
+      "release_items_marked": "条目已标记为已发行",
+      "release_github_draft_created": "已创建 GitHub 发行版草稿",
+      "release_tagged_in_ado": "已在 Azure DevOps 中为已发行的条目添加标签",
+      "project_tool_chosen": "项目工具已更改",
+      "item_sent_to_tool": "已发送到 {{tool}}",
+      "item_updated_in_tool": "已在 {{tool}} 中更新",
+      "item_linked_to_ticket": "已关联到 {{tool}} 中的工单",
+      "project_tool_mapped": "项目已映射到 {{tool}}",
+      "project_tool_unmapped": "{{tool}} 映射已移除",
+      "project_tool_backfill": "已批准的条目已发送到 {{tool}}",
+      "project_read_from_tool": "已从 {{tool}} 读取看板",
+      "ticket_proposal_opened": "已批准的内容在 {{tool}} 中被修改",
+      "ticket_proposal_applied": "根据 {{tool}} 中的修改开始了新版本",
+      "ticket_proposal_kept_approved": "保留已批准的文本，未采用 {{tool}} 中的修改",
+      "task_ticket_removed": "任务已在 {{tool}} 中标记为已移除",
+      "plan_tasks_sent_to_tool": "开发计划任务已发送到 {{tool}}",
+      "qa_validation_defects_sent_to_tool": "QA 缺陷已发送到 {{tool}}",
+      "release_tagged_in_tool": "已在 {{tool}} 中为已发行的条目添加标签",
+      "integration_approval_needed": "{{tool}} 需要重新授权"
+    },
+    "recordTypes": {
+      "Tenant": "公司",
+      "TenantSettings": "公司设置",
+      "Project": "项目",
+      "ProjectMembership": "项目成员资格",
+      "SupportAccessGrant": "支持访问",
+      "Route": "页面",
+      "TenantMembership": "公司成员资格",
+      "SsoConnection": "Microsoft 登录",
+      "Item": "条目",
+      "TenantList": "公司列表",
+      "ItemFile": "文件",
+      "Comment": "评论",
+      "ApprovalRuleSet": "批准规则",
+      "ProjectRecord": "风险、依赖关系或决策",
+      "Export": "导出",
+      "AiSuggestion": "AI 建议",
+      "AiFinding": "AI 发现",
+      "AgentHandoff": "交接包",
+      "IntegrationConnection": "集成连接",
+      "SyncJob": "同步任务"
+    }
+  },
+  "people": {
+    "title": "人员",
+    "intro": "公司中可以使用平台的所有人。停用的人员会立即失去访问权限。",
+    "status": "状态",
+    "tenantAdmin": "公司管理员",
+    "statuses": {
+      "invited": "已邀请",
+      "active": "有效",
+      "deactivated": "已停用"
+    },
+    "resend": "重新发送邮件",
+    "deactivate": "停用",
+    "reactivate": "重新启用",
+    "resent": "邀请已重新发送。",
+    "deactivated": "已停用。此人不能再使用公司的项目。",
+    "reactivated": "已重新启用。",
+    "invite": {
+      "button": "邀请人员",
+      "title": "邀请人员",
+      "intro": "对方会收到一封邮件，其中有设置密码的链接。链接 7 天内有效。",
+      "email": "工作邮箱",
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "name": "姓名",
+      "language": "邮件语言",
+      "languageHint": "也是其在平台中的初始语言",
+      "tenantAdminHint": "公司管理员管理人员、项目、设置和审计日志。",
+      "send": "发送邀请",
+      "sent": "邀请已发送。"
+    }
+  },
+  "sso": {
+    "title": "Microsoft 登录（Entra ID）",
+    "intro": "让员工使用 Microsoft 工作账号登录。邮箱属于您的域名的人都会以成员身份加入公司；在项目管理员添加他们之前，他们没有任何项目角色。",
+    "status": "状态",
+    "connected": "已为 {{domains}} 连接",
+    "notConnected": "未连接",
+    "step1": "在 Microsoft Entra 管理中心注册一个应用程序（单租户）。",
+    "step2": "将以下 Web 重定向 URI 添加到该应用程序：",
+    "step3": "创建客户端密钥，然后将目录 ID、应用程序 ID 和密钥复制到下方。",
+    "directoryId": "目录（租户）ID",
+    "directoryIdHint": "见 Entra 中应用程序的概述页",
+    "clientId": "应用程序（客户端）ID",
+    "clientIdHint": "见 Entra 中应用程序的概述页",
+    "clientSecret": "客户端密钥",
+    "clientSecretHint": "来自 Entra 的密钥值。此处不会再次显示。",
+    "clientSecretKeep": "留空则保留当前密钥。",
+    "domains": "邮箱域名",
+    "domainsHint": "公司的邮箱域名，用逗号分隔。不接受 gmail.com 等公共域名。",
+    "connect": "连接",
+    "update": "保存更改",
+    "remove": "断开连接",
+    "saved": "Microsoft 登录已保存。",
+    "removed": "Microsoft 登录已断开。员工现在使用平台密码。"
+  },
+  "forms": {
+    "business_request": {
+      "title": "业务请求",
+      "fields": {
+        "description": {
+          "label": "描述",
+          "help": "用几句话说明所请求的内容。",
+          "example": "让新客户无需前往网点，即可通过手机应用开立活期账户。"
+        },
+        "problem": {
+          "label": "业务问题或机会",
+          "help": "为什么现在很重要。至少 50 个字符：只写“见附件”是不够的。",
+          "example": "客户平均要等 9 天才能预约到网点；30% 的人在开户前就放弃了。"
+        },
+        "current_situation": {
+          "label": "现状",
+          "help": "目前的做法及其成本。",
+          "example": "账户在网点用纸质表格开立；每次开户占用顾问 45 分钟。"
+        },
+        "desired_outcome": {
+          "label": "期望结果",
+          "help": "完成后会实现什么。数字有助于评审。",
+          "example": "到明年年底，80% 的新账户在应用中 10 分钟内开立。"
+        },
+        "success_measures": {
+          "label": "成功指标",
+          "help": "每个指标一行。",
+          "columns": {
+            "measure": "指标",
+            "today": "目前",
+            "target": "目标",
+            "by_when": "截止时间"
+          },
+          "example": "在应用中开立的账户 | 0% | 80% | 2027-12-31"
+        },
+        "business_value": {
+          "label": "业务价值与收益",
+          "help": "公司获得什么：资金、时间、风险、客户满意度。",
+          "example": "每年节省约 20,000 个顾问工时，并减少客户流失。"
+        },
+        "benefit_types": {
+          "label": "收益类型",
+          "help": "请选择所有适用的收益类型。"
+        },
+        "impacted_groups": {
+          "label": "目标用户或受影响的群体",
+          "help": "至少一个群体。",
+          "columns": {
+            "group": "群体",
+            "how_affected": "如何受影响",
+            "rough_size": "大致规模"
+          },
+          "example": "新的个人客户 | 自行开户 | 每年 40,000 人"
+        },
+        "in_scope": {
+          "label": "范围内",
+          "help": "至少一项。",
+          "example": "居住在法国的成年人的活期账户"
+        },
+        "out_of_scope": {
+          "label": "范围外",
+          "help": "此请求不包括的内容，以免日后产生误解。",
+          "example": "企业账户"
+        },
+        "constraints": {
+          "label": "约束",
+          "help": "解决方案必须遵守的限制：法律、预算、日期、系统。",
+          "example": "身份核验必须符合反洗钱规定"
+        },
+        "assumptions": {
+          "label": "假设",
+          "help": "您认为成立但尚未核实的事项。",
+          "example": "大多数客户有有效身份证件和带摄像头的智能手机"
+        },
+        "urgency": {
+          "label": "紧急程度",
+          "help": "需要多快完成。选择“高”或“严重”时需要说明原因。"
+        },
+        "urgency_reason": {
+          "label": "紧急原因",
+          "help": "紧急程度为“高”或“严重”时必填。",
+          "example": "竞争对手将在三月推出同样的服务。"
+        },
+        "requested_by": {
+          "label": "期望时间",
+          "help": "业务方希望看到结果的日期。"
+        },
+        "requester": {
+          "label": "提出请求的利益相关方",
+          "help": "请求这项工作的人。"
+        },
+        "business_owner": {
+          "label": "业务负责人",
+          "help": "在业务方面对结果负责的人。"
+        },
+        "sponsor": {
+          "label": "发起人",
+          "help": "此处可选；在史诗中必填。"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "业务请求说明业务需要什么以及为什么需要，此时尚未决定如何构建。",
+        "writer": "由请求人或 Product Owner 编写。",
+        "approver": "按默认规则由 Product Owner 批准；您的公司可以设置其他规则。",
+        "tips": "请描述问题，而不是解决方案。给出数字：涉及多少人、多少时间或资金。说明哪些内容不在范围内。",
+        "next": "批准后，Product Owner 会将其转化为史诗。"
+      }
+    },
+    "epic": {
+      "title": "史诗",
+      "fields": {
+        "source_requests": {
+          "label": "来源业务请求",
+          "help": "至少一个已批准的业务请求。"
+        },
+        "objective": {
+          "label": "目标",
+          "help": "该史诗要实现什么。",
+          "example": "在手机应用中提供完全数字化的开户。"
+        },
+        "business_outcome": {
+          "label": "业务成果",
+          "help": "业务将看到的变化。",
+          "example": "大多数新客户无需前往网点即可加入。"
+        },
+        "strategic_goals": {
+          "label": "战略契合",
+          "help": "至少选择一个公司目标。"
+        },
+        "alignment_note": {
+          "label": "如何支持这些目标",
+          "help": "用一两句话说明该史诗如何服务于所选目标。",
+          "example": "将主要销售旅程迁移到应用中，支持“数字优先”。"
+        },
+        "in_scope": {
+          "label": "范围内",
+          "help": "至少一项。",
+          "example": "身份核验、账户设置、首张银行卡申请"
+        },
+        "out_of_scope": {
+          "label": "范围外",
+          "help": "该史诗不包括的内容。",
+          "example": "贷款和储蓄产品"
+        },
+        "expected_value": {
+          "label": "预期价值",
+          "help": "用文字说明；如有金额请一并写上。",
+          "example": "降低每个新账户的成本，减少中途放弃的开户。"
+        },
+        "expected_amount": {
+          "label": "预期金额",
+          "help": "估算即可；不清楚可留空。",
+          "example": "1200000"
+        },
+        "expected_currency": {
+          "label": "币种",
+          "help": "预期金额的币种。"
+        },
+        "success_measures": {
+          "label": "成功指标",
+          "help": "每个指标一行。",
+          "columns": {
+            "measure": "指标",
+            "baseline": "基线",
+            "target": "目标",
+            "by_when": "截止时间"
+          },
+          "example": "每个新账户的成本 | €95 | €30 | 2027-12-31"
+        },
+        "capabilities": {
+          "label": "主要能力",
+          "help": "每一项通常会成为一个特性。",
+          "example": "身份核验"
+        },
+        "assumptions": {
+          "label": "假设",
+          "help": "您认为成立但尚未核实的事项。",
+          "example": "身份核验服务商已通过合规部门批准"
+        },
+        "stakeholders": {
+          "label": "利益相关方",
+          "help": "关心结果的人员或群体，以及原因。",
+          "columns": {
+            "who": "人员或名称",
+            "role": "在该史诗中的角色",
+            "interest": "关注点"
+          },
+          "example": "合规团队 | 评审人 | 反洗钱规定"
+        },
+        "sponsor": {
+          "label": "发起人",
+          "help": "必填。默认由发起人批准史诗。"
+        },
+        "priority": {
+          "label": "优先级",
+          "help": "1 最紧急，4 最不紧急。"
+        },
+        "value_score": {
+          "label": "价值评分",
+          "help": "1 到 100。",
+          "example": "80"
+        },
+        "start_date": {
+          "label": "开始日期",
+          "help": "计划开始工作的日期。"
+        },
+        "target_date": {
+          "label": "目标日期",
+          "help": "应当交付成果的日期。"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "史诗是能带来业务成果的大块工作。它汇集了实现该成果所需的特性。",
+        "writer": "由 Product Owner 根据一个或多个已批准的业务请求编写。",
+        "approver": "按默认规则由发起人批准。",
+        "tips": "将其与公司的战略目标关联。列出主要能力：每一项通常会成为一个特性。为成功指标添加基线和目标。",
+        "next": "批准后，其主要能力会拆分为特性。"
+      }
+    },
+    "feature": {
+      "title": "特性",
+      "fields": {
+        "parent_epic": {
+          "label": "上级史诗",
+          "help": "一个已批准的史诗。"
+        },
+        "capability": {
+          "label": "交付的能力",
+          "help": "上级史诗的主要能力之一，或一项新能力。",
+          "example": "身份核验"
+        },
+        "description": {
+          "label": "描述",
+          "help": "用通俗的语言说明该特性的作用。",
+          "example": "客户拍摄身份证件并自拍；应用核对两者是否一致。"
+        },
+        "user_value": {
+          "label": "对用户的价值",
+          "help": "对使用者来说有什么变化。",
+          "example": "证明身份只需两分钟，不必前往网点。"
+        },
+        "in_scope": {
+          "label": "范围内",
+          "help": "至少一项。",
+          "example": "法国身份证和护照"
+        },
+        "out_of_scope": {
+          "label": "范围外",
+          "help": "该特性不包括的内容。",
+          "example": "居留许可"
+        },
+        "business_rules": {
+          "label": "业务规则",
+          "help": "该特性必须遵守的规则，每项一条。",
+          "example": "拒绝过期证件"
+        },
+        "acceptance_conditions": {
+          "label": "验收条件",
+          "help": "至少一条：业务方如何验收该特性。",
+          "example": "10 位测试客户中有 9 位首次即通过核验"
+        },
+        "open_questions": {
+          "label": "未决问题",
+          "help": "阻碍批准的问题必须在批准前回答或关闭。",
+          "columns": {
+            "question": "问题",
+            "asked_of": "询问对象",
+            "answer": "回答",
+            "state": "处理状态",
+            "blocking": "阻碍批准"
+          },
+          "example": "是否接受破损的证件？ | 合规 | 照片无法辨认则不接受 | 已回答 | 否"
+        },
+        "product_owner": {
+          "label": "Product Owner",
+          "help": "决定范围并验收该特性。"
+        },
+        "business_analyst": {
+          "label": "业务分析师",
+          "help": "编写规格说明和故事。"
+        },
+        "priority": {
+          "label": "优先级",
+          "help": "1 最紧急，4 最不紧急。"
+        },
+        "size": {
+          "label": "规模",
+          "help": "大致规模：S、M、L 或 XL。"
+        },
+        "target_release": {
+          "label": "目标发行版",
+          "help": "该特性计划进入的发行版。",
+          "example": "2027.2"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "特性是用户能看到的一项能力，小到足以在一个发行版中交付。",
+        "writer": "由 Product Owner 或业务分析师根据已批准的史诗编写。",
+        "approver": "按默认规则由 Product Owner 批准（如果由 Product Owner 编写，则由发起人批准）。",
+        "tips": "说明对用户有什么变化。编写业务方可以核实的验收条件。提交前请解决阻碍批准的问题。",
+        "next": "批准后，业务分析师编写功能规格说明和用户故事。"
+      }
+    },
+    "functional_spec": {
+      "title": "功能规格说明",
+      "fields": {
+        "features": {
+          "label": "涵盖的特性",
+          "help": "一个或多个已批准的特性。"
+        },
+        "context": {
+          "label": "背景与目的",
+          "help": "为什么需要这份规格说明，以及它涵盖什么。",
+          "example": "描述特性 FE-0001 的手机开户身份核验。"
+        },
+        "actors": {
+          "label": "参与者",
+          "help": "参与其中的所有人和事物。",
+          "columns": {
+            "actor": "参与者",
+            "description": "描述",
+            "kind": "种类"
+          },
+          "example": "新客户 | 在应用中开户 | 人员"
+        },
+        "requirements": {
+          "label": "功能需求",
+          "help": "编号（FR-01、FR-02……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "text": "需求",
+            "priority": "优先级",
+            "source": "来源"
+          },
+          "example": "FR-01 | 应用从身份证件读取姓名和出生日期 | 必须 | 合规"
+        },
+        "rules": {
+          "label": "业务规则",
+          "help": "编号（RULE-01……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "rule": "规则",
+            "example": "示例"
+          },
+          "example": "RULE-01 | 拒绝 30 天内到期的证件 | 有效期到下周的证件：拒绝"
+        },
+        "data_items": {
+          "label": "数据项",
+          "help": "解决方案读取或存储的信息。",
+          "columns": {
+            "item": "数据项",
+            "meaning": "含义",
+            "format": "格式",
+            "mandatory": "必填",
+            "source": "来源",
+            "personal": "个人数据"
+          },
+          "example": "出生日期 | 证件上的出生日期 | YYYY-MM-DD | 是 | 身份证件 | 是"
+        },
+        "process": {
+          "label": "流程与界面",
+          "help": "人们遵循的步骤和看到的界面。",
+          "example": "1. 客户扫描证件。2. 应用显示读取的数据。3. 客户自拍。4. 应用显示结果。"
+        },
+        "use_cases": {
+          "label": "用例",
+          "help": "一个人如何一步步达成目标。编号（UC-01、UC-02……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "goal": "目标",
+            "actor": "参与者",
+            "steps": "步骤",
+            "result": "结果"
+          },
+          "example": "UC-01 | 证明我的身份 | 新客户 | 1. 扫描身份证件。2. 核对读取的数据。3. 自拍。 | 身份已确认"
+        },
+        "exceptions": {
+          "label": "异常与错误情况",
+          "help": "可能出现什么问题，以及届时应当如何处理。",
+          "columns": {
+            "scenario": "场景",
+            "expected": "预期行为"
+          },
+          "example": "照片模糊 | 请客户重试，最多 3 次"
+        },
+        "permissions": {
+          "label": "权限",
+          "help": "谁可以做什么，以及何时可以。",
+          "columns": {
+            "actor": "参与者",
+            "action": "操作",
+            "allowed_when": "允许的情形"
+          },
+          "example": "网点顾问 | 查看核验结果 | 客户请求帮助"
+        },
+        "nfrs": {
+          "label": "非功能需求",
+          "help": "速度、安全、可用性及其他质量特性。",
+          "columns": {
+            "category": "类别",
+            "requirement": "需求",
+            "target": "目标",
+            "consulted": "已征询意见"
+          },
+          "example": "性能 | 核验响应迅速 | 5 秒以内 | 是"
+        },
+        "assumptions": {
+          "label": "假设",
+          "help": "您认为成立但尚未核实的事项。",
+          "example": "服务商对 99% 的核验返回结果"
+        },
+        "open_questions": {
+          "label": "未决问题",
+          "help": "阻碍批准的问题必须在批准前回答或关闭。",
+          "columns": {
+            "question": "问题",
+            "asked_of": "询问对象",
+            "answer": "回答",
+            "state": "处理状态",
+            "blocking": "阻碍批准"
+          },
+          "example": "自拍质量达到什么程度才够？ | 服务商 | 使用其默认阈值 | 已回答 | 否"
+        },
+        "business_analyst": {
+          "label": "业务分析师",
+          "help": "这份规格说明的作者。"
+        },
+        "solution_architect": {
+          "label": "解决方案架构师",
+          "help": "检查解决方案是否适合现有系统。"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "功能规格说明准确描述解决方案必须做什么：参与者、需求、规则、数据和错误情况。",
+        "writer": "由业务分析师为一个或多个已批准的特性编写。",
+        "approver": "按默认规则由 Product Owner 和解决方案架构师共同批准。",
+        "tips": "每行一条需求；平台会编号为 FR-01、FR-02……为每条业务规则举例。在用例（UC-01、UC-02……）中说明谁做什么。考虑可能出现的问题。",
+        "next": "之后用户故事会指向这些需求和用例，平台会显示尚未被任何故事涵盖的部分。"
+      }
+    },
+    "user_story": {
+      "title": "用户故事",
+      "fields": {
+        "parent_feature": {
+          "label": "上级特性",
+          "help": "一个已批准的特性。"
+        },
+        "requirements": {
+          "label": "涵盖的需求",
+          "help": "来自上级特性已批准的规格说明。"
+        },
+        "use_cases": {
+          "label": "涵盖的用例",
+          "help": "来自上级特性已批准的规格说明。"
+        },
+        "persona": {
+          "label": "作为",
+          "help": "规格说明中的参与者，或其他人。",
+          "example": "新客户"
+        },
+        "need": {
+          "label": "我想要",
+          "help": "此人想做什么，从其自身角度描述。",
+          "example": "用手机扫描我的身份证件"
+        },
+        "benefit": {
+          "label": "以便",
+          "help": "这对其为何重要。",
+          "example": "不必手动输入我的信息"
+        },
+        "statement": {
+          "label": "故事",
+          "help": "由上面三个字段组成。"
+        },
+        "description": {
+          "label": "描述",
+          "help": "除故事本身外，团队需要的其他信息。",
+          "example": "扫描界面打开后置摄像头，并显示证件取景框。"
+        },
+        "acceptance_criteria": {
+          "label": "验收标准",
+          "help": "假如、当、那么一起填写，或自由描述。",
+          "columns": {
+            "given": "假如",
+            "when": "当",
+            "then": "那么",
+            "text": "或用您自己的话"
+          },
+          "example": "有一张有效的身份证件 | 我扫描它 | 我的姓名和出生日期已填好"
+        },
+        "rules": {
+          "label": "适用的业务规则",
+          "help": "规格说明中适用于该故事的规则。",
+          "example": "FS-0001/RULE-01（或用自己的话写一条规则：“拒绝过期证件”）"
+        },
+        "priority": {
+          "label": "优先级",
+          "help": "1 最紧急，4 最不紧急。"
+        },
+        "story_points": {
+          "label": "故事点",
+          "help": "团队对工作量的估算。"
+        },
+        "ready_checklist": {
+          "label": "就绪定义（DoR）",
+          "help": "提交前必须勾选每一项。"
+        },
+        "business_analyst": {
+          "label": "业务分析师",
+          "help": "编写该故事并回答相关问题。"
+        },
+        "design_links": {
+          "label": "设计链接",
+          "help": "原型图或设计文件的链接。",
+          "example": "https://design.example/onboarding/scan"
+        },
+        "iteration": {
+          "label": "迭代",
+          "help": "该故事计划进入的冲刺。",
+          "example": "冲刺 14"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "用户故事是团队能在一个冲刺内完成的一小块价值，从用户的角度讲述。",
+        "writer": "由 Product Owner 或业务分析师根据已批准的特性编写。",
+        "approver": "按默认规则由 Product Owner 批准。",
+        "tips": "使用“作为……，我想要……以便……”。用“假如、当、那么”编写验收标准。提交前请勾选就绪定义。",
+        "next": "批准后，如果项目有工具，故事会进入团队在该工具中的看板，随时可以纳入冲刺。"
+      }
+    },
+    "ux_ui_design": {
+      "title": "UX/UI 设计",
+      "fields": {
+        "feature": {
+          "label": "特性",
+          "help": "该设计所属的已批准特性。"
+        },
+        "covered_stories": {
+          "label": "涵盖的用户故事",
+          "help": "该设计展示的、此特性的已批准故事。每个故事至少需要一个界面。"
+        },
+        "personas": {
+          "label": "用户画像",
+          "help": "谁使用这些界面，他们需要什么。",
+          "columns": {
+            "persona": "用户画像",
+            "need": "他们的需要"
+          },
+          "example": "首次使用的客户 | 用手机在 10 分钟内开户"
+        },
+        "user_journeys": {
+          "label": "用户旅程",
+          "help": "一个人从头到尾经历的步骤，包括主要的错误路径。",
+          "example": "欢迎、扫描证件、自拍、核对信息、确认。如果扫描失败两次：建议前往网点。"
+        },
+        "navigation": {
+          "label": "导航",
+          "help": "界面如何衔接：菜单、返回按钮、每段旅程的起点。",
+          "example": "从欢迎界面打开；“返回”会回到上一步，且不会丢失已输入的内容。"
+        },
+        "screens": {
+          "label": "界面",
+          "help": "每个界面一行。编号（SCR-01、SCR-02……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "screen": "界面",
+            "purpose": "用途",
+            "stories": "展示的故事"
+          },
+          "example": "SCR-01 | 证件扫描 | 引导用户扫描身份证件正面 | US-0004"
+        },
+        "design_links": {
+          "label": "设计链接",
+          "help": "设计文件的链接（Figma、Adobe XD、Miro 或其他工具），仅限 https。平台可以检查每个链接是否有响应；绝不会打开文件。",
+          "columns": {
+            "url": "链接（https）",
+            "kind": "种类",
+            "screen": "界面（SCR-……）"
+          },
+          "example": "https://www.figma.com/file/… | 原型 | SCR-01"
+        },
+        "interaction": {
+          "label": "交互与状态",
+          "help": "加载、空白、错误和成功状态；重要的动画和手势。",
+          "example": "扫描时显示进度环；20 秒后仍无结果，则在错误状态中建议重试。"
+        },
+        "responsive": {
+          "label": "屏幕尺寸",
+          "help": "设计涵盖的屏幕尺寸。"
+        },
+        "accessibility_target": {
+          "label": "无障碍目标",
+          "help": "界面必须达到的级别。"
+        },
+        "accessibility_notes": {
+          "label": "无障碍说明",
+          "help": "设计如何达到目标：对比度、焦点顺序、替代文本、触控区域大小。",
+          "example": "所有文字的对比度至少为 4.5:1；相机界面为看不到取景框的人提供语音引导。"
+        },
+        "design_system": {
+          "label": "设计系统",
+          "help": "使用的组件和样式，以及该设计新增的组件。",
+          "example": "使用银行的设计系统 3.2；新增一个组件：证件扫描框。"
+        },
+        "ux_feedback": {
+          "label": "用户反馈",
+          "help": "测试或访谈发现了什么，以及作出了什么决定。",
+          "columns": {
+            "source": "来源",
+            "finding": "发现",
+            "decision": "决策"
+          },
+          "example": "走廊测试，5 人 | 5 人中有 3 人没注意到“重试”按钮 | 将按钮移到照片上方"
+        },
+        "open_questions": {
+          "label": "未决问题",
+          "help": "阻碍批准的问题必须在批准前回答或关闭。",
+          "columns": {
+            "question": "问题",
+            "asked_of": "询问对象",
+            "answer": "回答",
+            "state": "处理状态",
+            "blocking": "阻碍批准"
+          },
+          "example": "是否接受破损的证件？ | 合规 | 照片无法辨认则不接受 | 已回答 | 否"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "UX/UI 设计展示人们将如何使用特性：他们是谁、他们的旅程、界面，以及界面如何满足无障碍需求。",
+        "writer": "在用户故事批准后，由 UX 设计师为一个已批准的特性编写。",
+        "approver": "按默认规则由 Product Owner 批准。",
+        "tips": "真正的设计保存在设计工具中，在此粘贴链接。为每个界面指明它展示的故事，让评审人看到每个故事都有界面。",
+        "next": "之后，技术规格说明和测试策略以已批准的设计为基础。"
+      }
+    },
+    "technical_spec": {
+      "title": "技术规格说明",
+      "fields": {
+        "feature": {
+          "label": "特性",
+          "help": "这份规格说明要构建的已批准特性。它需要一份已批准的功能规格说明。"
+        },
+        "context": {
+          "label": "背景与范围",
+          "help": "这份规格说明涵盖什么、不涵盖什么。",
+          "example": "涵盖手机开户的身份核验（FE-0001）；银行卡申请不在范围内。"
+        },
+        "architecture": {
+          "label": "架构概览",
+          "help": "各部分如何配合。请在“附件”中附上或链接示意图。",
+          "example": "应用调用新的证件核验服务，该服务再调用身份核验服务商，并将结果存入客户档案。"
+        },
+        "components": {
+          "label": "组件",
+          "help": "每个组件一行。编号（CMP-01、CMP-02……）在保存时分配，永不改变。选择每个组件涵盖的功能需求：每条需求至少需要一个组件。",
+          "columns": {
+            "id": "编号",
+            "component": "组件",
+            "responsibility": "职责",
+            "requirements": "涵盖的需求"
+          },
+          "example": "CMP-01 | 证件核验服务 | 将扫描件发送给服务商并保存结果 | FS-0001/FR-01"
+        },
+        "interfaces": {
+          "label": "API 与集成约定",
+          "help": "组件提供（入站）或调用（出站）的接口，以及各自的负责人。",
+          "columns": {
+            "name": "名称",
+            "direction": "方向",
+            "protocol": "协议",
+            "owner": "负责人"
+          },
+          "example": "身份核验服务商 API | 出站 | 基于 HTTPS 的 REST | 合作伙伴团队"
+        },
+        "data_model": {
+          "label": "数据模型与数据流",
+          "help": "存储或传递的数据及其去向。",
+          "example": "核验结果（通过、失败、原因）保存 5 年；绝不保存证件照片。"
+        },
+        "security": {
+          "label": "安全",
+          "help": "身份验证、权限、加密、个人数据和考虑过的威胁。",
+          "example": "对服务商的调用使用双向 TLS；结果加密存储；只有开户服务可以读取。"
+        },
+        "performance": {
+          "label": "性能目标",
+          "help": "解决方案必须达到的可衡量目标。",
+          "columns": {
+            "measure": "衡量项",
+            "target": "目标"
+          },
+          "example": "得出核验结果的时间 | 95% 的核验在 10 秒以内"
+        },
+        "observability": {
+          "label": "日志与监控",
+          "help": "记录、测量和告警的内容。",
+          "example": "每次核验记录耗时和结果代码；若 10 分钟内失败超过 5%，则触发告警。"
+        },
+        "constraints": {
+          "label": "技术约束",
+          "help": "解决方案必须遵守的限制：平台、版本、托管、预算。",
+          "example": "必须运行在银行位于欧盟的 Azure 区域；服务商允许每秒 20 次调用。"
+        },
+        "decisions": {
+          "label": "技术决策",
+          "help": "编号（DEC-01、DEC-02……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "decision": "决策",
+            "reason": "原因",
+            "alternatives": "考虑过的替代方案"
+          },
+          "example": "DEC-01 | 从服务器而非应用调用服务商 | 避免将 API 密钥放在手机上 | 从应用直接调用"
+        },
+        "risks": {
+          "label": "技术风险",
+          "help": "影响为“高”的风险需要缓解措施。",
+          "columns": {
+            "risk": "风险",
+            "impact": "影响",
+            "mitigation": "缓解措施"
+          },
+          "example": "服务商中断 | 高 | 将核验排队，并告知客户结果会通过邮件发送"
+        },
+        "open_questions": {
+          "label": "未决问题",
+          "help": "阻碍批准的问题必须在批准前回答或关闭。",
+          "columns": {
+            "question": "问题",
+            "asked_of": "询问对象",
+            "answer": "回答",
+            "state": "处理状态",
+            "blocking": "阻碍批准"
+          },
+          "example": "是否接受破损的证件？ | 合规 | 照片无法辨认则不接受 | 已回答 | 否"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "技术规格说明描述特性如何构建：组件、接口、数据、安全和质量目标，并记录决策和风险。",
+        "writer": "在功能规格说明批准后，由解决方案架构师或技术负责人为一个已批准的特性编写。",
+        "approver": "按默认规则由解决方案架构师批准；如果由架构师编写，则由技术负责人批准。",
+        "tips": "从功能需求入手：为每条需求至少指定一个组件。不仅写明方案是什么，还要写明为什么选择它。",
+        "next": "之后，开发计划会将每个用户故事的工作拆分为任务。"
+      }
+    },
+    "development_preparation": {
+      "title": "开发计划",
+      "fields": {
+        "story": {
+          "label": "用户故事",
+          "help": "该计划要构建的已批准用户故事。其特性需要一份已批准的技术规格说明。"
+        },
+        "approach": {
+          "label": "实现方法",
+          "help": "用几句话说明团队将如何构建该故事。",
+          "example": "在应用中新增上传界面，在证件核验服务中新增一个端点；复用现有的图片压缩功能。"
+        },
+        "tasks": {
+          "label": "技术任务",
+          "help": "每个任务一行。编号（TSK-01、TSK-02……）在保存时分配，永不改变。选择每个任务涉及的技术规格说明组件，并以小时为单位估算：超过 40 小时的任务请拆分。",
+          "columns": {
+            "id": "编号",
+            "task": "任务",
+            "kind": "种类",
+            "component": "组件",
+            "estimate": "估算（小时）"
+          },
+          "example": "TSK-01 | 构建上传界面 | 开发 | TS-0001/CMP-01 | 12",
+          "total": "总计：{{hours}} 小时"
+        },
+        "branch": {
+          "label": "分支名称",
+          "help": "该故事的 Git 分支。根据故事编号建议名称；公司的模式显示在设置中。",
+          "example": "feature/US-0042-upload-id"
+        },
+        "configuration": {
+          "label": "所需的配置和密钥",
+          "help": "工作所需的设置和密钥。只写名称；切勿在此写入密钥的值。",
+          "example": "在密钥保管库中为身份核验服务商 API 密钥新增一项；超时设置为 10 秒。"
+        },
+        "environments": {
+          "label": "环境",
+          "help": "工作在发行前部署到哪里。"
+        },
+        "feature_flags": {
+          "label": "功能开关",
+          "help": "用于开启或关闭新行为的开关。",
+          "columns": {
+            "flag": "开关",
+            "purpose": "用途",
+            "default": "默认开启"
+          },
+          "example": "id-upload | 允许客户上传证件照片 | 否"
+        },
+        "quality": {
+          "label": "质量期望",
+          "help": "团队为该故事商定的代码质量、测试覆盖率或性能要求。",
+          "example": "单元测试覆盖新端点；界面通过无障碍检查。"
+        },
+        "definition_of_done": {
+          "label": "完成定义（DoD）",
+          "help": "勾选团队同意达到的每一项。未勾选的项目需要在下方说明原因。"
+        },
+        "dod_exceptions": {
+          "label": "未勾选的完成定义项目",
+          "help": "对每个未勾选的项目，说明为什么不适用于该故事。",
+          "columns": {
+            "item": "条目",
+            "reason": "原因"
+          },
+          "example": "文档已更新 | 没有用户可见的变化"
+        },
+        "dod_additions": {
+          "label": "该故事的额外完成项目",
+          "help": "团队仅为该故事添加的项目。",
+          "example": "安全团队已评审上传限制"
+        },
+        "dependencies": {
+          "label": "依赖关系与顺序",
+          "help": "团队内外必须先完成的事项。",
+          "example": "服务商的沙盒账号必须在 TSK-02 之前准备好。"
+        },
+        "open_questions": {
+          "label": "未决问题",
+          "help": "阻碍批准的问题必须在批准前回答或关闭。",
+          "columns": {
+            "question": "问题",
+            "asked_of": "询问对象",
+            "answer": "回答",
+            "state": "处理状态",
+            "blocking": "阻碍批准"
+          },
+          "example": "是否接受破损的证件？ | 合规 | 照片无法辨认则不接受 | 已回答 | 否"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "开发计划将一个已批准的用户故事拆分为带估算的技术任务，并记录团队商定的完成定义。",
+        "writer": "在特性的技术规格说明批准后，由技术负责人为一个已批准的用户故事编写。",
+        "approver": "按默认规则由解决方案架构师或另一名技术负责人批准。",
+        "tips": "为技术规格说明的每个组件至少安排一个任务。任务要小：超过 40 小时的请拆分。",
+        "next": "计划批准后，其任务会出现在项目工具的看板上，位于故事之下。"
+      }
+    },
+    "test_strategy": {
+      "title": "测试策略",
+      "fields": {
+        "feature": {
+          "label": "特性",
+          "help": "这些测试涵盖的已批准特性。测试用例根据其已批准用户故事的验收标准编写。"
+        },
+        "objectives": {
+          "label": "测试目标",
+          "help": "用几句话说明测试必须证明什么。",
+          "example": "证明客户能用有效证件开户，并且过期或无法辨认的证件会被拒绝。"
+        },
+        "levels": {
+          "label": "测试级别",
+          "help": "该特性需要的测试种类。"
+        },
+        "environments": {
+          "label": "测试环境",
+          "help": "测试在哪里运行。列表由公司在设置中维护。"
+        },
+        "test_data": {
+          "label": "测试数据",
+          "help": "测试所需的数据及其来源。只做描述；切勿使用真实的个人数据。",
+          "example": "来自服务商沙盒的虚构证件：5 张有效、3 张过期、2 张无法辨认。"
+        },
+        "test_cases": {
+          "label": "测试用例",
+          "help": "每个用例一行。编号（TC-01、TC-02……）在保存时分配，永不改变。选择每个用例检查的故事和验收标准：每条标准至少需要一个用例。",
+          "columns": {
+            "id": "编号",
+            "title": "标题",
+            "story": "用户故事",
+            "criterion": "验收标准",
+            "kind": "种类",
+            "steps": "步骤",
+            "expected": "预期结果",
+            "priority": "优先级",
+            "automate": "需自动化"
+          },
+          "example": "TC-01 | 过期证件 | US-0001 | US-0001/AC-2 | 反向 | 上传过期证件 | 证件被拒绝，并给出清晰的提示 | 2 高 | 是"
+        },
+        "regression": {
+          "label": "回归范围",
+          "help": "已经正常工作、必须重新测试的内容。",
+          "example": "登录和现有的账户概览界面。"
+        },
+        "non_functional": {
+          "label": "非功能测试",
+          "help": "如何测试技术规格说明中的每个性能目标。",
+          "columns": {
+            "measure": "衡量项",
+            "target": "目标",
+            "how": "测试方法"
+          },
+          "example": "TS-0001：上传时间 | 2 秒 | 200 名用户的负载测试"
+        },
+        "entry_criteria": {
+          "label": "准入标准",
+          "help": "测试开始前必须满足的条件。",
+          "example": "构建已部署到测试环境，测试数据已加载。"
+        },
+        "exit_criteria": {
+          "label": "准出标准",
+          "help": "测试结束前必须满足的条件。",
+          "example": "所有优先级 1 和 2 的用例均通过；没有未关闭的严重缺陷。"
+        },
+        "risks": {
+          "label": "测试风险",
+          "help": "可能使测试中止或削弱的因素，以及应对方法。",
+          "columns": {
+            "risk": "风险",
+            "mitigation": "缓解措施"
+          },
+          "example": "服务商沙盒不可用 | 保留已录制的响应以供回放"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "copy": {
+        "button": "从其他特性复制用例",
+        "title": "复制测试用例",
+        "intro": "选择该项目的一个测试策略。其用例会作为新行添加到您的用例末尾：保存时会获得新编号，您需要重新选择它们的故事和标准。",
+        "none": "该项目还没有其他包含测试用例的测试策略。",
+        "cases": "测试用例：{{count}} 个",
+        "copy": "复制",
+        "cancel": "取消",
+        "done": "已复制的测试用例：{{count}} 个。请将每个用例关联到故事和标准。"
+      },
+      "guide": {
+        "purpose": "测试策略说明如何测试一个已批准的特性，并列出用于检查其故事验收标准的测试用例。",
+        "writer": "由 QA 工程师为一个已批准的特性编写。",
+        "approver": "按默认规则由 Product Owner 和一名技术负责人批准。",
+        "tips": "为每条验收标准至少提供一个用例，并为至少一半的故事添加反向用例（必须拒绝的情况）。",
+        "next": "策略批准后，团队在测试环境中运行其用例，从最高优先级开始。"
+      }
+    },
+    "implementation": {
+      "title": "实施记录",
+      "fields": {
+        "plan": {
+          "label": "开发计划",
+          "help": "该记录对应的已批准开发计划。所构建的就是该计划的故事。"
+        },
+        "pull_requests": {
+          "label": "拉取请求",
+          "help": "实现该故事的拉取请求。它们来自 GitHub：会列出关联到故事、计划或本记录的拉取请求，创建记录时会自动填入未合并和已合并的。如需添加其他拉取请求，请先在“代码”面板中关联。至少有一个必须已合并。",
+          "columns": {
+            "pull_request": "拉取请求",
+            "note": "备注"
+          },
+          "example": "acme-bank/mobile-app#42 上传身份证件（已合并） | 主要更改"
+        },
+        "branch": {
+          "label": "分支",
+          "help": "计划中开展工作的 Git 分支。",
+          "example": "feature/US-0042-upload-id"
+        },
+        "summary": {
+          "label": "构建了什么",
+          "help": "用几句话向 QA 工程师和 Product Owner 说明代码现在能做什么。",
+          "example": "客户可以拍摄或选择证件照片；应用将其压缩并发送给证件核验服务，后者在 10 秒内响应。"
+        },
+        "open_tasks": {
+          "label": "看板上未完成的任务",
+          "help": "检查会列出计划中在看板上不是“Closed”或“Done”的任务。请在此逐一说明。",
+          "columns": {
+            "task": "任务",
+            "reason": "未完成的原因"
+          },
+          "example": "TSK-04 | 经 Product Owner 同意移到下一个故事"
+        },
+        "deviations": {
+          "label": "与技术规格说明的差异",
+          "help": "与已批准的技术规格说明不同的任何构建：组件、变化内容及原因。",
+          "columns": {
+            "component": "组件",
+            "change": "变化内容",
+            "reason": "原因"
+          },
+          "example": "TS-0001/CMP-02 | 图片在手机上而非服务器上压缩 | 在慢速网络上上传更快"
+        },
+        "tests_added": {
+          "label": "新增的自动化测试",
+          "help": "为该故事新增或更改的单元、集成或端到端测试。",
+          "example": "压缩和上传端点的单元测试；一个正常路径的端到端测试。"
+        },
+        "coverage_report": {
+          "label": "覆盖率报告",
+          "help": "测试覆盖率报告的可选链接。",
+          "example": "https://ci.example.com/mobile-app/coverage/1234"
+        },
+        "definition_of_done": {
+          "label": "完成定义（DoD）",
+          "help": "以计划为起点。勾选每个已满足的项目；未勾选的项目需要在下方说明原因。"
+        },
+        "dod_exceptions": {
+          "label": "未勾选的完成定义项目",
+          "help": "对每个未勾选的项目说明原因。",
+          "columns": {
+            "item": "条目",
+            "reason": "原因"
+          },
+          "example": "文档已更新 | 没有用户可见的变化"
+        },
+        "known_issues": {
+          "label": "已知问题",
+          "help": "团队已知并将在以后修复的问题及其影响。",
+          "columns": {
+            "issue": "问题",
+            "impact": "影响",
+            "follow_up": "后续处理"
+          },
+          "example": "很大的照片需要 15 秒 | 低 | 故事 US-0051"
+        },
+        "release_notes_hint": {
+          "label": "用于发行说明",
+          "help": "用一句话说明用户会注意到什么。",
+          "example": "您现在可以在应用中上传身份证件的照片。"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "实施记录说明一个已批准的开发计划是如何构建的：其拉取请求、与技术规格说明的差异、新增的测试和完成定义。",
+        "writer": "在开发计划批准后，由开发人员或技术负责人编写。",
+        "approver": "按默认规则由技术负责人批准；如果由技术负责人编写，则由解决方案架构师批准。",
+        "tips": "在 GitHub 中，将故事编号写入拉取请求的标题或分支来关联，它们就会在此列出。请说明每个未完成的任务和每个未勾选的完成项目。",
+        "next": "记录批准后，故事即可进行 QA 验证。"
+      }
+    },
+    "qa_validation": {
+      "title": "QA 验证",
+      "fields": {
+        "strategy": {
+          "label": "测试策略",
+          "help": "该次运行所依据的已批准测试策略。运行开始时，其用例会列在下方。"
+        },
+        "environment": {
+          "label": "环境",
+          "help": "用例在哪里运行。"
+        },
+        "build": {
+          "label": "测试的构建或版本",
+          "help": "标签、版本号或提交，让任何人都能准确找到所测试的内容。",
+          "example": "mobile-app 2.4.0-rc.2"
+        },
+        "results": {
+          "label": "测试结果",
+          "help": "策略的每个用例一行：通过、失败、受阻或未运行，并附证据链接。自动化用例的结果可以从 JUnit XML 报告导入。失败的用例需要一个缺陷。",
+          "columns": {
+            "case": "用例",
+            "result": "结果",
+            "evidence": "证据",
+            "notes": "备注"
+          },
+          "example": "TC-03 过期证件 | 失败 | https://ci.example.com/run/88 | 证件被接受"
+        },
+        "defects": {
+          "label": "缺陷",
+          "help": "未按验收标准工作的内容。编号（DEF-01、DEF-02……）在保存时分配，永不改变。",
+          "columns": {
+            "id": "编号",
+            "title": "缺陷",
+            "severity": "严重程度",
+            "case": "用例",
+            "status": "状态",
+            "board_link": "看板上"
+          },
+          "example": "DEF-01 | 接受了过期证件 | 重要 | TC-03 | 未关闭"
+        },
+        "non_functional": {
+          "label": "非功能测试结果",
+          "help": "策略中的衡量项、测得的值以及是否达到目标。",
+          "columns": {
+            "measure": "衡量项",
+            "measured": "测得值",
+            "met": "达到目标"
+          },
+          "example": "TS-0001：证件核验响应时间（10 秒以内） | 6.2 秒 | 是"
+        },
+        "exit_criteria_met": {
+          "label": "满足准出标准",
+          "help": "满足测试策略的准出标准时勾选。"
+        },
+        "exit_criteria": {
+          "label": "准出标准说明",
+          "help": "该次运行如何满足策略的每条准出标准。",
+          "example": "所有必须的用例均已通过；一个轻微缺陷已被 Product Owner 接受。"
+        },
+        "recommendation": {
+          "label": "建议结论",
+          "help": "该特性能否发行。存在未关闭的严重或重要缺陷时，不能选择“就绪”。"
+        },
+        "summary": {
+          "label": "总结",
+          "help": "为 Product Owner 说明测试了什么、发现了什么、还剩什么。",
+          "example": "38 个用例中有 36 个通过。DEF-01 已在 rc.2 中修复并重新测试；DEF-02 较轻微，已被接受。"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "QA 验证记录特性已批准测试策略的一次运行：每个用例的结果、发现的缺陷，以及特性是否可以上线。",
+        "writer": "当特性的某个故事有了已批准的实施记录后，由 QA 工程师编写。",
+        "approver": "按默认规则由 Product Owner 或发起人批准。",
+        "tips": "从 CI 的 JUnit XML 报告导入自动化用例的结果。为每个失败的用例登记缺陷。如需测试其他环境或构建，请开始新的运行。",
+        "next": "当运行以“就绪”获得批准后，该特性可以进入发行版。"
+      },
+      "tools": {
+        "import": "导入 JUnit XML",
+        "imported": "已根据 {{tests}} 个测试填入 {{cases}} 个用例。",
+        "importFailed": "无法将该文件读取为 JUnit XML 报告。",
+        "unmatched": "未指明策略中任何用例的测试：{{count}} 个",
+        "raiseIntro": "没有缺陷的失败用例：",
+        "raiseLabel": "登记缺陷",
+        "raise": "为 {{case}} 登记缺陷"
+      }
+    },
+    "acceptance_release": {
+      "title": "验收与发行",
+      "fields": {
+        "version": {
+          "label": "发行版名称或版本号",
+          "help": "团队和用户如何称呼该发行版。",
+          "example": "手机开户 1.0"
+        },
+        "features": {
+          "label": "该发行版中的特性",
+          "help": "只列出最新 QA 验证已批准的特性。"
+        },
+        "acceptance": {
+          "label": "验收",
+          "help": "每个特性一行：是否验收，并附备注。未验收的特性必须移出发行版。Product Owner 批准发行版时，会记录由谁验收。",
+          "columns": {
+            "feature": "特性",
+            "accepted": "已验收",
+            "notes": "备注"
+          },
+          "example": "FE-0001 身份核验 | 是 | 在 1 月 12 日的演示中验收"
+        },
+        "known_issues": {
+          "label": "已知问题",
+          "help": "这些特性在 QA 验证中被接受的缺陷，每个都附有面向用户和支持人员的变通办法。",
+          "columns": {
+            "defect": "缺陷",
+            "workaround": "变通办法"
+          },
+          "example": "QA-0001/DEF-02 结果页有错别字 | 无需；已在 1.0.1 中修复"
+        },
+        "release_notes": {
+          "label": "发行说明",
+          "help": "用用户的语言说明对他们有什么变化。",
+          "example": "您现在可以上传身份证件，用手机开户。"
+        },
+        "planned_at": {
+          "label": "计划日期",
+          "help": "发行版上线的日期。"
+        },
+        "planned_window": {
+          "label": "时间段",
+          "help": "当天的什么时间，并注明时区。",
+          "example": "22:00 至 23:00 CET"
+        },
+        "environment": {
+          "label": "目标环境",
+          "help": "发行版部署到哪里。"
+        },
+        "deployment_steps": {
+          "label": "部署计划",
+          "help": "按顺序列出步骤以及每步的负责人。",
+          "example": "1. 冻结合并（Tom）。2. 用流水线部署标签 1.0.0（Dana）。3. 冒烟测试（Quinn）。"
+        },
+        "rollback": {
+          "label": "回滚计划",
+          "help": "发行出现问题时如何恢复，以及由谁决定。",
+          "example": "用流水线重新部署标签 0.9.4；发行负责人在 30 分钟内决定。"
+        },
+        "communication": {
+          "label": "通知对象",
+          "help": "需要通知的人、方式和时间。",
+          "columns": {
+            "audience": "受众",
+            "channel": "渠道",
+            "when": "时间"
+          },
+          "example": "网点员工 | 邮件 | 前一天"
+        },
+        "checklist": {
+          "label": "上线检查清单",
+          "help": "勾选公司上线检查清单中的每一项，或在下方说明未完成的原因。"
+        },
+        "checklist_exceptions": {
+          "label": "未完成的检查项",
+          "help": "未勾选的项目需要说明原因。",
+          "columns": {
+            "item": "项目",
+            "reason": "原因"
+          },
+          "example": "数据已备份 | 该发行版没有数据变更"
+        },
+        "attachments": {
+          "label": "附件",
+          "help": "上传文件或链接到外部文档。"
+        }
+      },
+      "guide": {
+        "purpose": "发行版汇集已就绪的特性，记录其验收情况，并规划如何上线以及如何回退。",
+        "writer": "由发行负责人或 Product Owner 编写。",
+        "approver": "按默认规则由 Product Owner 和发起人批准。",
+        "tips": "只选择测试运行已批准的特性。列出每个已接受的缺陷及其变通办法。先写回滚计划，再写部署计划。",
+        "next": "发行版批准后，其文档会发送到 GitHub，所涵盖的条目会标记为已在该版中发行。"
+      }
+    }
+  },
+  "choices": {
+    "urgency": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "严重"
+    },
+    "benefit_type": {
+      "revenue": "收入",
+      "cost_saving": "节约成本",
+      "risk_compliance": "风险或合规",
+      "customer_experience": "客户体验",
+      "employee_efficiency": "员工效率",
+      "other": "其他"
+    },
+    "priority": {
+      "1": "1 严重",
+      "2": "2 高",
+      "3": "3 中",
+      "4": "4 低"
+    },
+    "size": {
+      "xs": "XS",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL"
+    },
+    "story_points": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "5": "5",
+      "8": "8",
+      "13": "13"
+    },
+    "requirement_priority": {
+      "must": "必须",
+      "should": "应当",
+      "could": "可选"
+    },
+    "actor_kind": {
+      "internal": "内部",
+      "external": "外部"
+    },
+    "nfr_category": {
+      "performance": "性能",
+      "security": "安全",
+      "privacy": "隐私",
+      "availability": "可用性",
+      "accessibility": "无障碍",
+      "usability": "易用性",
+      "other": "其他"
+    },
+    "question_state": {
+      "open": "未关闭",
+      "closed": "已关闭"
+    },
+    "currency": {
+      "EUR": "EUR",
+      "USD": "USD",
+      "GBP": "GBP",
+      "CHF": "CHF"
+    },
+    "design_link_kind": {
+      "wireframe": "线框图",
+      "mockup": "视觉稿",
+      "prototype": "原型",
+      "other": "其他"
+    },
+    "screen_size": {
+      "phone": "手机",
+      "tablet": "平板",
+      "desktop": "桌面"
+    },
+    "accessibility_target": {
+      "wcag22_aa": "WCAG 2.2 AA 级",
+      "wcag22_aaa": "WCAG 2.2 AAA 级",
+      "other": "其他（请在备注中说明）"
+    },
+    "interface_direction": {
+      "in": "入站（提供）",
+      "out": "出站（调用）"
+    },
+    "risk_impact": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "task_kind": {
+      "development": "开发",
+      "test": "测试",
+      "devops": "DevOps",
+      "documentation": "文档"
+    },
+    "test_level": {
+      "unit": "单元",
+      "integration": "集成",
+      "end_to_end": "端到端",
+      "performance": "性能",
+      "security": "安全",
+      "accessibility": "无障碍",
+      "user_acceptance": "用户验收"
+    },
+    "test_case_kind": {
+      "functional": "功能",
+      "negative": "反向",
+      "edge": "边界情况"
+    },
+    "test_result": {
+      "passed": "通过",
+      "failed": "失败",
+      "blocked": "受阻",
+      "not_run": "未运行"
+    },
+    "defect_severity": {
+      "critical": "严重",
+      "major": "重要",
+      "minor": "轻微"
+    },
+    "defect_status": {
+      "open": "未关闭",
+      "fixed": "已修复",
+      "accepted": "已验收"
+    },
+    "qa_recommendation": {
+      "ready": "就绪",
+      "ready_with_known_issues": "就绪但有已知问题",
+      "not_ready": "未就绪"
+    }
+  },
+  "lists": {
+    "title": "公司列表",
+    "intro": "您的表单使用的列表。更改适用于草稿；已提交和已批准的版本保留编写时的列表。",
+    "strategic_goals": {
+      "name": "战略目标",
+      "help": "史诗与其中一个或多个目标对应。",
+      "empty": "还没有目标。请添加公司的目标。"
+    },
+    "definition_of_ready": {
+      "name": "就绪定义（DoR）",
+      "help": "用户故事在开始工作前必须满足的检查清单。",
+      "clear_user_benefit": "故事有明确的用户和收益",
+      "testable_criteria": "验收标准可测试",
+      "dependencies_known": "依赖关系已知",
+      "design_ready": "已附上设计或不需要设计",
+      "estimated": "团队已完成估算",
+      "fits_sprint": "适合在一个冲刺内完成"
+    },
+    "entry": "条目内容",
+    "add": "添加一项",
+    "remove": "移除",
+    "moveUp": "上移",
+    "saved": "列表已保存。",
+    "definition_of_done": {
+      "name": "完成定义（DoD）",
+      "help": "故事的工作必须满足哪些条件才算完成。开发计划从该列表中勾选。",
+      "code_reviewed": "代码已由另一名开发人员评审",
+      "unit_tests_pass": "单元测试已编写并通过",
+      "acceptance_met": "已满足验收标准",
+      "docs_updated": "文档已更新",
+      "deployed_test": "已部署到测试环境"
+    },
+    "environments": {
+      "name": "环境",
+      "help": "工作部署到哪里，直至生产环境。开发计划、测试运行和发行版从该列表中选择。",
+      "dev": "开发",
+      "test": "测试",
+      "staging": "预发布",
+      "production": "生产"
+    },
+    "branchPattern": {
+      "name": "分支名称模式",
+      "help": "当分支名称不符合该模式时，开发计划会发出警告。用 {code} 表示故事编号，用 * 表示以连字符连接的小写单词。",
+      "label": "模式",
+      "example": "示例：{{example}}",
+      "invalid": "可使用字母、数字、/ _ . - 以及 {code} 和 * 部分，最多 100 个字符。"
+    },
+    "go_live_checklist": {
+      "name": "上线检查清单",
+      "help": "发行版上线前必须完成的事项。发行版表单从该列表中勾选。",
+      "notes_ready": "发行说明已编写并核对",
+      "rollback_tested": "回滚计划已测试",
+      "backup_done": "数据已备份",
+      "monitoring_ready": "监控和告警已就绪",
+      "support_informed": "已通知支持团队"
+    }
+  },
+  "formErrors": {
+    "UNKNOWN_FIELD": "该字段不属于此表单。",
+    "WRONG_TYPE": "该值的格式不正确。",
+    "TOO_LONG": "内容过长。",
+    "TOO_MANY": "条目过多。",
+    "NOT_A_CHOICE": "请选择其中一个选项。",
+    "NOT_A_MEMBER": "请选择项目的一名成员。",
+    "NOT_A_DATE": "请输入真实的日期。",
+    "OUT_OF_RANGE": "该数字超出允许范围。",
+    "NOT_A_WHOLE_NUMBER": "请输入整数。",
+    "NOT_LINKABLE": "请选择该项目的一个条目。",
+    "NOT_A_LINK": "请输入以 https:// 开头的网址",
+    "ROLE_CANNOT_OWN": "此人的角色不能负责这种条目。"
+  },
+  "items": {
+    "title": "条目",
+    "none": "还没有条目。",
+    "titleField": "标题",
+    "titleHint": "保存第一份草稿只需要填写这一项",
+    "create": "创建",
+    "code": "编号",
+    "stage": "种类",
+    "status": "状态",
+    "owner": "负责人",
+    "updated": "最后修改",
+    "back": "返回项目",
+    "header": {
+      "title": "标题",
+      "owner": "负责人",
+      "contributors": "协作者",
+      "contributorsHint": "可以编辑草稿的人",
+      "contentLanguage": "内容语言",
+      "tags": "标签",
+      "tagsHint": "每输入一个标签后按 Enter",
+      "version": "版本 {{number}}"
+    },
+    "save": "保存草稿",
+    "saved": "草稿已保存。",
+    "readOnly": "您可以查看该条目，但不能修改。",
+    "required": "提交时必填",
+    "addRow": "添加一行",
+    "removeRow": "移除该行",
+    "addEntry": "添加",
+    "linkLabel": "显示名称",
+    "linkUrl": "链接",
+    "choose": "无",
+    "yes": "是",
+    "no": "否",
+    "statuses": {
+      "not_started": "未开始",
+      "draft": "草稿",
+      "in_review": "评审中",
+      "changes_requested": "已请求修改",
+      "approved": "已批准",
+      "rejected": "已驳回",
+      "superseded": "已被取代"
+    },
+    "stages": {
+      "business_request": "业务请求",
+      "epic": "史诗",
+      "feature": "特性",
+      "functional_spec": "功能规格说明",
+      "user_story": "用户故事",
+      "ux_ui_design": "UX/UI 设计",
+      "technical_spec": "技术规格说明",
+      "development_preparation": "开发准备",
+      "test_strategy": "测试策略与用例",
+      "implementation": "实施",
+      "qa_validation": "QA 验证",
+      "acceptance_release": "验收与发行"
+    },
+    "autosave": {
+      "saving": "正在保存……",
+      "saved": "已于 {{time}} 保存",
+      "failed": "未能保存。几秒后重试……",
+      "unsaved": "尚未保存"
+    },
+    "conflict": "{{name}} 于 {{time}} 保存了这份草稿。重新加载可查看其修改；您此后输入的内容未保存。",
+    "conflictSomeone": "其他人于 {{time}} 保存了这份草稿。重新加载可查看其修改；您此后输入的内容未保存。",
+    "upload": "上传文件",
+    "uploading": "正在上传 {{name}}……",
+    "uploadHint": "最大 25 MB。在任何人打开之前，都会检查文件是否含有恶意软件。",
+    "open": "打开",
+    "scan": {
+      "pending": "正在检查恶意软件",
+      "clean": "已检查",
+      "malicious": "已阻止：发现恶意软件",
+      "failed": "无法检查"
+    },
+    "check": {
+      "run": "检查",
+      "hint": "运行提交时会执行的检查",
+      "running": "正在检查……",
+      "passed": "未发现问题。该条目可以提交。",
+      "errors": "提交前需解决：{{count}} 项",
+      "warnings": "可考虑：{{count}} 项（不会阻止提交）",
+      "close": "关闭",
+      "stale": "此次检查后草稿有改动。请重新检查以更新列表。",
+      "failed": "无法运行检查。请重试。",
+      "separator": ": "
+    },
+    "moves": {
+      "comment": "评论（可选）",
+      "reason": "理由",
+      "submit": {
+        "button": "提交",
+        "title": "提交评审",
+        "text": "会先运行检查。提交后，该版本在评审期间会被锁定。",
+        "confirm": "提交",
+        "anyway": "仍然提交"
+      },
+      "withdraw": {
+        "button": "撤回",
+        "title": "撤回评审",
+        "text": "该版本会恢复为草稿，以便您修改。准备好后请再次提交。",
+        "confirm": "撤回"
+      },
+      "reopen": {
+        "button": "重新打开",
+        "title": "重新打开该条目",
+        "text": "将从已批准的版本开始新的草稿版本。在新版本获批前，已批准的版本仍会保留。",
+        "confirm": "重新打开"
+      },
+      "block": {
+        "button": "标记为受阻",
+        "title": "标记为受阻",
+        "text": "请说明是什么阻碍了该条目，让项目中的所有人都能看到。",
+        "confirm": "标记为受阻"
+      },
+      "approve": {
+        "button": "批准",
+        "title": "批准该版本",
+        "text": "您的批准会随该版本一起记录。每个步骤都获得足够的批准后，条目即获批准。",
+        "confirm": "批准"
+      },
+      "request_changes": {
+        "button": "请求修改",
+        "title": "请求修改",
+        "text": "条目会退回给编写者。请说明需要修改什么；下次提交后，每个步骤都会重新评审。",
+        "confirm": "请求修改"
+      },
+      "reject": {
+        "button": "驳回",
+        "title": "驳回该条目",
+        "text": "驳回是最终决定：该条目不能再次提交。请说明原因。",
+        "confirm": "驳回"
+      }
+    },
+    "blocked": {
+      "flag": "受阻",
+      "reason": "受阻：{{reason}}",
+      "clear": "清除"
+    },
+    "versions": {
+      "title": "版本",
+      "compare": "比较版本",
+      "compareTitle": "比较版本",
+      "back": "返回条目",
+      "from": "较早的版本",
+      "to": "较新的版本",
+      "onlyChanged": "仅显示有变化的字段",
+      "changed": "有变化",
+      "changedCount": "有变化的字段：{{count}} 个"
+    },
+    "history": {
+      "title": "历史",
+      "none": "还没有状态变更。",
+      "someone": "某人",
+      "submitted": "{{name}} 提交了版本 {{number}}",
+      "withdrawn": "{{name}} 撤回了版本 {{number}} 的评审",
+      "approved": "{{name}} 批准了版本 {{number}}",
+      "changes_requested": "{{name}} 请求修改版本 {{number}}",
+      "rejected": "{{name}} 驳回了版本 {{number}}",
+      "reopened": "{{name}} 重新打开了条目，成为版本 {{number}}",
+      "superseded": "版本 {{number}} 已被更新的已批准版本取代",
+      "blocked": "{{name}} 将条目标记为受阻",
+      "unblocked": "{{name}} 清除了受阻标记"
+    },
+    "newMenu": "新建条目",
+    "newStage": {
+      "business_request": "新建业务请求",
+      "epic": "新建史诗",
+      "feature": "新建特性",
+      "functional_spec": "新建功能规格说明",
+      "user_story": "新建用户故事",
+      "ux_ui_design": "新建 UX/UI 设计",
+      "technical_spec": "新建技术规格说明",
+      "development_preparation": "新建开发计划",
+      "test_strategy": "新建测试策略",
+      "implementation": "新建实施记录",
+      "qa_validation": "新建 QA 验证",
+      "acceptance_release": "新建发行版"
+    },
+    "start": {
+      "label": "从该条目开始",
+      "epic": "从该请求新建史诗",
+      "feature": "从该史诗新建特性",
+      "functional_spec": "为该特性新建规格说明",
+      "user_story": "为该特性新建用户故事",
+      "ux_ui_design": "为该特性新建设计",
+      "technical_spec": "为该特性新建技术规格说明",
+      "development_preparation": "为该故事新建开发计划",
+      "test_strategy": "为该特性新建测试策略",
+      "implementation": "为该计划新建实施记录",
+      "qa_validation": "为该策略新建测试运行"
+    },
+    "derived": {
+      "gone": "（不再提供）",
+      "other": "或输入其他内容",
+      "others": "其他（不在列表中）",
+      "none": {
+        "epic_capabilities": "请先选择已批准的上级史诗，以查看其主要能力。",
+        "spec_requirements": "还没有已批准的规格说明涵盖上级特性。",
+        "spec_use_cases": "上级特性已批准的规格说明中还没有用例。",
+        "spec_actors": "还没有已批准的规格说明涵盖上级特性。",
+        "spec_rules": "还没有已批准的规格说明涵盖上级特性。",
+        "feature_stories": "请先选择已批准的特性，以查看其已批准的用户故事。"
+      }
+    },
+    "statement": "作为{{persona}}，我想要{{need}}，以便{{benefit}}。",
+    "statementEmpty": "填写“作为”“我想要”和“以便”即可看到故事。",
+    "linkCheck": {
+      "column": "链接检查",
+      "check": "检查链接",
+      "checking": "正在检查……",
+      "ok": "有响应",
+      "reasons": {
+        "NOT_HTTPS": "不是 https 链接",
+        "PRIVATE_ADDRESS": "不是公开地址",
+        "NOT_FOUND": "未找到地址",
+        "TIMEOUT": "5 秒内无响应",
+        "NO_ANSWER": "无响应",
+        "HTTP": "返回错误 {{status}}"
+      }
+    },
+    "releasedIn": "发行于"
+  },
+  "checks": {
+    "required": "必填：请在提交前填写。",
+    "business_request": {
+      "problem_too_short": "请用至少 50 个字符描述问题，让评审人无需查看附件也能理解。",
+      "business_owner_inactive": "业务负责人已不是项目的有效成员。请选择其他人。",
+      "no_measurable_outcome": "没有成功指标，期望结果中也没有数字。评审人可能会问如何衡量成功。",
+      "date_soon": "期望日期距今不足 30 天。"
+    },
+    "epic": {
+      "source_not_approved": "每个来源业务请求都必须已批准。",
+      "sponsor_is_owner": "发起人是该史诗的负责人。默认由发起人批准史诗，这意味着批准自己的工作。",
+      "measure_without_date": "有一个成功指标没有日期。",
+      "too_many_capabilities": "主要能力超过 10 项。这通常说明应当拆分该史诗。"
+    },
+    "feature": {
+      "parent_not_approved": "上级史诗必须已批准。",
+      "blocking_question_open": "仍有阻碍批准的问题未解决。请先回答或关闭。",
+      "no_business_analyst": "未指定业务分析师。需要有人编写规格说明。",
+      "size_xl": "该特性的规模为 XL。这通常说明应当拆分。"
+    },
+    "functional_spec": {
+      "feature_not_approved": "涵盖的每个特性都必须已批准。",
+      "unknown_actor": "某项权限指明的参与者不在参与者表中。",
+      "blocking_question_open": "仍有阻碍批准的问题未解决。请先回答或关闭。",
+      "personal_data_no_privacy": "列出了个人数据，但没有隐私需求。评审人可能会问到。",
+      "requirement_without_source": "有一条需求没有来源。",
+      "use_case_unknown_actor": "某个用例指明的参与者不在参与者表中。",
+      "use_case_incomplete": "某个用例缺少目标、参与者、步骤或结果。"
+    },
+    "user_story": {
+      "parent_not_approved": "上级特性必须已批准。",
+      "requirement_not_in_spec": "某条需求已不在上级特性已批准的规格说明中。请重新选择。",
+      "criterion_incomplete": "某条验收标准只填写了假如、当、那么中的一部分。",
+      "not_ready": "就绪定义中有未勾选的项目。",
+      "too_many_criteria": "验收标准超过 8 条。这通常说明应当拆分该故事。",
+      "points_13": "13 点对一个故事来说较大。请考虑拆分。",
+      "use_case_not_in_spec": "某个用例已不在上级特性已批准的规格说明中。请重新选择。"
+    },
+    "ux_ui_design": {
+      "feature_not_approved": "特性必须已批准。",
+      "story_not_in_feature": "涵盖的某个故事不是该特性的已批准故事。",
+      "story_without_screen": "涵盖的某个故事没有界面。请为每个故事至少提供一个界面。",
+      "screen_story_not_covered": "某个界面展示的故事不在涵盖的故事中。",
+      "link_not_https": "某个设计链接不以 https:// 开头。",
+      "link_unreachable": "某个设计链接上次检查时没有响应。请确认已与评审人共享。",
+      "screen_without_story": "某个界面没有展示任何故事。"
+    },
+    "technical_spec": {
+      "feature_not_approved": "特性必须已批准。",
+      "spec_not_approved": "该特性还没有已批准的功能规格说明，因此没有可涵盖的需求。",
+      "requirement_without_component": "有一条功能需求没有任何组件涵盖。请为每条需求至少指定一个组件。",
+      "requirement_not_in_spec": "某个组件涵盖的需求已不在已批准的功能规格说明中。",
+      "high_risk_no_mitigation": "某个影响为“高”的风险没有缓解措施。",
+      "blocking_question_open": "仍有阻碍批准的问题未解决。请先回答或关闭。",
+      "security_too_short": "安全部分少于 20 个词。评审人可能会要求补充。",
+      "interface_without_owner": "某个接口没有负责人。"
+    },
+    "development_preparation": {
+      "story_not_approved": "用户故事必须已批准。",
+      "tech_spec_not_approved": "该故事的特性还没有已批准的技术规格说明，因此没有可规划的组件。",
+      "task_estimate": "某个任务没有估算，或估算超过 40 小时。请拆分大任务。",
+      "component_not_in_spec": "某个任务涉及的组件已不在已批准的技术规格说明中。",
+      "done_unexplained": "完成定义中有一项既未勾选也没有说明原因。",
+      "blocking_question_open": "仍有阻碍批准的问题未解决。请先回答或关闭。",
+      "component_without_task": "技术规格说明中有一个组件没有任务。",
+      "branch_pattern": "分支名称不符合公司的模式。"
+    },
+    "test_strategy": {
+      "feature_not_approved": "特性必须已批准。",
+      "no_approved_story": "该特性还没有带验收标准的已批准用户故事，因此没有可测试的内容。",
+      "criterion_without_case": "某个已批准故事的一条验收标准没有测试用例。",
+      "criterion_not_offered": "某个测试用例指向的标准已不在已批准的故事中。",
+      "criterion_other_story": "某个测试用例指向了其他故事的标准。",
+      "case_incomplete": "某个测试用例没有步骤或预期结果。",
+      "few_negative_cases": "有反向用例的故事不足一半。",
+      "target_untested": "技术规格说明中的某个性能目标没有非功能测试。"
+    },
+    "implementation": {
+      "plan_not_approved": "开发计划必须已批准。",
+      "no_merged_pull_request": "列表中还没有已合并的拉取请求。",
+      "pull_request_unlinked": "某个拉取请求已不再关联到故事、计划或本记录。",
+      "task_not_done": "计划中的某个任务在看板上未完成，也没有说明。",
+      "task_reason_missing": "未完成的任务需要说明原因。",
+      "done_unexplained": "完成定义中有一项既未勾选也没有说明原因。",
+      "component_not_in_spec": "某处差异指明的组件已不在已批准的技术规格说明中。",
+      "deviation_without_component": "某处与技术规格说明的差异没有指明组件。",
+      "ci_not_passed": "列表中某个已合并拉取请求的 CI 失败、仍在运行或情况未知。"
+    },
+    "qa_validation": {
+      "strategy_not_approved": "测试策略必须已批准。",
+      "case_missing": "策略中的某个用例在结果中没有对应的行。",
+      "result_missing": "某个用例没有结果。",
+      "case_not_in_strategy": "某个结果指明的用例已不在已批准的策略中。",
+      "failed_without_defect": "某个失败的用例没有缺陷。",
+      "defect_incomplete": "缺陷需要标题、严重程度和状态。",
+      "ready_with_open_defect": "仍有未关闭的严重或重要缺陷，但建议结论为“就绪”。",
+      "measure_missing": "策略中的某个非功能衡量项没有结果。",
+      "many_not_run": "超过 10% 的用例未运行。",
+      "target_missed": "有一个非功能目标未达到。"
+    },
+    "acceptance_release": {
+      "feature_not_ready": "所选的某个特性，其最新 QA 验证已不是已批准状态。",
+      "acceptance_missing": "发行版中的某个特性没有验收行。",
+      "feature_not_accepted": "某个特性标记为未验收，但仍在发行版中。",
+      "feature_open_defect": "发行版中的某个特性有未关闭的严重或重要缺陷。",
+      "workaround_missing": "已知问题需要缺陷和变通办法。",
+      "checklist_unexplained": "上线检查清单中有一项既未勾选也没有说明。",
+      "accepted_defect_not_listed": "这些特性的某个已接受缺陷未列入已知问题。",
+      "story_without_implementation": "发行版中某个特性的已批准故事没有已批准的实施记录。",
+      "planned_soon": "计划日期是今天或已过去。"
+    }
+  },
+  "comments": {
+    "count": "{{count}} 条评论，{{open}} 条未解决",
+    "add": "评论",
+    "addItem": "对整个条目发表评论",
+    "itemTitle": "对整个条目的评论",
+    "none": "还没有评论。",
+    "reply": "回复",
+    "resolve": "标记为已解决",
+    "reopen": "重新打开",
+    "resolvedBy": "由 {{name}} 解决",
+    "hide": "隐藏评论",
+    "label": "您的评论",
+    "replyLabel": "您的回复",
+    "post": "发表",
+    "mentionHint": "输入 @ 和姓名即可提及同事；对方会收到通知。",
+    "mentionList": "可以提及的人",
+    "failed": "未能发表评论。您的内容已保留；请重试。"
+  },
+  "notifications": {
+    "title": "通知",
+    "open": "{{count}} 条未读通知",
+    "readAll": "全部标记为已读",
+    "none": "没有新内容。",
+    "mention": "{{name}} 在 {{code}} 中提及了您",
+    "review_requested": "{{name}} 请您批准 {{code}}",
+    "review_invited": "{{name}} 邀请您评审 {{code}}",
+    "review_reminder": "提醒：{{code}} 正在等待您批准",
+    "item_approved": "{{name}} 批准了 {{code}}",
+    "item_changes_requested": "{{name}} 请求修改 {{code}}",
+    "item_rejected": "{{name}} 驳回了 {{code}}",
+    "settingsLink": "邮件设置",
+    "unread": "未读",
+    "ado_edit": "{{code}} 在 {{tool}} 中被修改",
+    "requirement_uncovered": "{{code}} 缺少一条新需求",
+    "criterion_changed": "{{code}} 有需要复查的测试用例",
+    "tool_approval_needed": "{{tool}} 需要重新授权"
+  },
+  "approvals": {
+    "askedTitle": "已请求谁批准",
+    "wouldAskTitle": "将请求谁批准",
+    "blocked": "该条目暂时不能提交：没有人可以批准。",
+    "needed": "需要 {{count}} 个批准",
+    "after": "在上一步骤之后",
+    "parallel": "与上一步骤同时",
+    "standIn": "替代人",
+    "nobody": "尚无人选",
+    "namedPerson": "指定人员",
+    "ownWork": "任何人都不能批准自己的工作：绝不会请求条目的负责人和编辑过该版本的人批准。",
+    "ask": "请让 {{names}} 将合适的人加入项目。",
+    "askAdmin": "请让公司管理员将合适的人加入项目。",
+    "gapsTitle": "该项目中有些条目暂时无法批准",
+    "gapsHint": "项目管理员可以添加具有这些角色的人；公司管理员可以更改批准规则。",
+    "problems": {
+      "NOBODY": "该项目中没有{{role}}。",
+      "NOBODYPerson": "批准规则中指定的人不在该项目中。",
+      "ONLY_AUTHORS": "该项目中的每位{{role}}都编写或编辑过该版本，且没有替代人。",
+      "ONLY_AUTHORSPerson": "批准规则中指定的人编写或编辑过该版本。",
+      "NOT_ENOUGH": "该步骤需要 {{needed}} 个{{role}}的批准，但只有 {{found}} 人可以批准。",
+      "NOT_ENOUGHPerson": "该步骤需要 {{needed}} 个批准，但只有 {{found}} 人可以批准。"
+    }
+  },
+  "rulesEditor": {
+    "title": "批准规则",
+    "intro": "每种条目必须由谁批准才算已批准。您的更改会保存为草稿，发布后从下一次提交起生效。已在评审中的条目保留提交时的规则。",
+    "inForce": "现行规则：版本 {{version}}",
+    "draftBanner": "您有未发布的更改（草稿版本 {{version}}）。发布后才会生效。",
+    "publishNote": "更改内容和原因",
+    "publishHint": "显示在历史中，例如“发起人也批准特性”。",
+    "publish": "发布",
+    "discard": "放弃更改",
+    "published": "版本 {{version}} 现已生效。",
+    "discarded": "未发布的更改已放弃。",
+    "saved": "已保存到草稿。发布后生效。",
+    "resetDone": "{{stage}}：已在草稿中恢复为默认。发布后生效。",
+    "stage": "阶段",
+    "rule": "规则",
+    "showing": "正在显示草稿",
+    "default": "默认",
+    "customised": "已自定义",
+    "edit": "编辑",
+    "reset": "恢复为默认",
+    "locked": {
+      "title": "固定规则",
+      "hint": "内置于平台，适用于每家公司，无法关闭。",
+      "ownWork": "任何人都不能批准自己的工作：绝不会请求条目的负责人和编辑过评审中版本的人批准，他们也不计入所需人数。",
+      "oneApprover": "每个阶段至少需要一名批准人，每个步骤至少请求一人。"
+    },
+    "editor": {
+      "title": "编辑：{{stage}}",
+      "step": "步骤 {{n}}",
+      "kind": "谁",
+      "kindRole": "某个角色",
+      "kindPerson": "指定人员",
+      "role": "角色",
+      "person": "人员",
+      "howMany": "人数",
+      "atLeast": "其中至少若干人",
+      "everyone": "具有该角色的所有人",
+      "count": "批准数量",
+      "order": "顺序",
+      "parallel": "与上一步骤同时",
+      "after": "在上一步骤批准之后",
+      "standIn": "如果条目由其编写，则由谁替代",
+      "standInNone": "无",
+      "standInRole": "角色：{{role}}",
+      "moveUp": "上移步骤",
+      "moveDown": "下移步骤",
+      "remove": "移除步骤",
+      "addStep": "添加步骤",
+      "reasonToReject": "驳回时必须填写理由",
+      "reasonForChanges": "请求修改时必须填写理由",
+      "reasonToApprove": "批准时必须填写理由",
+      "reviewDays": "发送提醒前的评审工作日数",
+      "preview": "通俗说明",
+      "save": "保存到草稿",
+      "needOne": "每个阶段至少需要一个步骤。"
+    },
+    "try": {
+      "title": "试一试",
+      "hint": "选择项目和作者，即可在发布前查看会按什么顺序请求谁批准。",
+      "project": "项目",
+      "author": "编写者",
+      "rules": "规则",
+      "rulesDraft": "草稿",
+      "rulesPublished": "现行规则",
+      "run": "试用",
+      "result": "版本 {{version}}，项目：{{project}}，编写者：{{author}}",
+      "standIn": "替代人",
+      "first": "首先",
+      "parallel": "同时",
+      "after": "然后",
+      "ok": "可以批准",
+      "cannot": "在该项目中无法批准"
+    },
+    "history": {
+      "title": "历史",
+      "version": "版本 {{version}}",
+      "by": "由 {{name}} 于 {{date}} 发布",
+      "byUnknown": "发布于 {{date}}",
+      "changed": "已更改：{{stages}}",
+      "first": "第一个版本"
+    },
+    "sentence": {
+      "first": "{{stage}}：由{{who}}批准。",
+      "parallel": "同时：{{who}}。",
+      "after": "然后：{{who}}。",
+      "standIn": "如果由其编写，则改由{{standIn}}批准。",
+      "count": "{{count}} 名角色为{{role}}的人",
+      "everyone": "角色为{{role}}的所有人",
+      "someone": "已离开公司的人",
+      "none": "{{stage}}：还没有批准人。"
+    },
+    "missing": "新",
+    "missingBanner": "新阶段还没有批准规则：{{stages}}。开始编辑后，草稿中会加入默认规则。发布草稿后即可使用。",
+    "startDraft": "开始编辑"
+  },
+  "reviews": {
+    "title": "评审",
+    "yourTurn": "需要您作出决定。",
+    "dueBy": "截止日期：{{date}}",
+    "overdue": "自 {{date}} 起逾期",
+    "round": "版本 {{version}}，第 {{round}} 次提交，批准规则版本 {{rules}}",
+    "step": "步骤 {{n}}",
+    "progress": "批准：{{approved}}/{{needed}}",
+    "statuses": {
+      "waiting": "正在等待上一步骤",
+      "pending": "已请求",
+      "approved": "已批准",
+      "changes_requested": "已请求修改",
+      "rejected": "已驳回",
+      "not_needed": "不需要",
+      "cancelled": "已撤回"
+    },
+    "reviewersTitle": "受邀的评审人",
+    "reviewersHint": "负责人邀请来提供意见的同事。他们发表评论，但不批准。",
+    "noReviewers": "未邀请任何人。",
+    "invitedBy": "由 {{name}} 邀请",
+    "invite": "邀请评审人",
+    "inviteButton": "邀请",
+    "mineTitle": "等待我评审",
+    "asApprover": "待批准",
+    "asReviewer": "待您评论"
+  },
+  "emailSettings": {
+    "title": "邮件通知",
+    "intro": "选择 {{company}} 的哪些通知也通过邮件发送。您始终可以在“通知”菜单中看到它们。",
+    "saved": "已保存。",
+    "kinds": {
+      "review_requested": "有人请您批准条目",
+      "review_reminder": "评审逾期时的提醒",
+      "review_invited": "有人邀请您评审条目",
+      "item_approved": "您编写的条目获得批准",
+      "item_changes_requested": "有人请求修改您编写的条目",
+      "item_rejected": "您编写的条目被驳回",
+      "mention": "有人在评论中提及您",
+      "ado_edit": "您负责的条目在项目工具中被修改",
+      "requirement_uncovered": "新批准的需求未被您负责的技术规格说明，或以您的功能规格说明为基础的技术规格说明涵盖",
+      "criterion_changed": "用户故事更改了验收标准，而您负责的策略中有测试用例检查该标准",
+      "tool_approval_needed": "项目工具需要重新授权（公司管理员）"
+    }
+  },
+  "records": {
+    "title": "风险、依赖关系和决策",
+    "intro": "由项目共享：在此登记的内容也会显示在从该条目开始的条目上。",
+    "none": "还没有关联内容。",
+    "inheritedTitle": "来自上级条目",
+    "via": "来自 {{codes}}",
+    "kinds": {
+      "risk": "风险",
+      "dependency": "依赖关系",
+      "decision": "决策"
+    },
+    "add": {
+      "risk": "添加风险",
+      "dependency": "添加依赖关系",
+      "decision": "记录决策"
+    },
+    "linkExisting": "关联已有记录",
+    "chooseExisting": "选择该项目的一条记录",
+    "link": "关联",
+    "unlink": "取消关联",
+    "edit": "编辑",
+    "close": "关闭",
+    "reopen": "重新打开",
+    "save": "保存",
+    "cancel": "取消",
+    "statuses": {
+      "open": "未关闭",
+      "closed": "已关闭"
+    },
+    "levels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高"
+    },
+    "fields": {
+      "title": "标题",
+      "description": "描述",
+      "owner": "负责人",
+      "likelihood": "可能性",
+      "impact": "影响",
+      "mitigation": "缓解措施",
+      "dueDate": {
+        "dependency": "需要日期",
+        "decision": "决定日期",
+        "risk": "复查日期"
+      }
+    },
+    "riskLine": "可能性：{{likelihood}}，影响：{{impact}}",
+    "owner": "负责人：{{name}}",
+    "due": {
+      "dependency": "需要日期：{{date}}",
+      "decision": "决定日期：{{date}}",
+      "risk": "复查日期：{{date}}"
+    },
+    "loadFailed": "无法加载风险、依赖关系和决策。",
+    "mitigationLine": "缓解措施：{{text}}"
+  },
+  "lifecycle": {
+    "business_request": "业务请求",
+    "epic": "史诗",
+    "feature": "特性",
+    "functional_spec": "功能规格说明",
+    "user_story": "用户故事",
+    "ux_ui_design": "UX/UI 设计",
+    "technical_spec": "技术规格说明",
+    "development_preparation": "开发准备",
+    "test_strategy": "测试策略与用例",
+    "implementation": "实施",
+    "qa_validation": "QA 验证",
+    "acceptance_release": "验收与发行"
+  },
+  "dashboard": {
+    "title": "项目进展",
+    "totals": {
+      "items": "条目",
+      "inReview": "评审中",
+      "approved": "已批准",
+      "blocked": "受阻",
+      "overdueReviews": "逾期评审",
+      "syncFailures": "同步失败",
+      "featuresReleased": "已发行的特性",
+      "featuresInNoRelease": "未进入发行版的特性",
+      "inTool": "在 {{tool}} 中"
+    },
+    "navigator": {
+      "title": "12 个阶段",
+      "later": "以后的发行版",
+      "none": "暂无",
+      "approved": "已批准：{{approved}}/{{total}}",
+      "filledIn": "已填写：{{count}}/{{total}}",
+      "open": "进行中：{{count}} 个",
+      "blocked": "受阻：{{count}} 个",
+      "done": "阶段已完成"
+    },
+    "blocked": {
+      "title": "受阻",
+      "reason": "原因：{{reason}}",
+      "none": "没有受阻的内容。"
+    },
+    "overdue": {
+      "title": "逾期评审",
+      "line": "{{name}}，截止日期：{{date}}",
+      "none": "没有逾期的评审。"
+    },
+    "recent": {
+      "title": "最近的更改",
+      "none": "还没有更改。"
+    },
+    "board": "在 {{tool}} 看板上",
+    "connections": {
+      "title": "已连接的工具",
+      "github": "GitHub",
+      "disconnected": "已断开",
+      "lastRead": "看板读取时间：{{when}}",
+      "published": "已发布 {{count}} 份文档",
+      "toMerge": "{{count}} 个拉取请求待合并",
+      "code": "代码：{{open}} 个拉取请求未合并，{{merged}} 个已合并，{{branches}} 个分支",
+      "sync": "同步状况",
+      "failed": "{{count}} 个同步失败：查看原因",
+      "healthy": "所有同步均正常。",
+      "waiting": "{{count}} 个等待中",
+      "lastOk": "上次成功：{{when}}",
+      "file": "GitHub 文件",
+      "toolItems": "{{tool}} 中有 {{count}} 个条目"
+    },
+    "withoutDesign": {
+      "title": "没有已批准设计的已批准故事（{{count}}）",
+      "feature": "特性 {{code}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "没有测试用例检查的验收标准（{{count}}）"
+    },
+    "requirementsWithoutComponent": {
+      "title": "没有组件涵盖的已批准需求（{{count}}）"
+    },
+    "openDefects": {
+      "title": "未关闭的缺陷（{{count}}）",
+      "counts": "{{critical}} 个严重，{{major}} 个重要，{{minor}} 个轻微"
+    },
+    "releases": {
+      "title": "发行版",
+      "items": "{{count}} 个条目，批准日期：{{date}}"
+    },
+    "storiesWithoutImplementation": {
+      "title": "没有已批准实施记录的已批准故事（{{count}}）"
+    },
+    "casesWithoutResult": {
+      "title": "最新测试运行中没有结果的测试用例（{{count}}）"
+    },
+    "featuresInNoRelease": {
+      "title": "尚未进入发行版的已批准特性（{{count}}）"
+    }
+  },
+  "work": {
+    "title": "我的工作",
+    "intro": "您在该公司的草稿、等待您的评审和提及。最早到期的排在最前。",
+    "none": "没有等待您处理的事项。做得好。",
+    "counts": "{{reviews}} 个评审，{{drafts}} 份草稿，{{mentions}} 次提及",
+    "types": {
+      "approve": "待批准",
+      "review": "待评审",
+      "draft": "草稿",
+      "rework": "已请求修改",
+      "mention": "提及"
+    },
+    "mentionedBy": "{{name}} 提及了您",
+    "dueBy": "截止日期：{{date}}",
+    "overdue": "自 {{date}} 起逾期"
+  },
+  "search": {
+    "title": "搜索",
+    "words": "标题中的词语或编号",
+    "wordsHint": "例如“开户”或“FE-0003”",
+    "project": "项目",
+    "type": "类型",
+    "status": "状态",
+    "owner": "负责人",
+    "ownerHint": "如需选择其他人，请先选择项目",
+    "anyone": "所有人",
+    "me": "我",
+    "tag": "标签",
+    "blocked": "仅受阻的",
+    "all": "全部",
+    "go": "搜索",
+    "clear": "清除",
+    "count": "找到 {{count}} 个条目",
+    "pages": "结果分页",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageOf": "第 {{page}} 页，共 {{pages}} 页",
+    "pageSize": "每页"
+  },
+  "trace": {
+    "title": "可追溯性",
+    "up": "它从何而来",
+    "down": "由它产生了什么",
+    "noUp": "上方没有内容：该条目是链条的起点。",
+    "noDown": "下方还没有内容。",
+    "uncovered": {
+      "title": "还没有用户故事的需求：{{count}} 条",
+      "hint": "请为每条需求编写故事；如果不再需要，请移除该需求。"
+    },
+    "uncoveredUseCases": {
+      "title": "还没有用户故事的用例：{{count}} 个",
+      "hint": "请为每个用例编写故事；如果不再需要，请移除该用例。"
+    },
+    "links": {
+      "title": "其他关联",
+      "none": "没有其他关联。",
+      "start": "添加关联",
+      "type": "链接",
+      "item": "条目",
+      "add": "添加",
+      "remove": "移除"
+    },
+    "types": {
+      "relates_to": {
+        "out": "相关于",
+        "in": "相关于"
+      },
+      "depends_on": {
+        "out": "依赖于",
+        "in": "被依赖于"
+      },
+      "duplicates": {
+        "out": "重复了",
+        "in": "被重复于"
+      },
+      "replaces": {
+        "out": "取代了",
+        "in": "被取代于"
+      }
+    },
+    "code": {
+      "title": "代码",
+      "none": "没有代码关联到该条目。",
+      "pull": "PR #{{number}}",
+      "branch": "分支"
+    },
+    "designs": {
+      "title": "界面与设计文件",
+      "none": "还没有设计涵盖该故事。",
+      "noScreen": "还没有界面展示该故事。",
+      "file": "设计文件"
+    },
+    "withoutDesign": {
+      "title": "还没有已批准设计的已批准故事：{{count}} 个",
+      "hint": "UX/UI 设计师可以从该特性开始设计并涵盖它们。"
+    },
+    "coverage": {
+      "title": "需求覆盖",
+      "requirement": "需求",
+      "components": "涵盖它的组件",
+      "none": "还没有组件"
+    },
+    "notCovered": {
+      "title": "没有组件涵盖的已批准需求：{{count}} 条",
+      "hint": "请添加组件，或让现有组件涵盖这些需求，然后提交新版本。"
+    },
+    "testCoverage": {
+      "title": "测试覆盖",
+      "criterion": "验收标准",
+      "cases": "检查它的测试用例",
+      "none": "还没有测试用例",
+      "toReview": "待复查",
+      "dropped": "已不在已批准的故事中"
+    },
+    "casesToReview": {
+      "title": "待复查的测试用例：{{count}} 个",
+      "hint": "故事的已批准版本更改或删除了这些用例检查的标准。请更新用例，并提交该策略的新版本。"
+    },
+    "parts": {
+      "screens": "界面：{{count}}",
+      "components": "组件：{{count}}",
+      "tasks": "任务：{{count}}",
+      "test_cases": "测试用例：{{count}}"
+    },
+    "criteriaWithoutCase": {
+      "title": "没有测试用例检查的验收标准：{{count}} 条",
+      "hint": "请在该特性的测试策略中为它们添加测试用例。"
+    },
+    "requirementsWithoutComponent": {
+      "title": "没有组件涵盖的已批准需求：{{count}} 条",
+      "hint": "请在该特性的技术规格说明中用组件涵盖它们。"
+    },
+    "implementations": {
+      "title": "实施",
+      "plan": "来自 {{code}}",
+      "noPull": "还没有列出拉取请求。",
+      "none": "该故事还没有实施记录。"
+    },
+    "openDefects": {
+      "title": "未关闭的缺陷（{{count}}）"
+    },
+    "storiesWithoutImplementation": {
+      "title": "没有已批准实施记录的已批准故事：{{count}} 个",
+      "hint": "开发人员根据故事已批准的开发计划记录工作。"
+    },
+    "casesWithoutResult": {
+      "title": "最新测试运行中没有结果的测试用例：{{count}} 个",
+      "hint": "QA 在测试运行中填写结果。"
+    },
+    "inNoRelease": "还没有已批准的发行版包含该特性。"
+  },
+  "exports": {
+    "button": "导出",
+    "titleItem": "将 {{code}} 导出为 Markdown",
+    "titleStage": "将整个阶段导出为 Markdown",
+    "intro": "文件会注明项目、条目、版本、语言、日期和批准状态。每次导出都会保留，并可原样再次下载。",
+    "stage": "阶段",
+    "language": "文档语言",
+    "languageAuto": "自动",
+    "languageProject": "项目语言（{{language}}）",
+    "languageHint": "自动：依次采用项目的语言、您的语言、公司的语言和英语。",
+    "approvedOnly": "仅已批准的版本",
+    "download": "导出并下载",
+    "working": "正在导出……",
+    "earlier": "以往的导出",
+    "none": "还没有导出。",
+    "again": "再次下载",
+    "template": "模板 {{version}}"
+  },
+  "help": {
+    "title": "帮助",
+    "nav": "帮助",
+    "intro": "平台如何运作、每个阶段需要什么、谁做什么。每个表单也会在每个字段旁显示帮助，并为需要输入的字段提供示例。",
+    "lifecycleTitle": "十二个阶段",
+    "lifecycle": "工作从业务请求流向史诗、其特性、功能规格说明和用户故事。然后，每个特性会有 UX/UI 设计、技术规格说明和测试策略，每个用户故事会有开发计划。每个已批准的计划都有实施记录，每个已批准的测试策略都有测试运行（QA 验证），测试运行已批准的特性会在一个发行版中一起上线。每个条目都有自己的表单、版本、评审和批准。条目只能从已批准的上级条目开始。",
+    "guideTitle": "指南：{{stage}}",
+    "purpose": "这是什么",
+    "writer": "谁来编写",
+    "approver": "谁来批准",
+    "tips": "提示",
+    "next": "接下来做什么",
+    "showGuide": "显示该阶段的指南",
+    "hideGuide": "隐藏指南",
+    "example": "示例",
+    "showExample": "显示示例",
+    "exampleFor": "{{field}} 的示例",
+    "rolesTitle": "角色",
+    "statusesTitle": "状态",
+    "statuses": {
+      "draft": "正在编写。只有负责人和协作者可以修改。",
+      "in_review": "已提交：批准人和评审人正在查看。不能修改。",
+      "changes_requested": "有批准人请求修改。负责人编辑后再次提交。",
+      "approved": "已达成一致并锁定。重新打开即可创建新版本。",
+      "rejected": "已被最终驳回。",
+      "superseded": "较早的已批准版本，已被更新的已批准版本取代。"
+    },
+    "faqTitle": "常见问题",
+    "faq": {
+      "q1": "关闭页面会丢失我的工作吗？",
+      "a1": "不会。停止输入片刻后，草稿会自动保存；页面会显示“已保存”。",
+      "q2": "为什么我不能批准自己的条目？",
+      "a2": "任何人都不能批准自己编写或编辑的工作。必要时，平台会请求替代批准人。",
+      "q3": "提交时会检查什么？",
+      "a3": "必填字段和该阶段的检查。错误必须解决；警告可以通过“仍然提交”接受。",
+      "q4": "如何修改已批准的内容？",
+      "a4": "由负责人重新打开。这会创建新的草稿版本；已批准的版本仍会保留。",
+      "q5": "我可以用法语编写、用英语分享吗？",
+      "a5": "每个条目都会记录其编写语言。导出时标题使用您选择的语言；正文不会翻译。",
+      "q6": "谁能看到我公司的数据？",
+      "a6": "只有您公司的人，且仅限其所属的项目。平台支持只能通过有时限的只读访问查看，并会记录在您的审计日志中。"
+    },
+    "tools": {
+      "title": "已连接的工具",
+      "intro": "AI 助手、团队规划工作的项目工具，以及用于文档和代码的 GitHub。公司管理员为公司开启各项功能，项目管理员为项目开启。",
+      "ai": {
+        "title": "AI 助手",
+        "p1": "助手可以为字段建议文本，改进或补全您写的内容，进行翻译，并指出缺失、含糊或矛盾之处。它绝不会自行更改表单：每条建议都由您接受、编辑或拒绝。",
+        "p2": "它只读取您能读取的内容：条目、其已批准的上级条目以及项目的知识中心。",
+        "p3": "每个请求都会记录（谁、何时、哪个提示词版本、费用），公司有每月支出上限。达到上限后，助手会停止，直到下个月或管理员提高上限。",
+        "p4": "管理员可以为整个公司或某个项目关闭助手。",
+        "p5": "示例：在特性上请求验收标准。助手建议“假如客户有有效证件，当其扫描证件时，那么字段会自动填好”。您可以保留、改写或放弃它。"
+      },
+      "projectTool": {
+        "title": "项目工具：共同点",
+        "p1": "公司可以连接 Azure DevOps、Jira Cloud 和 GitHub Issues。每个项目发送到其中一个。设置方法：公司管理员在公司设置中连接工具，项目管理员在“项目工具”页面选择它，然后指定条目在其中的位置。",
+        "p2": "发送的内容：已批准的史诗、特性和用户故事，已批准开发计划的任务，以及 QA 缺陷。故事的工单还会显示其涵盖的需求和用例。草稿绝不会发送。",
+        "p3": "每隔几分钟返回的内容：状态、经办人，以及工具中若有的冲刺和工作量。它们会显示在条目和仪表板上。",
+        "p4": "如果有人在工具中修改了已批准的文本，条目的负责人会收到提议：将其作为需要批准的新版本采用，或保留已批准的文本并重新发送。",
+        "p5": "在项目映射之前批准的条目不会自动发送：由项目管理员在同步状态页面预览并发送。团队已有的工单可以关联到条目，无需新建。",
+        "p6": "如果发送失败，同步状态页面会说明原因和解决方法，并为项目管理员提供“重试”按钮。工具繁忙时，平台会自动重试。",
+        "p7": "断开工具或更换工具不会删除其中的任何内容：工单仍会保留，但不再更新。"
+      },
+      "ado": {
+        "title": "Azure DevOps",
+        "p1": "连接：公司管理员在公司设置中输入组织地址和专为平台创建的登录信息，然后进行测试。密钥保存在密钥保管库中，不会再次显示。",
+        "p2": "映射：选择 Azure DevOps 项目、其区域以及每个阶段的工作项类型。对于 Agile 和 Scrum 流程，这些已预先填好。",
+        "p3": "已批准的条目会成为其上级工作项之下的工作项。再次批准会更新同一工作项。计划任务会成为故事下的 Tasks，QA 缺陷会成为 Bugs。",
+        "p4": "已批准的内容（标题、描述、验收标准、优先级）由平台管理。工作情况（看板状态、冲刺、经办人、工作量）由 Azure DevOps 管理。",
+        "p5": "被取消的任务或缺陷只会在 Azure DevOps 中做标记，绝不会删除。",
+        "p6": "示例：特性“扫描身份证件”获批后成为工作项 1234。团队在冲刺 12 中将其移至 Active：条目页面显示“Active，冲刺 12”。"
+      },
+      "jira": {
+        "title": "Jira Cloud",
+        "p1": "连接：公司管理员在公司设置中点击“连接 Jira”，并在 Atlassian 自己的页面上授权平台。此处不会输入密码。请使用专门为此创建的 Jira 账号：平台在 Jira 中能做的，与该账号能做的相同。",
+        "p2": "映射：选择 Jira 项目。特性会成为 Jira 的 Epic，用户故事会成为其下的 Story。平台的史诗是其特性上的标签；如果您的 Jira 有高于 Epic 的层级，则会成为单独的事务。",
+        "p3": "计划任务会成为故事的子任务。由于 Jira 将缺陷与故事并列，QA 缺陷会成为关联到故事的缺陷。验收标准写在描述中。",
+        "p4": "如果 Jira 要求填写平台无法填写的字段，映射页面会指出。由 Jira 管理员将其设为可选，或设置默认值。",
+        "p5": "如果 Jira 要求重新授权，公司管理员会收到通知。在公司设置中重新授权后，等待中的内容会随即发送。",
+        "p6": "示例：特性“扫描身份证件”成为 Jira 的 Epic MOB-12，其故事“上传我的身份证件”成为其下的 Story MOB-13。当团队将 MOB-13 移至 Done 时，这里的故事也会显示 Done。"
+      },
+      "githubIssues": {
+        "title": "GitHub Issues",
+        "p1": "连接：公司先连接 GitHub。然后由 GitHub 组织的所有者在 GitHub 上接受额外权限，再由公司管理员在公司设置中点击“检查并开启”。不做这一步也可以发布文档。",
+        "p2": "映射：选择公司允许的一个仓库；如果使用项目看板，也请选择。公开仓库中的 Issue 可被互联网上的任何人阅读：请使用私有仓库。",
+        "p3": "已批准的条目会成为 Issue，并作为子 Issue 关联到其上级。它会采用您组织的 Issue 类型；没有类型时则使用标签。优先级和验收标准写在正文中。",
+        "p4": "计划任务和 QA 缺陷是其故事的子 Issue。从计划中移除的任务会以“不计划”关闭，绝不会删除。",
+        "p5": "条目会显示看板的状态；没有看板时显示“未关闭”和“已关闭”。其“代码”面板还会显示关联到其 Issue 的拉取请求。",
+        "p6": "示例：故事“上传我的身份证件”成为看板上的 Issue 57。开发人员在拉取请求中写上“Closes #57”：它会显示在故事的“代码”面板中，合并后 Issue 即关闭。"
+      },
+      "github": {
+        "title": "GitHub：文档与代码",
+        "p1": "每个已批准的版本都会以 Markdown 文件写入项目的仓库，每个条目一个文件；按公司的选择，通过拉取请求或直接写入。旧版本保留在 Git 历史中。",
+        "p2": "也可以选择发布 AI 主提示词和编码工具文件（用于 GitHub Copilot）。",
+        "p3": "名称中包含条目编号的分支和拉取请求（如 feature/us-0012-sign-in）会关联到该条目。条目和可追溯性视图会显示每个拉取请求是未合并、已合并还是已关闭。",
+        "p4": "开发人员也可以粘贴地址来关联拉取请求，或移除错误的关联。",
+        "p5": "示例：开发人员打开拉取请求“FE-0001: card limits screen”。几分钟后，FE-0001 会将其显示为未合并。合并后则显示已合并。"
+      }
+    },
+    "link": "帮助",
+    "linkLabel": "{{topic}} 的帮助"
+  },
+  "ai": {
+    "title": "AI 帮助",
+    "intro": "AI 可以建议草稿、改进、检查和翻译。建议始终标明来自 AI，只有人能决定保留什么。在您开启之前，AI 处于关闭状态。",
+    "notConfigured": "平台尚未设置 AI 提供商，因此 AI 保持关闭。提供商由平台团队设置。",
+    "provider": "提供商",
+    "region": "数据处理地点",
+    "dataTerms": "数据条款",
+    "dataTermsLink": "阅读数据条款（版本 {{version}}）",
+    "dataTermsVersion": "版本 {{version}}",
+    "status": "状态",
+    "on": "开启",
+    "off": "关闭",
+    "acceptedOn": "（已于 {{date}} 接受数据条款版本 {{version}}）",
+    "termsChanged": "提供商的数据条款已更改。请阅读并接受新版本，以继续使用 AI。",
+    "termsRead": "我已阅读 {{provider}} 的数据条款（版本 {{version}}），并同意在有人请求 AI 帮助时将条目文本发送给该提供商。",
+    "switchOn": "开启 AI",
+    "switchOff": "关闭 AI",
+    "switchedOn": "公司的 AI 已开启。",
+    "switchedOff": "公司的 AI 已关闭。",
+    "test": "测试连接",
+    "testHint": "测试会发送一条简短的检查消息，不含任何公司数据。",
+    "testOk": "AI 提供商已响应。",
+    "testEmpty": "AI 提供商已响应，但没有可用的内容。请让平台团队检查设置。",
+    "projectSwitch": "允许在该项目中使用 AI 帮助",
+    "projectHintOn": "公司的 AI 已开启。取消勾选可在该项目中停用。",
+    "projectHintOff": "公司的 AI 已关闭，因此在公司管理员于设置中开启之前，此设置不起作用。",
+    "projectSaved": "已保存。",
+    "budgetTitle": "每月预算",
+    "budgetIntro": "AI 可用至公司的每月上限。达到 80 % 时会提醒用户，达到 100 % 时 AI 会暂停，直到下月 1 日或您提高上限。",
+    "spent": "本月：{{spent}} / {{limit}}",
+    "nearLimit": "公司本月的 AI 预算已使用超过 80 %。",
+    "paused": "本月的 AI 预算已用完，AI 已暂停。提高上限即可立即恢复。",
+    "limit": "每月上限",
+    "limitHint": "以欧元计。0 表示暂停 AI。",
+    "limitInvalid": "请输入 0 或更大的金额。",
+    "limitSaved": "上限已保存。",
+    "reportLink": "查看谁将 AI 用于什么",
+    "reportTitle": "AI 使用情况",
+    "backToSettings": "公司设置",
+    "month": "月份",
+    "requests": "请求",
+    "cost": "费用",
+    "tokens": "令牌",
+    "noRequests": "本月没有 AI 请求。",
+    "byPerson": "按人员",
+    "byProject": "按项目",
+    "byPurpose": "按用途",
+    "requestList": "请求",
+    "person": "人员",
+    "project": "项目",
+    "item": "条目",
+    "purpose": "用途",
+    "prompt": "提示词",
+    "model": "提供商和模型",
+    "when": "时间",
+    "outcome": "结果",
+    "formerMember": "前成员",
+    "noProject": "无项目（公司设置）",
+    "purposes": {
+      "connection_test": "连接测试",
+      "blind_test": "提供商盲测",
+      "explain": "说明阶段或字段",
+      "draft": "起草",
+      "improve": "改进文本",
+      "quality_review": "质量检查",
+      "complete": "建议的标准和问题",
+      "compare_parent": "与上级条目比较",
+      "summarise_comments": "评论总结",
+      "explain_checks": "检查结果说明",
+      "translate": "翻译",
+      "propose_test_cases": "建议的测试用例"
+    },
+    "outcomes": {
+      "ok": "已回答",
+      "refused": "被提供商拒绝",
+      "truncated": "中途中断",
+      "failed": "失败"
+    },
+    "style": {
+      "title": "写作风格",
+      "intro": "AI 的草稿和改写遵循此风格。术语表中的术语会原样保留。",
+      "tone": "语气",
+      "tones": {
+        "plain": "平实直接",
+        "formal": "正式",
+        "friendly": "亲切"
+      },
+      "detail": "详细程度",
+      "details": {
+        "brief": "简短",
+        "standard": "标准",
+        "detailed": "详细"
+      },
+      "glossary": "术语表",
+      "glossaryHint": "公司术语及其含义（最多 100 条）。",
+      "term": "术语",
+      "meaning": "含义（可选）",
+      "addTerm": "添加术语",
+      "removeTerm": "移除 {{term}}",
+      "save": "保存风格",
+      "saved": "风格已保存。",
+      "duplicate": "每个术语只能出现一次。",
+      "noTerms": "还没有术语。",
+      "translation": "已批准的译文（可选）"
+    }
+  },
+  "aiHelp": {
+    "title": "AI 帮助",
+    "badge": "AI",
+    "intro": "AI 提出建议，由您决定。在您接受建议之前，表单不会有任何变化，您也可以先编辑。",
+    "working": "处理中……",
+    "close": "关闭",
+    "paused": "AI 帮助已暂停：本月的 AI 预算已用完。公司管理员可以在设置中提高上限。",
+    "explain": {
+      "title": "询问这里需要什么",
+      "about": "关于",
+      "wholeStage": "整个{{stage}}",
+      "question": "您的问题（可选）",
+      "button": "询问",
+      "source": "来自知识中心的指南"
+    },
+    "draft": {
+      "title": "用 AI 起草",
+      "what": "起草什么",
+      "allEmpty": "所有空的文本字段（{{count}} 个）",
+      "hint": "仅使用已批准的上级条目和您目前写下的内容。",
+      "button": "起草内容"
+    },
+    "improve": {
+      "title": "改进一段文本",
+      "field": "字段",
+      "mode": "改进方向",
+      "noText": "请先写一些文本",
+      "button": "改进"
+    },
+    "modes": {
+      "clearer": "更清晰",
+      "shorter": "更简短",
+      "more_precise": "更具体"
+    },
+    "suggestion": {
+      "label": "AI 建议",
+      "draft": "建议的草稿",
+      "improve": "建议的改写：{{mode}}",
+      "sources": "来源：",
+      "ownText": "您自己的文本",
+      "check": "由 AI 编写。使用前请对照来源核实。",
+      "now": "当前",
+      "suggested": "建议",
+      "empty": "空",
+      "edit": "建议的文本（可以编辑）",
+      "editLines": "每行一项（可以编辑）",
+      "nothing": "AI 从现有材料中没有可建议的内容。请查看其未决问题。",
+      "openQuestions": "AI 提出的未决问题",
+      "reject": "拒绝",
+      "again": "重新请求",
+      "acceptSelected": "接受已勾选的（{{count}} 个）",
+      "acceptAll": "全部接受",
+      "accept": "接受",
+      "complete": "建议的补充",
+      "translate": "翻译：{{to}}",
+      "test_cases": "建议的测试用例"
+    },
+    "check": {
+      "title": "用 AI 检查",
+      "review": "检查质量",
+      "complete": "建议标准和问题",
+      "compare": "与上级条目对比",
+      "summary": "总结评论"
+    },
+    "findings": {
+      "title": "质量发现（{{count}} 项）",
+      "none": "AI 没有发现需要指出的问题。",
+      "wholeItem": "整个条目",
+      "fix": "解决方法：{{fix}}",
+      "reason": "为什么忽略？",
+      "confirm": "忽略",
+      "dismiss": "忽略……",
+      "kinds": {
+        "missing": "缺失",
+        "vague": "含糊",
+        "contradictory": "矛盾",
+        "duplicate": "重复",
+        "glossary": "术语表"
+      }
+    },
+    "compare": {
+      "title": "与已批准的上级条目对比",
+      "notCovered": "上级条目中有，此处未涵盖",
+      "notInParent": "此处有，上级条目中没有",
+      "nothing": "未发现任何内容。",
+      "decide": "差异可能是合理的：由评审人决定。"
+    },
+    "summary": {
+      "title": "未解决评论的要求（{{count}} 条评论）",
+      "comment": "评论 {{n}}",
+      "unchanged": "评论本身不会改变。"
+    },
+    "plain": {
+      "button": "用通俗的语言说明"
+    },
+    "translate": {
+      "title": "翻译",
+      "into": "翻译为",
+      "hint": "在您选择使用译文之前，原文保持不变。",
+      "button": "翻译",
+      "titleField": "标题",
+      "check": "由 AI 翻译。使用前请核对含义：整个条目的语言都会改变。",
+      "terms": "没有已批准译文的术语：应由人来决定",
+      "use": "使用该译文",
+      "newVersion": "保存为新的草稿版本",
+      "reopenComment": "为保存 AI 译文而重新打开。",
+      "notTranslated": "以下字段返回的内容无法使用，因此保留原文；请自行翻译或重新请求："
+    },
+    "cases": {
+      "title": "建议测试用例",
+      "story": "标准来自",
+      "allStories": "该特性的所有已批准故事",
+      "hint": "AI 会根据已批准故事的验收标准编写用例。在您勾选并添加用例之前，不会添加任何内容。",
+      "button": "建议用例",
+      "pick": "勾选要添加的用例",
+      "priority": "优先级 {{n}}",
+      "expected": "预期：{{text}}",
+      "add": "添加已勾选的用例（{{count}} 个）"
+    },
+    "releaseNotes": {
+      "title": "发行说明",
+      "hint": "AI 会根据所选特性的已批准故事、实施记录和测试运行起草说明。在您接受之前不会有任何变化。",
+      "button": "起草发行说明"
+    },
+    "runSummary": {
+      "button": "总结该测试运行",
+      "title": "测试运行总结",
+      "failed": "哪些失败了",
+      "atRisk": "有风险的故事",
+      "retest": "需要重新测试的内容",
+      "unchanged": "该总结不会更改任何结果。依赖它之前，请对照测试运行核实。"
+    }
+  },
+  "handoff": {
+    "button": "交接包",
+    "title": "{{code}} 的交接包",
+    "intro": "一个 Markdown 文件，包含已批准的概要、背景、需求、数据项、验收标准和未决问题，供编码代理或人员作为起点。代理始终由人启动；交接包绝不会发布、合并或部署任何内容。",
+    "fromVersion": "根据已批准的版本 {{number}} 生成。不包含之后的草稿。",
+    "noApproved": "该条目还没有已批准的版本。交接包只根据已批准的内容生成。",
+    "noMode": "您在该项目中的角色不能生成交接包。由公司管理员在公司设置中选择角色。",
+    "download": "下载交接包",
+    "earlier": "已生成的交接包",
+    "none": "暂无。",
+    "modes": {
+      "export": "仅导出",
+      "prepare": "准备分支"
+    },
+    "prepare": {
+      "title": "准备分支",
+      "hint": "将交接包放到项目仓库的新分支上。不会打开拉取请求。",
+      "notReady": "项目有 GitHub 仓库后即可使用。",
+      "button": "准备该分支",
+      "done": "已在 {{repository}} 中创建分支 {{branch}}。",
+      "open": "在 GitHub 上打开"
+    },
+    "settings": {
+      "title": "代理交接",
+      "intro": "按方式设置谁可以将已批准的工作交给编码代理。此人在项目中也必须具有该角色。",
+      "exportHint": "下载已批准条目的交接包。",
+      "prepareHint": "将交接包放到项目 GitHub 仓库的新分支上。",
+      "separate": "这些是独立的权限：两种方式都不允许任何人发布、合并或部署。",
+      "saved": "交接角色已保存。"
+    }
+  },
+  "ado": {
+    "connection": {
+      "title": "Azure DevOps",
+      "intro": "连接公司的 Azure DevOps 组织，让已批准的史诗、特性和用户故事显示在团队的看板上。密钥保存在公司的密钥保管库中，不会再次显示。",
+      "status": {
+        "active": "已连接",
+        "disconnected": "已断开"
+      },
+      "lastTestOk": "上次测试通过：{{when}}",
+      "lastTestFailed": "上次测试失败：{{when}}",
+      "notTested": "尚未测试",
+      "organizationUrl": "组织地址",
+      "method": "平台的登录方式",
+      "methods": {
+        "service_principal": "Microsoft Entra 应用（推荐）",
+        "pat": "个人访问令牌"
+      },
+      "methodHints": {
+        "service_principal": "您 Microsoft Entra 租户中的应用注册，以 Basic 访问级别添加为组织用户，并有权在映射的项目中创建工作项。",
+        "pat": "仅在无法使用 Entra 应用时采用：限定于该组织、具有 Work Items（读写）权限的令牌。Microsoft 正在限制令牌的使用，请计划迁移到 Entra 应用。"
+      },
+      "entraTenantId": "目录（租户）ID",
+      "clientId": "应用程序（客户端）ID",
+      "clientSecret": "客户端密钥",
+      "token": "个人访问令牌",
+      "secretHint": "保存在密钥保管库中；不会再次显示。",
+      "secretKept": "已存储密钥。留空则保留。",
+      "save": "保存连接",
+      "test": "测试连接",
+      "testOk": "连接正常：可见 {{count}} 个项目。",
+      "disconnect": "断开连接",
+      "saved": "连接已保存。请测试以检查登录。",
+      "disconnected": "已断开。密钥已移除；项目映射予以保留。"
+    }
+  },
+  "tickets": {
+    "mapping": {
+      "title": "条目在 {{tool}} 中的位置",
+      "intro": "选择该项目已批准的史诗、特性和用户故事在 {{tool}} 中的位置，以及用哪些字段和优先级保存每个值。",
+      "notConnected": "您的公司尚未连接 {{tool}}。由公司管理员在公司设置中操作。",
+      "organization": "地址：{{url}}",
+      "current": "已映射到 {{project}}。",
+      "area": "区域",
+      "process": "流程：{{name}}。",
+      "processHints": {
+        "agile": "已填入现成的 Agile 映射：故事会成为 User Stories。",
+        "scrum": "已填入现成的 Scrum 映射：故事会成为 Product Backlog Items。",
+        "custom": "这是自定义流程：保存前请检查下方的每个类型和字段。"
+      },
+      "caption": "每个阶段的工单类型，以及每个值对应的 {{tool}} 字段",
+      "field": "值",
+      "owner": "管理方",
+      "notSynced": "不同步",
+      "ownershipNote": "每个值都由一方管理。平台绝不会更改由 {{tool}} 管理的值；如果在 {{tool}} 中修改了由平台管理的值，会作为需要批准的新版本提议返回。",
+      "save": "保存映射",
+      "remove": "移除映射",
+      "saved": "映射已保存。",
+      "problems": {
+        "TYPE_NOT_FOUND": "项目中没有该工单类型。",
+        "FIELD_NOT_FOUND": "该工单类型没有此字段：不会同步。",
+        "FIELD_REQUIRED": "同步所必需。",
+        "FIELD_TWICE": "已用于另一个值。",
+        "NOT_MAPPED": "不同步该项。",
+        "PRIORITY_NOT_FOUND": "请选择项目的一个优先级。",
+        "AREA_NOT_FOUND": "项目中没有该区域。",
+        "WRONG_LEVEL": "该类型的层级不正确：特性在史诗的下一级，故事在特性的下一级，任务在其故事的下一级，缺陷与故事同级。",
+        "FIELDS_UNFILLED": "该类型要求填写平台无法填写的字段：{{names}}。请让 {{tool}} 管理员将其设为可选或设置默认值，或选择其他类型。",
+        "BOARD_NOT_FOUND": "该看板已关闭或已不存在。请选择其他看板，或不选。"
+      },
+      "taskType": "开发计划任务对应的类型",
+      "noTasks": "不发送",
+      "taskTypeHint": "开发计划批准后，每个任务会进入看板，位于其故事之下。",
+      "bugType": "QA 缺陷对应的类型",
+      "noBugs": "不发送",
+      "bugTypeHint": "保存 QA 验证后，每个缺陷会进入看板，位于其用例的故事之下或与之关联。",
+      "noTool": "该项目还没有工具，您的公司也未连接任何工具。",
+      "currentProcess": "已映射到 {{project}}，区域 {{area}}（{{process}} 流程）。",
+      "toolProject": "{{tool}} 项目",
+      "toolField": "{{tool}} 字段",
+      "gone": "{{name}}（不在项目中）",
+      "priorities": "优先级",
+      "prioritiesHint": "平台的四个优先级分别对应 {{tool}} 的哪个优先级。",
+      "checking": "正在检查映射……",
+      "problemCount": "保存前需解决 {{count}} 个问题。已在上方标出。",
+      "noProblems": "未发现问题：可以保存。",
+      "asLabel": "其特性上的标签",
+      "noType": "请选择工单类型",
+      "inDescription": "写在描述中",
+      "repository": "仓库",
+      "board": "项目看板（可选）",
+      "noBoard": "无看板",
+      "boardHint": "如果选择看板，工单也会放到看板上。",
+      "noBoards": "您的组织没有开放的项目看板。没有看板也可以使用。",
+      "boardsUnreadable": "无法读取项目看板：缺少相应权限，或这是个人账号。没有看板也可以使用。",
+      "currentBoard": "已映射到 {{project}}，看板为 {{board}}。",
+      "public": "该仓库是公开的：互联网上的任何人都能阅读发送到那里的 Issue。除非这正是您想要的，否则请选择私有仓库。"
+    },
+    "owners": {
+      "platform": "平台"
+    },
+    "fields": {
+      "title": "标题",
+      "description": "描述",
+      "acceptance_criteria": "验收标准",
+      "priority": "优先级",
+      "business_value": "业务价值",
+      "state": "看板状态",
+      "sprint": "冲刺",
+      "assignee": "经办人",
+      "effort": "工作量",
+      "remaining_work": "剩余工作"
+    },
+    "item": {
+      "link": "{{tool}} {{id}}",
+      "sending": "正在发送到 {{tool}}……",
+      "failed": "未发送到 {{tool}}：请查看同步状态"
+    },
+    "panel": {
+      "title": "{{tool}}",
+      "boardIntro": "团队看板上的信息。这些由 {{tool}} 管理；上方的平台状态与批准有关。",
+      "state": "看板状态",
+      "sprint": "冲刺",
+      "assignee": "分配给",
+      "effort": "工作量",
+      "remaining": "剩余工作",
+      "sent": "已发送版本 {{version}}",
+      "read": "读取时间：{{when}}",
+      "missing": "在 {{tool}} 中已找不到工单 {{id}}（已删除或移动）。",
+      "notSent": "尚未进入 {{tool}}：批准后会发送过去。",
+      "linkIntro": "已经在 {{tool}} 中开始工作了？请关联现有工单，而不是新建。已批准的内容会替换其标题和描述；{{tool}} 会在历史中保留旧文本。",
+      "link": "关联",
+      "proposalTitle": "在 {{tool}} 中有修改",
+      "proposalIntro": "{{name}} 在 {{tool}} 中修改了版本 {{version}} 的已批准文本。已批准的版本没有改变。",
+      "field": "字段",
+      "approvedValue": "已批准",
+      "applyNote": "开始新版本：标题、优先级和业务价值会复制到需要批准的新草稿；请自行将文本修改复制到相应字段。或保留已批准的文本：{{tool}} 中会恢复原文。",
+      "apply": "据此开始新版本",
+      "keep": "保留已批准的文本",
+      "ownerDecides": "由条目的负责人决定如何处理。",
+      "ticketId": "工单编号或代号",
+      "toolValue": "{{tool}} 中的当前内容",
+      "asLabel": "在该项目中，史诗在 {{tool}} 中没有自己的工单：其编号是特性工单上的标签。"
+    },
+    "tasks": {
+      "intro": "该计划在 {{tool}} 看板上的任务。其状态、经办人和剩余工作由 {{tool}} 管理。",
+      "task": "任务",
+      "removed": "已移除",
+      "missing": "未找到",
+      "none": "计划批准后，任务会进入看板。",
+      "sending": "正在将任务发送到 {{tool}}……",
+      "failed": "任务未能发送。",
+      "planIntro": "开发计划 {{code}} 在 {{tool}} 看板上的任务。其状态、经办人和剩余工作由 {{tool}} 管理。",
+      "ticket": "工单"
+    },
+    "defects": {
+      "intro": "该次运行的缺陷以 Bug 的形式显示在 {{tool}} 看板上，位于各用例的故事之下。其状态和经办人由 {{tool}} 管理；在那里关闭的 Bug 视为已修复。",
+      "defect": "缺陷",
+      "fixed": "已在看板上修复",
+      "none": "每个缺陷填写标题并保存后，会作为 Bug 进入看板。",
+      "sending": "正在将缺陷发送到 {{tool}}……",
+      "failed": "缺陷未能发送。"
+    }
+  },
+  "sync": {
+    "link": "同步状态",
+    "title": "与项目工具和 GitHub 同步",
+    "back": "返回项目工具",
+    "intro": "向项目工具或 GitHub 的每次发送，以及从项目工具的每次读取，都在后台运行；服务繁忙或无法连接时会自动重试。需要您处理的事项会列在这里。",
+    "filter": "显示",
+    "all": "全部",
+    "none": "没有可显示的内容。",
+    "refresh": "刷新",
+    "counts": "{{failed}} 个失败，{{waiting}} 个等待中，{{done}} 个完成",
+    "status": {
+      "queued": "等待中",
+      "running": "运行中",
+      "succeeded": "完成",
+      "failed": "失败",
+      "resolved": "已手动解决"
+    },
+    "kind": {
+      "push_item": "发送到 {{tool}}",
+      "pull_changes": "从 {{tool}} 读取",
+      "link_item": "关联到工单",
+      "publish_github": "发布到 GitHub",
+      "publish_prompts": "将 AI 指令发布到 GitHub",
+      "scan_code": "在 GitHub 上查找代码",
+      "push_tasks": "将开发计划任务发送到 {{tool}}",
+      "push_defects": "将 QA 缺陷发送到 {{tool}}",
+      "tag_release": "在 {{tool}} 中为已发行的条目添加标签"
+    },
+    "whole": "整个项目",
+    "attempts": "第 {{n}} 次尝试，共 {{max}} 次",
+    "nextTry": "下次尝试：{{when}}",
+    "startedBy": "由 {{name}} 发起",
+    "what": "出了什么问题",
+    "fix": "如何解决",
+    "retry": "重试",
+    "markFixed": "标记为已解决",
+    "note": "您做了什么",
+    "notePlaceholder": "例如：手动创建了工单 1234",
+    "save": "保存",
+    "cancel": "取消",
+    "resolvedBy": "由 {{name}} 解决：{{note}}",
+    "retried": "已重新排队。",
+    "resolved": "已标记为已解决。",
+    "code": {
+      "NOT_CONNECTED": "公司未连接 {{tool}}。",
+      "SECRET_MISSING": "缺少 {{tool}} 的密钥。",
+      "SECRET_STORE_NOT_CONFIGURED": "尚未设置密钥存储。",
+      "NOT_MAPPED": "该项目未映射到其工具中的项目。",
+      "MAPPING_INVALID": "映射与 {{tool}} 不再一致。",
+      "NO_HANDLER": "这种同步暂不可用。",
+      "INTERNAL": "平台出了问题。",
+      "other": "同步失败。",
+      "PARENT_NOT_SENT": "其上级条目尚未进入 {{tool}}。",
+      "NO_ITEM": "该条目不再发送到 {{tool}}。",
+      "GITHUB_SIGN_IN_FAILED": "GitHub 不接受平台的应用。",
+      "GITHUB_NO_ACCESS": "GitHub 应用不能写入该仓库或分支。",
+      "GITHUB_NOT_FOUND": "GitHub 找不到该仓库、分支或 Issue。",
+      "GITHUB_UNREACHABLE": "无法连接 GitHub。",
+      "GITHUB_ERROR": "GitHub 繁忙或出现问题。",
+      "GITHUB_REJECTED": "GitHub 拒绝了该更改。",
+      "GITHUB_NOT_CONNECTED": "公司未连接 GitHub。",
+      "GITHUB_NOT_CONFIGURED": "该平台未设置 GitHub 应用。",
+      "GITHUB_NOT_MAPPED": "该项目没有 GitHub 仓库。",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "项目的仓库已不在公司选定的仓库之中。",
+      "TASKS_NOT_MAPPED": "该项目不发送开发计划任务。",
+      "BUGS_NOT_MAPPED": "该项目不发送 QA 缺陷。",
+      "TOOL_SIGN_IN_FAILED": "{{tool}} 不接受平台的登录。",
+      "TOOL_NO_ACCESS": "平台的账号不能在 {{tool}} 中执行此操作。",
+      "TOOL_NOT_FOUND": "{{tool}} 找不到该项目或工单。",
+      "TOOL_UNREACHABLE": "无法连接 {{tool}}。",
+      "TOOL_ERROR": "{{tool}} 繁忙或出现问题。",
+      "TOOL_REJECTED": "{{tool}} 拒绝了该更改。",
+      "JIRA_APPROVAL_NEEDED": "{{tool}} 需要公司管理员重新授权。",
+      "JIRA_CHOOSE_SITE": "尚未选择 {{tool}} 站点。"
+    },
+    "steps": {
+      "ADO_NO_ACCESS": "请在 Azure DevOps 中授予平台账号该项目的 Contributor 角色（或该区域的“Edit work items”权限），然后点击“重试”。",
+      "NOT_CONNECTED": "请让公司管理员在公司设置中连接 {{tool}}，然后点击“重试”。",
+      "SECRET_MISSING": "请让公司管理员在公司设置的 {{tool}} 部分重新输入密钥，然后点击“重试”。",
+      "SECRET_STORE_NOT_CONFIGURED": "请让平台团队设置密钥保管库，然后点击“重试”。",
+      "NOT_MAPPED": "请在“项目工具”页面指定该项目条目的位置，然后点击“重试”。",
+      "MAPPING_INVALID": "请在“项目工具”页面打开条目的位置设置，修正标出的问题并保存，然后点击“重试”。",
+      "NO_HANDLER": "目前无需处理：请标记为已解决。",
+      "INTERNAL": "请点击“重试”。如果再次失败，请将发生时间告知平台团队。",
+      "other": "请点击“重试”。如果再次失败，请在 {{tool}} 中手动更改，并标记为已解决。",
+      "PARENT_NOT_SENT": "请查看下方上级条目的同步并先解决，然后在此点击“重试”。",
+      "NO_ITEM": "无需处理：请标记为已解决。",
+      "GITHUB_SIGN_IN_FAILED": "请让平台团队检查 GitHub 应用的设置，然后点击“重试”。",
+      "GITHUB_NO_ACCESS": "请让 GitHub 管理员接受平台应用对该仓库请求的权限，然后点击“重试”。",
+      "GITHUB_NOT_FOUND": "如果 Issue 已删除或移动，请在条目页面将其关联到其他 Issue。否则，请在项目的 GitHub 页面检查仓库和分支：可能已重命名或删除。解决后点击“重试”。",
+      "GITHUB_UNREACHABLE": "系统会自动重试。如果持续失败，请查看 GitHub 的状态页面，然后点击“重试”。",
+      "GITHUB_ERROR": "系统会自动重试。如果持续失败，请稍后点击“重试”。",
+      "GITHUB_REJECTED": "请阅读提示信息。对于文档，原因往往是分支受保护：请在 GitHub 上允许平台的应用写入该分支，或通过拉取请求发布。对于 Issue，请在映射页面检查项目的 Issue 类型。然后点击“重试”。",
+      "GITHUB_NOT_CONNECTED": "请让公司管理员在公司设置中连接 GitHub，然后点击“重试”。",
+      "GITHUB_NOT_CONFIGURED": "请让平台团队设置 GitHub 应用，然后点击“重试”。",
+      "GITHUB_NOT_MAPPED": "请在项目的 GitHub 页面选择仓库，然后点击“重试”。",
+      "GITHUB_REPOSITORY_NOT_ALLOWED": "请让公司管理员在公司设置中重新选择该仓库，或在项目的 GitHub 页面选择其他仓库，然后点击“重试”。",
+      "TASKS_NOT_MAPPED": "请在“项目工具”页面打开条目的位置设置，为开发计划任务选择工单类型，然后点击“重试”。",
+      "TOOL_SIGN_IN_FAILED": "请让公司管理员在公司设置的 {{tool}} 部分更新登录信息，然后点击“测试”和“重试”。",
+      "TOOL_NOT_FOUND": "请检查条目在 {{tool}} 中的位置：项目可能已重命名，或工单已删除。解决后点击“重试”。",
+      "TOOL_UNREACHABLE": "系统会自动重试。如果持续失败，请检查 {{tool}} 是否正常，然后点击“重试”。",
+      "TOOL_ERROR": "系统会自动重试。如果持续失败，请稍后点击“重试”。",
+      "TOOL_REJECTED": "请阅读提示信息：通常是必填字段，或 {{tool}} 不允许的值。请修正映射或条目后点击“重试”，或在 {{tool}} 中手动更改并标记为已解决。",
+      "TOOL_NO_ACCESS": "请在 {{tool}} 中允许平台账号在该项目中创建和编辑工单，然后点击“重试”。",
+      "BUGS_NOT_MAPPED": "请在“项目工具”页面打开条目的位置设置，为 QA 缺陷选择工单类型，然后点击“重试”。",
+      "JIRA_APPROVAL_NEEDED": "请让公司管理员在公司设置中重新授权 {{tool}}。之后会自动发送。",
+      "JIRA_CHOOSE_SITE": "请让公司管理员在公司设置中选择 {{tool}} 站点。之后会自动发送。"
+    },
+    "jobs": "同步历史",
+    "backfill": {
+      "title": "发送映射之前批准的条目",
+      "intro": "该项目映射之前批准的史诗、特性和故事尚未发送到其工具。请预览将发送的内容：已存在且为最新的条目不受影响，因此运行两次也不会重复创建。",
+      "preview": "预览",
+      "summary": "在 {{project}} 中：创建 {{create}} 个，更新 {{update}} 个，{{upToDate}} 个已是最新，{{waiting}} 个已在等待。",
+      "item": "条目",
+      "version": "已批准的版本",
+      "action": "将会发生什么",
+      "send": "发送 {{count}} 个条目",
+      "queued": "已排队。将在后台发送，史诗优先。",
+      "actions": {
+        "create": "将创建",
+        "update": "将更新",
+        "up_to_date": "已是最新",
+        "waiting": "已在等待"
+      }
+    },
+    "toolChanged": "项目更换了工具"
+  },
+  "github": {
+    "connection": {
+      "title": "GitHub",
+      "intro": "请将平台的 GitHub 应用安装到您的组织，以便将已批准的文档发布到您的仓库。在 GitHub 上只授予应用所需的仓库；在此选择平台可以使用其中哪些。",
+      "notConfigured": "该平台尚未设置 GitHub 应用。请咨询平台团队。",
+      "status": {
+        "active": "已连接",
+        "disconnected": "已断开"
+      },
+      "account": "组织：{{account}}",
+      "selection": {
+        "all": "应用可以访问该组织的所有仓库。建议在 GitHub 上加以限制。",
+        "selected": "应用只能访问在 GitHub 上选定的仓库。"
+      },
+      "lastTestOk": "上次测试通过：{{when}}",
+      "lastTestFailed": "上次测试失败：{{when}}",
+      "notTested": "尚未测试",
+      "install": "在 GitHub 上安装",
+      "reinstall": "重新安装或更换组织",
+      "manage": "在 GitHub 上管理应用",
+      "repositories": "平台可以使用的仓库",
+      "repositoriesHint": "项目管理员只能看到这些仓库。其他仓库对平台不可见。",
+      "noRepositories": "应用还不能访问任何仓库。请在 GitHub 上添加，然后重新加载。",
+      "missing": "之前选择但已无法访问：{{names}}",
+      "private": "私有",
+      "saveRepositories": "保存仓库",
+      "repositoriesSaved": "仓库已保存。",
+      "test": "测试连接",
+      "testOk": "连接正常：可见 {{visible}} 个仓库，已选 {{chosen}} 个。",
+      "disconnect": "断开连接",
+      "disconnected": "已断开。项目文件夹予以保留。如需从组织中移除应用，请使用“在 GitHub 上管理应用”。",
+      "installing": "正在完成 GitHub 安装……",
+      "installed": "GitHub 已连接。现在请选择平台可以使用的仓库。",
+      "requested": "安装请求已发送给组织的所有者审批。获得批准后请返回此处。",
+      "back": "返回设置",
+      "method": "已批准的文件如何进入仓库",
+      "methods": {
+        "pull_request": "通过拉取请求（推荐）",
+        "direct": "直接提交到项目的分支"
+      },
+      "methodHints": {
+        "pull_request": "每个已批准的版本会打开或更新一个拉取请求；由人来合并，因此仓库的规则和评审依然适用。",
+        "direct": "每个已批准的版本会直接提交到项目的分支。仅在该分支允许应用推送时使用。"
+      },
+      "methodSaved": "发布方式已保存。"
+    },
+    "issues": {
+      "title": "GitHub Issues",
+      "intro": "将 GitHub 用作团队规划工作的工具：已批准的史诗、特性和用户故事会成为上方所选仓库中的 Issue。这与发布文档是分开的。",
+      "connectFirst": "请先在上方的部分连接 GitHub。",
+      "on": "开启",
+      "off": "关闭",
+      "withBoards": "Issue 和项目看板已授权",
+      "withoutBoards": "Issue 已授权，项目看板不可用",
+      "takenBack": "GitHub 表示 Issue 权限已不再获得授权。没有任何内容丢失：请重新接受，然后检查。",
+      "how": "如何开启",
+      "step1": "在 GitHub 上，由组织的所有者接受新权限：Issues，以及用于看板的 Projects。GitHub 会通知所有者，并在应用页面显示该请求。",
+      "step2": "返回此处并检查。",
+      "nothingElse": "在接受之前，文档发布和代码关联照常运行。看板只能用于组织，不能用于个人账号。",
+      "open": "在 GitHub 上打开应用",
+      "turnOn": "检查并开启",
+      "check": "检查权限",
+      "turnOff": "关闭功能",
+      "turnedOn": "GitHub Issues 已开启。现在每个项目都可以将其选为工具。",
+      "checked": "权限已齐备。",
+      "turnedOff": "GitHub Issues 已关闭。项目的设置予以保留。",
+      "notApproved": "GitHub 上尚未批准 Issue 权限。请让组织的所有者接受，然后再次检查。"
+    },
+    "mapping": {
+      "link": "GitHub 仓库",
+      "back": "返回项目",
+      "title": "GitHub 仓库",
+      "intro": "选择该项目已批准文档的发布位置：一个仓库和一个文件夹，每个阶段一个子文件夹。",
+      "notConnected": "GitHub 尚未连接。由公司管理员在设置中连接。",
+      "noRepositories": "还没有可用的仓库。由公司管理员在设置中选择。",
+      "current": "文档发布到 {{repository}}，分支 {{branch}}，文件夹 {{folder}}。",
+      "open": "在 GitHub 上打开",
+      "repository": "仓库",
+      "branch": "分支",
+      "branchHint": "留空：仓库的默认分支。",
+      "folder": "文件夹",
+      "folderHint": "留空：{{folder}}",
+      "stages": "阶段文件夹",
+      "save": "保存",
+      "saved": "已保存。",
+      "remove": "移除",
+      "publishPrompts": "同时发布 AI 指令",
+      "publishPromptsHint": "平台的主提示词会放入项目文件夹（ai-prompts），由其生成的编码工具文件会放入 .github，供 GitHub Copilot 读取。",
+      "publishing": "发布",
+      "publishingIntro": "每个已批准的版本会在批准时发布。在项目有仓库之前批准的条目可以现在发布。",
+      "publishAll": "发布已批准的条目",
+      "publishAllDone": "{{queued}} 个条目已排队等待发布；{{upToDate}} 个已是最新。",
+      "publishPromptsNow": "立即发布 AI 指令",
+      "promptsQueued": "AI 指令已排队等待发布。",
+      "promptsPublishedAt": "AI 指令上次发布时间：{{when}}。",
+      "syncStatus": "同步状态"
+    },
+    "item": {
+      "title": "GitHub",
+      "published": "已批准的版本 {{version}} 已发布为 {{path}}。",
+      "openFile": "打开文件",
+      "pull": {
+        "open": "正在拉取请求 #{{number}} 中等待合并。",
+        "merged": "已通过拉取请求 #{{number}} 合并。",
+        "closed": "拉取请求 #{{number}} 已关闭但未合并。"
+      },
+      "openPull": "打开拉取请求",
+      "direct": "已直接提交到项目的分支。",
+      "when": "发布时间：{{when}}。",
+      "notApproved": "版本批准后会发布到 {{repository}}。草稿绝不会发布。",
+      "notYet": "尚未发布到 {{repository}}。",
+      "failed": "发布失败。",
+      "askAdmin": "项目管理员可以重试。",
+      "retrying": "系统会自动重试发布。",
+      "queued": "正在发布……",
+      "release": "发行版草稿 {{tag}} 正在 GitHub 上等待有人发布。",
+      "openRelease": "打开发行版草稿"
+    },
+    "code": {
+      "title": "代码仓库",
+      "intro": "平台每隔几分钟会在 {{repository}} 和您在此勾选的仓库中查找名称包含条目编号的分支和拉取请求。",
+      "legend": "包含该项目代码的仓库",
+      "save": "保存代码仓库",
+      "saved": "代码仓库已保存。平台正在查找代码。",
+      "scanned": "已在 GitHub 上查找：新增 {{linked}} 个关联，{{updated}} 个有变化。"
+    }
+  },
+  "code": {
+    "title": "代码",
+    "intro": "名称或标题中包含 {{code}} 的分支和拉取请求会关联到这里，来自 {{repositories}}。",
+    "pulls": "拉取请求",
+    "branches": "分支",
+    "state": {
+      "open": "未关闭",
+      "merged": "已合并",
+      "closed": "已关闭",
+      "active": "有效",
+      "deleted": "已删除"
+    },
+    "source": {
+      "auto": "通过编号找到",
+      "manual": "手动关联",
+      "issue": "已关联到其 GitHub Issue"
+    },
+    "since": "自 {{when}} 起",
+    "none": "还没有关联代码。请将条目编号写入分支名称或拉取请求标题，例如 feature/{{code}}-sign-up。",
+    "scan": "立即在 GitHub 上查找",
+    "scannedAt": "上次查找：{{when}}",
+    "found": "找到新的代码关联。",
+    "nothingNew": "没有找到新内容。",
+    "linkIntro": "或粘贴拉取请求或分支的地址：",
+    "url": "拉取请求或分支的地址",
+    "link": "关联",
+    "remove": "移除",
+    "removeLabel": "移除与 {{name}} 的关联",
+    "ci": {
+      "passed": "CI 通过",
+      "failed": "CI 失败",
+      "running": "CI 运行中",
+      "none": "没有 CI 检查",
+      "unknown": "尚未读取 CI"
+    }
+  },
+  "tools": {
+    "title": "项目工具",
+    "intro": "已批准的条目会进入团队所用的工具。请在此连接工具；之后每个项目选择一个已连接的工具。",
+    "names": {
+      "azure_devops": "Azure DevOps",
+      "jira": "Jira Cloud",
+      "github_issues": "GitHub Issues",
+      "none": "项目工具",
+      "github": "GitHub"
+    },
+    "states": {
+      "connected": "已连接",
+      "needs_attention": "需要处理",
+      "not_connected": "未连接"
+    },
+    "notAvailable": "暂不可用",
+    "connect": "连接 {{tool}}",
+    "manage": "管理 {{tool}}",
+    "project": {
+      "link": "项目工具",
+      "back": "返回项目",
+      "backToTool": "返回项目工具",
+      "title": "项目工具",
+      "intro": "选择该项目已批准的条目发送到哪里。每个项目只发送到一个工具。",
+      "choices": "该项目的工具",
+      "none": "无：已批准的条目留在平台中",
+      "notConnected": "您的公司尚未连接该工具。由公司管理员在公司设置中操作。",
+      "needsAttention": "该连接有问题。公司管理员可以在公司设置中测试。",
+      "noTools": "您的公司尚未连接项目工具。由公司管理员在公司设置中操作。",
+      "tickets": "那里的工单：{{count}} 个",
+      "save": "保存",
+      "saved": "项目工具已保存。",
+      "setup": "设置 {{tool}}",
+      "needsSetup": "目前不会发送任何内容：请指定条目在 {{tool}} 中的位置。",
+      "manage": "更改条目在 {{tool}} 中的位置",
+      "sync": "同步状态",
+      "confirmTitle": "停止发送到 {{tool}}？",
+      "confirm": "该项目在 {{tool}} 中有 {{count}} 个工单。它们会留在那里，其链接在此仍然可见。平台将不再更新它们或读取其进度，等待中的发送会停止。",
+      "confirmYes": "更改工具",
+      "confirmNo": "保留 {{tool}}"
+    }
+  },
+  "jira": {
+    "connection": {
+      "title": "Jira Cloud",
+      "intro": "连接公司的 Jira Cloud 站点，让已批准的条目进入团队所用的项目。您在 Atlassian 自己的页面上授权平台的应用：此处不会输入密码或令牌。",
+      "account": "平台在 Jira 中以授权人的权限操作。请使用专门为此创建、并能在要映射的项目中创建事务的账号。",
+      "notConfigured": "该平台尚未设置 Jira 应用。请咨询平台团队。",
+      "status": {
+        "active": "已连接",
+        "disconnected": "已断开",
+        "attention": "需要处理"
+      },
+      "site": "站点：{{name}}（{{url}}）",
+      "approvalNeeded": "Jira 不再接受您公司的授权。请重新授权该连接：等待发送的内容会保留，之后自动发送。",
+      "chooseSite": "您的授权包含多个 Jira 站点。请选择团队所用的站点。",
+      "siteLabel": "Jira 站点",
+      "saveSite": "使用该站点",
+      "siteSaved": "Jira 站点已保存。",
+      "connect": "连接 Jira",
+      "approveAgain": "重新授权",
+      "finishing": "正在完成连接……",
+      "connected": "Jira 已连接。项目管理员现在可以将项目映射到 Jira 项目。",
+      "lastTestOk": "上次测试通过：{{when}}",
+      "lastTestFailed": "上次测试失败：{{when}}",
+      "test": "测试连接",
+      "testOk": "连接正常：可见 {{count}} 个项目。",
+      "disconnect": "断开连接",
+      "disconnected": "已断开。密钥已移除；项目映射和关联予以保留。如需同时撤销授权，请在授权的 Atlassian 账号的已连接应用中移除该应用。",
+      "usage": "对 Jira 的调用：本小时 {{hour}} 次（占 Jira 每小时限额 {{points}} 点），过去 24 小时 {{day}} 次。",
+      "usageRefused": "过去 24 小时内 Jira 要求平台等待的次数：{{count}}。之后会自动发送。"
+    }
+  }
+}
