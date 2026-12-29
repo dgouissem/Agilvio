@@ -17,7 +17,7 @@ The repository is one npm workspace with two applications:
 ```mermaid
 flowchart LR
   B[Browser<br/>Angular app] -->|1 sign in, OpenID Connect + PKCE| K[Keycloak 26.8<br/>realm delivery-platform]
-  B -->|2 REST + access token| A[API<br/>NestJS on Node 22]
+  B -->|2 REST + access token| A[API<br/>NestJS on Node 24]
   B -->|3 download with a 5-minute link| S[(Azure Blob Storage)]
   A -->|checks tokens with the realm keys;<br/>invites people| K
   A -->|role dp_api, row-level security| P[(PostgreSQL 16)]
@@ -35,7 +35,7 @@ Three public addresses are needed: one for the web app, one for the API and one 
 
 | Part | Technology | Version | Where it is set |
 |---|---|---|---|
-| Runtime | Node.js | 22 (`>=22`) | `.nvmrc`, `package.json` `engines` |
+| Runtime | Node.js | 24 (`>=24.15`) | `.nvmrc`, `package.json` `engines` |
 | Language | TypeScript | 6.0 | both `package.json` files |
 | Web | Angular, Angular Material, Transloco, angular-oauth2-oidc | 22.3, 8.4, 22.0 | `apps/web/package.json` |
 | API | NestJS (Express) | 12.7 | `apps/api/package.json` |
@@ -48,7 +48,7 @@ Three public addresses are needed: one for the web app, one for the API and one 
 
 No C or C++ compiler is needed: every package that has native code ships ready-made files for Windows and Linux x64.
 
-> **Plan ahead.** Node.js 22 stops getting security fixes on 30 April 2027. Test the move to Node 24 (supported until April 2028) before then.
+> **Plan ahead.** Node.js 24 gets security fixes until April 2028. Test the move to Node 26 before then.
 
 ## Database and company isolation
 

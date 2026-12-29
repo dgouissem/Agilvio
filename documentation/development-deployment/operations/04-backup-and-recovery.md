@@ -126,10 +126,35 @@ For the deletion, which **can't be undone**, replace the last line, and check th
 
 Give the export to the company in an encrypted way, then delete it from the server.
 
-**On Azure there is a gap to close before a company asks.** A job's files disappear when it ends, so `run-tool.sh` can't deliver an export. Its identity also can't read the attachments. Two ways, neither built yet:
+**On Azure**, a separate job does it, with its own identity. No other part of the platform can read all of this. From your computer, with the settings of the [Azure guide](../deployment/01-azure-deployment.md#2-prepare):
 
-- a small virtual machine in the virtual network, only for the time of the export, with a managed identity that may read the storage account and the owner's database address;
-- better: a job with an Azure Files share, added to `jobs.bicep`.
+```bash
+export JOB=dp-company-data
+infra/azure/run-tool.sh npm run company:export -w apps/api -- --company <SLUG> --out /tmp/export --upload
+# dp-company-data-xxxxxxx: Succeeded
+```
+
+A job's own files disappear when it ends, so `--upload` copies the export to the private container `company-exports` of the storage account. Fetch it from there. The second command gives you rights on that container only, and works after a few minutes:
+
+```bash
+ST="$(az deployment group show -g "$RG" -n platform --query properties.outputs.storageAccountName.value -o tsv)"
+az role assignment create --role "Storage Blob Data Contributor" --assignee "$(az ad signed-in-user show --query id -o tsv)" \
+  --scope "$(az storage account show -g "$RG" -n "$ST" --query id -o tsv)/blobServices/default/containers/company-exports" -o none
+mkdir -p -m 700 export
+az storage blob download-batch --account-name "$ST" -s company-exports --pattern '<SLUG>-export-*' -d export --auth-mode login
+az storage blob delete-batch --account-name "$ST" -s company-exports --pattern '<SLUG>-export-*' --auth-mode login
+```
+
+What you don't delete is deleted by itself after 7 days, and can be brought back for 14 more. The export passes through the job's 4 GB of memory: for a company with more than about 2 GB of attachments, give the job more in `apps.bicep`.
+
+For the deletion, which **can't be undone**, check the slug twice:
+
+```bash
+infra/azure/run-tool.sh npm run company:erase -w apps/api -- --company <SLUG> --confirm <SLUG> --backup-retention-days 35 --upload
+unset JOB
+```
+
+The receipt is in the same container, under `<SLUG>-erasure-...`, and in the job's log. If the job says `Failed`, read the log first: the company's rows may already be gone, and the log says what is left to do by hand.
 
 ## Practise
 

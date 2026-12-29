@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24 }
       - uses: azure/login@8c334a195cbb38e46038007b304988d888bf676a
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}

@@ -122,7 +122,7 @@ Step-by-step guides for Windows, Linux, Docker, Azure and OVHcloud are in
 [documentation/development-deployment](documentation/development-deployment/README.md).
 In short:
 
-Needs Node 22 and Docker.
+Needs Node 24 (24.15 or later) and Docker.
 
 ```bash
 docker compose -f infra/docker-compose.yml up -d   # PostgreSQL 16, Keycloak 26, Mailpit

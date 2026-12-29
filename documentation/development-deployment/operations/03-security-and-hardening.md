@@ -96,7 +96,7 @@ Between the change in the database and the restart, new connections fail. Do it 
 | Each month | Build and deploy again, for updated base images; read [Keycloak's](https://www.keycloak.org/security) and [Node's](https://nodejs.org/en/blog/vulnerability) security news; remove accounts nobody uses |
 | Each quarter | Practise a restore; look at who has which rights |
 | Each year | Change the secrets; an outside security test; review this page |
-| By 30 April 2027 | **Move from Node 22 to 24.** Node 22 gets no security fixes after that date |
+| By April 2028 | Move from Node 24 to the next long-term version: Node 24 gets no security fixes after that |
 
 **Keycloak updates:** change the version in `keycloak.Dockerfile` and in the Compose files, read the [upgrade guide](https://www.keycloak.org/docs/latest/upgrading/), try it on staging with a backup. The database is changed at the first start, so going back needs that backup.
 

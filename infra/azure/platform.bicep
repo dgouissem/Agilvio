@@ -25,6 +25,7 @@ var roles = {
   secretsUser: '4633458b-17de-408a-b874-0445c86b69e6'
   secretsOfficer: 'b86a8fe4-44ce-4948-aee5-eccb2c155cd7'
   blobDataOwner: 'b7e6dc6d-f1e8-4753-8033-0f276bb0955b'
+  blobDataContributor: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 }
 
 // ---------------------------------------------------------------- network
@@ -122,7 +123,7 @@ resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
 }
 
 // ---------------------------------------------------------------- identities: one per job to do
-var identityNames = ['api', 'keycloak', 'web', 'ops']
+var identityNames = ['api', 'keycloak', 'web', 'ops', 'data']
 resource identities 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = [for name in identityNames: {
   name: 'id-dp-${short}-${name}'
   location: location
@@ -201,6 +202,24 @@ resource storage 'Microsoft.Storage/storageAccounts@2024-01-01' = {
       deleteRetentionPolicy: { enabled: true, days: 14 }
       containerDeleteRetentionPolicy: { enabled: true, days: 14 }
     }
+    // Company exports and erasure receipts wait here for the operator.
+    resource exports 'containers' = { name: 'company-exports' }
+  }
+  // An export holds everything a company has: it does not stay longer than a week.
+  resource cleaning 'managementPolicies' = {
+    name: 'default'
+    properties: {
+      policy: {
+        rules: [{
+          name: 'delete-company-exports'
+          type: 'Lifecycle'
+          definition: {
+            filters: { blobTypes: ['blockBlob'], prefixMatch: ['company-exports/'] }
+            actions: { baseBlob: { delete: { daysAfterModificationGreaterThan: 7 } } }
+          }
+        }]
+      }
+    }
   }
 }
 // The API opens a file only after Defender has tagged it "No threats found".
@@ -221,6 +240,26 @@ resource apiUsesBlobs 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
     principalId: identities[0].properties.principalId
     principalType: 'ServicePrincipal'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.blobDataOwner)
+  }
+}
+
+// The company export and erasure job: files of every company, and their secrets.
+resource dataUsesBlobs 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storage.id, 'data', roles.blobDataContributor)
+  scope: storage
+  properties: {
+    principalId: identities[4].properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.blobDataContributor)
+  }
+}
+resource dataRemovesTenantSecrets 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(tenantsVault.id, 'data', roles.secretsOfficer)
+  scope: tenantsVault
+  properties: {
+    principalId: identities[4].properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.secretsOfficer)
   }
 }
 

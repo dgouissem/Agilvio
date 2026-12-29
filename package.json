@@ -8,7 +8,7 @@
     "apps/web"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=24.15"
   },
   "scripts": {
     "db:migrate": "npm run db:migrate -w apps/api",

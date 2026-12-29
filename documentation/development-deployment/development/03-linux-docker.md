@@ -63,7 +63,7 @@ If port 5432 is taken by a PostgreSQL on your machine: `sudo systemctl stop post
 
 ## 3. Option A: services in containers, Node on the machine
 
-**Install Node 22** (nvm reads the version from `.nvmrc`), then the packages:
+**Install Node 24** (nvm reads the version from `.nvmrc`), then the packages:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh -o /tmp/nvm-install.sh

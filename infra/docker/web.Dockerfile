@@ -3,7 +3,7 @@
 #   docker build -f infra/docker/web.Dockerfile \
 #     --build-arg API_ORIGIN=https://api.example.com \
 #     --build-arg AUTH_ORIGIN=https://auth.example.com -t dp-web:local .
-FROM node:22-bookworm-slim AS build
+FROM node:24-bookworm-slim AS build
 ARG API_ORIGIN
 ARG AUTH_ORIGIN
 WORKDIR /app

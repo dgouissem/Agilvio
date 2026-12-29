@@ -40,14 +40,14 @@ sudo apt install -y postgresql-16
 systemctl is-active postgresql     # active
 ```
 
-Node.js 22 for your user, with nvm, which reads the version from the repository's `.nvmrc`:
+Node.js 24 for your user, with nvm, which reads the version from the repository's `.nvmrc`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh -o /tmp/nvm-install.sh
 less /tmp/nvm-install.sh           # read it before running it
 bash /tmp/nvm-install.sh
 exec bash                          # reload the shell settings (~/.bashrc)
-nvm install 22 && nvm alias default 22
+nvm install 24 && nvm alias default 24
 ```
 
 Mailpit, a single program, in your own folder:
@@ -63,8 +63,8 @@ Check:
 
 ```bash
 git --version        # 2.43 or later
-node --version       # v22.x
-npm --version        # 10.x
+node --version       # v24.15 or later
+npm --version        # 11.x
 java -version        # openjdk version "21...."
 psql --version       # psql (PostgreSQL) 16.x
 mailpit version      # v1.35.1
@@ -90,7 +90,7 @@ ssh -T git@github.com                       # "Hi <user>! You've successfully au
 mkdir -p ~/dev && cd ~/dev
 git clone git@github.com:dgouissem/agilvio.git
 cd agilvio
-nvm use                                     # Now using node v22.x
+nvm use                                     # Now using node v24.x
 npm ci
 ```
 

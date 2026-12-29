@@ -74,7 +74,7 @@ So this guide creates a small Azure part, in Paris too. **An installation on OVH
 | An SMTP provider | Server, user, password, verified sender. Port 587 with STARTTLS. OVHcloud blocks port 25 on some offers |
 | Your public address | For SSH: `curl -4 https://ifconfig.me`. A fixed address or a company VPN is best |
 
-**On your computer** (Linux, or WSL on Windows): Git, Node 22, OpenSSH, Azure CLI, and Terraform 1.9 or later:
+**On your computer** (Linux, or WSL on Windows): Git, Node 24, OpenSSH, Azure CLI, and Terraform 1.9 or later:
 
 ```bash
 curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg

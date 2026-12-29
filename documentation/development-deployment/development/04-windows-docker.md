@@ -24,7 +24,7 @@ flowchart LR
   subgraph wsl[WSL 2]
     subgraph u[Ubuntu 24.04]
       R[~/dev/agilvio]
-      N[Node 22]
+      N[Node 24]
     end
     E[Docker engine]
   end
