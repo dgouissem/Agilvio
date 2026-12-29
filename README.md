@@ -116,13 +116,13 @@ Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and require
 | F20.2 Send to GitHub Issues and read back | US-2003 approved Epics, Features and User Stories become issues linked as sub-issues, with the organisation's issue types or labels, and a lost answer never makes a second one; US-2004 plan tasks and QA defects appear under their story's issue; US-2005 new issues go on the project board and their status comes back, and it works without a board; US-2006 state and assignee are shown, and an edit made on GitHub waits for the owner; US-2007 pull requests linked to a story's issue show in its Code panel (`docs/github.md`) | Done |
 | F22.1 Checks and help | US-2201 the help page has a guide for each project tool, in English and French, linked from the mapping page; US-2202 `docs/security-review-release5.md`, with a warning for public repositories and cross-company tests (`test/release5-readiness.spec.ts`); US-2203 the steps to try the three tools on real test accounts are in `docs/try-the-project-tools.md`, **not run yet: the accounts are missing**; US-2204 company export and deletion include the new connections, and deletion removes the Jira keys and names any step that failed (`docs/company-data.md`) | Done, except US-2203 |
 
+The proposal for AI agents and open-weight language models is in
+[documentation/ai-agents](documentation/ai-agents/README.md).
+
 ## Run it locally
 
 Step-by-step guides for Windows, Linux, Docker, Azure and OVHcloud are in
 [documentation/development-deployment](documentation/development-deployment/README.md).
-
-The proposal for AI agents and open-weight language models is in
-[documentation/ai-agents](documentation/ai-agents/README.md).
 In short:
 
 Needs Node 24 (24.15 or later) and Docker.
