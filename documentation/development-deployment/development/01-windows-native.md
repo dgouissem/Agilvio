@@ -2,7 +2,7 @@
 
 Everything runs as ordinary Windows programs. Allow 45 to 60 minutes.
 
-> **How this guide was checked.** The Node, database, Keycloak, Azurite and Mailpit steps were run on Linux with the same versions. The Windows-only parts (winget, PowerShell, services, the hosts file) follow the official documentation but have not been run on a Windows machine yet. Please report what differs.
+> **How this guide was checked.** On 29 December 2026, on a Windows machine of GitHub Actions: `npm ci`, the database steps, migrations and test data, the API with `.env`, and the API and web tests. Not run on Windows: winget, Keycloak, Azurite, Mailpit, the hosts file, sign-in and debugging. They follow the official documentation, and the same versions work on Linux. Please report what differs.
 >
 > If you may use Docker Desktop, [Windows with Docker](04-windows-docker.md) is quicker and has fewer surprises.
 
@@ -89,7 +89,6 @@ code --install-extension esbenp.prettier-vscode
 Use a short path outside OneDrive, because OneDrive locks files while it syncs them:
 
 ```powershell
-git config --global core.autocrlf input   # keep Linux line endings, so scripts also work in containers
 git config --global core.longpaths true
 New-Item -ItemType Directory -Force C:\dev | Out-Null
 Set-Location C:\dev
@@ -97,6 +96,8 @@ git clone https://github.com/dgouissem/agilvio.git
 Set-Location agilvio
 npm.cmd ci
 ```
+
+The repository keeps Linux line endings on Windows too (`.gitattributes`), because containers and some tests need them.
 
 `npm ci` installs exactly the versions in `package-lock.json`, then creates the Prisma client. Expected: `added ... packages`, no line that starts with `npm error`.
 
@@ -174,33 +175,13 @@ Expected: `Azurite Blob service is successfully listening at http://127.0.0.1:10
 
 ## 7. Settings
 
-Create `apps/api/.env` with this content:
+Copy the example file:
 
-```ini
-# Local development. Never commit this file (it is in .gitignore).
-DATABASE_URL=postgresql://dp_api:dp_api@localhost:5432/delivery_platform
-MIGRATION_DATABASE_URL=postgresql://dp_owner:dp_owner@localhost:5432/delivery_platform
-OIDC_ISSUER=http://localhost:8080/realms/delivery-platform
-WEB_ORIGIN=http://localhost:4200
-API_PUBLIC_URL=http://localhost:3000
-KEYCLOAK_ADMIN_CLIENT_SECRET=dev-only-admin-secret
-
-# Attachments: Azurite, with no virus scanner
-FILE_SCAN=skip
-# Company secrets in an encrypted local file
-SECRET_STORE=local
-# Email: Mailpit
-SMTP_HOST=localhost
-SMTP_PORT=1025
-
-# Stand-ins: nothing leaves your machine
-AI_PROVIDER=fake
-ADO_API=fake
-GITHUB_API=fake
-JIRA_API=fake
+```powershell
+Copy-Item C:\dev\agilvio\apps\api\.env.example C:\dev\agilvio\apps\api\.env
 ```
 
-`npm run start:api` does not read this file by itself, so the commands below pass it with `--env-file .env`.
+It holds the public development values, and stand-ins for AI, Azure DevOps, GitHub and Jira, so nothing leaves your machine. The API, the migrations and the operator scripts read it, and values already set in the terminal win over it. Production never reads it.
 
 The web app needs no settings: `apps/web/src/app/app-settings.ts` already points at these addresses.
 
@@ -210,8 +191,8 @@ Three more tabs, from `C:\dev\agilvio`:
 
 ```powershell
 # Tab: API
-Set-Location C:\dev\agilvio\apps\api
-npx.cmd nest start --watch --env-file .env
+Set-Location C:\dev\agilvio
+npm.cmd run start:api
 ```
 
 ```powershell
@@ -237,7 +218,7 @@ Start the API with the debugger open:
 
 ```powershell
 Set-Location C:\dev\agilvio\apps\api
-npx.cmd nest start --watch --debug --env-file .env    # Debugger listening on ws://127.0.0.1:9229/...
+npx.cmd nest start --watch --debug    # Debugger listening on ws://127.0.0.1:9229/...
 ```
 
 Create `.vscode/launch.json`:
@@ -285,26 +266,10 @@ npm.cmd run build -w apps/web     # needed before the next line
 npx.cmd playwright install chromium
 node apps/web/e2e/a11y-perf.mjs   # accessibility and page speed in a real browser
 npm.cmd run typecheck -w apps/api
+npm.cmd test -w apps/api          # 1,376 tests, 4 to 10 minutes
 ```
 
-### API tests on Windows
-
-`npm test -w apps/api` stops at once with `spawnSync npx ENOENT`. The test set-up starts `npx` in a way that works on Linux only. Two ways round it:
-
-- **Recommended:** run the API tests in WSL or Docker ([guide](04-windows-docker.md)), or let CI run them on your pull request.
-- **On your machine:** in `apps/api/test/global-setup.ts`, add one line to the options of `execFileSync`, and don't commit it unless the team agrees to keep it:
-
-  ```ts
-  execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
-    env: { ...process.env, MIGRATION_DATABASE_URL: ownerUrl },
-    stdio: 'pipe',
-    shell: process.platform === 'win32', // npx is npx.cmd on Windows
-  });
-  ```
-
-  Then `npm.cmd test -w apps/api` (about 1,380 tests, 3 to 4 minutes). For one file: `npx.cmd vitest run test/api-isolation.spec.ts` from `apps\api`.
-
-`node scripts/licence-check.mjs` has the same limit; CI runs it on Linux.
+The API tests drop and recreate the database `delivery_platform_test`; your development data is not touched. For one file: `npx.cmd vitest run test/api-isolation.spec.ts` from `apps\api`.
 
 What each kind of test covers is in [Testing and quality](../operations/02-testing-and-quality-assurance.md).
 
@@ -316,7 +281,7 @@ Test-Path apps\api\dist\main.js                 # True
 Test-Path apps\web\dist\web\browser\index.html  # True
 # The compiled API starts (stop the development one first):
 Set-Location apps\api
-node --env-file=.env dist/main.js
+node dist/main.js
 ```
 
 **Prepare for deployment.** Don't deploy files built on Windows: the servers run Linux containers, built from a commit by the pipeline. Your part ends with a pull request whose CI checks are green. Then follow the [Azure](../deployment/01-azure-deployment.md) or [OVHcloud](../deployment/02-ovhcloud-deployment.md) guide.
@@ -333,7 +298,7 @@ node --env-file=.env dist/main.js
 | 6. Start | Keycloak, Azurite, Mailpit, API, web app, each in a tab |
 | 7. Debug | add `--debug` to the API command |
 | 8. Unit tests | `npm.cmd test -w apps/web` |
-| 9. Integration tests | [API tests](#api-tests-on-windows) |
+| 9. Integration tests | `npm.cmd test -w apps/api` |
 | 10. End-to-end | `npm.cmd run build -w apps/web; node apps/web/e2e/a11y-perf.mjs` |
 | 11. Logs | read each tab; emails at http://localhost:8025 |
 | 12. Build | `npm.cmd run build` |
@@ -361,7 +326,7 @@ npm.cmd run db:seed-dev -w apps/api
 | `'psql' is not recognized` | Old PATH | Open a new terminal |
 | `kc.bat` says `JAVA_HOME` or shows an old Java | Another Java comes first | `$env:JAVA_HOME = (Get-ChildItem 'C:\Program Files\Eclipse Adoptium' -Filter 'jdk-21*')[0].FullName` |
 | Invitation fails with a Keycloak email error | `mailpit` is not in the hosts file, or Mailpit is not running | [Step 5](#5-keycloak), [step 6](#6-storage-and-email) |
-| Files stay "being checked" | The API runs without `.env` | Start it with `--env-file .env` |
+| Files stay "being checked" | `apps/api/.env` is missing | [Step 7](#7-settings), then restart the API |
 | Port already used | A program is on it | `Get-Process -Id (Get-NetTCPConnection -LocalPort 3000 -State Listen).OwningProcess` |
 
 More in [Troubleshooting](../operations/01-troubleshooting.md).

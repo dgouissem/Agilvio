@@ -1,0 +1,37 @@
+# Serves the compiled Angular app. ADR 0003 asks for a strict Content Security Policy.
+# 'unsafe-inline' is allowed for styles only: Angular adds component styles at run time.
+map $uri $dp_cache {
+    default                                "no-cache";
+    "~-[A-Z0-9]{8}\.(js|css|woff2?)$"      "public, max-age=31536000, immutable";
+}
+
+server {
+    listen 8080;
+    server_tokens off;
+    root /usr/share/nginx/html;
+
+    gzip on;
+    gzip_min_length 1024;
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml;
+
+    add_header Cache-Control $dp_cache always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' ${API_ORIGIN} ${AUTH_ORIGIN}; form-action 'self' ${AUTH_ORIGIN}; base-uri 'self'; frame-ancestors 'none'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # A missing asset is a 404; any other address is a page of the app.
+    location ~* \.(js|css|json|ico|map|woff2?)$ {
+        try_files $uri =404;
+    }
+    location / {
+        try_files $uri /index.html;
+    }
+}

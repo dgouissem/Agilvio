@@ -162,33 +162,13 @@ mailpit                                  # page: http://localhost:8025
 
 ## 7. Settings
 
-Create `apps/api/.env` with this content, then `chmod 600 apps/api/.env`:
-
-```ini
-# Local development. Never commit this file (it is in .gitignore).
-DATABASE_URL=postgresql://dp_api:dp_api@localhost:5432/delivery_platform
-MIGRATION_DATABASE_URL=postgresql://dp_owner:dp_owner@localhost:5432/delivery_platform
-OIDC_ISSUER=http://localhost:8080/realms/delivery-platform
-WEB_ORIGIN=http://localhost:4200
-API_PUBLIC_URL=http://localhost:3000
-KEYCLOAK_ADMIN_CLIENT_SECRET=dev-only-admin-secret
-
-# Attachments: Azurite, with no virus scanner
-FILE_SCAN=skip
-# Company secrets in an encrypted local file
-SECRET_STORE=local
-# Email: Mailpit
-SMTP_HOST=localhost
-SMTP_PORT=1025
-
-# Stand-ins: nothing leaves your machine
-AI_PROVIDER=fake
-ADO_API=fake
-GITHUB_API=fake
-JIRA_API=fake
+```bash
+cp apps/api/.env.example apps/api/.env && chmod 600 apps/api/.env
 ```
 
-`npm run start:api` does not read this file by itself, so the commands below pass it with `--env-file .env`. Settings from the shell win over the file: don't put `export DATABASE_URL=...` in `~/.bashrc`.
+It holds the public development values, and stand-ins for AI, Azure DevOps, GitHub and Jira, so nothing leaves your machine. The API, the migrations and the operator scripts read it, and values already set in the terminal win over it. Production never reads it.
+
+Don't put `export DATABASE_URL=...` in `~/.bashrc`.
 
 The web app needs no settings: `apps/web/src/app/app-settings.ts` already points at these addresses.
 
@@ -196,7 +176,7 @@ The web app needs no settings: `apps/web/src/app/app-settings.ts` already points
 
 ```bash
 # Terminal: API
-npm run start:dev -w apps/api -- --env-file .env
+npm run start:api
 ```
 
 ```bash
@@ -217,7 +197,7 @@ Open http://localhost:4200, choose **Sign in** and use `alice` / `alice-dev` (Ac
 ## 9. Debug
 
 ```bash
-npm run start:dev -w apps/api -- --debug --env-file .env    # Debugger listening on ws://127.0.0.1:9229/...
+npm run start:dev -w apps/api -- --debug    # Debugger listening on ws://127.0.0.1:9229/...
 ```
 
 Create `.vscode/launch.json`:
@@ -282,7 +262,7 @@ What each kind of test covers is in [Testing and quality](../operations/02-testi
 ```bash
 npm run build
 ls -l apps/api/dist/main.js apps/web/dist/web/browser/index.html
-cd apps/api && node --env-file=.env dist/main.js     # the compiled API; stop the development one first
+cd apps/api && node dist/main.js     # the compiled API; stop the development one first
 ```
 
 **Prepare for deployment.** Servers run container images built from a commit by the pipeline. Your part ends with a pull request whose CI checks are green. Then follow the [Azure](../deployment/01-azure-deployment.md) or [OVHcloud](../deployment/02-ovhcloud-deployment.md) guide.
@@ -347,7 +327,7 @@ npm run db:migrate && npm run db:seed-dev -w apps/api
 | `node: command not found` in a new terminal | nvm is not loaded | `exec bash`, then `nvm use` |
 | `EACCES` during `npm` | Files of root in the folder | [Ownership](#3-get-the-code) |
 | Keycloak: `Unsupported class file version` | Old Java first | `sudo update-alternatives --config java`, choose 21 |
-| Files stay "being checked" | The API runs without `.env` | Start it with `--env-file .env` |
+| Files stay "being checked" | `apps/api/.env` is missing | [Step 7](#7-settings), then restart the API |
 
 More in [Troubleshooting](../operations/01-troubleshooting.md).
 

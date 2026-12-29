@@ -62,9 +62,9 @@ It fails on any WCAG 2.2 AA problem, or when the first page needs more than 2.5 
 | | [Windows native](../development/01-windows-native.md#10-test) | [Linux native](../development/02-linux-native.md#10-test) | [Linux + Docker](../development/03-linux-docker.md#7-test) | [Windows + Docker](../development/04-windows-docker.md#7-test-and-build) |
 |---|---|---|---|---|
 | Web tests | Yes | Yes | Yes | Yes, in WSL |
-| API tests | With a workaround | Yes | Yes | Yes, in WSL |
+| API tests | Yes | Yes | Yes | Yes, in WSL |
 | End-to-end | Yes | Yes | Yes | Yes, in WSL |
-| Licence check | No, CI does it | Yes | Yes | Yes, in WSL |
+| Licence check | Yes | Yes | Yes | Yes, in WSL |
 
 ## Supply chain
 

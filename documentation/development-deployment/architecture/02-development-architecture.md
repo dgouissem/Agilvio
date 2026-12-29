@@ -23,7 +23,7 @@ The addresses never change, so the code, the realm file and the test data work i
 | To install | 6 programs | 5 programs | Docker, and Node for option A | Docker Desktop, WSL 2 |
 | First start | 45 to 60 min | 30 to 45 min | 10 to 15 min | 20 to 30 min |
 | File watching and speed | Good | Best | Best on Linux | Good, if the code is inside WSL |
-| API tests | Need a workaround | Yes | Yes | Yes |
+| API tests | Yes | Yes | Yes | Yes |
 | Same versions as CI | By hand | By hand | Yes | Yes |
 
 The times are estimates for a developer who has not done it before.

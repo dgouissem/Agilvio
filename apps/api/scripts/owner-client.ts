@@ -1,3 +1,4 @@
+import '../src/load-env.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 

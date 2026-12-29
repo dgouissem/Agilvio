@@ -6,7 +6,7 @@
  *
  *   node scripts/licence-check.mjs [--report licence-report.csv]
  */
-import { execFileSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 /** Permissive licences: use, change and ship without sharing our code. */
@@ -16,7 +16,8 @@ const ALLOWED = new Set([
 ]);
 
 const exceptions = JSON.parse(readFileSync(new URL('../licence-exceptions.json', import.meta.url), 'utf8'));
-const packages = JSON.parse(execFileSync('npm', ['query', '.prod'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
+// Through a shell, because npm is npm.cmd on Windows.
+const packages = JSON.parse(execSync('npm query .prod', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
 
 /** The licence as one SPDX expression, from the forms package.json files use. */
 function licenceOf(p) {

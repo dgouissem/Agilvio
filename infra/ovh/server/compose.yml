@@ -1,0 +1,59 @@
+# Production on one server: /opt/delivery-platform/compose.yml
+# Nginx on the host terminates HTTPS; every port here is bound to 127.0.0.1,
+# so nothing is reachable from outside except through Nginx.
+name: delivery-platform
+
+x-common: &common
+  restart: unless-stopped
+  security_opt: ['no-new-privileges:true']
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: { max-size: 20m, max-file: '10' }
+
+services:
+  web:
+    <<: *common
+    image: ${REGISTRY}/dp-web:${IMAGE_TAG}
+    ports: ['127.0.0.1:8081:8080']
+    mem_limit: 128m
+
+  api:
+    <<: *common
+    image: ${REGISTRY}/dp-api:${IMAGE_TAG}
+    env_file: api.env
+    environment:
+      NODE_EXTRA_CA_CERTS: /certs/postgres-ca.pem
+    volumes: ['./certs:/certs:ro']
+    ports: ['127.0.0.1:3000:3000']
+    mem_limit: 1g
+    depends_on:
+      keycloak: { condition: service_healthy }
+
+  keycloak:
+    <<: *common
+    image: ${REGISTRY}/dp-keycloak:${IMAGE_TAG}
+    env_file: keycloak.env
+    volumes: ['./certs:/certs:ro']
+    ports: ['127.0.0.1:8080:8080']
+    mem_limit: 2g
+    healthcheck:
+      # The image has no curl: bash opens the management port itself.
+      test: ['CMD-SHELL', 'exec 3<>/dev/tcp/127.0.0.1/9000 && printf "GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "200 OK" <&3']
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 12
+
+  # Not started by "up": migrations and operator scripts.
+  tools:
+    <<: *common
+    profiles: [tools]
+    restart: 'no'
+    image: ${REGISTRY}/dp-tools:${IMAGE_TAG}
+    env_file: tools.env
+    environment:
+      # Node reads the first, the Prisma migration engine the second.
+      NODE_EXTRA_CA_CERTS: /certs/postgres-ca.pem
+      SSL_CERT_FILE: /certs/postgres-ca.pem
+    volumes: ['./certs:/certs:ro']

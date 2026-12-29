@@ -127,7 +127,7 @@ Needs Node 22 and Docker.
 ```bash
 docker compose -f infra/docker-compose.yml up -d   # PostgreSQL 16, Keycloak 26, Mailpit
 npm install
-cp apps/api/.env.example apps/api/.env              # optional: defaults match
+cp apps/api/.env.example apps/api/.env              # local settings, with stand-ins
 npm run db:migrate                                  # create tables and RLS policies
 npm run db:seed-dev -w apps/api                     # two test companies
 npm run start:api                                   # http://localhost:3000/api/v1

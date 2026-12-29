@@ -1,0 +1,55 @@
+name: Deploy to Azure
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+      rollback_tag:
+        description: To go back, the image tag that ran before (leave empty to deploy this commit)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write # signs in to Azure without a stored password
+
+concurrency:
+  group: deploy-azure-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Add required reviewers to the production environment in the repository settings.
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: azure/login@8c334a195cbb38e46038007b304988d888bf676a
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Build, migrate, deploy, check
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          ROLLBACK_TAG: ${{ inputs.rollback_tag }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          WEB_HOST: ${{ vars.WEB_HOST }}
+          API_HOST: ${{ vars.API_HOST }}
+          AUTH_HOST: ${{ vars.AUTH_HOST }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_USER: ${{ vars.SMTP_USER }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          # Optional: see "AI, GitHub and Jira settings" and "Restore" in the guide.
+          EXTRA_PARAMETERS: ${{ vars.EXTRA_PARAMETERS }}
+          POSTGRES_SERVER: ${{ vars.POSTGRES_SERVER }}
+        run: |
+          if [ -n "$ROLLBACK_TAG" ]; then export TAG="$ROLLBACK_TAG" SKIP_BUILD=1; fi
+          bash infra/azure/release.sh
