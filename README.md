@@ -120,6 +120,9 @@ Backlog: a shared base for project tools, Jira Cloud, GitHub Issues, and require
 
 Step-by-step guides for Windows, Linux, Docker, Azure and OVHcloud are in
 [documentation/development-deployment](documentation/development-deployment/README.md).
+
+The proposal for AI agents and open-weight language models is in
+[documentation/ai-agents](documentation/ai-agents/README.md).
 In short:
 
 Needs Node 24 (24.15 or later) and Docker.
