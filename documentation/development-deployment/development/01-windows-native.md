@@ -35,7 +35,7 @@ Install in this order, in the administrator window:
 
 ```powershell
 winget install --id Git.Git --exact
-winget install --id OpenJS.NodeJS.22 --exact
+winget install --id OpenJS.NodeJS.24 --exact
 winget install --id EclipseAdoptium.Temurin.21.JDK --exact
 winget install --id PostgreSQL.PostgreSQL.16 --exact --interactive
 winget install --id axllent.mailpit --exact
@@ -45,7 +45,7 @@ winget install --id Microsoft.VisualStudioCode --exact
 | Program | Why | Version |
 |---|---|---|
 | Git | The code | 2.40 or later |
-| Node.js | Web app and API | 22 LTS |
+| Node.js | Web app and API | 24 LTS |
 | Temurin JDK | Keycloak needs Java | 21 |
 | PostgreSQL | Database | 16 |
 | Mailpit | Catches emails | 1.35 |
@@ -66,8 +66,8 @@ New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name
 
 ```powershell
 git --version      # git version 2.x
-node --version     # v22.x
-npm.cmd --version  # 10.x
+node --version     # v24.15 or later
+npm.cmd --version  # 11.x
 java -version      # openjdk version "21...."
 psql --version     # psql (PostgreSQL) 16.x
 Get-Service postgresql*   # Status: Running

@@ -11,6 +11,11 @@ Keycloak settings in the environment.
 npm run company:export -w apps/api -- --company <slug> --out ./<slug>-export
 ```
 
+Where the script's own files don't last, as in an Azure job, add `--upload`: the
+folder is also copied to the private storage container `company-exports`. It works
+for the deletion receipt too. The commands for each cloud are in
+[Backup and recovery](../documentation/development-deployment/operations/04-backup-and-recovery.md#a-companys-export-or-deletion).
+
 The folder holds:
 
 | Path | What it is |

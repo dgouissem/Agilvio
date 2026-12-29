@@ -21,7 +21,7 @@ The Delivery Platform guides teams through a 12-stage Agile delivery lifecycle: 
 ```mermaid
 flowchart LR
   B[Browser] --> W[Web app\nAngular 22]
-  B --> A[API\nNestJS 12, Node 22]
+  B --> A[API\nNestJS 12, Node 24]
   B --> K[Keycloak 26\nsign-in]
   A --> D[(PostgreSQL 16)]
   K --> D
@@ -78,7 +78,7 @@ Three programs run: the web app, the API (with its background jobs) and Keycloak
 
 | Part | Version | Note |
 |---|---|---|
-| Node.js | 22 LTS | Security fixes until 30 April 2027. Plan the move to 24 |
+| Node.js | 24 LTS, 24.15 or later | Security fixes until April 2028 |
 | PostgreSQL | 16 | |
 | Keycloak | 26.8.3 | Needs Java 21 when installed natively |
 | Azurite, Mailpit | 3.38.0, 1.35 | Development only |
@@ -138,6 +138,7 @@ flowchart LR
 | A migration failed | [Database and migrations](operations/01-troubleshooting.md#database-and-migrations) |
 | Files never open | [Attachments](operations/01-troubleshooting.md#attachments) |
 | A release is broken | [Azure](deployment/01-azure-deployment.md#11-rollback-and-recovery), [OVHcloud](deployment/02-ovhcloud-deployment.md#15-backup-rollback-and-recovery) |
+| A company asks for its data | [Export or deletion](operations/04-backup-and-recovery.md#a-companys-export-or-deletion) |
 | Data is lost | [Which recovery](operations/04-backup-and-recovery.md#which-recovery) |
 | Something was attacked or leaked | [After an incident](operations/03-security-and-hardening.md#after-an-incident) |
 

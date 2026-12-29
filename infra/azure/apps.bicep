@@ -1,4 +1,4 @@
-// Step 3: the three container apps. Run at every release, after the migrations.
+// Step 3: the three container apps, and the company export and erasure job. Run at every release, after the migrations.
 targetScope = 'resourceGroup'
 
 @allowed(['staging', 'production'])
@@ -37,6 +37,7 @@ resource postgres 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' existin
 }
 resource apiId 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = { name: 'id-dp-${short}-api' }
 resource keycloakId 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = { name: 'id-dp-${short}-keycloak' }
+resource dataId 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = { name: 'id-dp-${short}-data' }
 resource webId 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = { name: 'id-dp-${short}-web' }
 
 func fromVault(vault string, name string, identity string) object => {
@@ -203,6 +204,48 @@ resource web 'Microsoft.App/containerApps@2025-01-01' = {
         image: '${registry.properties.loginServer}/dp-web:${imageTag}'
         resources: { cpu: json('0.25'), memory: '0.5Gi' }
         probes: [{ type: 'Liveness', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 30 }]
+      }]
+    }
+  }
+}
+
+// ---------------------------------------------------------------- company export and erasure: runs only when an operator starts it
+resource companyData 'Microsoft.App/jobs@2025-01-01' = {
+  name: 'dp-company-data'
+  location: location
+  tags: tags
+  identity: { type: 'UserAssigned', userAssignedIdentities: { '${dataId.id}': {} } }
+  properties: {
+    environmentId: environment.id
+    workloadProfileName: 'Consumption'
+    configuration: {
+      triggerType: 'Manual'
+      replicaTimeout: 3600
+      replicaRetryLimit: 0
+      manualTriggerConfig: { parallelism: 1, replicaCompletionCount: 1 }
+      registries: [{ server: registry.properties.loginServer, identity: dataId.id }]
+      secrets: concat([
+        fromVault(vault, 'migration-database-url', dataId.id)
+        fromVault(vault, 'keycloak-admin-client-secret', dataId.id)
+      ], map(extraApiSecrets, s => fromVault(vault, s.secret, dataId.id)))
+    }
+    template: {
+      containers: [{
+        name: 'tools'
+        image: '${registry.properties.loginServer}/dp-tools:${imageTag}'
+        // Started without a command by mistake, it only prints this.
+        command: ['echo', 'Start this job with infra/azure/run-tool.sh']
+        // The whole export passes through memory.
+        resources: { cpu: json('2.0'), memory: '4Gi' }
+        env: concat([
+          { name: 'MIGRATION_DATABASE_URL', secretRef: 'migration-database-url' }
+          { name: 'OIDC_ISSUER', value: 'https://${authHost}/realms/delivery-platform' }
+          { name: 'KEYCLOAK_ADMIN_CLIENT_SECRET', secretRef: 'keycloak-admin-client-secret' }
+          { name: 'AZURE_CLIENT_ID', value: dataId.properties.clientId }
+          { name: 'AZURE_STORAGE_ACCOUNT_URL', value: 'https://${storage.name}.blob.${az.environment().suffixes.storage}' }
+          { name: 'SECRET_STORE', value: 'keyvault' }
+          { name: 'AZURE_KEY_VAULT_URL', value: 'https://kv-dp-${short}-t-${suffix}${az.environment().suffixes.keyvaultDns}' }
+        ], extraApiSettings, map(extraApiSecrets, s => { name: s.name, secretRef: s.secret }))
       }]
     }
   }

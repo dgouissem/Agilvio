@@ -43,4 +43,5 @@ allow ops postgres-admin-password dp-owner-password dp-api-password dp-keycloak-
 allow keycloak dp-keycloak-password keycloak-bootstrap-password keycloak-admin-client-secret smtp-password
 read -ra extra <<<"${EXTRA_API_SECRETS:-}"
 allow api database-url keycloak-admin-client-secret smtp-password "${extra[@]}"
+allow data migration-database-url keycloak-admin-client-secret "${extra[@]}"
 echo "Vault $vault is ready"

@@ -4,7 +4,7 @@
 
 # --- all dependencies, compiled API, migrations and operator scripts ----------
 # Based on the full Debian image: the Prisma migration engine needs OpenSSL.
-FROM node:22-bookworm AS tools
+FROM node:24-bookworm AS tools
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/prisma.config.ts apps/api/
@@ -19,7 +19,7 @@ USER node
 CMD ["npm", "run", "db:migrate"]
 
 # --- production dependencies only ---------------------------------------------
-FROM node:22-bookworm-slim AS prod-deps
+FROM node:24-bookworm-slim AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/api/package.json apps/api/
@@ -29,7 +29,7 @@ COPY apps/web/package.json apps/web/
 RUN npm ci -w apps/api --omit=dev --ignore-scripts --no-audit --no-fund
 
 # --- what runs in staging and production --------------------------------------
-FROM node:22-bookworm-slim AS runtime
+FROM node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production PORT=3000
 WORKDIR /app
 COPY --from=prod-deps /app/node_modules node_modules

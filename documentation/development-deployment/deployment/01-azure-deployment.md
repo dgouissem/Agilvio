@@ -18,7 +18,7 @@ flowchart TB
         WEB[dp-web]
         API[dp-api]
         KC[dp-keycloak]
-        JOBS["jobs: dp-db-setup, dp-migrate"]
+        JOBS["jobs: dp-db-setup, dp-migrate,\ndp-company-data"]
       end
       PG[("PostgreSQL 16\nprivate subnet")]
     end
@@ -68,7 +68,7 @@ The names below use `staging`. Its short form in resource names is `stag`, and `
 | An SMTP provider | Server, user, password, and a verified sender address. Port 587 with STARTTLS |
 | Rights on GitHub | Admin of the repository, for the pipeline |
 
-**On your computer** (Linux, or WSL on Windows; the scripts need `bash`): Git, Node 22, Docker, OpenSSL and Azure CLI.
+**On your computer** (Linux, or WSL on Windows; the scripts need `bash`): Git, Node 24, Docker, OpenSSL and Azure CLI.
 
 ```bash
 curl -fsSL https://aka.ms/InstallAzureCLIDeb -o /tmp/az.sh && less /tmp/az.sh && sudo bash /tmp/az.sh
@@ -112,9 +112,9 @@ They are in the repository. Run the commands of this guide from its root, on the
 | [`infra/postgres/production-roles.sql`](../../../infra/postgres/production-roles.sql) | Database roles and databases |
 | [`infra/azure/platform.bicep`](../../../infra/azure/platform.bicep) | Foundation: network, registry, identities, vaults, storage, database |
 | [`infra/azure/secrets.sh`](../../../infra/azure/secrets.sh) | Creates the secrets, and lets each identity read its own only |
-| [`infra/azure/jobs.bicep`](../../../infra/azure/jobs.bicep), [`apps.bicep`](../../../infra/azure/apps.bicep) | The jobs, then the three apps |
+| [`infra/azure/jobs.bicep`](../../../infra/azure/jobs.bicep), [`apps.bicep`](../../../infra/azure/apps.bicep) | The database jobs, then the three apps and the job for a company's export |
 | [`infra/azure/release.sh`](../../../infra/azure/release.sh) | Build, push, migrate, deploy, check. Used by you and by the pipeline |
-| [`infra/azure/run-tool.sh`](../../../infra/azure/run-tool.sh) | Runs an operator script next to the private database |
+| [`infra/azure/run-tool.sh`](../../../infra/azure/run-tool.sh) | Runs an operator script next to the private database, or a company's export |
 | [`infra/azure/monitoring.bicep`](../../../infra/azure/monitoring.bicep) | Alerts by email, and a budget |
 | [`.github/workflows/deploy-azure.yml`](../../../.github/workflows/deploy-azure.yml) | The pipeline |
 
@@ -185,10 +185,12 @@ It asks for the SMTP password. Expected: a line `set` per secret, then `Vault kv
 
 | Secret | Who reads it |
 |---|---|
-| `postgres-admin-password`, `dp-owner-password`, `dp-api-password`, `migration-database-url` | The jobs' identity |
+| `postgres-admin-password`, `dp-owner-password`, `dp-api-password` | The database jobs' identity |
+| `migration-database-url` | The database jobs' identity, and that of the company export |
 | `dp-keycloak-password` | The jobs' identity and Keycloak |
 | `database-url` | The API |
-| `keycloak-admin-client-secret`, `smtp-password` | The API and Keycloak |
+| `keycloak-admin-client-secret` | The API, Keycloak, and the company export |
+| `smtp-password` | The API and Keycloak |
 | `keycloak-bootstrap-password` | Keycloak, for the first administrator |
 
 No secret is in the repository, in GitHub or in a template. Settings that are not secret are in `apps.bicep`, and differ per environment through the parameters of `release.sh`.

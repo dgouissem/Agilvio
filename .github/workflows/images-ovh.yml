@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 24 }
       - name: Sign in to the registry
         run: echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
         env:
