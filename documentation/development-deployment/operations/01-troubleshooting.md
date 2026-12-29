@@ -36,7 +36,7 @@ Test from the bottom to the top. The first one that fails is where the problem i
 | A list of settings with `Invalid` or `Required` | A wrong value | Compare with the [settings reference](../architecture/01-application-architecture.md#settings-reference) |
 | `EADDRINUSE ... 3000` | Something else is on the port | `ss -ltnp \| grep 3000`, or in PowerShell `Get-NetTCPConnection -LocalPort 3000` |
 | `Cannot find module '.../generated/prisma/...'` | The Prisma client is missing | `npm ci`, or `npx prisma generate` in `apps/api` |
-| It starts, but your `.env` has no effect | The code doesn't load the file | Add `--env-file .env` to the start command |
+| It starts, but your `.env` has no effect | It is not in `apps/api`, the terminal already has another value, or `NODE_ENV=production` | Move the file, or `unset` the variable. Restart the API |
 
 ## Sign-in
 
@@ -108,7 +108,6 @@ More in [Azure DevOps](../../../docs/azure-devops.md), [Jira](../../../docs/jira
 | What you see | Cause | Solution |
 |---|---|---|
 | API tests: `permission denied to create database` | Missing right | `ALTER ROLE dp_owner CREATEDB`, development only |
-| API tests on Windows: `spawnSync npx ENOENT` | [Known limit](../development/01-windows-native.md#api-tests-on-windows) | WSL, Docker or the one-line change |
 | API tests fail at random, one at a time not | Another run uses the same test database | Run one at a time per machine |
 | `bundle initial exceeded maximum budget` | Too much code on the first page | Load the new part later; don't raise the limit without a talk |
 | Page-speed check fails by a little | A busy machine | Close programs, run it again. In CI the result counts |

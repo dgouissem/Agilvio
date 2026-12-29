@@ -168,10 +168,7 @@ With `NODE_ENV=production` the API **refuses to start** when any of these is set
 
 | Where | Issue | What to do |
 |---|---|---|
-| All environments | `apps/api/.env` is **not** read by `npm run start:api`, although the main README suggests copying it. Nothing in the code loads it | Start with `--env-file .env`, as the development guides do |
 | All environments | `infra/postgres/init.sql` does not let `dp_owner` create databases, but the API tests recreate `delivery_platform_test` | Run `ALTER ROLE dp_owner CREATEDB` once, on development machines only |
-| All environments | `.env.example` leaves out `FILE_SCAN=skip`, `ADO_API=fake` and `GITHUB_API=fake` | Use the `.env` from the development guides |
-| Windows, native | `apps/api/test/global-setup.ts` and `scripts/licence-check.mjs` start `npx` and `npm` without a shell. On Windows these are `.cmd` files, which Node refuses to start that way, so the API tests stop at once | [Workaround in the Windows guide](../development/01-windows-native.md#api-tests-on-windows) |
 | Docker | The API must reach Keycloak under the same address as the browser, but inside a container `localhost` is the container itself | The development Compose file lets those containers share one network address |
 | Docker | Angular's inlined critical CSS needs an inline script, which a strict Content Security Policy blocks | The web Dockerfile turns that option off |
 | Any managed PostgreSQL | The migration engine and the `pg` driver read `sslmode` differently. The engine checks the server's certificate only with `sslaccept=strict` | Use the connection strings in the deployment guides |

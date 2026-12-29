@@ -8,7 +8,7 @@ There are two ways. Both use the same addresses and test data.
 |---|---|---|
 | In containers | PostgreSQL, Keycloak, Azurite, Mailpit | Everything |
 | On your machine | Node.js, the API, the web app | Only Docker and an editor |
-| Files | `infra/docker-compose.yml`, already in the repository | `infra/docker-compose.dev.yml`, given in this guide |
+| Files | `infra/docker-compose.yml`, in the repository | `infra/docker-compose.dev.yml`, in the repository |
 | Choose it when | You work on the code every day | You don't want Node on the machine, or want exactly the same tools as a colleague |
 
 > **How this guide was checked.** On 28 December 2026, both options' services, first start, sign-in as Alice in a real browser (option B), the debugger port, tests and builds were run and passed. Installing Docker follows the official documentation and was not repeated.
@@ -84,31 +84,13 @@ The first start creates the database roles from `infra/postgres/init.sql` and im
 docker compose -f infra/docker-compose.yml exec postgres psql -U postgres -c "ALTER ROLE dp_owner CREATEDB"
 ```
 
-**Settings.** Create `apps/api/.env`:
+**Settings:**
 
-```ini
-# Local development. Never commit this file (it is in .gitignore).
-DATABASE_URL=postgresql://dp_api:dp_api@localhost:5432/delivery_platform
-MIGRATION_DATABASE_URL=postgresql://dp_owner:dp_owner@localhost:5432/delivery_platform
-OIDC_ISSUER=http://localhost:8080/realms/delivery-platform
-WEB_ORIGIN=http://localhost:4200
-API_PUBLIC_URL=http://localhost:3000
-KEYCLOAK_ADMIN_CLIENT_SECRET=dev-only-admin-secret
-
-# Attachments: Azurite, with no virus scanner
-FILE_SCAN=skip
-# Company secrets in an encrypted local file
-SECRET_STORE=local
-# Email: Mailpit
-SMTP_HOST=localhost
-SMTP_PORT=1025
-
-# Stand-ins: nothing leaves your machine
-AI_PROVIDER=fake
-ADO_API=fake
-GITHUB_API=fake
-JIRA_API=fake
+```bash
+cp apps/api/.env.example apps/api/.env
 ```
+
+It holds the public development values, and stand-ins for AI, Azure DevOps, GitHub and Jira, so nothing leaves your machine. The API, the migrations and the operator scripts read it, and values already set in the terminal win over it. Production never reads it.
 
 **Tables and test data:**
 
@@ -120,7 +102,7 @@ npm run db:seed-dev -w apps/api    # Acme Bank: 2 projects / Globex Insurance: 1
 **Start**, in two terminals:
 
 ```bash
-npm run start:dev -w apps/api -- --debug --env-file .env    # Nest application successfully started
+npm run start:dev -w apps/api -- --debug                    # Nest application successfully started
 ```
 
 ```bash
@@ -135,182 +117,7 @@ npm run start:web                                           # Local: http://loca
 
 ## 4. Option B: everything in containers
 
-### The two files
-
-Create both files, or let the script below do it.
-
-**`infra/docker/dev.Dockerfile`**
-
-<!-- file: infra/docker/dev.Dockerfile -->
-```dockerfile
-# Development image: Node with the source mounted, not copied.
-FROM node:22-bookworm
-WORKDIR /workspace
-# Named volumes take the ownership of these folders the first time they are used.
-RUN mkdir -p node_modules apps/api/node_modules apps/web/node_modules apps/web/.angular \
- && chown -R node:node /workspace
-USER node
-```
-
-**`infra/docker-compose.dev.yml`**
-
-<!-- file: infra/docker-compose.dev.yml -->
-```yaml
-# Fully containerised development: nothing but Docker is needed on the machine.
-#   docker compose -f infra/docker-compose.dev.yml up --build
-#
-# The API reads Keycloak's keys from the same address that browsers use
-# (OIDC_ISSUER), and download links use the storage address the API was given.
-# So the "local" container owns one network address, and the API, Keycloak,
-# Azurite and Mailpit share it: localhost:8080 is Keycloak for all of them and,
-# through the published ports, for your browser too.
-name: delivery-platform-dev
-
-x-node: &node
-  image: delivery-platform-dev
-  init: true
-  volumes:
-    - ..:/workspace
-    - root_modules:/workspace/node_modules
-    - api_modules:/workspace/apps/api/node_modules
-    - web_modules:/workspace/apps/web/node_modules
-    - angular_cache:/workspace/apps/web/.angular
-
-x-api-env: &api-env
-  DATABASE_URL: postgresql://dp_api:dp_api@postgres:5432/delivery_platform
-  MIGRATION_DATABASE_URL: postgresql://dp_owner:dp_owner@postgres:5432/delivery_platform
-  TEST_DATABASE_URL: postgresql://dp_api:dp_api@postgres:5432/delivery_platform_test
-  TEST_MIGRATION_DATABASE_URL: postgresql://dp_owner:dp_owner@postgres:5432/delivery_platform_test
-  OIDC_ISSUER: http://localhost:8080/realms/delivery-platform
-  WEB_ORIGIN: http://localhost:4200
-  SMTP_HOST: localhost
-  SMTP_PORT: '1025'
-  FILE_SCAN: skip
-  SECRET_STORE: local
-  AI_PROVIDER: fake
-  ADO_API: fake
-  GITHUB_API: fake
-  JIRA_API: fake
-
-services:
-  local:
-    <<: *node
-    build: { context: ., dockerfile: docker/dev.Dockerfile }
-    command: ['sleep', 'infinity']
-    volumes: []
-    ports:
-      - '127.0.0.1:3000:3000'   # API
-      - '127.0.0.1:9229:9229'   # API debugger
-      - '127.0.0.1:8080:8080'   # Keycloak
-      - '127.0.0.1:10000:10000' # Azurite (blob storage)
-      - '127.0.0.1:8025:8025'   # Mailpit
-    networks:
-      default:
-        aliases: [mailpit]      # the realm file sends its email to "mailpit"
-
-  postgres:
-    image: postgres:16
-    environment:
-      POSTGRES_PASSWORD: postgres
-    ports: ['127.0.0.1:5432:5432']
-    volumes:
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
-      - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres -d delivery_platform']
-      interval: 5s
-      retries: 20
-
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.8.3
-    command: ['start-dev', '--import-realm']
-    environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_HEALTH_ENABLED: 'true'
-    network_mode: service:local
-    volumes:
-      - ./keycloak/realm-delivery-platform.json:/opt/keycloak/data/import/realm-delivery-platform.json:ro
-      - ./keycloak/realm-stand-in-entra.json:/opt/keycloak/data/import/realm-stand-in-entra.json:ro
-    healthcheck:
-      # The image has no curl: bash opens the management port itself.
-      test: ['CMD-SHELL', 'exec 3<>/dev/tcp/127.0.0.1/9000 && printf "GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "200 OK" <&3']
-      interval: 5s
-      timeout: 5s
-      start_period: 60s
-      retries: 20
-
-  mailpit:
-    image: axllent/mailpit:v1.35
-    network_mode: service:local
-
-  azurite:
-    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
-    command: ['azurite-blob', '--blobHost', '0.0.0.0', '--disableTelemetry', '--location', '/data']
-    network_mode: service:local
-    volumes:
-      - blobdata:/data
-
-  # Runs at every "up", then stops: packages (only when the lock file changed),
-  # migrations, and the two test companies (safe to run twice).
-  setup:
-    <<: *node
-    command:
-      - sh
-      - -ec
-      - |
-        cmp -s package-lock.json node_modules/.installed-lock \
-          || { npm ci --no-audit --no-fund; cp package-lock.json node_modules/.installed-lock; }
-        npx -w apps/api prisma generate
-        npm run db:migrate
-        npm run db:seed-dev -w apps/api
-    environment: *api-env
-    depends_on:
-      postgres: { condition: service_healthy }
-
-  api:
-    <<: *node
-    command: ['npx', 'nest', 'start', '--watch', '--debug', '0.0.0.0:9229']
-    working_dir: /workspace/apps/api
-    environment: *api-env
-    network_mode: service:local
-    depends_on:
-      setup: { condition: service_completed_successfully }
-      keycloak: { condition: service_healthy }
-    healthcheck:
-      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
-      interval: 5s
-      start_period: 60s
-      retries: 20
-
-  web:
-    <<: *node
-    command: ['npm', 'start', '-w', 'apps/web', '--', '--host', '0.0.0.0']
-    ports: ['127.0.0.1:4200:4200']
-    depends_on:
-      setup: { condition: service_completed_successfully }
-
-volumes:
-  root_modules:
-  api_modules:
-  web_modules:
-  angular_cache:
-  pgdata:
-  blobdata:
-```
-
-To write them without Node on the machine:
-
-```bash
-docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/repo" -w /repo node:22-bookworm-slim node -e '
-const fs = require("fs"), p = require("path");
-const text = fs.readFileSync("documentation/development-deployment/development/03-linux-docker.md", "utf8");
-for (const m of text.matchAll(/<!-- file: (\S+) -->\n+```\w*\n([\s\S]*?)\n```\n/g)) {
-  fs.mkdirSync(p.dirname(m[1]), { recursive: true });
-  fs.writeFileSync(m[1], m[2] + "\n");
-  console.log("wrote", m[1]);
-}'
-```
+The files are [`infra/docker-compose.dev.yml`](../../../infra/docker-compose.dev.yml) and [`infra/docker/dev.Dockerfile`](../../../infra/docker/dev.Dockerfile). The first lines of the Compose file explain how it works. If you also have an `apps/api/.env`, the values of the Compose file win over it.
 
 ### Start
 
@@ -359,7 +166,7 @@ docker image prune  # remove old images that nothing uses
 | `angular_cache` | Angular's build cache | The next build is slower |
 | your folder, as `/workspace` | The source code | Not a volume: it is your copy |
 
-Keycloak has no volume: users you invite disappear with `dc down`, and the realm is imported again.
+Keycloak has no volume: with `dc down`, the accounts of people you invited disappear, while the database still knows them. Use `dc stop` to keep both, or `dc down -v` to start again with neither. Alice and Bob always work.
 
 **Settings and secrets.** Development values are written in the Compose file on purpose: they are public and useless elsewhere. Your own keys, for example to try a real AI provider, go in `infra/docker-compose.override.local.yml`, which you must add to `.git/info/exclude` first:
 
@@ -390,7 +197,7 @@ docker compose -f infra/docker-compose.dev.yml -f infra/docker-compose.override.
 | Settings | In the Compose file | Key vault or protected files |
 | User | `node` (1000) | `node`, no added rights |
 
-The production files are complete in the [Azure](../deployment/01-azure-deployment.md#3-add-the-deployment-files) and [OVHcloud](../deployment/02-ovhcloud-deployment.md#3-add-the-deployment-files) guides.
+The production files are in [`infra/docker`](../../../infra/docker). The [Azure](../deployment/01-azure-deployment.md#3-the-deployment-files) and [OVHcloud](../deployment/02-ovhcloud-deployment.md#3-the-deployment-files) guides say what each one does.
 
 ## 6. Debug
 
@@ -519,7 +326,7 @@ dc run --rm --no-deps web npm run build -w apps/web
 ls apps/api/dist/main.js apps/web/dist/web/browser/index.html
 ```
 
-**Prepare for deployment.** Add the deployment files from step 3 of the [Azure](../deployment/01-azure-deployment.md#3-add-the-deployment-files) or [OVHcloud](../deployment/02-ovhcloud-deployment.md#3-add-the-deployment-files) guide. Then check that the production images can be built from your commit:
+**Prepare for deployment.** Check that the production images can be built from your commit:
 
 ```bash
 docker build -f infra/docker/api.Dockerfile --target runtime -t dp-api:local .

@@ -1,0 +1,141 @@
+# Fully containerised development: nothing but Docker is needed on the machine.
+#   docker compose -f infra/docker-compose.dev.yml up --build
+#
+# The API reads Keycloak's keys from the same address that browsers use
+# (OIDC_ISSUER), and download links use the storage address the API was given.
+# So the "local" container owns one network address, and the API, Keycloak,
+# Azurite and Mailpit share it: localhost:8080 is Keycloak for all of them and,
+# through the published ports, for your browser too.
+name: delivery-platform-dev
+
+x-node: &node
+  image: delivery-platform-dev
+  init: true
+  volumes:
+    - ..:/workspace
+    - root_modules:/workspace/node_modules
+    - api_modules:/workspace/apps/api/node_modules
+    - web_modules:/workspace/apps/web/node_modules
+    - angular_cache:/workspace/apps/web/.angular
+
+x-api-env: &api-env
+  DATABASE_URL: postgresql://dp_api:dp_api@postgres:5432/delivery_platform
+  MIGRATION_DATABASE_URL: postgresql://dp_owner:dp_owner@postgres:5432/delivery_platform
+  TEST_DATABASE_URL: postgresql://dp_api:dp_api@postgres:5432/delivery_platform_test
+  TEST_MIGRATION_DATABASE_URL: postgresql://dp_owner:dp_owner@postgres:5432/delivery_platform_test
+  OIDC_ISSUER: http://localhost:8080/realms/delivery-platform
+  WEB_ORIGIN: http://localhost:4200
+  SMTP_HOST: localhost
+  SMTP_PORT: '1025'
+  FILE_SCAN: skip
+  SECRET_STORE: local
+  AI_PROVIDER: fake
+  ADO_API: fake
+  GITHUB_API: fake
+  JIRA_API: fake
+
+services:
+  local:
+    <<: *node
+    build: { context: ., dockerfile: docker/dev.Dockerfile }
+    command: ['sleep', 'infinity']
+    volumes: []
+    ports:
+      - '127.0.0.1:3000:3000'   # API
+      - '127.0.0.1:9229:9229'   # API debugger
+      - '127.0.0.1:8080:8080'   # Keycloak
+      - '127.0.0.1:10000:10000' # Azurite (blob storage)
+      - '127.0.0.1:8025:8025'   # Mailpit
+    networks:
+      default:
+        aliases: [mailpit]      # the realm file sends its email to "mailpit"
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports: ['127.0.0.1:5432:5432']
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d delivery_platform']
+      interval: 5s
+      retries: 20
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ['start-dev', '--import-realm']
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: 'true'
+    network_mode: service:local
+    volumes:
+      - ./keycloak/realm-delivery-platform.json:/opt/keycloak/data/import/realm-delivery-platform.json:ro
+      - ./keycloak/realm-stand-in-entra.json:/opt/keycloak/data/import/realm-stand-in-entra.json:ro
+    healthcheck:
+      # The image has no curl: bash opens the management port itself.
+      test: ['CMD-SHELL', 'exec 3<>/dev/tcp/127.0.0.1/9000 && printf "GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "200 OK" <&3']
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.35
+    network_mode: service:local
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    command: ['azurite-blob', '--blobHost', '0.0.0.0', '--disableTelemetry', '--location', '/data']
+    network_mode: service:local
+    volumes:
+      - blobdata:/data
+
+  # Runs at every "up", then stops: packages (only when the lock file changed),
+  # migrations, and the two test companies (safe to run twice).
+  setup:
+    <<: *node
+    command:
+      - sh
+      - -ec
+      - |
+        cmp -s package-lock.json node_modules/.installed-lock \
+          || { npm ci --no-audit --no-fund; cp package-lock.json node_modules/.installed-lock; }
+        npx -w apps/api prisma generate
+        npm run db:migrate
+        npm run db:seed-dev -w apps/api
+    environment: *api-env
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *node
+    command: ['npx', 'nest', 'start', '--watch', '--debug', '0.0.0.0:9229']
+    working_dir: /workspace/apps/api
+    environment: *api-env
+    network_mode: service:local
+    depends_on:
+      setup: { condition: service_completed_successfully }
+      keycloak: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      start_period: 60s
+      retries: 20
+
+  web:
+    <<: *node
+    command: ['npm', 'start', '-w', 'apps/web', '--', '--host', '0.0.0.0']
+    ports: ['127.0.0.1:4200:4200']
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+volumes:
+  root_modules:
+  api_modules:
+  web_modules:
+  angular_cache:
+  pgdata:
+  blobdata:

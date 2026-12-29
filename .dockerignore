@@ -1,0 +1,15 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/.data
+**/.env
+**/.env.*
+apps/api/src/generated
+apps/api/blind-test-run
+documentation
+docs
+*.log
+*-export

@@ -89,7 +89,6 @@ processors=4
 
 ```bash
 sudo apt update && sudo apt install -y git curl
-git config --global core.autocrlf input
 mkdir -p ~/dev && cd ~/dev               # not /mnt/c/...
 git clone https://github.com/dgouissem/agilvio.git
 cd agilvio
@@ -114,9 +113,9 @@ bash /tmp/nvm-install.sh && exec bash
 nvm install && npm ci
 docker compose -f infra/docker-compose.yml up -d
 docker compose -f infra/docker-compose.yml exec postgres psql -U postgres -c "ALTER ROLE dp_owner CREATEDB"
-# create apps/api/.env as shown in the Linux guide, step 3
+cp apps/api/.env.example apps/api/.env
 npm run db:migrate && npm run db:seed-dev -w apps/api
-npm run start:dev -w apps/api -- --debug --env-file .env     # terminal 1
+npm run start:dev -w apps/api -- --debug                     # terminal 1
 npm run start:web                                            # terminal 2
 ```
 
@@ -137,7 +136,7 @@ Use the `launch.json` of the [Linux guide](03-linux-docker.md#6-debug). *Attach 
 
 ## 7. Test and build
 
-All commands of [Test](03-linux-docker.md#7-test) and [Build](03-linux-docker.md#10-build-and-check-the-result) work in the Ubuntu window, including the API tests, which need a change on native Windows. Chromium for the end-to-end checks runs inside Ubuntu and shows no window.
+All commands of [Test](03-linux-docker.md#7-test) and [Build](03-linux-docker.md#10-build-and-check-the-result) work in the Ubuntu window, including the API tests. Chromium for the end-to-end checks runs inside Ubuntu and shows no window.
 
 ## 8. The full workflow
 
@@ -145,10 +144,10 @@ All commands of [Test](03-linux-docker.md#7-test) and [Build](03-linux-docker.md
 |---|---|---|
 | 1. Clone | Ubuntu | `git clone ...` in `~/dev` |
 | 2. Dependencies | Ubuntu | `nvm install && npm ci` |
-| 3. Settings | Ubuntu | `apps/api/.env` |
+| 3. Settings | Ubuntu | `cp apps/api/.env.example apps/api/.env` |
 | 4. Database | Ubuntu | `docker compose -f infra/docker-compose.yml up -d` |
 | 5. Migrations and data | Ubuntu | `npm run db:migrate && npm run db:seed-dev -w apps/api` |
-| 6. Start | Ubuntu, two windows | `npm run start:dev -w apps/api -- --env-file .env`, `npm run start:web` |
+| 6. Start | Ubuntu, two windows | `npm run start:api`, `npm run start:web` |
 | 7. Debug | VS Code in WSL mode | add `--debug`, then *Attach to the API* |
 | 8. Unit tests | Ubuntu | `npm test -w apps/web`: 162 passed |
 | 9. Integration tests | Ubuntu | `npm test -w apps/api`: 1,376 passed |
@@ -165,7 +164,7 @@ All commands of [Test](03-linux-docker.md#7-test) and [Build](03-linux-docker.md
 | `docker: command not found` in Ubuntu | WSL integration is off | [Step 2](#2-install) |
 | `no matching manifest for windows/amd64` | Windows containers mode | Docker Desktop's menu: *Switch to Linux containers* |
 | Nothing reloads after a change; everything is slow | The code is in `/mnt/c` | [Step 3](#3-put-the-code-inside-linux) |
-| `/bin/sh^M: bad interpreter` | Windows line endings | `git config core.autocrlf input`; with no pending changes: `git rm -rq --cached . && git reset --hard` |
+| `/bin/sh^M: bad interpreter` | Windows line endings, from a copy made before `.gitattributes` | Clone again, inside Ubuntu |
 | `WSL 2 requires an update` or error `0x80370102` | Old WSL, or virtualisation is off | `wsl --update`; turn virtualisation on in the BIOS |
 | `address already in use` on 5432 | PostgreSQL for Windows is running | `Stop-Service postgresql*` |
 | The clock is wrong after sleep, and sign-in fails | WSL's clock stopped | `wsl --shutdown`, then start again |

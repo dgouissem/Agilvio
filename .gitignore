@@ -8,3 +8,13 @@ apps/api/src/generated/
 .DS_Store
 blind-test-run/
 .data/
+
+# Made again at each image build (scripts/production-realm.mjs)
+infra/keycloak/production/
+
+# Terraform: state and variables can hold private values
+.terraform/
+*.tfstate*
+*.tfvars
+infra/ovh/plan
+infra/ovh/postgres-ca.pem

@@ -1,0 +1,3 @@
+# Linux line endings everywhere, on Windows too: containers run the shell
+# scripts, and tests compare files byte by byte.
+* text=auto eol=lf

@@ -1,0 +1,45 @@
+name: Build images for OVHcloud
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: The addresses are compiled into the web image, so choose the environment
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ovh-${{ inputs.environment }}
+    env:
+      REGISTRY: ghcr.io/${{ github.repository }}
+      ENVIRONMENT: ${{ inputs.environment }}
+      API_ORIGIN: https://${{ vars.API_HOST }}
+      AUTH_ORIGIN: https://${{ vars.AUTH_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sign in to the registry
+        run: echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+      - name: Build and push
+        run: |
+          registry="${REGISTRY,,}"
+          tag="${ENVIRONMENT}-${GITHUB_SHA::12}"
+          node scripts/production-realm.mjs
+          docker build -f infra/docker/api.Dockerfile --target runtime -t "$registry/dp-api:$tag" .
+          docker build -f infra/docker/api.Dockerfile --target tools -t "$registry/dp-tools:$tag" .
+          docker build -f infra/docker/keycloak.Dockerfile -t "$registry/dp-keycloak:$tag" .
+          docker build -f infra/docker/web.Dockerfile --build-arg API_ORIGIN --build-arg AUTH_ORIGIN -t "$registry/dp-web:$tag" .
+          for image in api tools keycloak web; do docker push -q "$registry/dp-$image:$tag"; done
+          echo "On the server: ./deploy.sh $tag" >> "$GITHUB_STEP_SUMMARY"

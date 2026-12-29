@@ -93,9 +93,9 @@ Three programs run: the web app, the API (with its background jobs) and Keycloak
 |---|---|---|---|---|
 | First set-up (estimate) | 45 to 60 min | 30 to 45 min | 10 to 15 min | 20 to 30 min |
 | Programs to install | 6 | 5 | 1 or 2 | 2 |
-| All tests run | API tests need a workaround | Yes | Yes | Yes, in WSL |
+| All tests run | Yes | Yes | Yes | Yes, in WSL |
 | Same service versions for all | By hand | By hand | Yes | Yes |
-| Tried for this guide | No: from official documentation | Yes | Yes | Linux part yes, Windows part no |
+| Tried for this guide | Partly: tests, database and API | Yes | Yes | Linux part yes, Windows part no |
 
 ## Development workflow
 
@@ -143,13 +143,13 @@ flowchart LR
 
 ## How far these guides were checked
 
-On 28 December 2026: the Linux and Docker guides were run, all 1,538 tests passed, and the production images were started together behind HTTPS on one machine, with sign-in, migrations and an automatic step back. **Not done:** a real deployment to Azure or OVHcloud, and a run on a real Windows machine. The note at the top of each guide says exactly what was tried.
+On 28 and 29 December 2026: the Linux and Docker guides were run, all 1,538 tests passed, and the production images were started together behind HTTPS on one machine, with sign-in, migrations and an automatic step back. **Not done:** a real deployment to Azure or OVHcloud, and the complete Windows guides (on 29 December, the database, API and tests ran on Windows). The note at the top of each guide says exactly what was tried.
 
 ## Keeping them right
 
 - **A change in the code that changes a step here belongs in the same pull request:** a new setting, service, port, version or script.
 - The settings reference follows `apps/api/src/config.ts`.
-- The deployment files are inside the two deployment guides. Once you have added them to the repository, **the files are the truth**: replace the copies in the guides by links, so that they can't drift apart.
+- The Docker, Azure, OVHcloud and pipeline files are in the repository (`infra`, `scripts`, `.github/workflows`), and the guides link to them. Don't copy them into the guides.
 - After each first try of a guide on a new machine or cloud, correct what differed, and the note at its top.
 - Every quarter: look at the versions above, the prices and the links.
 - Never write a real password, key, token or certificate in these pages. Use `<PLACEHOLDERS>` and `example.com`.

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import pg from 'pg';
 
 /**
@@ -20,7 +20,8 @@ export default async function setup() {
   await admin.query(`CREATE DATABASE "${dbName}"`);
   await admin.end();
 
-  execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
+  // Through a shell, because npx is npx.cmd on Windows.
+  execSync('npx prisma migrate deploy', {
     env: { ...process.env, MIGRATION_DATABASE_URL: ownerUrl },
     stdio: 'pipe',
   });
